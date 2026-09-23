@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfritzhome: 0.6.20 -> 0.6.21
-Date: Wed, 23 Sep 2026 23:16:28 +0000
-Message-ID: <566347.c5804526034@nixpkgs.nixlore.dev>
-In-Reply-To: <566347@nixpkgs.nixlore.dev>
-References: <566347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
+Date: Wed, 23 Sep 2026 23:20:26 +0000
+Message-ID: <566282.rc4088258922@nixpkgs.nixlore.dev>
+In-Reply-To: <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
+References: <566282@nixpkgs.nixlore.dev> <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566347#issuecomment-5804526034
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#discussion_r4088258922
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+> @@ -38,6 +38,12 @@ let
+>      ;
+>  in
+>  {
+> +  imports = [
+> +    (lib.mkRemovedOptionModule [ "services" "parsedmarc" "provision" "elasticsearch" ]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566347`
-Commit: `022418d9c3ed4a44ee9dd9f89dacbcc9fde22255`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyfritzhome
-- python314Packages.pyfritzhome
-- tests.home-assistant-components.fritzbox
+Is this a drop-in replacement? We can use mkRenamedOptionModule in that case.
