@@ -1,31 +1,47 @@
-From: =?utf-8?q?Ak=E1=B9=A3aya_=C5=9Ar=C4=ABniv=C4=81san?= <akssri@vakra.xyz>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttf-indic: use mirror URL for source (#565384)
-Date: Wed, 23 Sep 2026 04:31:11 +0000
-Message-ID: <566077.patch.943c702f880a@nixpkgs.nixlore.dev>
-In-Reply-To: <566077@nixpkgs.nixlore.dev>
-References: <566077@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] various: modernize
+Date: Wed, 23 Sep 2026 05:01:00 +0000
+Message-ID: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566077/commits/943c702f880a5b85bbd22112fbb7a0549eb1545f
-X-GitHub-Login: akssri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/ttf-indic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/tt/ttf-indic/package.nix b/pkgs/by-name/tt/ttf-indic/package.nix
-index 52c980660c89..0e2b5c04c5bb 100644
---- a/pkgs/by-name/tt/ttf-indic/package.nix
-+++ b/pkgs/by-name/tt/ttf-indic/package.nix
-@@ -9,7 +9,7 @@ stdenvNoCC.mkDerivation rec {
-   version = "0.2";
- 
-   src = fetchurl {
--    url = "https://www.indlinux.org/downloads/files/indic-otf-${version}.tar.gz";
-+    url = "https://laban.lysator.liu.se/pub/void-ppc-sources/indic-otf-${version}/indic-otf-${version}.tar.gz";
-     hash = "sha256-ZFmg1JanAf3eeF7M+yohrXYSUb0zLgNSFldEMzkhXnI=";
-   };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566078
+base-commit: f65422d8c6778895a41437d5705f113ddbc4ad95
