@@ -1,27 +1,27 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.undo-glow-nvim: init at v1.13.0
-Date: Wed, 23 Sep 2026 12:08:52 +0000
-Message-ID: <565595.rc4082236766@nixpkgs.nixlore.dev>
-In-Reply-To: <565595.rc4074452844@nixpkgs.nixlore.dev>
-References: <565595@nixpkgs.nixlore.dev> <565595.rc4074452844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages.apps.onlyoffice: 10.2.0 -> 10.1.2
+Date: Wed, 23 Sep 2026 12:16:05 +0000
+Message-ID: <566003.rc4082295208@nixpkgs.nixlore.dev>
+In-Reply-To: <566003.r5290810171@nixpkgs.nixlore.dev>
+References: <566003@nixpkgs.nixlore.dev> <566003.r5290810171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565595#discussion_r4082236766
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566003#discussion_r4082295208
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -18656,6 +18656,20 @@ final: prev: {
+> diff --git a/pkgs/servers/nextcloud/packages/35.json b/pkgs/servers/nextcloud/packages/35.json
+> @@ -300,9 +300,9 @@
 > [...]
-> +    src = fetchFromGitHub {
-> +      owner = "y3owk1n";
-> +      repo = "undo-glow.nvim";
-> +      tag = "v1.13.0";
-> +      hash = "sha256-TpZlObtK+tasaGEDuQBcs7QdHzcM7LAnKD2oficFEF0=";
-> +    };
-> +    meta.homepage = "https://github.com/y3owk1n/undo-glow.nvim";
-> +    meta.license = getLicenseFromSpdxId "Apache-2.0";
+>    },
+>    "onlyoffice": {
+> -    "hash": "sha256-QX2OJKoArx9pFoZBdeXXSc6K0UGzpUCZ6imZJSnBeQc=",
+> -    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v10.2.0/onlyoffice.tar.gz",
+> -    "version": "10.2.0",
+> +    "hash": "sha256-QaohaMbw7bncBqreb5W8XngzqqwqALnsGgT494xfr/E=",
+> +    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v10.1.2/onlyoffice.tar.gz",
+> +    "version": "10.1.2",
 
-Done!
+Only 10.2.0 is compatible with 35: https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/tag/v10.2.0
