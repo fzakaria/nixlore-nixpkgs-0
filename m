@@ -1,29 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.salib: 1.5.2 -> 1.6.0
-Date: Wed, 23 Sep 2026 21:39:36 +0000
-Message-ID: <566032.c5803399438@nixpkgs.nixlore.dev>
-In-Reply-To: <566032@nixpkgs.nixlore.dev>
-References: <566032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntopng: 6.6 -> 7.0
+Date: Wed, 23 Sep 2026 21:41:58 +0000
+Message-ID: <565944.c5803428666@nixpkgs.nixlore.dev>
+In-Reply-To: <565944@nixpkgs.nixlore.dev>
+References: <565944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566032#issuecomment-5803399438
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565944#issuecomment-5803428666
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theobori wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: theobori is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 565944`
+Commit: [`83afc2f71913ba074bff587875525d9273085659`](https://github.com/NixOS/nixpkgs/commit/83afc2f71913ba074bff587875525d9273085659) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83afc2f71913ba074bff587875525d9273085659..pull/565944/head))
+Merge: [`cd5e87cbc95e56e10781cc4924078598641d7d0f`](https://github.com/NixOS/nixpkgs/commit/cd5e87cbc95e56e10781cc4924078598641d7d0f)
+
+Triggered by @RumBugen (43646118)
+Logs: https://github.com/RumBugen/nixpkgs-review-gha/actions/runs/35922904344/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- netcap
+- ndpi
+- ntopng
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- netcap
+- ndpi
+- ntopng
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- ndpi
+- netcap
