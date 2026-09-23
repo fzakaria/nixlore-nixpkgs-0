@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagref: 1.13.0 -> 1.14.0
-Date: Wed, 23 Sep 2026 19:40:21 +0000
-Message-ID: <565836.merged.1790192421@nixpkgs.nixlore.dev>
-In-Reply-To: <565836@nixpkgs.nixlore.dev>
-References: <565836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.12.2 -> 2.12.3
+Date: Wed, 23 Sep 2026 19:40:44 +0000
+Message-ID: <565661.r5295892673@nixpkgs.nixlore.dev>
+In-Reply-To: <565661@nixpkgs.nixlore.dev>
+References: <565661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565661#pullrequestreview-5295892673
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f45e5b1b394f7db423a7660ec3fe5d372bd9965.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
