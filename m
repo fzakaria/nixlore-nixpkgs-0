@@ -1,46 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTest.gitlab.runner: remove podman-executor from tests as too complicated
-Date: Wed, 23 Sep 2026 12:30:26 +0000
-Message-ID: <566173.c5794839992@nixpkgs.nixlore.dev>
-In-Reply-To: <566173@nixpkgs.nixlore.dev>
-References: <566173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.5
+Date: Wed, 23 Sep 2026 12:31:26 +0000
+Message-ID: <566176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566173#issuecomment-5794839992
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566176
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+- Built the Go kernel locally (`nix build .#siyuan.kernel`): applies cleanly and compiles.
+- Computed the two FOD hashes locally (`siyuan.kernel.goModules`, `siyuan.pnpmDeps`).
+- Evaluated on `x86_64-linux`, `aarch64-linux` and `aarch64-darwin`.
+- The Electron client itself is **not** built locally; running `nixpkgs-review` via GHA.
 
-Command: `nixpkgs-review pr 566173`
-Commit: [`8f8a16930ab7cbd4ed0e174be0508697cacd74b2`](https://github.com/NixOS/nixpkgs/commit/8f8a16930ab7cbd4ed0e174be0508697cacd74b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f8a16930ab7cbd4ed0e174be0508697cacd74b2..pull/566173/head))
-Merge: [`4437625ebb25c369af110a4b3cc9140e1bcaf458`](https://github.com/NixOS/nixpkgs/commit/4437625ebb25c369af110a4b3cc9140e1bcaf458)
+Upstream diff 3.8.2 -> 3.8.5 also moved two toolchain pins in `app/package.json`, so this
+follows them in the same commit:
 
-Triggered by @gabyx (647437)
-Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/35860550447/attempts/1
+- `packageManager`: `pnpm@11.22.0` -> `pnpm@12.3.4` (nixpkgs `pnpm_12` is exactly 12.3.4).
+- `electron` devDependency: `42.9.2` -> `44.4.1`. The package previously used the bare
+  `electron` (currently 43); electron 43 is known to break paste in SiYuan, and upstream
+  now declares 44.
+
+### gulu workaround dropped
+
+`modPostBuild` used to rewrite `os.Chmod(dest, sourceinfo.Mode())` to `0644` in the vendored
+gulu, because files copied out of the read-only Nix store inherited mode 444 and the next
+boot failed to overwrite them (`EACCES` -> exit code 26). That is
+[siyuan-note/siyuan#19051](https://github.com/siyuan-note/siyuan/issues/19051), now fixed
+upstream: gulu gained `CopyWritable` (owner write bit on the dest, plus a retry after
+chmod-ing an existing read-only dest) and `kernel/model/appearance.go` switched to it.
+The old substitution target no longer exists in gulu, so the `substituteInPlace` would fail
+regardless.
+
+Note the fix covers the appearance path only; a few smaller copies (`model/mount.go` guide/av,
+`model/appearance_paths_migration.go`) still use plain `Copy` and will still produce 444 files.
+That is left to upstream.
+
+### set-pandoc-path.patch regenerated
+
+Upstream extracted `initPandoc()` out of `InitPandoc()`, so the old patch context no longer
+applies. Regenerated against v3.8.5.
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/566176
+base-commit: 2911d334243422b48434c4a97daacfa6a23f0521
