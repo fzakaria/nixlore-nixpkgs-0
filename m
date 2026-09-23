@@ -1,22 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlock: init at 1.3.0, nixos/airlock: init module
-Date: Wed, 23 Sep 2026 14:56:25 +0000
-Message-ID: <558423.c5797153837@nixpkgs.nixlore.dev>
-In-Reply-To: <558423@nixpkgs.nixlore.dev>
-References: <558423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.prefect-redis: init at 0.2.11
+Date: Wed, 23 Sep 2026 20:48:29 +0000
+Message-ID: <558058.rc4087151306@nixpkgs.nixlore.dev>
+In-Reply-To: <558058.rc4066137624@nixpkgs.nixlore.dev>
+References: <558058@nixpkgs.nixlore.dev> <558058.rc4066137624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558423#issuecomment-5797153837
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558058#discussion_r4087151306
+X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy-pasting from https://github.com/NixOS/nixpkgs/pull/564814#issuecomment-5797124430:
+> diff --git a/pkgs/development/python-modules/prefect-redis/default.nix b/pkgs/development/python-modules/prefect-redis/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  setuptools-scm,
+> +  prefect,
+> +  redis,
+> +}:
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "prefect-redis";
+> +  version = "0.2.11";
+> +  pyproject = true;
 
----
-
-> Looks like you are a committer, could you review and merge
-
-1. Not how this works, don't request reviews from unrelated people please. There's a room on Matrix and multiple threads on Discourse for asking for reviews. The latter also has a thread specifically for linking PRs that are only waiting for someone with merge permissions to hit the button.
-2. Even if this PR was somehow related to me, I would choose to not touch it cus `label:llm-assisted`.
+Should be fixed now :)
