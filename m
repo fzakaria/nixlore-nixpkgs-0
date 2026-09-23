@@ -1,19 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-hibp: 1.17.2 -> 1.17.3
-Date: Wed, 23 Sep 2026 06:06:55 +0000
-Message-ID: <566058.r5287476437@nixpkgs.nixlore.dev>
-In-Reply-To: <566058@nixpkgs.nixlore.dev>
-References: <566058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] thrift: 0.22.0 -> 0.24.0
+Date: Wed, 23 Sep 2026 06:16:54 +0000
+Message-ID: <566086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566058#pullrequestreview-5287476437
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-26.05`, triggered by a label in #514296.
 
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/35824810367/attempts/1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566086
+base-commit: d1434fd9a0e6d27d994a69e361ea4fa7c220859b
