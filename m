@@ -1,18 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Wed, 23 Sep 2026 17:52:33 +0000
-Message-ID: <557896.c5800033098@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asgi-correlation-id: init at 5.0.1
+Date: Wed, 23 Sep 2026 19:09:41 +0000
+Message-ID: <558043.rc4086253244@nixpkgs.nixlore.dev>
+In-Reply-To: <558043.rc4066153893@nixpkgs.nixlore.dev>
+References: <558043@nixpkgs.nixlore.dev> <558043.rc4066153893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5800033098
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558043#discussion_r4086253244
+X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 5776a35d7a79 darwin.ICU: add Linux as a supported platform
+> diff --git a/pkgs/development/python-modules/asgi-correlation-id/default.nix b/pkgs/development/python-modules/asgi-correlation-id/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  buildPythonPackage,
+> +  uv-build,
+> +  starlette,
+> +}:
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "asgi-correlation-id";
+> +  version = "5.0.1";
+> +  pyproject = true;
 
-It doesn't seem to build, though: https://hydra.nixos.org/build/346563481/step/3/log/tail
-(just FYI, noticed among larger failures in terms of job count getting blocked)
+Should be fixed now :)
