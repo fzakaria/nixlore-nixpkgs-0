@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ntfs3g: 2026.7.7 -> 2026.9.18
-Date: Wed, 23 Sep 2026 21:45:54 +0000
-Message-ID: <566328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntfs3g: 2026.7.7 -> 2026.9.18
+Date: Wed, 23 Sep 2026 21:45:55 +0000
+Message-ID: <566328.patch.0e0839006311@nixpkgs.nixlore.dev>
+In-Reply-To: <566328@nixpkgs.nixlore.dev>
+References: <566328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566328/commits/0e08390063114f3a1b6b9e0e4c2279942a2332b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566220.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5058189cd81c2f99c6f016044109a655ea0c9360)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566328
-base-commit: 9e0997bfb069b691f081e535f522ca0070b43e12
+ pkgs/by-name/nt/ntfs3g/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nt/ntfs3g/package.nix b/pkgs/by-name/nt/ntfs3g/package.nix
+index 3c7d25a6d49a..973b4c3e3048 100644
+--- a/pkgs/by-name/nt/ntfs3g/package.nix
++++ b/pkgs/by-name/nt/ntfs3g/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ntfs3g";
+-  version = "2026.7.7";
++  version = "2026.9.18";
+ 
+   outputs = [
+     "out"
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "tuxera";
+     repo = "ntfs-3g";
+     tag = finalAttrs.version;
+-    hash = "sha256-7Z3rMOHBwrWqkxeksic3+Z+WvwJy2ra9rRxGjESsd04=";
++    hash = "sha256-dTRJZikYfWgh8sHrgL7R0xhw/p00CME6gcpNi6VrVyA=";
+   };
+ 
+   buildInputs = [
