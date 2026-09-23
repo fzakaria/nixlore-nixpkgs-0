@@ -1,27 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: add cube to the binaries
-Date: Wed, 23 Sep 2026 06:09:48 +0000
-Message-ID: <565890.c5789987957@nixpkgs.nixlore.dev>
-In-Reply-To: <565890@nixpkgs.nixlore.dev>
-References: <565890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.harbor-python: 1.5.0 -> 1.6.0
+Date: Wed, 23 Sep 2026 06:13:18 +0000
+Message-ID: <565711.r5287515237@nixpkgs.nixlore.dev>
+In-Reply-To: <565711@nixpkgs.nixlore.dev>
+References: <565711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565890#issuecomment-5789987957
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565711#pullrequestreview-5287515237
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565890`
-Commit: `ae4203822a27c039c4f7a711d178697c1c111850`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gildas
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
