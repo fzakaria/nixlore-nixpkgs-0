@@ -1,15 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mov-cli: fix license
-Date: Wed, 23 Sep 2026 23:04:04 +0000
-Message-ID: <566167.merged.1790204644@nixpkgs.nixlore.dev>
-In-Reply-To: <566167@nixpkgs.nixlore.dev>
-References: <566167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.65.0 -> 2.66.0
+Date: Wed, 23 Sep 2026 23:04:23 +0000
+Message-ID: <566243.c5804401070@nixpkgs.nixlore.dev>
+In-Reply-To: <566243@nixpkgs.nixlore.dev>
+References: <566243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566167
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566243#issuecomment-5804401070
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 400d4f7640b43a723916870991572b3f4626db67.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566243`
+Commit: [`dd8ace0e7ddc124c7dcb21387db15b4dbb44de48`](https://github.com/NixOS/nixpkgs/commit/dd8ace0e7ddc124c7dcb21387db15b4dbb44de48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd8ace0e7ddc124c7dcb21387db15b4dbb44de48..pull/566243/head))
+Merge: [`379c919ec615e1f9a93c2e30e60d2bc20543d5fb`](https://github.com/NixOS/nixpkgs/commit/379c919ec615e1f9a93c2e30e60d2bc20543d5fb)
+
+Triggered by @dibenzepin (87488715)
+Logs: https://github.com/dibenzepin/nixpkgs-review-gha/actions/runs/35930564044/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- squawk
