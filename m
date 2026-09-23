@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] spidermonkey_140: 140.14.0 -> 140.16.0
-Date: Wed, 23 Sep 2026 13:01:07 +0000
-Message-ID: <566184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spidermonkey_140: 140.14.0 -> 140.16.0
+Date: Wed, 23 Sep 2026 13:01:08 +0000
+Message-ID: <566184.patch.ed94c5931e53@nixpkgs.nixlore.dev>
+In-Reply-To: <566184@nixpkgs.nixlore.dev>
+References: <566184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566184/commits/ed94c5931e53f5f3c5fabeecd1acf7080c318ce2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #562862.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ec69a118093bfd403f7356c14768f26903980104)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566184
-base-commit: d1434fd9a0e6d27d994a69e361ea4fa7c220859b
+ pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
+index a3dc894dc5c7..4819459624db 100644
+--- a/pkgs/development/interpreters/spidermonkey/140.nix
++++ b/pkgs/development/interpreters/spidermonkey/140.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "140.14.0";
+-  hash = "sha512-BgnMqb+uy/9WzfE0WFNL2M+kPxOQVoZ9O2OUp2coFZnuYA+DFlrSVWXO1ZtVJZKqhEMTV0WMzs++W/EE3KUBxw==";
++  version = "140.16.0";
++  hash = "sha512-+r9bSBWUqahgtq43nS7om6KRuAfJQzTuFbrR/oYu20fCLokNiS4z1qbsV/zkqxKqnJxvpKUBuIHsxiEawEvZoA==";
+ }
