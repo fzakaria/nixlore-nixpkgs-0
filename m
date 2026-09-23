@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open5GS VoLTE Cx-Test hss-cx-path.c hss_ogs_diam_cx_mar_cb stack-based overflow
-Date: Wed, 09 Sep 2026 20:12:16 +0000
-Message-ID: <487296.closed.1788984736@nixpkgs.nixlore.dev>
-In-Reply-To: <487296@nixpkgs.nixlore.dev>
-References: <487296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] stdenv: minimal-bootstrap on aarch64-linux
+Date: Wed, 23 Sep 2026 15:18:37 +0000
+Message-ID: <487398.c5797513817@nixpkgs.nixlore.dev>
+In-Reply-To: <487398@nixpkgs.nixlore.dev>
+References: <487398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487296
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487398#issuecomment-5797513817
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not stale per se, but blocked on mescc support.
