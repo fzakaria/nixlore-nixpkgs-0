@@ -1,48 +1,66 @@
 From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] buildstream: re-enable tests fixed upstream
-Date: Wed, 23 Sep 2026 19:27:39 +0000
-Message-ID: <566297.patch.965251f805ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildstream: fix tests/internals/cascache.py sandbox shebang
+Date: Wed, 23 Sep 2026 19:27:40 +0000
+Message-ID: <566297.patch.7752322ed0e0@nixpkgs.nixlore.dev>
 In-Reply-To: <566297@nixpkgs.nixlore.dev>
 References: <566297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566297/commits/965251f805effa77069be3522799e2043e70748e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566297/commits/7752322ed0e09b55e68c7435fd82aed7872915dd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_fixed_cas_import, test_random_cas_import, and
-test_source_pull_partial_fallback_fetch were previously disabled but
-now pass cleanly against buildstream 2.8.0. Confirmed via a full
-nix build .#buildstream -L test run.
+The dummy buildbox-casd scripts these tests spawn use a
+`#!/usr/bin/env sh` shebang. `/usr/bin/env` doesn't exist inside the
+Nix build sandbox (no FHS paths), so exec of the script fails with
+FileNotFoundError before it ever runs. Rewrite the shebang to an
+absolute store path via runtimeShell in postPatch, and drop the
+disabledTestPaths exclusion for the whole file now that all four
+tests pass.
 
 Assisted-by: Claude Code (claude-sonnet-5)
-(cherry picked from commit 0dfb439b0e866a51741478dbe7a26b913ae934f9)
+(cherry picked from commit 82468e01a35b4ad6624e9ceb2d96ff6f86032d2c)
 ---
- pkgs/by-name/bu/buildstream/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/by-name/bu/buildstream/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index a3503ce17a65..926eec159f9a 100644
+index 926eec159f9a..fe78cdc75321 100644
 --- a/pkgs/by-name/bu/buildstream/package.nix
 +++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -92,18 +92,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     # Error loading project: project.conf [line 37 column 2]: Failed to load source-mirror plugin 'mirror': No package metadata was found for sample-plugins
-     "test_source_mirror_plugin"
+@@ -3,6 +3,7 @@
+   python3Packages,
+   fetchFromGitHub,
+   gitUpdater,
++  runtimeShell,
  
--    # AssertionError: assert '1a5528cad211...0bbe5ee314c14' == '2ccfee62a657...52dbc47203a88'
--    "test_fixed_cas_import"
--    "test_random_cas_import"
--
-     # Runtime error: The FUSE stager child process unexpectedly died with exit code 2
-     "test_patch_sources_cached_1"
-     "test_patch_sources_cached_2"
-     "test_source_cache_key"
-     "test_custom_transform_source"
--
--    # Blob not found in the local CAS
--    "test_source_pull_partial_fallback_fetch"
+   # buildInputs
+   buildbox,
+@@ -72,6 +73,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     patch
    ];
  
-   disabledTestPaths = [
++  # The dummy buildbox-casd scripts spawned by tests/internals/cascache.py use
++  # an `/usr/bin/env sh` shebang, which doesn't exist in the Nix build sandbox.
++  postPatch = ''
++    substituteInPlace tests/internals/cascache.py \
++      --replace-fail '#!/usr/bin/env sh' '#!${runtimeShell}'
++  '';
++
+   pythonImportsCheck = [ "buildstream" ];
+ 
+   nativeCheckInputs = [
+@@ -99,11 +107,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_custom_transform_source"
+   ];
+ 
+-  disabledTestPaths = [
+-    # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tmp/popen-gw1/test_report_when_cascache_exit0/buildbox-casd'
+-    "tests/internals/cascache.py"
+-  ];
+-
+   postInstall = ''
+     installShellCompletion --cmd bst \
+       --bash src/buildstream/data/bst \
