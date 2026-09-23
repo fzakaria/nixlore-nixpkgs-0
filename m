@@ -1,29 +1,23 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudfoundry-cli: Add install check
-Date: Wed, 23 Sep 2026 20:31:08 +0000
-Message-ID: <565873.rc4087003216@nixpkgs.nixlore.dev>
-In-Reply-To: <565873.patch.40edd9e09f77@nixpkgs.nixlore.dev>
-References: <565873@nixpkgs.nixlore.dev> <565873.patch.40edd9e09f77@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.24.0 -> 1.25.1
+Date: Wed, 23 Sep 2026 20:32:36 +0000
+Message-ID: <566037.c5802455385@nixpkgs.nixlore.dev>
+In-Reply-To: <566037@nixpkgs.nixlore.dev>
+References: <566037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565873#discussion_r4087003216
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566037#issuecomment-5802455385
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
-> @@ -41,6 +42,14 @@ buildGoModule (finalAttrs: {
-> [...]
->  
-> +  doInstallCheck = true;
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +
-> +  versionCheckProgramArg = "--version";
-
-```suggestion
+Weird, on `aarch64-linux` I get:
 ```
-This is the argument used by default.
+error: hash mismatch in fixed-output derivation '/nix/store/mq2c029zjlc6h4jc8788c8h7a7fnqgxg-matrix-authentication-service-pnpm-deps.drv':
+           likely URL: (unknown)
+            specified: sha256-0uUmIwsKaQO2iv9UIzatO23XFGFGrEfUqEbYHyHyTj8=
+                  got: sha256-b52wNzVFfgsNiStYvOk6A9YXswoXoLWg3KEKiOldfws=
+        expected path: /nix/store/xpzczn228vdvbh1v7zz8rv7l8k222dkx-matrix-authentication-service-pnpm-deps
+             got path: /nix/store/4h1sf77psk7z1mhyj43xd3n0q9ih972x-matrix-authentication-service-pnpm-deps
+```
