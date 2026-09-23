@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] kustomize: modernize
-Date: Wed, 23 Sep 2026 05:01:09 +0000
-Message-ID: <566078.patch.e67f96208c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] amazon-ecr-credential-helper: modernize
+Date: Wed, 23 Sep 2026 05:01:10 +0000
+Message-ID: <566078.patch.fe9b0473faed@nixpkgs.nixlore.dev>
 In-Reply-To: <566078@nixpkgs.nixlore.dev>
 References: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/e67f96208c8ae75a38e541f653740213de4526a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/fe9b0473faedd25ffcfd91a122d92437ce65d136
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ku/kustomize/package.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ .../am/amazon-ecr-credential-helper/package.nix      | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kustomize/package.nix b/pkgs/by-name/ku/kustomize/package.nix
-index 1dd9d3afbb77..f11c76a868ab 100644
---- a/pkgs/by-name/ku/kustomize/package.nix
-+++ b/pkgs/by-name/ku/kustomize/package.nix
-@@ -4,8 +4,7 @@
-   buildGo127Module,
+diff --git a/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix b/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
+index 59c140f1a2f3..74e184a80bf1 100644
+--- a/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
++++ b/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
+@@ -2,8 +2,7 @@
+   lib,
+   buildGoModule,
    fetchFromGitHub,
-   installShellFiles,
--  kustomize,
 -  testers,
+-  amazon-ecr-credential-helper,
 +  versionCheckHook,
  }:
  
- buildGo127Module (finalAttrs: {
-@@ -25,7 +24,7 @@ buildGo127Module (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "kustomize";
--    rev = "kustomize/v${finalAttrs.version}";
-+    tag = "kustomize/v${finalAttrs.version}";
-     hash = "sha256-eSb1XL8qdSfOKU3IO4epstT/Q1c5X9YQMbJFyd/3xzI=";
+ buildGoModule (finalAttrs: {
+@@ -14,7 +13,7 @@ buildGoModule (finalAttrs: {
+     owner = "awslabs";
+     repo = "amazon-ecr-credential-helper";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-tx5aaz4b4IlXYpHPnMtaZLLLM4UnJnKqYd/zUOgwruc=";
++    hash = "sha256-tx5aaz4b4IlXYpHPnMtaZLLLM4UnJnKqYd/zUOgwruc=";
    };
  
-@@ -43,13 +42,9 @@ buildGo127Module (finalAttrs: {
-       --zsh <($out/bin/kustomize completion zsh)
-   '';
+   vendorHash = null;
+@@ -27,10 +26,9 @@ buildGoModule (finalAttrs: {
+     "-X github.com/awslabs/amazon-ecr-credential-helper/ecr-login/version.Version=${finalAttrs.version}"
+   ];
  
--  passthru.tests = {
--    versionCheck = testers.testVersion {
--      command = "${finalAttrs.meta.mainProgram} version";
--      version = "v${finalAttrs.version}";
--      package = kustomize;
--    };
+-  passthru.tests.version = testers.testVersion {
+-    package = amazon-ecr-credential-helper;
+-    command = "docker-credential-ecr-login -v";
 -  };
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
++  versionCheckProgramArg = "-v";
  
    meta = {
-     description = "Customization of kubernetes YAML configurations";
+     description = "Amazon ECR Docker Credential Helper is a credential helper for the Docker daemon that makes it easier to use Amazon Elastic Container Registry";
