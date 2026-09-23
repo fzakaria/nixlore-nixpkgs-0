@@ -1,32 +1,74 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/pcscd: add pcscd plugins to udev packages
-Date: Wed, 23 Sep 2026 08:08:06 +0000
-Message-ID: <566108.patch.3226cde5a7fb@nixpkgs.nixlore.dev>
-In-Reply-To: <566108@nixpkgs.nixlore.dev>
-References: <566108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timm: 1.0.29 -> 1.0.30
+Date: Wed, 23 Sep 2026 08:11:33 +0000
+Message-ID: <566095.c5791370785@nixpkgs.nixlore.dev>
+In-Reply-To: <566095@nixpkgs.nixlore.dev>
+References: <566095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566108/commits/3226cde5a7fb02d79d2bdb9e9c2bee702f2ea84d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566095#issuecomment-5791370785
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some pcsc plugins, like ccid and pcsc-cyberjack provide udev packages.
----
- nixos/modules/services/hardware/pcscd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
-index 0b9aae8e2bbd..5b977aa3250c 100644
---- a/nixos/modules/services/hardware/pcscd.nix
-+++ b/nixos/modules/services/hardware/pcscd.nix
-@@ -109,7 +109,7 @@ in
- 
-     services.pcscd.plugins = [ pkgs.ccid ];
- 
--    services.udev.packages = [ pkgs.ccid ];
-+    services.udev.packages = [ pkgs.ccid ] ++ cfg.plugins;
- 
-     systemd.sockets.pcscd.wantedBy = [ "sockets.target" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566095`
+Commit: `421ea8e80e46ee13ebcf06d39a812954f2561dd8`
+
+---
+### `x86_64-linux`
+
+  ✅ 15 packages built:
+
+- python313Packages.timm
+- python313Packages.effdet
+- python314Packages.effdet
+- python313Packages.xformers
+- python313Packages.open-clip-torch
+- python314Packages.timm
+- python313Packages.unsloth
+- python314Packages.open-clip-torch
+- python314Packages.xformers
+- python314Packages.unsloth
+- python313Packages.unstructured-inference
+- python314Packages.unstructured-inference
+- python314Packages.txtai
+- python313Packages.txtai
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  ✅ 10 packages built:
+
+- python314Packages.timm
+- python313Packages.timm
+- python313Packages.effdet
+- python314Packages.effdet
+- python314Packages.xformers
+- python313Packages.xformers
+- python314Packages.open-clip-torch
+- python313Packages.open-clip-torch
+- python314Packages.txtai
+- python313Packages.txtai
+
+---
+### `aarch64-darwin`
+
+  ✅ 11 packages built:
+
+- python314Packages.timm
+- python314Packages.effdet
+- python314Packages.open-clip-torch
+- python313Packages.timm
+- python313Packages.effdet
+- python313Packages.open-clip-torch
+- python314Packages.xformers
+- python313Packages.xformers
+- python313Packages.unstructured-inference
+- python314Packages.unstructured-inference
+- unstructured-api
