@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.53.0 -> 0.56.0
-Date: Wed, 23 Sep 2026 15:26:44 +0000
-Message-ID: <565989.merged.1790177204@nixpkgs.nixlore.dev>
-In-Reply-To: <565989@nixpkgs.nixlore.dev>
-References: <565989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-nupkg/overrides: fix missing libc++ dependency in SkiaSharp
+Date: Wed, 23 Sep 2026 15:37:17 +0000
+Message-ID: <565874.r5293168213@nixpkgs.nixlore.dev>
+In-Reply-To: <565874@nixpkgs.nixlore.dev>
+References: <565874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565989
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565874#pullrequestreview-5293168213
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf0d3b6dc6bdeb77e822497b7d11e7c5c6aeb5f.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
