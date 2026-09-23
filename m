@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Tue, 22 Sep 2026 20:31:38 +0000
-Message-ID: <547171.r5283409801@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fokus: 2.3.3 -> 3.1.3
+Date: Wed, 23 Sep 2026 12:52:23 +0000
+Message-ID: <547091.rc4082611634@nixpkgs.nixlore.dev>
+In-Reply-To: <547091.rc3696443360@nixpkgs.nixlore.dev>
+References: <547091@nixpkgs.nixlore.dev> <547091.rc3696443360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#pullrequestreview-5283409801
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547091#discussion_r4082611634
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/fo/fokus/package.nix b/pkgs/by-name/fo/fokus/package.nix
+> @@ -8,22 +8,23 @@
+> [...]
+>      repo = "focus-plasmoid";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-S/0hAAt9zzj8pP5juFDvT0Z2B+GKpFnBsIVdJjSEakI=";
+> +    hash = "sha256-xaiXeAjTOdCMfdltUgjaLZ7V0JYjl9DQYgyVI2y8A2Y=";
+>    };
+>  
+>    dontWrapQtApps = true;
+> +  dontBuild = true;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Thank you for the hint. Fixed now.
