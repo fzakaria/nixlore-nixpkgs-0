@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloudPackages: update
-Date: Wed, 23 Sep 2026 13:01:01 +0000
-Message-ID: <565174.rc4082690001@nixpkgs.nixlore.dev>
-In-Reply-To: <565174.patch.aaebf65ae594@nixpkgs.nixlore.dev>
-References: <565174@nixpkgs.nixlore.dev> <565174.patch.aaebf65ae594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.6.0 -> 1.6.1
+Date: Wed, 23 Sep 2026 14:05:45 +0000
+Message-ID: <565160.c5796302451@nixpkgs.nixlore.dev>
+In-Reply-To: <565160@nixpkgs.nixlore.dev>
+References: <565160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565174#discussion_r4082690001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565160#issuecomment-5796302451
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
-> @@ -310,39 +310,39 @@
->      ]
->    },
->    "onlyoffice": {
-> -    "hash": "sha256-QaohaMbw7bncBqreb5W8XngzqqwqALnsGgT494xfr/E=",
-> -    "url": "https://github.com/ONLYOFFICE/onlyoffice-nextcloud/releases/download/v10.1.2/onlyoffice.tar.gz",
-> -    "version": "10.1.2",
-> +    "hash": "",
+## `nixpkgs-review` result
 
-Upsi 😅 #565798
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565160`
+Commit: `99b212d6c7fe7c484515a5579a1a7fb3652bb20b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bazarr
