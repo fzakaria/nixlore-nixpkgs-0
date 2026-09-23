@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.10.1 -> 8.10.2
-Date: Wed, 23 Sep 2026 10:45:57 +0000
-Message-ID: <566017.c5793440433@nixpkgs.nixlore.dev>
-In-Reply-To: <566017@nixpkgs.nixlore.dev>
-References: <566017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
+Date: Wed, 23 Sep 2026 10:50:36 +0000
+Message-ID: <565943.c5793510203@nixpkgs.nixlore.dev>
+In-Reply-To: <565943@nixpkgs.nixlore.dev>
+References: <565943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566017#issuecomment-5793440433
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5793510203
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs `8.8.3` for stable.
+Very well. Tested, migration work, weblate boot. (I still have some issue, but they were already present pre-migration, and are probably unrelated to packaging)
