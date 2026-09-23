@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 11.5.2 -> 11.5.3
-Date: Wed, 23 Sep 2026 12:53:50 +0000
-Message-ID: <566147.c5795204533@nixpkgs.nixlore.dev>
-In-Reply-To: <566147@nixpkgs.nixlore.dev>
-References: <566147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.5
+Date: Wed, 23 Sep 2026 12:57:16 +0000
+Message-ID: <566176.c5795251984@nixpkgs.nixlore.dev>
+In-Reply-To: <566176@nixpkgs.nixlore.dev>
+References: <566176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566147#issuecomment-5795204533
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566176#issuecomment-5795251984
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik wants to merge this PR.
+Closing: blocked on pnpm.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
+Upstream app/package.json pins packageManager: pnpm@12.3.4 since v3.8.4, so this bump should move to pnpm_12 (nixpkgs pnpm_12 is that exact version). It cannot: fetchPnpmDeps fixupPhase runs jq over every *.json in the pnpm store, and pnpm 12 materializes package-internal JSONC files (tsconfig.json, .vscode/launch.json) into the store on aarch64-darwin, so the pnpmDeps FOD fails there (verified in CI: pnpm_12 red on aarch64-darwin, green with pnpm_11; linux is unaffected either way). pnpmDeps is a single FOD shared by both platforms, so darwin red means no darwin client.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Not worth shipping a version bump pinned back to pnpm_11 just to work around a fetcher bug. Reopen once fetchPnpmDeps stops running jq over package-internal JSON, or pnpm 12 stops materializing those files.
