@@ -1,19 +1,15 @@
-From: "gregl83" <gregl83@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paq: add gregl83 as maintainer
-Date: Wed, 23 Sep 2026 23:54:07 +0000
-Message-ID: <566352.c5804901239@nixpkgs.nixlore.dev>
-In-Reply-To: <566352@nixpkgs.nixlore.dev>
-References: <566352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless-ngx: 3.1.3 -> 3.2.1
+Date: Wed, 23 Sep 2026 23:54:29 +0000
+Message-ID: <566339.c5804904569@nixpkgs.nixlore.dev>
+In-Reply-To: <566339@nixpkgs.nixlore.dev>
+References: <566339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566352#issuecomment-5804901239
-X-GitHub-Login: gregl83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566339#issuecomment-5804904569
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merci beaucoup @lafrenierejm!
-
-I have some plans for improvements coming in paq v2.0.0 and some other packages in development that can be listed in nixpkgs.
-
-Also, I've really been enjoying omarchy and hope to see that progress with nix!
+https://redirect.github.com/paperless-ngx/paperless-ngx/pull/13988 makes the pytest-django update necessary and hence we kinda need to update some other packages to avoid breakages. I do not really have a better idea.
