@@ -1,15 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: enrolling into the console doesn't work
-Date: Fri, 18 Sep 2026 07:58:47 +0000
-Message-ID: <446764.c5727035336@nixpkgs.nixlore.dev>
-In-Reply-To: <446764@nixpkgs.nixlore.dev>
-References: <446764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-ethereum 1.16.3 -> 1.16.4, add passthru.updateScript
+Date: Wed, 23 Sep 2026 06:30:12 +0000
+Message-ID: <446599.c5790184261@nixpkgs.nixlore.dev>
+In-Reply-To: <446599@nixpkgs.nixlore.dev>
+References: <446599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446764#issuecomment-5727035336
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446599#issuecomment-5790184261
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you guys tried my PR? https://github.com/NixOS/nixpkgs/pull/535319
+Actually, [1.17.6](https://github.com/ethereum/go-ethereum/releases/tag/v1.17.6) is already out.
