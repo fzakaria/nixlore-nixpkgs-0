@@ -1,15 +1,61 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] srtp: 2.8.0 -> 2.8.1 (#565458)
-Date: Wed, 23 Sep 2026 07:03:19 +0000
-Message-ID: <566094.patch.6d0a1ae720ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] multiple-outputs.sh: fix with structuredAttrs
+Date: Wed, 23 Sep 2026 07:03:20 +0000
+Message-ID: <566094.patch.009b2db5bb2a@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/6d0a1ae720adc82ffbd844ecdc1cd1f90086e13c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/009b2db5bb2a86efe729c805ce6ba455536b9bb7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6d0a1ae720adc82ffbd844ecdc1cd1f90086e13c is a merge and has no patch of its own.]
+The variable `propagatedBuildOutputs` was only allowed to be a string,
+so when `__structuredAttrs = true` was set, it was incorrectly detected,
+especially for empty arrays. Refactor the code to allow it to be either
+an array or string.
+
+Closes: #323126
+---
+ .../setup-hooks/multiple-outputs.sh              | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index cc3ab4816fa2..b744550ea350 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -192,23 +192,25 @@ _multioutPropagateDev() {
+         propagaterOutput="$outputFirst"
+     fi
+ 
+-    # Default value: propagate binaries, includes and libraries
+-    if [ -z "${propagatedBuildOutputs+1}" ]; then
++    local outputsToPropagate=()
++    if declare -p propagatedBuildOutputs &>/dev/null; then
++        concatTo outputsToPropagate propagatedBuildOutputs
++    else
+         local po_dirty="$outputBin $outputInclude $outputLib"
+         set +o pipefail
+-        propagatedBuildOutputs=`echo "$po_dirty" \
++        readarray -t outputsToPropagate < <(echo "$po_dirty" \
+             | tr -s ' ' '\n' | grep -v -F "$propagaterOutput" \
+-            | sort -u | tr '\n' ' ' `
++            | sort -u )
+         set -o pipefail
+     fi
+ 
+-    # The variable was explicitly set to empty or we resolved it so
+-    if [ -z "$propagatedBuildOutputs" ]; then
++    # Check whether we actually have any outputs to propagate
++    if [[ "${#outputsToPropagate[@]}" -eq 0 ]]; then
+         return
+     fi
+ 
+     mkdir -p "${!propagaterOutput}"/nix-support
+-    for output in $propagatedBuildOutputs; do
++    for output in "${outputsToPropagate[@]}"; do
+         echo -n " ${!output}" >> "${!propagaterOutput}"/nix-support/propagated-build-inputs
+     done
+ }
