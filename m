@@ -1,27 +1,29 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-rime: init at 0-unstable-2026-09-29
-Date: Wed, 23 Sep 2026 10:04:26 +0000
-Message-ID: <551728.c5792860724@nixpkgs.nixlore.dev>
-In-Reply-To: <551728@nixpkgs.nixlore.dev>
-References: <551728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] _7zz: make array-bounds non-fatal for gcc 16
+Date: Wed, 23 Sep 2026 11:36:59 +0000
+Message-ID: <551961.rc4081978663@nixpkgs.nixlore.dev>
+In-Reply-To: <551961.rc3769512630@nixpkgs.nixlore.dev>
+References: <551961@nixpkgs.nixlore.dev> <551961.rc3769512630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551728#issuecomment-5792860724
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551961#discussion_r4081978663
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
+> @@ -71,7 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    env.NIX_CFLAGS_COMPILE = toString (
+> -    lib.optionals stdenv.hostPlatform.isDarwin [
+> +    [
+> +      # GCC 16 fails due to what is ostensibly an out-of-bounds read, but it is
+> +      # introduced by GCC's own optimizations; building with -O0 or -fno-inline
+> +      # does not trigger a failure. Possibly related GCC bug:
+> +      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=122197
+> +      "-Wno-error=array-bounds"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Honestly, if this is how Fedora is patching it, and going through all the discourse, this does seem to be a compiler bug, I'm happy with us disabling this warning. Updating to 26.03 doesn't fix this, as a note.
 
-Command: `nixpkgs-review pr 551728`
-Commit: `be31f168208216a27c6dd6ed48eab1c8dec46cbc`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- oh-my-rime
+Edit: debian not fedora
