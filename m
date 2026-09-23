@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: 0.127 -> 0.128
-Date: Wed, 23 Sep 2026 17:02:28 +0000
-Message-ID: <560491.c5799155700@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 17:11:25 +0000
+Message-ID: <560491.c5799315174@nixpkgs.nixlore.dev>
 In-Reply-To: <560491@nixpkgs.nixlore.dev>
 References: <560491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5799155700
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5799315174
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 560491`
-Commit: [`628c59913149d2b6e22acfaa6c24c77892d94489`](https://github.com/NixOS/nixpkgs/commit/628c59913149d2b6e22acfaa6c24c77892d94489) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/628c59913149d2b6e22acfaa6c24c77892d94489..pull/560491/head))
-Merge: [`3ef6f127552e0e526ae127e08e1ecd355ed513e2`](https://github.com/NixOS/nixpkgs/commit/3ef6f127552e0e526ae127e08e1ecd355ed513e2)
-
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/34034122262/attempts/2
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- got
+Commit: `628c59913149d2b6e22acfaa6c24c77892d94489`
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- got
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
+  ✅ 1 package built:
 
 - got
