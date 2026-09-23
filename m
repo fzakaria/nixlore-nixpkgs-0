@@ -1,47 +1,80 @@
-From: "agustinmista" <agustinmista@users.noreply.github.com>
+From: "Agustin Mista" <agustin@mista.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtp-mount: init at 0.5.0
-Date: Wed, 23 Sep 2026 17:52:25 +0000
-Message-ID: <566277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtp-mount: init at 0.5.0
+Date: Wed, 23 Sep 2026 17:52:26 +0000
+Message-ID: <566277.patch.4be71bc08e07@nixpkgs.nixlore.dev>
+In-Reply-To: <566277@nixpkgs.nixlore.dev>
+References: <566277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566277/commits/4be71bc08e0798da73425ed341cbef8c40e7e3e2
 X-GitHub-Login: agustinmista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566277
-base-commit: ae1e34a67397054e0800ac0ff8cb2e5aab49f551
+ pkgs/by-name/mt/mtp-mount/package.nix | 55 +++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/mt/mtp-mount/package.nix
+
+diff --git a/pkgs/by-name/mt/mtp-mount/package.nix b/pkgs/by-name/mt/mtp-mount/package.nix
+new file mode 100644
+index 000000000000..1d99c9c12f56
+--- /dev/null
++++ b/pkgs/by-name/mt/mtp-mount/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  fuse3,
++  testers,
++  mtp-mount,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "mtp-mount";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "vdavid";
++    repo = "mtp-mount";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-RxLFqonT+j1B9yyb7cQuoeFqtDAv26rqf5MI3x/v2iM=";
++  };
++
++  cargoHash = "sha256-4aUbMWeCbWoLJaqtANUjts0hXoe1HR85M0I75niHmqQ=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ fuse3 ];
++
++  checkFlags = [
++    # test_unregistering_a_virtual_device_does_not_disconnect_an_open_one fails in the sandbox
++    "--skip=test_unregistering_a_virtual_device_does_not_disconnect_an_open_one"
++  ];
++
++  passthru = {
++    tests.version = testers.testVersion { package = mtp-mount; };
++    updateScript = nix-update-script { };
++  };
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Mount MTP devices as local filesystems via FUSE";
++    homepage = "https://github.com/vdavid/mtp-mount";
++    changelog = "https://github.com/vdavid/mtp-mount/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [
++      agustinmista
++    ];
++    mainProgram = "mtp-mount";
++    platforms = lib.platforms.linux;
++  };
++})
