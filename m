@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxide-rs: 0.16.0+2026032500.0.0 -> 0.17.0+2026060800.0.0
-Date: Wed, 23 Sep 2026 14:32:53 +0000
-Message-ID: <554475.merged.1790173973@nixpkgs.nixlore.dev>
-In-Reply-To: <554475@nixpkgs.nixlore.dev>
-References: <554475@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_7_2.nvidia_x11
+Date: Wed, 23 Sep 2026 18:09:00 +0000
+Message-ID: <554125.c5800275777@nixpkgs.nixlore.dev>
+In-Reply-To: <554125@nixpkgs.nixlore.dev>
+References: <554125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554475
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554125#issuecomment-5800275777
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 841eae8a43aa6cafebbcd030274c3e78ecab531d.
+> > > this issue exists for a month now, why no one makes the backport?
+> > 
+> > 
+> > I'm still new to NixOS and Nix so not me for sure, while I think you could check if there's a issue for updating Nvidia driver as a whole because it's why this issue exists when I used the manually select driver fix method. I later checked Nvidia's site to see if it was the same as the stable release, it was
+> 
+> nope, this is the main issue for this, and there are no other PRs/issues, this was more of a question to maintainers [@Kiskae](https://github.com/Kiskae) [@edwtjo](https://github.com/edwtjo) one of them replied with the fix (that should be backported), and have not made a PR for a month now... for some reason?
+
+The reason I'm personally unlikely to backport nvidia drivers unless there are CVEs is because the libraries and kernel driver are very intertwined. So if we backport the driver then a user that is on stable suddenly gets errors after doing a nixos upgrade.
+
+And since you always have the option of using an older linux kernel or manually overriding the driver itself I personally err on the side of keeping nixos-stable stable.
+
+
+Solving this issue will require a method to keep the nvidia libraries stable, even if the underlying nixos generation has swapped to a newer driver.
