@@ -1,49 +1,48 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "V3RM1N" <mail@v3rm1n.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stoat-desktop: 1.5.3 -> 1.5.4, fix darwin build
-Date: Wed, 23 Sep 2026 16:15:30 +0000
-Message-ID: <566249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stoat-desktop: 1.5.3 -> 1.5.4
+Date: Wed, 23 Sep 2026 16:15:31 +0000
+Message-ID: <566249.patch.b54ea29ee187@nixpkgs.nixlore.dev>
+In-Reply-To: <566249@nixpkgs.nixlore.dev>
+References: <566249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566249/commits/b54ea29ee187556d047ef8abe8f99c432daaedea
 X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Update package, tried a fix. Cannot verify it tho
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566249
-base-commit: bf14483d9056a8366ac9b837bd150c4d3a27d71f
+ pkgs/by-name/st/stoat-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stoat-desktop/package.nix b/pkgs/by-name/st/stoat-desktop/package.nix
+index 294eecdda758..50591d25f553 100644
+--- a/pkgs/by-name/st/stoat-desktop/package.nix
++++ b/pkgs/by-name/st/stoat-desktop/package.nix
+@@ -21,14 +21,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stoat-desktop";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "stoatchat";
+     repo = "for-desktop";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-UKMuMtBTfiA31K2i1buCFOtL9lf9xbv6BXVD5m4TARo=";
++    hash = "sha256-ouC+90Ulra+qbZbW4TeDS4IZraFULo+U/wKRYBwWR04=";
+   };
+ 
+   postPatch = ''
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     fetcherVersion = 4;
+     pnpm = pnpm_11;
+-    hash = "sha256-uiKTkXU0THzW46FiAfftqMWfrnFPCfgS/30ZuWmpHMI=";
++    hash = "sha256-ETP0S3H0MSzu7+5WvqnYGup2Nt4OJxQBMPUf7so92OU=";
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
