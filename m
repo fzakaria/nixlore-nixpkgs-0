@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengym: init at 1.4.5, nixos/opengym: init
-Date: Wed, 23 Sep 2026 19:11:36 +0000
-Message-ID: <566279.r5295490422@nixpkgs.nixlore.dev>
-In-Reply-To: <566279@nixpkgs.nixlore.dev>
-References: <566279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: fix process metrics
+Date: Wed, 23 Sep 2026 19:12:12 +0000
+Message-ID: <566289.merged.1790190732@nixpkgs.nixlore.dev>
+In-Reply-To: <566289@nixpkgs.nixlore.dev>
+References: <566289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#pullrequestreview-5295490422
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566289
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 76043f7b7a89abd1ec754f0689dfb66e0194086c.
