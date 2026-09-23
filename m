@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
-Date: Wed, 23 Sep 2026 06:57:40 +0000
-Message-ID: <565943.c5790473335@nixpkgs.nixlore.dev>
-In-Reply-To: <565943@nixpkgs.nixlore.dev>
-References: <565943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gagit: init at 4
+Date: Wed, 23 Sep 2026 07:27:01 +0000
+Message-ID: <565810.merged.1790148421@nixpkgs.nixlore.dev>
+In-Reply-To: <565810@nixpkgs.nixlore.dev>
+References: <565810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5790473335
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565810
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. I’ll just do the changes I alluded to in https://github.com/NixOS/nixpkgs/issues/565921 to remove override, cause that fix the test failure.
+Merged into master as a9f0c2e956909e1446f7d56c27a48846f4121d39.
