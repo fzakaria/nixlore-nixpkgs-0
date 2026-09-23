@@ -1,49 +1,54 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefly-iii-data-importer: 2.3.4 -> 2.3.5
-Date: Wed, 23 Sep 2026 09:47:36 +0000
-Message-ID: <566127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefly-iii-data-importer: 2.3.4 -> 2.3.5
+Date: Wed, 23 Sep 2026 09:47:37 +0000
+Message-ID: <566127.patch.5b3305f86557@nixpkgs.nixlore.dev>
+In-Reply-To: <566127@nixpkgs.nixlore.dev>
+References: <566127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566127/commits/5b3305f86557789ecb5b150d7a78289b0a846f65
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firefly-iii/data-importer/compare/v2.3.4...v2.3.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566127
-base-commit: 3e8990d05c25e98b289da95c1e800bb9cb1d3547
+ pkgs/by-name/fi/firefly-iii-data-importer/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+index 6b6bd3e8eaf4..2f1c22a85c2e 100644
+--- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
++++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+@@ -16,13 +16,14 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "firefly-iii-data-importer";
+-  version = "2.3.4";
++  version = "2.3.5";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "data-importer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-869oPalwVdc7Ge8zcG6OniTZ6zhLOknlvFQkEHzLg0M=";
++    hash = "sha256-lXPuVuYxIIoDM1gcfdRcCvwUmD3+uArgan3wY4q1cMw=";
+   };
+ 
+   buildInputs = [ php ];
+@@ -42,12 +43,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   composerStrictValidation = true;
+   strictDeps = true;
+ 
+-  vendorHash = "sha256-GEioAwqo9BHzoP4/uetqiQgv+O9Qzqyo/AcW9VP23n0=";
++  vendorHash = "sha256-X440UAEKEGQUeywMr4zE1bW1Sdx9DAECyvUXDjJeljs=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-FEEC89/7cEuKU4mY27Pm5nr5EkOoL7BWZRAOpCZK61I=";
++    hash = "sha256-45SItCuL1RO8kIZtYI/vt0wQyfQRBcb7nY5ECYEeybQ=";
+   };
+ 
+   composerRepository = php.mkComposerRepository {
