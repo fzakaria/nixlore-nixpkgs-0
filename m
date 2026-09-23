@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed-editor: 3.8.9 -> 3.9.0
-Date: Wed, 23 Sep 2026 12:57:30 +0000
-Message-ID: <565833.merged.1790168250@nixpkgs.nixlore.dev>
-In-Reply-To: <565833@nixpkgs.nixlore.dev>
-References: <565833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprtasking: init at 0-unstable-2026-09-20
+Date: Wed, 23 Sep 2026 12:58:19 +0000
+Message-ID: <565841.merged.1790168299@nixpkgs.nixlore.dev>
+In-Reply-To: <565841@nixpkgs.nixlore.dev>
+References: <565841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565833
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 955c49254cec4168cf35b7cbbfb4d9410728e285.
+Merged into master as 740ae9d3d3f2541dd6188b29d870d895d4a87267.
