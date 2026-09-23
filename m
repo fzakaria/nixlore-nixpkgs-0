@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sing-box: support immutable /etc
-Date: Tue, 22 Sep 2026 03:03:43 +0000
-Message-ID: <540786.rc4068136111@nixpkgs.nixlore.dev>
-In-Reply-To: <540786.patch.e2d5ca966a89@nixpkgs.nixlore.dev>
-References: <540786@nixpkgs.nixlore.dev> <540786.patch.e2d5ca966a89@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 06:26:11 +0000
+Message-ID: <540786.rc4079631348@nixpkgs.nixlore.dev>
+In-Reply-To: <540786.rc4068136111@nixpkgs.nixlore.dev>
+References: <540786@nixpkgs.nixlore.dev> <540786.rc4068136111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540786#discussion_r4068136111
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540786#discussion_r4079631348
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        ConfigurationDirectory = "sing-box";
 > +        ConfigurationDirectory = lib.mkIf (!immutableEtc) "sing-box";
 
-So with immutable /etc, the directory can't be created?
+Systemd would try to create this directory and blocked by immutable FS. See https://github.com/NixOS/nixpkgs/pull/506939#issuecomment-4849943231
