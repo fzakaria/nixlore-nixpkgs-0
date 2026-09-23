@@ -1,34 +1,27 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cudaPackages.cuda_compat: ignore `libcrypto` shared objects
-Date: Wed, 23 Sep 2026 19:02:29 +0000
-Message-ID: <566290.patch.4692c021a8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <566290@nixpkgs.nixlore.dev>
-References: <566290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opengym: init at 1.4.5, nixos/opengym: init
+Date: Wed, 23 Sep 2026 19:04:28 +0000
+Message-ID: <566279.rc4086206874@nixpkgs.nixlore.dev>
+In-Reply-To: <566279.patch.0724dfc69814@nixpkgs.nixlore.dev>
+References: <566279@nixpkgs.nixlore.dev> <566279.patch.0724dfc69814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566290/commits/4692c021a8a6602792d762f33a19a68923f6c74e
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#discussion_r4086206874
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They aren't really necessary for the functionality that we need
-`cuda_compat` for.
----
- pkgs/development/cuda-modules/packages/cuda_compat.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/opengym.nix b/nixos/modules/services/web-apps/opengym.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +        DynamicUser = true;
+> +        ProtectSystem = "strict";
+> +        ProtectHome = true;
+> +        PrivateTmp = true;
+> +      };
+> +    };
+> +
+> +    services.caddy = lib.mkIf cfg.caddyIntegration.enable {
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_compat.nix b/pkgs/development/cuda-modules/packages/cuda_compat.nix
-index bf17bdc25075..b46ea0e3fc0b 100644
---- a/pkgs/development/cuda-modules/packages/cuda_compat.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_compat.nix
-@@ -30,6 +30,9 @@ else
-       "libnvdla_runtime.so"
-       "libnvrm_gpu.so"
-       "libnvrm_mem.so"
-+      # Not necessary for the core function
-+      "libcrypto.so.1.1"
-+      "libcrypto.so.3"
-     ];
- 
-     meta = {
+Nice to provide caddy integration, would it be possible to add one for nginx as well ? (In my experience nginx is more common in nixpkgs)
