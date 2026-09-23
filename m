@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saunafs: 5.11.0 -> 5.12.0
-Date: Wed, 23 Sep 2026 22:00:15 +0000
-Message-ID: <566201.merged.1790200815@nixpkgs.nixlore.dev>
-In-Reply-To: <566201@nixpkgs.nixlore.dev>
-References: <566201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: modernize
+Date: Wed, 23 Sep 2026 22:01:00 +0000
+Message-ID: <566213.merged.1790200860@nixpkgs.nixlore.dev>
+In-Reply-To: <566213@nixpkgs.nixlore.dev>
+References: <566213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566201
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566213
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31541389de4109a8bf92ef160b5af8e2dae29e39.
+Merged into master as 3e34992b26aede4794fae5fb2b2e6452a487961b.
