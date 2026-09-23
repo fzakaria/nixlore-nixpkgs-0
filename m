@@ -1,43 +1,49 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonotic-{dedicated,sdl}-unwrapped: restric to linux platform
-Date: Wed, 23 Sep 2026 16:10:51 +0000
-Message-ID: <566246.c5798340998@nixpkgs.nixlore.dev>
-In-Reply-To: <566246@nixpkgs.nixlore.dev>
-References: <566246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stoat-desktop: 1.5.3 -> 1.5.4, fix darwin build
+Date: Wed, 23 Sep 2026 16:15:30 +0000
+Message-ID: <566249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566246#issuecomment-5798340998
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566249
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Update package, tried a fix. Cannot verify it tho
 
-Command: `nixpkgs-review pr 566246`
-Commit: [`623f73f8edeb2ea39674de688c9562bc4c8642d1`](https://github.com/NixOS/nixpkgs/commit/623f73f8edeb2ea39674de688c9562bc4c8642d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/623f73f8edeb2ea39674de688c9562bc4c8642d1..pull/566246/head))
-Merge: [`3355608a96c61bace90c70776920593f8fc89d1b`](https://github.com/NixOS/nixpkgs/commit/3355608a96c61bace90c70776920593f8fc89d1b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35886236413/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- xonotic-dedicated-unwrapped
-- xonotic-sdl-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/566249
+base-commit: bf14483d9056a8366ac9b837bd150c4d3a27d71f
