@@ -1,8 +1,8 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
-Date: Wed, 23 Sep 2026 20:25:53 +0000
-Message-ID: <511127.closed.1790195153@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 20:25:56 +0000
+Message-ID: <511127.reopened.1790195156@nixpkgs.nixlore.dev>
 In-Reply-To: <511127@nixpkgs.nixlore.dev>
 References: <511127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
