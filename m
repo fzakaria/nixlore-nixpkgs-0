@@ -1,44 +1,47 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 26.05] apache-airflow: 3.3.1 -> 3.3.2
-Date: Wed, 23 Sep 2026 07:36:23 +0000
-Message-ID: <566100.c5790933696@nixpkgs.nixlore.dev>
-In-Reply-To: <566100@nixpkgs.nixlore.dev>
-References: <566100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neo4j: bump to java 25 & add update script
+Date: Wed, 23 Sep 2026 07:45:01 +0000
+Message-ID: <566103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566100#issuecomment-5790933696
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566103
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 566100`
-Commit: [`9b758c5010541ab40d2dec99fd9382a491f7e526`](https://github.com/NixOS/nixpkgs/commit/9b758c5010541ab40d2dec99fd9382a491f7e526) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b758c5010541ab40d2dec99fd9382a491f7e526..pull/566100/head))
-Merge: [`605aff202c9c78ff0c2c0482693b876c6d423954`](https://github.com/NixOS/nixpkgs/commit/605aff202c9c78ff0c2c0482693b876c6d423954)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/35831852721/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apache-airflow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apache-airflow
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- apache-airflow
+GitHub: https://github.com/NixOS/nixpkgs/pull/566103
+base-commit: 494ce7fd23ff6a5dff39e1fb11e9b6f2ac74bf25
