@@ -1,52 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.155.1 -> 0.156.1
-Date: Wed, 23 Sep 2026 03:45:50 +0000
-Message-ID: <565991.c5788611740@nixpkgs.nixlore.dev>
-In-Reply-To: <565991@nixpkgs.nixlore.dev>
-References: <565991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.56.0 -> 0.57.0
+Date: Wed, 23 Sep 2026 03:47:28 +0000
+Message-ID: <566047.c5788628168@nixpkgs.nixlore.dev>
+In-Reply-To: <566047@nixpkgs.nixlore.dev>
+References: <566047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565991#issuecomment-5788611740
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566047#issuecomment-5788628168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@kachick wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 565991`
-Commit: [`987ea55519c68ad05be96c01582b17d883c663d1`](https://github.com/NixOS/nixpkgs/commit/987ea55519c68ad05be96c01582b17d883c663d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/987ea55519c68ad05be96c01582b17d883c663d1..pull/565991/head))
-Merge: [`8450653f090e2b42d9675f3c40307eb968b0a37b`](https://github.com/NixOS/nixpkgs/commit/8450653f090e2b42d9675f3c40307eb968b0a37b)
-
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/35812703157/attempts/1
-
----
-### `x86_64-linux`
-:x: 3 packages failed to build:
-
-- codex
-- codex-acp
-- t3code
-
----
-### `aarch64-linux`
-:x: 3 packages failed to build:
-
-- codex
-- codex-acp
-- t3code
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages failed to build:
-
-- codex
-- codex-acp
-- t3code
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
