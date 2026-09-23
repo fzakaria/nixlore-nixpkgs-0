@@ -1,37 +1,43 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixosTests.lomiri: Add newer settings for wallpaper
-Date: Wed, 23 Sep 2026 13:37:59 +0000
-Message-ID: <566204.patch.85b3b4d26304@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.lomiri.greeter: Set wallpaper, sleep abit before session screenshot
+Date: Wed, 23 Sep 2026 13:38:00 +0000
+Message-ID: <566204.patch.0a1ef970beb9@nixpkgs.nixlore.dev>
 In-Reply-To: <566204@nixpkgs.nixlore.dev>
 References: <566204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566204/commits/85b3b4d263045f617cb9b4d5181b1c40ef569012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566204/commits/0a1ef970beb96781fa406e880b38247e25e49edf
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work perfectly, but oh well...
+- Wallpaper helps a *little* bit with greeter OCR
+- icewm session screenshot might happen before the session has actually started displaying anything...
 ---
- nixos/tests/lomiri.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ nixos/tests/lomiri.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index f759f06928b6..43c869bb102c 100644
+index 43c869bb102c..d0a132936cfd 100644
 --- a/nixos/tests/lomiri.nix
 +++ b/nixos/tests/lomiri.nix
-@@ -80,6 +80,13 @@ let
+@@ -396,6 +396,10 @@ in
+           };
+           services.displayManager.defaultSession = lib.mkForce "none+icewm";
  
-   lomiriWallpaperDconfSettings = pkgs: {
-     settings = {
-+      "com/lomiri/shell" = {
-+        background-picture-uri = "file://${wallpaperFile pkgs}";
-+      };
-+      "com/lomiri/shell/greeter" = {
-+        background-picture-uri = "file://${wallpaperFile pkgs}";
-+      };
-+      # Fallback
-       "org/gnome/desktop/background" = {
-         picture-uri = "file://${wallpaperFile pkgs}";
-       };
++          programs.dconf.profiles.user.databases = [
++            (lomiriWallpaperDconfSettings pkgs)
++          ];
++
+           environment.variables = {
+             LOMIRI_RUNNING_IN_VM = "1";
+           };
+@@ -417,6 +421,7 @@ in
+               # Login
+               machine.send_chars("${password}\n")
+               machine.wait_for_x()
++              machine.sleep(datetime.timedelta(seconds=10))
+               machine.screenshot("session_launched")
+         '';
+     }
