@@ -1,19 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.53.0 -> 0.56.0
-Date: Wed, 23 Sep 2026 11:10:47 +0000
-Message-ID: <565989.r5290189722@nixpkgs.nixlore.dev>
-In-Reply-To: <565989@nixpkgs.nixlore.dev>
-References: <565989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jan: modernize, remove `cudatoolkit`
+Date: Wed, 23 Sep 2026 11:14:42 +0000
+Message-ID: <565737.merged.1790162082@nixpkgs.nixlore.dev>
+In-Reply-To: <565737@nixpkgs.nixlore.dev>
+References: <565737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565989#pullrequestreview-5290189722
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Merged into master as ef21e1b171aefebc442d57be9c479690552d53be.
