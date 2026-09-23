@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: remove inactive maintainer
-Date: Wed, 23 Sep 2026 14:24:18 +0000
-Message-ID: <555890.merged.1790173458@nixpkgs.nixlore.dev>
-In-Reply-To: <555890@nixpkgs.nixlore.dev>
-References: <555890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] girara: 2026.02.04 -> 2026.07.18
+Date: Wed, 23 Sep 2026 18:22:57 +0000
+Message-ID: <555841.c5800484689@nixpkgs.nixlore.dev>
+In-Reply-To: <555841@nixpkgs.nixlore.dev>
+References: <555841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555890
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555841#issuecomment-5800484689
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1cd6dad4518ce8196d293cd03bff92c5fb0b438.
+That meson option was removed because it was also removed upstream. `doCheck` was disabled because the submitter can't run tests.
