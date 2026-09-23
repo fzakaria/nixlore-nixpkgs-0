@@ -1,17 +1,30 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.2.8 -> 18.2.10
-Date: Wed, 23 Sep 2026 13:55:21 +0000
-Message-ID: <566072.c5796139106@nixpkgs.nixlore.dev>
-In-Reply-To: <566072@nixpkgs.nixlore.dev>
-References: <566072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sea-orm-cli: 2.0.2 -> 2.0.3
+Date: Wed, 23 Sep 2026 14:04:10 +0000
+Message-ID: <566081.c5796277402@nixpkgs.nixlore.dev>
+In-Reply-To: <566081@nixpkgs.nixlore.dev>
+References: <566081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566072#issuecomment-5796139106
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566081#issuecomment-5796277402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, will keep that in mind :)
+@ap-1 wants to merge this PR.
 
-_Btw, in some time I might try to get nixpkgs-review and passthrough update be a github action inside the nixpkgs repo directly, and I think you having to manually update is suboptimal, it should definitely be done in a more automatized manner and take less than a decade. not even mentioning that update failing doesn't trigger any mention to maintainers so they could fix quickly_
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ap-1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
