@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] [staging] onetbb: fix nullptr deref in hwloc probe (#565075)
-Date: Wed, 23 Sep 2026 07:02:41 +0000
-Message-ID: <566094.patch.fc5a4e2b58ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] file: add musl build to passthru.tests
+Date: Wed, 23 Sep 2026 07:02:42 +0000
+Message-ID: <566094.patch.780932049b42@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/fc5a4e2b58ef16c2cf248decf8e0540065da6a15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/780932049b42948653305433dd1edae27016a334
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fc5a4e2b58ef16c2cf248decf8e0540065da6a15 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/fi/file/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/file/package.nix b/pkgs/by-name/fi/file/package.nix
+index c2b339fbfbce..9e1f9ddb492b 100644
+--- a/pkgs/by-name/fi/file/package.nix
++++ b/pkgs/by-name/fi/file/package.nix
+@@ -8,6 +8,7 @@
+   libgnurx ? windows.libgnurx,
+   updateAutotoolsGnuConfigScriptsHook,
+   testers,
++  pkgsMusl ? { }, # default to empty set to avoid CI fails with allowVariants = false
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -57,7 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+     !lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform
+   ) "FILE_COMPILE=${lib.getExe buildPackages.file}";
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    musl = pkgsMusl.file or null;
++    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
+ 
+   __structuredAttrs = true;
+ 
