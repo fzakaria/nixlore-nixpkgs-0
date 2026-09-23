@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] vector: 0.55.0 -> 0.58.0
-Date: Wed, 23 Sep 2026 15:03:36 +0000
-Message-ID: <566207.c5797275407@nixpkgs.nixlore.dev>
-In-Reply-To: <566207@nixpkgs.nixlore.dev>
-References: <566207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] element-{web,desktop}: 1.12.26 -> 1.12.28
+Date: Wed, 23 Sep 2026 15:05:25 +0000
+Message-ID: <566230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566207#issuecomment-5797275407
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566230
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 died on my local VM. re-running on community builder.
+Bot-based backport to `release-26.05`, triggered by a label in #563892.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566230
+base-commit: 2cc89aa2dd6d2990d2232e95b9778938651ebe67
