@@ -1,15 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j: 2026.07.0 -> 2026.08.1
-Date: Tue, 22 Sep 2026 06:43:10 +0000
-Message-ID: <552747.merged.1790059390@nixpkgs.nixlore.dev>
-In-Reply-To: <552747@nixpkgs.nixlore.dev>
-References: <552747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
+Date: Wed, 23 Sep 2026 01:55:22 +0000
+Message-ID: <552696.c5787627037@nixpkgs.nixlore.dev>
+In-Reply-To: <552696@nixpkgs.nixlore.dev>
+References: <552696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#issuecomment-5787627037
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a3c05ae54bb7bd2eae33fcf9c41ab9478862460.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552696`
+Commit: `370ec8abde117e04ed1107421e7b763b5657f39f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dirsearch
+- python314Packages.dirsearch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dirsearch
+- python314Packages.dirsearch
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dirsearch
+- python314Packages.dirsearch
