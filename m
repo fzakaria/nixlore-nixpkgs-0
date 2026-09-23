@@ -1,34 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-09-23
-Date: Wed, 23 Sep 2026 07:02:11 +0000
-Message-ID: <566094@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] ulfius: fix build w/ glibc-2.44
+Date: Wed, 23 Sep 2026 07:02:12 +0000
+Message-ID: <566094.patch.bae8a721d98b@nixpkgs.nixlore.dev>
+In-Reply-To: <566094@nixpkgs.nixlore.dev>
+References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/bae8a721d98b1b4ede0f6c04cec505dcf6a691ac
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These upgrades stand out this time:
- - glibc: 2.42 -> 2.44
- - gcc: 15 -> 16
-
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/560469
-
-##### Important breakages
-_nothing so far :-)_
-
+Failing Hydra build: https://hydra.nixos.org/build/344467071
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566094
-base-commit: 53d7456928419067dfc75e34f8b74e83d56598c4
+ pkgs/by-name/ul/ulfius/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ul/ulfius/package.nix b/pkgs/by-name/ul/ulfius/package.nix
+index 21542df0d6ad..6db5cbc75f7d 100644
+--- a/pkgs/by-name/ul/ulfius/package.nix
++++ b/pkgs/by-name/ul/ulfius/package.nix
+@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+   ];
+ 
++  # Fix build w/ glibc-2.44
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
++
+   propagatedBuildInputs = [
+     libmicrohttpd
+     orcania
