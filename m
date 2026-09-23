@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: replace `cudatoolkit` with `cuda_nvcc`
-Date: Wed, 23 Sep 2026 05:06:43 +0000
-Message-ID: <566079.c5789402219@nixpkgs.nixlore.dev>
-In-Reply-To: <566079@nixpkgs.nixlore.dev>
-References: <566079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] various: modernize
+Date: Wed, 23 Sep 2026 05:07:19 +0000
+Message-ID: <566078.r5287123721@nixpkgs.nixlore.dev>
+In-Reply-To: <566078@nixpkgs.nixlore.dev>
+References: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566079#issuecomment-5789402219
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078#pullrequestreview-5287123721
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566079 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `846e61dadbd22ccb28e7140c9ee7638422bd1f2b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- digikam
+The PR's base branch is set to `master`, but this PR causes 24010 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
