@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] k6: modernize
-Date: Wed, 23 Sep 2026 05:01:02 +0000
-Message-ID: <566078.patch.c14a078acd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] protoc-gen-go: modernize
+Date: Wed, 23 Sep 2026 05:01:03 +0000
+Message-ID: <566078.patch.9ae37a5fc02e@nixpkgs.nixlore.dev>
 In-Reply-To: <566078@nixpkgs.nixlore.dev>
 References: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/c14a078acd95eb56b721aeab4277a298501c6541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/9ae37a5fc02eaa92067d83af6a67ed72ccc3d4d0
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/k6/k6/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/pr/protoc-gen-go/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/k6/k6/package.nix b/pkgs/by-name/k6/k6/package.nix
-index 7f946c23704c..5abddbc568f6 100644
---- a/pkgs/by-name/k6/k6/package.nix
-+++ b/pkgs/by-name/k6/k6/package.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/by-name/pr/protoc-gen-go/package.nix b/pkgs/by-name/pr/protoc-gen-go/package.nix
+index aad0e7694f23..9f4a0f7ef4cd 100644
+--- a/pkgs/by-name/pr/protoc-gen-go/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-go/package.nix
+@@ -2,6 +2,7 @@
+   lib,
    buildGoModule,
    fetchFromGitHub,
-   installShellFiles,
 +  versionCheckHook,
  }:
  
  buildGoModule (finalAttrs: {
-@@ -13,7 +14,7 @@ buildGoModule (finalAttrs: {
+@@ -11,7 +12,7 @@ buildGoModule (finalAttrs: {
    src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "k6";
+     owner = "protocolbuffers";
+     repo = "protobuf-go";
 -    rev = "v${finalAttrs.version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-aPys0ZuVujPui2MClZzN/Nr2rQMYKzvl+DyRBvataSM=";
+     hash = "sha256-1jaQXOwy5x2Yqzkkb5l/kbOhFVUgZ0N1yemDhgq32VE=";
    };
  
-@@ -23,10 +24,9 @@ buildGoModule (finalAttrs: {
+@@ -19,6 +20,9 @@ buildGoModule (finalAttrs: {
  
-   nativeBuildInputs = [ installShellFiles ];
+   subPackages = [ "cmd/protoc-gen-go" ];
  
 +  nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
--  installCheckPhase = ''
--    $out/bin/k6 version | grep ${finalAttrs.version} > /dev/null
--  '';
-+  versionCheckProgramArg = "version";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd k6 \
++  doInstallCheck = true;
++
+   meta = {
+     description = "Go support for Google's protocol buffers";
+     mainProgram = "protoc-gen-go";
