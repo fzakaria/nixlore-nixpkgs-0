@@ -1,21 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mkl-gnulibs: a variant of mkl linked against GNU OpenMP
-Date: Tue, 22 Sep 2026 09:46:59 +0000
-Message-ID: <539283.c5774395707@nixpkgs.nixlore.dev>
-In-Reply-To: <539283@nixpkgs.nixlore.dev>
-References: <539283@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 08:11:07 +0000
+Message-ID: <539283.rc4080332061@nixpkgs.nixlore.dev>
+In-Reply-To: <539283.rc4070178167@nixpkgs.nixlore.dev>
+References: <539283@nixpkgs.nixlore.dev> <539283.rc4070178167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539283#issuecomment-5774395707
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539283#discussion_r4080332061
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this does not work:
-```
-blas.override {
-    blasProvider = mkl-gnulibs;
-  }
-```
-As the `blas`/`lapack` derivations are built to expect regular `.so` files afaict
+> diff --git a/pkgs/by-name/mk/mkl-gnulibs/package.nix b/pkgs/by-name/mk/mkl-gnulibs/package.nix
+
+Fixed in the latest push.
