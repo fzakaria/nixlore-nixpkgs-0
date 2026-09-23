@@ -1,15 +1,42 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kavita: 0.9.0.2 -> 0.9.1.4
-Date: Tue, 22 Sep 2026 15:27:35 +0000
-Message-ID: <560423.merged.1790090855@nixpkgs.nixlore.dev>
-In-Reply-To: <560423@nixpkgs.nixlore.dev>
-References: <560423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.127 -> 0.128
+Date: Wed, 23 Sep 2026 17:02:28 +0000
+Message-ID: <560491.c5799155700@nixpkgs.nixlore.dev>
+In-Reply-To: <560491@nixpkgs.nixlore.dev>
+References: <560491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560423
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5799155700
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cf987b964b8998f2e14d972538e368b7ac17759.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 560491`
+Commit: [`628c59913149d2b6e22acfaa6c24c77892d94489`](https://github.com/NixOS/nixpkgs/commit/628c59913149d2b6e22acfaa6c24c77892d94489) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/628c59913149d2b6e22acfaa6c24c77892d94489..pull/560491/head))
+Merge: [`3ef6f127552e0e526ae127e08e1ecd355ed513e2`](https://github.com/NixOS/nixpkgs/commit/3ef6f127552e0e526ae127e08e1ecd355ed513e2)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/34034122262/attempts/2
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- got
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- got
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- got
