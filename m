@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zenpower: 0.5.0-unstable-2026-01-07 -> 0.5.0
-Date: Wed, 23 Sep 2026 12:55:24 +0000
-Message-ID: <563775.closed.1790168124@nixpkgs.nixlore.dev>
-In-Reply-To: <563775@nixpkgs.nixlore.dev>
-References: <563775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] comfyui: 0.35.0 -> 0.37.0, add updateScript to update all packages together
+Date: Wed, 23 Sep 2026 13:06:32 +0000
+Message-ID: <563618.r5291356544@nixpkgs.nixlore.dev>
+In-Reply-To: <563618@nixpkgs.nixlore.dev>
+References: <563618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563618#pullrequestreview-5291356544
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
