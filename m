@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.11.0 -> 3.11.1
-Date: Fri, 18 Sep 2026 08:45:46 +0000
-Message-ID: <550485.c5727540877@nixpkgs.nixlore.dev>
-In-Reply-To: <550485@nixpkgs.nixlore.dev>
-References: <550485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/smartd: harden, add nixos tests
+Date: Wed, 23 Sep 2026 18:29:55 +0000
+Message-ID: <550343.rc4085897106@nixpkgs.nixlore.dev>
+In-Reply-To: <550343.patch.3589e37706a0@nixpkgs.nixlore.dev>
+References: <550343@nixpkgs.nixlore.dev> <550343.patch.3589e37706a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550485#issuecomment-5727540877
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550343#discussion_r4085897106
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+> @@ -6,292 +6,366 @@
+> [...]
+> +        display = lib.mkOption {
+> +          default = ":${
+> +            toString (if config.services.xserver.display == null then 0 else config.services.xserver.display)
+> +          }";
+> +          defaultText = lib.literalExpression ''
+> +            ":''${toString (if config.services.xserver.displ(if config.services.xserver.display == null then 0 else config.services.xserver.display)}"
+> +          '';
+> +          description = "DISPLAY to send X11 notifications to.";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-550485-to-release-26.05 origin/release-26.05
-cd .worktree/backport-550485-to-release-26.05
-git switch --create backport-550485-to-release-26.05
-git cherry-pick -x defd937660b01c503f56b9b4e8243425a8bd3ce6
+```suggestion
+          type = lib.types.str;
+          description = "DISPLAY to send X11 notifications to.";
 ```
+
+I think the type was lost during refactoring.
