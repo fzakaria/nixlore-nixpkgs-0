@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] openexr: 3.4.15 -> 3.5.0
-Date: Wed, 23 Sep 2026 07:03:44 +0000
-Message-ID: <566094.patch.302fc0370ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] libpcap: 1.10.6 -> 1.10.7
+Date: Wed, 23 Sep 2026 07:03:45 +0000
+Message-ID: <566094.patch.9e15d22f16ef@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/302fc0370ddd6877990ba5639b0432637276a5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/9e15d22f16ef2e8c6db2a826517736cc11d8b2ed
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Taken from history of PR #560539
 ---
- pkgs/by-name/op/openexr/package.nix | 4 ++--
+ pkgs/by-name/li/libpcap/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openexr/package.nix b/pkgs/by-name/op/openexr/package.nix
-index 1b39a5c662ca..4b6c998e710f 100644
---- a/pkgs/by-name/op/openexr/package.nix
-+++ b/pkgs/by-name/op/openexr/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/li/libpcap/package.nix b/pkgs/by-name/li/libpcap/package.nix
+index 5abab91f1a89..cfd19f446756 100644
+--- a/pkgs/by-name/li/libpcap/package.nix
++++ b/pkgs/by-name/li/libpcap/package.nix
+@@ -28,13 +28,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "openexr";
--  version = "3.4.15";
-+  version = "3.5.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpcap";
+-  version = "1.10.6";
++  version = "1.10.7";
  
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     rev = "v${version}";
--    hash = "sha256-Z2o2ooDqAof5rnR5lX3RfWnklyD/c98HuwWF6uZA+78=";
-+    hash = "sha256-9gzGQPJIn3AaVp/4lNEcFWrxuersHimwrab6HjB7KfI=";
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "https://www.tcpdump.org/release/libpcap-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-hy3REzf+GrAq2dT+4EfJ2iRNaVxt3zTi67cz79Ttiqk=";
++    hash = "sha256-CzlKyQ28Cpg4/5dGjgXJyaPoc97CUUzVjbZdhZ0pbjE=";
    };
  
    outputs = [
