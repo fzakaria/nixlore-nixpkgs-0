@@ -1,27 +1,24 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.87.0 -> 0.87.1
-Date: Wed, 23 Sep 2026 00:22:38 +0000
-Message-ID: <566041.c5786778555@nixpkgs.nixlore.dev>
-In-Reply-To: <566041@nixpkgs.nixlore.dev>
-References: <566041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] prowlarr: 2.5.2.5491 -> 2.6.5.5623
+Date: Wed, 23 Sep 2026 00:23:48 +0000
+Message-ID: <566046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566041#issuecomment-5786778555
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #565142.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 566041`
-Commit: `fa3cf8b5173a38d235aa6a62ce39a5ae55e728a1`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pi-coding-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/566046
+base-commit: bd495b825e5c4365131f9b744cce923d42c06158
