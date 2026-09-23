@@ -1,17 +1,16 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/bot: label PRs for unmaintained packages
-Date: Wed, 23 Sep 2026 20:23:35 +0000
-Message-ID: <565394.c5802331116@nixpkgs.nixlore.dev>
-In-Reply-To: <565394@nixpkgs.nixlore.dev>
-References: <565394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
+Date: Wed, 23 Sep 2026 20:23:38 +0000
+Message-ID: <565236.c5802331853@nixpkgs.nixlore.dev>
+In-Reply-To: <565236@nixpkgs.nixlore.dev>
+References: <565236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565394#issuecomment-5802331116
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#issuecomment-5802331853
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The intent is to apply the label to any PR that doesn't have an existing maintainer, because nobody will otherwise be summoned to review those PRs.
-
-In hindsight, this has a lot of overlap with the existing `9.needs: reviewer` label. Do we really need both?
+There already some policy on this for ``overrideAttrs`` (not ``override``):
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overrideattrs-and-overridepythonattrs
