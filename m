@@ -1,25 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Contract for files containing secrets
-Date: Sat, 19 Sep 2026 07:43:44 +0000
-Message-ID: <495303.rc4052575682@nixpkgs.nixlore.dev>
-In-Reply-To: <495303.rc2879808692@nixpkgs.nixlore.dev>
-References: <495303@nixpkgs.nixlore.dev> <495303.rc2879808692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpmml-statsmodels: init at 1.3.13
+Date: Wed, 23 Sep 2026 09:11:12 +0000
+Message-ID: <495154.c5792140726@nixpkgs.nixlore.dev>
+In-Reply-To: <495154@nixpkgs.nixlore.dev>
+References: <495154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#discussion_r4052575682
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495154#issuecomment-5792140726
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-> @@ -366,6 +366,69 @@ let
->              done
->            '';
->      };
-> +
-> +  secretOptionType =
-> +    let
-> +      contractSecretsType = types.submodule {
-
-github does not allow me to mark this thread as resolved 😐
+The Maven dependencies kept drifting, and got some help from Claude Sonnet 5 to figure it out. Using a patch, those dependencies are now locked to specific versions, which should avoid further issues down the line.
