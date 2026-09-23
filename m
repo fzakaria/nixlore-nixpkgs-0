@@ -1,29 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] python3Packages.openai: 2.53.0 -> 3.14.1
-Date: Wed, 23 Sep 2026 12:42:35 +0000
-Message-ID: <564353.rc4082522341@nixpkgs.nixlore.dev>
-In-Reply-To: <564353.patch.66cfabc46d23@nixpkgs.nixlore.dev>
-References: <564353@nixpkgs.nixlore.dev> <564353.patch.66cfabc46d23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] papermc: 1.21-130 -> 26.3-11, migrate updateScript to api v3, update multiple versions
+Date: Wed, 23 Sep 2026 13:44:15 +0000
+Message-ID: <564295.c5795965880@nixpkgs.nixlore.dev>
+In-Reply-To: <564295@nixpkgs.nixlore.dev>
+References: <564295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353#discussion_r4082522341
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564295#issuecomment-5795965880
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpx2-pytest/default.nix b/pkgs/development/python-modules/httpx2-pytest/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "pytest_httpx2"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "`pytest-httpx` fork for httpx2.";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "pytest-httpx fork for httpx2";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564295`
+Commit: `a4bd82cc99663b9f71b6ca55f9227ea42c19e83d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- papermc (papermcServers.papermc, papermcServers.papermc-26_3)
+- papermcServers.papermc-1_18
+- papermcServers.papermc-1_18_1
+- papermcServers.papermc-1_18_2
+- papermcServers.papermc-1_19
+- papermcServers.papermc-1_19_1
+- papermcServers.papermc-1_19_2
+- papermcServers.papermc-1_19_3
+- papermcServers.papermc-1_19_4
+- papermcServers.papermc-1_20
+- papermcServers.papermc-1_20_1
+- papermcServers.papermc-1_20_2
+- papermcServers.papermc-1_20_4
+- papermcServers.papermc-1_20_5
+- papermcServers.papermc-1_20_6
+- papermcServers.papermc-1_21
+- papermcServers.papermc-1_21_1
+- papermcServers.papermc-1_21_10
+- papermcServers.papermc-1_21_11
+- papermcServers.papermc-1_21_3
+- papermcServers.papermc-1_21_4
+- papermcServers.papermc-1_21_5
+- papermcServers.papermc-1_21_6
+- papermcServers.papermc-1_21_7
+- papermcServers.papermc-1_21_8
+- papermcServers.papermc-1_21_9
+- papermcServers.papermc-26_1_1
+- papermcServers.papermc-26_1_2
+- papermcServers.papermc-26_2
