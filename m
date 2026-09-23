@@ -1,17 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzip: 1.14 -> 1.15
-Date: Tue, 22 Sep 2026 23:58:12 +0000
-Message-ID: <565552.r5285325768@nixpkgs.nixlore.dev>
-In-Reply-To: <565552@nixpkgs.nixlore.dev>
-References: <565552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: label PRs for unmaintained packages
+Date: Wed, 23 Sep 2026 00:32:24 +0000
+Message-ID: <565394.rc4077944427@nixpkgs.nixlore.dev>
+In-Reply-To: <565394.rc4077696118@nixpkgs.nixlore.dev>
+References: <565394@nixpkgs.nixlore.dev> <565394.rc4077696118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565552#pullrequestreview-5285325768
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565394#discussion_r4077944427
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -483,6 +483,18 @@ export default async ({ github, context, core, dry }) => {
+> [...]
+> +            await readFile(`${pull_number}/maintainers.json`, 'utf-8'),
+> +          ),
+> +        ).map((id) => parseInt(id))
+> +
+> +        prLabels['7.unmaintained'] =
+> +          user_maintainers.length === 0 &&
+> +          team_maintainers.length === 0 &&
+> +          owners.length === 0
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+*Sweet mercy.* Thank you for catching that.
