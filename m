@@ -1,30 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.labelbox: 7.9.0 -> 7.12.0, python3Packages.lbox-clients: init at 1.1.2
-Date: Wed, 23 Sep 2026 17:08:29 +0000
-Message-ID: <566172.c5799265440@nixpkgs.nixlore.dev>
-In-Reply-To: <566172@nixpkgs.nixlore.dev>
-References: <566172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ttl: 0.22.0 -> 0.23.0
+Date: Wed, 23 Sep 2026 17:09:03 +0000
+Message-ID: <566266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566172#issuecomment-5799265440
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #566071.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 566172`
-Commit: `9465d98f91717aa2413cb5f9951f69cb635ca9e8`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.labelbox
-- python313Packages.lbox-clients
-- python314Packages.labelbox
-- python314Packages.lbox-clients
+GitHub: https://github.com/NixOS/nixpkgs/pull/566266
+base-commit: b7450971e9697b27f9ff02f1484fa324fa1dd357
