@@ -1,27 +1,27 @@
 From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starlette-exporter: init at 0.23.0
-Date: Wed, 23 Sep 2026 20:12:04 +0000
-Message-ID: <558051.rc4086838456@nixpkgs.nixlore.dev>
-In-Reply-To: <558051.rc4066165631@nixpkgs.nixlore.dev>
-References: <558051@nixpkgs.nixlore.dev> <558051.rc4066165631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ariadne-codegen: init at 0.19.0
+Date: Wed, 23 Sep 2026 20:25:45 +0000
+Message-ID: <558052.rc4086957848@nixpkgs.nixlore.dev>
+In-Reply-To: <558052.rc4066168182@nixpkgs.nixlore.dev>
+References: <558052@nixpkgs.nixlore.dev> <558052.rc4066168182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558051#discussion_r4086838456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558052#discussion_r4086957848
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/starlette-exporter/default.nix b/pkgs/development/python-modules/starlette-exporter/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/ariadne-codegen/default.nix b/pkgs/development/python-modules/ariadne-codegen/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  setuptools,
-> +  prometheus-client,
-> +  starlette,
+> +  httpx,
+> +  pydantic,
+> +  ruff,
 > +}:
 > +buildPythonPackage (finalAttrs: {
-> +  pname = "starlette-exporter";
-> +  version = "0.23.0";
+> +  pname = "ariadne-codegen";
+> +  version = "0.19.0";
 > +  pyproject = true;
 
 Should be fixed now :)
