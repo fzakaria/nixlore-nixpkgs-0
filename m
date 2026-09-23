@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komari-agent: 1.2.60 -> 1.5.11
-Date: Wed, 23 Sep 2026 12:04:11 +0000
-Message-ID: <566164.patch.b030b884ceaa@nixpkgs.nixlore.dev>
-In-Reply-To: <566164@nixpkgs.nixlore.dev>
-References: <566164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgop: 1.6.0 -> 1.6.2
+Date: Wed, 23 Sep 2026 12:06:19 +0000
+Message-ID: <566085.c5794490330@nixpkgs.nixlore.dev>
+In-Reply-To: <566085@nixpkgs.nixlore.dev>
+References: <566085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566164/commits/b030b884ceaafa7511e00d31e07665438284722f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566085#issuecomment-5794490330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komari-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@LuckShiba wants to merge this PR.
 
-diff --git a/pkgs/by-name/ko/komari-agent/package.nix b/pkgs/by-name/ko/komari-agent/package.nix
-index fbb2ac54aca0..c96cea2574fa 100644
---- a/pkgs/by-name/ko/komari-agent/package.nix
-+++ b/pkgs/by-name/ko/komari-agent/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "komari-agent";
--  version = "1.2.60";
-+  version = "1.5.11";
- 
-   src = fetchFromGitHub {
-     owner = "komari-monitor";
-     repo = "komari-agent";
-     tag = finalAttrs.version;
--    hash = "sha256-SsM/RbwdWmKty+6ueL4J9auKcPkRMNX59Imko3oPOiQ=";
-+    hash = "sha256-1jemWrMcdJ4RIhcRyxmFahLQZ34Q1QSQLgO6BoHhOGw=";
-   };
- 
-   vendorHash = "sha256-teKx9u7M2ZQdd7G3xSCqhwjcHRzBzKeBViSl62TRg+g=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LuckShiba is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: LuckShiba is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
