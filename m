@@ -1,30 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey_140: 140.14.0 -> 140.16.0
-Date: Wed, 23 Sep 2026 13:01:08 +0000
-Message-ID: <566184.patch.ed94c5931e53@nixpkgs.nixlore.dev>
-In-Reply-To: <566184@nixpkgs.nixlore.dev>
-References: <566184@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?An_unauthenticated_attacker_can_make_`get=5Fpage=5Ftemplate()`_?= =?utf-8?q?page-template_resolution_include_a_=E2=80=A6?=
+Date: Wed, 23 Sep 2026 13:01:26 +0000
+Message-ID: <566185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566184/commits/ed94c5931e53f5f3c5fabeecd1acf7080c318ce2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566185
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec69a118093bfd403f7356c14768f26903980104)
----
- pkgs/development/interpreters/spidermonkey/140.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2716)
 
-diff --git a/pkgs/development/interpreters/spidermonkey/140.nix b/pkgs/development/interpreters/spidermonkey/140.nix
-index a3dc894dc5c7..4819459624db 100644
---- a/pkgs/development/interpreters/spidermonkey/140.nix
-+++ b/pkgs/development/interpreters/spidermonkey/140.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "140.14.0";
--  hash = "sha512-BgnMqb+uy/9WzfE0WFNL2M+kPxOQVoZ9O2OUp2coFZnuYA+DFlrSVWXO1ZtVJZKqhEMTV0WMzs++W/EE3KUBxw==";
-+  version = "140.16.0";
-+  hash = "sha512-+r9bSBWUqahgtq43nS7om6KRuAfJQzTuFbrR/oYu20fCLokNiS4z1qbsV/zkqxKqnJxvpKUBuIHsxiEawEvZoA==";
- }
+## [CVE-2026-87902](https://nvd.nist.gov/vuln/detail/CVE-2026-87902)
+
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**An unauthenticated attacker can make `get_page_template()` page-template resolution include a …**
+An unauthenticated attacker can make `get_page_template()` page-template resolution include a chosen readable local `.php` file outside the active theme directories. If relevant pre-conditions for both the server and the active theme are met, this can lead to RCE.
+
+### References
+
+- https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-7hp8-65ch-5whp
+
+### Affected packages
+
+- `wordpress` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress+in%3Atitle+-%3E+in%3Atitle))
+- `wordpress_6_7` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress_6_7+in%3Atitle+-%3E+in%3Atitle))
+- `wordpress_6_8` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress_6_8+in%3Atitle+-%3E+in%3Atitle))
+- `wordpress_6_9` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress_6_9+in%3Atitle+-%3E+in%3Atitle))
+- `wordpress_7_0` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress_7_0+in%3Atitle+-%3E+in%3Atitle))
+- `wordpress_7_1` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpress_7_1+in%3Atitle+-%3E+in%3Atitle))
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/566185
