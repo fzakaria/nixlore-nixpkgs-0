@@ -1,45 +1,19 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: don't block multi-user.target on autoconnect
-Date: Wed, 23 Sep 2026 11:25:53 +0000
-Message-ID: <566155.patch.72c5bfd80ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <566155@nixpkgs.nixlore.dev>
-References: <566155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastspec: 0.2.3 -> 0.2.5
+Date: Wed, 23 Sep 2026 11:26:29 +0000
+Message-ID: <566150.r5290338156@nixpkgs.nixlore.dev>
+In-Reply-To: <566150@nixpkgs.nixlore.dev>
+References: <566150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566155/commits/72c5bfd80ef45f7a6596bb677cd884785a5fabb2
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566150#pullrequestreview-5290338156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tailscaled-autoconnect only becomes ready once connected, so being
-wanted by multi-user.target stalls offline boots until it times out.
-Pull it and tailscaled-set in from tailscaled.service instead.
+Approved.
 
-Assisted-by: Claude:claude-opus-5-5
----
- nixos/modules/services/networking/tailscale.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index 0d3e5ae78429..86f7dbe62e99 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -183,7 +183,7 @@ in
-     systemd.services.tailscaled-autoconnect = mkIf (cfg.authKeyFile != null) {
-       after = [ "tailscaled.service" ];
-       wants = [ "tailscaled.service" ];
--      wantedBy = [ "multi-user.target" ];
-+      wantedBy = [ "tailscaled.service" ];
-       serviceConfig = {
-         Type = "notify";
-       };
-@@ -240,7 +240,7 @@ in
-         "tailscaled-autoconnect.service"
-       ];
-       wants = [ "tailscaled.service" ];
--      wantedBy = [ "multi-user.target" ];
-+      wantedBy = [ "tailscaled.service" ];
-       serviceConfig = {
-         Type = "oneshot";
-       };
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
