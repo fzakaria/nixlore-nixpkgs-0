@@ -1,29 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] Unbound: 1.26.0 -> 1.26.1
-Date: Wed, 23 Sep 2026 19:28:21 +0000
-Message-ID: <565869.c5801468231@nixpkgs.nixlore.dev>
-In-Reply-To: <565869@nixpkgs.nixlore.dev>
-References: <565869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: 4.4.4 -> 4.4.5
+Date: Wed, 23 Sep 2026 19:29:55 +0000
+Message-ID: <565812.r5295760366@nixpkgs.nixlore.dev>
+In-Reply-To: <565812@nixpkgs.nixlore.dev>
+References: <565812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565869#issuecomment-5801468231
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565812#pullrequestreview-5295760366
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565869 --package unbound.tests`
-Commit: `8ec0ae1d40066d21d3023e967bff4c7ae87f6ea1`
-
----
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- unbound.tests.gnutls
-- unbound.tests.nixos-test-exporter
-- unbound.tests.nixos-test
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
