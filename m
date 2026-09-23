@@ -1,19 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 156.0-1 -> 156.0.1-1
-Date: Wed, 23 Sep 2026 19:14:49 +0000
-Message-ID: <565910.r5295601848@nixpkgs.nixlore.dev>
-In-Reply-To: <565910@nixpkgs.nixlore.dev>
-References: <565910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] Unbound: 1.26.0 -> 1.26.1
+Date: Wed, 23 Sep 2026 19:28:21 +0000
+Message-ID: <565869.c5801468231@nixpkgs.nixlore.dev>
+In-Reply-To: <565869@nixpkgs.nixlore.dev>
+References: <565869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565910#pullrequestreview-5295601848
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565869#issuecomment-5801468231
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Command: `nixpkgs-review pr 565869 --package unbound.tests`
+Commit: `8ec0ae1d40066d21d3023e967bff4c7ae87f6ea1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- unbound.tests.gnutls
+- unbound.tests.nixos-test-exporter
+- unbound.tests.nixos-test
