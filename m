@@ -1,56 +1,35 @@
-From: "aHilsberg" <aHilsberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `runNixOSTest`: `QMPAPIError` parses QMP error responses incorrectly
-Date: Wed, 23 Sep 2026 16:51:50 +0000
-Message-ID: <566262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.21 -> 1.4.26
+Date: Wed, 23 Sep 2026 16:52:03 +0000
+Message-ID: <566261.c5798974972@nixpkgs.nixlore.dev>
+In-Reply-To: <566261@nixpkgs.nixlore.dev>
+References: <566261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566262
-X-GitHub-Login: aHilsberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566261#issuecomment-5798974972
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# `runNixOSTest`
+@shymega wants to merge this PR.
 
-## `QMPAPIError` parses QMP error responses incorrectly
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages on the release-26.05 branch.
 
-`QMPAPIError.__init__` currently checks that `"error"` is present in the QMP response, but then reads `"class"` and `"desc"` from the top-level object:
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-```python
-assert "error" in message, "Not an error message!"
-self.class_name = message["class"]
-self.description = message["desc"]
-self.transaction_id = message.get("id")
-```
-
-Current implementation: [nixpkgs `qmp.py` on GitHub](https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/test-driver/src/test_driver/machine/qmp.py#L14-L25)
-
-According to the QEMU Machine Protocol specification ([[QEMU Machine Protocol Specification — Error responses](https://qemu.readthedocs.io/en/master/interop/qmp-spec.html#error)](https://qemu.readthedocs.io/en/master/interop/qmp-spec.html#error)), an error response has the form:
-
-```json
-{
-  "error": {
-    "class": "GenericError",
-    "desc": "..."
-  },
-  "id": 1
-}
-```
-
-In other words, `class` and `desc` are members of `message["error"]`, while `id` belongs to the outer response object. The specification also notes that `id` may be absent for errors occurring before QEMU can read it.
-
----
-
-A valid QMP error response can therefore currently result in `RuntimeError("Malformed QMP API error response")`.
-
-The implementation should extract the error information from the nested object, for example:
-
-```python
-error = message["error"]
-self.class_name = error["class"]
-self.description = error["desc"]
-self.transaction_id = message.get("id")
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/566262
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
