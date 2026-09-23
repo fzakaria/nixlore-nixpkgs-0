@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uzdoom: 5.0.1 -> 5.0.2
-Date: Wed, 23 Sep 2026 12:27:45 +0000
-Message-ID: <566122.c5794796169@nixpkgs.nixlore.dev>
-In-Reply-To: <566122@nixpkgs.nixlore.dev>
-References: <566122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udpt: fix license
+Date: Wed, 23 Sep 2026 12:28:15 +0000
+Message-ID: <566174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566122#issuecomment-5794796169
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566174
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixed an incorrect license. Package repo at nixpkgs version: https://github.com/naim94a/udpt/tree/v3.1.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+P.S. If anyone wants to help fix licenses - https://github.com/NixOS/nixpkgs/issues/564638
 
-Command: `nixpkgs-review pr 566122`
-Commit: [`eb11c751f019cd97cd3c7f954e25cd444e798794`](https://github.com/NixOS/nixpkgs/commit/eb11c751f019cd97cd3c7f954e25cd444e798794) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb11c751f019cd97cd3c7f954e25cd444e798794..pull/566122/head))
-Merge: [`1ee31420b1cb1aadc264b389c2b824f1629e414c`](https://github.com/NixOS/nixpkgs/commit/1ee31420b1cb1aadc264b389c2b824f1629e414c)
+## Things done
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/35858940394/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- uzdoom
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- uzdoom
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- uzdoom
+GitHub: https://github.com/NixOS/nixpkgs/pull/566174
+base-commit: bca6358cc2efe4a9524d514926057539533e1c52
