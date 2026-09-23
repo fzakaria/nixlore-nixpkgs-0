@@ -1,12 +1,12 @@
 From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream-plugins: Use `finalAttrs` pattern, fix `meta.changelog`
-Date: Wed, 23 Sep 2026 14:22:12 +0000
-Message-ID: <510073.c5796575278@nixpkgs.nixlore.dev>
-In-Reply-To: <510073@nixpkgs.nixlore.dev>
-References: <510073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildstream-plugins-community: init at 2.3.3
+Date: Wed, 23 Sep 2026 14:22:14 +0000
+Message-ID: <510072.c5796575997@nixpkgs.nixlore.dev>
+In-Reply-To: <510072@nixpkgs.nixlore.dev>
+References: <510072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073#issuecomment-5796575278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072#issuecomment-5796575997
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
