@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iminuit: 2.32.0 -> 2.33.0
-Date: Wed, 23 Sep 2026 22:35:00 +0000
-Message-ID: <565979.r5297574102@nixpkgs.nixlore.dev>
-In-Reply-To: <565979@nixpkgs.nixlore.dev>
-References: <565979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-opensonic: 10.3.0 -> 10.4.1
+Date: Wed, 23 Sep 2026 22:36:21 +0000
+Message-ID: <565994.r5297584021@nixpkgs.nixlore.dev>
+In-Reply-To: <565994@nixpkgs.nixlore.dev>
+References: <565994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565979#pullrequestreview-5297574102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565994#pullrequestreview-5297584021
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-license = "MIT AND LGPL-2.1-or-later"
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
