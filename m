@@ -1,44 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsight_systems: update boost dependency
-Date: Wed, 23 Sep 2026 11:57:51 +0000
-Message-ID: <566109.c5794374916@nixpkgs.nixlore.dev>
-In-Reply-To: <566109@nixpkgs.nixlore.dev>
-References: <566109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obliteratus: mark as broken on aarch64-{linux,darwin}
+Date: Wed, 23 Sep 2026 11:58:55 +0000
+Message-ID: <566163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566109#issuecomment-5794374916
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566163
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Marking as broken as per https://github.com/NixOS/nixpkgs/pull/566034#issuecomment-5794032892
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 566109 --package cudaPackages_13_3.nsight_systems --package cudaPackages_13_4.nsight_systems`
-Commit: `326d207d13444f81624999fb6cb2662b9ccd1feb`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- cudaPackages_13_4.nsight_systems
-- cudaPackages_13_3.nsight_systems
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- cudaPackages_13_3.nsight_systems
-- cudaPackages_13_4.nsight_systems
-
----
-### `aarch64-darwin`
-
-  ⏩ 2 packages marked as broken and skipped:
-
-- cudaPackages_13_3.nsight_systems
-- cudaPackages_13_4.nsight_systems
+GitHub: https://github.com/NixOS/nixpkgs/pull/566163
+base-commit: c69a353227c63e1ca914d4a182842bed039cf92f
