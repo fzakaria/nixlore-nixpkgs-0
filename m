@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] awscli2: modernize
-Date: Wed, 23 Sep 2026 05:01:11 +0000
-Message-ID: <566078.patch.227218c5873d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] opentofu: modernize
+Date: Wed, 23 Sep 2026 05:01:12 +0000
+Message-ID: <566078.patch.d62659748bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <566078@nixpkgs.nixlore.dev>
 References: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/227218c5873db1247052bd9936186c0e72011345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078/commits/d62659748bd33a3ea79a9064fcaf7f907f12d0c5
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/aw/awscli2/package.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/by-name/op/opentofu/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index 19818ff527ed..64bc0e4ca03e 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -8,8 +8,7 @@
-   fetchpatch,
-   installShellFiles,
-   nix-update-script,
--  testers,
--  awscli2,
-+  versionCheckHook,
-   addBinToPathHook,
-   writableTmpDirAsHomeHook,
-   cacert,
-@@ -53,7 +52,7 @@ let
-   };
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index 8547b933ecaf..30cbe25715ed 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -14,14 +14,14 @@
+ }:
  
- in
--py.pkgs.buildPythonApplication rec {
-+py.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "awscli2";
-   version = "2.36.31"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
-@@ -61,7 +60,7 @@ py.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-OTLezXSBAlgyrd7O8MGWsylBSOYxb01ljINbpLhLWDE=";
-   };
+ let
+-  package = buildGoModule rec {
++  package = buildGoModule (finalAttrs: {
+     pname = "opentofu";
+     version = "1.13.5";
  
-@@ -193,17 +192,15 @@ py.pkgs.buildPythonApplication rec {
-         "^(2\\.(.*))"
-       ];
+     src = fetchFromGitHub {
+       owner = "opentofu";
+       repo = "opentofu";
+-      tag = "v${version}";
++      tag = "v${finalAttrs.version}";
+       hash = "sha256-OKcBYDmioqebxmU8rL8oFC0MyHOivDyc4FU2wI8uRAI=";
      };
--    tests.version = testers.testVersion {
--      package = awscli2;
--      command = "aws --version";
--      inherit version;
--    };
-   };
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Unified tool to manage your AWS services";
-     homepage = "https://aws.amazon.com/cli/";
--    changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       davegallant
-@@ -212,4 +209,4 @@ py.pkgs.buildPythonApplication rec {
-     ];
-     mainProgram = "aws";
-   };
--}
-+})
+@@ -67,7 +67,7 @@ let
+     meta = {
+       description = "Tool for building, changing, and versioning infrastructure";
+       homepage = "https://opentofu.org/";
+-      changelog = "https://github.com/opentofu/opentofu/blob/v${version}/CHANGELOG.md";
++      changelog = "https://github.com/opentofu/opentofu/blob/v${finalAttrs.version}/CHANGELOG.md";
+       license = lib.licenses.mpl20;
+       maintainers = with lib.maintainers; [
+         nickcao
+@@ -75,7 +75,7 @@ let
+       ];
+       mainProgram = "tofu";
+     };
+-  };
++  });
+ 
+   opentofu_plugins_test =
+     let
