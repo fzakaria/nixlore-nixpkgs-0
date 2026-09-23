@@ -1,54 +1,65 @@
-From: "lennart" <lennart@cope.cool>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 2.14.0 -> 2.16.0
-Date: Wed, 23 Sep 2026 18:05:51 +0000
-Message-ID: <566281.patch.b314ad46d022@nixpkgs.nixlore.dev>
-In-Reply-To: <566281@nixpkgs.nixlore.dev>
-References: <566281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
+Date: Wed, 23 Sep 2026 18:14:31 +0000
+Message-ID: <566282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566281/commits/b314ad46d0222b91ad9dd33a326b5eba394e03f9
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pocket-id/pocket-id/releases/tag/v2.16.0
----
- pkgs/by-name/po/pocket-id/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Fixes and improvements to make parsedmarc work again:
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index b2cddcac801f..f17d5d5f214a 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -14,18 +14,18 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "pocket-id";
--  version = "2.14.0";
-+  version = "2.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4BtVTfjXu/V9l4L2ucabpQXjrTBEB4cTrO4tb/oE3YU=";
-+    hash = "sha256-4dTXzw54mxOWG3hz+1wRJTpwbLWmHmKzxgFwT3yEOn0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-SrpUgyruwbIJZ1HB6sqidbGAwzBOqKcJzR+cH9E0siw=";
-+  vendorHash = "sha256-koGfs+XwwMZbikN0aY8jprBWcK97SVFlmlOafNFg/CI=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
-@@ -70,7 +70,7 @@ buildGo127Module (finalAttrs: {
-       inherit (finalAttrs) pname version src;
-       pnpm = pnpm_10;
-       fetcherVersion = 4;
--      hash = "sha256-KswQQVz2Xw/dG21134SObM3mQAKP2IHc+UM/BX/dvrI=";
-+      hash = "sha256-MADbUI/SJSHZ9pAeeW6cOtmRP7+cTG0ol4zJTjA37mQ=";
-     };
- 
-     env.BUILD_OUTPUT_PATH = "dist";
+## Switch to OpenSearch as the provisioned search engine
+I started this work in #285840 at which time Elasticsearch was proprietary. Elasticsearch has since been relicensed under the AGPL license, but seems to have lost momentum and interest: the elastic stack is still at version 7.x in nixpkgs, for example.
+
+Supercedes #285840.
+
+## Fix compatibility with the updated Dovecot module
+#500271 broke the local mail provisioning. Unbreak by updating the settings and upgrading to Dovecot 2.4+.
+
+Supercedes #510546.
+
+## Package updates
+
+Update `parsedmarc` and the related packages `imapclient` and `mail-parser`.
+
+Supercedes #565001.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566282
+base-commit: 058fa5da918d5de5800c6beeb8248bc8789894fc
