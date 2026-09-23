@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: obliteratus
-Date: Wed, 23 Sep 2026 11:38:05 +0000
-Message-ID: <565954.closed.1790163485@nixpkgs.nixlore.dev>
-In-Reply-To: <565954@nixpkgs.nixlore.dev>
-References: <565954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.315.0 -> 0.315.2
+Date: Wed, 23 Sep 2026 11:43:08 +0000
+Message-ID: <565672.merged.1790163788@nixpkgs.nixlore.dev>
+In-Reply-To: <565672@nixpkgs.nixlore.dev>
+References: <565672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565954
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565672
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as fc75044911d5b44e36edbd2026643a24eb72eeca.
