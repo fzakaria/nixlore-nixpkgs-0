@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] deskflow: Run tests sequentially to prevent race conditions
-Date: Wed, 23 Sep 2026 19:32:45 +0000
-Message-ID: <566298.c5801539185@nixpkgs.nixlore.dev>
-In-Reply-To: <566298@nixpkgs.nixlore.dev>
-References: <566298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] buildstream: fix and re-enable all disabled tests
+Date: Wed, 23 Sep 2026 19:32:46 +0000
+Message-ID: <566297.c5801539581@nixpkgs.nixlore.dev>
+In-Reply-To: <566297@nixpkgs.nixlore.dev>
+References: <566297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566298#issuecomment-5801539185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566297#issuecomment-5801539581
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,10 +25,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: shymega is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: shymega is a maintainer of all touched packages on the release-26.05 branch.
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - flacks
-
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
