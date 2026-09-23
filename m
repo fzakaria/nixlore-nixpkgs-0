@@ -1,68 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.canmatrix: migrate to finalAttrs
-Date: Wed, 23 Sep 2026 08:48:46 +0000
-Message-ID: <566119.patch.512d9447bb0a@nixpkgs.nixlore.dev>
-In-Reply-To: <566119@nixpkgs.nixlore.dev>
-References: <566119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mujoco: 3.13.0 -> 3.14.0
+Date: Wed, 23 Sep 2026 08:49:15 +0000
+Message-ID: <566120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566119/commits/512d9447bb0a1a68061c1c844c10086ff9bee0f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/canmatrix/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
-index daa6c7e09514..fb51cc32e440 100644
---- a/pkgs/development/python-modules/canmatrix/default.nix
-+++ b/pkgs/development/python-modules/canmatrix/default.nix
-@@ -16,7 +16,7 @@
-   xlwt,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "canmatrix";
-   version = "1.2";
-   pyproject = true;
-@@ -24,14 +24,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ebroecker";
-     repo = "canmatrix";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-PfegsFha7ernSqnMeaDoLf1jLx1CiOoiYi34dESEgBY=";
-   };
- 
-   postPatch = ''
-     # Allows to skip versioneer and use the version from nixpkgs instead
-     substituteInPlace setup.py \
--      --replace-fail 'version = versioneer.get_version(),' 'version = "${version}",'
-+      --replace-fail 'version = versioneer.get_version(),' 'version = "${finalAttrs.version}",'
-   '';
- 
-   build-system = [ setuptools ];
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   pytestFlags = [
-     # long_envvar_name_imports requires stable key value pair ordering
-@@ -79,8 +79,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Support and convert several CAN (Controller Area Network) database formats";
-     homepage = "https://github.com/ebroecker/canmatrix";
--    changelog = "https://github.com/ebroecker/canmatrix/releases/tag/${version}";
-+    changelog = "https://github.com/ebroecker/canmatrix/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ sorki ];
-   };
--}
-+})
+## Things done
+
+Diff: https://github.com/google-deepmind/mujoco/compare/3.13.0...3.14.0
+Changelog: https://mujoco.readthedocs.io/en/3.14.0/changelog.html
+
+cc @samuela @tmplt
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566120
+base-commit: 342dd6a52d839cec9073cc87145d9f740f25dccc
