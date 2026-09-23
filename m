@@ -1,46 +1,42 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.23.2 -> 22.23.3
-Date: Wed, 23 Sep 2026 17:23:26 +0000
-Message-ID: <566271.patch.9bd86efc1462@nixpkgs.nixlore.dev>
-In-Reply-To: <566271@nixpkgs.nixlore.dev>
-References: <566271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octo-sts: init at 0.12.0
+Date: Wed, 23 Sep 2026 17:23:45 +0000
+Message-ID: <566237.c5799532248@nixpkgs.nixlore.dev>
+In-Reply-To: <566237@nixpkgs.nixlore.dev>
+References: <566237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566271/commits/9bd86efc1462a42c1b5f2f8347e09a66d44728f0
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566237#issuecomment-5799532248
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index a33e1cf46439..0d36f2229c2f 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "22.23.2";
--  sha256 = "bbe768df8d5815d7fa76124052985332452e0a4742d39f32027550d1aab8f6fb";
-+  version = "22.23.3";
-+  sha256 = "bd97093e1a1e9243338950c174a693a64d4e0926a9c6ce259962bc58d5e96909";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-@@ -69,12 +69,6 @@ buildNodejs {
-         hash = "sha256-RcmWiTpWYwA952nNmhaiq4zw/iuVAXFnuTeuB6ltR1U=";
-         includes = [ "test/fixtures/wpt/url/resources/urltestdata.json" ];
-       })
--
--      # TODO: remove when support for OpenSSL 3.6.4 has landed upstream
--      (fetchpatch2 {
--        url = "https://github.com/nodejs/node/commit/40eac4a32f3676b286fd44435be4514962a40b79.patch?full_index=1";
--        hash = "sha256-zLMd79mQclmZpS1oiTOZ0JOPDSjKGtLl0e4itUNm4og=";
--      })
-     ]
-     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
-       # Fix builds with shared llhttp
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566237`
+Commit: [`395f06e0cb70b65b4ff7c4e6de6d3406d7d8f0c1`](https://github.com/NixOS/nixpkgs/commit/395f06e0cb70b65b4ff7c4e6de6d3406d7d8f0c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/395f06e0cb70b65b4ff7c4e6de6d3406d7d8f0c1..pull/566237/head))
+Merge: [`413b63e31f46ab7bd6a22176ee8f7557ac9c499a`](https://github.com/NixOS/nixpkgs/commit/413b63e31f46ab7bd6a22176ee8f7557ac9c499a)
+
+Triggered by @ytausch (25906270)
+Logs: https://github.com/ytausch/nixpkgs-review-gha/actions/runs/35894707299/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- octo-sts
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- octo-sts
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- octo-sts
