@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: 2.8.1 -> 2.9.1
-Date: Wed, 23 Sep 2026 00:26:58 +0000
-Message-ID: <564208.merged.1790123218@nixpkgs.nixlore.dev>
-In-Reply-To: <564208@nixpkgs.nixlore.dev>
-References: <564208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.3.6 -> 0.3.7
+Date: Wed, 23 Sep 2026 08:01:39 +0000
+Message-ID: <564176.c5791247681@nixpkgs.nixlore.dev>
+In-Reply-To: <564176@nixpkgs.nixlore.dev>
+References: <564176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564208
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564176#issuecomment-5791247681
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ab50b6fe32a51e80850fef368cbe93bc057260e.
+Anytype and anytype-heart has been updated. Merging this PR as well.
