@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 1.5.0 -> 1.20.0
-Date: Wed, 23 Sep 2026 20:07:05 +0000
-Message-ID: <566036.merged.1790194025@nixpkgs.nixlore.dev>
-In-Reply-To: <566036@nixpkgs.nixlore.dev>
-References: <566036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
+Date: Wed, 23 Sep 2026 20:08:17 +0000
+Message-ID: <565943.c5802112197@nixpkgs.nixlore.dev>
+In-Reply-To: <565943@nixpkgs.nixlore.dev>
+References: <565943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566036
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5802112197
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41f00923ab494dd791b4f7a2c542f0179c24b2ce.
+Changes apply. re-running the tests (thought there shouldn’t be any issue). Made sure to update the hash as appropriate.
