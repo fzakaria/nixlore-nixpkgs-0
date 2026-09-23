@@ -1,44 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "t-monaghan" <t-monaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stratisd.tests.stratisRoot: fix by adding cryptsetup to initrd
-Date: Wed, 23 Sep 2026 00:20:48 +0000
-Message-ID: <566045.patch.a840a13a1849@nixpkgs.nixlore.dev>
-In-Reply-To: <566045@nixpkgs.nixlore.dev>
-References: <566045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.87.0 -> 0.87.1
+Date: Wed, 23 Sep 2026 00:22:38 +0000
+Message-ID: <566041.c5786778555@nixpkgs.nixlore.dev>
+In-Reply-To: <566041@nixpkgs.nixlore.dev>
+References: <566041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566045/commits/a840a13a18496748bfafaa7f92cb057b1ed40992
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566041#issuecomment-5786778555
+X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stratisroot.nix | 1 +
- nixos/tests/installer.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/stratisroot.nix b/nixos/modules/system/boot/stratisroot.nix
-index 349133ab540c..07d21b846cc2 100644
---- a/nixos/modules/system/boot/stratisroot.nix
-+++ b/nixos/modules/system/boot/stratisroot.nix
-@@ -34,6 +34,7 @@ in
-           thin_repair = "${pkgs."thin-provisioning-tools"}/bin/thin_repair";
-           thin_metadata_size = "${pkgs."thin-provisioning-tools"}/bin/thin_metadata_size";
-           stratis-min = "${pkgs.stratisd}/bin/stratis-min";
-+          cryptsetup = "${pkgs.cryptsetup}/bin/cryptsetup";
-         };
-         services = lib.attrsets.mapAttrs' (mountPoint: fileSystem: {
-           name = "stratis-setup-${fileSystem.stratis.poolUuid}";
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 59f8df3ea571..c3319c00dcc1 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -1861,7 +1861,7 @@ in
-     createPartitions = ''
-       installer.succeed(
-         "sgdisk --zap-all /dev/vda",
--        "sgdisk --new=1:0:+100M --typecode=0:ef00 /dev/vda", # /boot
-+        "sgdisk --new=1:0:+200M --typecode=0:ef00 /dev/vda", # /boot
-         "sgdisk --new=2:0:+1G --typecode=0:8200 /dev/vda", # swap
-         "sgdisk --new=3:0:+5G --typecode=0:8300 /dev/vda", # /
-         "udevadm settle",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566041`
+Commit: `fa3cf8b5173a38d235aa6a62ce39a5ae55e728a1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pi-coding-agent
