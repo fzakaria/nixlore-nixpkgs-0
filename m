@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.87.0 -> 0.87.1
-Date: Wed, 23 Sep 2026 03:16:28 +0000
-Message-ID: <566041.merged.1790133388@nixpkgs.nixlore.dev>
-In-Reply-To: <566041@nixpkgs.nixlore.dev>
-References: <566041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jan: modernize, remove `cudatoolkit`
+Date: Wed, 23 Sep 2026 03:25:25 +0000
+Message-ID: <565737.c5788445761@nixpkgs.nixlore.dev>
+In-Reply-To: <565737@nixpkgs.nixlore.dev>
+References: <565737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566041
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565737#issuecomment-5788445761
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957c56fa6fda68f1da26b1e87d7e65e67e7f78da.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565737 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `b17c7ffe55aeb6a874c2b6b46c3ae1608b84a323`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- jan
