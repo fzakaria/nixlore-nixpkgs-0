@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfs3g: 2026.7.7 -> 2026.9.18
-Date: Wed, 23 Sep 2026 21:39:38 +0000
-Message-ID: <566220.c5803399894@nixpkgs.nixlore.dev>
-In-Reply-To: <566220@nixpkgs.nixlore.dev>
-References: <566220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.base64io: fix test_base64io_decode_readlines test
+Date: Wed, 23 Sep 2026 21:39:50 +0000
+Message-ID: <566228.c5803402338@nixpkgs.nixlore.dev>
+In-Reply-To: <566228@nixpkgs.nixlore.dev>
+References: <566228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566220#issuecomment-5803399894
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566228#issuecomment-5803402338
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+After looking at the package that failed to build (aws-encryption-sdk-cli), it seems like that package has been broken since at least 2026-07-14 based on [hydra logs](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.aws-encryption-sdk-cli.x86_64-linux). Prior to this PR, it was failing because base64io was broken. Now it fails because of its own unit tests. All failing unit tests don't seem to use base64io at all and are failing because of argparse. Therefore, I think that the issues with that package fall out of scope for this PR. I'll still git-bisect to confirm.
