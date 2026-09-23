@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.checkdmarc: 6.0.1 -> 6.0.3
-Date: Wed, 23 Sep 2026 07:59:21 +0000
-Message-ID: <566107.patch.450750c5632f@nixpkgs.nixlore.dev>
-In-Reply-To: <566107@nixpkgs.nixlore.dev>
-References: <566107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm-astronaut: 0-unstable-2026-07-06 -> 0-unstable-2026-09-18
+Date: Wed, 23 Sep 2026 08:00:10 +0000
+Message-ID: <566060.c5791230658@nixpkgs.nixlore.dev>
+In-Reply-To: <566060@nixpkgs.nixlore.dev>
+References: <566060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566107/commits/450750c5632fc964bfc54523cf91868c92f3fffa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566060#issuecomment-5791230658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/checkdmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/checkdmarc/default.nix b/pkgs/development/python-modules/checkdmarc/default.nix
-index f6d9becedfd9..3549016ba893 100644
---- a/pkgs/development/python-modules/checkdmarc/default.nix
-+++ b/pkgs/development/python-modules/checkdmarc/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "checkdmarc";
--  version = "6.0.1";
-+  version = "6.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "domainaware";
-     repo = "checkdmarc";
-     tag = finalAttrs.version;
--    hash = "sha256-yyyaA0gLnRpyf1MueHWd67kzXDMOJYd5CHzAG/mBIA0=";
-+    hash = "sha256-K+0dgpJRtfsrXdyjL84TOv/Bju0nXK4jenAdbjx9D8s=";
-   };
- 
-   pythonRelaxDeps = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
