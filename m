@@ -1,16 +1,43 @@
-From: "autopeasant" <autopeasant@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openlinkhub: nix run panics because runtime assets are resolved from cwd
-Date: Thu, 24 Sep 2026 14:52:38 +0000
-Message-ID: <566535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: fix tests in darwin sandbox
+Date: Thu, 24 Sep 2026 14:52:56 +0000
+Message-ID: <566527.c5816497778@nixpkgs.nixlore.dev>
+In-Reply-To: <566527@nixpkgs.nixlore.dev>
+References: <566527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566535
-X-GitHub-Login: autopeasant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566527#issuecomment-5816497778
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The openlinkhub 0.9.1 package is unusable via `nix run nixpkgs#openlinkhub` from a normal directory. Reproducer: `mkdir -p /tmp/olh-repro && cd /tmp/olh-repro && nix run nixpkgs#openlinkhub`. It immediately panics in `dashboard.loadThemes` at dashboard.go:165 with `Unable to read content of a folder` because the program resolves `static/css/themes` relative to its current working directory. The package installs assets under `$out/opt/OpenLinkHub` but `$out/bin/OpenLinkHub` is a bare symlink, so the required working directory is not established. Running directly from the store asset directory would also fail when the program writes config.json and database profiles. A writable state directory populated with `static` and `web` links to the package and copy-if-absent database data starts and serves the WebUI. The shipped udev rules set `OWNER="openlinkhub"`, but nixpkgs currently provides no NixOS service/user module. I am preparing a PR with packaging and service changes.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 566527`
+Commit: [`f70bc6442dacdfc4fd3b7b20b24bc6ab6aebbb5c`](https://github.com/NixOS/nixpkgs/commit/f70bc6442dacdfc4fd3b7b20b24bc6ab6aebbb5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f70bc6442dacdfc4fd3b7b20b24bc6ab6aebbb5c..pull/566527/head))
+Merge: [`f23d1bae9e28188ae745ef11ecbf492ec57782a6`](https://github.com/NixOS/nixpkgs/commit/f23d1bae9e28188ae745ef11ecbf492ec57782a6)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36015121393/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/566535
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- onionshare
+- tor
