@@ -1,31 +1,15 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] gts: adopt
-Date: Thu, 24 Sep 2026 21:16:26 +0000
-Message-ID: <566647.patch.b5867509e8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <566647@nixpkgs.nixlore.dev>
-References: <566647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 153.0.8010.52-1 -> 154.0.8037.57-1
+Date: Thu, 24 Sep 2026 21:16:27 +0000
+Message-ID: <566642.merged.1790284587@nixpkgs.nixlore.dev>
+In-Reply-To: <566642@nixpkgs.nixlore.dev>
+References: <566642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566647/commits/b5867509e8e7eaed2d42786140b49dc902ab007d
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566642
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gts/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/gt/gts/package.nix b/pkgs/by-name/gt/gts/package.nix
-index 849bcd18c0b2..d01e075ba22e 100644
---- a/pkgs/by-name/gt/gts/package.nix
-+++ b/pkgs/by-name/gt/gts/package.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-       3D surfaces meshed with interconnected triangles.
-     '';
- 
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ coolcuber ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+Merged into master as 9c0041ed09f5108478c655e3a9be06e230224f2a.
