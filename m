@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "robbevp" <robbevp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_In_hostapd_before_2.12,_a_missing_bounds_check_in_AP-mode_?= =?utf-8?q?=E2=80=A6?=
-Date: Mon, 21 Sep 2026 15:34:54 +0000
-Message-ID: <537356.reopened.1790004894@nixpkgs.nixlore.dev>
-In-Reply-To: <537356@nixpkgs.nixlore.dev>
-References: <537356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.9 -> 3.4.10
+Date: Thu, 24 Sep 2026 07:49:40 +0000
+Message-ID: <537061.c5810043348@nixpkgs.nixlore.dev>
+In-Reply-To: <537061@nixpkgs.nixlore.dev>
+References: <537061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537356
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537061#issuecomment-5810043348
+X-GitHub-Login: robbevp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+There a newer version of ruby 3.4, I made a PR for this: https://github.com/NixOS/nixpkgs/pull/566404
