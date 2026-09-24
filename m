@@ -1,27 +1,27 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
-Date: Thu, 24 Sep 2026 02:14:34 +0000
-Message-ID: <566358.rc4089130911@nixpkgs.nixlore.dev>
-In-Reply-To: <566358.rc4088916400@nixpkgs.nixlore.dev>
-References: <566358@nixpkgs.nixlore.dev> <566358.rc4088916400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
+Date: Thu, 24 Sep 2026 02:16:21 +0000
+Message-ID: <566282.rc4089138281@nixpkgs.nixlore.dev>
+In-Reply-To: <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
+References: <566282@nixpkgs.nixlore.dev> <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#discussion_r4089130911
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#discussion_r4089138281
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-> @@ -220,3 +221,80 @@ async function checkCommitMetadata({ commits, core }) {
+> diff --git a/nixos/tests/parsedmarc/default.nix b/nixos/tests/parsedmarc/default.nix
+> @@ -175,18 +174,25 @@ in
 > [...]
-> +    'noreply@anthropic.com',
-> +    'cursoragent@cursor.com',
-> +    'agent@cursor.com',
-> +  ])
-> +  /** @param {string} trailer */
-> +  const emailFromTrailer = (trailer) =>
-> +    trailer.match(/<([^>]+)>/)?.[1]?.toLowerCase()
-> +  const offenders = commits
+> +                dovecot_storage_version = lib.mkDefault "2.4.3";
+> +                protocols.imap = true;
+> +                mail_driver = lib.mkDefault "maildir";
+> +                mail_path = lib.mkDefault "${nodes.mail.services.postfix.settings.main.mail_spool_directory}/%{user}";
+> +                ssl_server_ca_file = certs.ca.cert;
+> +                ssl_server_cert_file = certs.${mailDomain}.cert;
+> +                ssl_server_key_file = certs.${mailDomain}.key;
+> +              };
 
-done
+Doesn't the module already set these?
