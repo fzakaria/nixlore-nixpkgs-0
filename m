@@ -1,66 +1,51 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osv-scanner: pin go.mod's go directive to nixpkgs' Go version
-Date: Thu, 24 Sep 2026 20:28:09 +0000
-Message-ID: <566631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osv-scanner: pin go.mod's go directive to nixpkgs' Go version
+Date: Thu, 24 Sep 2026 20:28:10 +0000
+Message-ID: <566631.patch.fb90d5eba9a2@nixpkgs.nixlore.dev>
+In-Reply-To: <566631@nixpkgs.nixlore.dev>
+References: <566631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566631/commits/fb90d5eba9a2c42cff0df9939e5b55212c0bba03
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+go.mod can require a newer Go release than what Nixpkgs currently
+packages (e.g. upstream 2.6.0 requires go >= 1.27.0, while Nixpkgs
+ships 1.26.7), which fails the goModules build since GOTOOLCHAIN=local
+disables auto-downloading a newer toolchain. Rewrite the `go` directive
+in prePatch to match the Go version actually used to build, so future
+updates aren't blocked by this.
 
-Upstream's `go.mod` can require a newer Go release than what Nixpkgs
-currently packages — e.g. `osv-scanner` 2.6.0 requires `go >= 1.27.0`,
-while Nixpkgs currently ships Go 1.26.7. Since `GOTOOLCHAIN=local`
-disables auto-downloading a newer toolchain, this fails the
-`goModules` build outright rather than just building with an older Go.
-
-Adds a `prePatch` that rewrites the `go` directive in `go.mod` to
-whatever Go version Nixpkgs is actually building with
-(`finalAttrs.passthru.go.version`), so this doesn't block future
-version bumps. No functional change at the currently pinned version
-(2.5.1) — verified it still builds and reports the correct version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5 (claude-sonnet-5)
 ---
+ pkgs/by-name/os/osv-scanner/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-This PR description was drafted with the assistance of Claude Sonnet 5
-(claude-sonnet-5), reviewed and understood by me before submission, per
-the [automation/AI policy].
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/566631
-base-commit: af281f96cee7512b4e89748c86881d8dcaeb64ea
+diff --git a/pkgs/by-name/os/osv-scanner/package.nix b/pkgs/by-name/os/osv-scanner/package.nix
+index 4637e6058e07..6b1951ae8f48 100644
+--- a/pkgs/by-name/os/osv-scanner/package.nix
++++ b/pkgs/by-name/os/osv-scanner/package.nix
+@@ -5,7 +5,6 @@
+   testers,
+   osv-scanner,
+ }:
+-
+ buildGoModule (finalAttrs: {
+   pname = "osv-scanner";
+   version = "2.5.1";
+@@ -19,6 +18,12 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-5on5A933JvMfUJZjrMImNvNqGK6u9MsNxl425nv0ktU=";
+ 
++  # go.mod's `go` directive can outpace the Go version packaged in
++  # Nixpkgs; pin it to what's actually being built with instead.
++  prePatch = ''
++    sed -i -e 's/^go .*/go ${finalAttrs.passthru.go.version}/' go.mod
++  '';
++
+   subPackages = [
+     "cmd/osv-scanner"
+   ];
