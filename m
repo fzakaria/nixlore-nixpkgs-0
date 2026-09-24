@@ -1,19 +1,15 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "robbevp" <robbevp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.12 -> 0.4.9.13
-Date: Thu, 24 Sep 2026 06:57:16 +0000
-Message-ID: <566401.r5300875019@nixpkgs.nixlore.dev>
-In-Reply-To: <566401@nixpkgs.nixlore.dev>
-References: <566401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby_3_3: 3.3.10 -> 3.3.12, ruby_3_4: 3.4.9 -> 3.4.11
+Date: Thu, 24 Sep 2026 06:59:15 +0000
+Message-ID: <566404.c5809351693@nixpkgs.nixlore.dev>
+In-Reply-To: <566404@nixpkgs.nixlore.dev>
+References: <566404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566401#pullrequestreview-5300875019
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566404#issuecomment-5809351693
+X-GitHub-Login: robbevp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-(Not tested, but the update is quite important security wise and a backport is justified)
-
-Reviewed-by: cvengler <cvengler@users.noreply.github.com>
+Sorry for the mess, targeted master branch at first - this got changed to staging
