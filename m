@@ -1,19 +1,15 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markpad: init at 2.7.6
-Date: Thu, 24 Sep 2026 22:11:00 +0000
-Message-ID: <566384.r5310828193@nixpkgs.nixlore.dev>
-In-Reply-To: <566384@nixpkgs.nixlore.dev>
-References: <566384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: fix CVE-2026-96512
+Date: Thu, 24 Sep 2026 22:12:20 +0000
+Message-ID: <566451.c5823087480@nixpkgs.nixlore.dev>
+In-Reply-To: <566451@nixpkgs.nixlore.dev>
+References: <566451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566384#pullrequestreview-5310828193
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566451#issuecomment-5823087480
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
+was it intentional this went to staging and not staging-nixos? that'd help it land ≈2-3 weeks faster i think
