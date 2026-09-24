@@ -1,56 +1,61 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/nsswitch: fix subid handling, add gshadow database
-Date: Thu, 24 Sep 2026 19:46:45 +0000
-Message-ID: <566612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/nsswitch: remove incorrect documentation
+Date: Thu, 24 Sep 2026 19:46:46 +0000
+Message-ID: <566612.patch.78c00472f4fc@nixpkgs.nixlore.dev>
+In-Reply-To: <566612@nixpkgs.nixlore.dev>
+References: <566612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566612/commits/78c00472f4fce131a06aaf0c4a53d49c9c22fb36
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the documentation of the nsswitch module by properly marking which options are handled by nscd.
-
-It also removes the `system.nssDatabases.subuid` and `system.nssDatabases.subgid`, as those databases don't exist.
-The database used by `newuidmap`/`newgidmap` is the `subid` database, which is added here.
-That configuration only supports one value so it accepts a string instead of a list.
-Note that the integration isn't complete, as those setuid binaries need to have the nss_sss library added to their library paths.
-
-This fixes #492892.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Some options incorrectly stated that they would only take effect if nscd
+was enabled, though the nscd protocol didn't even handle them.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566612
-base-commit: 2961e0a5eee424ca067411b83dbf966fb05b6cfc
+ nixos/modules/config/nsswitch.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/config/nsswitch.nix b/nixos/modules/config/nsswitch.nix
+index 797d2422e27c..9b4438c833fb 100644
+--- a/nixos/modules/config/nsswitch.nix
++++ b/nixos/modules/config/nsswitch.nix
+@@ -56,8 +56,6 @@
+           List of shadow entries to configure in {file}`/etc/nsswitch.conf`.
+ 
+           Note that "files" is always prepended.
+-
+-          This option only takes effect if nscd is enabled.
+         '';
+         default = [ ];
+       };
+@@ -68,8 +66,6 @@
+           List of sudoers entries to configure in {file}`/etc/nsswitch.conf`.
+ 
+           Note that "files" is always prepended.
+-
+-          This option only takes effect if nscd is enabled.
+         '';
+         default = [ ];
+       };
+@@ -133,7 +129,7 @@
+       {
+         assertion = config.system.nssModules.path != "" -> config.services.nscd.enable;
+         message = ''
+-          Loading NSS modules from system.nssModules (${config.system.nssModules.path}),
++          Loading most NSS modules from system.nssModules (${config.system.nssModules.path})
+           requires services.nscd.enable being set to true.
+ 
+           If disabling nscd is really necessary, it is possible to disable loading NSS modules
+@@ -142,8 +138,7 @@
+       }
+     ];
+ 
+-    # Name Service Switch configuration file.  Required by the C
+-    # library.
++    # Name Service Switch configuration file. Required by the C library.
+     environment.etc."nsswitch.conf".text = ''
+       passwd:    ${lib.concatStringsSep " " config.system.nssDatabases.passwd}
+       group:     ${lib.concatStringsSep " " config.system.nssDatabases.group}
