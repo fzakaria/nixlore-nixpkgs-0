@@ -1,53 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nccl4py: 0.5.0 -> 0.6.0
-Date: Thu, 24 Sep 2026 08:29:37 +0000
-Message-ID: <566419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nccl4py: 0.5.0 -> 0.6.0
+Date: Thu, 24 Sep 2026 08:29:38 +0000
+Message-ID: <566419.patch.cd6d78303270@nixpkgs.nixlore.dev>
+In-Reply-To: <566419@nixpkgs.nixlore.dev>
+References: <566419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566419/commits/cd6d783032707aebf6ad3516575099c4d68ad00c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/NVIDIA/nccl/compare/nccl4py-v0.5.0...nccl4py-v0.6.0
+
 Changelog: https://github.com/NVIDIA/nccl/releases/tag/nccl4py-v0.6.0
-
-cc @thefossguy @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8 @prusnak
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566419
-base-commit: 458aad1c6ff3fac276bf22183f818d58d90f5c58
+ .../python-modules/nccl4py/default.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nccl4py/default.nix b/pkgs/development/python-modules/nccl4py/default.nix
+index 2c0c8ed17a83..d45b60eecc6e 100644
+--- a/pkgs/development/python-modules/nccl4py/default.nix
++++ b/pkgs/development/python-modules/nccl4py/default.nix
+@@ -22,9 +22,9 @@
+ 
+ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
+   pname = "nccl4py";
+-  # `nccl4py` is versioned independently of `nccl` and should be the same as the contents of
+-  # `${cudaPackages.nccl.src}/bindings/nccl4py/nccl/core/_version.py`
+-  version = "0.5.0";
++  # `nccl4py` is versioned independently of `nccl` and should be the same as the `nccl4py-v*` tag
++  # the sources are fetched from.
++  version = "0.6.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -32,11 +32,19 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+     owner = "NVIDIA";
+     repo = "nccl";
+     tag = "nccl4py-v${finalAttrs.version}";
+-    hash = "sha256-f9hOqRJSC/tuRUAN6qKRaItHR62dG7mu1rtw9nJQhic=";
++    hash = "sha256-CzKSEhz/etQsEQ0m1IDJQC4Sp7vQjbk+Z/tJpcRqNZI=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/bindings/nccl4py";
+ 
+   postPatch = ''
++    # Upstream infers the version from the git metadata of the `nccl` repository, which is not
++    # available when building from the source tarball.
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'dynamic = ["version"]' \
++        'version = "${finalAttrs.version}"' \
++      --replace-fail '"setuptools-scm>=10.2,<11",' ""
++
+     substituteInPlace nccl/bindings/_internal/nccl_linux.pyx \
+       --replace-fail \
+         'from cuda.pathfinder import load_nvidia_dynamic_lib' \
