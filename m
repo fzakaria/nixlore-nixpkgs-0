@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.180 -> 3.1.181
-Date: Thu, 24 Sep 2026 22:26:21 +0000
-Message-ID: <566660.merged.1790288781@nixpkgs.nixlore.dev>
-In-Reply-To: <566660@nixpkgs.nixlore.dev>
-References: <566660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topcoat-cli: 0.8.1 -> 0.9.0
+Date: Thu, 24 Sep 2026 22:27:01 +0000
+Message-ID: <566640.c5823251172@nixpkgs.nixlore.dev>
+In-Reply-To: <566640@nixpkgs.nixlore.dev>
+References: <566640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566660
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566640#issuecomment-5823251172
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc09e5d22ddfeca3fe246fa18ed23c1755bb745c.
+Sorry, I missed that you're a committer. Please disregard the previous comment.
