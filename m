@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hypothesis: 6.156.1 -> 6.168.1
-Date: Thu, 24 Sep 2026 04:11:00 +0000
-Message-ID: <566336.closed.1790223060@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 04:11:02 +0000
+Message-ID: <566336.reopened.1790223062@nixpkgs.nixlore.dev>
 In-Reply-To: <566336@nixpkgs.nixlore.dev>
 References: <566336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
