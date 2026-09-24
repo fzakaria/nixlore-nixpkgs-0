@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.social-auth-core: 5.1.0 -> 5.1.1
-Date: Thu, 24 Sep 2026 23:15:04 +0000
-Message-ID: <566459.c5823818666@nixpkgs.nixlore.dev>
-In-Reply-To: <566459@nixpkgs.nixlore.dev>
-References: <566459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gum: 2.0.1 -> 2.0.2
+Date: Thu, 24 Sep 2026 23:15:45 +0000
+Message-ID: <566512.r5311349333@nixpkgs.nixlore.dev>
+In-Reply-To: <566512@nixpkgs.nixlore.dev>
+References: <566512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566459#issuecomment-5823818666
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566512#pullrequestreview-5311349333
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not knowledgeable about this package, but this does fix the test failures on current staging-next #566094
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
