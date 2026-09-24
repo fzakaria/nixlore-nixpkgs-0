@@ -1,18 +1,27 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.147.0 -> 1.160.0
-Date: Thu, 24 Sep 2026 03:32:23 +0000
-Message-ID: <546434.rc4089563022@nixpkgs.nixlore.dev>
-In-Reply-To: <546434.rc4083248802@nixpkgs.nixlore.dev>
-References: <546434@nixpkgs.nixlore.dev> <546434.rc4083248802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] creek: 0.4.3 -> 0.4.4
+Date: Thu, 24 Sep 2026 12:47:23 +0000
+Message-ID: <546467.c5814407832@nixpkgs.nixlore.dev>
+In-Reply-To: <546467@nixpkgs.nixlore.dev>
+References: <546467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546434#discussion_r4089563022
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546467#issuecomment-5814407832
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/circt/update.sh b/pkgs/by-name/ci/circt/update.sh
+## `nixpkgs-review` result
 
-Thanks for the review!
-It should be fixed now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546467`
+Commit: `535fbed729c349a53628579e565e85e18a039c3c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- creek
