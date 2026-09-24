@@ -1,57 +1,36 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtksourceview4: prevent Xvfb reset during tests
-Date: Thu, 24 Sep 2026 20:21:32 +0000
-Message-ID: <566623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtksourceview4: prevent Xvfb reset during tests
+Date: Thu, 24 Sep 2026 20:21:33 +0000
+Message-ID: <566623.patch.de1a5391a030@nixpkgs.nixlore.dev>
+In-Reply-To: <566623@nixpkgs.nixlore.dev>
+References: <566623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566623/commits/de1a5391a030962f8ecb1016fe3d86f4d8401b49
 X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTKSourceView 4 sometimes loses its test display between tests. One [CI run](https://github.com/nix-forge/nix-conf/actions/runs/34178900218/job/101913738659) failed because a test could not open the display. A retry can pass, which makes the failure hard to catch and wastes build time.
+The GTKSourceView 4 Meson suite starts separate GTK clients on one Xvfb display. A pre-fix CI build failed when test-search-context could not open display :99. A 1,000-client reconnect probe at the same nixpkgs pin observed five failed opens with the default Xvfb behavior and none with -noreset.
 
-This change keeps the test display running until all 23 tests finish. In a separate check with 1,000 short connections, the original setup lost the display five times and the changed setup lost it zero times. The [next CI run](https://github.com/nix-forge/nix-conf/actions/runs/34184254470/job/101929307917) passed all 23 tests. The failure is intermittent, so one passing run alone does not prove it is gone.
+Keep the display from resetting between clients while preserving the full test suite.
 
-I built GTKSourceView 4 and its package test on Linux with `nixpkgs-review`. All 23 package tests passed. `nixfmt --check` and `git diff --check` passed.
-
-OpenAI Codex (GPT-6) helped investigate, test, and write this PR. The contributor reviewed the change and description.
-
-## Evidence
-
-The [failing CI run](https://github.com/nix-forge/nix-conf/actions/runs/34178900218/job/101913738659) recorded 22 of 23 passing tests and `test-search-context` failing to open its display. A separate 1,000 connection probe recorded five failures with the default X server and zero with `-noreset`. The [patched CI run](https://github.com/nix-forge/nix-conf/actions/runs/34184254470/job/101929307917) passed 23 of 23. Unpatched reruns also pass, so the evidence supports an intermittent display reset problem. The PR only changes GTKSourceView 4.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566623
-base-commit: 7100ce2481705a649ba4b8f34ba49aafbee94044
+ pkgs/development/libraries/gtksourceview/4.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index 74c2c68efada..1193e781f6d3 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preCheck
+ 
+     XDG_DATA_DIRS="$XDG_DATA_DIRS:${shared-mime-info}/share" \
+-    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
++    xvfb-run -s '-noreset -screen 0 800x600x24' dbus-run-session \
+       --config-file=${dbus}/share/dbus-1/session.conf \
+       meson test --no-rebuild --print-errorlogs
+ 
