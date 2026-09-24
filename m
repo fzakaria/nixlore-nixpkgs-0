@@ -1,15 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numpy: 2.5.2 -> 2.5.3
-Date: Thu, 24 Sep 2026 12:10:45 +0000
-Message-ID: <565799.merged.1790251845@nixpkgs.nixlore.dev>
-In-Reply-To: <565799@nixpkgs.nixlore.dev>
-References: <565799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
+Date: Thu, 24 Sep 2026 12:11:31 +0000
+Message-ID: <565943.c5813817014@nixpkgs.nixlore.dev>
+In-Reply-To: <565943@nixpkgs.nixlore.dev>
+References: <565943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565799
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5813817014
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as acd8291c82aa81f841a08ef3ae39eaa85a952ef4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565943`
+Commit: `acae6126e0c8be42efa0c54bcb01d6f6b0922e20`
+
+---
+### `aarch64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- weblate
