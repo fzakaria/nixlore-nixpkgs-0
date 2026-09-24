@@ -1,41 +1,53 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polkadot: add updateScript
-Date: Thu, 24 Sep 2026 16:15:35 +0000
-Message-ID: <566564.patch.5a35094abe12@nixpkgs.nixlore.dev>
-In-Reply-To: <566564@nixpkgs.nixlore.dev>
-References: <566564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.skytemple-rust: Fix license metadata
+Date: Thu, 24 Sep 2026 16:17:04 +0000
+Message-ID: <566565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566564/commits/5a35094abe1287a14c65e25d66de066a764518be
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566565
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polkadot/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+The license was incorrectly set to MIT while the license set in both the LICENSE file and the Cargo.toml is gpl3 and later.
 
-diff --git a/pkgs/by-name/po/polkadot/package.nix b/pkgs/by-name/po/polkadot/package.nix
-index a623d3d77ce3..9aed4dd09e15 100644
---- a/pkgs/by-name/po/polkadot/package.nix
-+++ b/pkgs/by-name/po/polkadot/package.nix
-@@ -2,6 +2,7 @@
-   cacert,
-   fetchFromGitHub,
-   lib,
-+  nix-update-script,
-   openssl,
-   pkg-config,
-   protobuf,
-@@ -76,6 +77,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-   };
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=polkadot-stable(\\d{4}(?:-\\d+)?)$" ];
-+  };
-+
-   meta = {
-     description = "Implementation of a https://polkadot.network node in Rust based on the Substrate framework";
-     homepage = "https://github.com/paritytech/polkadot-sdk";
+Related to #564638 (thanks for making me aware of this deficiency)
+
+## Things done
+
+Just changed the meta license identifier. No impact on the build itself.
+
+- Built on platform:
+  - [x] x86_64-linux (not impact on the build’s hash)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566565
+base-commit: 1229f8c0487e88c946640b0ceab6f49a2b031aae
