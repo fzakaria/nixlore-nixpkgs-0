@@ -1,15 +1,17 @@
-From: "kurogeek" <kurogeek@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inventree: 1.3.5 -> 1.5.5
-Date: Thu, 24 Sep 2026 03:54:35 +0000
-Message-ID: <565899.c5807283203@nixpkgs.nixlore.dev>
-In-Reply-To: <565899@nixpkgs.nixlore.dev>
-References: <565899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] electron-mail: 5.3.8 -> 5.3.9
+Date: Thu, 24 Sep 2026 03:58:26 +0000
+Message-ID: <565949.r5299596807@nixpkgs.nixlore.dev>
+In-Reply-To: <565949@nixpkgs.nixlore.dev>
+References: <565949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565899#issuecomment-5807283203
-X-GitHub-Login: kurogeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565949#pullrequestreview-5299596807
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Princemachiavelli <Princemachiavelli@users.noreply.github.com>
