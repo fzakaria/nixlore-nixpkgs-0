@@ -1,44 +1,28 @@
-From: "Bad3r" <Bad3r@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.1
-Date: Thu, 24 Sep 2026 10:37:46 +0000
-Message-ID: <566467.c5812498472@nixpkgs.nixlore.dev>
-In-Reply-To: <566467@nixpkgs.nixlore.dev>
-References: <566467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/t3code: init
+Date: Thu, 24 Sep 2026 10:38:23 +0000
+Message-ID: <566470.c5812506421@nixpkgs.nixlore.dev>
+In-Reply-To: <566470@nixpkgs.nixlore.dev>
+References: <566470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566467#issuecomment-5812498472
-X-GitHub-Login: Bad3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#issuecomment-5812506421
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566467`
-Commit: [`4960cfa389c39b0369a8b25ad69f2697aa5203e1`](https://github.com/NixOS/nixpkgs/commit/4960cfa389c39b0369a8b25ad69f2697aa5203e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4960cfa389c39b0369a8b25ad69f2697aa5203e1..pull/566467/head))
-Merge: [`e2d7b4e3e6d67741a75b207dbe1883103641e3f7`](https://github.com/NixOS/nixpkgs/commit/e2d7b4e3e6d67741a75b207dbe1883103641e3f7)
-
-Logs: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/35987567540/attempts/1
+Command: `nixpkgs-review pr 566470`
+Commit: `1c257564d349388c2e69e9f4e4fed15a803b251c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ⏩ 2 packages blacklisted:
 
-- ilspycmd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ilspycmd
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ilspycmd
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
