@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] davmail: 6.8.0 -> 6.8.1
-Date: Thu, 24 Sep 2026 17:32:28 +0000
-Message-ID: <566588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davmail: 6.8.0 -> 6.8.1
+Date: Thu, 24 Sep 2026 17:32:29 +0000
+Message-ID: <566588.patch.59ac9b1e804c@nixpkgs.nixlore.dev>
+In-Reply-To: <566588@nixpkgs.nixlore.dev>
+References: <566588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566588/commits/59ac9b1e804c6362e3170b575d6dbd0045bcc22e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #539840.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c327785b3f186e8b1455e115a3c22a44c71e6f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566588
-base-commit: 17179878833981a6fb6f7b54d51f0ce72768437e
+ pkgs/by-name/da/davmail/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+index 60c07cfa4630..026e4cde54ee 100644
+--- a/pkgs/by-name/da/davmail/package.nix
++++ b/pkgs/by-name/da/davmail/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "davmail";
+-  version = "6.8.0";
++  version = "6.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mguessan";
+     repo = "davmail";
+     tag = finalAttrs.version;
+-    hash = "sha256-I5MQTxCU3SCIAj6Y6idJ9KbBRhvSbzZhZ9nY82BXM7k=";
++    hash = "sha256-kIDAMVenUzc7tIC49yzc1MzqNa9B7nNlX1bzwpG8Vp0=";
+   };
+ 
+   buildPhase = ''
