@@ -1,24 +1,30 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Thu, 24 Sep 2026 08:23:04 +0000
-Message-ID: <566013.c5810565068@nixpkgs.nixlore.dev>
-In-Reply-To: <566013@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xk6: fix version reporting, runtime go dependency, and metadata
+Date: Thu, 24 Sep 2026 08:24:53 +0000
+Message-ID: <565840.c5810593410@nixpkgs.nixlore.dev>
+In-Reply-To: <565840@nixpkgs.nixlore.dev>
+References: <565840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#issuecomment-5810565068
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565840#issuecomment-5810593410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your review @riotbib :)
+@szkiba wants to merge this PR.
 
-Yes, it's somewhat opinionated, but so is choosing ext4 (or the 512 MB for the `/boot` partition).
-That section is in my opinion about giving newcomers a good start with somewhat sane defaults. And the default `bytes-per-inode` ratio just isn't working out for a system with a Nix store.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: szkiba is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: szkiba is a maintainer of all touched packages on the master branch.
 
-I've had it happen that i just wasn't able to clear enough files to get garbage collection going. And the problem wasn't space (there was enough of that) but inodes. That's a rather hard to identify and then possibly even harder to solve problem. In the end i ended up reinstalling the system. That's a seriously bad experience which can impact your overall experience with NixOS dramatically.
-
-Experienced users aren't going to follow that section to the letter so there isn't much harm happening there. And for less experienced users the cost of that recommendation is scaling linearly to the disk size. That seems acceptable in my eyes. Especially since this is something that you simply can't change later without reformatting.
-
-Documenting possible fixes for out of inodes problems still is a good idea but for newcomers, who would like to just get started quickly, i think giving them a sane default (with the Nix store in mind) is a better way of helping them.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
