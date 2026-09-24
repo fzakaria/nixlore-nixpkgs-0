@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] b612: update meta.homepage link
-Date: Thu, 24 Sep 2026 13:14:23 +0000
-Message-ID: <566507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {openobserve,openobserve-ee}: 1.0.3 -> 1.0.4
+Date: Thu, 24 Sep 2026 13:14:24 +0000
+Message-ID: <566505.c5814827921@nixpkgs.nixlore.dev>
+In-Reply-To: <566505@nixpkgs.nixlore.dev>
+References: <566505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566505#issuecomment-5814827921
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #565049.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 566505`
+Commit: `2889268f37c2befaeb8c76658fd6b64f2f04bf44`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566507
-base-commit: 895fe43284ed26a6f90aaaa7512bf00ba767b25c
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- openobserve-ee
+- openobserve
