@@ -1,31 +1,26 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cargo-pgrx: add anish as maintainer
-Date: Thu, 24 Sep 2026 09:44:23 +0000
-Message-ID: <566457.patch.330bf6acf77c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresqlPackages.anonymizer: 2.4.1 -> 3.2.2
+Date: Thu, 24 Sep 2026 09:45:00 +0000
+Message-ID: <566457.r5302669076@nixpkgs.nixlore.dev>
 In-Reply-To: <566457@nixpkgs.nixlore.dev>
 References: <566457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457/commits/330bf6acf77c13ebfb34e3bf5e97ffd6f6ae73b9
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457#pullrequestreview-5302669076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/development/tools/rust/cargo-pgrx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-index c87a92c1e75f..7c9ddaecbe31 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/default.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-@@ -58,6 +58,7 @@ let
-         maintainers = with lib.maintainers; [
-           happysalada
-           matthiasbeyer
-+          anish
-         ];
-         mainProgram = "cargo-pgrx";
-       };
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
