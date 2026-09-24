@@ -1,73 +1,26 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.12 -> 0.4.9.13
-Date: Thu, 24 Sep 2026 08:13:18 +0000
-Message-ID: <566401.c5810416508@nixpkgs.nixlore.dev>
-In-Reply-To: <566401@nixpkgs.nixlore.dev>
-References: <566401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{22,23,git}.compiler-rt: fix no-libc build on aarch64-linux
+Date: Thu, 24 Sep 2026 08:14:07 +0000
+Message-ID: <566346.rc4091361921@nixpkgs.nixlore.dev>
+In-Reply-To: <566346.patch.8c59070cfe9e@nixpkgs.nixlore.dev>
+References: <566346@nixpkgs.nixlore.dev> <566346.patch.8c59070cfe9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566401#issuecomment-5810416508
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566346#discussion_r4091361921
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -247,6 +247,17 @@ stdenv.mkDerivation (finalAttrs: {
+>          substituteInPlace lib/builtins/int_util.c \
+>            --replace-fail "#include <stdlib.h>" ""
+>        ''
+> +      +
+> +        lib.optionalString (stdenv.hostPlatform.isAarch64 && lib.versionAtLeast release_version "22")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+PR says:
+> Only compiler-rt-no-libc and what is built on top of it change
 
-Command: `nixpkgs-review pr 566401`
-Commit: [`7f90708ea40799ca1b0f84b911aa521377774728`](https://github.com/NixOS/nixpkgs/commit/7f90708ea40799ca1b0f84b911aa521377774728) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f90708ea40799ca1b0f84b911aa521377774728..pull/566401/head))
-Merge: [`e92b5b4dc2ddb317bcbcf4ecd95168aae44b54a0`](https://github.com/NixOS/nixpkgs/commit/e92b5b4dc2ddb317bcbcf4ecd95168aae44b54a0)
-
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/35971669114/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- briar-desktop
-- carburetor
-- bisq2
-- feather
-- cwtch-ui
-- sparrow
-- tor
-- tractor
-- trezor-suite
-- onionshare
-- wahay
-- onionshare-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- bisq2
-- feather
-- carburetor
-- sparrow
-- tor
-- tractor
-- onionshare
-- wahay
-- trezor-suite
-- onionshare-gui
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- onionshare
-- tor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- onionshare
-- tor
+... but this doesn't have a condition for compiler-rt-no-libc; is there an opportunity to confine the drv change so that compiler-rt-libc stays unmodified?
