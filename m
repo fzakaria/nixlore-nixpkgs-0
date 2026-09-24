@@ -1,26 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocis_5-bin, nixos/ocis: remove
-Date: Thu, 24 Sep 2026 10:57:07 +0000
-Message-ID: <566478.r5303437914@nixpkgs.nixlore.dev>
-In-Reply-To: <566478@nixpkgs.nixlore.dev>
-References: <566478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless-ngx: 3.1.3 -> 3.2.1
+Date: Thu, 24 Sep 2026 10:57:31 +0000
+Message-ID: <566339.closed.1790247451@nixpkgs.nixlore.dev>
+In-Reply-To: <566339@nixpkgs.nixlore.dev>
+References: <566339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566478#pullrequestreview-5303437914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566339
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Closed without merging.
