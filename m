@@ -1,37 +1,19 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nixos/netbird: add assertion for nftables ruleset flushing"
-Date: Thu, 24 Sep 2026 15:44:51 +0000
-Message-ID: <566552.patch.8ab0f1471e77@nixpkgs.nixlore.dev>
-In-Reply-To: <566552@nixpkgs.nixlore.dev>
-References: <566552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 1.29.1 -> 1.30
+Date: Thu, 24 Sep 2026 15:45:00 +0000
+Message-ID: <566551.r5306726111@nixpkgs.nixlore.dev>
+In-Reply-To: <566551@nixpkgs.nixlore.dev>
+References: <566551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566552/commits/8ab0f1471e77af0270c371b9cbdb80e0b49d4620
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566551#pullrequestreview-5306726111
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0c9c66b6be791508c7f9a6be512dbfcbe79e8690.
----
- nixos/modules/services/networking/netbird.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-index c9d57f02970d..d2fe3de9db97 100644
---- a/nixos/modules/services/networking/netbird.nix
-+++ b/nixos/modules/services/networking/netbird.nix
-@@ -501,13 +501,6 @@ in
-       };
-     })
-     {
--      assertions = lib.optionals (cfg.clients != { }) [
--        {
--          assertion = !(config.networking.nftables.enable && config.networking.nftables.flushRuleset);
--          message = "networking.nftables.flushRuleset is enabled, which will flush the nftables tables installed by services.netbird.clients. Flushing these tables will break netbird functionality including DNS resolution and network routing.";
--        }
--      ];
--
-       boot.extraModulePackages = optional (
-         cfg.clients != { } && (versionOlder kernel.version "5.6")
-       ) kernelPackages.wireguard;
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
