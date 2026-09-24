@@ -1,33 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.31.1 -> 1.31.2
-Date: Thu, 24 Sep 2026 10:17:53 +0000
-Message-ID: <566469.patch.a818383d540e@nixpkgs.nixlore.dev>
-In-Reply-To: <566469@nixpkgs.nixlore.dev>
-References: <566469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.1
+Date: Thu, 24 Sep 2026 10:18:50 +0000
+Message-ID: <566467.c5812246788@nixpkgs.nixlore.dev>
+In-Reply-To: <566467@nixpkgs.nixlore.dev>
+References: <566467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566469/commits/a818383d540efb1a4467f264bd34d5d95fa2bd0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566467#issuecomment-5812246788
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index f468011bcadf..02e3b3559568 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.31.1";
--  hash = "sha256-n+qpiy9Rxjs1iHgadKNtoWvn6Wjetr7puEWv8xlIIso=";
--  npmDepsHash = "sha256-vtqg6TiOfeZgLJg/WicVkkIz/KU5GxltP+OiM4SZk88=";
--  vendorHash = "sha256-310UdWRvb3bIlsFVGQ//uELuz4kG6JXxFTDkPUaDP70=";
-+  version = "1.31.2";
-+  hash = "sha256-NQ3p5uSS6T7Lt2fKu9oBISzx2QCkZmf5oREplrJhAwQ=";
-+  npmDepsHash = "sha256-ygWPlouxmkfHntxBz8QgjU5Or/aPZIqct9n9VRpV6lI=";
-+  vendorHash = "sha256-SKTMCjtVL6lGRm7xNF1ZDDRTgKVYzCgfLHjiSlIxtvE=";
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566467`
+Commit: [`83605068f43475524cd0dea45091b3b80200287e`](https://github.com/NixOS/nixpkgs/commit/83605068f43475524cd0dea45091b3b80200287e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83605068f43475524cd0dea45091b3b80200287e..pull/566467/head))
+Merge: [`6bf61814e7911991e6aaf40e2117784153fee1c2`](https://github.com/NixOS/nixpkgs/commit/6bf61814e7911991e6aaf40e2117784153fee1c2)
+
+Logs: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/35985886611/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
