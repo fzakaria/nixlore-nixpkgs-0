@@ -1,49 +1,65 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pywayland: 0.4.18 -> 0.4.19
-Date: Thu, 24 Sep 2026 10:13:05 +0000
-Message-ID: <566468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pywayland: 0.4.18 -> 0.4.19
+Date: Thu, 24 Sep 2026 10:13:06 +0000
+Message-ID: <566468.patch.0b90a3caf50f@nixpkgs.nixlore.dev>
+In-Reply-To: <566468@nixpkgs.nixlore.dev>
+References: <566468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566468/commits/0b90a3caf50f3d9c42e8dbb1fcda55f651f1430f
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flacjacket/pywayland/releases/tag/v0.4.19
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566468
-base-commit: 9405556b559493fdf0d4e967d4fe50767b433664
+ .../python-modules/pywayland/default.nix       | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pywayland/default.nix b/pkgs/development/python-modules/pywayland/default.nix
+index add93074f19b..37f43c507bc8 100644
+--- a/pkgs/development/python-modules/pywayland/default.nix
++++ b/pkgs/development/python-modules/pywayland/default.nix
+@@ -5,32 +5,34 @@
+   python,
+   cffi,
+   pkg-config,
++  setuptools,
+   wayland,
++  wayland-protocols,
+   wayland-scanner,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pywayland";
+-  version = "0.4.18";
+-  format = "setuptools";
++  version = "0.4.19";
++  pyproject = true;
++  build-system = [ setuptools ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-WYreAng6rQWjKPZjtRtpTFq2i9XR4JJsDaPFISxWZTM=";
++    hash = "sha256-nYR49bDfNUAzPM+FpV/os0FQssKMaFgF3p/6hViYVJ4=";
+   };
+ 
+   depsBuildBuild = [ pkg-config ];
+-  nativeBuildInputs = [ wayland-scanner ];
++  nativeBuildInputs = [
++    wayland-protocols
++    wayland-scanner
++  ];
+   propagatedNativeBuildInputs = [ cffi ];
+   buildInputs = [ wayland ];
+   propagatedBuildInputs = [ cffi ];
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  postBuild = ''
+-    ${python.pythonOnBuildForHost.interpreter} pywayland/ffi_build.py
+-  '';
+-
+   # Tests need this to create sockets
+   preCheck = ''
+     export XDG_RUNTIME_DIR="$PWD"
