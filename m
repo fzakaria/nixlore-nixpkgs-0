@@ -1,21 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetCorePackages: add riscv64-linux support
-Date: Wed, 23 Sep 2026 22:35:51 +0000
-Message-ID: <557475.c5804087537@nixpkgs.nixlore.dev>
-In-Reply-To: <557475@nixpkgs.nixlore.dev>
-References: <557475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voxtype: add HIP variant
+Date: Thu, 24 Sep 2026 11:13:23 +0000
+Message-ID: <557139.c5812967202@nixpkgs.nixlore.dev>
+In-Reply-To: <557139@nixpkgs.nixlore.dev>
+References: <557139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557475#issuecomment-5804087537
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#issuecomment-5812967202
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm pretty happy with #564606 now. It's not a replacement for this, but it might be a good starting point for creating cross-bootstrap artifacts. It could use review and testing on a riscv64 machine.
-
-Hi,
-
-I will update this PR once yours is merged. Thanks again for your time on this matter.
-
-Best Regards
+Since @SuperSandro2000 doesn't reply, let's remove the last commit, and maybe we can commit it later. Also, in that `git rebase` @pbek you will perform, it'd be slightly more accurate to make the 3rd and last commit be `voxtype-hip: init` - as that's a real package you add here.
