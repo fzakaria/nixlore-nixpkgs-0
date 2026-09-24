@@ -1,122 +1,58 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: audacious: GTK backend disabled (-Dgtk=false) drops 16 plugins; upstream GTK UI is still maintained
-Date: Thu, 24 Sep 2026 04:57:29 +0000
-Message-ID: <566392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql_19: 19beta3 -> 19beta4
+Date: Thu, 24 Sep 2026 04:58:12 +0000
+Message-ID: <566393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566392
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566393
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Upstream changes: https://github.com/postgres/postgres/compare/REL_19_BETA3...REL_19_BETA4
 
-nixpkgs builds audacious with the Qt backend only:
+* `postgresql19Packages.pgactive` fails to build against beta4 but it doesn't seem to have an issue open yet
+* The same 22 plugins + their 10 `.tests` from beta3 are still failing here
+  * and `pg_squeeze.tests.extension` which builds but its test fails, see https://github.com/NixOS/nixpkgs/pull/566397
+  * pgroonga fixed in https://github.com/NixOS/nixpkgs/pull/566413
+  * pg_hll fixed in https://github.com/NixOS/nixpkgs/pull/566414
+  * anonymizer fixed in https://github.com/NixOS/nixpkgs/pull/566457
+* related: citus was marked broken on pg18, but is fixed now: https://github.com/NixOS/nixpkgs/pull/567619
+* related: setting `__structuredAttrs`: https://github.com/NixOS/nixpkgs/pull/566600
 
-- `pkgs/by-name/au/audacious-bare/package.nix` passes `-Dgtk=false`
-- `pkgs/by-name/au/audacious-plugins/package.nix` passes `-Dgtk=false`
+## Things done
 
-Upstream's meson defaults are `qt=true` **and** `gtk=true`, so nixpkgs is the side
-deviating from the upstream default. The only knob currently exposed is `withPlugins`
-(`pkgs/top-level/all-packages.nix`): there is no way to get GTK without an override.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Disabling GTK costs **16 plugins**. Diffing the output of the stock `audacious-plugins`
-against a 4.6.1 build with `-Dgtk=true`:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `General`: `albumart`, `aosd`, `filebrowser`, `gtkui`, `hotkey`, `lyrics-gtk`,
-  `playback-history`, `playlist-manager`, `search-tool`, `skins`, `statusicon`
-- `Effect`: `ladspa`
-- `Visualization`: `blur_scope`, `cairo-spectrum`, `gl-spectrum`, `vumeter`
-
-(`skins` here is the Winamp-skinned GTK interface, distinct from `skins-qt`, which we
-do ship.)
-
-## Why the original rationale looks stale
-
-GTK was dropped in https://github.com/NixOS/nixpkgs/pull/93240 (2020), which said:
-
-> Since version 4.0.0, the Qt version is the default. Development of the GTK version
-> seems to have ceased: "new features will only be added to the Qt UI going forward".
-> I've therefore combined the `audacious` and `audaciousQt5` packages, so that we only
-> have `audacious` with Qt.
-
-(The literal `-Dgtk=false` came later, with the meson port in
-https://github.com/NixOS/nixpkgs/pull/185165; the Qt6 port in
-https://github.com/NixOS/nixpkgs/pull/324857 kept it.)
-
-Upstream's GTK interface has kept receiving commits well past 4.0, frequently in
-lockstep with the Qt one:
-
-- `eec367c5` (2026-05-31) gtkui: Fix slider knob click behavior with GTK 3
-- `d07e1fe1` (2026-05-02) gtkui/qtui/skins: Allow sorting playlist entries by bitrate
-- `e16e9f86` (2026-04-07) playback-history: Add menu item to gtkui/skins
-- `d8d91d15` (2026-02-16) gtkui: Support file creation/modification dates
-- `4610fe28` (2026-02-24) Bump GTK 3 version requirement to 3.24
-
-`libaudgui` — the GTK counterpart to `libaudqt` (built only when `gtk` is enabled, per
-`src/meson.build`; it links `gtk_dep` directly, `src/libaudgui/meson.build:56`) — is
-likewise still maintained. It is also exactly what the missing plugins listed above link
-against, which is why they all disappear together.
-
-## Enabling GTK would not change the default interface
-
-I expected this to be the blocker, but it is not. When both `USE_QT` and `USE_GTK` are
-compiled in, `aud_init()` picks the mainloop from the config key `use_qt`, which
-defaults to TRUE:
-
-- `src/libaudcore/config.cc:45` — `"use_qt", "TRUE"` in `core_defaults[]`
-- `src/libaudcore/runtime.cc:305` — under `#if defined(USE_QT) && defined(USE_GTK)`,
-  `if (aud_get_bool("use_qt")) aud_set_mainloop_type(MainloopType::Qt);`
-
-So a build with both backends still starts in the **Qt** interface by default. GTK stays
-opt-in, via `audacious --gtk` (the `--gtk` / `--qt` flags only exist when both backends
-are compiled — `src/audacious/main.cc:96`) or via the toggle in the Qt preferences
-window (`libaudqt/prefs-window-qt.cc:223`).
-
-## Cost
-
-Measured on x86_64-linux with 4.6.1:
-
-- closure size: **+1.72 MiB** (`audacious` +863 KiB, `audacious-plugins` +899 KiB)
-- new build inputs: `gtk3` (both packages) and `json-glib` (plugins — required by
-  `lyrics-gtk`; without it meson fails with
-  `src/lyrics-gtk/meson.build:1:16: ERROR: Dependency "json-glib-1.0" not found`)
-- `vgmstream` is rebuilt as a dependent of `audacious-bare`
-
-## Working recipe
-
-I have been running this overlay on a NixOS 26.11 machine since 2026-09-24 without
-problems (`--gtk` starts the GTK interface, the 16 plugins above load, `ldd` reports no
-missing libraries):
-
-```nix
-audacious-bare = prev.audacious-bare.overrideAttrs (old: {
-  buildInputs = old.buildInputs ++ [ prev.gtk3 ];
-  mesonFlags = [ "-Dgtk=true" "-Dbuildstamp=NixOS" ];
-});
-audacious-plugins = prev.audacious-plugins.overrideAttrs (old: {
-  buildInputs = old.buildInputs ++ [
-    prev.gtk3
-    prev.json-glib # required by lyrics-gtk
-  ];
-  mesonFlags = [ "-Dgtk=true" ];
-});
-```
-
-Both packages have to be switched together — they share the plugin ABI, so changing only
-one produces a mismatch.
-
-## Suggestion
-
-Drop `-Dgtk=false` from both packages and let the upstream default apply.
-
-Costs 1.72 MiB of closure and two build inputs; does not change which interface users
-get by default.
-
-@thiagokokada — you are a listed maintainer and the author of #185165, which is where
-`-Dgtk=false` was introduced. Does the "GTK development has ceased" reasoning still
-stand today?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/566392
+GitHub: https://github.com/NixOS/nixpkgs/pull/566393
+base-commit: 531062ef77c040cd714a062cd63f5e0e55248419
