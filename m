@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] patchelf: 0.15.2 -> 0.19.1
-Date: Thu, 24 Sep 2026 12:16:28 +0000
-Message-ID: <566481.closed.1790252188@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 12:16:30 +0000
+Message-ID: <566481.reopened.1790252190@nixpkgs.nixlore.dev>
 In-Reply-To: <566481@nixpkgs.nixlore.dev>
 References: <566481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
