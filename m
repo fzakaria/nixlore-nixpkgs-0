@@ -1,15 +1,19 @@
-From: "RumBugen" <RumBugen@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_An_issue_was_discovered_in_HAProxy_3.3.0_through_3.4.4_and_?= =?utf-8?q?=E2=80=A6?=
-Date: Wed, 23 Sep 2026 22:06:03 +0000
-Message-ID: <563491.closed.1790201163@nixpkgs.nixlore.dev>
-In-Reply-To: <563491@nixpkgs.nixlore.dev>
-References: <563491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: rename from fastpotify; 0.7.1 -> 0.10.1
+Date: Thu, 24 Sep 2026 08:07:49 +0000
+Message-ID: <563375.r5301569901@nixpkgs.nixlore.dev>
+In-Reply-To: <563375@nixpkgs.nixlore.dev>
+References: <563375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563491
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563375#pullrequestreview-5301569901
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM: Build and work perfect on my pc <3
+
+Reviewed-by: Cleboost <Cleboost@users.noreply.github.com>
