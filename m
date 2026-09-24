@@ -1,54 +1,52 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.gramps-gedcom7: init at 0.4.1
-Date: Thu, 24 Sep 2026 10:48:22 +0000
-Message-ID: <566475.patch.521a99fe3c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.gramps-ql: init at 0.5.0
+Date: Thu, 24 Sep 2026 10:48:23 +0000
+Message-ID: <566475.patch.ede07026d199@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/521a99fe3c62221015d8203ba5d0c5d7ae1b676b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/ede07026d199348bdabbb910abc0eee5a9ee8275
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DavidMStraub/gramps-gedcom7
+https://github.com/DavidMStraub/gramps-ql
 ---
- .../python-modules/gramps-gedcom7/default.nix | 62 +++++++++++++++++++
+ .../python-modules/gramps-ql/default.nix      | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/gramps-gedcom7/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gramps-ql/default.nix
 
-diff --git a/pkgs/development/python-modules/gramps-gedcom7/default.nix b/pkgs/development/python-modules/gramps-gedcom7/default.nix
+diff --git a/pkgs/development/python-modules/gramps-ql/default.nix b/pkgs/development/python-modules/gramps-ql/default.nix
 new file mode 100644
-index 000000000000..4ea613b0764b
+index 000000000000..6ad1e8f6ea25
 --- /dev/null
-+++ b/pkgs/development/python-modules/gramps-gedcom7/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/gramps-ql/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  click,
-+  gedcom7,
-+  gobject-introspection,
++  fetchFromGitHub,
 +  gramps,
-+  gtk3,
++  pyparsing,
 +  pytestCheckHook,
 +  setuptools-scm,
 +  setuptools,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "gramps-gedcom7";
-+  version = "0.4.1";
++  pname = "gramps-ql";
++  version = "0.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "DavidMStraub";
-+    repo = "gramps-gedcom7";
++    repo = "gramps-ql";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9o/1J6sDSJ/Db3ncaXfb8FSZ87yRYJUWTHxCRML5yh4=";
++    hash = "sha256-EBmReELjLWjV+xqbMbPg9yiBf5TP4V2GmoXABzb4f3s=";
 +  };
 +
 +  build-system = [
@@ -57,45 +55,34 @@ index 000000000000..4ea613b0764b
 +  ];
 +
 +  dependencies = [
-+    click
-+    gedcom7
 +    gramps
++    pyparsing
 +  ];
 +
 +  nativeCheckInputs = [
-+    gobject-introspection
-+    gtk3
 +    pytestCheckHook
++    writableTmpDirAsHomeHook
 +  ];
 +
-+  disabledTests = [
-+    # Wrong MIME type detected for .1 file extension
-+    "test_media_with_an_unknown_type_is_given_one_and_reported"
-+  ];
-+
-+  # https://github.com/NixOS/nixpkgs/issues/149812
-+  # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
-+  strictDeps = false;
-+
-+  pythonImportsCheck = [ "gramps_gedcom7" ];
++  pythonImportsCheck = [ "gramps_ql" ];
 +
 +  meta = {
-+    description = "GEDCOM 7 support for Gramps";
-+    homepage = "https://github.com/DavidMStraub/gramps-gedcom7";
-+    changelog = "https://github.com/DavidMStraub/gramps-gedcom7/releases/tag/${finalAttrs.src.tag}";
++    description = "GQL - the Gramps Query Language";
++    homepage = "https://github.com/DavidMStraub/gramps-ql";
++    changelog = "https://github.com/DavidMStraub/gramps-ql/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92711f5a44e6..7f8c1f546dc2 100644
+index 7f8c1f546dc2..d198ba12ee50 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7332,6 +7332,8 @@ self: super: with self; {
+@@ -7334,6 +7334,8 @@ self: super: with self; {
  
-   gramps = callPackage ../development/python-modules/gramps { };
+   gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
  
-+  gramps-gedcom7 = callPackage ../development/python-modules/gramps-gedcom7 { };
++  gramps-ql = callPackage ../development/python-modules/gramps-ql { };
 +
    grandalf = callPackage ../development/python-modules/grandalf { };
  
