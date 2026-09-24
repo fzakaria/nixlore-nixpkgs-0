@@ -1,19 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.10.6 -> 0.11.3
-Date: Thu, 24 Sep 2026 10:43:00 +0000
-Message-ID: <565963.r5303297326@nixpkgs.nixlore.dev>
-In-Reply-To: <565963@nixpkgs.nixlore.dev>
-References: <565963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudfoundry-cli: Update `ldflags` to fix corrupted version
+Date: Thu, 24 Sep 2026 10:59:55 +0000
+Message-ID: <565862.rc4092811913@nixpkgs.nixlore.dev>
+In-Reply-To: <565862.patch.f584225bea57@nixpkgs.nixlore.dev>
+References: <565862@nixpkgs.nixlore.dev> <565862.patch.f584225bea57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565963#pullrequestreview-5303297326
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565862#discussion_r4092811913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+> @@ -32,15 +33,22 @@ buildGoModule (finalAttrs: {
+> [...]
+>      mv "$out/bin/cli" "$out/bin/cf"
+>      installShellCompletion --bash $bashCompletionScript
+>    '';
+>  
+> +  doInstallCheck = true;
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
 
-Approved automatically on behalf of @iamanaws (78835633) following the successful run of `nixpkgs-review` ([Logs](https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/35988321703/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+```suggestion
+    versionCheckHook
+    writableTmpDirAsHomeHook
+```
