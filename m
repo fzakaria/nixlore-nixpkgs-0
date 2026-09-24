@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
-Date: Thu, 24 Sep 2026 20:14:39 +0000
-Message-ID: <565702.c5821524615@nixpkgs.nixlore.dev>
-In-Reply-To: <565702@nixpkgs.nixlore.dev>
-References: <565702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fooyin: 0.12.6 -> 0.13.1
+Date: Thu, 24 Sep 2026 21:19:03 +0000
+Message-ID: <565675.c5822415059@nixpkgs.nixlore.dev>
+In-Reply-To: <565675@nixpkgs.nixlore.dev>
+References: <565675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#issuecomment-5821524615
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565675#issuecomment-5822415059
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m setting this to draft until Swift makes it through the current staging-next cycle. The Glibc and GCC updates broke a few things, which will create conflicts with this PR once the fixes are merged back into staging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565675`
+Commit: `96912551fa1e4aa74b585adba46b0c6576c4db66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
