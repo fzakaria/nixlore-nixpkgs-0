@@ -1,17 +1,32 @@
-From: "Glassyiris" <Glassyiris@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daed: drop
-Date: Thu, 24 Sep 2026 14:00:32 +0000
-Message-ID: <566501.r5305471111@nixpkgs.nixlore.dev>
-In-Reply-To: <566501@nixpkgs.nixlore.dev>
-References: <566501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cuda_compat: return `null` on unsupported platforms, ignore `libcrypto` shared objects
+Date: Thu, 24 Sep 2026 14:02:42 +0000
+Message-ID: <566290.c5815611862@nixpkgs.nixlore.dev>
+In-Reply-To: <566290@nixpkgs.nixlore.dev>
+References: <566290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566501#pullrequestreview-5305471111
-X-GitHub-Login: Glassyiris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566290#issuecomment-5815611862
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Glassyiris <Glassyiris@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566290 --extra-nixpkgs-config '{ cudaSupport = true; allowBroken = true; allowUnfree = true; }' --tests`
+Commit: `4692c021a8a6602792d762f33a19a68923f6c74e`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- tests.pkg-config.defaultPkgConfigPackages.ompi
+- tests.pkg-config.defaultPkgConfigPackages.ompi-cxx
+- tests.pkg-config.defaultPkgConfigPackages.ompi-fort
+- tests.pkg-config.defaultPkgConfigPackages.ompi-f90
+- tests.pkg-config.defaultPkgConfigPackages.ompi-f77
+- tests.pkg-config.defaultPkgConfigPackages.ompi-c
