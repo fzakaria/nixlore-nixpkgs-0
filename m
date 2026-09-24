@@ -1,33 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudfoundry-cli: Update `ldflags` to fix corrupted version
-Date: Thu, 24 Sep 2026 13:00:47 +0000
-Message-ID: <565862.rc4093878795@nixpkgs.nixlore.dev>
-In-Reply-To: <565862.patch.f584225bea57@nixpkgs.nixlore.dev>
-References: <565862@nixpkgs.nixlore.dev> <565862.patch.f584225bea57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] aws-*: upgrade AWS C libraries to latest versions
+Date: Thu, 24 Sep 2026 13:53:48 +0000
+Message-ID: <565568.c5815456417@nixpkgs.nixlore.dev>
+In-Reply-To: <565568@nixpkgs.nixlore.dev>
+References: <565568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565862#discussion_r4093878795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565568#issuecomment-5815456417
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
-> @@ -32,15 +34,23 @@ buildGoModule (finalAttrs: {
-> [...]
->  
->    postInstall = ''
->      mv "$out/bin/cli" "$out/bin/cf"
->      installShellCompletion --bash $bashCompletionScript
->    '';
->  
-> +  doInstallCheck = true;
-> +
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  versionCheckKeepEnvironment = [ "HOME" ];
+Command: `nixpkgs-review pr 565568 --package-regex aws-*`
+Commit: `1d90cb709c8b0e2ee08bcc5124c9116560c2e890`
 
-```
+---
+### `x86_64-linux`
 
-now actually tested locally and things are working
+  :white_check_mark: 13 packages built:
+
+- aws-c-auth
+- aws-c-cal
+- aws-c-common
+- aws-c-compression
+- aws-c-event-stream
+- aws-c-http
+- aws-c-io
+- aws-c-mqtt
+- aws-c-s3
+- aws-c-sdkutils
+- aws-checksums
+- aws-crt-cpp
+- aws-sdk-cpp
