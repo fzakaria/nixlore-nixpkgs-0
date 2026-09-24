@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchelf: 0.15.2 -> 0.19.1
-Date: Thu, 24 Sep 2026 19:36:18 +0000
-Message-ID: <566481.c5820899855@nixpkgs.nixlore.dev>
-In-Reply-To: <566481@nixpkgs.nixlore.dev>
-References: <566481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{22,23,git}.compiler-rt: fix no-libc build on aarch64-linux
+Date: Thu, 24 Sep 2026 19:37:09 +0000
+Message-ID: <566346.r5309272604@nixpkgs.nixlore.dev>
+In-Reply-To: <566346@nixpkgs.nixlore.dev>
+References: <566346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566481#issuecomment-5820899855
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566346#pullrequestreview-5309272604
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and it's stable (it is provided as a release in patchelf repo).
+Approved.
 
-I don't think that's sufficient criteria given past breakage of this given the regressions for nixpkgs past releases had.
+@RossComputerGuy @Ericson2314 - any thoughts? I think this looks an acceptable workaround for now until we can get LLVM rewired as needed. I don't think it puts nixpkgs in a worse position than it is already in.
+
+Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
