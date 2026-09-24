@@ -1,15 +1,17 @@
-From: "kaayzouee" <kaayzouee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: 12.1.2 -> 12.1.4
-Date: Thu, 24 Sep 2026 14:36:51 +0000
-Message-ID: <563623.c5816230816@nixpkgs.nixlore.dev>
-In-Reply-To: <563623@nixpkgs.nixlore.dev>
-References: <563623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdf2image: patch remaining poppler_path defaults
+Date: Thu, 24 Sep 2026 18:54:36 +0000
+Message-ID: <563612.c5820256779@nixpkgs.nixlore.dev>
+In-Reply-To: <563612@nixpkgs.nixlore.dev>
+References: <563612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563623#issuecomment-5816230816
-X-GitHub-Login: kaayzouee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563612#issuecomment-5820256779
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your info, I’ll bump ghidra to 12.1.4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7624
