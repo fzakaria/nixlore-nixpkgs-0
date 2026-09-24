@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syncthingtray-minimal: 2.1.2 -> 2.1.6
-Date: Mon, 14 Sep 2026 04:09:39 +0000
-Message-ID: <486692.c5658877866@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 09:57:26 +0000
+Message-ID: <486692.c5811937900@nixpkgs.nixlore.dev>
 In-Reply-To: <486692@nixpkgs.nixlore.dev>
 References: <486692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486692#issuecomment-5658877866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486692#issuecomment-5811937900
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for syncthingtray-minimal is: https://github.com/Martchus/syncthin
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/Martchus/syncthingtray/releases/tag/v2.1.5)
+- [Release on GitHub](https://github.com/Martchus/syncthingtray/releases/tag/v2.1.6)
 
-- [Compare changes on GitHub](https://github.com/Martchus/syncthingtray/compare/v2.1.2...v2.1.5)
+- [Compare changes on GitHub](https://github.com/Martchus/syncthingtray/compare/v2.1.2...v2.1.6)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for syncthingtray-minimal is: https://github.com/Martchus/syncthin
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.1.5 with grep in /nix/store/5fzb7qri64v6wfnnpy8624142jmzcj4n-syncthingtray-2.1.5
-- found 2.1.5 in filename of file in /nix/store/5fzb7qri64v6wfnnpy8624142jmzcj4n-syncthingtray-2.1.5
+- found 2.1.6 with grep in /nix/store/i7xib7wr8pz639szph2824d5rl3q8kiq-syncthingtray-2.1.6
+- found 2.1.6 in filename of file in /nix/store/i7xib7wr8pz639szph2824d5rl3q8kiq-syncthingtray-2.1.6
 
 ---
 
@@ -56,7 +56,7 @@ syncthingtray-minimal
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/5fzb7qri64v6wfnnpy8624142jmzcj4n-syncthingtray-2.1.5 \
+nix-store -r /nix/store/i7xib7wr8pz639szph2824d5rl3q8kiq-syncthingtray-2.1.6 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -68,16 +68,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A syncthingtray-minimal https://github.com/r-ryantm/nixpkgs/archive/4e0419148c01e60f8fec9407254a3127852011db.tar.gz
+nix-build -A syncthingtray-minimal https://github.com/r-ryantm/nixpkgs/archive/27d9f747ae8a08d5ce9f6312a360cd4577a1578c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/4e0419148c01e60f8fec9407254a3127852011db#syncthingtray-minimal
+nix build github:r-ryantm/nixpkgs/27d9f747ae8a08d5ce9f6312a360cd4577a1578c#syncthingtray-minimal
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/5fzb7qri64v6wfnnpy8624142jmzcj4n-syncthingtray-2.1.5
-ls -la /nix/store/5fzb7qri64v6wfnnpy8624142jmzcj4n-syncthingtray-2.1.5/bin
+ls -la /nix/store/i7xib7wr8pz639szph2824d5rl3q8kiq-syncthingtray-2.1.6
+ls -la /nix/store/i7xib7wr8pz639szph2824d5rl3q8kiq-syncthingtray-2.1.6/bin
 ```
 ---
 
@@ -95,7 +95,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `4e0419148c01e60f8fec9407254a3127852011db`
+Commit: `27d9f747ae8a08d5ce9f6312a360cd4577a1578c`
 
 ---
 ### `x86_64-linux`
