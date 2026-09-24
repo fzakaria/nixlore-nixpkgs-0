@@ -1,17 +1,19 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] b612: update meta.homepage link
-Date: Thu, 24 Sep 2026 13:15:01 +0000
-Message-ID: <566507.r5304917861@nixpkgs.nixlore.dev>
-In-Reply-To: <566507@nixpkgs.nixlore.dev>
-References: <566507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 0.4.1 -> 0.5.0
+Date: Thu, 24 Sep 2026 13:15:51 +0000
+Message-ID: <566353.r5304927662@nixpkgs.nixlore.dev>
+In-Reply-To: <566353@nixpkgs.nixlore.dev>
+References: <566353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566507#pullrequestreview-5304917861
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566353#pullrequestreview-5304927662
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
