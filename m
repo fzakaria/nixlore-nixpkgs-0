@@ -1,30 +1,19 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywayland: 0.4.18 -> 0.4.19
-Date: Thu, 24 Sep 2026 10:19:42 +0000
-Message-ID: <566468.c5812258871@nixpkgs.nixlore.dev>
-In-Reply-To: <566468@nixpkgs.nixlore.dev>
-References: <566468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty-bin: 0.49.0 -> 0.49.1
+Date: Thu, 24 Sep 2026 10:20:42 +0000
+Message-ID: <566456.r5303056218@nixpkgs.nixlore.dev>
+In-Reply-To: <566456@nixpkgs.nixlore.dev>
+References: <566456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566468#issuecomment-5812258871
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566456#pullrequestreview-5303056218
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM
 
-Command: `nixpkgs-review pr 566468`
-Commit: `0b90a3caf50f3d9c42e8dbb1fcda55f651f1430f`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.pywayland
-- python313Packages.pywayland
-- waydroid-helper
-- owocr
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
