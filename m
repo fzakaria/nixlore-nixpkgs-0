@@ -1,12 +1,12 @@
 From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.siderolabs_talos: 0.11.0 -> 0.12.0
-Date: Thu, 24 Sep 2026 17:02:47 +0000
-Message-ID: <566578.c5818563325@nixpkgs.nixlore.dev>
-In-Reply-To: <566578@nixpkgs.nixlore.dev>
-References: <566578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.55.0 -> 0.56.1
+Date: Thu, 24 Sep 2026 17:02:49 +0000
+Message-ID: <566577.c5818563785@nixpkgs.nixlore.dev>
+In-Reply-To: <566577@nixpkgs.nixlore.dev>
+References: <566577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566578#issuecomment-5818563325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566577#issuecomment-5818563785
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566578`
-Commit: `ac09cded65a7474964f1222ca62430392959aeaf`
+Command: `nixpkgs-review pr 566577`
+Commit: `0dc16f23c7feef876a70607f7cc0a4aeeb70a2af`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- terraform-providers.siderolabs_talos
+- terraform-providers.ubiquiti-community_unifi
 
 ---
 ### `aarch64-linux`
 
   ✅ 1 package built:
 
-- terraform-providers.siderolabs_talos
+- terraform-providers.ubiquiti-community_unifi
 
 ---
 ### `aarch64-darwin`
 
   ✅ 1 package built:
 
-- terraform-providers.siderolabs_talos
+- terraform-providers.ubiquiti-community_unifi
