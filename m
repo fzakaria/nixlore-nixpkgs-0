@@ -1,15 +1,16 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] immich: 2.7.5 -> 3.0.1
-Date: Tue, 22 Sep 2026 17:08:07 +0000
-Message-ID: <539560.c5780701636@nixpkgs.nixlore.dev>
-In-Reply-To: <539560@nixpkgs.nixlore.dev>
-References: <539560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davmail: 6.8.0 -> 6.8.1
+Date: Thu, 24 Sep 2026 17:32:30 +0000
+Message-ID: <539840.c5818991513@nixpkgs.nixlore.dev>
+In-Reply-To: <539840@nixpkgs.nixlore.dev>
+References: <539840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539560#issuecomment-5780701636
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539840#issuecomment-5818991513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran into this issue and would really love to see it backported since 26.05 is still in support until the end of 2026.
+Successfully created backport PR for `release-26.05`:
+- #566588
