@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] b612: update meta.homepage link
-Date: Thu, 24 Sep 2026 13:14:25 +0000
-Message-ID: <565049.c5814828280@nixpkgs.nixlore.dev>
-In-Reply-To: <565049@nixpkgs.nixlore.dev>
-References: <565049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pumpkin: install whitelist.json into the data subdirectory pumpkin reads
+Date: Thu, 24 Sep 2026 13:29:15 +0000
+Message-ID: <564671.c5815064282@nixpkgs.nixlore.dev>
+In-Reply-To: <564671@nixpkgs.nixlore.dev>
+References: <564671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565049#issuecomment-5814828280
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564671#issuecomment-5815064282
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566507
+From my side its approved, but i have no merge right.
