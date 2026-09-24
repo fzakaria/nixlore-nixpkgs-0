@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: 4.13.0 -> 4.14.1
-Date: Thu, 24 Sep 2026 14:42:00 +0000
-Message-ID: <566367.c5816314809@nixpkgs.nixlore.dev>
-In-Reply-To: <566367@nixpkgs.nixlore.dev>
-References: <566367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.136.1 -> 1.139.0
+Date: Thu, 24 Sep 2026 14:42:02 +0000
+Message-ID: <566524.c5816315173@nixpkgs.nixlore.dev>
+In-Reply-To: <566524@nixpkgs.nixlore.dev>
+References: <566524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566367#issuecomment-5816314809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566524#issuecomment-5816315173
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@t4ccer wants to merge this PR.
+@ryota2357 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: t4ccer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: t4ccer is a maintainer of all touched packages on the staging branch.
+- :white_check_mark: ryota2357 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryota2357 is a maintainer of all touched packages on the master branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
