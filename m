@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyparty: 1.20.23 -> 1.20.24
-Date: Thu, 24 Sep 2026 05:37:19 +0000
-Message-ID: <566238.c5808351461@nixpkgs.nixlore.dev>
-In-Reply-To: <566238@nixpkgs.nixlore.dev>
-References: <566238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asdf-vm: 0.20.1 -> 0.20.2
+Date: Thu, 24 Sep 2026 05:41:28 +0000
+Message-ID: <566396.c5808390655@nixpkgs.nixlore.dev>
+In-Reply-To: <566396@nixpkgs.nixlore.dev>
+References: <566396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566238#issuecomment-5808351461
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566396#issuecomment-5808390655
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shelvacu wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shelvacu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shelvacu is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 566396`
+Commit: [`e10fd98456afb63c158d8c74df80dc1310c603f1`](https://github.com/NixOS/nixpkgs/commit/e10fd98456afb63c158d8c74df80dc1310c603f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e10fd98456afb63c158d8c74df80dc1310c603f1..pull/566396/head))
+Merge: [`babde31f49a0f6314f8d543f147486441878896a`](https://github.com/NixOS/nixpkgs/commit/babde31f49a0f6314f8d543f147486441878896a)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/35960767019/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- asdf-vm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- asdf-vm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- asdf-vm
