@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] onnxruntime: fix build with gcc 16
-Date: Thu, 24 Sep 2026 04:08:42 +0000
-Message-ID: <566340.r5299679242@nixpkgs.nixlore.dev>
-In-Reply-To: <566340@nixpkgs.nixlore.dev>
-References: <566340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hypothesis: 6.156.1 -> 6.168.1
+Date: Thu, 24 Sep 2026 04:11:00 +0000
+Message-ID: <566336.closed.1790223060@nixpkgs.nixlore.dev>
+In-Reply-To: <566336@nixpkgs.nixlore.dev>
+References: <566336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566340#pullrequestreview-5299679242
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Closed without merging.
