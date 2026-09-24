@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: fix 2.32.3-1 hash
-Date: Thu, 24 Sep 2026 15:54:23 +0000
-Message-ID: <566492.c5817511342@nixpkgs.nixlore.dev>
-In-Reply-To: <566492@nixpkgs.nixlore.dev>
-References: <566492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 1.29.1 -> 1.30
+Date: Thu, 24 Sep 2026 15:54:39 +0000
+Message-ID: <566551.merged.1790265279@nixpkgs.nixlore.dev>
+In-Reply-To: <566551@nixpkgs.nixlore.dev>
+References: <566551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566492#issuecomment-5817511342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume yes
+Merged into master as aed62c8bc6a2b82f21afadf1dd1290bfab3f3b10.
