@@ -1,12 +1,12 @@
 From: "Kellan Stevens" <github@kellanstevens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add kellanstevens
-Date: Thu, 24 Sep 2026 11:06:47 +0000
-Message-ID: <566483.patch.2bc724e87355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] unifi-endpoint: init at 1.0.4-20
+Date: Thu, 24 Sep 2026 11:06:48 +0000
+Message-ID: <566483.patch.53c28857d076@nixpkgs.nixlore.dev>
 In-Reply-To: <566483@nixpkgs.nixlore.dev>
 References: <566483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483/commits/2bc724e873551638f9c8ec0bb5510d8e6582a931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483/commits/53c28857d0767e96b95933ad0e0978b8ede63181
 X-GitHub-Login: KellanStevens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,137 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/un/unifi-endpoint/package.nix | 124 +++++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/un/unifi-endpoint/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d73660263cb5..6d4ed7901c77 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14897,6 +14897,11 @@
-     githubId = 15373888;
-     name = "Claudius Holeksa";
-   };
-+  kellanstevens = {
-+    name = "Kellan Stevens";
-+    github = "KellanStevens";
-+    githubId = 45543616;
+diff --git a/pkgs/by-name/un/unifi-endpoint/package.nix b/pkgs/by-name/un/unifi-endpoint/package.nix
+new file mode 100644
+index 000000000000..ea8d09a58865
+--- /dev/null
++++ b/pkgs/by-name/un/unifi-endpoint/package.nix
+@@ -0,0 +1,124 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++  writeShellScript,
++  curl,
++  jq,
++  common-updater-scripts,
++  fontconfig,
++  freetype,
++  icu,
++  krb5,
++  libGL,
++  libice,
++  libsm,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxkbcommon,
++  libxrandr,
++  libxrender,
++  openssl,
++}:
++
++stdenv.mkDerivation {
++  pname = "unifi-endpoint";
++  version = "1.0.4-20";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchurl {
++    url = "https://fw-download.ubnt.com/data/unifi-endpoint-desktop-app-deb/bed2-linux-1.0.4-20-ff164d14-a211-419d-9a04-43192d56a952.deb";
++    hash = "sha256-5UNCzJxRTllGllfgYBSdRvc3G3/bLZ//HrNENIBDEfo=";
 +  };
-   keller00 = {
-     name = "Mark Keller";
-     email = "markooo.keller@gmail.com";
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    fontconfig
++    (lib.getLib stdenv.cc.cc)
++  ];
++
++  # Loaded with dlopen by the .NET runtime and Avalonia rather than linked.
++  runtimeDependencies = [
++    (lib.getLib freetype)
++    (lib.getLib icu)
++    (lib.getLib krb5)
++    libGL
++    libice
++    libsm
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxkbcommon
++    libxrandr
++    libxrender
++    (lib.getLib openssl)
++  ];
++
++  # Self-contained single-file .NET executables: stripping corrupts the
++  # appended bundle.
++  dontStrip = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r usr/lib usr/share $out/
++    cp -r etc $out/etc
++
++    # The daemon only talks to a GUI whose /proc/<pid>/exe is
++    # /usr/lib/UniFi-Endpoint/UIDSTD.Avalonia, so the launcher must exec it
++    # from there (the NixOS module bind-mounts this package at that path).
++    mkdir -p $out/bin
++    cat > $out/bin/unifi-endpoint <<EOF
++    #!${stdenv.shell}
++    exec /usr/lib/UniFi-Endpoint/UIDSTD.Avalonia "\$@"
++    EOF
++    chmod +x $out/bin/unifi-endpoint
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = writeShellScript "update-unifi-endpoint" ''
++    set -euo pipefail
++    PATH=${
++      lib.makeBinPath [
++        curl
++        jq
++        common-updater-scripts
++      ]
++    }:$PATH
++    url=$(curl -fsSL 'https://fw-update.ui.com/api/firmware-latest?filter=eq~~product~~unifi-endpoint-desktop-app-deb&filter=eq~~platform~~linux&filter=eq~~channel~~release' \
++      | jq -r '._embedded.firmware[0]._links.data.href')
++    version=$(sed -E 's|.*-linux-([0-9.]+-[0-9]+)-.*|\1|' <<< "$url")
++    update-source-version unifi-endpoint "$version" "" "$url"
++  '';
++
++  meta = {
++    description = "Ubiquiti UniFi Endpoint client for UniFi Identity VPN, WiFi and credential access";
++    longDescription = ''
++      UniFi Endpoint provides access to UniFi-managed networks, including
++      VPN connectivity, WiFi authentication and credential management.
++
++      The binaries expect to live at /usr/lib/UniFi-Endpoint; use the NixOS
++      module `programs.unifi-endpoint.enable` rather than installing this
++      package directly.
++    '';
++    homepage = "https://ui.com/download/app/identity-desktop";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kellanstevens ];
++    mainProgram = "unifi-endpoint";
++    platforms = [ "x86_64-linux" ];
++  };
++}
