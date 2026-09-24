@@ -1,76 +1,16 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "autopeasant" <autopeasant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add Gramps Web packages
-Date: Thu, 24 Sep 2026 14:52:26 +0000
-Message-ID: <566475.c5816489654@nixpkgs.nixlore.dev>
-In-Reply-To: <566475@nixpkgs.nixlore.dev>
-References: <566475@nixpkgs.nixlore.dev>
+Subject: openlinkhub: nix run panics because runtime assets are resolved from cwd
+Date: Thu, 24 Sep 2026 14:52:38 +0000
+Message-ID: <566535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#issuecomment-5816489654
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566535
+X-GitHub-Login: autopeasant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
-
-Command: `nixpkgs-review pr 566475`
-Commit: [`bc4f89224309d52504dc2bb2ab67094607b3ec57`](https://github.com/NixOS/nixpkgs/commit/bc4f89224309d52504dc2bb2ab67094607b3ec57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc4f89224309d52504dc2bb2ab67094607b3ec57..pull/566475/head))
-Merge: [`0697f4ee093de0f7c0876e5bcaf8bdfddcc0a6b4`](https://github.com/NixOS/nixpkgs/commit/0697f4ee093de0f7c0876e5bcaf8bdfddcc0a6b4)
-
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/36015145921/attempts/1
+The openlinkhub 0.9.1 package is unusable via `nix run nixpkgs#openlinkhub` from a normal directory. Reproducer: `mkdir -p /tmp/olh-repro && cd /tmp/olh-repro && nix run nixpkgs#openlinkhub`. It immediately panics in `dashboard.loadThemes` at dashboard.go:165 with `Unable to read content of a folder` because the program resolves `static/css/themes` relative to its current working directory. The package installs assets under `$out/opt/OpenLinkHub` but `$out/bin/OpenLinkHub` is a bare symlink, so the required working directory is not established. Running directly from the store asset directory would also fail when the program writes config.json and database profiles. A writable state directory populated with `static` and `web` links to the package and copy-if-absent database data starts and serves the WebUI. The shipped udev rules set `OWNER="openlinkhub"`, but nixpkgs currently provides no NixOS service/user module. I am preparing a PR with packaging and service changes.
 
 ---
-### `x86_64-linux`
-:white_check_mark: 21 packages built:
-
-- gramps-web
-- gramps
-- python313Packages.gedcom7
-- python313Packages.gramps
-- python313Packages.gramps-gedcom7
-- python313Packages.gramps-object-query-language
-- python313Packages.gramps-ql
-- python313Packages.object-ql
-- python313Packages.sifts
-- python313Packages.yclade
-- python314Packages.flask-smorest
-- python314Packages.gedcom7
-- python314Packages.gramps
-- python314Packages.gramps-gedcom7
-- python314Packages.gramps-object-query-language
-- python314Packages.gramps-ql
-- python314Packages.object-ql
-- python314Packages.sifts
-- python314Packages.yclade
-- python313Packages.flask-smorest
-- gramps-webapi
-
----
-### `aarch64-linux`
-:white_check_mark: 21 packages built:
-
-- gramps-web
-- gramps
-- python313Packages.gedcom7
-- python313Packages.gramps
-- python313Packages.gramps-gedcom7
-- python313Packages.gramps-object-query-language
-- python313Packages.gramps-ql
-- python313Packages.object-ql
-- python313Packages.sifts
-- python313Packages.yclade
-- python314Packages.flask-smorest
-- python314Packages.gedcom7
-- python314Packages.gramps
-- python314Packages.gramps-gedcom7
-- python314Packages.gramps-object-query-language
-- python314Packages.gramps-ql
-- python314Packages.object-ql
-- python314Packages.sifts
-- python314Packages.yclade
-- python313Packages.flask-smorest
-- gramps-webapi
+GitHub: https://github.com/NixOS/nixpkgs/issues/566535
