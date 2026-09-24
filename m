@@ -1,27 +1,36 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "kalishxern" <kalishxern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
-Date: Thu, 24 Sep 2026 02:03:56 +0000
-Message-ID: <566358.rc4089087196@nixpkgs.nixlore.dev>
-In-Reply-To: <566358.rc4088916400@nixpkgs.nixlore.dev>
-References: <566358@nixpkgs.nixlore.dev> <566358.rc4088916400@nixpkgs.nixlore.dev>
+Subject: unixODBCDrivers.sqlite: install phase fails, $out/lib not created
+Date: Thu, 24 Sep 2026 02:08:21 +0000
+Message-ID: <566377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#discussion_r4089087196
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566377
+X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
-> @@ -220,3 +221,80 @@ async function checkCommitMetadata({ commits, core }) {
-> [...]
-> +    'noreply@anthropic.com',
-> +    'cursoragent@cursor.com',
-> +    'agent@cursor.com',
-> +  ])
-> +  /** @param {string} trailer */
-> +  const emailFromTrailer = (trailer) =>
-> +    trailer.match(/<([^>]+)>/)?.[1]?.toLowerCase()
-> +  const offenders = commits
+The `sqlite` derivation in `pkgs/development/libraries/unixODBCDrivers/default.nix` fails at the install phase. The Makefile `install-3` target writes `libsqlite3odbc-0.99991.so` into `$out/lib/`, but the directory does not exist at that point. The build fails with `No such file or directory`.
 
-I agree. My LLM generated that variable name, will switch.
+The fix is a `preInstall` that creates the directory before install runs.
+
+Log tail:
+
+```
+install: cannot create regular file '.../lib/libsqlite3odbc-0.99991.so': No such file or directory
+make: *** [Makefile:156: install-3] Error 1
+```
+
+Workaround used locally: add ```preInstall = "mkdir -p $out/lib $out/lib/odbc";``` to the sqlite derivation via an overlay.
+
+or
+
+```(ufinal: uprev:{unixodbcDrivers=uprev.unixodbcDrivers//{sqlite=uprev.unixodbcDrivers.sqlite.overrideAttrs(old:{preInstall=(old.preInstall or "")+"mkdir -p $out/lib $out/lib/odbc;";});};})```
+```(final: prev: {unixodbcDrivers=prev.unixodbcDrivers//{sqlite=prev.unixodbcDrivers.sqlite.overrideAttrs(old:{preInstall=(old.preInstall or "")+"mkdir -p $out/lib $out/lib/odbc;";});};})```
+```let pm=pkgs-master.extend(final: prev:{unixodbcDrivers=prev.unixodbcDrivers//{sqlite=prev.unixodbcDrivers.sqlite.overrideAttrs(old:{preInstall=(old.preInstall or "")+"mkdir -p $out/lib $out/lib/odbc;";});};});in{nix=```
+
+
+Affected revision: `6774f7bc253789b113a4f39285dc0fa100abeacc`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/566377
