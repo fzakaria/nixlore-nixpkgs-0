@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] chromium,chromedriver: 153.0.8010.52 -> 154.0.8037.57
-Date: Thu, 24 Sep 2026 20:57:29 +0000
-Message-ID: <566567.merged.1790283449@nixpkgs.nixlore.dev>
-In-Reply-To: <566567@nixpkgs.nixlore.dev>
-References: <566567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] apptainer-overriden-nixos: 1.5.1 -> 1.5.4
+Date: Thu, 24 Sep 2026 20:58:18 +0000
+Message-ID: <566598.merged.1790283498@nixpkgs.nixlore.dev>
+In-Reply-To: <566598@nixpkgs.nixlore.dev>
+References: <566598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566567
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566598
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9a540ab685ef3ae41f44d72a6c7f137b3c6a2416.
+Merged into release-26.05 as 1cba5443da00834df25babb948d97dfa1a29fabd.
