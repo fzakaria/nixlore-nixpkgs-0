@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aurelivia" <aurelivia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vatprism: maintainer needed
-Date: Fri, 04 Sep 2026 22:22:53 +0000
-Message-ID: <475519.closed.1788560573@nixpkgs.nixlore.dev>
-In-Reply-To: <475519@nixpkgs.nixlore.dev>
-References: <475519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Thu, 24 Sep 2026 17:11:46 +0000
+Message-ID: <475318.c5818692486@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475519
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-5818692486
+X-GitHub-Login: aurelivia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Hythera Hiya, I feel a bit bad, and I've considered just sticking to it anyways as I said I would, but I've actually moved off of waterfox a while ago for various reasons (rip arkenfox), so it's probably a good idea not to have me as a maintainer for a package I no longer actively use... Sorry about that.
