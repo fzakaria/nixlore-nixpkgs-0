@@ -1,22 +1,31 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxPackages.nvidiaPackages: fetch open kernel module sources from NVIDIA, move nvidia-modprobe into nvidiaPackages
-Date: Thu, 24 Sep 2026 01:25:21 +0000
-Message-ID: <566223.c5805789284@nixpkgs.nixlore.dev>
-In-Reply-To: <566223@nixpkgs.nixlore.dev>
-References: <566223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
+Date: Thu, 24 Sep 2026 01:26:59 +0000
+Message-ID: <566358.rc4088908758@nixpkgs.nixlore.dev>
+In-Reply-To: <566358.patch.00f01700804e@nixpkgs.nixlore.dev>
+References: <566358@nixpkgs.nixlore.dev> <566358.patch.00f01700804e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-5805789284
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#discussion_r4088908758
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Why do we want to fetch from nvidia over github?
-> > 
-> > 
-> > We will still fetch from GitHub; NVIDIA’s servers will simply serve as an additional option. The main reason is that NVIDIA’s GitHub repository is not updated as promptly as its own servers.
-> 
-> If so we should do it unconditionally, without the `fetchOpenFromNvidia` toggle, if the hash always matches that is.
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -220,3 +221,80 @@ async function checkCommitMetadata({ commits, core }) {
+> [...]
+> +  if (context.eventName === 'pull_request_target') {
+> +    await github.rest.issues.createComment({
+> +      ...context.repo,
+> +      issue_number: pull_number,
+> +      body:
+> +        'This pull request was automatically closed because it violates the ' +
+> +        '[Nixpkgs Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency). ' +
+> +        'Please review the policy before reopening it.',
 
-https://github.com/NixOS/nixpkgs/pull/519313#discussion_r3325835772
+Otherwise people could reopen (hopefully with the intent to make the needed changes) only to have the PR auto-closed again.
+
+```suggestion
+        'Please review the policy and make the necessary changes before reopening it.',
+```
