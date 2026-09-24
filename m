@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.180 -> 3.1.181
-Date: Thu, 24 Sep 2026 22:20:39 +0000
-Message-ID: <566660.c5823181153@nixpkgs.nixlore.dev>
-In-Reply-To: <566660@nixpkgs.nixlore.dev>
-References: <566660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topcoat-cli: 0.8.1 -> 0.9.0
+Date: Thu, 24 Sep 2026 22:21:14 +0000
+Message-ID: <566640.c5823187358@nixpkgs.nixlore.dev>
+In-Reply-To: <566640@nixpkgs.nixlore.dev>
+References: <566640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566660#issuecomment-5823181153
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566640#issuecomment-5823187358
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566660`
-Commit: `e7f86ac8f919c52cc92883941c4fe9a8b1423705`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+I appreciate your enthusiasm :) I saw the release but I was waiting for the r-ryantm PR, which I can merge myself instead of waiting for a committer to do it. I'll close this PR so that r-ryantem doesn't skip the update.
