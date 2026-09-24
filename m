@@ -1,86 +1,94 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.object-ql: init at 0.1.3-unstable-2025-02-11
-Date: Thu, 24 Sep 2026 10:48:24 +0000
-Message-ID: <566475.patch.43b5eba7f25f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.flask-smorest: init at 0.47.0
+Date: Thu, 24 Sep 2026 10:48:25 +0000
+Message-ID: <566475.patch.742b0efbbd4e@nixpkgs.nixlore.dev>
 In-Reply-To: <566475@nixpkgs.nixlore.dev>
 References: <566475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/43b5eba7f25f092ce6763d7b2405a04ce8063de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475/commits/742b0efbbd4e3ed9f13889ab0fc63d04accb61bc
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dsblank/object-ql
+https://flask-smorest.readthedocs.io
 ---
- .../python-modules/object-ql/default.nix      | 46 +++++++++++++++++++
+ .../python-modules/flask-smorest/default.nix  | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/object-ql/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-smorest/default.nix
 
-diff --git a/pkgs/development/python-modules/object-ql/default.nix b/pkgs/development/python-modules/object-ql/default.nix
+diff --git a/pkgs/development/python-modules/flask-smorest/default.nix b/pkgs/development/python-modules/flask-smorest/default.nix
 new file mode 100644
-index 000000000000..d45806b80c54
+index 000000000000..5bec510b46f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/object-ql/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/flask-smorest/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  gramps,
-+  pyparsing,
 +  pytestCheckHook,
-+  setuptools,
-+  writableTmpDirAsHomeHook,
++  flit-core,
++  apispec,
++  flask,
++  marshmallow,
++  pyyaml,
++  webargs,
++  werkzeug,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "object-ql";
-+  version = "0.1.3-unstable-2025-02-11";
++  pname = "flask-smorest";
++  version = "0.47.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dsblank";
-+    repo = "object-ql";
-+    rev = "81809e980faed7e8a5b5ba661b6b271d18408747";
-+    hash = "sha256-N1RucnR/QQvFf+RzSv45T5neU8QR2UN+nftZAy5LUkg=";
++    owner = "marshmallow-code";
++    repo = "flask-smorest";
++    tag = finalAttrs.version;
++    hash = "sha256-fznW4wVLjmGHXHciXES7SBU/ImuY8//8vpQIY9gUyv0=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    flit-core
 +  ];
 +
 +  dependencies = [
-+    gramps
-+    pyparsing
++    apispec
++    flask
++    marshmallow
++    webargs
++    werkzeug
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
++    pyyaml
++  ]
++  ++ flask.optional-dependencies.async;
 +
-+  pythonImportsCheck = [ "object_ql" ];
++  pythonImportsCheck = [ "flask_smorest" ];
 +
 +  meta = {
-+    description = "Python query system for querying objects";
-+    homepage = "https://github.com/dsblank/object-ql";
++    description = "DB agnostic framework to build auto-documented REST APIs with Flask and marshmallow";
++    homepage = "https://flask-smorest.readthedocs.io";
++    changelog = "https://github.com/marshmallow-code/flask-smorest/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anthonyroussel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d198ba12ee50..6afc3ccd7a79 100644
+index 6afc3ccd7a79..791de73b1d51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12506,6 +12506,8 @@ self: super: with self; {
+@@ -6373,6 +6373,8 @@ self: super: with self; {
  
-   obfsproxy = callPackage ../development/python-modules/obfsproxy { };
+   flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
  
-+  object-ql = callPackage ../development/python-modules/object-ql { };
++  flask-smorest = callPackage ../development/python-modules/flask-smorest { };
 +
-   objexplore = callPackage ../development/python-modules/objexplore { };
+   flask-sock = callPackage ../development/python-modules/flask-sock { };
  
-   objgraph = callPackage ../development/python-modules/objgraph {
+   flask-socketio = callPackage ../development/python-modules/flask-socketio { };
