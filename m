@@ -1,55 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] chromium,chromedriver: 153.0.8010.52 -> 154.0.8037.57
-Date: Thu, 24 Sep 2026 19:11:29 +0000
-Message-ID: <566567.c5820513466@nixpkgs.nixlore.dev>
-In-Reply-To: <566567@nixpkgs.nixlore.dev>
-References: <566567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grayjay: unvendor CEF and fix aarch64-linux
+Date: Thu, 24 Sep 2026 19:11:48 +0000
+Message-ID: <566601.rc4097455101@nixpkgs.nixlore.dev>
+In-Reply-To: <566601.rc4097321679@nixpkgs.nixlore.dev>
+References: <566601@nixpkgs.nixlore.dev> <566601.rc4097321679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566567#issuecomment-5820513466
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566601#discussion_r4097455101
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now waiting for `aarch64-linux` to finish. Will probably take another one or two hours. I intend to merge this shortly after. If the CI owners of `pkgs/development/compilers/rust` need more time, please ~~scream~~ say so.
+> diff --git a/pkgs/by-name/ce/cef-binary_141_0_10/package.nix b/pkgs/by-name/ce/cef-binary_141_0_10/package.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +
+> +cef-binary.override {
+> +  version = "141.0.10";
+> +  gitRevision = "1d65b0d";
+> +  chromiumVersion = "141.0.7390.123";
+> +  srcHashes = {
+> +    aarch64-linux = "sha256-CJGCJRIMV8UBummf6uHe8NV0Y+HWRZTKZuNB08xD30Y=";
+> +    x86_64-linux = lib.fakeHash;
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566567 --additional-package nixosTests.chromium`
-Commit: `05dd065bf2679d23415d68dd30102de9a99b4265`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.chromium
-
-  ✅ 23 packages built:
-
-- chromedriver
-- chromium
-- aws-azure-login
-- google-lighthouse
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- decktape
-- percollate
-- puppeteer-cli
-- repath-studio
-- gotenberg
-- selendroid
-- flaresolverr
-- single-file-cli
-- selenium-server-standalone
-- authentik
-- undetected-chromedriver
-- wayback
-- vhs
-- sitespeed-io
-- sharedown
+Actually wait I'm an idiot I have x86_64 binfmt
