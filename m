@@ -1,107 +1,109 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatcc: 0.6.1 -> 0.6.3
-Date: Thu, 24 Sep 2026 08:39:21 +0000
-Message-ID: <566423.patch.89b68553e7ae@nixpkgs.nixlore.dev>
-In-Reply-To: <566423@nixpkgs.nixlore.dev>
-References: <566423@nixpkgs.nixlore.dev>
+Subject: gocd-server: security issues < 26.1.0
+Date: Thu, 24 Sep 2026 08:40:12 +0000
+Message-ID: <566424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566423/commits/89b68553e7aeee57cafed95e7da2247b4b515f4e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566424
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dvidelabs/flatcc/compare/v0.6.1...v0.6.3
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2728)
 
-Changelog: https://github.com/dvidelabs/flatcc/blob/v0.6.3/CHANGELOG.md
-(cherry picked from commit ff60334bb97774030f0108f5bae71c2e6a2b29a1)
+## [CVE-2026-55632](https://nvd.nist.gov/vuln/detail/CVE-2026-55632)
+
+**4.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**GoCD is vulnerable to authorization bypass via pipeline structure API**
+GoCD is a continuous deliver server. From 20.2.0 until 26.1.0, the internal pipeline structure API used for autocompletion while editing pipeline, template, environment, and user-preference configuration returns its users-and-roles mode to regular authenticated users without requiring an administrator role. A lower-privileged user can enumerate configured user names and available role names, which can facilitate attacks against those users. The response does not reveal which roles are assigned to each user, and the endpoint cannot modify data. This issue is fixed in version 26.1.0.
+
+### References
+
+- [https://github.com/gocd/gocd/security/advisories/GHSA-57pf-j652-c3c9](https://github.com/gocd/gocd/security/advisories/GHSA-57pf-j652-c3c9) (`x_refsource_CONFIRM`)
+- [https://github.com/gocd/gocd/commit/c93d9e7b32b64257725a7d1c6f148fb571c86c7e](https://github.com/gocd/gocd/commit/c93d9e7b32b64257725a7d1c6f148fb571c86c7e) (`x_refsource_MISC`)
+- [https://github.com/gocd/gocd/releases/tag/26.1.0](https://github.com/gocd/gocd/releases/tag/26.1.0) (`x_refsource_MISC`)
+- [https://www.gocd.org/releases/#26-1-0](https://www.gocd.org/releases/#26-1-0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `gocd-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gocd-server+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @swarren83
+
+## [CVE-2026-52744](https://nvd.nist.gov/vuln/detail/CVE-2026-52744)
+
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**GoCD is vulnerable to authorization bypass via fetch artifact autosuggestion API**
+GoCD is a continuous deliver server. From 20.2.0 until 26.1.0, the internal GoCD UI fetch-artifact auto-suggestion API at /go/api/internal/pipelines/**/upstream does not adequately authorize access to upstream dependency data. An authenticated user can retrieve inter-pipeline dependency hierarchy details and user-defined pipeline, stage, job, and artifact plugin reference names that the user cannot otherwise view in the UI. The endpoint is read-only and does not permit modification of pipeline data. This issue is fixed in version 26.1.0.
+
+### References
+
+- [https://github.com/gocd/gocd/security/advisories/GHSA-mvpm-hmc9-2q8p](https://github.com/gocd/gocd/security/advisories/GHSA-mvpm-hmc9-2q8p) (`x_refsource_CONFIRM`)
+- [https://github.com/gocd/gocd/commit/ce9602d7bb27dcb89bf8fc15eb859306cdc8995c](https://github.com/gocd/gocd/commit/ce9602d7bb27dcb89bf8fc15eb859306cdc8995c) (`x_refsource_MISC`)
+- [https://github.com/gocd/gocd/releases/tag/26.1.0](https://github.com/gocd/gocd/releases/tag/26.1.0) (`x_refsource_MISC`)
+- [https://www.gocd.org/releases/#26-1-0](https://www.gocd.org/releases/#26-1-0) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `gocd-server` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gocd-server+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @swarren83
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
- pkgs/by-name/fl/flatcc/package.nix | 58 ++----------------------------
- 1 file changed, 3 insertions(+), 55 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flatcc/package.nix b/pkgs/by-name/fl/flatcc/package.nix
-index 23300be4a0e1..d18add361378 100644
---- a/pkgs/by-name/fl/flatcc/package.nix
-+++ b/pkgs/by-name/fl/flatcc/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   versionCheckHook,
-   nix-update-script,
-@@ -10,69 +9,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flatcc";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "dvidelabs";
-     repo = "flatcc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0/IZ7eX6b4PTnlSSdoOH0FsORGK9hrLr1zlr/IHsJFQ=";
-+    hash = "sha256-kDZ05r/k15peBLGG2jzyeKwrdTn3+1PWrrDUmC3SV50=";
-   };
- 
--  patches = [
--    # Fix builds on clang15. Remove post-0.6.1.
--    (fetchpatch {
--      name = "clang15fixes.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5885e50f88248bc7ed398880c887ab23db89f05a.patch";
--      hash = "sha256-z2HSxNXerDFKtMGu6/vnzGRlqfz476bFMjg4DVfbObQ";
--    })
--    # Bump cmake to 2.8.12, required fox 3.16 patch
--    (fetchpatch {
--      name = "bump-cmake-version.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5f07eda43caabd81a2bfa2857af0e3f26dc6d4ee.patch?full_index=1";
--      hash = "sha256-eRlkQw+YGRgCUjrlYB3I8w+/cPuJhgEfNUW/+TZhHlI=";
--    })
--    # Bump min. CMake to 3.16 and fix custom build rules
--    (fetchpatch {
--      name = "fix-cmake-version.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/385c27b23236dff7ad4fa35c59fd4f9143dcaae6.patch?full_index=1";
--      hash = "sha256-ORDby2LRRQdFrNc1owHKxo0TfMIxISj5SuD5oqvDFFo=";
--      excludes = [
--        "README.md"
--        "CHANGELOG.md"
--        "test/doublevec_test/CMakeLists.txt"
--        "test/monster_test_cpp/CMakeLists.txt"
--      ];
--    })
--  ]
--  ++ lib.optionals stdenv.cc.isClang [
--    # Fix clang compilation
--    # https://github.com/dvidelabs/flatcc/pull/273
--    (fetchpatch {
--      name = "fix-c23-fallthrough.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/7c199e3b191a6f714694035f1eba40112e71675c.patch";
--      hash = "sha256-kGupiMVa2r+hsQnknatRK+EfscNjJD0T75NY1ELkJ5U=";
--    })
--
--    # Fix implicit int conversion on negation for int8/int16
--    # https://github.com/dvidelabs/flatcc/commit/5df663837c93eb7516890c27574dcc4b042890cb
--    (fetchpatch {
--      name = "fix-pprintint-implicit-int-conversion.patch";
--      url = "https://github.com/dvidelabs/flatcc/commit/5df663837c93eb7516890c27574dcc4b042890cb.patch";
--      hash = "sha256-pntpatUDkZbj5pEViA8jDvXP+9KNdfhUDQCUd598Lxg=";
--      excludes = [ "CHANGELOG.md" ];
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace include/flatcc/portable/grisu3_print.h \
--      --replace-fail \
--        'static char hexdigits[16] = "0123456789ABCDEF";' \
--        "static char hexdigits[16] = {'0','1','2','3','4','5','6','7','8','9','A','B','C','D','E','F'};"
--  '';
--
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/566424
