@@ -1,12 +1,12 @@
 From: "Kellan Stevens" <github@kellanstevens.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] unifi-endpoint: init at 1.0.4-20
-Date: Thu, 24 Sep 2026 11:06:48 +0000
-Message-ID: <566483.patch.53c28857d076@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/unifi-endpoint: init
+Date: Thu, 24 Sep 2026 11:06:49 +0000
+Message-ID: <566483.patch.ba0bdf6f9cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <566483@nixpkgs.nixlore.dev>
 References: <566483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483/commits/53c28857d0767e96b95933ad0e0978b8ede63181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483/commits/ba0bdf6f9cf09e5018cbd4b2d930008c04ae34bc
 X-GitHub-Login: KellanStevens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,137 +14,129 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/un/unifi-endpoint/package.nix | 124 +++++++++++++++++++++
- 1 file changed, 124 insertions(+)
- create mode 100644 pkgs/by-name/un/unifi-endpoint/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/unifi-endpoint.nix     | 89 +++++++++++++++++++
+ 3 files changed, 92 insertions(+)
+ create mode 100644 nixos/modules/programs/unifi-endpoint.nix
 
-diff --git a/pkgs/by-name/un/unifi-endpoint/package.nix b/pkgs/by-name/un/unifi-endpoint/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index b4f95457eef0..328b94022aa1 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -38,6 +38,8 @@
+ 
+ - [Cardwire](https://github.com/OpenGamingCollective/cardwire), a GPU manager for Linux that uses eBPF+LSM hooks to control GPUs. Available as [services.cardwired](#opt-services.cardwired.enable).
+ 
++- [UniFi Endpoint](https://ui.com/download/app/identity-desktop), Ubiquiti's UniFi Identity VPN and WiFi client. Available as [programs.unifi-endpoint](#opt-programs.unifi-endpoint.enable).
++
+ - [Moonlight Qt](https://moonlight-stream.org/), a client for playing your PC games on almost any device. Available as [programs.moonlight-qt](#opt-programs.moonlight-qt.enable).
+ 
+ - [udp514-journal](https://github.com/eworm-de/udp514-journal), a service to forward remote syslog messages to systemd-journal. Available as [services.udp514-journal](#opt-services.udp514-journal.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1ad91b265901..6e765c7c3bcd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -352,6 +352,7 @@
+   ./programs/tsm-client.nix
+   ./programs/turbovnc.nix
+   ./programs/udevil.nix
++  ./programs/unifi-endpoint.nix
+   ./programs/upki.nix
+   ./programs/usbtop.nix
+   ./programs/vellum.nix
+diff --git a/nixos/modules/programs/unifi-endpoint.nix b/nixos/modules/programs/unifi-endpoint.nix
 new file mode 100644
-index 000000000000..ea8d09a58865
+index 000000000000..c96954934bfb
 --- /dev/null
-+++ b/pkgs/by-name/un/unifi-endpoint/package.nix
-@@ -0,0 +1,124 @@
++++ b/nixos/modules/programs/unifi-endpoint.nix
+@@ -0,0 +1,89 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  autoPatchelfHook,
-+  writeShellScript,
-+  curl,
-+  jq,
-+  common-updater-scripts,
-+  fontconfig,
-+  freetype,
-+  icu,
-+  krb5,
-+  libGL,
-+  libice,
-+  libsm,
-+  libx11,
-+  libxcursor,
-+  libxext,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  libxrender,
-+  openssl,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "unifi-endpoint";
-+  version = "1.0.4-20";
++let
++  cfg = config.programs.unifi-endpoint;
++in
++{
++  options.programs.unifi-endpoint = {
++    enable = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to enable UniFi Endpoint, Ubiquiti's UniFi Identity VPN and WiFi client.
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++        Installing a workspace CA certificate from the app does not work on
++        NixOS: the app calls `update-ca-certificates` or `update-ca-trust`,
++        and neither exists here. Add the certificate to the system trust
++        store through your configuration instead:
 +
-+  src = fetchurl {
-+    url = "https://fw-download.ubnt.com/data/unifi-endpoint-desktop-app-deb/bed2-linux-1.0.4-20-ff164d14-a211-419d-9a04-43192d56a952.deb";
-+    hash = "sha256-5UNCzJxRTllGllfgYBSdRvc3G3/bLZ//HrNENIBDEfo=";
++        ```nix
++        security.pki.certificateFiles = [ ./workspace-ca.crt ];
++        ```
++
++        WiFi and wired 802.1X authentication from the app need
++        [](#opt-networking.networkmanager.enable).
++      '';
++    };
++
++    package = lib.mkPackageOption pkgs "unifi-endpoint" { };
 +  };
 +
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+  ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [
++      cfg.package
++      # The closed-source binaries run these by name. The privileged helper
++      # runs as root under pkexec, which resets PATH to /usr/sbin:/usr/bin:/sbin:/bin,
++      # so the tools have to be in the system profile rather than a wrapper's PATH.
++      pkgs.wireguard-tools # wg-quick
++      (lib.getBin pkgs.libsecret) # secret-tool
++      (lib.getBin pkgs.libnotify) # notify-send
++      (lib.getBin pkgs.xdg-utils) # xdg-open
++      (lib.getBin pkgs.glib) # gio, for mounting UniFi Drive shares
++    ];
 +
-+  buildInputs = [
-+    fontconfig
-+    (lib.getLib stdenv.cc.cc)
-+  ];
++    # The executables, systemd units and polkit exec.path all hardcode
++    # /usr/lib/UniFi-Endpoint, and the daemon rejects any client whose
++    # /proc/<pid>/exe is not under it. A symlink would resolve to the store
++    # path, so the package has to be bind-mounted there. LazyUnmount lets
++    # switch-to-configuration swap in a new package while the app is running;
++    # a plain unmount fails with "target is busy".
++    systemd.mounts = [
++      {
++        description = "UniFi Endpoint at /usr/lib/UniFi-Endpoint";
++        what = "${cfg.package}/lib/UniFi-Endpoint";
++        where = "/usr/lib/UniFi-Endpoint";
++        type = "none";
++        options = "bind,ro";
++        wantedBy = [ "multi-user.target" ];
++        mountConfig.LazyUnmount = true;
++      }
++    ];
 +
-+  # Loaded with dlopen by the .NET runtime and Avalonia rather than linked.
-+  runtimeDependencies = [
-+    (lib.getLib freetype)
-+    (lib.getLib icu)
-+    (lib.getLib krb5)
-+    libGL
-+    libice
-+    libsm
-+    libx11
-+    libxcursor
-+    libxext
-+    libxi
-+    libxkbcommon
-+    libxrandr
-+    libxrender
-+    (lib.getLib openssl)
-+  ];
++    # The package ships a socket-activated user daemon that the GUI talks to.
++    # NixOS ignores [Install] sections in packaged units, so enable the socket
++    # here; this matches `systemctl --global enable` in upstream's postinst.
++    systemd.packages = [ cfg.package ];
++    systemd.user.sockets.UniFi-Endpoint-Daemon.wantedBy = [ "sockets.target" ];
 +
-+  # Self-contained single-file .NET executables: stripping corrupts the
-+  # appended bundle.
-+  dontStrip = true;
++    # The daemon runs the privileged helper through pkexec. Upstream's rules
++    # let the active local session do so without a password prompt.
++    security.polkit.enable = true;
++    security.polkit.enablePkexecWrapper = true;
++    environment.etc."polkit-1/rules.d/50-unifi-endpoint.rules".source =
++      "${cfg.package}/etc/polkit-1/rules.d/50-unifi-endpoint.rules";
 +
-+  installPhase = ''
-+    runHook preInstall
++    # Upstream ships this so NetworkManager ignores the wg-quick tunnel.
++    networking.networkmanager.unmanaged = [ "interface-name:ui-vpn" ];
 +
-+    mkdir -p $out
-+    cp -r usr/lib usr/share $out/
-+    cp -r etc $out/etc
-+
-+    # The daemon only talks to a GUI whose /proc/<pid>/exe is
-+    # /usr/lib/UniFi-Endpoint/UIDSTD.Avalonia, so the launcher must exec it
-+    # from there (the NixOS module bind-mounts this package at that path).
-+    mkdir -p $out/bin
-+    cat > $out/bin/unifi-endpoint <<EOF
-+    #!${stdenv.shell}
-+    exec /usr/lib/UniFi-Endpoint/UIDSTD.Avalonia "\$@"
-+    EOF
-+    chmod +x $out/bin/unifi-endpoint
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = writeShellScript "update-unifi-endpoint" ''
-+    set -euo pipefail
-+    PATH=${
-+      lib.makeBinPath [
-+        curl
-+        jq
-+        common-updater-scripts
-+      ]
-+    }:$PATH
-+    url=$(curl -fsSL 'https://fw-update.ui.com/api/firmware-latest?filter=eq~~product~~unifi-endpoint-desktop-app-deb&filter=eq~~platform~~linux&filter=eq~~channel~~release' \
-+      | jq -r '._embedded.firmware[0]._links.data.href')
-+    version=$(sed -E 's|.*-linux-([0-9.]+-[0-9]+)-.*|\1|' <<< "$url")
-+    update-source-version unifi-endpoint "$version" "" "$url"
-+  '';
-+
-+  meta = {
-+    description = "Ubiquiti UniFi Endpoint client for UniFi Identity VPN, WiFi and credential access";
-+    longDescription = ''
-+      UniFi Endpoint provides access to UniFi-managed networks, including
-+      VPN connectivity, WiFi authentication and credential management.
-+
-+      The binaries expect to live at /usr/lib/UniFi-Endpoint; use the NixOS
-+      module `programs.unifi-endpoint.enable` rather than installing this
-+      package directly.
-+    '';
-+    homepage = "https://ui.com/download/app/identity-desktop";
-+    license = lib.licenses.unfree;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ kellanstevens ];
-+    mainProgram = "unifi-endpoint";
-+    platforms = [ "x86_64-linux" ];
++    # The privileged helper checks for this group before installing or
++    # removing a CA certificate; upstream's postinst creates it.
++    users.groups.unifi-endpoint = { };
 +  };
++
++  meta.maintainers = with lib.maintainers; [ kellanstevens ];
 +}
