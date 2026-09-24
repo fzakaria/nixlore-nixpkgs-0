@@ -1,15 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdf-vm: 0.20.1 -> 0.20.2
-Date: Thu, 24 Sep 2026 12:35:36 +0000
-Message-ID: <566396.c5814223290@nixpkgs.nixlore.dev>
-In-Reply-To: <566396@nixpkgs.nixlore.dev>
-References: <566396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotema: build against ffmpeg_8
+Date: Thu, 24 Sep 2026 12:38:56 +0000
+Message-ID: <566476.merged.1790253536@nixpkgs.nixlore.dev>
+In-Reply-To: <566476@nixpkgs.nixlore.dev>
+References: <566476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566396#issuecomment-5814223290
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vringar, I think you can comment `@NixOS/nixpkgs-merge-bot merge` to merge it as you are the package maintainer.
+Merged into master as e9dd3cd4f8cc68d52a571bfa8ce32aca60549d29.
