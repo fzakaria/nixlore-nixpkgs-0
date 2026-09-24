@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-gui: 8.12.34 -> 8.12.36
-Date: Thu, 24 Sep 2026 13:56:26 +0000
-Message-ID: <566193.c5815504765@nixpkgs.nixlore.dev>
-In-Reply-To: <566193@nixpkgs.nixlore.dev>
-References: <566193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport 26.05] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Thu, 24 Sep 2026 13:56:54 +0000
+Message-ID: <566514.c5815513572@nixpkgs.nixlore.dev>
+In-Reply-To: <566514@nixpkgs.nixlore.dev>
+References: <566514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566193#issuecomment-5815504765
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566514#issuecomment-5815513572
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,28 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566193`
-Commit: `36dbbc3e10f7eb327d4bff4365d637672090f826`
+Command: `nixpkgs-review pr 566514 --additional-package navidrome.passthru.tests --additional-package pkgsCross.wasi32.navidromePlugins`
+Commit: `ecdd7a83468809bbe98c935bf31a5ee5586e89da`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ⏩ 3 packages marked as broken and skipped:
 
-- _1password-gui
-- _1password-gui-beta
+- navidromePlugins.discord-rich-presence
+- navidromePlugins.apple-music
+- navidromePlugins.listenbrainz-daily-playlist
 
----
-### `aarch64-linux`
+  ⏩ 2 packages blacklisted:
 
-  ✅ 2 packages built:
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
 
-- _1password-gui
-- _1password-gui-beta
+  ✅ 1 test built:
 
----
-### `aarch64-darwin`
+- navidrome.passthru.tests.navidrome
 
-  ✅ 1 package built:
+  ✅ 7 packages built:
 
-- _1password-gui
+- navidromePluginInstallHook
+- pkgsCross.wasi32.navidromePlugins.discord-rich-presence
+- pkgsCross.wasi32.navidromePlugins.apple-music
+- pkgsCross.wasi32.navidromePlugins.audiomuseai
+- nixpkgs-manual
+- pkgsCross.wasi32.navidromePlugins.listenbrainz-daily-playlist
+- pkgsCross.wasi32.navidromePlugins.lyrics-plugin
