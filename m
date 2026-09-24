@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.36.0 -> 5.37.0
-Date: Thu, 24 Sep 2026 08:02:49 +0000
-Message-ID: <566409.merged.1790236969@nixpkgs.nixlore.dev>
-In-Reply-To: <566409@nixpkgs.nixlore.dev>
-References: <566409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitlab: 19.3.2 -> 19.3.3
+Date: Thu, 24 Sep 2026 08:03:20 +0000
+Message-ID: <566306.r5301523428@nixpkgs.nixlore.dev>
+In-Reply-To: <566306@nixpkgs.nixlore.dev>
+References: <566306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566409
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566306#pullrequestreview-5301523428
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a357813ad784f0ae38d8822ab46c521290c6a907.
+Approved.
+
+Tests and builds successful.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
