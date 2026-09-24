@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e16: 1.0.31 -> 1.0.32
-Date: Thu, 24 Sep 2026 18:56:49 +0000
-Message-ID: <561123.merged.1790276209@nixpkgs.nixlore.dev>
-In-Reply-To: <561123@nixpkgs.nixlore.dev>
-References: <561123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapg: init at 0.3.2
+Date: Thu, 24 Sep 2026 23:11:01 +0000
+Message-ID: <561552.c5823763152@nixpkgs.nixlore.dev>
+In-Reply-To: <561552@nixpkgs.nixlore.dev>
+References: <561552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561123
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561552#issuecomment-5823763152
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c67de7ae45f7895b1a7418f5b27360fdf9fad1d6.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
