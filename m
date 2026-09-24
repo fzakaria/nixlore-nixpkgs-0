@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apptainer-overriden-nixos: 1.5.1 -> 1.5.4
-Date: Thu, 24 Sep 2026 15:53:00 +0000
-Message-ID: <566554.patch.1baac6eb8ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <566554@nixpkgs.nixlore.dev>
-References: <566554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ty: 0.0.83 -> 0.0.84
+Date: Thu, 24 Sep 2026 15:53:57 +0000
+Message-ID: <566555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566554/commits/1baac6eb8ba91d455d1cf7be38ce26b03eedcca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566555
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.84
+Diff: https://github.com/astral-sh/ty/compare/0.0.83...0.0.84
 
-diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index bde08dd179ac..6642aae164ea 100644
---- a/pkgs/applications/virtualization/singularity/packages.nix
-+++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -9,19 +9,19 @@ let
-     callPackage
-       (import ./generic.nix rec {
-         pname = "apptainer";
--        version = "1.5.1";
-+        version = "1.5.4";
-         projectName = "apptainer";
- 
-         src = fetchFromGitHub {
-           owner = "apptainer";
-           repo = "apptainer";
-           tag = "v${version}";
--          hash = "sha256-Urohgxo9Wbh8GieJOfstRHr4CEmepPbMJKndEFsT50Y=";
-+          hash = "sha256-ru0dAuR6Q6NoYnLtEGm9/SiXPk6u1Lw3dcckkuqB7Cs=";
-         };
- 
-         # Override vendorHash with overrideAttrs.
-         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
--        vendorHash = "sha256-ZyYGCGZHHy1YYE7O9fN1qFQbLshsRFBSrNLt1GXNyU8=";
-+        vendorHash = "sha256-k0HhLDImOs+nDn7B3VfxORnWRxTRlefi01YQiaNASeY=";
- 
-         extraDescription = " (previously known as Singularity)";
-         extraMeta.homepage = "https://apptainer.org";
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566555
+base-commit: 0555c1a65d237019c07469bfb5f255c48822f1de
