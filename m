@@ -1,16 +1,15 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{22,23,git}.compiler-rt: fix no-libc build on aarch64-linux
-Date: Thu, 24 Sep 2026 07:03:57 +0000
-Message-ID: <566346.c5809411364@nixpkgs.nixlore.dev>
-In-Reply-To: <566346@nixpkgs.nixlore.dev>
-References: <566346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 17.10.0 -> 18.0.10
+Date: Thu, 24 Sep 2026 07:09:26 +0000
+Message-ID: <566267.merged.1790233766@nixpkgs.nixlore.dev>
+In-Reply-To: <566267@nixpkgs.nixlore.dev>
+References: <566267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566346#issuecomment-5809411364
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/llvm/llvm-project/issues/127227 for upstream related discussion about how to resolve this.
-Related nixpkgs issues: https://github.com/NixOS/nixpkgs/issues/495155 https://github.com/NixOS/nixpkgs/issues/380604
+Merged into master as 30ac699091f46a7ab556961cfb21f9f5ba1a3c54.
