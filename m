@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nsswitch: fix subid handling, add gshadow database
-Date: Thu, 24 Sep 2026 19:51:55 +0000
-Message-ID: <566612.r5309437759@nixpkgs.nixlore.dev>
-In-Reply-To: <566612@nixpkgs.nixlore.dev>
-References: <566612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-yakh: 0.4.1 -> 0.4.2
+Date: Thu, 24 Sep 2026 19:55:02 +0000
+Message-ID: <566574.merged.1790279702@nixpkgs.nixlore.dev>
+In-Reply-To: <566574@nixpkgs.nixlore.dev>
+References: <566574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566612#pullrequestreview-5309437759
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566574
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as fc22cbc83e58445d37588138270028b84c6241cd.
