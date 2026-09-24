@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cargo-pgrx_0_19_0: init
-Date: Thu, 24 Sep 2026 09:44:19 +0000
-Message-ID: <566457.patch.2fea705bb324@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] postgresqlPackages.anonymizer: 2.4.1 -> 3.2.2
+Date: Thu, 24 Sep 2026 09:44:20 +0000
+Message-ID: <566457.patch.8ec241bbfa65@nixpkgs.nixlore.dev>
 In-Reply-To: <566457@nixpkgs.nixlore.dev>
 References: <566457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457/commits/2fea705bb3245857c57ab90cfdab112cd72b3b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457/commits/8ec241bbfa65a4e78830c645921f3977aef3605d
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,168 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/development/tools/rust/cargo-pgrx/default.nix | 6 ++++++
- pkgs/development/tools/rust/cargo-pgrx/pinned.nix  | 6 ++++++
- pkgs/top-level/all-packages.nix                    | 1 +
- 3 files changed, 13 insertions(+)
+ doc/release-notes/rl-2611.section.md          |  2 +
+ nixos/tests/postgresql/anonymizer.nix         | 32 ++++++++-----
+ .../servers/sql/postgresql/ext/anonymizer.nix | 47 +++++++++++++++----
+ 3 files changed, 61 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-index 0df2a3cb14b3..c87a92c1e75f 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/default.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/default.nix
-@@ -18,6 +18,8 @@ let
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 0de5d13ed18a..aa316b4d774b 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -82,6 +82,8 @@
  
-       inherit version;
+ - `jmtpfs` has been removed due to lack of maintenance and fuse3 support.
  
-+      __structuredAttrs = true;
++- `postgresqlPackages.anonymizer` has been updated from 2.4.1 to 3.2.2. The extension must be dropped and recreated, and masking no longer runs as a superuser. See the [upgrade notes](https://postgresql-anonymizer.readthedocs.io/en/stable/UPGRADE/) for details.
 +
-       src = fetchCrate {
-         inherit version hash;
-         pname = "cargo-pgrx";
-@@ -42,6 +44,10 @@ let
-         "--skip=object_utils::tests::parses_managed_postmasters"
-         # test name in versions < 0.18
-         "--skip=command::schema::tests::test_parse_managed_postmasters"
-+        # requires tests/fixtures/workspace, which is not in the crate
-+        "--skip=command::upgrade::tests::find_package_manifest_in_workspace"
-+        "--skip=command::upgrade::tests::process_workspace_manifest"
-+        "--skip=command::upgrade::tests::process_workspace_package_manifest"
-       ];
+ - `landrun` was updated to `0.1.17`, which included breaking changes, reference the [breaking changes](https://github.com/Zouuup/landrun/releases/tag/v0.1.17) section in the `landrun` release notes.
  
-       meta = {
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
-index 77d623d4902d..954a72fcc8d5 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/pinned.nix
-@@ -23,4 +23,10 @@
-     hash = "sha256-sBezVDNnyqFQwvFm/CkhlY1zm7Ii2NQPeTfoUQu55e0=";
-     cargoHash = "sha256-/miOlhZ87fnKT1f+XVaWK4xAzHje8OGVlYl4iU0Sf34=";
-   };
-+
-+  cargo-pgrx_0_19_0 = {
-+    version = "0.19.0";
-+    hash = "sha256-1OTE+mPtR9vaJhVGvq9X3fNd1nRoedoABUaVGQvFwNU=";
-+    cargoHash = "sha256-dTfbgc6pGLP3s9y3zfIk97XUkPiLngdIoilIX7UM4W8=";
+ - `libgdata` has been removed, as it was archived upstream and relied on the insecure libsoup 2.4.
+diff --git a/nixos/tests/postgresql/anonymizer.nix b/nixos/tests/postgresql/anonymizer.nix
+index 4b37a4f8be5d..619e8f8b3cf7 100644
+--- a/nixos/tests/postgresql/anonymizer.nix
++++ b/nixos/tests/postgresql/anonymizer.nix
+@@ -19,7 +19,11 @@ let
+         nodes.machine =
+           { pkgs, ... }:
+           {
+-            environment.systemPackages = [ (pkgs.pg-dump-anon.override { postgresql = package; }) ];
++            users.users.anon_dumper = {
++              isSystemUser = true;
++              group = "anon_dumper";
++            };
++            users.groups.anon_dumper = { };
+             services.postgresql = {
+               inherit package;
+               enable = true;
+@@ -44,6 +48,13 @@ let
+                     insert into player(id,name,points) values (2,'Bar',42);
+                     security label for anon on column player.name is 'MASKED WITH FUNCTION anon.fake_last_name()';
+                     security label for anon on column player.points is 'MASKED WITH VALUE NULL';
++                    create role anon_dumper login;
++                    alter role anon_dumper set anon.transparent_dynamic_masking = true;
++                    security label for anon on role anon_dumper is 'MASKED';
++                    grant pg_read_all_data to anon_dumper;
++                    create role player_owner;
++                    alter table player owner to player_owner;
++                    grant select on table anon.last_name to player_owner;
+                   ''}"
+               )
+ 
+@@ -54,20 +65,18 @@ let
+ 
+           def check_anonymized_row(row, id, original_name):
+               t.assertEqual(row[0], id)
+-              t.assertNotEqual(row[1], original_name)
+-              t.assertFalse(bool(row[2]))
++              t.assertNotIn(row[1], (original_name, "", "\\N"))
++              t.assertIn(row[2], ("", "\\N"))
+ 
+           def find_xsv_in_dump(dump, sep=','):
+               """
+-              Expecting to find a CSV (for pg_dump_anon) or TSV (for pg_dump) structure, looking like
++              Expecting to find pg_dump's COPY block, looking like
+ 
+                   COPY public.player ...
+-                  1,Shields,
+-                  2,Salazar,
++                  <tab-separated rows, NULL written as \\N>
+                   \\.
+ 
+-              in the given dump (the commas are tabs in case of pg_dump).
+-                    Extract the CSV lines and split by `sep`.
++              in the given dump. Extract the data lines and split by `sep`.
+               """
+ 
+               try:
+@@ -100,12 +109,13 @@ let
+                   sep='\t'
+               ))
+               check_anonymized_rows(find_xsv_in_dump(
+-                  machine.succeed("sudo -u postgres pg_dump_anon -U postgres -h /run/postgresql -d demo"),
+-                  sep=','
++                  machine.succeed("sudo -u anon_dumper pg_dump demo --no-security-labels --extension plpgsql"),
++                  sep='\t'
+               ))
+ 
+           with subtest("Anonymize"):
+-              machine.succeed("sudo -u postgres psql -d demo --command 'select anon.anonymize_database();'")
++              # anon.nosuperuser forbids masking as a superuser
++              machine.succeed("sudo -u postgres psql -d demo --command 'set role player_owner; select anon.anonymize_database();'")
+               check_anonymized_rows(get_player_table_contents())
+         '';
+       }
+diff --git a/pkgs/servers/sql/postgresql/ext/anonymizer.nix b/pkgs/servers/sql/postgresql/ext/anonymizer.nix
+index 84800cb5635a..66cb792244e8 100644
+--- a/pkgs/servers/sql/postgresql/ext/anonymizer.nix
++++ b/pkgs/servers/sql/postgresql/ext/anonymizer.nix
+@@ -1,30 +1,59 @@
+ {
+-  cargo-pgrx_0_16_0,
++  cargo-pgrx_0_19_0,
++  fetchFromGitLab,
+   jitSupport,
+   lib,
+   nixosTests,
+-  pg-dump-anon,
++  nix-update-script,
+   postgresql,
+   buildPgrxExtension,
+   runtimeShell,
+ }:
+ 
+-buildPgrxExtension {
++buildPgrxExtension (finalAttrs: {
+   pname = "postgresql_anonymizer";
++  version = "3.2.2";
+ 
+-  inherit (pg-dump-anon) version src;
++  src = fetchFromGitLab {
++    owner = "dalibo";
++    repo = "postgresql_anonymizer";
++    tag = finalAttrs.version;
++    hash = "sha256-no457Cb6SC6ji1iUbRARP9xESgWERjy8OTtGk8hzmrU=";
 +  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 16da8d14a411..d673e839c3e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4035,6 +4035,7 @@ with pkgs;
-     cargo-pgrx_0_16_1
-     cargo-pgrx_0_17_0
-     cargo-pgrx_0_18_0
-+    cargo-pgrx_0_19_0
-     cargo-pgrx
-     ;
  
+   inherit postgresql;
+-  cargo-pgrx = cargo-pgrx_0_16_0;
+-  cargoHash = "sha256-Z1uH6Z2qLV1Axr8dXqPznuEZcacAZnv11tb3lWBh1yw=";
++  cargo-pgrx = cargo-pgrx_0_19_0;
++  cargoHash = "sha256-xQvBdLfxnPw+lvCM+sepfUyGyGK8WI+6kqk4DVY7+s8=";
+ 
+   # Tries to copy extension into postgresql's store path.
+   doCheck = false;
+ 
+-  passthru.tests = nixosTests.postgresql.anonymizer.passthru.override postgresql;
++  # the pg_config view is empty in nixpkgs, so anon.init() cannot locate its data
++  postPatch = ''
++    substituteInPlace sql/init.sql \
++      --replace-fail "SELECT setting AS sharedir" "SELECT '$out/share/postgresql' AS sharedir" \
++      --replace-fail "FROM pg_catalog.pg_config" "" \
++      --replace-fail "WHERE name = 'SHAREDIR'" ""
++  '';
++
++  # data loaded by anon.init(), installed by upstream's Makefile
++  postInstall = ''
++    install -Dm644 -t $out/share/postgresql/extension/anon data/*.csv data/en_US/fake/*.csv
++  '';
++
++  passthru = {
++    tests = nixosTests.postgresql.anonymizer.passthru.override postgresql;
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+-    inherit (pg-dump-anon.meta) homepage maintainers license;
+     description = "Extension to mask or replace personally identifiable information (PII) or commercially sensitive data from a PostgreSQL database";
++    homepage = "https://postgresql-anonymizer.readthedocs.io/en/stable/";
++    changelog = "https://gitlab.com/dalibo/postgresql_anonymizer/-/blob/${finalAttrs.version}/CHANGELOG.md";
++    maintainers = with lib.maintainers; [
++      leona
++      osnyx
++    ];
++    license = lib.licenses.postgresql;
+   };
+-}
++})
