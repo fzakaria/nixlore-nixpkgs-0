@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.69.0 -> 3.72.0
-Date: Thu, 24 Sep 2026 19:25:13 +0000
-Message-ID: <566608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostfolio: 3.69.0 -> 3.72.0
+Date: Thu, 24 Sep 2026 19:25:14 +0000
+Message-ID: <566608.patch.34160f4f4153@nixpkgs.nixlore.dev>
+In-Reply-To: <566608@nixpkgs.nixlore.dev>
+References: <566608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566608/commits/34160f4f4153cdfe3a2378cf93978eaa8880fab1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566587.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a3cdc7a2cf9528bb333c5d244c7b53a5dd04615b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566608
-base-commit: d909db763cc9451a92c3e724b68266152455d6c8
+ pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+index a07034011556..f7a4a2d5c511 100644
+--- a/pkgs/by-name/gh/ghostfolio/package.nix
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
+@@ -12,13 +12,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "ghostfolio";
+-  version = "3.69.0";
++  version = "3.72.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ghostfolio";
+     repo = "ghostfolio";
+     tag = finalAttrs.version;
+-    hash = "sha256-a8LuI+uTXB0rUsaVSN/oUOWjD4zv3N0GxF/TVoHRZpM=";
++    hash = "sha256-yRYEmM4UGZwr/rnMu+1xmq8BN+wpBob8DCmtgsMKwIg=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-wT9rxNXr+KBGxxpMV26Xj0D4d8vT+OXO2A4RgDV8mCY=";
++  npmDepsHash = "sha256-TaBlIzA4/EUml3+W5KJMMN2ZsySaASJUmC6bhAJ2SL0=";
+ 
+   postPatch = ''
+     substituteInPlace replace.build.mjs \
