@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 19.0.1 -> 19.1.0
-Date: Thu, 24 Sep 2026 17:47:17 +0000
-Message-ID: <566568.merged.1790272037@nixpkgs.nixlore.dev>
-In-Reply-To: <566568@nixpkgs.nixlore.dev>
-References: <566568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] davmail: 6.8.1 -> 7.0.0
+Date: Thu, 24 Sep 2026 17:49:31 +0000
+Message-ID: <566585.c5819242873@nixpkgs.nixlore.dev>
+In-Reply-To: <566585@nixpkgs.nixlore.dev>
+References: <566585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566568
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566585#issuecomment-5819242873
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f67f741222134d48f15c7885381696bdaea27ef3.
+OK, that went through fine. Ready to be reviewed.
