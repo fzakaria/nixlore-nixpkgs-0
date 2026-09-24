@@ -1,51 +1,35 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: fix tests in darwin sandbox
-Date: Thu, 24 Sep 2026 14:26:50 +0000
-Message-ID: <566527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: fix tests in darwin sandbox
+Date: Thu, 24 Sep 2026 14:26:51 +0000
+Message-ID: <566527.patch.f70bc6442dac@nixpkgs.nixlore.dev>
+In-Reply-To: <566527@nixpkgs.nixlore.dev>
+References: <566527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566527/commits/f70bc6442dacdfc4fd3b7b20b24bc6ab6aebbb5c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one of the tests requires local networking, which fails with `sandbox = relaxed` on darwin. use the opt-out flag to allow this test to pass successfully.
-
-observed at https://github.com/NixOS/nixpkgs/pull/566401#issuecomment-5810474457
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+one of the tests requires local networking, which fails with `sandbox =
+relaxed` on darwin. use the opt-out flag to allow this test to pass
+successfully.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566527
-base-commit: ae6de056544593ca2732fc2d16088ba4a6f4f612
+ pkgs/by-name/to/tor/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
+index 1c62636bbfff..3576369e75af 100644
+--- a/pkgs/by-name/to/tor/package.nix
++++ b/pkgs/by-name/to/tor/package.nix
+@@ -103,6 +103,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://gitlab.torproject.org/tpo/core/tor/-/issues/40912
+   doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch32);
+ 
++  # some tests (e.g. util/socketpair_ersatz) fail in the darwin sandbox otherwise.
++  __darwinAllowLocalNetworking = true;
++
+   postInstall = ''
+     mkdir -p $geoip/share/tor
+     mv $out/share/tor/geoip{,6} $geoip/share/tor
