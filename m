@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-yakh: 0.4.1 -> 0.4.2
-Date: Thu, 24 Sep 2026 16:42:02 +0000
-Message-ID: <566574.patch.dba7768495c0@nixpkgs.nixlore.dev>
-In-Reply-To: <566574@nixpkgs.nixlore.dev>
-References: <566574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bulwark: 1.10.0 -> 1.12.0
+Date: Thu, 24 Sep 2026 16:45:13 +0000
+Message-ID: <566566.c5818304059@nixpkgs.nixlore.dev>
+In-Reply-To: <566566@nixpkgs.nixlore.dev>
+References: <566566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566574/commits/dba7768495c06b0cd28e764c81e08a36baf96011
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566566#issuecomment-5818304059
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-yakh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-yakh/default.nix b/pkgs/development/python-modules/python-yakh/default.nix
-index a3fba540022b..1f2fd185ef57 100644
---- a/pkgs/development/python-modules/python-yakh/default.nix
-+++ b/pkgs/development/python-modules/python-yakh/default.nix
-@@ -13,14 +13,14 @@
- buildPythonPackage rec {
-   # NOTE that this is not https://pypi.org/project/yakh/
-   pname = "python-yakh";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "petereon";
-     repo = "yakh";
-     rev = "v${version}";
--    hash = "sha256-mXG0fit+0MLOkn2ezRzLboDGKxkES/T7kyWAfaF0EQQ=";
-+    hash = "sha256-r+vDwiFnMJ+C4DhsbVhcKzVhAbFqDkRaaLcmuyN2XBY=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566566`
+Commit: [`c5b36775ca12433da7109e3465f525608749f0d2`](https://github.com/NixOS/nixpkgs/commit/c5b36775ca12433da7109e3465f525608749f0d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5b36775ca12433da7109e3465f525608749f0d2..pull/566566/head))
+Merge: [`6b4eca8cad7b7a465cc7fcc5eb8f7c19c521af47`](https://github.com/NixOS/nixpkgs/commit/6b4eca8cad7b7a465cc7fcc5eb8f7c19c521af47)
+
+Triggered by @Cameo007 (80521473)
+Logs: https://github.com/Cameo007/nixpkgs-review-gha/actions/runs/36028367580/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+:white_check_mark: 1 package built:
+
+- bulwark
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+:white_check_mark: 1 package built:
+
+- bulwark
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bulwark
