@@ -1,34 +1,54 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cudaPackages/cuda_compat: ignore `libcrypto` shared objects
-Date: Thu, 24 Sep 2026 07:45:11 +0000
-Message-ID: <566410.patch.0230cc1baac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cudaPackages.buildRedist: match major.minor CUDA variants
+Date: Thu, 24 Sep 2026 07:45:12 +0000
+Message-ID: <566410.patch.efab80cb6a90@nixpkgs.nixlore.dev>
 In-Reply-To: <566410@nixpkgs.nixlore.dev>
 References: <566410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566410/commits/0230cc1baac1e9b3c2f729202c1875f318787125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566410/commits/efab80cb6a905f04f44d154d0b9859e3471feeb3
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They aren't really necessary for the functionality that we need
-`cuda_compat` for.
 ---
- pkgs/development/cuda-modules/packages/cuda_compat.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../cuda-modules/buildRedist/default.nix       | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_compat.nix b/pkgs/development/cuda-modules/packages/cuda_compat.nix
-index 09f04f143322..0155590713f9 100644
---- a/pkgs/development/cuda-modules/packages/cuda_compat.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_compat.nix
-@@ -11,6 +11,9 @@ buildRedist {
-     "libnvdla_runtime.so"
-     "libnvrm_gpu.so"
-     "libnvrm_mem.so"
-+    # Not necessary for the core function
-+    "libcrypto.so.1.1"
-+    "libcrypto.so.3"
-   ];
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+index dba14cd7c27c..6adf16fbc119 100644
+--- a/pkgs/development/cuda-modules/buildRedist/default.nix
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -70,7 +70,10 @@ let
  
-   meta = {
+   getSupportedReleases =
+     let
+-      desiredCudaVariant = _mkCudaVariant cudaMajorVersion;
++      desiredCudaVariants = [
++        (_mkCudaVariant cudaMajorVersion)
++        "cuda${cudaMajorMinorVersion}"
++      ];
+     in
+     release:
+     # Always show preference to the "source", then "linux-all" redistSystem if they are available, as they are
+@@ -92,9 +95,16 @@ let
+         acc
+         # If the value is an attribute, and when hasCudaVariants is true it has the relevant CUDA variant,
+         # then add it to the set.
+-        // optionalAttrs (isAttrs value && (hasCudaVariants -> hasAttr desiredCudaVariant value)) {
+-          ${name} = value.${desiredCudaVariant} or value;
+-        }
++        // (
++          let
++            desiredCudaVariant = findFirst (
++              variant: isAttrs value && hasAttr variant value
++            ) null desiredCudaVariants;
++          in
++          optionalAttrs (isAttrs value && (hasCudaVariants -> desiredCudaVariant != null)) {
++            ${name} = if desiredCudaVariant == null then value else value.${desiredCudaVariant};
++          }
++        )
+       ) { } release;
+ 
+   getPreferredRelease =
