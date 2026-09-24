@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-rules-dat: 202609132350 -> 202609240010
-Date: Thu, 24 Sep 2026 19:24:52 +0000
-Message-ID: <566607.patch.c8f739134a93@nixpkgs.nixlore.dev>
-In-Reply-To: <566607@nixpkgs.nixlore.dev>
-References: <566607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.69.0 -> 3.72.0
+Date: Thu, 24 Sep 2026 19:25:13 +0000
+Message-ID: <566608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566607/commits/c8f739134a935d6b133d45c0f82daf656f86b38a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-rules-dat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #566587.
 
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index 87bfebcc1022..93e64dceb8ed 100644
---- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "v2ray-rules-dat";
--  version = "202609132350";
-+  version = "202609240010";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,11 +25,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     geoipDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geoip.dat";
--      hash = "sha256-RTJf7hVVyL8EEVEAaUzoQpuIybs7NUirz9I2ocjqFG8=";
-+      hash = "sha256-8zcM85GDG7AeHmYt+IWWFk0Tbn2fgakcALriZYfgLXI=";
-     };
-     geositeDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
--      hash = "sha256-JpFPaZLfwNce8uMRCgFXEGixXS9K40Ogpa+8HJ5OVZA=";
-+      hash = "sha256-IkeYzPr0+wm+MbY8CAeylpZBp0NQkCx2kmpsDp0zR7o=";
-     };
-     updateScript = ./update.sh;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566608
+base-commit: d909db763cc9451a92c3e724b68266152455d6c8
