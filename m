@@ -1,37 +1,31 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cpio: pin GNU info page 'updated' time to SDE
-Date: Thu, 24 Sep 2026 16:34:11 +0000
-Message-ID: <566569.patch.f616c55cb3d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cpio: mark raboof as maintainer
+Date: Thu, 24 Sep 2026 16:34:12 +0000
+Message-ID: <566569.patch.069392e07b20@nixpkgs.nixlore.dev>
 In-Reply-To: <566569@nixpkgs.nixlore.dev>
 References: <566569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566569/commits/f616c55cb3d4f7a3d9421a1b895f8bf05610b610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566569/commits/069392e07b2098e0f82a90fec9f9a00317ad899f
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #566543
+as the package is currently unmaintained
 ---
- pkgs/by-name/cp/cpio/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/cp/cpio/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/cp/cpio/package.nix b/pkgs/by-name/cp/cpio/package.nix
-index 30e608bda31f..cf902f2ed079 100644
+index cf902f2ed079..e8d8c6221980 100644
 --- a/pkgs/by-name/cp/cpio/package.nix
 +++ b/pkgs/by-name/cp/cpio/package.nix
-@@ -41,6 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  postPatch = ''
-+    # This file determines the date shown in the infopage.
-+    # It is unreproducible because CVE-2026-66486.patch touches it.
-+    # We could reset it to SOURCE_DATE_EPOCH or the date of that patch.
-+    touch -d $(date --utc --date="@''${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y-%m-%d) doc/cpio.texi
-+  '';
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     texinfo # for makeinfo
+@@ -77,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.gnu.org/software/cpio/";
+     description = "Program to create or extract from cpio archives";
+     license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ raboof ];
+     platforms = lib.platforms.all;
+     priority = 6; # resolves collision with gnutar's "libexec/rmt"
+     mainProgram = "cpio";
