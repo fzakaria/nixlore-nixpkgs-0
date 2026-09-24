@@ -1,48 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd.make: fix broken build for linux
-Date: Thu, 24 Sep 2026 18:06:53 +0000
-Message-ID: <565687.c5819494146@nixpkgs.nixlore.dev>
-In-Reply-To: <565687@nixpkgs.nixlore.dev>
-References: <565687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dufs: add module
+Date: Thu, 24 Sep 2026 18:10:57 +0000
+Message-ID: <565692.r5308324171@nixpkgs.nixlore.dev>
+In-Reply-To: <565692@nixpkgs.nixlore.dev>
+References: <565692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565687#issuecomment-5819494146
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565692#pullrequestreview-5308324171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Command: `nixpkgs-review pr 565687`
-Commit: [`818a5281d5399eae0e12a0b952729da31c72ae38`](https://github.com/NixOS/nixpkgs/commit/818a5281d5399eae0e12a0b952729da31c72ae38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/818a5281d5399eae0e12a0b952729da31c72ae38..pull/565687/head))
-Merge: [`159bca743eab986c5fe04430444df3f3c65e8bcf`](https://github.com/NixOS/nixpkgs/commit/159bca743eab986c5fe04430444df3f3c65e8bcf)
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36038526908/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbsd.make
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netbsd.make
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- netbsd.make
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
