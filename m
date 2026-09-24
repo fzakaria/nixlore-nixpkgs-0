@@ -1,19 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 19.0.1 -> 19.1.0
-Date: Thu, 24 Sep 2026 17:34:15 +0000
-Message-ID: <566568.r5307935141@nixpkgs.nixlore.dev>
-In-Reply-To: <566568@nixpkgs.nixlore.dev>
-References: <566568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] davmail: 6.8.0 -> 6.8.1
+Date: Thu, 24 Sep 2026 17:36:39 +0000
+Message-ID: <566588.r5307958347@nixpkgs.nixlore.dev>
+In-Reply-To: <566588@nixpkgs.nixlore.dev>
+References: <566588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566568#pullrequestreview-5307935141
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566588#pullrequestreview-5307958347
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: tebriel <tebriel@users.noreply.github.com>
+Reviewed-by: shymega <shymega@users.noreply.github.com>
