@@ -1,31 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nccl: fix 2.32.3-1 hash
-Date: Thu, 24 Sep 2026 12:18:48 +0000
-Message-ID: <566492.patch.30748c97c072@nixpkgs.nixlore.dev>
-In-Reply-To: <566492@nixpkgs.nixlore.dev>
-References: <566492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dirstat-rs: init at 0.3.7
+Date: Thu, 24 Sep 2026 12:20:39 +0000
+Message-ID: <566482.c5813961827@nixpkgs.nixlore.dev>
+In-Reply-To: <566482@nixpkgs.nixlore.dev>
+References: <566482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566492/commits/30748c97c072dd509dadb0c9e2cde6744de792ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566482#issuecomment-5813961827
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/nccl.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/cuda-modules/packages/nccl.nix b/pkgs/development/cuda-modules/packages/nccl.nix
-index dec6e3bcd42f..869aff1a07a2 100644
---- a/pkgs/development/cuda-modules/packages/nccl.nix
-+++ b/pkgs/development/cuda-modules/packages/nccl.nix
-@@ -69,7 +69,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     repo = "nccl";
-     tag = "v${finalAttrs.version}";
-     hash = getAttr finalAttrs.version {
--      "2.32.3-1" = "sha256-ytAJn8F0QEHhUadiOmVKTUiL7lsUnasoP4MOv/t60xk=";
-+      "2.32.3-1" = "sha256-xUllfdWAL0Ee9P9T9CZC2ddkPRnSXZXgwApgO398i6g=";
-       "2.28.7-1" = "sha256-NM19OiBBGmv3cGoVoRLKSh9Y59hiDoei9NIrRnTqWeA=";
-       "2.26.6-1" = "sha256-vkWMGXCy+dIpYCecdafmOAGlnfRxIQ5Y2ZQuMjinraI=";
-       "2.25.1-1" = "sha256-3snh0xdL9I5BYqdbqdl+noizJoI38mZRVOJChgEE1I8=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 566482`
+Commit: [`8812395d93f696eba651655b6c04f5ff3e1a557a`](https://github.com/NixOS/nixpkgs/commit/8812395d93f696eba651655b6c04f5ff3e1a557a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8812395d93f696eba651655b6c04f5ff3e1a557a..pull/566482/head))
+Merge: [`cdac05055d0d68f515bb45fa9eb7d13e30025acc`](https://github.com/NixOS/nixpkgs/commit/cdac05055d0d68f515bb45fa9eb7d13e30025acc)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/35997915889/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dirstat-rs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dirstat-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dirstat-rs
