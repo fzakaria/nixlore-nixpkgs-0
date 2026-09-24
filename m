@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openvino: 2026.3.1 -> 2026.4.0
-Date: Thu, 24 Sep 2026 20:03:55 +0000
-Message-ID: <566491.merged.1790280235@nixpkgs.nixlore.dev>
-In-Reply-To: <566491@nixpkgs.nixlore.dev>
-References: <566491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: 8.12.34 -> 8.12.36
+Date: Thu, 24 Sep 2026 20:08:24 +0000
+Message-ID: <566193.merged.1790280504@nixpkgs.nixlore.dev>
+In-Reply-To: <566193@nixpkgs.nixlore.dev>
+References: <566193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566491
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566193
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaec8e7b1bf0a9d1a520a1229606fd98db7ae345.
+Merged into master as 1a116211b9c2f77ec17530eb38187bb2b9596a5c.
