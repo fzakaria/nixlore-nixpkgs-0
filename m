@@ -1,30 +1,15 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyroaring: Add @shymega to maintainers
-Date: Thu, 24 Sep 2026 14:55:10 +0000
-Message-ID: <566536.patch.aea39e526e51@nixpkgs.nixlore.dev>
-In-Reply-To: <566536@nixpkgs.nixlore.dev>
-References: <566536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.31.1 -> 1.31.2
+Date: Thu, 24 Sep 2026 14:55:13 +0000
+Message-ID: <566469.c5816535547@nixpkgs.nixlore.dev>
+In-Reply-To: <566469@nixpkgs.nixlore.dev>
+References: <566469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566536/commits/aea39e526e51c7c52a7ca9b470e363a5ae30f03c
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566469#issuecomment-5816535547
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyroaring/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
-index 95c55c276806..6712f3fdc24c 100644
---- a/pkgs/development/python-modules/pyroaring/default.nix
-+++ b/pkgs/development/python-modules/pyroaring/default.nix
-@@ -37,6 +37,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/Ezibenroc/PyRoaringBitMap";
-     changelog = "https://github.com/Ezibenroc/PyRoaringBitMap/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ shymega ];
-   };
- }
+@NixOS/nixpkgs-merge-bot merge
