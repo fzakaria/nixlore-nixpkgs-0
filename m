@@ -1,27 +1,38 @@
 From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Thu, 24 Sep 2026 02:31:58 +0000
-Message-ID: <535319.rc4089206917@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.rc4058828432@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.rc4058828432@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 03:03:43 +0000
+Message-ID: <535319.c5806701711@nixpkgs.nixlore.dev>
+In-Reply-To: <535319@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4089206917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-5806701711
 X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -324,156 +422,47 @@ in
-> [...]
->                    type = lib.types.nullOr lib.types.path;
->                    example = "/run/crowdsec/console_token.yaml";
->                    description = ''
->                      The Console Token file to use.
-> +
-> +                    Normally you would do `cscli enroll <token>`, but you can put the token in a file instead and pass the path of that  file to this option.
-> +
-> +                    The token is available by clicking the "Enroll command" button at <https://app.crowdsec.net/security-engines?distribution=linux>
+I have added an enroll key, but it's not being successfully used.
 
-yes now it's perfect, thank you
+in the logs I can see:
+```
+wrz 24 02:57:47 vplansec crowdsec-setup[1389]: Enrolling to the online console...
+wrz 24 02:57:47 vplansec crowdsec-setup[1539]: Error: cscli console enroll: the Central API (CAPI) must be configured with 'cscli capi register'
+```
+
+I do not understand that, as when I manually issue:
+
+```
+# cscli capi register 
+INFO Successfully registered to Central API (CAPI) 
+url: https://api.crowdsec.net/
+login: xxx
+password: xxx
+```
+
+everything apparently works. I suppose there is something wrong with file permissions/structure? After registering like above, I still see this:
+
+```
+# cscli capi status
+Error: cscli capi status: the Central API (CAPI) must be configured with 'cscli capi register'
+```
