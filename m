@@ -1,51 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: 10.07.1 -> 10.08.0
-Date: Thu, 24 Sep 2026 08:04:45 +0000
-Message-ID: <566416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 10.07.1 -> 10.08.0
+Date: Thu, 24 Sep 2026 08:04:46 +0000
+Message-ID: <566416.patch.e909f2a01d67@nixpkgs.nixlore.dev>
+In-Reply-To: <566416@nixpkgs.nixlore.dev>
+References: <566416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566416/commits/e909f2a01d67cdeeed13d9ae470934ce48c1dae2
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://ghostscript.readthedocs.io/en/gs10.08.0/News.html
-
-Fixes #563868
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [?] [Package tests] at `passthru.tests`: `pstoedit` doesnt build but it looks unrelated
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566416
-base-commit: c9f8a79ae6cb87228207bd99b1149d7077a028a2
+ pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index 6cd7c4b18ed1..f879a04b18ef 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.07.1";
++  version = "10.08.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }/ghostscript-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
++    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
+   };
+ 
+   patches = [
