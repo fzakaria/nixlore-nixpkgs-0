@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "janvotava" <janvotava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyoming-piper: 2.4.3 -> 2.5.2
-Date: Thu, 24 Sep 2026 15:57:59 +0000
-Message-ID: <566553.merged.1790265479@nixpkgs.nixlore.dev>
-In-Reply-To: <566553@nixpkgs.nixlore.dev>
-References: <566553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timoni: 0.31.0 -> 0.34.0
+Date: Thu, 24 Sep 2026 15:58:01 +0000
+Message-ID: <566399.c5817570765@nixpkgs.nixlore.dev>
+In-Reply-To: <566399@nixpkgs.nixlore.dev>
+References: <566399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566553
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566399#issuecomment-5817570765
+X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a03e135ee2651f68a0a1fc45395992f9e57edf06.
+@NixOS/nixpkgs-merge-bot merge
