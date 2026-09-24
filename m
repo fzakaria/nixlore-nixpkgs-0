@@ -1,47 +1,85 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: 0.0.40 -> 0.0.42
-Date: Thu, 24 Sep 2026 12:28:49 +0000
-Message-ID: <566494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: 0.0.40 -> 0.0.42
+Date: Thu, 24 Sep 2026 12:28:50 +0000
+Message-ID: <566494.patch.a53ff8767538@nixpkgs.nixlore.dev>
+In-Reply-To: <566494@nixpkgs.nixlore.dev>
+References: <566494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566494/commits/a53ff87675386313a25a752499e15f5cf1f54fc4
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566494
-base-commit: 7110cd7e531493ac84c63866678f03f2e8bd1308
+ pkgs/by-name/t3/t3code/unwrapped.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 3625ca8b46cb..7c25a8ddb8b1 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -1,7 +1,7 @@
+ {
+   cctools,
+   copyDesktopItems,
+-  electron_43,
++  electron_44,
+   fetchFromGitHub,
+   installShellFiles,
+   lib,
+@@ -14,6 +14,7 @@
+   nodejs,
+   pkg-config,
+   python3,
++  spdx-license-list-data,
+   stdenv,
+   writeDarwinBundle,
+   xcbuild,
+@@ -28,7 +29,7 @@ stdenv.mkDerivation (
+   finalAttrs:
+   let
+     appName = "T3 Code (Alpha)";
+-    electron = electron_43;
++    electron = electron_44;
+     pnpm = pnpm_11;
+     desktopIcon =
+       if stdenv.hostPlatform.isDarwin then
+@@ -39,7 +40,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.0.40";
++    version = "0.0.42";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -47,13 +48,17 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-J8kXpfMfm03/DDAiWXJuANwUNDshhiUn7Lf9tV42Xfw=";
++      hash = "sha256-YV86WqqpGQwjeovXB0IoE3f/o4IUC5DDVdBEdT4xzjc=";
+     };
+ 
+     postPatch = ''
+       substituteInPlace apps/web/vite.config.ts \
+         --replace-fail 'const host = explicitHost || "localhost";' \
+                        'const host = explicitHost || "127.0.0.1";'
++
++      mkdir -p .generated/third-party-licenses/spdx/v3.28.0
++      cp ${spdx-license-list-data.json}/json/details/*.json \
++        .generated/third-party-licenses/spdx/v3.28.0
+     '';
+ 
+     nativeBuildInputs = [
+@@ -100,7 +105,7 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 4;
+-      hash = "sha256-+UsoURSM4VP+CgF1fWROBEB85EuH+iJJM/xDPFigCKk=";
++      hash = "sha256-gEY2em9pNTC1EuVX0V3L/Wu1apZ+BKBXxALEcPQ/pwA=";
+     };
+ 
+     preBuild = ''
