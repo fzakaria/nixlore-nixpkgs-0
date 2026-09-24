@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-artifact: 0.19.0 -> 0.20.0
-Date: Thu, 24 Sep 2026 16:37:17 +0000
-Message-ID: <566558.c5818189364@nixpkgs.nixlore.dev>
-In-Reply-To: <566558@nixpkgs.nixlore.dev>
-References: <566558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpio: pin GNU info page 'updated' time to SDE
+Date: Thu, 24 Sep 2026 16:39:56 +0000
+Message-ID: <566569.r5307369823@nixpkgs.nixlore.dev>
+In-Reply-To: <566569@nixpkgs.nixlore.dev>
+References: <566569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566558#issuecomment-5818189364
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566569#pullrequestreview-5307369823
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566572
+The PR's base branch is set to `master`, but this PR causes 27453 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
