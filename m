@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-31 -> 0-unstable-2026-09-17
-Date: Thu, 24 Sep 2026 13:39:52 +0000
-Message-ID: <563107.r5305217819@nixpkgs.nixlore.dev>
-In-Reply-To: <563107@nixpkgs.nixlore.dev>
-References: <563107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
+Date: Thu, 24 Sep 2026 14:48:49 +0000
+Message-ID: <563555.c5816429698@nixpkgs.nixlore.dev>
+In-Reply-To: <563555@nixpkgs.nixlore.dev>
+References: <563555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563107#pullrequestreview-5305217819
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555#issuecomment-5816429698
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Please check existing PRs. https://github.com/NixOS/nixpkgs/pull/510072 was here first, and has been waiting patiently for a review and merge. I am the maintainer of `buildstream` Nix package, so in future, please tag me so I'm aware of these PRs, as they're an integral part of BuildStream ecosystem, which I also contribute to.
