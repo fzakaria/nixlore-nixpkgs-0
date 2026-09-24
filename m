@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emgucv: init at 4.13.0, uvtools: init at 7.0.3
-Date: Thu, 24 Sep 2026 16:23:52 +0000
-Message-ID: <565611.c5817979447@nixpkgs.nixlore.dev>
-In-Reply-To: <565611@nixpkgs.nixlore.dev>
-References: <565611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] erlang: 29.1 -> 29.1.1, 28.5.0.6 -> 28.5.0.7, 27.3.4.17 -> 27.3.4.18
+Date: Thu, 24 Sep 2026 16:43:29 +0000
+Message-ID: <565953.c5818277929@nixpkgs.nixlore.dev>
+In-Reply-To: <565953@nixpkgs.nixlore.dev>
+References: <565953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611#issuecomment-5817979447
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565953#issuecomment-5818277929
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+aarch64-linux manually built these:
+beam29Packages.expert
+beam29Packages.livebook
+beam29Packages.rebar3
+beam29Packages.ex_doc
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7623
+the tests are likely failing because of the build environment. merging.
