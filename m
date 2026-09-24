@@ -1,15 +1,29 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 153.0.8010.52-1 -> 154.0.8037.57-1
+Subject: [PATCH 8/8] gsl: adopt
 Date: Thu, 24 Sep 2026 21:16:27 +0000
-Message-ID: <566642.merged.1790284587@nixpkgs.nixlore.dev>
-In-Reply-To: <566642@nixpkgs.nixlore.dev>
-References: <566642@nixpkgs.nixlore.dev>
+Message-ID: <566647.patch.213ada6d7bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <566647@nixpkgs.nixlore.dev>
+References: <566647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566642
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566647/commits/213ada6d7bb1403b6b1103d8d36fbee484d4c4d5
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0041ed09f5108478c655e3a9be06e230224f2a.
+---
+ pkgs/by-name/gs/gsl/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/gs/gsl/package.nix b/pkgs/by-name/gs/gsl/package.nix
+index 947d90bf686d..222eb3678d15 100644
+--- a/pkgs/by-name/gs/gsl/package.nix
++++ b/pkgs/by-name/gs/gsl/package.nix
+@@ -67,5 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
+       extensive test suite.
+     '';
+     platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ coolcuber ];
+   };
+ })
