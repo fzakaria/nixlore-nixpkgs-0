@@ -1,74 +1,60 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Photoview through 2.4.0 SQL Injection via album download route
-Date: Thu, 24 Sep 2026 08:52:09 +0000
-Message-ID: <566444@nixpkgs.nixlore.dev>
+Subject: Streamlink: HTTPSession follows HTTP redirects into file:// URLs, reading local files
+Date: Thu, 24 Sep 2026 08:52:12 +0000
+Message-ID: <566445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566445
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2743)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2744)
 
-## [CVE-2026-96673](https://nvd.nist.gov/vuln/detail/CVE-2026-96673)
+## [CVE-2026-92164](https://nvd.nist.gov/vuln/detail/CVE-2026-92164)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Photoview through 2.4.0 SQL Injection via album download route**
-Photoview through 2.4.0 contains an SQL injection vulnerability in the album download route that allows unauthenticated attackers to inject SQL by manipulating the album_id path segment. Attackers can supply crafted SQL expressions in the album_id parameter to extract arbitrary data from the database using time-based or blind injection techniques.
+**Streamlink: HTTPSession follows HTTP redirects into file:// URLs, reading local files**
+Streamlink is a CLI utility which pipes video streams from various services into a video player. Prior to 8.6.0, HTTPSession mounts a FileAdapter for the file scheme and inherits redirect handling from requests.Session without rejecting cross-protocol redirects. A remote server controlling an HTTP or HTTPS URL reached by Streamlink can return a redirect to a local file URL, causing HTTPSession to read the local file and return its contents to the response consumer. This bypasses the direct file URL checks added for HLS and DASH content because the manifest contains an ordinary network URL and the scheme transition occurs later during fetch handling. The flaw applies to every request made through HTTPSession, and a segment fetch can place the local file contents into stream output. This issue is fixed in version 8.6.0.
 
 ### References
 
-- https://github.com/photoview/photoview/pull/1453 (`patch`, `issue-tracking`)
-- https://github.com/photoview/photoview/commit/deb1b216e047a30803dc0f48a9fc3d4c4abda594 (`patch`)
-- https://github.com/photoview/photoview/blob/v2.4.0/api/routes/downloads.go#L19-L29 (`technical-description`)
-- https://hackmd.io/@leediay/sqli-in-download-photoview (`third-party-advisory`, `exploit`)
-- [VulnCheck Advisory: Photoview through 2.4.0 SQL Injection via album download route](https://www.vulncheck.com/advisories/photoview-through-2.4.0-sql-injection-via-album-download-route) (`third-party-advisory`)
+- [https://github.com/streamlink/streamlink/security/advisories/GHSA-vf2x-4v53-pm7v](https://github.com/streamlink/streamlink/security/advisories/GHSA-vf2x-4v53-pm7v) (`x_refsource_CONFIRM`)
+- [https://github.com/streamlink/streamlink/commit/4b99c64dde21ea70c24d9ffdbd15849b05f465c6](https://github.com/streamlink/streamlink/commit/4b99c64dde21ea70c24d9ffdbd15849b05f465c6) (`x_refsource_MISC`)
+- [https://github.com/streamlink/streamlink/releases/tag/8.6.0](https://github.com/streamlink/streamlink/releases/tag/8.6.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `photoview` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+photoview+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @nettika-cat
+- `streamlink` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+streamlink+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @DeeUnderscore, @zraexy
 
+### Additional comment
+```
+Needs a backport.
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/566444
+GitHub: https://github.com/NixOS/nixpkgs/issues/566445
