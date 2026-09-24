@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.48.1 -> 0.48.2
-Date: Thu, 24 Sep 2026 23:43:47 +0000
-Message-ID: <566674.merged.1790293427@nixpkgs.nixlore.dev>
-In-Reply-To: <566674@nixpkgs.nixlore.dev>
-References: <566674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.3.1 -> 2.4.0
+Date: Thu, 24 Sep 2026 23:45:17 +0000
+Message-ID: <566670.c5824150780@nixpkgs.nixlore.dev>
+In-Reply-To: <566670@nixpkgs.nixlore.dev>
+References: <566670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566674
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566670#issuecomment-5824150780
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7100ce2481705a649ba4b8f34ba49aafbee94044.
+https://github.com/NixOS/nixpkgs/pull/566609
