@@ -1,90 +1,74 @@
-From: "emilylange" <git@emilylange.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chromium: unbreak M154 by using `rust_1_98` and `typescript-go`
-Date: Thu, 24 Sep 2026 16:21:33 +0000
-Message-ID: <566567.patch.05dd065bf267@nixpkgs.nixlore.dev>
-In-Reply-To: <566567@nixpkgs.nixlore.dev>
-References: <566567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: 0.19.0 -> 0.20.0
+Date: Thu, 24 Sep 2026 16:21:50 +0000
+Message-ID: <566558.c5817947055@nixpkgs.nixlore.dev>
+In-Reply-To: <566558@nixpkgs.nixlore.dev>
+References: <566558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566567/commits/05dd065bf2679d23415d68dd30102de9a99b4265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566558#issuecomment-5817947055
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: build failure is specific to 26.05
----
- .../networking/browsers/chromium/common.nix   |  4 +-
- .../networking/browsers/chromium/default.nix  | 37 ++++++++++++++-----
- 2 files changed, 29 insertions(+), 12 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 6ddde6f22628..c79a47b5cb89 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -965,8 +965,8 @@ let
-         ln -s "${buildPackages.rustc}/bin/rustc" third_party/rust-toolchain/bin/rustc
-       ''
-       + lib.optionalString (chromiumVersionAtLeast "154") ''
--        mkdir -p third_party/typescript/linux-amd64/src
--        ln -sv ${buildPackages.typescript}/lib/typescript third_party/typescript/linux-amd64/src/lib
-+        mkdir -p third_party/typescript/linux-amd64/src/lib
-+        ln -sv ${buildPackages.typescript}/bin/tsc third_party/typescript/linux-amd64/src/lib/tsc
- 
-         mkdir -p third_party/devtools-frontend/src/third_party/esbuild
-         ln -sv ${esbuild}/bin/esbuild third_party/devtools-frontend/src/third_party/esbuild/esbuild
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index ea540e01d562..fc5b649c4c3b 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -22,6 +22,7 @@
-   lib,
-   libkrb5,
-   widevine-cdm,
-+  rustPackages_1_98,
- 
-   # package customization
-   # Note: enable* flags should not require full rebuilds (i.e. only affect the wrapper)
-@@ -52,16 +53,32 @@ let
-   chromium = rec {
-     inherit stdenv upstream-info;
- 
--    mkChromiumDerivation = callPackage ./common.nix {
--      inherit chromiumVersionAtLeast versionRange;
--      inherit
--        proprietaryCodecs
--        cupsSupport
--        pulseSupport
--        ungoogled
--        ;
--      gnChromium = buildPackages.gn.override upstream-info.deps.gn;
--    };
-+    mkChromiumDerivation = callPackage ./common.nix (
-+      {
-+        inherit chromiumVersionAtLeast versionRange;
-+        inherit
-+          proprietaryCodecs
-+          cupsSupport
-+          pulseSupport
-+          ungoogled
-+          ;
-+        gnChromium = buildPackages.gn.override upstream-info.deps.gn;
-+      }
-+      // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "154") {
-+        buildPackages = buildPackages // {
-+          inherit (buildPackages.rustPackages_1_98)
-+            rustc
-+            cargo
-+            rustfmt
-+            ;
-+          typescript = buildPackages.typescript-go;
-+        };
-+        pkgsBuildBuild = pkgsBuildBuild // {
-+          inherit (pkgsBuildBuild.rustPackages_1_98) rustc;
-+        };
-+        inherit (rustPackages_1_98) cargo rustPlatform;
-+      }
-+    );
- 
-     browser = callPackage ./browser.nix {
-       inherit chromiumVersionAtLeast enableWideVine ungoogled;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5c597c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/5c597c3fb2ff08c213fcc843bf8f3cc9a0e9b5fc))
+
+Command: `nixpkgs-review pr 566558 --tests`
+Commit: [`9bd9815347e3e22685c663e2501e7f0522b7317a`](https://github.com/NixOS/nixpkgs/commit/9bd9815347e3e22685c663e2501e7f0522b7317a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9bd9815347e3e22685c663e2501e7f0522b7317a..pull/566558/head))
+Merge: [`df563d5e5a6267c0a56fe2d738957c7e7b342094`](https://github.com/NixOS/nixpkgs/commit/df563d5e5a6267c0a56fe2d738957c7e7b342094)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/36024701581/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/59s70fkjnxdfzhbcgsh2z30d4sxkiqbk-radicle-artifact-0.20.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/n3553l63jxzw0sjkls6crybhrx09yv9r-radicle-artifact-0.20.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vmggrjc0p2xka5zwwaabiscc8q5q0sw2-radicle-artifact-0.20.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- radicle-artifact
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- radicle-artifact
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- radicle-artifact
