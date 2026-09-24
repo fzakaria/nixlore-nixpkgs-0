@@ -1,131 +1,142 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] grayjay-justcef: init at 1
-Date: Thu, 24 Sep 2026 18:55:59 +0000
-Message-ID: <566601.patch.266ce4a0066d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] grayjay: unvendor CEF, fix aarch64-linux
+Date: Thu, 24 Sep 2026 18:56:00 +0000
+Message-ID: <566601.patch.935bb8180f35@nixpkgs.nixlore.dev>
 In-Reply-To: <566601@nixpkgs.nixlore.dev>
 References: <566601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566601/commits/266ce4a0066d99f4d468a827a4e71cdaf78beffe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566601/commits/935bb8180f35c3bd2d82e14b0670967fc4d2929f
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-skip-clang-format-download.patch     | 31 +++++++++
- pkgs/by-name/gr/grayjay-justcef/package.nix   | 67 +++++++++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/gr/grayjay-justcef/0001-skip-clang-format-download.patch
- create mode 100644 pkgs/by-name/gr/grayjay-justcef/package.nix
+ .../grayjay/0001-justcef-prebuilt-dir.patch   | 44 +++++++++++++++++++
+ pkgs/by-name/gr/grayjay/package.nix           | 25 ++++++-----
+ 2 files changed, 57 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/gr/grayjay/0001-justcef-prebuilt-dir.patch
 
-diff --git a/pkgs/by-name/gr/grayjay-justcef/0001-skip-clang-format-download.patch b/pkgs/by-name/gr/grayjay-justcef/0001-skip-clang-format-download.patch
+diff --git a/pkgs/by-name/gr/grayjay/0001-justcef-prebuilt-dir.patch b/pkgs/by-name/gr/grayjay/0001-justcef-prebuilt-dir.patch
 new file mode 100644
-index 000000000000..b2e7aa9c5980
+index 000000000000..9385e20eaea9
 --- /dev/null
-+++ b/pkgs/by-name/gr/grayjay-justcef/0001-skip-clang-format-download.patch
-@@ -0,0 +1,31 @@
-+diff --git a/native/CMakeLists.txt b/native/CMakeLists.txt
-+--- a/native/CMakeLists.txt
-++++ b/native/CMakeLists.txt
-+@@ -136,24 +136,7 @@ elseif(OS_LINUX)
-+   set(GS_OUTPATH "linux64/clang-format")
-+ endif()
++++ b/pkgs/by-name/gr/grayjay/0001-justcef-prebuilt-dir.patch
+@@ -0,0 +1,44 @@
++diff --git a/JustCef/JustCef.csproj b/JustCef/JustCef.csproj
++--- a/JustCef/JustCef.csproj
+++++ b/JustCef/JustCef.csproj
++@@ -53,27 +53,31 @@
++           BeforeTargets="AssignTargetPaths;GetCopyToOutputDirectoryItems;ComputeFilesToPublish"
++           Condition="'$(DesignTimeBuild)' != 'true'">
 +
-+-message(STATUS "Downloading clang-format from Google Storage...")
-+-message(STATUS "Working directory ${CMAKE_CURRENT_SOURCE_DIR}")
-+-message(STATUS "${PYTHON_EXECUTABLE} tools/buildtools/download_from_google_storage.py --no_resume --platform=${GS_PLATFORM} --no_auth --bucket chromium-clang-format -s tools/buildtools/${GS_HASHPATH} -o tools/buildtools/${GS_OUTPATH}")
-+-execute_process(
-+-  COMMAND "${PYTHON_EXECUTABLE}"
-+-          "tools/buildtools/download_from_google_storage.py"
-+-          "--no_resume"
-+-          "--platform=${GS_PLATFORM}"
-+-          "--no_auth"
-+-          "--bucket" "chromium-clang-format"
-+-          "-s" "tools/buildtools/${GS_HASHPATH}"
-+-          "-o" "tools/buildtools/${GS_OUTPATH}"
-+-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-+-  RESULT_VARIABLE EXECUTE_RV
-+-  )
-+-if(NOT EXECUTE_RV STREQUAL "0")
-+-  message(FATAL_ERROR "Execution failed with unexpected result: ${EXECUTE_RV}")
-+-endif()
-++message(STATUS "Skipping clang-format download (patched out for sandboxed builds with no network access - clang-format is dev formatting tooling, unrelated to the compiled dotcefnative output)")
++-    <Error Condition="'$(JustCefRid)' == ''"
+++    <Error Condition="'$(JustCefPrebuiltDir)' == '' and '$(JustCefRid)' == ''"
++            Text="JustCef: Could not infer an effective RID. Set -r or set RuntimeIdentifier." />
 +
++-    <Error Condition="'$(JustCefArchiveName)' == ''"
+++    <Error Condition="'$(JustCefPrebuiltDir)' == '' and '$(JustCefArchiveName)' == ''"
++            Text="JustCef: No archive mapping for RID '$(JustCefRid)'. Set JustCefArchiveOverride or add a mapping." />
 +
-+ #
++-    <MakeDir Directories="$(JustCefCacheDir);$(JustCefExtractDir)" />
+++    <PropertyGroup Condition="'$(JustCefPrebuiltDir)' != ''">
+++      <JustCefExtractDir>$(JustCefPrebuiltDir)</JustCefExtractDir>
+++    </PropertyGroup>
+++
+++    <MakeDir Condition="'$(JustCefPrebuiltDir)' == ''" Directories="$(JustCefCacheDir);$(JustCefExtractDir)" />
++
++-    <PropertyGroup>
+++    <PropertyGroup Condition="'$(JustCefPrebuiltDir)' == ''">
++       <_JustCefScriptWin>$(MSBuildProjectDirectory)\ensure-justcef-win.ps1</_JustCefScriptWin>
++       <_JustCefScriptLinux>$(MSBuildProjectDirectory)/ensure-justcef-linux.sh</_JustCefScriptLinux>
++       <_JustCefScriptMac>$(MSBuildProjectDirectory)/ensure-justcef-macos.sh</_JustCefScriptMac>
++     </PropertyGroup>
++
++-    <Exec Condition="$([MSBuild]::IsOSPlatform('Windows'))"
+++    <Exec Condition="'$(JustCefPrebuiltDir)' == '' and $([MSBuild]::IsOSPlatform('Windows'))"
++           Command='powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(_JustCefScriptWin)&quot; -Url &quot;$(JustCefUrl)&quot; -ZipPath &quot;$(JustCefZipPath)&quot; -ExtractDir &quot;$(JustCefExtractDir)&quot; -Version &quot;$(JustCefVersion)&quot;' />
++
++-    <Exec Condition="$([MSBuild]::IsOSPlatform('Linux'))"
+++    <Exec Condition="'$(JustCefPrebuiltDir)' == '' and $([MSBuild]::IsOSPlatform('Linux'))"
++           Command='bash &quot;$(_JustCefScriptLinux)&quot; &quot;$(JustCefUrl)&quot; &quot;$(JustCefZipPath)&quot; &quot;$(JustCefExtractDir)&quot; &quot;$(JustCefVersion)&quot;' />
++
++-    <Exec Condition="$([MSBuild]::IsOSPlatform('OSX'))"
+++    <Exec Condition="'$(JustCefPrebuiltDir)' == '' and $([MSBuild]::IsOSPlatform('OSX'))"
++           Command='bash &quot;$(_JustCefScriptMac)&quot; &quot;$(JustCefUrl)&quot; &quot;$(JustCefZipPath)&quot; &quot;$(JustCefExtractDir)&quot; &quot;$(JustCefVersion)&quot;' />
++
++     <ItemGroup>
 +--
 +2.55.0
-diff --git a/pkgs/by-name/gr/grayjay-justcef/package.nix b/pkgs/by-name/gr/grayjay-justcef/package.nix
-new file mode 100644
-index 000000000000..9a124614fca8
---- /dev/null
-+++ b/pkgs/by-name/gr/grayjay-justcef/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  stdenv,
-+  llvmPackages_18,
-+  fetchFromGitLab,
-+  cmake,
-+  python3,
-+  cef-binary_141_0_10,
-+  grayjay,
-+  libx11,
-+}:
-+
-+llvmPackages_18.stdenv.mkDerivation (finalAttrs: {
-+  pname = "${grayjay.pname}-justcef";
-+  version = "1";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.futo.org";
-+    owner = "videostreaming";
-+    repo = "JustCef";
-+    rev = "b1b5680ce42b4fd1c36070d28bbd6766ba2bae33";
-+    # Will otherwise download tarball containing vendored LFS files (~6GB)
-+    forceFetchGit = true;
-+    hash = "sha256-kpKJQJPZI244zIynyagUj2kSZS8T4ftsJf3LgU8eCC8=";
-+  };
-+
-+  patches = [ ./0001-skip-clang-format-download.patch ];
-+
-+  cefRootDir = "native/third_party/cef/${cef-binary_141_0_10.passthru.cefDistName}";
-+
-+  postPatch = ''
-+    mkdir -p "$(dirname "$cefRootDir")"
-+    cp -r --no-preserve=mode,ownership ${cef-binary_141_0_10} "$cefRootDir"
-+    chmod -R u+w "$cefRootDir"
-+  '';
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  separateDebugInfo = true;
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+  ];
-+  buildInputs = [ libx11 ];
-+
-+  cmakeDir = "../native";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    chmod +x Release/dotcefnative
-+    ln -s dotcefnative Release/justcefnative
-+    cp -r Release "$out"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "JustCef native CEF client (dotcefnative) used by Grayjay, built from source against pkgs.cef-binary";
-+    homepage = "https://gitlab.futo.org/videostreaming/JustCef";
-+    inherit (grayjay.meta) license maintainers;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
+diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+index a868aee98004..d717c16577d7 100644
+--- a/pkgs/by-name/gr/grayjay/package.nix
++++ b/pkgs/by-name/gr/grayjay/package.nix
+@@ -1,7 +1,6 @@
+ {
+   buildDotnetModule,
+   fetchFromGitLab,
+-  fetchurl,
+   dotnetCorePackages,
+   lib,
+   ffmpeg,
+@@ -45,6 +44,7 @@
+   _experimental-update-script-combinators,
+   grayjay-frontend,
+   grayjay-libcurlshim,
++  grayjay-justcef,
+   unzip,
+ }:
+ let
+@@ -54,13 +54,15 @@ let
+     owner = "videostreaming";
+     repo = "Grayjay.Desktop";
+     tag = version;
+-    hash = "sha256-dhXUjj9x8v1bfHLPxNtcysj/eKeT3kkSeVuX6PKoykE=";
+     fetchSubmodules = true;
+-    fetchLFS = true;
+-  };
+-  justcefNative = fetchurl {
+-    url = "https://static.grayjay.app/justcef/1/JustCefNative-linux-x64.zip";
+-    hash = "sha256-LXOp+QZZcWBd8eP+BpK++AMBo9303+aIDEEYNVWekhE=";
++    nonConeMode = true;
++    sparseCheckout = [
++      "/*"
++      "!/Grayjay.ClientServer/deps/*"
++      "/Grayjay.ClientServer/deps/linux-x64/"
++      "/Grayjay.ClientServer/deps/linux-arm64/"
 +    ];
-+  };
-+})
++    hash = "sha256-v+NR18Hy5GyomMBrxfWusdXN1JFmCYhpkLHnI3kZyBE=";
+   };
+   getLibrary =
+     pkg: libnm:
+@@ -124,6 +126,9 @@ buildDotnetModule (finalAttrs: {
+ 
+   nugetDeps = ./deps.json;
+ 
++  patches = [ ./0001-justcef-prebuilt-dir.patch ];
++  dotnetFlags = [ "-p:JustCefPrebuiltDir=${grayjay-justcef}" ];
++
+   dotnet-sdk = dotnetCorePackages.sdk_9_0 // {
+     inherit
+       (dotnetCorePackages.combinePackages [
+@@ -141,10 +146,6 @@ buildDotnetModule (finalAttrs: {
+   preBuild = ''
+     rm -r Grayjay.ClientServer/wwwroot/web
+     cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
+-
+-    mkdir -p JustCef/obj/justcef/net8.0/1/linux-x64
+-    cp ${justcefNative} \
+-      JustCef/obj/justcef/net8.0/1/linux-x64/JustCefNative-linux-x64.zip
+   '';
+ 
+   postInstall = ''
+@@ -159,7 +160,7 @@ buildDotnetModule (finalAttrs: {
+     ln -s ${getLibrary libsodium "sodium"} $out/lib/grayjay/libsodium.so
+     ln -s ${getLibrary sqlite "sqlite3"} $out/lib/grayjay/libe_sqlite3.so
+ 
+-    # Explicitly fetched and copied over in preBuild
++    # MSBuild's Copy task does not preserve executable bit
+     chmod +x $out/lib/grayjay/cef/justcefnative
+ 
+     mkdir -p $out/share/icons/hicolor/scalable/apps
