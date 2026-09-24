@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gammaray: 3.4.0 -> 3.4.1
-Date: Thu, 24 Sep 2026 02:11:36 +0000
-Message-ID: <566372.merged.1790215896@nixpkgs.nixlore.dev>
-In-Reply-To: <566372@nixpkgs.nixlore.dev>
-References: <566372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
+Date: Thu, 24 Sep 2026 02:13:42 +0000
+Message-ID: <566358.rc4089127320@nixpkgs.nixlore.dev>
+In-Reply-To: <566358.rc4088908758@nixpkgs.nixlore.dev>
+References: <566358@nixpkgs.nixlore.dev> <566358.rc4088908758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566372
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#discussion_r4089127320
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6ce2b5441b088f6f597293a38df64ba5b3d50067.
+> diff --git a/ci/github-script/lint-commits.js b/ci/github-script/lint-commits.js
+> @@ -220,3 +221,80 @@ async function checkCommitMetadata({ commits, core }) {
+> [...]
+> +  if (context.eventName === 'pull_request_target') {
+> +    await github.rest.issues.createComment({
+> +      ...context.repo,
+> +      issue_number: pull_number,
+> +      body:
+> +        'This pull request was automatically closed because it violates the ' +
+> +        '[Nixpkgs Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#transparency). ' +
+> +        'Please review the policy before reopening it.',
+
+done
