@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_mixer: 1.2.12-unstable-2026-05-11 -> 1.2.12-unstable-2026-09-12
-Date: Thu, 24 Sep 2026 12:09:40 +0000
-Message-ID: <565629.c5813792518@nixpkgs.nixlore.dev>
-In-Reply-To: <565629@nixpkgs.nixlore.dev>
-References: <565629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numpy: 2.5.2 -> 2.5.3
+Date: Thu, 24 Sep 2026 12:10:45 +0000
+Message-ID: <565799.merged.1790251845@nixpkgs.nixlore.dev>
+In-Reply-To: <565799@nixpkgs.nixlore.dev>
+References: <565799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565629#issuecomment-5813792518
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565799
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me, but outside the scope of this bump. Let's :shipit:
+Merged into staging as acd8291c82aa81f841a08ef3ae39eaa85a952ef4.
