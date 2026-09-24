@@ -1,54 +1,92 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Romati21" <Romati21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bulwark: 1.10.0 -> 1.12.0
-Date: Thu, 24 Sep 2026 16:45:13 +0000
-Message-ID: <566566.c5818304059@nixpkgs.nixlore.dev>
-In-Reply-To: <566566@nixpkgs.nixlore.dev>
-References: <566566@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?rns:_rnodeconf_fails_to_flash_six_board_types_=E2=80=94_Unbound?= =?utf-8?q?LocalError_on_'flasher'?=
+Date: Thu, 24 Sep 2026 16:47:12 +0000
+Message-ID: <566575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566566#issuecomment-5818304059
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566575
+X-GitHub-Login: Romati21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Describe the bug
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+`rnodeconf --autoinstall` from the `rns` package cannot flash several supported
+boards. It fails at the moment it would write firmware:
 
-Command: `nixpkgs-review pr 566566`
-Commit: [`c5b36775ca12433da7109e3465f525608749f0d2`](https://github.com/NixOS/nixpkgs/commit/c5b36775ca12433da7109e3465f525608749f0d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5b36775ca12433da7109e3465f525608749f0d2..pull/566566/head))
-Merge: [`6b4eca8cad7b7a465cc7fcc5eb8f7c19c521af47`](https://github.com/NixOS/nixpkgs/commit/6b4eca8cad7b7a465cc7fcc5eb8f7c19c521af47)
+```
+[18:49:10] Flashing RNode firmware to device on /dev/ttyACM2
+[18:49:10] Error while flashing
+[18:49:10] cannot access local variable 'flasher' where it is not associated with a value
+```
 
-Triggered by @Cameo007 (80521473)
-Logs: https://github.com/Cameo007/nixpkgs-review-gha/actions/runs/36028367580/attempts/1
+The device is not harmed — the failure happens before anything is written.
+
+### Cause
+
+`unvendor-esptool.patch` rewrites the vendored esptool invocation in
+`RNS/Utilities/rnodeconf.py` to a store path, but it does not cover every branch
+of `get_flasher_call()`. Six branches still contain the pre-patch form:
+
+```python
+return [
+    sys.executable, flasher,
+    "--chip", "esp32-s3",
+    ...
+```
+
+while `flasher` is no longer assigned anywhere in that scope, so Python raises
+`UnboundLocalError` as soon as such a branch is taken.
+
+In the patched package there are 6 remaining occurrences, affecting these
+firmware targets:
+
+| firmware file | board |
+|---|---|
+| `rnode_firmware_heltec32v4pa.zip` | Heltec LoRa32 v4 |
+| `rnode_firmware_t3s3_sx127x.zip` | LilyGO T3S3 (SX127x) |
+| `rnode_firmware_t3s3_sx1280_pa.zip` | LilyGO T3S3 (SX1280 PA) |
+| `rnode_firmware_tbeam_supreme.zip` | LilyGO T-Beam Supreme |
+| `rnode_firmware_tdeck.zip` | LilyGO T-Deck |
+| `rnode_firmware_xiao_esp32s3.zip` | Seeed XIAO ESP32S3 |
+
+Boards whose branches the patch did reach (Heltec v2/v3, LoRa32 v1/v2/v2.1,
+T-Beam) flash fine, which is why this has probably gone unnoticed.
+
+### Steps to reproduce
+
+1. `nix shell nixpkgs#rns --command rnodeconf --autoinstall`
+2. Choose `[9] Heltec LoRa32 v4`, band `868 MHz`, confirm the summary.
+3. Firmware downloads and verifies, then flashing fails with the error above.
+
+### Expected behaviour
+
+Firmware is written to the device, as it is for the board types the patch
+already covers.
+
+### Workaround
+
+Extending the existing substitution fixes all six branches:
+
+```nix
+rns = prev.rns.overridePythonAttrs (old: {
+  postPatch = (old.postPatch or "") + ''
+    substituteInPlace RNS/Utilities/rnodeconf.py \
+      --replace-fail 'sys.executable, flasher,' '"${final.esptool}/bin/esptool",'
+  '';
+});
+```
+
+With this overlay, flashing a Heltec LoRa32 v4 completes and the board is
+provisioned correctly (verified with `rnodeconf --info`: firmware 1.86,
+signature validated, SX1262, 860–930 MHz).
+
+### Metadata
+
+- `rns` 1.2.9
+- nixpkgs `a5cc6f2c37bf518436dc8d1c288ccd0c43c2f4c4`
+- NixOS 26.05, x86_64-linux
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
-
-- bulwark
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
-
-- bulwark
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- bulwark
+GitHub: https://github.com/NixOS/nixpkgs/issues/566575
