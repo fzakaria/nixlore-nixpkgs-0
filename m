@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "0x57e11a" <0x57e11a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Wed, 23 Sep 2026 15:31:56 +0000
-Message-ID: <552103.rc4084230128@nixpkgs.nixlore.dev>
-In-Reply-To: <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev> <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 08:28:32 +0000
+Message-ID: <552103.rc4091495160@nixpkgs.nixlore.dev>
+In-Reply-To: <552103.rc4084230128@nixpkgs.nixlore.dev>
+References: <552103@nixpkgs.nixlore.dev> <552103.rc4084230128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4084230128
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4091495160
+X-GitHub-Login: 0x57e11a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    networking.firewall =
 > +      lib.mkIf (cfg.openFirewall && (builtins.hasAttr "listener" cfg.settings.server))
 
-this needs to get updated to support the new modul syntax if possible
+i'm struggling to find info on "new module syntax", can you provide a link?
