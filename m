@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
-Date: Thu, 24 Sep 2026 14:54:16 +0000
-Message-ID: <564913.c5816519690@nixpkgs.nixlore.dev>
-In-Reply-To: <564913@nixpkgs.nixlore.dev>
-References: <564913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/music-assistant: document how to provide service credentials
+Date: Thu, 24 Sep 2026 16:27:32 +0000
+Message-ID: <564869.c5818036639@nixpkgs.nixlore.dev>
+In-Reply-To: <564869@nixpkgs.nixlore.dev>
+References: <564869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564913#issuecomment-5816519690
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869#issuecomment-5818036639
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-84e0cc0728a4133189601c3fe6e0581a08d53261 updates #510072 to use v2.3.3, which I was waiting for @r-ryantm to do once it was merged, but let's update it in #510072 first.
+tested still working on my production server
