@@ -1,15 +1,19 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
-Date: Thu, 24 Sep 2026 20:26:31 +0000
-Message-ID: <563555.closed.1790281591@nixpkgs.nixlore.dev>
-In-Reply-To: <563555@nixpkgs.nixlore.dev>
-References: <563555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gittuf: 0.15.0 -> 0.16.0
+Date: Thu, 24 Sep 2026 20:52:24 +0000
+Message-ID: <563391.r5310091231@nixpkgs.nixlore.dev>
+In-Reply-To: <563391@nixpkgs.nixlore.dev>
+References: <563391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563391#pullrequestreview-5310091231
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
