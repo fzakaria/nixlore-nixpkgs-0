@@ -1,26 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/t3code: init
-Date: Thu, 24 Sep 2026 10:33:21 +0000
-Message-ID: <566470.r5303187484@nixpkgs.nixlore.dev>
-In-Reply-To: <566470@nixpkgs.nixlore.dev>
-References: <566470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.1
+Date: Thu, 24 Sep 2026 10:37:46 +0000
+Message-ID: <566467.c5812498472@nixpkgs.nixlore.dev>
+In-Reply-To: <566467@nixpkgs.nixlore.dev>
+References: <566467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566470#pullrequestreview-5303187484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566467#issuecomment-5812498472
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 566467`
+Commit: [`4960cfa389c39b0369a8b25ad69f2697aa5203e1`](https://github.com/NixOS/nixpkgs/commit/4960cfa389c39b0369a8b25ad69f2697aa5203e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4960cfa389c39b0369a8b25ad69f2697aa5203e1..pull/566467/head))
+Merge: [`e2d7b4e3e6d67741a75b207dbe1883103641e3f7`](https://github.com/NixOS/nixpkgs/commit/e2d7b4e3e6d67741a75b207dbe1883103641e3f7)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/Bad3r/nixpkgs-review-gha/actions/runs/35987567540/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ilspycmd
