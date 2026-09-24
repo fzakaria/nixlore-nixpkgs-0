@@ -1,22 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Thu, 24 Sep 2026 20:17:37 +0000
-Message-ID: <563175.rc4098064671@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.rc4097436685@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.rc4097436685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
+Date: Thu, 24 Sep 2026 20:26:31 +0000
+Message-ID: <563555.c5821697344@nixpkgs.nixlore.dev>
+In-Reply-To: <563555@nixpkgs.nixlore.dev>
+References: <563555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4098064671
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555#issuecomment-5821697344
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -243,6 +243,8 @@
->    To prevent loading the `early-default` library,
->    set `inhibit-early-default-init` in `early-init.el`.
->  
-> +- Emacs wrapper now include fonts provided by `emacs.pkgs.withPackages`.
+Actually, as https://github.com/NixOS/nixpkgs/pull/510072 implements this already, I think its reasonable to close this PR in favour of that. I also maintain the buildstream-plugins package, and BuildStream/Buildbox, and soon buildstream-sbom.
 
-Maybe also add an example `withPackages` usage?
+I'm happy for additional maintainers to be added if they have the time and due diligence when it comes to uprevs, but for now, I don't think there's a lot of value in three separate PRs all doing the same thing.
