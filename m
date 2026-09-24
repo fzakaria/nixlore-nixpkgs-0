@@ -1,15 +1,30 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.12 -> 0.4.9.13
-Date: Thu, 24 Sep 2026 09:34:28 +0000
-Message-ID: <566401.c5811599511@nixpkgs.nixlore.dev>
-In-Reply-To: <566401@nixpkgs.nixlore.dev>
-References: <566401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-enhance: 0.7.0 -> 0.7.2
+Date: Thu, 24 Sep 2026 09:35:47 +0000
+Message-ID: <566447.c5811619246@nixpkgs.nixlore.dev>
+In-Reply-To: <566447@nixpkgs.nixlore.dev>
+References: <566447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566401#issuecomment-5811599511
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566447#issuecomment-5811619246
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a flaky test? FWIW, I have cloned the branch and did a `nix build .#tor` on my aarch64-darwin macOS 27 and it worked fine.
+@replicapra wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: replicapra is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: replicapra is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
