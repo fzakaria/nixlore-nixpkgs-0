@@ -1,19 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittuf: 0.15.0 -> 0.16.0
-Date: Thu, 24 Sep 2026 20:52:24 +0000
-Message-ID: <563391.r5310091231@nixpkgs.nixlore.dev>
-In-Reply-To: <563391@nixpkgs.nixlore.dev>
-References: <563391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: rename from fastpotify; 0.7.1 -> 0.10.1
+Date: Thu, 24 Sep 2026 20:55:00 +0000
+Message-ID: <563375.c5822095295@nixpkgs.nixlore.dev>
+In-Reply-To: <563375@nixpkgs.nixlore.dev>
+References: <563375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563391#pullrequestreview-5310091231
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563375#issuecomment-5822095295
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
+Thank you @Sigmanificient! Running nixpkgs-review-gha one more time to double check darwin...
