@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer-overriden-nixos: 1.5.1 -> 1.5.4
-Date: Thu, 24 Sep 2026 18:43:16 +0000
-Message-ID: <566554.c5820066004@nixpkgs.nixlore.dev>
-In-Reply-To: <566554@nixpkgs.nixlore.dev>
-References: <566554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless-ngx: 3.1.3 -> 3.2.1
+Date: Thu, 24 Sep 2026 18:49:03 +0000
+Message-ID: <566339.c5820170474@nixpkgs.nixlore.dev>
+In-Reply-To: <566339@nixpkgs.nixlore.dev>
+References: <566339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566554#issuecomment-5820066004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566339#issuecomment-5820170474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566598
+I've built most applications and found only a few regressions and fixed them, so I think this is good to go.
