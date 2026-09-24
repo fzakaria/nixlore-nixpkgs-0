@@ -1,30 +1,27 @@
-From: "levonk" <277861+levonk@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] 9router: init at 0.5.86
-Date: Thu, 24 Sep 2026 00:11:19 +0000
-Message-ID: <566364.patch.4d11fc918412@nixpkgs.nixlore.dev>
-In-Reply-To: <566364@nixpkgs.nixlore.dev>
-References: <566364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ttl: 0.22.0 -> 0.23.0
+Date: Thu, 24 Sep 2026 00:14:10 +0000
+Message-ID: <566266.c5805095432@nixpkgs.nixlore.dev>
+In-Reply-To: <566266@nixpkgs.nixlore.dev>
+References: <566266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566364/commits/4d11fc91841278bb5a22f30c225f173d9ceafa66
-X-GitHub-Login: levonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566266#issuecomment-5805095432
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566266`
+Commit: `e0a908b009f7c55e413adf86a60232029f4941ad`
+
 ---
- pkgs/by-name/9r/9router/cli-package-lock.json |  974 ++
- pkgs/by-name/9r/9router/package-lock.json     | 9808 +++++++++++++++++
- pkgs/by-name/9r/9router/package.nix           |  152 +
- 3 files changed, 10934 insertions(+)
- create mode 100644 pkgs/by-name/9r/9router/cli-package-lock.json
- create mode 100644 pkgs/by-name/9r/9router/package-lock.json
- create mode 100644 pkgs/by-name/9r/9router/package.nix
+### `x86_64-linux`
 
-[nixlore: this patch is 389946 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/9r/9router/cli-package-lock.json b/pkgs/by-name/9r/9router/cli-package-lock.json
-diff --git a/pkgs/by-name/9r/9router/package-lock.json b/pkgs/by-name/9r/9router/package-lock.json
-diff --git a/pkgs/by-name/9r/9router/package.nix b/pkgs/by-name/9r/9router/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4d11fc91841278bb5a22f30c225f173d9ceafa66.patch
+- ttl
