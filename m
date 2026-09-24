@@ -1,31 +1,47 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.anonymizer: 2.4.1 -> 3.2.2
-Date: Thu, 24 Sep 2026 18:25:04 +0000
-Message-ID: <566457.c5819795497@nixpkgs.nixlore.dev>
-In-Reply-To: <566457@nixpkgs.nixlore.dev>
-References: <566457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.12 -> 0.4.9.13
+Date: Thu, 24 Sep 2026 18:26:27 +0000
+Message-ID: <566401.r5308501503@nixpkgs.nixlore.dev>
+In-Reply-To: <566401@nixpkgs.nixlore.dev>
+References: <566401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457#issuecomment-5819795497
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566401#pullrequestreview-5308501503
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Looks good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566457 --tests --package postgresql15Packages.anonymizer`
-Commit: `dee3a00252d7f5c27150c23fe1b8e026f100539a`
+Command: `nixpkgs-review pr 566401 --tests`
+Commit: `7f90708ea40799ca1b0f84b911aa521377774728`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  ✅ 1 test built:
+  ✅ 2 tests built:
 
-- postgresql15Packages.anonymizer.tests
+- feather.tests.version
+- tor.tests.proxyHook
 
-  ✅ 1 package built:
+  ✅ 10 packages built:
 
-- postgresql15Packages.anonymizer
+- bisq2
+- feather
+- carburetor
+- onionshare
+- onionshare-gui (onionshare.tests.onionshare-gui)
+- sparrow
+- tor
+- tractor
+- trezor-suite
+- wahay
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
