@@ -1,34 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librist: fix darwin build
-Date: Thu, 24 Sep 2026 22:05:10 +0000
-Message-ID: <566662.patch.db264f2d396f@nixpkgs.nixlore.dev>
-In-Reply-To: <566662@nixpkgs.nixlore.dev>
-References: <566662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.40 -> 4.41
+Date: Thu, 24 Sep 2026 22:06:51 +0000
+Message-ID: <566639.r5310794459@nixpkgs.nixlore.dev>
+In-Reply-To: <566639@nixpkgs.nixlore.dev>
+References: <566639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566662/commits/db264f2d396f14d5ce31bd8e0e2aeb4d69251501
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566639#pullrequestreview-5310794459
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/346613734/step/6/log
----
- pkgs/by-name/li/librist/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
-index 21d163f974d5..918743e08e8f 100644
---- a/pkgs/by-name/li/librist/package.nix
-+++ b/pkgs/by-name/li/librist/package.nix
-@@ -35,7 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   # glibc 2.43 C23 const-preserving strchr/strstr macros
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+  };
- 
-   buildInputs = [
-     cjson
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
