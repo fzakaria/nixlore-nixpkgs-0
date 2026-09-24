@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gnome: 50.4 -> 51.0
-Date: Thu, 24 Sep 2026 19:42:08 +0000
-Message-ID: <559510.r5309323266@nixpkgs.nixlore.dev>
-In-Reply-To: <559510@nixpkgs.nixlore.dev>
-References: <559510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzel: 1.14.1 -> 1.15.0
+Date: Thu, 24 Sep 2026 23:28:47 +0000
+Message-ID: <559339.c5823966573@nixpkgs.nixlore.dev>
+In-Reply-To: <559339@nixpkgs.nixlore.dev>
+References: <559339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510#pullrequestreview-5309323266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559339#issuecomment-5823966573
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+i don't use fuzzel, but note: this fixes the build of fuzzel in the current staging-next #566094 (because this includes https://codeberg.org/dnkl/fuzzel/commit/dfcc118a410d8e6c62885c8ee9326c8246466fbd). fuzzel will fail to build once that is merged without this update.
