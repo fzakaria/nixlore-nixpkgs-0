@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix graphical nixos tests on darwin
-Date: Thu, 24 Sep 2026 15:30:47 +0000
-Message-ID: <564419.rc4095390537@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 16:20:19 +0000
+Message-ID: <564419.rc4095872487@nixpkgs.nixlore.dev>
 In-Reply-To: <564419.rc4070254110@nixpkgs.nixlore.dev>
 References: <564419@nixpkgs.nixlore.dev> <564419.rc4070254110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564419#discussion_r4095390537
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564419#discussion_r4095872487
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,20 +20,23 @@ Content-Transfer-Encoding: 8bit
 > -        virtualisation.qemu.options = lib.optionals (isLinux && isAarch64) [
 > +        virtualisation.qemu.options = lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
 
-> What may have been lost in the discussion is that this has nothing to do with merely being "capable of emulating an aarch64-linux guest system on an x86_64-linux host system."
+Your linked PR touches **two** separate but related pieces: 1) `qemu-vm.nix` - removing the default `virtio-gpu-pci` for `build.vm` case - so you can run a VM without a GPU, or, in your case, with a different GPU flavor; 2) test driver - to keep test framework _contract_ intact - all NixOS test VMs should get a GPU, in case they need to screenshot or OCR. (Your first attempt to merge the change was reverted because you broke the test contract.)
 
-Thanks for clarifying that.
+---
 
-> This is what the second commit fixes: it forces an emulated `aarch64-linux` NixOS test to allocate a proper GPU.
+**For aarch64 guests, _the_ GPU to have is "virtio-gpu-pci".**
 
-I'm just worried that this 2nd commit won't use a truly proper GPU. Note the difference in the `-device` argument you suggest to add here and what I add in [my setup](https://gitlab.com/doronbehar/nixos-configs/-/blob/1b987f69cf2df33ebde950ed4aa95bf9b7fb5ac4/flake.nix#L196-199). It was a pretty delicate experience to realize that multiple `-device virtio-gpu-*` arguments make my emulated window manager not detect the GPU, and that I need the `-device virtio-gpu-gl-pci` argument only, and not the `-device virtio-gpu-pci` argument.
+Please read the qemu docs for ARM architecture: https://www.qemu.org/docs/master/system/arm/virt
 
-I am not sure that you or I have enough experience to accurately predict what `-device virtio-gpu-*` argument is proper in a cross architecture emulation situation. That's why I think it is best left for the user who plays with cross architecture emulation to decide.
+```
+Graphics output is available, but unlike the x86 PC machine types there is no default display device
+enabled: you should select one from the Display devices section of “-device help”. The recommended
+option is virtio-gpu-pci; this is the only one which will work correctly with KVM. You may also need to
+ensure your guest kernel is configured with support for this; see below.
+```
 
-> For an `aarch64-linux` test guest, the framework must explicitly pass `-device virtio-gpu-pci`. That choice should depend on the _emulated guest_ architecture, not on the architecture of the _machine running qemu_.
+(Side note: I don't know why it claims that this is the ONLY option that will work with KVM - your own flake config suggests that at the very least there's an alternative that would also work. Please see below.)
 
-I'm also not convinced of this statement. Do you have evidence for this you can deduct from the QEMU docs? or something more solid?
+Virtio GPU has flavors described in: https://www.qemu.org/docs/master/system/devices/virtio/virtio-gpu.html
 
-> It also does not affect ordinary `system.build.vm` usage outside the test framework.
-
-What exactly is "ordinary `system.build.vm` usage? The fact I had to write https://github.com/NixOS/nixpkgs/pull/527511 in order for my `x86_64-linux`-emulating-`aarch64-linux` setup to work, makes me believe that this 2nd commit you suggest here, _is_ relevant to usages outside the testing framework.
+I assume virGL flavor requires access to host accelerated GL implementation to work. We cannot assume it available. Unless you want to make an argument that `-gl` is the right flavor _for NixOS tests_ and we can impose additional hardware requirements on `nixos-test` enabled builders? If not, then the right device is what we *already* add to `aarch64` NixOS test machines (except in the cross-corner case I address.)
