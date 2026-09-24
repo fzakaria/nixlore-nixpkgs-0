@@ -1,29 +1,80 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jimbob88" <jimbob88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.buildstream-plugins: 2.7.0 -> 2.8.0
-Date: Thu, 24 Sep 2026 14:54:05 +0000
-Message-ID: <560713.c5816516763@nixpkgs.nixlore.dev>
-In-Reply-To: <560713@nixpkgs.nixlore.dev>
-References: <560713@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitea-actions-runner: fails to register runner
+Date: Thu, 24 Sep 2026 15:13:15 +0000
+Message-ID: <560912.c5816833554@nixpkgs.nixlore.dev>
+In-Reply-To: <560912@nixpkgs.nixlore.dev>
+References: <560912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560713#issuecomment-5816516763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560912#issuecomment-5816833554
+X-GitHub-Login: jimbob88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega wants to merge this PR.
+I moved to `nixos/forge-runner` (`nixos-unstable`, see [here](https://search.nixos.org/options?channel=unstable&query=forgejo-runner&type=options)). This was a minimal configuration change to get it up and running with the new registration method. I had to change my token secret from being a systemd environment file (i.e., a file containing `TOKEN=<some token>` to a file containing `<some token>`).
+```nix
+{
+  services.forgejo-runner = {
+    instances.default = {
+      enable = true;
+      url = "<my url>";
+      secrets.server.connections.default.token_url = config.age.secrets.forgejo-runner-token.path;
+      settings.server.connections.default.uuid = "<cleartext uuid>";
+      labels = [
+        "ubuntu-latest:docker://node:26-trixie"
+      ];
+    };
+  };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+  age.secrets.forgejo-runner-token = {
+    file = self + /secrets/forgejo-runner-token.age;
+    mode = "400";
+    owner = "forgejo";
+  };
+}
+```
+And after a little refactor:
+```nix
+{
+  services.forgejo-runner = {
+    instances.default = {
+      enable = true;
+      settings.server.connections.default = {
+        url = "<my url>";
+        uuid = "<cleartext uuid>";
+      };
+      secrets.server.connections.default = {
+        token_url = config.age.secrets.forgejo-runner-token.path;
+      };
+      settings.runner.labels = [
+        "ubuntu-latest:docker://node:26-trixie"
+      ];
+    };
+  };
 
-:x: Pull Request could not be merged (#305350)
+  age.secrets.forgejo-runner-token = {
+    file = self + /secrets/forgejo-runner-token.age;
+    mode = "400";
+    owner = "forgejo";
+  };
+}
+```
+In your case, it would look something like so:
+```nix
+{
+  services.forgejo-runner = {
+    instances.default = {
+      enable = true;
+      settings.server.connections.default = {
+        url = "<forgejo instance>";
+        token = "<cleartext token>";
+        uuid = "<cleartext uuid>";
+      };
+      settings.runner.labels = [
+        "docker:docker://code.forgejo.org/oci/alpine:3.24"
+      ];
+    };
+  };
+}
+```
