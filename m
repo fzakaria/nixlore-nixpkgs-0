@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sesh: 2.30.1 -> 2.31.0
-Date: Thu, 24 Sep 2026 01:49:57 +0000
-Message-ID: <566374.patch.30b4ea494daf@nixpkgs.nixlore.dev>
-In-Reply-To: <566374@nixpkgs.nixlore.dev>
-References: <566374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
+Date: Thu, 24 Sep 2026 01:51:19 +0000
+Message-ID: <566358.rc4089029495@nixpkgs.nixlore.dev>
+In-Reply-To: <566358.patch.00f01700804e@nixpkgs.nixlore.dev>
+References: <566358@nixpkgs.nixlore.dev> <566358.patch.00f01700804e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566374/commits/30b4ea494daf0dc152ad111752c7e8da5efae1d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#discussion_r4089029495
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sesh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+> @@ -133,6 +133,9 @@ jobs:
+>      if: ${{ github.event.pull_request.number }}
+>      runs-on: ubuntu-24.04-arm
+>      timeout-minutes: 8
+> +    permissions:
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index df7b9ba24370..4c724d738954 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -8,7 +8,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "sesh";
--  version = "2.30.1";
-+  version = "2.31.0";
-   __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-@@ -20,7 +20,7 @@ buildGo127Module (finalAttrs: {
-     owner = "joshmedeski";
-     repo = "sesh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dPKi/QWrOb91QVm3YBX6tXjkspJYns6E9NGK0cQrmr0=";
-+    hash = "sha256-SV7BSrBS3NDVFACG5vShCECJlQ4+9rIdOxmINR8J3ms=";
-   };
- 
-   # NOTE: prevent crash when getting vendor deps/hash
+This will use the default GITHUB_TOKEN and the comment would appear to be made by the `github-actions` pseudo-account.
+
+Instead, adding the below step would use the `nixpkgs-ci` GitHub App:
+
+```
+      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
+        id: app-token
+        with:
+          client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
+          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
+          permission-issues: write
+          permission-pull-requests: write
+```
+
+The `actions/github-script` step would need `github-token: ${{ steps.app-token.outputs.token || github.token }}` to be set.
+
+The whole thing should be similar to https://github.com/bitbloxhub/nixpkgs/blob/ed83ca603f436960b47d033d98aabdd234fab6f8/.github/workflows/check.yml#L149.
