@@ -1,49 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jemalloc: 5.3.1 -> 5.4.0
-Date: Thu, 24 Sep 2026 14:29:38 +0000
-Message-ID: <566529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jemalloc: 5.3.1 -> 5.4.0
+Date: Thu, 24 Sep 2026 14:29:39 +0000
+Message-ID: <566529.patch.dcccfa9039a9@nixpkgs.nixlore.dev>
+In-Reply-To: <566529@nixpkgs.nixlore.dev>
+References: <566529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566529/commits/dcccfa9039a9581294134fba62c3645de7ed47e1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jemalloc/jemalloc/compare/5.3.1...5.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566529
-base-commit: b03df3c73151570120dc625c305e61274bba3052
+ pkgs/by-name/je/jemalloc/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
+index 4c353c3617aa..56c26cc29d1b 100644
+--- a/pkgs/by-name/je/jemalloc/package.nix
++++ b/pkgs/by-name/je/jemalloc/package.nix
+@@ -39,13 +39,13 @@ assert lib.asserts.assertOneOf "pageSizeKiB" (toString pageSizeKiB) (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jemalloc";
+-  version = "5.3.1";
++  version = "5.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jemalloc";
+     repo = "jemalloc";
+     tag = finalAttrs.version;
+-    hash = "sha256-uGQppR2LS/Hhx4eWnavPDW3tzMyI1Df4XYrWEMQwBuw=";
++    hash = "sha256-T3f+BWk+/LeB2Ul7If7TqtJH7qYLq53CcYaU82EMeSg=";
+   };
+ 
+   patches = [
+@@ -61,16 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # A (longer) patch addressing the failure posted upstream at:
+     # https://github.com/jemalloc/jemalloc/pull/2954
+     ./skip-extent-test-with-prof-active.patch
+-
+-    # the nonstandard `std::__throw_bad_alloc` is no longer exposed in gcc 16.
+-    # this makes it conditional on exceptions and defers to either
+-    # `throw std::bad_alloc()` or `std::terminate` as appropriate.
+-    # https://github.com/jemalloc/jemalloc/pull/2900
+-    (fetchpatch {
+-      name = "jemalloc-dont-use-nonstandard-throw-bad-alloc.patch";
+-      url = "https://github.com/jemalloc/jemalloc/commit/1a15fe33a48c52bfe26ea83e49f0d317a47da3ea.patch";
+-      hash = "sha256-pL9fo8UMSbFlHCo3LFFkw0qBsdrVHcEJIkLutZYa2Yg=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [
