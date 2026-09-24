@@ -1,51 +1,69 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sudo: sudo: tz environment variable allows bypass of notbefore/notafter time-based authorization
-Date: Thu, 24 Sep 2026 08:51:31 +0000
-Message-ID: <566431@nixpkgs.nixlore.dev>
+Subject: Photoview through 2.4.0 Authorization Bypass via shareAlbum
+Date: Thu, 24 Sep 2026 08:51:33 +0000
+Message-ID: <566432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566432
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2730)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2731)
 
-## [CVE-2026-96512](https://nvd.nist.gov/vuln/detail/CVE-2026-96512)
+## [CVE-2026-96271](https://nvd.nist.gov/vuln/detail/CVE-2026-96271)
 
-**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Sudo: sudo: tz environment variable allows bypass of notbefore/notafter time-based authorization**
-A flaw was found in sudo. When sudoers rules use NOTBEFORE or NOTAFTER time-based access restrictions with timestamps that omit the trailing 'Z' timezone indicator, the time evaluation relies on the TZ environment variable inherited from the calling user. Because sudo is a setuid-root program, an unprivileged local user can set TZ to an extreme timezone offset to shift the authorization window by up to approximately 25 hours, causing expired rules to be treated as valid. This allows the user to execute commands outside the intended time window. Authentication is not bypassed; only the time-based authorization check is affected.
+**Photoview through 2.4.0 Authorization Bypass via shareAlbum**
+Photoview through 2.4.0 contains an authorization bypass vulnerability in the shareAlbum GraphQL mutation that allows authenticated users to create share links for albums owned by other users. Attackers can supply arbitrary album IDs to generate working share tokens for victim albums, exposing photos and sub-albums to anyone with the link while retaining indefinite control over token settings.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-96512 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2539327](https://bugzilla.redhat.com/show_bug.cgi?id=2539327) (`issue-tracking`, `x_refsource_REDHAT`)
-- https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c
+- [GitHub Issue #1494](https://github.com/photoview/photoview/issues/1494) (`issue-tracking`)
+- [AddAlbumShare ownership check at the reported commit](https://github.com/photoview/photoview/blob/81affea602401c2f0207d955919ddcc0670a9222/api/graphql/models/actions/share_token_actions.go#L64-L82) (`technical-description`)
+- [Fix commit (unreleased at time of assignment)](https://github.com/photoview/photoview/commit/20541762fe6d9e0ce363c3d4c55556e4ccdc57a2) (`patch`)
+- https://github.com/photoview/photoview (`product`)
+- [VulnCheck Advisory: Photoview through 2.4.0 Authorization Bypass via shareAlbum](https://www.vulncheck.com/advisories/photoview-through-2.4.0-authorization-bypass-via-sharealbum) (`third-party-advisory`)
 
 ### Affected packages
 
-- `sudo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sudo+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @rhendric
+- `photoview` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+photoview+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @nettika-cat
 
 # Next steps
 
@@ -53,4 +71,4 @@ Affected package maintainers: cc @rhendric
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/566431
+GitHub: https://github.com/NixOS/nixpkgs/issues/566432
