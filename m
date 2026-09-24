@@ -1,17 +1,37 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.12 -> 0.4.9.13
-Date: Thu, 24 Sep 2026 12:22:32 +0000
-Message-ID: <566401.r5304328781@nixpkgs.nixlore.dev>
-In-Reply-To: <566401@nixpkgs.nixlore.dev>
-References: <566401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotema: build against ffmpeg_8
+Date: Thu, 24 Sep 2026 12:23:46 +0000
+Message-ID: <566476.c5814021331@nixpkgs.nixlore.dev>
+In-Reply-To: <566476@nixpkgs.nixlore.dev>
+References: <566476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566401#pullrequestreview-5304328781
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566476#issuecomment-5814021331
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: axodentally <axodentally@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566476`
+Commit: [`c1a061da5c628f1f27e0c3a7a307ee45750b8da2`](https://github.com/NixOS/nixpkgs/commit/c1a061da5c628f1f27e0c3a7a307ee45750b8da2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1a061da5c628f1f27e0c3a7a307ee45750b8da2..pull/566476/head))
+Merge: [`d608ca6af06ca964c6843d985cfd14c03e2f9e3e`](https://github.com/NixOS/nixpkgs/commit/d608ca6af06ca964c6843d985cfd14c03e2f9e3e)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/35997301117/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fotema
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fotema
