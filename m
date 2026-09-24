@@ -1,49 +1,31 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea@ciceri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update @aciceri's email
-Date: Thu, 24 Sep 2026 11:02:40 +0000
-Message-ID: <566480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update @aciceri's email
+Date: Thu, 24 Sep 2026 11:02:41 +0000
+Message-ID: <566480.patch.ba06e45ac0c8@nixpkgs.nixlore.dev>
+In-Reply-To: <566480@nixpkgs.nixlore.dev>
+References: <566480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566480/commits/ba06e45ac0c82823beb11396cb5b2401aa1c4ff2
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RIP my old email: https://www.state.gov/releases/office-of-the-spokesperson/2026/08/designation-of-autistici-inventati-as-a-specially-designated-global-terrorist/
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566480
-base-commit: d6aae7b5d23492f3609552d2d0e093559dd814a1
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d73660263cb5..a4937a1c84d0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -610,7 +610,7 @@
+   };
+   aciceri = {
+     name = "Andrea Ciceri";
+-    email = "andrea.ciceri@autistici.org";
++    email = "andrea@ciceri.me";
+     github = "aciceri";
+     githubId = 2318843;
+   };
