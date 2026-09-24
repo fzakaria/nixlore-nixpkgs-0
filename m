@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Thu, 24 Sep 2026 11:33:37 +0000
-Message-ID: <557139.rc4093107872@nixpkgs.nixlore.dev>
-In-Reply-To: <557139.rc4013942341@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev> <557139.rc4013942341@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 12:17:39 +0000
+Message-ID: <557139.c5813909885@nixpkgs.nixlore.dev>
+In-Reply-To: <557139@nixpkgs.nixlore.dev>
+References: <557139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#discussion_r4093107872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#issuecomment-5813909885
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype-hip/package.nix b/pkgs/by-name/vo/voxtype-hip/package.nix
-> @@ -1,6 +1,7 @@
->  {
->    voxtype,
-> -  ...
->  }@args:
->  
-> -voxtype.override ({ hipSupport = true; } // removeAttrs args [ "voxtype" ])
-> +(voxtype.override ({ hipSupport = true; } // removeAttrs args [ "voxtype" ])).overrideAttrs (prev: {
-> +  passthru = removeAttrs prev.passthru [ "update-script" ];
+> Since @SuperSandro2000 doesn't reply, let's remove the last commit, and maybe we can commit it later. Also, in that `git rebase` @pbek you will perform, it'd be slightly more accurate to make the 3rd and last commit be `voxtype-hip: init` - as that's a real package you add here.
 
-Oh yeah, probably
+Done
