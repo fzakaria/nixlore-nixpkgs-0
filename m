@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-machete: 3.45.0 -> 3.46.0
-Date: Thu, 24 Sep 2026 15:30:37 +0000
-Message-ID: <566546.patch.74642b696277@nixpkgs.nixlore.dev>
-In-Reply-To: <566546@nixpkgs.nixlore.dev>
-References: <566546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] container: 1.1.0 -> 1.5.0, build from source
+Date: Thu, 24 Sep 2026 15:30:39 +0000
+Message-ID: <566547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566546/commits/74642b696277a1b26343c156aaee5a6cad0f817c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566547
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-machete/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested with: `./result/bin/container system start && ./result/bin/container run --rm alpine:3.22 sh -c 'uname -a && nslookup example.com'`
 
-diff --git a/pkgs/by-name/gi/git-machete/package.nix b/pkgs/by-name/gi/git-machete/package.nix
-index ae838fea7a45..9dd776f6999b 100644
---- a/pkgs/by-name/gi/git-machete/package.nix
-+++ b/pkgs/by-name/gi/git-machete/package.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "git-machete";
--  version = "3.45.0";
-+  version = "3.46.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "virtuslab";
-     repo = "git-machete";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jbi1WZy0kkgSfhX8dU63e7OfrHtc10IbJKSR3e4pz9o=";
-+    hash = "sha256-qn4MwgfBZ1yiVYKmv6wHyiJKLJXbnWTzmJVSXxeUPIA=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Diff: https://github.com/apple/container/compare/1.1.0...1.5.0
+Changelog: https://github.com/apple/container/releases/tag/1.5.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566547
+base-commit: f32cb28a4b7e9d25ccbfccb50d56573c056ea075
