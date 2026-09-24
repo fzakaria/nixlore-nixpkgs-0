@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: 6.8.1 -> 7.0.0
-Date: Thu, 24 Sep 2026 17:46:15 +0000
-Message-ID: <566084.c5819195980@nixpkgs.nixlore.dev>
-In-Reply-To: <566084@nixpkgs.nixlore.dev>
-References: <566084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.base64io: fix test_base64io_decode_readlines test
+Date: Thu, 24 Sep 2026 17:57:24 +0000
+Message-ID: <566228.c5819355591@nixpkgs.nixlore.dev>
+In-Reply-To: <566228@nixpkgs.nixlore.dev>
+References: <566228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566084#issuecomment-5819195980
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566228#issuecomment-5819355591
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566589
+After further research, aws-encryption-sdk-cli is failing because it relies on an argparse feature that was removed in Python 3.14 (nesting mutually exclusive args, removed in [this PR](https://github.com/python/cpython/pull/127186)). Its failure to build isn't related to this PR.
