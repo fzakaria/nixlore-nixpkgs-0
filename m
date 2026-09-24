@@ -1,23 +1,17 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: consolidate hardware.nvidiaOptimus into hardware.nvidia
-Date: Wed, 23 Sep 2026 20:11:17 +0000
-Message-ID: <558870.rc4086831620@nixpkgs.nixlore.dev>
-In-Reply-To: <558870.rc4085733403@nixpkgs.nixlore.dev>
-References: <558870@nixpkgs.nixlore.dev> <558870.rc4085733403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: discourage upstream developers from submitting their own projects
+Date: Thu, 24 Sep 2026 06:31:50 +0000
+Message-ID: <558617.r5300658259@nixpkgs.nixlore.dev>
+In-Reply-To: <558617@nixpkgs.nixlore.dev>
+References: <558617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558870#discussion_r4086831620
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558617#pullrequestreview-5300658259
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -407,6 +418,10 @@ in
->          # Common
->          {
->            assertions = [
-> +            {
-> +              assertion = cfg.disable -> !cfg.enabled;
+Approved.
 
-wait so I suppose using `(nvidiaEnabled || cfg.datacenter.enable) && !cfg.disable;` for the `disable` opt would handle that right and we can still keep that assertion as a guardrail, what do you say?
+Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
