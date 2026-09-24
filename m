@@ -1,17 +1,26 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-initrd-ng: test dlopen SONAME alternatives
-Date: Thu, 24 Sep 2026 07:55:35 +0000
-Message-ID: <566412.r5301437733@nixpkgs.nixlore.dev>
-In-Reply-To: <566412@nixpkgs.nixlore.dev>
-References: <566412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsecretspec: rename from secretspec-ffi; update to 0.21.0
+Date: Thu, 24 Sep 2026 07:56:39 +0000
+Message-ID: <566390.c5810161102@nixpkgs.nixlore.dev>
+In-Reply-To: <566390@nixpkgs.nixlore.dev>
+References: <566390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566412#pullrequestreview-5301437733
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566390#issuecomment-5810161102
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+from the failed CI job:
+```
+- Attribute `pkgs.libsecretspec-resolver` is a new package with `strictDeps` unset or set to `false`.
+  Please enable `strictDeps = true;` in pkgs/by-name/li/libsecretspec-resolver/package.nix.
+ (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-164)
+- Attribute `pkgs.libsecretspec-resolver` is a new package with `__structuredAttrs` unset or set to `false`.
+  Please enable `__structuredAttrs = true;` in pkgs/by-name/li/libsecretspec-resolver/package.nix.
+ (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166)
+This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
+```
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+can you address those comments?
