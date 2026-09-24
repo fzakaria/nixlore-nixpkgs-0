@@ -1,47 +1,31 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: update my email
-Date: Thu, 24 Sep 2026 18:38:43 +0000
-Message-ID: <566595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mailmap: remap my emails
+Date: Thu, 24 Sep 2026 18:38:44 +0000
+Message-ID: <566595.patch.4129f4ed0fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <566595@nixpkgs.nixlore.dev>
+References: <566595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566595/commits/4129f4ed0fdc120f9adb8551ecf844065176e4f8
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566595
-base-commit: e6c78b9e8c296abee69bc8d5b5b5a43f52864709
+ .mailmap | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.mailmap b/.mailmap
+index 5463e5f150a5..9bcfeed6f8e9 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -21,6 +21,8 @@ Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
+ Katalin Rebhan <me@dblsaiko.net>
+ Lin Jian <me@linj.tech> <linj.dev@outlook.com>
+ Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
++Marie Ramlow <marie@marie.cologne> <me@nycode.dev>
++Marie Ramlow <marie@marie.cologne> <tabmeier12@gmail.com>
+ Martin Weinelt <hexa@darmstadt.ccc.de> <mweinelt@users.noreply.github.com>
+ Martin Häcker <spamfaenger@gmx.de> <spamfaenger@gmx.de>
+ moni <lythe1107@gmail.com> <lythe1107@icloud.com>
