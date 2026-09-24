@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.6.8 -> 4.6.9
-Date: Thu, 24 Sep 2026 13:38:46 +0000
-Message-ID: <566515.patch.3aaca1b8f119@nixpkgs.nixlore.dev>
-In-Reply-To: <566515@nixpkgs.nixlore.dev>
-References: <566515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport 26.05] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Thu, 24 Sep 2026 13:38:58 +0000
+Message-ID: <566514.r5305207765@nixpkgs.nixlore.dev>
+In-Reply-To: <566514@nixpkgs.nixlore.dev>
+References: <566514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566515/commits/3aaca1b8f1191402d5c3949c85f21e3a4d8208f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566514#pullrequestreview-5305207765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireshark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
-index cd3f6b765956..09509eb4e535 100644
---- a/pkgs/by-name/wi/wireshark/package.nix
-+++ b/pkgs/by-name/wi/wireshark/package.nix
-@@ -60,7 +60,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wireshark-${if withQt then "qt" else "cli"}";
--  version = "4.6.8";
-+  version = "4.6.9";
- 
-   outputs = [
-     "out"
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "wireshark";
-     owner = "wireshark";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qUC2k8LZQxmSu19jj1LHM+oQiF/ao+rV6wwRQhISuzk=";
-+    hash = "sha256-AMI36rWrGCg7dnC+Qi1YQoMqW/uprFBAGX5krG56HNw=";
-   };
- 
-   patches = [
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
