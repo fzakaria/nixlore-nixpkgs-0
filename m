@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jail-ai: init at 0.46.5
-Date: Thu, 24 Sep 2026 14:32:08 +0000
-Message-ID: <566530.r5305858389@nixpkgs.nixlore.dev>
-In-Reply-To: <566530@nixpkgs.nixlore.dev>
-References: <566530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.40 -> 0.0.42
+Date: Thu, 24 Sep 2026 14:33:10 +0000
+Message-ID: <566494.r5305870131@nixpkgs.nixlore.dev>
+In-Reply-To: <566494@nixpkgs.nixlore.dev>
+References: <566494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566530#pullrequestreview-5305858389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566494#pullrequestreview-5305870131
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: qweered <qweered@users.noreply.github.com>
