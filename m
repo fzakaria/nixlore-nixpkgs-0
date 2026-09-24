@@ -1,26 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis_5-bin, nixos/ocis: remove
-Date: Thu, 24 Sep 2026 11:02:13 +0000
-Message-ID: <566479.r5303489682@nixpkgs.nixlore.dev>
-In-Reply-To: <566479@nixpkgs.nixlore.dev>
-References: <566479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
+Date: Thu, 24 Sep 2026 11:02:39 +0000
+Message-ID: <566282.rc4092833509@nixpkgs.nixlore.dev>
+In-Reply-To: <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
+References: <566282@nixpkgs.nixlore.dev> <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566479#pullrequestreview-5303489682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#discussion_r4092833509
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+> @@ -421,7 +443,15 @@ in
+>  
+>      services.dovecot2 = lib.mkIf cfg.provision.localMail.enable {
+>        enable = true;
+> -      protocols = [ "imap" ];
+> +      enablePAM = true;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Is it possible to make this agnostic to which user database is used here? We wanted to discourage the use of PAM in favor of non-system user databases such as passwd-file and this module inadvertently turning it on when another user database might already be configured doesn't sit right with me.
