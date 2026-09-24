@@ -1,15 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdf-vm: 0.20.1 -> 0.20.2
-Date: Thu, 24 Sep 2026 12:50:05 +0000
-Message-ID: <566396.c5814449286@nixpkgs.nixlore.dev>
-In-Reply-To: <566396@nixpkgs.nixlore.dev>
-References: <566396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-enhance: 0.7.0 -> 0.7.2
+Date: Thu, 24 Sep 2026 12:52:04 +0000
+Message-ID: <566447.merged.1790254324@nixpkgs.nixlore.dev>
+In-Reply-To: <566447@nixpkgs.nixlore.dev>
+References: <566447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566396#issuecomment-5814449286
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566447
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could one of @NixOS/nixpkgs-committers review and hopefully merge this pull request? I think the package maintainers themselves cannot to merge it.
+Merged into master as 6d29b70b0cd121a60a116585ae47c4034eee49e8.
