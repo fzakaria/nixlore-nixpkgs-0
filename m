@@ -1,17 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "linusemr618" <linusemr618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Thu, 24 Sep 2026 12:17:39 +0000
-Message-ID: <557139.c5813909885@nixpkgs.nixlore.dev>
-In-Reply-To: <557139@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
+Date: Thu, 24 Sep 2026 12:50:54 +0000
+Message-ID: <557198.c5814462154@nixpkgs.nixlore.dev>
+In-Reply-To: <557198@nixpkgs.nixlore.dev>
+References: <557198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#issuecomment-5813909885
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-5814462154
+X-GitHub-Login: linusemr618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since @SuperSandro2000 doesn't reply, let's remove the last commit, and maybe we can commit it later. Also, in that `git rebase` @pbek you will perform, it'd be slightly more accurate to make the 3rd and last commit be `voxtype-hip: init` - as that's a real package you add here.
-
-Done
+Hello everyone,
+if found some time to address some of your issues. Here is what I have done:
+1. Add @utopiatopia as a maintainer of this package. I couldn't add @CameronCandau because you are not in the `maintainers-list.nix` yet.
+2. Add darwin support for this package. The hash probably has to be updated, but I currently cannot run darwin builds.
+3. Instead of running `bun add` in the build script, I added a source patch to declare the missing deps as `dependencies` instead of `optionallDependencies`.
