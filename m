@@ -1,27 +1,23 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
-Date: Thu, 24 Sep 2026 02:16:21 +0000
-Message-ID: <566282.rc4089138281@nixpkgs.nixlore.dev>
-In-Reply-To: <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
-References: <566282@nixpkgs.nixlore.dev> <566282.patch.cbedd3507a22@nixpkgs.nixlore.dev>
+Date: Thu, 24 Sep 2026 02:19:03 +0000
+Message-ID: <566282.rc4089149638@nixpkgs.nixlore.dev>
+In-Reply-To: <566282.patch.b5a1dfa65f4a@nixpkgs.nixlore.dev>
+References: <566282@nixpkgs.nixlore.dev> <566282.patch.b5a1dfa65f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#discussion_r4089138281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#discussion_r4089149638
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/parsedmarc/default.nix b/nixos/tests/parsedmarc/default.nix
-> @@ -175,18 +174,25 @@ in
-> [...]
-> +                dovecot_storage_version = lib.mkDefault "2.4.3";
-> +                protocols.imap = true;
-> +                mail_driver = lib.mkDefault "maildir";
-> +                mail_path = lib.mkDefault "${nodes.mail.services.postfix.settings.main.mail_spool_directory}/%{user}";
-> +                ssl_server_ca_file = certs.ca.cert;
-> +                ssl_server_cert_file = certs.${mailDomain}.cert;
-> +                ssl_server_key_file = certs.${mailDomain}.key;
-> +              };
+> diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
+> @@ -63,7 +61,7 @@ buildPythonPackage (finalAttrs: {
+>  
+>    pythonImportsCheck = [ "mailsuite" ];
+>  
+> -  nativeCheckInputs = [
+> +  nativeCheckInputs = finalAttrs.passthru.optional-dependencies.all ++ [
 
-Doesn't the module already set these?
+I'm not sure this will work. `passthru` is intended to not affect the derivation in any way, but I'm unfamiliar with the python ecosystem, so if this is indeed correct, please mark this as resolved.
