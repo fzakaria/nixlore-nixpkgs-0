@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numcpp: 2.16.1 -> 2.17.0
-Date: Thu, 24 Sep 2026 13:02:54 +0000
-Message-ID: <566502.patch.47261ed47a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <566502@nixpkgs.nixlore.dev>
-References: <566502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-09-12 -> 0-unstable-2026-09-22
+Date: Thu, 24 Sep 2026 13:04:50 +0000
+Message-ID: <566066.merged.1790255090@nixpkgs.nixlore.dev>
+In-Reply-To: <566066@nixpkgs.nixlore.dev>
+References: <566066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566502/commits/47261ed47a0fcb61aeb7dcee506770cbd6d1eaa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/nu/numcpp/package.nix b/pkgs/by-name/nu/numcpp/package.nix
-index c2384abefc9e..fd98841c08eb 100644
---- a/pkgs/by-name/nu/numcpp/package.nix
-+++ b/pkgs/by-name/nu/numcpp/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "numcpp";
--  version = "2.16.1";
-+  version = "2.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "dpilger26";
-     repo = "NumCpp";
-     tag = "Version_${finalAttrs.version}";
--    hash = "sha256-sCN2zXsBFm7jdcHweYJ3u0BE90FFwV5msHrSYc1dJfA=";
-+    hash = "sha256-DkHfgO7KXB4wxyzwXSOOqDaCksMpytOSmCNXvTF3pjs=";
-   };
- 
-   patches = [ ./pytest-CMakeLists.patch ];
+Merged into master as bd98b93ffd49594ba873916a45220b56f1e85df6.
