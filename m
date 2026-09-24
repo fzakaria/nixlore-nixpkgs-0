@@ -1,26 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.anonymizer: 2.4.1 -> 3.2.2
-Date: Thu, 24 Sep 2026 09:45:00 +0000
-Message-ID: <566457.r5302669076@nixpkgs.nixlore.dev>
-In-Reply-To: <566457@nixpkgs.nixlore.dev>
-References: <566457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixoscope: 0.1.0 -> 0.2.0
+Date: Thu, 24 Sep 2026 09:47:21 +0000
+Message-ID: <566455.c5811782366@nixpkgs.nixlore.dev>
+In-Reply-To: <566455@nixpkgs.nixlore.dev>
+References: <566455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566457#pullrequestreview-5302669076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566455#issuecomment-5811782366
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 566455`
+Commit: `72de027eb03274dac9829f4710afc31d29fa7d99`
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.mermaid-py
+- nixoscope
+- python313Packages.mermaid-py
