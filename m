@@ -1,10 +1,12 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imsprog: 1.8.6 -> 1.9.1
-Date: Thu, 24 Sep 2026 08:36:56 +0000
-Message-ID: <566422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imsprog: 1.8.6 -> 1.9.1
+Date: Thu, 24 Sep 2026 08:36:57 +0000
+Message-ID: <566422.patch.d3294c3e3229@nixpkgs.nixlore.dev>
+In-Reply-To: <566422@nixpkgs.nixlore.dev>
+References: <566422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566422/commits/d3294c3e32292a998b3832f8098a83142a0f5f96
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,70 @@ Content-Transfer-Encoding: 8bit
 
 This change also enables a QT6 based build.
 
-Tested with a CH341 programmer, connection seems ok, localization via `LANG=de_DE.UTF-8 imsprog` also works fine, GUI renders as intended with QT-6 on a Wayland window manager.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: wucke13 <wucke13+github@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566422
-base-commit: 533ec4d6f8250e53cba6693e52100786e192af51
+ pkgs/by-name/im/imsprog/package.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
+index 66cb93caa68c..9839d9ae3c2f 100644
+--- a/pkgs/by-name/im/imsprog/package.nix
++++ b/pkgs/by-name/im/imsprog/package.nix
+@@ -2,42 +2,50 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++
+   cmake,
+   makeWrapper,
+   pkg-config,
++
+   bash,
++  libftdi1,
+   libusb1,
+-  qt5,
++  qt6,
+   wget,
+   zenity,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "imsprog";
+-  version = "1.8.6";
++  version = "1.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bigbigmdm";
+     repo = "IMSProg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wYzhOQfkuXgc3fxYlkx284gu5gIYUH5SppM02WD1YWI=";
++    hash = "sha256-K7biDYnWl4wbQ2t69x5X7/Cz/bWUvWlDeDOeNKrjCTg=";
+   };
+ 
++  env.LC_ALL = "C.UTF-8";
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+     cmake
+     makeWrapper
+     pkg-config
+-    qt5.wrapQtAppsHook
+-    qt5.qttools
++    qt6.wrapQtAppsHook
++    qt6.qttools
+   ];
+ 
+   buildInputs = [
+     bash # for patching the shebang in bin/IMSProg_database_update
++    libftdi1
+     libusb1
+-    qt5.qtbase
+-    qt5.qtwayland
++    qt6.qtbase
++    qt6.qtwayland
+   ];
+ 
+   # change default hardcoded path for chip database file, udev rules et al
