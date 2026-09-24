@@ -1,26 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unifi-endpoint: init at 1.0.4-20; nixos/unifi-endpoint: init
-Date: Thu, 24 Sep 2026 11:07:26 +0000
-Message-ID: <566483.r5303538381@nixpkgs.nixlore.dev>
-In-Reply-To: <566483@nixpkgs.nixlore.dev>
-References: <566483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] radicle-node: mark insecure
+Date: Thu, 24 Sep 2026 11:07:40 +0000
+Message-ID: <566484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483#pullrequestreview-5303538381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566484
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Bot-based backport to `release-26.05`, triggered by a label in #566450.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566484
+base-commit: 23361ad810561c8d8f95cf312850c8f98e17c031
