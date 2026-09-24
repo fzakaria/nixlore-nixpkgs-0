@@ -1,60 +1,29 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Streamlink: HTTPSession follows HTTP redirects into file:// URLs, reading local files
-Date: Thu, 24 Sep 2026 08:52:12 +0000
-Message-ID: <566445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwayland-satellite: 0.8.2 -> 0.8.3
+Date: Thu, 24 Sep 2026 08:54:43 +0000
+Message-ID: <566386.c5811010626@nixpkgs.nixlore.dev>
+In-Reply-To: <566386@nixpkgs.nixlore.dev>
+References: <566386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566445
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566386#issuecomment-5811010626
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2744)
+> huh, or maybe not. I got a hash mismatch:
+> 
+> ```
+> error: hash mismatch in fixed-output derivation '/nix/store/qk35a4b05rhrw4jn9bfvfxs97h7qihy4-source.drv':
+>            specified: sha256-DZmJp4UM+DjxxgyEukhkBka47c998GifZsWRhElVKzY=
+>               got:    sha256-eFEjCCniMCKeWU0PcZNv+tDYe08SLFPjRplyPY8OFt4=
+>   error: Cannot build '/nix/store/b22hln69g9xlrd6qx4sh8kba7rdd302c-xwayland-satellite-0.8.3-vendor-staging.drv'.
+>          Reason: 1 dependency failed.
+>          Output paths:
+>            /nix/store/d7zvdn53g12r08nw0hrkrym7qm6hlfj0-xwayland-satellite-0.8.3-vendor-staging
+> ```
+> 
+> why is it fine for you guys but fails for me? Especially with the hash mismatch, that looks odd
 
-## [CVE-2026-92164](https://nvd.nist.gov/vuln/detail/CVE-2026-92164)
-
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
-
-**Streamlink: HTTPSession follows HTTP redirects into file:// URLs, reading local files**
-Streamlink is a CLI utility which pipes video streams from various services into a video player. Prior to 8.6.0, HTTPSession mounts a FileAdapter for the file scheme and inherits redirect handling from requests.Session without rejecting cross-protocol redirects. A remote server controlling an HTTP or HTTPS URL reached by Streamlink can return a redirect to a local file URL, causing HTTPSession to read the local file and return its contents to the response consumer. This bypasses the direct file URL checks added for HLS and DASH content because the manifest contains an ordinary network URL and the scheme transition occurs later during fetch handling. The flaw applies to every request made through HTTPSession, and a segment fetch can place the local file contents into stream output. This issue is fixed in version 8.6.0.
-
-### References
-
-- [https://github.com/streamlink/streamlink/security/advisories/GHSA-vf2x-4v53-pm7v](https://github.com/streamlink/streamlink/security/advisories/GHSA-vf2x-4v53-pm7v) (`x_refsource_CONFIRM`)
-- [https://github.com/streamlink/streamlink/commit/4b99c64dde21ea70c24d9ffdbd15849b05f465c6](https://github.com/streamlink/streamlink/commit/4b99c64dde21ea70c24d9ffdbd15849b05f465c6) (`x_refsource_MISC`)
-- [https://github.com/streamlink/streamlink/releases/tag/8.6.0](https://github.com/streamlink/streamlink/releases/tag/8.6.0) (`x_refsource_MISC`)
-
-### Affected packages
-
-- `streamlink` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+streamlink+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @DeeUnderscore, @zraexy
-
-### Additional comment
-```
-Needs a backport.
-```
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/566445
+They forced pushed in https://github.com/Supreeeme/xwayland-satellite/compare/a8b8c94a7766a9aaf65dfd8cf8ede7fc890383ca...b83eab900644e4c7c77982ce3d44cb490f0c5e1d :sweat:
