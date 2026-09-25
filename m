@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: fix build
-Date: Fri, 25 Sep 2026 08:30:47 +0000
-Message-ID: <563137.c5829383386@nixpkgs.nixlore.dev>
-In-Reply-To: <563137@nixpkgs.nixlore.dev>
-References: <563137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: mark as broken on darwin
+Date: Fri, 25 Sep 2026 08:30:48 +0000
+Message-ID: <563191.c5829383557@nixpkgs.nixlore.dev>
+In-Reply-To: <563191@nixpkgs.nixlore.dev>
+References: <563191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563137#issuecomment-5829383386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563191#issuecomment-5829383557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
