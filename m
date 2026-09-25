@@ -1,41 +1,41 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starlette-exporter: init at 0.23.0
-Date: Fri, 25 Sep 2026 23:28:07 +0000
-Message-ID: <558051.c5841040601@nixpkgs.nixlore.dev>
-In-Reply-To: <558051@nixpkgs.nixlore.dev>
-References: <558051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ariadne-codegen: init at 0.19.0
+Date: Fri, 25 Sep 2026 23:34:53 +0000
+Message-ID: <558052.c5841096763@nixpkgs.nixlore.dev>
+In-Reply-To: <558052@nixpkgs.nixlore.dev>
+References: <558052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558051#issuecomment-5841040601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558052#issuecomment-5841096763
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Command: `nixpkgs-review pr 558051`
-Commit: [`e4570650140b1bf09c2d7531d43541b5f126ffa0`](https://github.com/NixOS/nixpkgs/commit/e4570650140b1bf09c2d7531d43541b5f126ffa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4570650140b1bf09c2d7531d43541b5f126ffa0..pull/558051/head))
-Merge: [`ad7cf89b42fea03238c22aea11289e51197a4b81`](https://github.com/NixOS/nixpkgs/commit/ad7cf89b42fea03238c22aea11289e51197a4b81)
+Command: `nixpkgs-review pr 558052`
+Commit: [`a3c1228ab894e3f370d2589018f6220158768a68`](https://github.com/NixOS/nixpkgs/commit/a3c1228ab894e3f370d2589018f6220158768a68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3c1228ab894e3f370d2589018f6220158768a68..pull/558052/head))
+Merge: [`99ae1b7920860d814f448c573a5564de10abdebe`](https://github.com/NixOS/nixpkgs/commit/99ae1b7920860d814f448c573a5564de10abdebe)
 
 Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/36200663459/attempts/1
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/36200714378/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
+:x: 2 packages failed to build:
 
-- python314Packages.starlette-exporter
-- python313Packages.starlette-exporter
+- python314Packages.ariadne-codegen
+- python313Packages.ariadne-codegen
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
+:x: 2 packages failed to build:
 
-- python313Packages.starlette-exporter
-- python314Packages.starlette-exporter
+- python314Packages.ariadne-codegen
+- python313Packages.ariadne-codegen
 
 ---
 ### `x86_64-darwin`
@@ -43,7 +43,7 @@ Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/36200663459/a
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
+:x: 2 packages failed to build:
 
-- python313Packages.starlette-exporter
-- python314Packages.starlette-exporter
+- python313Packages.ariadne-codegen
+- python314Packages.ariadne-codegen
