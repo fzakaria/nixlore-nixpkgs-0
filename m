@@ -1,25 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpaste: Configure update script
-Date: Fri, 25 Sep 2026 17:16:12 +0000
-Message-ID: <563510.rc4106914123@nixpkgs.nixlore.dev>
-In-Reply-To: <563510.patch.8351205c92cb@nixpkgs.nixlore.dev>
-References: <563510@nixpkgs.nixlore.dev> <563510.patch.8351205c92cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
+Date: Fri, 25 Sep 2026 17:16:41 +0000
+Message-ID: <563175.r5320396129@nixpkgs.nixlore.dev>
+In-Reply-To: <563175@nixpkgs.nixlore.dev>
+References: <563175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563510#discussion_r4106914123
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#pullrequestreview-5320396129
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
-> @@ -20,17 +21,15 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "gpaste";
-> -  version = "45.5";
-> +  version = "50.10";
->  
-> -  src = fetchurl {
+Changes requested.
 
-I prefer using the upstream provided source.
+What is the status of this PR?  Is it ready for review?\
+
+There are some things, such as `emacsWithPackages_fontconfigFile`, which are not used yet.
+
+There are also some non-blocking suggestions which are not addressed.  If you are against them, feel free to say so.  If you are fine with them but are not willing to do them yourself, also feel free to say so.  I can do them.
