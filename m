@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] tmate-ssh-server: fix homepage
+Subject: [PATCH 12/20] openraPackages_2019.mods.ura: fix homepage
 Date: Fri, 25 Sep 2026 22:34:03 +0000
-Message-ID: <566989.patch.fe1b373bbf57@nixpkgs.nixlore.dev>
-In-Reply-To: <566989@nixpkgs.nixlore.dev>
-References: <566989@nixpkgs.nixlore.dev>
+Message-ID: <566990.patch.6d8a78e9ec38@nixpkgs.nixlore.dev>
+In-Reply-To: <566990@nixpkgs.nixlore.dev>
+References: <566990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566989/commits/fe1b373bbf57b29ffb1bfa411dccab4b643b16f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/6d8a78e9ec3877ea7b850e52c1287bf6719b5382
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tm/tmate-ssh-server/package.nix | 2 +-
+ pkgs/games/openra_2019/mods.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tm/tmate-ssh-server/package.nix b/pkgs/by-name/tm/tmate-ssh-server/package.nix
-index 02bf6c785064..8458ab951fdc 100644
---- a/pkgs/by-name/tm/tmate-ssh-server/package.nix
-+++ b/pkgs/by-name/tm/tmate-ssh-server/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
-   passthru.tests.tmate-ssh-server = nixosTests.tmate-ssh-server;
- 
-   meta = {
--    homepage = "https://tmate.io/";
-+    homepage = "https://github.com/tmate-io/tmate-ssh-server";
-     description = "tmate SSH Server";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/games/openra_2019/mods.nix b/pkgs/games/openra_2019/mods.nix
+index f26c9c86c289..b2fc7456e69c 100644
+--- a/pkgs/games/openra_2019/mods.nix
++++ b/pkgs/games/openra_2019/mods.nix
+@@ -315,7 +315,7 @@ in
+     version = "431.git.128dc53";
+     title = "Red Alert Unplugged";
+     meta.description = "Re-imagination of the original Command & Conquer: Red Alert game";
+-    meta.homepage = "http://redalertunplugged.com/";
++    meta.homepage = "https://github.com/RAunplugged/uRA";
+     src = fetchFromGitHub {
+       owner = "RAunplugged";
+       repo = "uRA";
