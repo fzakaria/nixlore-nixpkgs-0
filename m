@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildstream-plugins: Use `finalAttrs` pattern, fix `meta.changelog`
-Date: Fri, 25 Sep 2026 14:27:23 +0000
-Message-ID: <510073.rc4105499858@nixpkgs.nixlore.dev>
-In-Reply-To: <510073.patch.06feda856c19@nixpkgs.nixlore.dev>
-References: <510073@nixpkgs.nixlore.dev> <510073.patch.06feda856c19@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 14:34:19 +0000
+Message-ID: <510073.rc4105561338@nixpkgs.nixlore.dev>
+In-Reply-To: <510073.rc4105499858@nixpkgs.nixlore.dev>
+References: <510073@nixpkgs.nixlore.dev> <510073.rc4105499858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073#discussion_r4105499858
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073#discussion_r4105561338
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # otherwise cause infinite recursion between the two packages.
 > +    (buildstream.override { enableBuildstreamPlugins = false; })
 
-This will cause pkgs.buildstream to have another pkgs.buildstream in its closure, which can’t be right
+Hm. How would you approach it? We need `buildstream` made available, so I need to work around this.
