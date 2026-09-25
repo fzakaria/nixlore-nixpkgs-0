@@ -1,61 +1,55 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] openvswitch: allow read-only server config
-Date: Fri, 25 Sep 2026 02:37:33 +0000
-Message-ID: <566699.patch.d168798597a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] ovn: fix chassis index allocation and binary lookup
+Date: Fri, 25 Sep 2026 02:37:34 +0000
+Message-ID: <566699.patch.3c64a0ac5c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <566699@nixpkgs.nixlore.dev>
 References: <566699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699/commits/d168798597a2c7442c516b2da844cae0ba40f56c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699/commits/3c64a0ac5c7e05d20043b7cb8399efb3ecd305ee
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ovsdb-server only reads --config-file and rejects attempts to modify
-it through unixctl. Open the file read-only so immutable configurations
-from the Nix store can be used directly.
+Fetch upstream fixes to serialize concurrent chassis index allocation,
+retry storing indices after failed transactions, find ovn-appctl in
+OVN’s binary directory, and prefer configured binaries over caller PATH.
 
-The OVN module added in subsequent commits uses these configurations.
+The OVN module added in subsequent commits needs these fixes to run
+multiple controllers and manage services through ovn-ctl.
 
 Assisted-by: Codex, gpt-5.6-sol high
 ---
- pkgs/by-name/op/openvswitch/package.nix               |  3 +++
- .../patches/allow-read-only-server-config.patch       | 11 +++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
+ pkgs/by-name/ov/ovn/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 85541ae0868f..da0966aa6832 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -48,9 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "tools"
+diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
+index 2d8ec8b4c73e..96b3820cf053 100644
+--- a/pkgs/by-name/ov/ovn/package.nix
++++ b/pkgs/by-name/ov/ovn/package.nix
+@@ -57,6 +57,24 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/ovn-org/ovn/commit/fb3dbe3d9fb0c4e46874480b6ad30b4014b24b03.patch";
+       hash = "sha256-C3nucwyyouMY+CcfZQJrwIlpqq9Oh6vwuxKDKHnsQBA=";
+     })
++    # Retry storing chassis indices and serialize concurrent allocations.
++    (fetchpatch {
++      url = "https://github.com/ovn-org/ovn/commit/cb3f002fcb4fa7987e63a40332bccdee96286311.patch";
++      hash = "sha256-Ol8Qj5THNM6miWhHuk95yioHhHr/W+zRWhNtXkG2nBw=";
++    })
++    (fetchpatch {
++      url = "https://github.com/ovn-org/ovn/commit/8e66599f4c152541fa69a361969ea1b70ed1c086.patch";
++      hash = "sha256-1Et1OX2MXZ9NhcJvdvK2s5VViNORpq8UF7bn5DjSGYE=";
++    })
++    # Use the configured OVN binary directories.
++    (fetchpatch {
++      url = "https://github.com/ovn-org/ovn/commit/b09bdd1aab6b73b77ca864470c00d2760892e7e7.patch";
++      hash = "sha256-ghQEaV/7Hxd4x++UR5UtoghXJJ/xr13xat3zqGTAb2U=";
++    })
++    (fetchpatch {
++      url = "https://github.com/ovn-org/ovn/commit/196afaf300bcd5a50a68917ba6c96282752a2b02.patch";
++      hash = "sha256-4Mo3SWbFcm1GM5jPfqTp71YUDtDn/BzrU8gB7fzb640=";
++    })
    ];
  
-+  # Vendor Patchwork patches; the site is often unavailable.
-   patches = [
-     # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
-     ./patches/disable-bash-arg-completion-test.patch
-+    # https://patchwork.ozlabs.org/project/openvswitch/patch/20260927232339.33508-1-ihar.hrachyshka@gmail.com/
-+    ./patches/allow-read-only-server-config.patch
-   ];
- 
-   strictDeps = true;
-diff --git a/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch b/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
-new file mode 100644
-index 000000000000..641a5a703099
---- /dev/null
-+++ b/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
-@@ -0,0 +1,11 @@
-+diff --git a/ovsdb/ovsdb-server.c b/ovsdb/ovsdb-server.c
-+index 960f29048..49026768b 100644
-+--- a/ovsdb/ovsdb-server.c
-++++ b/ovsdb/ovsdb-server.c
-+@@ -644,5 +644,5 @@ reconfigure_ovsdb_server(struct server_config *server_config)
-+     if (config_file_path) {
-+-        file = fopen(config_file_path, "r+b");
-++        file = fopen(config_file_path, "rb");
-+         if (!file) {
-+             VLOG_ERR("failed to open configuration file '%s': %s",
-+                      config_file_path, ovs_strerror(errno));
+   nativeBuildInputs = [
