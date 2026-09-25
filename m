@@ -1,39 +1,61 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] cosmic-reader: 0-unstable-2026-08-24 -> 0-unstable-2026-09-15
-Date: Fri, 25 Sep 2026 01:55:53 +0000
-Message-ID: <566696.patch.d54e113fdc55@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] cosmic-settings: 1.8.0 -> 1.9.0
+Date: Fri, 25 Sep 2026 01:55:54 +0000
+Message-ID: <566696.patch.d1ec6c287b60@nixpkgs.nixlore.dev>
 In-Reply-To: <566696@nixpkgs.nixlore.dev>
 References: <566696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566696/commits/d54e113fdc553871b38d403547daffcc212faa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566696/commits/d1ec6c287b602ae29339aecdeaf0b82fe22d0f08
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-settings/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-index de81316a1c5a..ae74707dcd45 100644
---- a/pkgs/by-name/co/cosmic-reader/package.nix
-+++ b/pkgs/by-name/co/cosmic-reader/package.nix
-@@ -19,13 +19,13 @@
- }:
+diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
+index 694a090c2cf5..c5b0a50ae3d9 100644
+--- a/pkgs/by-name/co/cosmic-settings/package.nix
++++ b/pkgs/by-name/co/cosmic-settings/package.nix
+@@ -16,6 +16,8 @@
+   pulseaudio,
+   udev,
+   dav1d,
++  pciutils,
++  desktop-file-utils,
+   cosmic-randr,
+   xkeyboard_config,
+   nix-update-script,
+@@ -28,17 +30,17 @@ let
+ in
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-reader";
--  version = "0-unstable-2026-08-24";
-+  version = "0-unstable-2026-09-15";
+   pname = "cosmic-settings";
+-  version = "1.8.0";
++  version = "1.9.0";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-reader";
--    rev = "42ea9431705e665b9daf7681ded5f726e1b0389e";
--    hash = "sha256-Lu0kiEP7JOa9SLkg/VcYDAgmgURyzQ8HnOuxPWaI1nk=";
-+    rev = "9a34cc93c817f07be9b3540faa5d146c2a891e64";
-+    hash = "sha256-Jo4vXuWPb5ex/YEl+8jLzX8oMIjDSRt22aPBBXcp7YA=";
+     repo = "cosmic-settings";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-53DJw3oSVGsgpy/BNnxOT60J7kRB0kp18qrjP2IR4gI=";
++    hash = "sha256-fL6/e8nwqk7zJeeFX8GtG1RE5VY03RbP9e3JBbXZBgc=";
    };
  
-   cargoHash = "sha256-DPGpGWzAgdpHp3qzksLtLnfqk+DJsaukdT2ekFFiGaM=";
+-  cargoHash = "sha256-NT4y838qjvdOuFLqAk6I2c5cHbmhMs3JrGoIIhw4+FE=";
++  cargoHash = "sha256-zk0XFCDyzliMyG40EEvgcEg0Qxkisw0dCWzlR1Tjh7I=";
+ 
+   separateDebugInfo = true;
+   __structuredAttrs = true;
+@@ -60,6 +62,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pulseaudio
+     udev
+     dav1d
++    pciutils
++    desktop-file-utils
+   ];
+ 
+   dontUseJustBuild = true;
