@@ -1,21 +1,19 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readium: init at 0.10.1
-Date: Thu, 24 Sep 2026 18:43:57 +0000
-Message-ID: <546525.c5820078262@nixpkgs.nixlore.dev>
-In-Reply-To: <546525@nixpkgs.nixlore.dev>
-References: <546525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreboot-toolchain: add clang, fix update script, add myself as maintainer
+Date: Fri, 25 Sep 2026 08:53:00 +0000
+Message-ID: <546168.rc4102852516@nixpkgs.nixlore.dev>
+In-Reply-To: <546168.patch.606eb3062d6a@nixpkgs.nixlore.dev>
+References: <546168@nixpkgs.nixlore.dev> <546168.patch.606eb3062d6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525#issuecomment-5820078262
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546168#discussion_r4102852516
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am unsure of what exactly not mature enough means here.
-> 
-> When I asked in the nixos discord they said the project only has 25 stars so it's probably too niche.
-> 
-> That made me realize I should probably point out that I am PRing this because of a pretty large project that depends on it, https://gitlab.com/storyteller-platform/storyteller.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
 
-Maturity is very subjective.  I think your reasoning is very fair here.  If you haven't already, it might not hurt to point this out in the discord as well.
+this patch is in the next version, 26.09
+
+this can be dropped if/when https://github.com/NixOS/nixpkgs/pull/566767 gets merged
