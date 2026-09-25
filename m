@@ -1,31 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libx11: add patch for CVE-2026-88806
-Date: Fri, 25 Sep 2026 15:16:18 +0000
-Message-ID: <565975.c5834795575@nixpkgs.nixlore.dev>
-In-Reply-To: <565975@nixpkgs.nixlore.dev>
-References: <565975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.tp_smapi: patch strncpy
+Date: Fri, 25 Sep 2026 15:27:07 +0000
+Message-ID: <565825.c5834950480@nixpkgs.nixlore.dev>
+In-Reply-To: <565825@nixpkgs.nixlore.dev>
+References: <565825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565975#issuecomment-5834795575
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565825#issuecomment-5834950480
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> It's a single line patch: https://github.com/linux-thinkpad/tp_smapi/pull/81/changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565975 --checkout commit --package libx11.tests --package xterm --package libx11`
-Commit: `ee5168c7c4bfbaa5bf59364f9047b4078c3725f2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- libx11
-- libx11.dev (libx11.dev.dev, libx11.dev.man)
-- libx11.man (libx11.man.dev, libx11.man.man)
-- libx11.tests.pkg-config
-- xterm
+@NickCao I know about that, but I think there's a reason they haven't merged it yet :man_shrugging:
