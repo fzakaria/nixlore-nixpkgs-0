@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] wiggle: fix homepage
+Subject: [PATCH 01/20] scrolls: fix homepage
 Date: Fri, 25 Sep 2026 22:33:52 +0000
-Message-ID: <566989.patch.f34715d95f16@nixpkgs.nixlore.dev>
-In-Reply-To: <566989@nixpkgs.nixlore.dev>
-References: <566989@nixpkgs.nixlore.dev>
+Message-ID: <566990.patch.011f2a155ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <566990@nixpkgs.nixlore.dev>
+References: <566990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566989/commits/f34715d95f162c96ce5038c7045a818838dbf116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/011f2a155ca6385c849e3c0179235946eef2b206
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/wiggle/package.nix | 2 +-
+ pkgs/by-name/sc/scrolls/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wi/wiggle/package.nix b/pkgs/by-name/wi/wiggle/package.nix
-index 13cb0805f7cc..e1726f37b7d2 100644
---- a/pkgs/by-name/wi/wiggle/package.nix
-+++ b/pkgs/by-name/wi/wiggle/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/sc/scrolls/package.nix b/pkgs/by-name/sc/scrolls/package.nix
+index a30251275389..2b5a48e589f6 100644
+--- a/pkgs/by-name/sc/scrolls/package.nix
++++ b/pkgs/by-name/sc/scrolls/package.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
  
    meta = {
--    homepage = "https://blog.neil.brown.name/category/wiggle/";
-+    homepage = "https://github.com/neilbrown/wiggle";
-     description = "Tool for applying patches with conflicts";
-     mainProgram = "wiggle";
-     longDescription = ''
+     description = "Strategy collectible card game";
+-    homepage = "https://scrolls.com/";
++    homepage = "https://mojang.github.io/CallersBaneSiteArchive/";
+     # http://www.reddit.com/r/Scrolls/comments/2j3pxw/linux_client_experimental/
+ 
+     platforms = [ "x86_64-linux" ];
