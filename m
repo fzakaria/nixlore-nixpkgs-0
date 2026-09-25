@@ -1,15 +1,23 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
-Date: Fri, 25 Sep 2026 06:05:13 +0000
-Message-ID: <565961.c5827668443@nixpkgs.nixlore.dev>
-In-Reply-To: <565961@nixpkgs.nixlore.dev>
-References: <565961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/hylafax: Refine descriptions for Hylafax options
+Date: Fri, 25 Sep 2026 06:44:53 +0000
+Message-ID: <565913.rc4101901729@nixpkgs.nixlore.dev>
+In-Reply-To: <565913.rc4096723235@nixpkgs.nixlore.dev>
+References: <565913@nixpkgs.nixlore.dev> <565913.rc4096723235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961#issuecomment-5827668443
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565913#discussion_r4101901729
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased against master. usage commit dropped.
+> diff --git a/nixos/modules/services/networking/hylafax/options.nix b/nixos/modules/services/networking/hylafax/options.nix
+> @@ -346,7 +345,7 @@ in
+>        default = null;
+>        example = "daily";
+>        description = ''
+> -        Purge old files from the spooling area with
+> +        Purges old files from the spooling area with
+
+Done! :D
