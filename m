@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code, vscode-extensions.anthropic.claude-code: 2.1.280 -> 2.1.281
+Subject: Re: [PATCH 0/1] xepub: 1.0.1 -> 1.0.2
 Date: Fri, 25 Sep 2026 15:59:46 +0000
-Message-ID: <566354.merged.1790351986@nixpkgs.nixlore.dev>
-In-Reply-To: <566354@nixpkgs.nixlore.dev>
-References: <566354@nixpkgs.nixlore.dev>
+Message-ID: <566369.merged.1790351986@nixpkgs.nixlore.dev>
+In-Reply-To: <566369@nixpkgs.nixlore.dev>
+References: <566369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566354
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566369
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87aab6fbd8a98ea8a6a032bc2574f40380075be9.
+Merged into master as bee05ae09deec21e087eb2e16d1be3a31e058123.
