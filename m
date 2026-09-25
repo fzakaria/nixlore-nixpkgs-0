@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-umbriel: 0-unstable-2026-09-07 -> 0-unstable-2026-09-24
-Date: Fri, 25 Sep 2026 08:44:01 +0000
-Message-ID: <566765.patch.68e711f9142f@nixpkgs.nixlore.dev>
-In-Reply-To: <566765@nixpkgs.nixlore.dev>
-References: <566765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comma: install shell completions for ,
+Date: Fri, 25 Sep 2026 08:44:23 +0000
+Message-ID: <566766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566765/commits/68e711f9142f10117c9f515c86514a19651ba37a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566766
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Installs shell completions for `,` in addition to `comma`.
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-index 2fbfa6b4c7e2..ef689e02c0dd 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-@@ -21,7 +21,7 @@
- }:
- stdenv.mkDerivation {
-   pname = "xdg-desktop-portal-umbriel";
--  version = "0-unstable-2026-09-07";
-+  version = "0-unstable-2026-09-24";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -30,8 +30,8 @@ stdenv.mkDerivation {
-     owner = "noctalia-dev";
-     repo = "xdg-desktop-portal-umbriel";
-     # No tagged releases yet
--    rev = "d7a1bc386c2a6dfaecaa953165f9f373735c9ee0";
--    hash = "sha256-x2D1TiCn0rTwbA8darNxthxOWOCoZLwefptsUM7587I=";
-+    rev = "ee380d66984a45310ef48a283ad806ebab752788";
-+    hash = "sha256-NIjks+J3+GcAUWZxWiFLl/rtNYl/VrlIZOm1PMAO4Ss=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566766
+base-commit: c6e9440dabb1a93f0b978bd85b9246ec49fde223
