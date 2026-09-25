@@ -1,28 +1,26 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jtdx: fix invalid unstable version scheme
-Date: Fri, 25 Sep 2026 17:41:57 +0000
-Message-ID: <565856.rc4107104150@nixpkgs.nixlore.dev>
-In-Reply-To: <565856.patch.044f3112a2a3@nixpkgs.nixlore.dev>
-References: <565856@nixpkgs.nixlore.dev> <565856.patch.044f3112a2a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/fail2ban: Add `actions` and `filters` options
+Date: Fri, 25 Sep 2026 18:11:23 +0000
+Message-ID: <565770.r5321061617@nixpkgs.nixlore.dev>
+In-Reply-To: <565770@nixpkgs.nixlore.dev>
+References: <565770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565856#discussion_r4107104150
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565770#pullrequestreview-5321061617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jt/jtdx/package.nix b/pkgs/by-name/jt/jtdx/package.nix
-> @@ -6,7 +6,7 @@
->  }:
->  wsjtx.overrideAttrs (old: {
->    pname = "jtdx";
-> -  version = "unstable-2022-03-01";
-> +  version = "159";
->    src = fetchgit {
->      url = "https://github.com/jtdx-project/jtdx.git";
->      rev = "2a0e2bea8c66c9ca94d2ea8034cf83a68cfa40eb";
+Thanks for contributing to the documentation.
 
-```suggestion
-    tag = old.version;
-```
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
