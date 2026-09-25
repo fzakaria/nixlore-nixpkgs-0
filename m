@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clippy: separateDebugInfo only when not using 32 bit buildPlatform
-Date: Fri, 25 Sep 2026 04:59:38 +0000
-Message-ID: <565303.closed.1790312378@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 04:59:40 +0000
+Message-ID: <565303.reopened.1790312380@nixpkgs.nixlore.dev>
 In-Reply-To: <565303@nixpkgs.nixlore.dev>
 References: <565303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
