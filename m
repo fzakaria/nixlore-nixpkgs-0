@@ -1,45 +1,26 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapfast: init at 0.19.0
-Date: Fri, 25 Sep 2026 12:55:02 +0000
-Message-ID: <566828.c5832715380@nixpkgs.nixlore.dev>
-In-Reply-To: <566828@nixpkgs.nixlore.dev>
-References: <566828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: Prefer `socat` over `telnet` for interactive PDB sessions in NixOS tests
+Date: Fri, 25 Sep 2026 12:55:37 +0000
+Message-ID: <566839.r5317861210@nixpkgs.nixlore.dev>
+In-Reply-To: <566839@nixpkgs.nixlore.dev>
+References: <566839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566828#issuecomment-5832715380
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839#pullrequestreview-5317861210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 566828`
-Commit: [`812178536d34334dfc31ed33d35d47dca97d44c7`](https://github.com/NixOS/nixpkgs/commit/812178536d34334dfc31ed33d35d47dca97d44c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/812178536d34334dfc31ed33d35d47dca97d44c7..pull/566828/head))
-Merge: [`712e206ef8dacfb705185f4165e640379ef28398`](https://github.com/NixOS/nixpkgs/commit/712e206ef8dacfb705185f4165e640379ef28398)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36134784540/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zapfast
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zapfast
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
