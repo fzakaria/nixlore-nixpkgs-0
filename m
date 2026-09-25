@@ -1,17 +1,15 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
-Date: Fri, 25 Sep 2026 19:27:35 +0000
-Message-ID: <566927.rc4107932548@nixpkgs.nixlore.dev>
-In-Reply-To: <566927.rc4107859351@nixpkgs.nixlore.dev>
-References: <566927@nixpkgs.nixlore.dev> <566927.rc4107859351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-diff: 3.15.13 -> 3.15.14
+Date: Fri, 25 Sep 2026 19:27:56 +0000
+Message-ID: <566749.merged.1790364476@nixpkgs.nixlore.dev>
+In-Reply-To: <566749@nixpkgs.nixlore.dev>
+References: <566749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#discussion_r4107932548
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotifast/package.nix b/pkgs/by-name/sp/spotifast/package.nix
-
-Thanks for the catch ! I forgot it
+Merged into master as b22dc28da197e53acac48b9d7c3eb745d19b8a64.
