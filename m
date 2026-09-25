@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.phonopy: 4.4.0 -> 4.6.0
-Date: Fri, 25 Sep 2026 11:16:20 +0000
-Message-ID: <566815.patch.a9c15bd48925@nixpkgs.nixlore.dev>
-In-Reply-To: <566815@nixpkgs.nixlore.dev>
-References: <566815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 11:22:55 +0000
+Message-ID: <566754.rc4104014864@nixpkgs.nixlore.dev>
+In-Reply-To: <566754.rc4102879535@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev> <566754.rc4102879535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566815/commits/a9c15bd489251d562be5372151f0685b94d7ff51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4104014864
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/phonopy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +      sandboxPath = lib.makeSearchPath "bin" ([ pythonEnv ] ++ sandboxEnv);
+> +      sandboxLibPath = lib.makeLibraryPath ([ pythonEnv ] ++ sandboxEnv);
+> +    };
+> +
+> +    strictDeps = true;
+> +
+> +    patches = [
+> +      ./0001-nixos.patch
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index bb707cd2664a..c596719a907b 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "phonopy";
--  version = "4.4.0";
-+  version = "4.6.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "phonopy";
-     repo = "phonopy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w31B4/o/lo/0LIfrn7DR2cJ2OY6Pfe4zAMgcQfJ2q1g=";
-+    hash = "sha256-VyMkvanIdytslvkH+r+7XewilbxJjX9OSebjqRh4s5k=";
-   };
- 
-   postPatch = ''
+LGTM.
