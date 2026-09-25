@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Fri, 25 Sep 2026 02:39:20 +0000
-Message-ID: <563175.rc4100511876@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 02:42:21 +0000
+Message-ID: <563175.rc4100525300@nixpkgs.nixlore.dev>
 In-Reply-To: <563175.rc4098003754@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev> <563175.rc4098003754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4100511876
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4100525300
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +then
 > +    export FONTCONFIG_FILE=@wrapperFontconfigFile@
 
-Why do we need this? I don't really get it
+This commit message summaries the use case and motivation well: https://github.com/NixOS/nixpkgs/commit/23d4bfb6661ca57a9e331a2cf4184232d38ac38b
