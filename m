@@ -1,29 +1,69 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emo-mruczek" <emo-mruczek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 08:53:32 +0000
-Message-ID: <566754.rc4102855875@nixpkgs.nixlore.dev>
-In-Reply-To: <566754@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prideflag: init at 0-unstable-2022-08-10
+Date: Fri, 25 Sep 2026 08:54:17 +0000
+Message-ID: <566770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102855875
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566770
+X-GitHub-Login: emo-mruczek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grist-core.nix b/nixos/modules/services/web-apps/grist-core.nix
-> @@ -0,0 +1,266 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion = cfg.environment.GRIST_SANDBOX_FLAVOR == "gvisor";
-> +        message = "grist only supports gvisor sandboxing";
+A fork of pridecat (already in nixpkgs). Displays pride flags in a terminal.
 
-```suggestion
-        message = "The current Grist module only supports gVisor sandboxing";
-```
+nixpkgs-review report:
+
+> ## `nixpkgs-review` result
+>
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+>
+> Command: `nixpkgs-review pr 566770`
+> Commit: `918207b947c550436b14facb582b003e48a2b8ca`
+>
+> ---
+> ### `x86_64-linux`
+>
+>   ✅ 1 package built:
+>
+>
+- prideflags
+>
+>
+>
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566770
+base-commit: 14a1c726fbe362297032db28a4ad23fcf9daa01d
