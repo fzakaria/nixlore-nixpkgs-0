@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.autopxd2: fix pname
-Date: Fri, 25 Sep 2026 02:30:17 +0000
-Message-ID: <553712.merged.1790303417@nixpkgs.nixlore.dev>
-In-Reply-To: <553712@nixpkgs.nixlore.dev>
-References: <553712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vlc: init module
+Date: Fri, 25 Sep 2026 15:49:32 +0000
+Message-ID: <554009.r5319713188@nixpkgs.nixlore.dev>
+In-Reply-To: <554009@nixpkgs.nixlore.dev>
+References: <554009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553712
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554009#pullrequestreview-5319713188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a61db448867d1cca7d54e9dc59e5ffbea74bc6a4.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
