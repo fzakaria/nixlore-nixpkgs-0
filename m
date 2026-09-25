@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.5.8 -> 0.5.9
-Date: Fri, 25 Sep 2026 07:34:13 +0000
-Message-ID: <566744.patch.bd4de3779aef@nixpkgs.nixlore.dev>
-In-Reply-To: <566744@nixpkgs.nixlore.dev>
-References: <566744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] virtualboxGuestAdditions: less CI builds
+Date: Fri, 25 Sep 2026 07:34:43 +0000
+Message-ID: <566745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566744/commits/bd4de3779aef98d66cb14db6b8d6b76fedc44370
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566745
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gotestwaf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #556390.
 
-diff --git a/pkgs/by-name/go/gotestwaf/package.nix b/pkgs/by-name/go/gotestwaf/package.nix
-index c55dc4af2e98..0e583c1c3718 100644
---- a/pkgs/by-name/go/gotestwaf/package.nix
-+++ b/pkgs/by-name/go/gotestwaf/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gotestwaf";
--  version = "0.5.8";
-+  version = "0.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = "gotestwaf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PZM3+xQnoUat214UCaWtB2NmY6ju4EdfjFbXSdS3IrE=";
-+    hash = "sha256-KQG47T1wd6uaJgm15vRqx1HB1jVNVIEZI90eHMlXMlg=";
-   };
- 
--  vendorHash = "sha256-5rLYepwuy0B92tshVInYPfKyie9n+Xjh4x8XALcRHm4=";
-+  vendorHash = "sha256-tGpgQ1c5mdstq5LX5egmm/ntmjuq2R6eWphsxV5q2b8=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566745
+base-commit: 7486293a941f7b0ec123f0c431517027f705f60f
