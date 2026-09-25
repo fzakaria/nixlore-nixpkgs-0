@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.6.8 -> 4.7.2
-Date: Thu, 24 Sep 2026 22:50:11 +0000
-Message-ID: <554800.c5823516965@nixpkgs.nixlore.dev>
-In-Reply-To: <554800@nixpkgs.nixlore.dev>
-References: <554800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] angr-management: 9.2.154 -> 10.0.4
+Date: Fri, 25 Sep 2026 09:13:21 +0000
+Message-ID: <554851.c5829905506@nixpkgs.nixlore.dev>
+In-Reply-To: <554851@nixpkgs.nixlore.dev>
+References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554800#issuecomment-5823516965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5829905506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on c3d2.social and works with the yarn update included.
+An issue is that this PR contains one commit but touches multiple packages. The commit should be splitted into commits per package to get the changes trackable.
