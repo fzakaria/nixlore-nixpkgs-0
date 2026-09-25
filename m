@@ -1,23 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2025)
-Date: Fri, 25 Sep 2026 18:18:34 +0000
-Message-ID: <566550.rc4107390501@nixpkgs.nixlore.dev>
-In-Reply-To: <566550.rc4107142377@nixpkgs.nixlore.dev>
-References: <566550@nixpkgs.nixlore.dev> <566550.rc4107142377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recode: 3.7.15 -> 3.7.16
+Date: Fri, 25 Sep 2026 18:19:05 +0000
+Message-ID: <566343.r5321142004@nixpkgs.nixlore.dev>
+In-Reply-To: <566343@nixpkgs.nixlore.dev>
+References: <566343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566550#discussion_r4107390501
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566343#pullrequestreview-5321142004
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termscp/package.nix b/pkgs/by-name/te/termscp/package.nix
-> @@ -72,5 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        gepbird
->      ];
->      platforms = with lib.platforms; linux ++ darwin;
-> +    # last successful hydra build on darwin was in 2025
-> +    broken = stdenvNoCC.hostPlatform.isDarwin;
+Approved.
 
-Thank you for letting me know, fixed!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
