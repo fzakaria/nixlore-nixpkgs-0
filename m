@@ -1,51 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshwifty: 0.4.10-beta-release -> 0.4.11-beta-release
-Date: Fri, 25 Sep 2026 10:42:11 +0000
-Message-ID: <566802.patch.5b14b4641d10@nixpkgs.nixlore.dev>
-In-Reply-To: <566802@nixpkgs.nixlore.dev>
-References: <566802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] ibus: fix crashes with latest gtk
+Date: Fri, 25 Sep 2026 10:42:22 +0000
+Message-ID: <566803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566802/commits/5b14b4641d1011f65fc7f5eed29779e8b80c60dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566803
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshwifty/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/562818.
 
-diff --git a/pkgs/by-name/ss/sshwifty/package.nix b/pkgs/by-name/ss/sshwifty/package.nix
-index 03e82e15a5bd..66f07c4cf29c 100644
---- a/pkgs/by-name/ss/sshwifty/package.nix
-+++ b/pkgs/by-name/ss/sshwifty/package.nix
-@@ -13,13 +13,13 @@
- # so let's build using the latest Go available in nixpkgs.
- buildGoLatestModule (finalAttrs: {
-   pname = "sshwifty";
--  version = "0.4.10-beta-release";
-+  version = "0.4.11-beta-release";
- 
-   src = fetchFromGitHub {
-     owner = "nirui";
-     repo = "sshwifty";
-     tag = finalAttrs.version;
--    hash = "sha256-6Yxwz4AXyUKz9FredI3c1HpjptaV2X0iXY+z8Lev1xg=";
-+    hash = "sha256-Vb2G7zV6RrAgwpxpnbEVwo1TRatlilHgH1g19uVwAKs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,10 +34,10 @@ buildGoLatestModule (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-GYcqCYQ/l21q1vvIkl9np+1ko5woD004OFXiW4jSkZc=";
-+    hash = "sha256-NnRQStZooSS87GyeRc7gls/9EMPdndr/OkHFFHt46HQ=";
-   };
- 
--  vendorHash = "sha256-O3oEbTGJWWWTQSadctcBy0lpNzovw7SCT9/7moJOs0g=";
-+  vendorHash = "sha256-C60bf9QjY/37zSjSfwhBgtN2lqd4d8TBJqZYtBOCHug=";
- 
-   preBuild = ''
-     # Generate static pages
+Tested the fix in an `x86_64-linux` VM.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome`
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566803
+base-commit: b974f71187d8e0030c16a66fe751a62e78a8fabd
