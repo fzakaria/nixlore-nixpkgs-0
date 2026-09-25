@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerchute-serial-shutdown: init at 1.6.0.301
-Date: Fri, 25 Sep 2026 17:13:04 +0000
-Message-ID: <566629.c5836428755@nixpkgs.nixlore.dev>
-In-Reply-To: <566629@nixpkgs.nixlore.dev>
-References: <566629@nixpkgs.nixlore.dev>
+Subject: Re: systemd: [Regression] Update stable to systemd v260.5 and unstable to v291.3
+Date: Fri, 25 Sep 2026 17:27:01 +0000
+Message-ID: <566659.c5836620031@nixpkgs.nixlore.dev>
+In-Reply-To: <566659@nixpkgs.nixlore.dev>
+References: <566659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566629#issuecomment-5836428755
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566659#issuecomment-5836620031
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was flagged with `7.unmaintained`, but the package already declares `maintainers = with lib.maintainers; [ shymega ];` in its `meta` block, so the label no longer reflects the current state of the code (it looks like it was applied before that commit and never re-evaluated). Removed the stale label rather than pushing a no-op change.
+Alright, although that “somewhat hacky” patch you linked is for yet another issue, not this one.
