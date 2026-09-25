@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.3.5 -> 2.4.0
-Date: Fri, 25 Sep 2026 10:28:39 +0000
-Message-ID: <565354.merged.1790332119@nixpkgs.nixlore.dev>
-In-Reply-To: <565354@nixpkgs.nixlore.dev>
-References: <565354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {palemoon-bin,palemoon-gtk2-bin}: Drop
+Date: Fri, 25 Sep 2026 11:03:07 +0000
+Message-ID: <565356.c5831320504@nixpkgs.nixlore.dev>
+In-Reply-To: <565356@nixpkgs.nixlore.dev>
+References: <565356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565354
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565356#issuecomment-5831320504
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b28b853f83697f1d9db7aace3409f934e3695fc1.
+Marked it insecure on 26.05 in #566296, going ahead with the drop on master.
