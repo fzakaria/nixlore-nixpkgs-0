@@ -1,30 +1,32 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gperf: adopt
-Date: Fri, 25 Sep 2026 18:06:25 +0000
-Message-ID: <566920.patch.8711b6818409@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] libgcrypt: adopt
+Date: Fri, 25 Sep 2026 18:06:26 +0000
+Message-ID: <566920.patch.720d62996d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <566920@nixpkgs.nixlore.dev>
 References: <566920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566920/commits/8711b68184099c427b70e5f08fbac480360b7c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566920/commits/720d62996d6e900b498ea3c722a274eb25f67174
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b671c1738e4064283db0f63ef3f83ba4a533a47)
+(cherry picked from commit f795f90abf359720024c1c10c13d7e9f5353cc22)
 ---
- pkgs/by-name/gp/gperf/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/li/libgcrypt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gp/gperf/package.nix b/pkgs/by-name/gp/gperf/package.nix
-index c577035541c9..debd4c1caf14 100644
---- a/pkgs/by-name/gp/gperf/package.nix
-+++ b/pkgs/by-name/gp/gperf/package.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.gnu.org/software/gperf/";
-     platforms = lib.platforms.unix;
-     mainProgram = "gperf";
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 20f8cad0a141..43f789b255f3 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -124,7 +124,7 @@ stdenv.mkDerivation rec {
+     description = "General-purpose cryptographic library";
+     license = lib.licenses.lgpl2Plus;
+     platforms = lib.platforms.all;
+-    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ coolcuber ];
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnupg" version;
    };
- })
+ }
