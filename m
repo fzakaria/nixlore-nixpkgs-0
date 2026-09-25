@@ -1,42 +1,24 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.64.1 -> 0.64.2
-Date: Fri, 25 Sep 2026 14:50:40 +0000
-Message-ID: <566864.c5834405363@nixpkgs.nixlore.dev>
-In-Reply-To: <566864@nixpkgs.nixlore.dev>
-References: <566864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pihole-ftl: 6.7 -> 6.7.1
+Date: Fri, 25 Sep 2026 14:51:02 +0000
+Message-ID: <566879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566864#issuecomment-5834405363
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #565914.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 566864 --additional-package navidrome.passthru-tests`
-Commit: `d651009a6cab5b336af1f95b845c92524f85cda9`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- navidrome.passthru-tests
-
-  ✅ 1 package built:
-
-- navidrome
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- navidrome.passthru-tests
-
-  ✅ 1 package built:
-
-- navidrome
+GitHub: https://github.com/NixOS/nixpkgs/pull/566879
+base-commit: 236827d44366530ebe71c6aebf024a810d0c7bf2
