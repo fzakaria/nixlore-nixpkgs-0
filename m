@@ -1,48 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
-Date: Fri, 25 Sep 2026 09:15:54 +0000
-Message-ID: <566773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
+Date: Fri, 25 Sep 2026 09:15:55 +0000
+Message-ID: <566773.patch.11a3df0992b3@nixpkgs.nixlore.dev>
+In-Reply-To: <566773@nixpkgs.nixlore.dev>
+References: <566773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566773/commits/11a3df0992b39cd001975cb7728f124646bbce62
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566773
-base-commit: ad8f3ee43e875ae4f27181ffe80b48ba95d1b7d4
+ pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
+ pkgs/by-name/ms/msedgedriver/package.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index fe79b99032cd..13cdd8b602e7 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -164,11 +164,11 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "microsoft-edge";
+-  version = "153.0.4234.48";
++  version = "154.0.4258.37";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-    hash = "sha256-JVNZQo8F9xzWNpKmJlwOKnRf/wiuDkJh+c/tUdgIEC8=";
++    hash = "sha256-xvopdHM5kTIbRsQGS3hc3sWhTYzd0YK8X9oFfjfnYD0=";
+   };
+ 
+   # With strictDeps on, some shebangs were not being patched correctly
+diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
+index c258d19d2f3e..43de4807a9a0 100644
+--- a/pkgs/by-name/ms/msedgedriver/package.nix
++++ b/pkgs/by-name/ms/msedgedriver/package.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "msedgedriver";
+-  version = "153.0.4234.48";
++  version = "154.0.4258.37";
+ 
+   src = fetchzip {
+     url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_linux64.zip";
+-    hash = "sha256-5gCrPPjYC/AmsO5vSNTX/r3hm6wATvNeIxRt4TYyZhY=";
++    hash = "sha256-XbOQl9FyckF3Qybb+40474ImJDKahBkekPoydf/TxV0=";
+     stripRoot = false;
+   };
+ 
