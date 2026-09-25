@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parted: 3.7 -> 3.8
-Date: Fri, 25 Sep 2026 17:25:58 +0000
-Message-ID: <566522.c5836606548@nixpkgs.nixlore.dev>
-In-Reply-To: <566522@nixpkgs.nixlore.dev>
-References: <566522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2025)
+Date: Fri, 25 Sep 2026 17:46:47 +0000
+Message-ID: <566550.rc4107142377@nixpkgs.nixlore.dev>
+In-Reply-To: <566550@nixpkgs.nixlore.dev>
+References: <566550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566522#issuecomment-5836606548
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566550#discussion_r4107142377
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/te/termscp/package.nix b/pkgs/by-name/te/termscp/package.nix
+> @@ -72,5 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        gepbird
+>      ];
+>      platforms = with lib.platforms; linux ++ darwin;
+> +    # last successful hydra build on darwin was in 2025
+> +    broken = stdenvNoCC.hostPlatform.isDarwin;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3348
+This package no longer tries to build on darwin since https://github.com/NixOS/nixpkgs/pull/565247
+```suggestion
+```
