@@ -1,36 +1,30 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] llmfit: Skip tests that rely on system stuff
-Date: Fri, 25 Sep 2026 22:18:07 +0000
-Message-ID: <566987.patch.88d393ffbabd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llmfit: set __darwinAllowLocalNetworking
+Date: Fri, 25 Sep 2026 22:18:08 +0000
+Message-ID: <566987.patch.5e489f6a53fc@nixpkgs.nixlore.dev>
 In-Reply-To: <566987@nixpkgs.nixlore.dev>
 References: <566987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566987/commits/88d393ffbabdccbd01acfa68fb9a624875c8fd7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566987/commits/5e489f6a53fc2dbe66ac7f49e3726d24739b5422
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ll/llmfit/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ll/llmfit/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-index 8931125d0b1d..7afde4ba9bea 100644
+index 7afde4ba9bea..411e4ff476b7 100644
 --- a/pkgs/by-name/ll/llmfit/package.nix
 +++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -26,6 +26,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -33,6 +33,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=text_probe_recovers_when_json_fails"
+   ];
  
-   passthru.updateScript = nix-update-script { };
- 
-+  # These seem to rely on system state that we do not have inside nix builds
-+  checkFlags = [
-+    "--skip=json_apple_gpu_skips_successful_text_probe"
-+    "--skip=json_apple_gpu_survives_failed_text_probe"
-+    "--skip=text_probe_recovers_when_json_fails"
-+  ];
++  __darwinAllowLocalNetworking = true;
 +
    meta = {
      description = "TUI to find LLM models right sized for the system's RAM, CPU, and GPU";
