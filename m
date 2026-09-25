@@ -1,28 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bouncy-ball-3d: init at 1.0
-Date: Fri, 25 Sep 2026 19:14:19 +0000
-Message-ID: <566806.rc4107836965@nixpkgs.nixlore.dev>
-In-Reply-To: <566806.rc4107725412@nixpkgs.nixlore.dev>
-References: <566806@nixpkgs.nixlore.dev> <566806.rc4107725412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geteduroam-cli: 0.14 -> 0.15
+Date: Fri, 25 Sep 2026 19:15:28 +0000
+Message-ID: <566718.r5321748059@nixpkgs.nixlore.dev>
+In-Reply-To: <566718@nixpkgs.nixlore.dev>
+References: <566718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566806#discussion_r4107836965
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566718#pullrequestreview-5321748059
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bouncy-ball-3d/package.nix b/pkgs/by-name/bo/bouncy-ball-3d/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Glossy, squishy 3D ball for the Plasma desktop";
-> +    homepage = "https://store.kde.org/p/2373730/";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ ungeskriptet ];
-> +  };
+Approved.
 
-Diff was looking strange there, but I also added a changelog below `homepage` that I believe you missed:
-`changelog = "https://invent.kde.org/hein/bouncy-ball-3d/-/blob/v${version}/CHANGELOG.md";`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
