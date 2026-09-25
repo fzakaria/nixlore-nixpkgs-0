@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages.lkrg
-Date: Mon, 03 Aug 2026 23:49:21 +0000
-Message-ID: <502633.closed.1785800961@nixpkgs.nixlore.dev>
-In-Reply-To: <502633@nixpkgs.nixlore.dev>
-References: <502633@nixpkgs.nixlore.dev>
+Subject: Re: Allow setting locale via localectl
+Date: Fri, 25 Sep 2026 17:52:05 +0000
+Message-ID: <502636.c5836947013@nixpkgs.nixlore.dev>
+In-Reply-To: <502636@nixpkgs.nixlore.dev>
+References: <502636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502633
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502636#issuecomment-5836947013
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+is this fixed by linked PR ? i which case we can close ?
