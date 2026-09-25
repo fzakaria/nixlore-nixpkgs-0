@@ -1,47 +1,83 @@
-From: "Quentin Frey" <51170829+Limosine@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.9.2 -> 1.9.3
-Date: Fri, 25 Sep 2026 13:31:30 +0000
-Message-ID: <566851.patch.b8d70ac769f7@nixpkgs.nixlore.dev>
-In-Reply-To: <566851@nixpkgs.nixlore.dev>
-References: <566851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.buildstream-plugins: add per-plugin optional-dependencies
+Date: Fri, 25 Sep 2026 13:31:42 +0000
+Message-ID: <566852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566851/commits/b8d70ac769f73678a8e486dbc583a9aa2fc27da1
-X-GitHub-Login: Limosine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566852
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index 00c932c732b6..f7c01db606e4 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -89,13 +89,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5X43mZamOaqRyyMChwJ966kpfCbNYBks4O8KM+3h2L4=";
-+    hash = "sha256-29X+iSfCLo7hMvaCC/gw2zWfavC7lp3HEqTCpcBh2a0=";
-   };
- 
-   # Integration tests require networking. Only run the unit tests.
-@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bins"
-   ];
- 
--  cargoHash = "sha256-Jt03Xy2i0GZJcpgm35AvI+8huhidYG3FyDS1YOY2Rmw=";
-+  cargoHash = "sha256-Oy8ymSbUNuNL8oDfnlNuZ8dUepiofE08By6hG3uLtBg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+`buildstream-plugins` bundles several BuildStream source/element plugins in
+one Python distribution. Two of them need extra Python packages that most
+users of the other plugins don't need:
+
+- the `cargo` source needs `tomli` on Python < 3.11 (stdlib `tomllib` covers
+  it from 3.11 onwards) — this matches upstream's own `extras_require` in
+  `setup.py`.
+- the `docker` source needs `requests` — documented in upstream's
+  `requirements/plugin-requirements.txt` as "necessary for specific plugins,
+  but aren't required for buildstream-plugins to be installed", but never
+  wired into `extras_require` there.
+
+Previously neither was pulled in at all, so using the `docker` source (or
+`cargo` on Python < 3.11) would fail at runtime with a missing-module error.
+This exposes them as `optional-dependencies.docker` / `optional-dependencies.cargo`
+so consumers only pull in what the source/element they actually use needs,
+instead of forcing `requests`/`tomli` onto every user of the package.
+
+All other bundled plugins (`autotools`, `cmake`, `make`, `meson`, `pip`,
+`setuptools` elements; `bzr`, `git`, `patch`, `pip` sources; both
+sourcemirrors) only import from `buildstream` itself, so nothing else needed
+to change for them.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Verified locally that `python3Packages.buildstream-plugins` still builds and
+`pythonImportsCheck` passes, that `buildstream` (which depends on this
+package) still evaluates, and that `optional-dependencies.docker` resolves to
+`requests` while `optional-dependencies.cargo` correctly resolves to an empty
+list on the current default Python (>= 3.11).
+
+**AI disclosure:** Claude Code (Sonnet 5) was used to inspect the upstream
+`buildstream-plugins` source (imports and `requirements/plugin-requirements.txt`)
+to determine the correct per-plugin dependency split, and to draft the code
+change and this PR description. I reviewed the diff and the verification
+steps above before submitting. See the `Assisted-by:` trailer on the commit.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566852
+base-commit: 751359fcc0ce04884131e00a1d53ea9304ac9d54
