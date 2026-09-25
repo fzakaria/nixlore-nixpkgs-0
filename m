@@ -1,31 +1,30 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/music-assistant: document how to provide service credentials
-Date: Fri, 25 Sep 2026 08:33:12 +0000
-Message-ID: <564869.rc4102715902@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 08:34:05 +0000
+Message-ID: <564869.rc4102721964@nixpkgs.nixlore.dev>
 In-Reply-To: <564869@nixpkgs.nixlore.dev>
 References: <564869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869#discussion_r4102715902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869#discussion_r4102721964
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -89,6 +91,22 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    nativeBuildInputs = [
-> +      unzip
-> +    ];
-> +    postFetch = ''
-> +      unzip "$downloadedFile" music_assistant/helpers/app_secrets.json -d "$out"
-> +    '';
-> +    hash = "sha256-cTH0b5kNanrpCekKyQJzKVuIR/fYbgf8RCHuDsT5aho=";
-> +  };
+> @@ -139,6 +157,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+>        music_assistant/providers/airplay_receiver/bin/{build_binaries.sh,shairport-sync-*} \
+>        music_assistant/providers/spotify/bin/librespot-*
+>  
+> +    # Copy the bundled provider credentials extracted from the official release wheel, as
+> +    # they are missing from the source tarball (see the appSecrets fetch above).
+> +    install -Dm644 "${finalAttrs.appSecrets}/music_assistant/helpers/app_secrets.json" music_assistant/helpers/app_secrets.json
+> +    test -f music_assistant/helpers/app_secrets.json
+> +
 
-I am a little concerned about licensing here. The only "terms and conditions" for this file I could find is this comment in the code:
+I would appreciate if this was a build flag / derivation arg.
 
-https://github.com/music-assistant/server/blob/6e7efc8be4bb73565cfd000e06f3ce24089f5870/music_assistant/helpers/app_vars.py#L16-L31
+Especially if it turns out that these keys are not distributed under the same license, we should make this opt-in.
 
-We should at least ask upstream, if this is okay, before doing this. Otherwise we might have to issue our own API keys.
+The NixOS option could just expose this and override the package accordingly.
