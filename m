@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] redis: 8.8.2 -> 8.8.3
-Date: Fri, 25 Sep 2026 18:44:36 +0000
-Message-ID: <566916.r5321442662@nixpkgs.nixlore.dev>
-In-Reply-To: <566916@nixpkgs.nixlore.dev>
-References: <566916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] phpExtensions.mongodb: 2.5.2 -> 2.5.3
+Date: Fri, 25 Sep 2026 18:46:09 +0000
+Message-ID: <566911.r5321459733@nixpkgs.nixlore.dev>
+In-Reply-To: <566911@nixpkgs.nixlore.dev>
+References: <566911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566916#pullrequestreview-5321442662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566911#pullrequestreview-5321459733
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine
+Looks good, thanks!
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566916 --tests`
-Commit: `93374d496d1577f5b52374f12f32d19ff7db2a97`
+Command: `nixpkgs-review pr 566911 --tests`
+Commit: `b5ed3f248d2735ab5ad20a7d239cefbe47eb3448`
 
 ---
 ### `aarch64-linux`
 
-  ✅ 4 tests built:
+  ✅ 4 packages built:
 
-- discourse.tests.discourse (discourseAllPlugins.tests.discourse)
-- discourse.tests.discourseAllPlugins (discourseAllPlugins.tests.discourseAllPlugins)
-- redis.tests.redis.valkey
-- redis.tests.redis.redis
-
-  ✅ 3 packages built:
-
-- discourse
-- discourseAllPlugins
-- redis
+- php82Extensions.mongodb
+- php83Extensions.mongodb
+- phpExtensions.mongodb (php84Extensions.mongodb)
+- php85Extensions.mongodb
 
 Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
