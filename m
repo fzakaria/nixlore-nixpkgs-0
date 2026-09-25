@@ -1,55 +1,52 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [26.05] immich_3: init at 3.2.4
-Date: Fri, 25 Sep 2026 12:23:22 +0000
-Message-ID: <566831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] immich-cli: enable __structuredAttrs and strictDeps
+Date: Fri, 25 Sep 2026 12:23:23 +0000
+Message-ID: <566831.patch.df53c2d2f359@nixpkgs.nixlore.dev>
+In-Reply-To: <566831@nixpkgs.nixlore.dev>
+References: <566831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566831/commits/df53c2d2f35965da8ced18dfa981072669d06426
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Context: https://github.com/NixOS/nixpkgs/issues/544172#issuecomment-5558443032
-
-Closes https://github.com/NixOS/nixpkgs/pull/539560
-
-Includes backport of:
-- https://github.com/NixOS/nixpkgs/pull/566887
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-Not-cherry-picked-because: we are keeping the v2 package in stable
-
+(cherry picked from commit 917c91fbf5f298669bbced83d0368d3eb1a210cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566831
-base-commit: 6559abf7abd46755d96acbb6d9226627a8c193fe
+ pkgs/by-name/im/immich-cli/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/im/immich-cli/package.nix b/pkgs/by-name/im/immich-cli/package.nix
+index 3c16240a6ba3..14ba58068931 100644
+--- a/pkgs/by-name/im/immich-cli/package.nix
++++ b/pkgs/by-name/im/immich-cli/package.nix
+@@ -4,6 +4,7 @@
+   jq,
+   nodejs,
+   makeWrapper,
++  runtimeShellPackage,
+   stdenv,
+   versionCheckHook,
+   pnpmConfigHook,
+@@ -12,6 +13,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "immich-cli";
+   inherit (immich) version src pnpmDeps;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   postPatch = ''
+     local -r cli_version="$(jq -r .version cli/package.json)"
+     test "$cli_version" = ${finalAttrs.version} \
+@@ -26,6 +30,10 @@ stdenv.mkDerivation (finalAttrs: {
+     immich.pnpm
+   ];
+ 
++  buildInputs = [
++    runtimeShellPackage
++  ];
++
+   buildPhase = ''
+     runHook preBuild
+ 
