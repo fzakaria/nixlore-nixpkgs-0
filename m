@@ -1,19 +1,19 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bulwark: avoid IFD in plugin registry
-Date: Fri, 25 Sep 2026 07:42:35 +0000
-Message-ID: <561326.r5314976378@nixpkgs.nixlore.dev>
-In-Reply-To: <561326@nixpkgs.nixlore.dev>
-References: <561326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: withPackage should use coq from the scope
+Date: Fri, 25 Sep 2026 08:38:41 +0000
+Message-ID: <561553.r5315525688@nixpkgs.nixlore.dev>
+In-Reply-To: <561553@nixpkgs.nixlore.dev>
+References: <561553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561326#pullrequestreview-5314976378
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561553#pullrequestreview-5315525688
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good from what I understand.
+good work, you deserve a promotion ✔️
 
-Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>
+Reviewed-by: jappeace <jappeace@users.noreply.github.com>
