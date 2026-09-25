@@ -1,55 +1,77 @@
-From: "har7an" <har7an@users.noreply.github.com>
+From: "Andreas Hartmann" <hartan@7x.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docs: Prefer `socat` over `telnet` for interactive PDB sessions in NixOS tests
-Date: Fri, 25 Sep 2026 12:54:56 +0000
-Message-ID: <566839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/nixos-tests: Prefer `socat` over `telnet` for PDB debug sessions
+Date: Fri, 25 Sep 2026 12:54:57 +0000
+Message-ID: <566839.patch.998d51c9db78@nixpkgs.nixlore.dev>
+In-Reply-To: <566839@nixpkgs.nixlore.dev>
+References: <566839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839/commits/998d51c9db78ce3e1e57db5b5de41769bf9acfd8
 X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While learning how to use `nix`/NixOS and NixOS tests, I spent some time in the past days understanding how to debug various parts of the process. As part of this, I discovered that one can run interactive debug sessions inside NixOS tests using `pdb`. However, the mentioned `telnet` command doesn't seem to handle characters outside the ASCII range well. As a consequence, one cannot use arrow keys to browse the input history, for example.
-
-The [upstream `remote-pdb` docs][1] mention `socat` as alternative to `telnet`, which can be configured to use `readline` for a pleasant interactive user experience. `socat` is available on the test controller anyway (apparently for connecting to systemd-nspawn containers), so I have updated the docs to prefer this.
-
-As far as I can tell based on `git blame`, the `inetutils` package was only used to provide the `telnet` binary for starting the PDB session. Since now `socat` is used for this purpose, the package can probably be removed.
-
-[1]: //pypi.org/project/remote-pdb/
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+`socat` can hook into `readline`, allowing rich line-editing functions
+and an interactive history. `telnet`, on the other hand, mangles certain
+inputs (such as arrow keys), which makes interactive debugging tedious.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566839
-base-commit: e555a5305c72676b136e8ca6293b31ebc951fddd
+ .../manual/development/writing-nixos-tests.section.md    | 2 +-
+ nixos/lib/test-driver/src/test_driver/debug.py           | 3 +++
+ nixos/lib/testing/run.nix                                | 9 +++++----
+ 3 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index c89f840adfe5..355611cadeb9 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -497,7 +497,7 @@ There, you can attach to a [`pdb`](https://docs.python.org/3/library/pdb.html) s
+ to step through the Python test script:
+ 
+ ```
+-bash# telnet 127.0.0.1 4444
++bash# socat readline tcp:127.0.0.1:4444
+ pdb$
+ ```
+ 
+diff --git a/nixos/lib/test-driver/src/test_driver/debug.py b/nixos/lib/test-driver/src/test_driver/debug.py
+index 25423c35a3d8..2b786452e088 100644
+--- a/nixos/lib/test-driver/src/test_driver/debug.py
++++ b/nixos/lib/test-driver/src/test_driver/debug.py
+@@ -42,6 +42,9 @@ class Debug(DebugAbstract):
+         self.logger.log_test_error(
+             f"Breakpoint reached, run 'sudo {self.attach} {pattern}'"
+         )
++        self.logger.log_test_error(
++            f"Afterward, run 'socat readline tcp:{host}:{port}' to attach a debugger"
++        )
+         os.environ["bashInteractive"] = shutil.which("bash")  # ty: ignore[invalid-assignment]
+         if os.fork() == 0:
+             subprocess.run(["sleep", pattern])
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 80edde157601..25372bd23bdd 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -100,8 +100,8 @@ in
+       description = ''
+         Halt test execution after any test fail and provide the possibility to
+         hook into the sandbox to connect with either the test driver via
+-        `telnet localhost 4444` or with the VMs via SSH and vsocks (see also
+-        `sshBackdoor.enable`).
++        `socat readline tcp:127.0.0.1:4444` or with the VMs via SSH and vsocks
++        (see also `sshBackdoor.enable`).
+       '';
+     };
+ 
+@@ -162,8 +162,9 @@ in
+ 
+         nativeBuildInputs = lib.optionals config.enableDebugHook [
+           hostPkgs.openssh
+-          hostPkgs.inetutils
+-          hostPkgs.socat # to allow SSH backdoor connections for systemd-nspawn containers
++          # For SSH backdoor connections in systemd-nspawn containers and PDB with interactive
++          # line-editing
++          hostPkgs.socat
+         ];
+ 
+         buildCommand = ''
