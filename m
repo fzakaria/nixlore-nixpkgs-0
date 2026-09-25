@@ -1,27 +1,15 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opengym: init at 1.4.5, nixos/opengym: init
-Date: Fri, 25 Sep 2026 09:33:06 +0000
-Message-ID: <566279.rc4103141199@nixpkgs.nixlore.dev>
-In-Reply-To: <566279.rc4086233654@nixpkgs.nixlore.dev>
-References: <566279@nixpkgs.nixlore.dev> <566279.rc4086233654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.13.2 -> 2.14.0
+Date: Fri, 25 Sep 2026 09:52:43 +0000
+Message-ID: <566510.merged.1790329963@nixpkgs.nixlore.dev>
+In-Reply-To: <566510@nixpkgs.nixlore.dev>
+References: <566510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#discussion_r4103141199
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566510
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opengym/package.nix b/pkgs/by-name/op/opengym/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      inherit (finalAttrs) version;
-> +
-> +      __structuredAttrs = true;
-> +
-> +      src = fetchFromGitHub {
-> +        owner = "hasaneyldrm";
-> +        repo = "exercises-dataset";
-> +        rev = "master";
-
-Done. Confirmed it worked with the update script
+Merged into master as 6b10b4d6fbfad0b11a21d854af099bf4b94e40e1.
