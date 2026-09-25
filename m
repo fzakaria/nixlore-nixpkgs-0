@@ -1,42 +1,67 @@
-From: "Stig Brautaset" <stig@circleci.com>
+From: "Austin Eschweiler" <austin.eschweiler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: use buildGo127Module
+Subject: [PATCH 1/1] immich-kiosk: 0.42.0 -> 0.44.1
 Date: Fri, 25 Sep 2026 14:00:20 +0000
-Message-ID: <566859.patch.d0cb4ec4a214@nixpkgs.nixlore.dev>
-In-Reply-To: <566859@nixpkgs.nixlore.dev>
-References: <566859@nixpkgs.nixlore.dev>
+Message-ID: <566860.patch.c0f05ce4c098@nixpkgs.nixlore.dev>
+In-Reply-To: <566860@nixpkgs.nixlore.dev>
+References: <566860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566859/commits/d0cb4ec4a21478c958154bc4f6d9fb275ea4a1a9
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566860/commits/c0f05ce4c09845b3ec1457aa80391398af6cf595
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bumped its minimum Go requirement to 1.27.1, breaking
-nixpkgs-update bot builds since 1.0.50068.
-
-Assisted-by: ECA (anthropic/claude-sonnet-4-5)
 ---
- pkgs/by-name/ci/circleci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/im/immich-kiosk/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
-index b2e563b551ec..d3b9e81d6d89 100644
---- a/pkgs/by-name/ci/circleci-cli/package.nix
-+++ b/pkgs/by-name/ci/circleci-cli/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
+index 60df98bad5f6..388f23a3aaca 100644
+--- a/pkgs/by-name/im/immich-kiosk/package.nix
++++ b/pkgs/by-name/im/immich-kiosk/package.nix
+@@ -1,6 +1,6 @@
+ {
    lib,
-   stdenv,
-   fetchFromGitHub,
 -  buildGoModule,
 +  buildGo127Module,
-   buildPackages,
-   installShellFiles,
-   writableTmpDirAsHomeHook,
+   fetchFromGitHub,
+   nodejs,
+   fetchNpmDeps,
+@@ -8,30 +8,30 @@
+   go-task,
  }:
  
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "circleci-cli";
-   version = "1.0.48571";
+-buildGoModule rec {
++buildGo127Module rec {
+   pname = "immich-kiosk";
+-  version = "0.42.0";
++  version = "0.44.1";
  
+   src = fetchFromGitHub {
+     owner = "damongolding";
+     repo = "immich-kiosk";
+     tag = "v${version}";
+-    hash = "sha256-NgNVTVU7WlOBiaLXviTUYAq3PSLQuCKICP3rO/2U61Y=";
++    hash = "sha256-IJPJ5c6mlsvx3gDkzk3okTxWJENDv5Rsok3vO+rrwvI=";
+   };
+ 
+   postPatch = ''
+     # Delete vendor directory to regenerate it consistently across platforms
+     rm -rf vendor
+     # immich-kiosk bumps go at a faster cadence than nixpkgs
+-    sed -i -E 's/^go 1\.26\.[0-9]+$/go 1.26/' go.mod
++    sed -i -E 's/^go 1\.27\.[0-9]+$/go 1.27/' go.mod
+   '';
+-  vendorHash = "sha256-E+IS0/GxTpasiyKBj6oN9Jb3R4fzXZJ4v8bVkxlHWIk=";
++  vendorHash = "sha256-pAixcJ577ioezOn1qiSFCUYcMiOgNy+S2ZKT9wNy2Yg=";
+   proxyVendor = true;
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+     sourceRoot = "${src.name}/frontend";
+-    hash = "sha256-Tebhu7qdn7DHTwEBeN2htZJuhYfPE15NyUskIxrfqls=";
++    hash = "sha256-mhqhc+imdMb/w1U3cZS55P3WEWKxPvfTe4CHPZSVoOs=";
+   };
+   # Frontend is in a subdirectory
+   npmRoot = "frontend";
