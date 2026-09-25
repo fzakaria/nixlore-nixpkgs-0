@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pete-woods" <pete-woods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] throne: 1.2.4 -> 1.3.1
-Date: Fri, 25 Sep 2026 15:05:22 +0000
-Message-ID: <566708.rc4105839257@nixpkgs.nixlore.dev>
-In-Reply-To: <566708.rc4103645387@nixpkgs.nixlore.dev>
-References: <566708@nixpkgs.nixlore.dev> <566708.rc4103645387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: use go_1_27
+Date: Fri, 25 Sep 2026 15:06:35 +0000
+Message-ID: <566859.r5319281523@nixpkgs.nixlore.dev>
+In-Reply-To: <566859@nixpkgs.nixlore.dev>
+References: <566859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566708#discussion_r4105839257
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566859#pullrequestreview-5319281523
+X-GitHub-Login: pete-woods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
-> @@ -163,10 +163,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      "with_openvpn"
-> +      "with_openconnect"
->        "badlinkname"
-> -      "tfogo_checklinkname"
-> +      "tfogo_checklinkname0"
->        "with_naive_outbound"
->        "with_purego" # use prebuilt .so instead of prebuilt .a files for cronet-go
-> +      "noparentcheck" # ThroneCore and the GUI live in different store paths
+Approved.
 
-By security-wrapper I mean ThroneCore's security-wrapper binary, the one provided with the capabilities by the NixOS module.
+Reviewed-by: pete-woods <pete-woods@users.noreply.github.com>
