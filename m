@@ -1,42 +1,39 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.42.0 -> 0.44.1
-Date: Fri, 25 Sep 2026 17:13:32 +0000
-Message-ID: <566860.c5836435349@nixpkgs.nixlore.dev>
-In-Reply-To: <566860@nixpkgs.nixlore.dev>
-References: <566860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pihole-ftl: 6.7 -> 6.7.1
+Date: Fri, 25 Sep 2026 17:17:41 +0000
+Message-ID: <566879.r5320546851@nixpkgs.nixlore.dev>
+In-Reply-To: <566879@nixpkgs.nixlore.dev>
+References: <566879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566860#issuecomment-5836435349
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566879#pullrequestreview-5320546851
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Looking good
 
-Command: `nixpkgs-review pr 566860`
-Commit: [`c0f05ce4c09845b3ec1457aa80391398af6cf595`](https://github.com/NixOS/nixpkgs/commit/c0f05ce4c09845b3ec1457aa80391398af6cf595) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0f05ce4c09845b3ec1457aa80391398af6cf595..pull/566860/head))
-Merge: [`d3014489a0811d72e39d30e0f6d509108f789486`](https://github.com/NixOS/nixpkgs/commit/d3014489a0811d72e39d30e0f6d509108f789486)
+## `nixpkgs-review` result
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/36165180915/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- immich-kiosk
+Command: `nixpkgs-review pr 566879 --tests`
+Commit: `0447cd4bbf6ea3d2cd11780e526b4cde5d35bdea`
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- immich-kiosk
+  ✅ 1 test built:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+- pihole.tests.basic (pihole-ftl.tests.basic)
 
-- immich-kiosk
+  ✅ 3 packages built:
+
+- pihole
+- pihole-ftl
+- pihole-web
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
