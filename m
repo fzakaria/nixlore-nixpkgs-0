@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.68.0 -> 1.69.0
+Subject: Re: [PATCH 0/1] gotestwaf: 0.5.8 -> 0.5.9
 Date: Fri, 25 Sep 2026 19:24:01 +0000
-Message-ID: <566742.merged.1790364241@nixpkgs.nixlore.dev>
-In-Reply-To: <566742@nixpkgs.nixlore.dev>
-References: <566742@nixpkgs.nixlore.dev>
+Message-ID: <566744.merged.1790364241@nixpkgs.nixlore.dev>
+In-Reply-To: <566744@nixpkgs.nixlore.dev>
+References: <566744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566744
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e14e401040636709f6a1519af8a0d57a3d57a390.
+Merged into master as 61f6d937cab31049bcc7b19ddb6fcfbb025dc5ad.
