@@ -1,97 +1,30 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgit: use copyDesktopItems for desktop entry installation
-Date: Fri, 25 Sep 2026 10:23:09 +0000
-Message-ID: <566799.patch.1fadffeae8ec@nixpkgs.nixlore.dev>
-In-Reply-To: <566799@nixpkgs.nixlore.dev>
-References: <566799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 3.5.9 -> 3.5.10
+Date: Fri, 25 Sep 2026 10:23:20 +0000
+Message-ID: <566797.c5830830216@nixpkgs.nixlore.dev>
+In-Reply-To: <566797@nixpkgs.nixlore.dev>
+References: <566797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566799/commits/1fadffeae8ec13abb85950a86e3bf9d10c8f98db
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566797#issuecomment-5830830216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartgit/package.nix | 47 +++++++++++++++-------------
- 1 file changed, 26 insertions(+), 21 deletions(-)
+@imcvampire wants to merge this PR.
 
-diff --git a/pkgs/by-name/sm/smartgit/package.nix b/pkgs/by-name/sm/smartgit/package.nix
-index 396bedef9b77..90ac9a47ce37 100644
---- a/pkgs/by-name/sm/smartgit/package.nix
-+++ b/pkgs/by-name/sm/smartgit/package.nix
-@@ -4,6 +4,7 @@
-   stdenv,
-   fetchurl,
-   makeDesktopItem,
-+  copyDesktopItems,
-   openjdk21,
-   gtk3,
-   glib,
-@@ -26,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-NuFVvWqtFS/8EYa5+oNwo3IJfPlG+wqI6A4e7l8ZzeI=";
-   };
- 
--  nativeBuildInputs = [ wrapGAppsHook3 ];
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    copyDesktopItems
-+  ];
- 
-   buildInputs = [
-     jre
-@@ -66,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -av bin/smartgit.sh $out/bin/smartgit
-     ln -sfv $out/bin/smartgit $out/bin/smartgithg
- 
--    cp -av $desktopItem/share/applications/* $out/share/applications/
-     for icon_size in 32 48 64 128 256; do
-         path=$icon_size'x'$icon_size
-         icon=bin/smartgit-$icon_size.png
-@@ -79,25 +82,27 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  desktopItem = makeDesktopItem {
--    name = "smartgit";
--    exec = "smartgit";
--    comment = finalAttrs.meta.description;
--    icon = "smartgit";
--    desktopName = "SmartGit";
--    categories = [
--      "Development"
--      "RevisionControl"
--    ];
--    mimeTypes = [
--      "x-scheme-handler/git"
--      "x-scheme-handler/smartgit"
--      "x-scheme-handler/sourcetree"
--    ];
--    startupNotify = true;
--    startupWMClass = "smartgit";
--    keywords = [ "git" ];
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "smartgit";
-+      exec = "smartgit";
-+      comment = finalAttrs.meta.description;
-+      icon = "smartgit";
-+      desktopName = "SmartGit";
-+      categories = [
-+        "Development"
-+        "RevisionControl"
-+      ];
-+      mimeTypes = [
-+        "x-scheme-handler/git"
-+        "x-scheme-handler/smartgit"
-+        "x-scheme-handler/sourcetree"
-+      ];
-+      startupNotify = true;
-+      startupWMClass = "smartgit";
-+      keywords = [ "git" ];
-+    })
-+  ];
- 
-   meta = {
-     description = "Git GUI client";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: imcvampire is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
