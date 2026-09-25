@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] livekit-cli: 2.18.6 -> 2.18.8
-Date: Fri, 25 Sep 2026 16:12:29 +0000
-Message-ID: <566904.patch.29fa973b0237@nixpkgs.nixlore.dev>
-In-Reply-To: <566904@nixpkgs.nixlore.dev>
-References: <566904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
+Date: Fri, 25 Sep 2026 16:14:28 +0000
+Message-ID: <566897.c5835626025@nixpkgs.nixlore.dev>
+In-Reply-To: <566897@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566904/commits/29fa973b023722b24554020e6c35ad44643b8b0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#issuecomment-5835626025
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/livekit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I selected ten random packages to rebuild since I do not want to rebuild 200 packages right now. `nom build -f. kdePackages.bomber dbgate kdePackages.kdiamond postfixadmin kdePackages.kblocks php84Packages.php-parallel-lint php83Extensions.pdo_oci phpExtensions.oci8 airbuddy civicrm`
 
-diff --git a/pkgs/by-name/li/livekit-cli/package.nix b/pkgs/by-name/li/livekit-cli/package.nix
-index 4aeab80fb1ea..02222b2d5221 100644
---- a/pkgs/by-name/li/livekit-cli/package.nix
-+++ b/pkgs/by-name/li/livekit-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "livekit-cli";
--  version = "2.18.6";
-+  version = "2.18.8";
- 
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
-     owner = "livekit";
-     repo = "livekit-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kdvlrRS9sKi84QL1DRsB0gTQoP+J4qYaIAtQUh61goY=";
-+    hash = "sha256-IuqgAaaZZblAl8a/rs2xE+zhuY4s3UNND+kmQOq/yPg=";
-   };
- 
--  vendorHash = "sha256-AF1764F5g7dfo26G0Veoo0D0xiMPDArARR3Osm8htEI=";
-+  vendorHash = "sha256-B/woYmWYrdtL+qFDQzvBmyXLEo2HarOjRQlEX/GcPNQ=";
- 
-   # Use nixpkgs portaudio package + pkg-config rather than relying on a vendored
-   # git submodule, similar to the homebrew solution
+~~fails because unpacking compressed tarballs only decompresses it, leaving a tarball~~ edit: fixed
