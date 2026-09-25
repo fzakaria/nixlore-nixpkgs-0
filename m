@@ -1,22 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "northbymidwest" <northbymidwest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove unreachable homepages
-Date: Fri, 25 Sep 2026 22:29:02 +0000
-Message-ID: <566973.rc4109134859@nixpkgs.nixlore.dev>
-In-Reply-To: <566973.rc4108992738@nixpkgs.nixlore.dev>
-References: <566973@nixpkgs.nixlore.dev> <566973.rc4108992738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartgit: 26.1.052 -> 26.1.055, add aarch64-linux support
+Date: Fri, 25 Sep 2026 22:31:08 +0000
+Message-ID: <566988.c5840560240@nixpkgs.nixlore.dev>
+In-Reply-To: <566988@nixpkgs.nixlore.dev>
+References: <566988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4109134859
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566988#issuecomment-5840560240
+X-GitHub-Login: northbymidwest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
-> @@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    meta = {
->      description = "Dragon Labs CR-8 Host Driver and Utilities";
-> -    homepage = "https://dragnlabs.com/";
+## `nixpkgs-review` result
 
-I'd say just remove it if you don't think it's useful. I only question its usefulness because the website could change and add relevant information, but that's 100% hypothetical.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566988`
+Commit: `722d104286e4c0360bbd1769ec4accc4a0def1b8`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- smartgit
