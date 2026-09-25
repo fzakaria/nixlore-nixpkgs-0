@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stockfish: init at 5.2.0
-Date: Mon, 31 Aug 2026 13:05:23 +0000
-Message-ID: <434628.merged.1788181523@nixpkgs.nixlore.dev>
-In-Reply-To: <434628@nixpkgs.nixlore.dev>
-References: <434628@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: kdePackages.kate
+Date: Fri, 25 Sep 2026 12:01:50 +0000
+Message-ID: <435053.c5832030008@nixpkgs.nixlore.dev>
+In-Reply-To: <435053@nixpkgs.nixlore.dev>
+References: <435053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434628
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435053#issuecomment-5832030008
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6c4df854671892418b09e5d50bc674ae33da1a8.
+Even with `dontStrip = true` and the date set to something different I get the same result on two independent machines
