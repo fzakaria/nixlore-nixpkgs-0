@@ -1,19 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/systemd-shutdown: Test pre-exitrd shutdown scripts
-Date: Fri, 25 Sep 2026 14:48:03 +0000
-Message-ID: <565136.r5319078424@nixpkgs.nixlore.dev>
-In-Reply-To: <565136@nixpkgs.nixlore.dev>
-References: <565136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: fix link rot
+Date: Fri, 25 Sep 2026 21:46:12 +0000
+Message-ID: <565116.c5840105537@nixpkgs.nixlore.dev>
+In-Reply-To: <565116@nixpkgs.nixlore.dev>
+References: <565116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565136#pullrequestreview-5319078424
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116#issuecomment-5840105537
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test part looks good to me. Thx @ElvishJerricco!
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+I'm going to break this into smaller PRs for review. I'll keep it as a draft since it documents what I've done.
