@@ -1,56 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] rke2: update all packages
-Date: Fri, 25 Sep 2026 22:12:05 +0000
-Message-ID: <563729.r5323194978@nixpkgs.nixlore.dev>
-In-Reply-To: <563729@nixpkgs.nixlore.dev>
-References: <563729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Fri, 25 Sep 2026 22:24:42 +0000
+Message-ID: <563730.rc4109113594@nixpkgs.nixlore.dev>
+In-Reply-To: <563730.rc4076293039@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev> <563730.rc4076293039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563729#pullrequestreview-5323194978
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4109113594
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  zigDeps = zig.fetchDeps {
+> +    inherit (finalAttrs) src pname version;
+> +    hash = "sha256-wvnECiDfK17uKGySe2SYEkpHL0RdRQTlS+b8zGw2F9g=";
+> +  };
+> +
+> +  zigBuildFlags = [
+> +    "-Dnotify=${boolToString withNotify}"
+> +    "-Dstrip=${boolToString withDebug}"
 
-Fair enough, I don't really think we need to backport it at this point either. Just wanted to bring attention to it in case you missed it somehow.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563729 --additional-package nixosTests.rke2.all`
-Commit: `09578dbf2e57558ed2b4cff9766e2496e5753f5b`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- nixosTests.rke2.all.auto-deploy-rke2_1_33
-- nixosTests.rke2.all.configuration-rke2_1_33
-- nixosTests.rke2.all.etcd-rke2_1_33
-- nixosTests.rke2.all.multi-node-rke2_1_33
-- nixosTests.rke2.all.single-node-rke2_1_33
-- rke2_1_33
-
-  :white_check_mark: 10 tests built:
-
-- nixosTests.rke2.all.auto-deploy-rke2_1_34
-- nixosTests.rke2.all.auto-deploy-rke2_1_35
-- nixosTests.rke2.all.configuration-rke2_1_34
-- nixosTests.rke2.all.configuration-rke2_1_35
-- nixosTests.rke2.all.etcd-rke2_1_34
-- nixosTests.rke2.all.etcd-rke2_1_35
-- nixosTests.rke2.all.multi-node-rke2_1_34
-- nixosTests.rke2.all.multi-node-rke2_1_35
-- nixosTests.rke2.all.single-node-rke2_1_34
-- nixosTests.rke2.all.single-node-rke2_1_35
-
-  :white_check_mark: 2 packages built:
-
-- rke2 (rke2_1_34, rke2_stable)
-- rke2_1_35 (rke2_latest)
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Ah, now I understand. Thanks for pointing that out. To avoid confusion, I've renamed the variabled to "withStripDebug" and toggled the default to true, so now it actually does what it says on the tin.
