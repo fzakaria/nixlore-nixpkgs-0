@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel-agent: enable zfs monitoring support
-Date: Fri, 25 Sep 2026 16:40:05 +0000
-Message-ID: <566007.c5835965466@nixpkgs.nixlore.dev>
-In-Reply-To: <566007@nixpkgs.nixlore.dev>
-References: <566007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-bug: 0.10.1 -> 0.11.0
+Date: Fri, 25 Sep 2026 16:41:41 +0000
+Message-ID: <565938.merged.1790354501@nixpkgs.nixlore.dev>
+In-Reply-To: <565938@nixpkgs.nixlore.dev>
+References: <565938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566007#issuecomment-5835965466
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565938
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7632
+Merged into master as 5e6a9566530c424bb9fa3d84ad7100b40e836aa3.
