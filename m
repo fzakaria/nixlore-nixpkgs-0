@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-cli: 1.0.83 -> 1.0.88
-Date: Fri, 25 Sep 2026 11:07:35 +0000
-Message-ID: <566811.patch.b4e3ebfc8c94@nixpkgs.nixlore.dev>
-In-Reply-To: <566811@nixpkgs.nixlore.dev>
-References: <566811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] np2kai: Drop OPNA2608 from meta.maintainers, mark Unfree
+Date: Fri, 25 Sep 2026 11:09:31 +0000
+Message-ID: <566812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566811/commits/b4e3ebfc8c945228ef75aa103532c1b13c34462d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-copilot-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #565364.
 
-diff --git a/pkgs/by-name/gi/github-copilot-cli/package.nix b/pkgs/by-name/gi/github-copilot-cli/package.nix
-index 79ea1d21f1ab..68082733f049 100644
---- a/pkgs/by-name/gi/github-copilot-cli/package.nix
-+++ b/pkgs/by-name/gi/github-copilot-cli/package.nix
-@@ -23,15 +23,15 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "github-copilot-cli";
--  version = "1.0.83";
-+  version = "1.0.88";
- 
-   src = fetchurl {
-     url = "https://github.com/github/copilot-cli/releases/download/v${finalAttrs.version}/github-copilot-${finalAttrs.version}-${platform}.tgz";
-     hash =
-       {
--        "aarch64-darwin" = "sha256-ns0TDgpzuRBacGodZrQCwK1KzFYYMeojb//lY1O0Xgc=";
--        "x86_64-linux" = "sha256-iI+Pu0V1wzWvukqIY8ZH7wT4HlEkx8eUvcrukMX6RQM=";
--        "aarch64-linux" = "sha256-NkIkBUiYKRySBVmWrgkUQ1n9GPGZ84m49IgJsQXDhg0=";
-+        "aarch64-darwin" = "sha256-SfXKoFgpRaBMVhn46oFoCxyMJ2WIgpDPis+QPimFMVs=";
-+        "x86_64-linux" = "sha256-w4YmnuG/RLrFFNorsMaypHVGYx8C4pT8Wowg0bG5kP8=";
-+        "aarch64-linux" = "sha256-OMULaI8oE9VwRsm8C0CHLSA9xhoJ9HbfyOW2w2anY4w=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566812
+base-commit: ed8ae0bd4d5124620230af6bfdd354ed44e1dc80
