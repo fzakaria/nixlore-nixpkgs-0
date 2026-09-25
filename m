@@ -1,30 +1,17 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: qualify Playwright container image
-Date: Fri, 25 Sep 2026 09:52:11 +0000
-Message-ID: <561219.c5830397693@nixpkgs.nixlore.dev>
-In-Reply-To: <561219@nixpkgs.nixlore.dev>
-References: <561219@nixpkgs.nixlore.dev>
+Subject: Re: zotero: crashes while indexing stored HTML attachments
+Date: Fri, 25 Sep 2026 10:16:18 +0000
+Message-ID: <561292.c5830741863@nixpkgs.nixlore.dev>
+In-Reply-To: <561292@nixpkgs.nixlore.dev>
+References: <561292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561219#issuecomment-5830397693
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561292#issuecomment-5830741863
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Thanks, updated PR desc with following content:
-> 
-> It should be in the commit description
-> 
-> > In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+Thanks for reporting the bug here and upstream, and making the PR fixing it.
 
-Yes, it says 
-> In the case of LLM-based AI tooling used for commits.
-
-In this PR, AI was used only to refine the PR description, not to generate the code changes or commit message, and that use is disclosed in the description.
-
-The policy also says:
-
-> Any adequate form of disclosure is permitted for other kinds of tooling and contribution. Pull request summaries and review comments must be disclosed separately to commits.
-
-My understanding is that disclosure in the PR description satisfies the policy in this case, without requiring an `Assisted-by:` commit trailer.
+Regarding pinning the Firefox ESR version: While I can pin the major Firefox version (currently 140), I cannot easily pin a specific minor version and it conflicts with the spirit of nixpkgs. I leave the package as is, but if such problems occur more often (or also on earlier Zotero versions in nixpkgs stable), we have to change something.
