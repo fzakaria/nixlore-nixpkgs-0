@@ -1,15 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 2.4.1.0 -> 2.5.2.0
-Date: Fri, 25 Sep 2026 19:39:47 +0000
-Message-ID: <566923.merged.1790365187@nixpkgs.nixlore.dev>
-In-Reply-To: <566923@nixpkgs.nixlore.dev>
-References: <566923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.55.0 -> 0.56.0
+Date: Fri, 25 Sep 2026 19:41:20 +0000
+Message-ID: <566933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566923
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566933
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46c97563dca756e62b246fd5e68ec15154574c14.
+Bot-based backport to `release-26.05`, triggered by a label in #544919.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566933
+base-commit: f9f5ce84f18113031959d66d03b101f202895d03
