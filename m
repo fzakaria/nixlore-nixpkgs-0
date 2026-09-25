@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] ghostscript: 10.07.1 -> 10.08.0
-Date: Fri, 25 Sep 2026 07:52:35 +0000
-Message-ID: <566751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 10.07.1 -> 10.08.0
+Date: Fri, 25 Sep 2026 07:52:36 +0000
+Message-ID: <566751.patch.748dc3144004@nixpkgs.nixlore.dev>
+In-Reply-To: <566751@nixpkgs.nixlore.dev>
+References: <566751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566751/commits/748dc3144004b6da51bd1dcccc432c48fecb875f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #566416.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://ghostscript.readthedocs.io/en/gs10.08.0/News.html
+(cherry picked from commit e909f2a01d67cdeeed13d9ae470934ce48c1dae2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566751
-base-commit: f6f4e2390cec2233866fe6c4f919b30400763e18
+ pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index 6cd7c4b18ed1..f879a04b18ef 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.07.1";
++  version = "10.08.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }/ghostscript-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
++    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
+   };
+ 
+   patches = [
