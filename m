@@ -1,27 +1,15 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 08:33:08 +0000
-Message-ID: <566754.rc4102715445@nixpkgs.nixlore.dev>
-In-Reply-To: <566754.patch.94783c7eb265@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev> <566754.patch.94783c7eb265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verifpal: 1.4.10 -> 1.6.1
+Date: Fri, 25 Sep 2026 08:34:23 +0000
+Message-ID: <566748.merged.1790325263@nixpkgs.nixlore.dev>
+In-Reply-To: <566748@nixpkgs.nixlore.dev>
+References: <566748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102715445
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566748
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/friendly-traceback/default.nix b/pkgs/development/python-modules/friendly-traceback/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  wheel,
-> +  asttokens,
-> +  executing,
-> +  pure-eval,
-> +  stack-data,
-> +}:
-> +
-> +buildPythonPackage {
-
-Please add `__structuredAttrs = true;`
+Merged into master as fdd39eb89d7895f9cb5d35321c3d80d5372781d2.
