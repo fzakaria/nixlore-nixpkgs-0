@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Fri, 25 Sep 2026 02:33:26 +0000
-Message-ID: <563175.r5312615351@nixpkgs.nixlore.dev>
-In-Reply-To: <563175@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 02:39:20 +0000
+Message-ID: <563175.rc4100511876@nixpkgs.nixlore.dev>
+In-Reply-To: <563175.rc4098003754@nixpkgs.nixlore.dev>
+References: <563175@nixpkgs.nixlore.dev> <563175.rc4098003754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#pullrequestreview-5312615351
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4100511876
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.sh b/pkgs/applications/editors/emacs/build-support/wrapper.sh
+> @@ -50,6 +50,18 @@ export emacsWithPackages_siteLisp=@wrapperSiteLisp@
+> [...]
+> +    export XDG_DATA_DIRS="@wrapperSiteData@:$XDG_DATA_DIRS"
+> +else
+> +    export XDG_DATA_DIRS="@wrapperSiteData@"
+> +fi
+> +
+> +if [[ @withFontconfig@ == true ]]
+> +then
+> +    export FONTCONFIG_FILE=@wrapperFontconfigFile@
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Why do we need this? I don't really get it
