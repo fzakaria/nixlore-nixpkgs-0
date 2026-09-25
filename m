@@ -1,50 +1,95 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "Nguyen Hong Hiep" <syaorancode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayshadow: init at 1.0.1
-Date: Fri, 25 Sep 2026 06:54:15 +0000
-Message-ID: <566733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayshadow: init at 1.0.1
+Date: Fri, 25 Sep 2026 06:54:16 +0000
+Message-ID: <566733.patch.f5b03af0fb67@nixpkgs.nixlore.dev>
+In-Reply-To: <566733@nixpkgs.nixlore.dev>
+References: <566733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566733/commits/f5b03af0fb67e07c022351b8ebaebc9199b0d8c6
 X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WayShadow is a lightweight, elegant keystroke visualizer for Wayland compositors.
-Home page: https://github.com/justanoobcoder/wayshadow
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566733
-base-commit: eb704141fc3b0413db484261cbb4c56147826541
+ pkgs/by-name/wa/wayshadow/package.nix | 70 +++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wayshadow/package.nix
+
+diff --git a/pkgs/by-name/wa/wayshadow/package.nix b/pkgs/by-name/wa/wayshadow/package.nix
+new file mode 100644
+index 000000000000..1296b4fe4c5e
+--- /dev/null
++++ b/pkgs/by-name/wa/wayshadow/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  stdenv,
++  cairo,
++  fetchFromGitHub,
++  glib,
++  gtk3,
++  libappindicator,
++  libinput,
++  libxkbcommon,
++  nix-update-script,
++  pango,
++  pkg-config,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wayshadow";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "justanoobcoder";
++    repo = "wayshadow";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tJsCyohX74m9uZRkAFoRrCg6UGj9tEOEVbTfJigpHwQ=";
++  };
++
++  strictDeps = true;
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    cairo
++    glib
++    gtk3
++    libappindicator
++    libinput
++    libxkbcommon
++    pango
++    wayland
++    wayland-protocols
++  ];
++
++  makeFlags = [
++    "DESTDIR=$(out)"
++    "PREFIX="
++    "WAYLAND_PROTOCOLS_DIR=${wayland-protocols}/share/wayland-protocols"
++    "GIT_COMMIT=nix-build"
++  ];
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Keystroke visualizer for Wayland compositors";
++    homepage = "https://github.com/justanoobcoder/wayshadow";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ justanoobcoder ];
++    platforms = lib.platforms.linux;
++    mainProgram = "wayshadow";
++  };
++})
