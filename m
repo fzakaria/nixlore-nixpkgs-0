@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.unidata-blocks: 0.0.26 -> 0.0.27
-Date: Fri, 25 Sep 2026 10:44:31 +0000
-Message-ID: <566805.patch.2ec381f80768@nixpkgs.nixlore.dev>
-In-Reply-To: <566805@nixpkgs.nixlore.dev>
-References: <566805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] uhd: 4.10.0.0 -> 4.11.0.0
+Date: Fri, 25 Sep 2026 10:45:40 +0000
+Message-ID: <566730.rc4103765234@nixpkgs.nixlore.dev>
+In-Reply-To: <566730.rc4102387682@nixpkgs.nixlore.dev>
+References: <566730@nixpkgs.nixlore.dev> <566730.rc4102387682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566805/commits/2ec381f80768d1a223f5d6756edfc65873416a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566730#discussion_r4103765234
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unidata-blocks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
+> @@ -57,20 +60,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    sha256 = "0b5hy1bjyhd5s2b98jdjfk8r7aa939z6jwfnpl5qqp4dvhiyc9bm";
+>    };
+>  
+>    patches = [
+> -    # Fixes detection of uhd for packages that depend on uhd, see:
+> -    # https://github.com/EttusResearch/uhd/pull/939
+> -    ./downstream-pkgs-boost1.89-fix.patch
+> +    # https://github.com/protocolbuffers/protobuf/issues/18307
 
-diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
-index b505349387f5..55db1970eda1 100644
---- a/pkgs/development/python-modules/unidata-blocks/default.nix
-+++ b/pkgs/development/python-modules/unidata-blocks/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "unidata-blocks";
--  version = "0.0.26";
-+  version = "0.0.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TakWolf";
-     repo = "unidata-blocks";
-     tag = finalAttrs.version;
--    hash = "sha256-pGFZc1LeatyH1tB1JCijKYKovcjFafGB0G+2tUhHgYY=";
-+    hash = "sha256-FpcHWQMrMfI1J3ABGl91NzbuvN2s0Uyvl3cs9nrRz2k=";
-   };
- 
-   build-system = [ uv-build ];
+I found a way around without the patch and also added a comment.
