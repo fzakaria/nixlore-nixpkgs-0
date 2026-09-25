@@ -1,55 +1,51 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isl_0_28: init at 0.28
-Date: Fri, 25 Sep 2026 17:40:02 +0000
-Message-ID: <566913.patch.bc515c3c7113@nixpkgs.nixlore.dev>
-In-Reply-To: <566913@nixpkgs.nixlore.dev>
-References: <566913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: fix update script
+Date: Fri, 25 Sep 2026 17:42:13 +0000
+Message-ID: <566914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566913/commits/bc515c3c71133c9a572d671a56d25eca802d0cbc
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/isl/0.28.0.nix | 11 +++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/libraries/isl/0.28.0.nix
+Patches run_src_update function (and fixes a typo in updateInfo.json) so the variant string ends up being `idea` instead of `intellij-dea`.
 
-diff --git a/pkgs/development/libraries/isl/0.28.0.nix b/pkgs/development/libraries/isl/0.28.0.nix
-new file mode 100644
-index 000000000000..56e64c08136f
---- /dev/null
-+++ b/pkgs/development/libraries/isl/0.28.0.nix
-@@ -0,0 +1,11 @@
-+import ./generic.nix rec {
-+  version = "0.28";
-+  urls = [
-+    "mirror://sourceforge/libisl/isl-${version}.tar.xz"
-+    "https://libisl.sourceforge.io/isl-${version}.tar.xz"
-+  ];
-+  sha256 = "sha256-PcMbjhsYMp5C1d+/hN1V4VxZthVpoqskb2FJfZWS9yc=";
-+  configureFlags = [
-+    "--with-gcc-arch=generic" # don't guess -march=/mtune=
-+  ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0a6ef09d15a..f87aba5d39a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2224,11 +2224,13 @@ with pkgs;
-       isl_0_20 = callPackage ../development/libraries/isl/0.20.0.nix { };
-       isl_0_23 = callPackage ../development/libraries/isl/0.23.0.nix { };
-       isl_0_27 = callPackage ../development/libraries/isl/0.27.0.nix { };
-+      isl_0_28 = callPackage ../development/libraries/isl/0.28.0.nix { };
-     })
-     isl
-     isl_0_20
-     isl_0_23
-     isl_0_27
-+    isl_0_28
-     ;
- 
-   jamesdsp-pulse = callPackage ../by-name/ja/jamesdsp/package.nix {
+Closes #573001
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566914
+base-commit: 1ff91299c7c160749fca96aaadb54f4dd62dd670
