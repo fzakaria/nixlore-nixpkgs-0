@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.16.0 -> 1.17.0
-Date: Fri, 25 Sep 2026 12:29:50 +0000
-Message-ID: <564127.merged.1790339390@nixpkgs.nixlore.dev>
-In-Reply-To: <564127@nixpkgs.nixlore.dev>
-References: <564127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.74.0 -> 0.79.0
+Date: Fri, 25 Sep 2026 13:14:11 +0000
+Message-ID: <564268.c5832990665@nixpkgs.nixlore.dev>
+In-Reply-To: <564268@nixpkgs.nixlore.dev>
+References: <564268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564127
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564268#issuecomment-5832990665
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bf14b96d8f92499504eed4315b4653859a41bc.
+@06kellyjac Ok tried to fix it with the help of an LLM and also removed unused test strings. Let's see if this works now
