@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitoxide: 0.57.0 -> 0.58.0
-Date: Fri, 25 Sep 2026 20:44:44 +0000
-Message-ID: <566954.patch.86eaec4d4f08@nixpkgs.nixlore.dev>
-In-Reply-To: <566954@nixpkgs.nixlore.dev>
-References: <566954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.30.0 -> 2.31.0
+Date: Fri, 25 Sep 2026 20:44:55 +0000
+Message-ID: <566949.c5839341509@nixpkgs.nixlore.dev>
+In-Reply-To: <566949@nixpkgs.nixlore.dev>
+References: <566949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566954/commits/86eaec4d4f08d4c220909e3d5b29bbe22f2100e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566949#issuecomment-5839341509
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e3ca572ea711bdda6654f1cd3bbe2bded3f52c3)
----
- pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@happyalu wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
-index 754996d9dabc..f93357c38743 100644
---- a/pkgs/by-name/gi/gitoxide/package.nix
-+++ b/pkgs/by-name/gi/gitoxide/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gitoxide";
--  version = "0.57.0";
-+  version = "0.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "GitoxideLabs";
-     repo = "gitoxide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A7vXxDM/YZZryRFPE7mqM2ewFBJxgCrq167HHNdIU/M=";
-+    hash = "sha256-NKpOMgB/p7p1tZvU929LUieDKInksCP4gZ3tkI1FIrY=";
-   };
- 
--  cargoHash = "sha256-+No7sU9mWmnZcLyAbK0QI/oHQL4eiuBlEYlGA/mjp58=";
-+  cargoHash = "sha256-0hCkvVFxdVdEDB0x7pd0CnKnKWOxGzbtBO9EFj9z9f4=";
- 
-   nativeBuildInputs = [
-     cmake
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: happyalu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: happyalu is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
