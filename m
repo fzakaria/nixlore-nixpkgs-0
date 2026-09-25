@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] segger-ozone: 3.50a -> 3.52a
-Date: Fri, 25 Sep 2026 00:48:52 +0000
-Message-ID: <566686.patch.6d588e47aa63@nixpkgs.nixlore.dev>
-In-Reply-To: <566686@nixpkgs.nixlore.dev>
-References: <566686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: 0-unstable-2026-08-24 -> 0-unstable-2026-09-15
+Date: Fri, 25 Sep 2026 00:50:12 +0000
+Message-ID: <566667.merged.1790297412@nixpkgs.nixlore.dev>
+In-Reply-To: <566667@nixpkgs.nixlore.dev>
+References: <566667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566686/commits/6d588e47aa63e7b2f711397b805afbb2face09e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566667
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/segger-ozone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/se/segger-ozone/package.nix b/pkgs/by-name/se/segger-ozone/package.nix
-index dcbd65972d51..03627cdb6526 100644
---- a/pkgs/by-name/se/segger-ozone/package.nix
-+++ b/pkgs/by-name/se/segger-ozone/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "segger-ozone";
--  version = "3.50a";
-+  version = "3.52a";
- 
-   src = fetchurl {
-     url = "https://www.segger.com/downloads/jlink/Ozone_Linux_V${
-       lib.replaceString "." "" finalAttrs.version
-     }_x86_64.tgz";
--    hash = "sha256-pE9uaYwE0df/bOE5kgiBEiVZjUol3lvLKHMj1cPskDc=";
-+    hash = "sha256-cF7VVD31BzdSYJpeCxIjRzy98UIilwKCN2zy9E4hx7s=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as c4e77a7c0c0e7dc25f955d9bd0d51c1c5456dc35.
