@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] tcpdirect: fix homepage
+Subject: [PATCH 10/20] gnome-frog: fix homepage
 Date: Fri, 25 Sep 2026 22:34:04 +0000
-Message-ID: <566990.patch.741d4c6eba65@nixpkgs.nixlore.dev>
-In-Reply-To: <566990@nixpkgs.nixlore.dev>
-References: <566990@nixpkgs.nixlore.dev>
+Message-ID: <566991.patch.baace2b7b36c@nixpkgs.nixlore.dev>
+In-Reply-To: <566991@nixpkgs.nixlore.dev>
+References: <566991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/741d4c6eba65e0832e6a3a5c6a11396660f32e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566991/commits/baace2b7b36c7791499e3bef067d13f1be8159fe
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tc/tcpdirect/package.nix | 2 +-
+ pkgs/by-name/gn/gnome-frog/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tc/tcpdirect/package.nix b/pkgs/by-name/tc/tcpdirect/package.nix
-index b1361b7919e2..79576ad7f320 100644
---- a/pkgs/by-name/tc/tcpdirect/package.nix
-+++ b/pkgs/by-name/tc/tcpdirect/package.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/gn/gnome-frog/package.nix b/pkgs/by-name/gn/gnome-frog/package.nix
+index 6ef2f26f875e..091f2e09b944 100644
+--- a/pkgs/by-name/gn/gnome-frog/package.nix
++++ b/pkgs/by-name/gn/gnome-frog/package.nix
+@@ -89,7 +89,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   '';
  
    meta = {
-     description = "Ultra low latency kernel bypass TCP and UDP implementation for AMD Solarflare network adapters";
--    homepage = "https://www.openonload.org";
-+    homepage = "https://github.com/Xilinx-CNS/tcpdirect";
+-    homepage = "https://getfrog.app/";
++    homepage = "https://github.com/TenderOwl/Frog";
+     description = "Intuitive text extraction tool (OCR) for GNOME desktop";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ YorikSar ];
-     # ARM64 build fails, see https://github.com/Xilinx-CNS/onload/issues/253
+     mainProgram = "frog";
