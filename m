@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "perryrip" <perryrip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] [26.05] electron_{41,42,43}: updates, electron_44: init at 44.3.0
-Date: Thu, 24 Sep 2026 21:35:15 +0000
-Message-ID: <555084.merged.1790285715@nixpkgs.nixlore.dev>
-In-Reply-To: <555084@nixpkgs.nixlore.dev>
-References: <555084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/widevine-cdm: init
+Date: Fri, 25 Sep 2026 04:43:42 +0000
+Message-ID: <555497.c5826879861@nixpkgs.nixlore.dev>
+In-Reply-To: <555497@nixpkgs.nixlore.dev>
+References: <555497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555084
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555497#issuecomment-5826879861
+X-GitHub-Login: perryrip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as eb29f4b39cabb1fd417d6502adac0b6ee97ac066.
+wouldnt a function be better than a module? it would be more portable and declaring a module feels weird
