@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: watch XDG state profiles for application changes
-Date: Fri, 25 Sep 2026 18:27:48 +0000
-Message-ID: <561023.c5837465886@nixpkgs.nixlore.dev>
-In-Reply-To: <561023@nixpkgs.nixlore.dev>
-References: <561023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-shell: refresh icons after profile switches
+Date: Fri, 25 Sep 2026 18:27:49 +0000
+Message-ID: <561029.c5837466119@nixpkgs.nixlore.dev>
+In-Reply-To: <561029@nixpkgs.nixlore.dev>
+References: <561029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561023#issuecomment-5837465886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561029#issuecomment-5837466119
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
