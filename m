@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] flatcc: 0.6.3 -> 0.6.4
-Date: Fri, 25 Sep 2026 19:02:33 +0000
-Message-ID: <566928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatcc: 0.6.3 -> 0.6.4
+Date: Fri, 25 Sep 2026 19:02:34 +0000
+Message-ID: <566928.patch.2d2d32c861fd@nixpkgs.nixlore.dev>
+In-Reply-To: <566928@nixpkgs.nixlore.dev>
+References: <566928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566928/commits/2d2d32c861fdc89f421ea65feacf89bd3baaea42
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566429.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c98b28c0e1a6dfcfe74dfc0200d53f23376c92b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566928
-base-commit: 78ffa9e134d5ab8ebe0827c9fa962f940dbca94d
+ pkgs/by-name/fl/flatcc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flatcc/package.nix b/pkgs/by-name/fl/flatcc/package.nix
+index d18add361378..7538a293e0d4 100644
+--- a/pkgs/by-name/fl/flatcc/package.nix
++++ b/pkgs/by-name/fl/flatcc/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "flatcc";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "dvidelabs";
+     repo = "flatcc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kDZ05r/k15peBLGG2jzyeKwrdTn3+1PWrrDUmC3SV50=";
++    hash = "sha256-J3vw7DYhaYD7QVChcNElKCYoh0cwGJj2hr5ugcIcZZw=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
