@@ -1,27 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add Gramps Web packages
-Date: Fri, 25 Sep 2026 15:48:43 +0000
-Message-ID: <566475.rc4106211567@nixpkgs.nixlore.dev>
-In-Reply-To: <566475.rc4103399689@nixpkgs.nixlore.dev>
-References: <566475@nixpkgs.nixlore.dev> <566475.rc4103399689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwloc: 2.14.0 -> 2.15.0
+Date: Fri, 25 Sep 2026 15:51:27 +0000
+Message-ID: <566368.merged.1790351487@nixpkgs.nixlore.dev>
+In-Reply-To: <566368@nixpkgs.nixlore.dev>
+References: <566368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4106211567
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566368
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gramps-webapi/package.nix b/pkgs/by-name/gr/gramps-webapi/package.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  pythonImportsCheck = [ "gramps_webapi" ];
-> +
-> +  meta = {
-> +    description = "RESTful web API for Gramps, the backend of Gramps Web";
-> +    homepage = "https://www.grampsweb.org/";
-> +    changelog = "https://github.com/gramps-project/gramps-web-api/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.agpl3Only;
-> +    maintainers = with lib.maintainers; [ anthonyroussel ];
-
-Added you to maintainer list for the mentioned packages as requested.
+Merged into staging as b6eeaa6f90344b19543cff897719d40b2282428f.
