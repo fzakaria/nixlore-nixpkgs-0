@@ -1,27 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 12:47:25 +0000
-Message-ID: <566754.rc4104619693@nixpkgs.nixlore.dev>
-In-Reply-To: <566754.rc4102736772@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev> <566754.rc4102736772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dejavu_fontsEnv: drop
+Date: Fri, 25 Sep 2026 12:47:49 +0000
+Message-ID: <566829.r5317786573@nixpkgs.nixlore.dev>
+In-Reply-To: <566829@nixpkgs.nixlore.dev>
+References: <566829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4104619693
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566829#pullrequestreview-5317786573
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +  prefetch-yarn-deps,
-> +  node-gyp-build,
-> +  node-gyp,
-> +  node-pre-gyp,
-> +  fixup-yarn-lock,
-> +
-> +  sandboxEnv ? [ ],
-> +  pythonFun ?
+Approved.
 
-I think you want `extraPythonPackages p` instead of `extraPythonPackages [ ]` when you call it.
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
