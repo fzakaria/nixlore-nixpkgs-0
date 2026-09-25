@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.7 -> 2.1.8
-Date: Fri, 25 Sep 2026 21:44:30 +0000
-Message-ID: <566926.merged.1790372670@nixpkgs.nixlore.dev>
-In-Reply-To: <566926@nixpkgs.nixlore.dev>
-References: <566926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydroplet: 2.4.0 -> 2.4.1
+Date: Fri, 25 Sep 2026 21:44:43 +0000
+Message-ID: <566957.merged.1790372683@nixpkgs.nixlore.dev>
+In-Reply-To: <566957@nixpkgs.nixlore.dev>
+References: <566957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566957
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 17c7ac6bc04e112a00291f7b02e1c53e0354f4c1.
+Merged into master as abe8df48ee42c5780a59d78db41d666508e1aa1c.
