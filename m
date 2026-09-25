@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.anndata: 0.13.3.post0 -> 0.13.4
-Date: Fri, 25 Sep 2026 08:20:45 +0000
-Message-ID: <566759.patch.13fa113cbe6d@nixpkgs.nixlore.dev>
-In-Reply-To: <566759@nixpkgs.nixlore.dev>
-References: <566759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] uhd: 4.10.0.0 -> 4.11.0.0
+Date: Fri, 25 Sep 2026 08:23:54 +0000
+Message-ID: <566730.rc4102653024@nixpkgs.nixlore.dev>
+In-Reply-To: <566730.rc4102379071@nixpkgs.nixlore.dev>
+References: <566730@nixpkgs.nixlore.dev> <566730.rc4102379071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566759/commits/13fa113cbe6db0d963b90644b263861014c7ce2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566730#discussion_r4102653024
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anndata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/uh/uhd/package.nix b/pkgs/by-name/uh/uhd/package.nix
+> @@ -163,9 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [
+>      cmake
+>      pkg-config
+> -    # Present both here and in buildInputs for cross compilation.
+> -    python3
+> -    python3.pkgs.mako
+> +    (python3.withPackages (ps: [ ps.mako ]))
 
-diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
-index 4117ac0ec2c7..604f03d88616 100644
---- a/pkgs/development/python-modules/anndata/default.nix
-+++ b/pkgs/development/python-modules/anndata/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "anndata";
--  version = "0.13.3.post0";
-+  version = "0.13.4";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -48,7 +48,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "scverse";
-     repo = "anndata";
-     tag = finalAttrs.version;
--    hash = "sha256-ApwWoSVfeYqIP10HbIBl/3WJTcQjiZEVKgPSiEVOiv4=";
-+    hash = "sha256-jGC6W2BtMC20Egpd3lM4iAv+MT4xovNfel5BHAvadFk=";
-   };
- 
-   build-system = [
+Without this, I get:
+```console
+uhd> [  3%] Generating C++ client files for MPM server
+uhd> [  3%] Built target copy_mpm_packages
+uhd> Traceback (most recent call last):
+uhd>   File "/build/source/host/lib/usrp/common/mpm_client_generate_cpp.py", line 19, in <module>
+uhd>     from mako.template import Template
+uhd> ModuleNotFoundError: No module named 'mako'
+```
+The python interpreter used here doesn't include mako directly, hence I wrapped it here.
+I assume this is needed now for building.
