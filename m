@@ -1,27 +1,61 @@
-From: "Mahdi-zarei" <Mahdi-zarei@users.noreply.github.com>
+From: "wasituf" <wasituf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] throne: 1.2.4 -> 1.3.1
-Date: Fri, 25 Sep 2026 15:01:48 +0000
-Message-ID: <566708.rc4105808808@nixpkgs.nixlore.dev>
-In-Reply-To: <566708.rc4103645387@nixpkgs.nixlore.dev>
-References: <566708@nixpkgs.nixlore.dev> <566708.rc4103645387@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gitbutler_0.19.9_=E2=86=92_0.22.3?=
+Date: Fri, 25 Sep 2026 15:02:18 +0000
+Message-ID: <566884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566708#discussion_r4105808808
-X-GitHub-Login: Mahdi-zarei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566884
+X-GitHub-Login: wasituf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
-> @@ -163,10 +163,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      "with_openvpn"
-> +      "with_openconnect"
->        "badlinkname"
-> -      "tfogo_checklinkname"
-> +      "tfogo_checklinkname0"
->        "with_naive_outbound"
->        "with_purego" # use prebuilt .so instead of prebuilt .a files for cronet-go
-> +      "noparentcheck" # ThroneCore and the GUI live in different store paths
+### Nixpkgs version
 
-The GUI is not really a security wrapper here, they are co-verifying each other.
+- Unstable (26.11)
+
+### Package name
+
+gitbutler
+
+### Upstream version
+
+0.22.3
+
+### Nixpkgs version
+
+0.19.9
+
+### Changelog
+
+https://github.com/gitbutlerapp/gitbutler/compare/release/0.19.9...release/0.22.3
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@getchoo @techknowlogick 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/566884
