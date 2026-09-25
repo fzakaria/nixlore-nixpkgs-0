@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] rinf_cli: fix homepage
-Date: Fri, 25 Sep 2026 22:33:53 +0000
-Message-ID: <566990.patch.fd2e76de2c66@nixpkgs.nixlore.dev>
-In-Reply-To: <566990@nixpkgs.nixlore.dev>
-References: <566990@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] vigra: fix homepage
+Date: Fri, 25 Sep 2026 22:33:54 +0000
+Message-ID: <566989.patch.0ab6f0b63efb@nixpkgs.nixlore.dev>
+In-Reply-To: <566989@nixpkgs.nixlore.dev>
+References: <566989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/fd2e76de2c6650c4af1462271d535441b20c8fcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566989/commits/0ab6f0b63efbdf5aa3316816ebff3d45e7eb815d
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/rinf_cli/package.nix | 2 +-
+ pkgs/by-name/vi/vigra/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ri/rinf_cli/package.nix b/pkgs/by-name/ri/rinf_cli/package.nix
-index da62fb684284..78249c9cbb14 100644
---- a/pkgs/by-name/ri/rinf_cli/package.nix
-+++ b/pkgs/by-name/ri/rinf_cli/package.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+diff --git a/pkgs/by-name/vi/vigra/package.nix b/pkgs/by-name/vi/vigra/package.nix
+index 23d0a049a14e..f40d2f744eea 100644
+--- a/pkgs/by-name/vi/vigra/package.nix
++++ b/pkgs/by-name/vi/vigra/package.nix
+@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     description = "Framework for creating cross-platform Rust apps leveraging Flutter";
--    homepage = "https://rinf.cunarist.com";
-+    homepage = "https://cunarist.github.io/rinf";
-     changelog = "https://github.com/cunarist/rinf/blob/v${finalAttrs.version}/CHANGELOG.md";
+     description = "Novel computer vision C++ library with customizable algorithms and data structures";
+     mainProgram = "vigra-config";
+-    homepage = "https://hci.iwr.uni-heidelberg.de/vigra";
++    homepage = "https://ukoethe.github.io/vigra/";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ Noah765 ];
+     maintainers = with lib.maintainers; [
+       ShamrockLee
