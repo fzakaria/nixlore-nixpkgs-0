@@ -1,27 +1,27 @@
 From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opengym: init at 1.4.5, nixos/opengym: init
-Date: Fri, 25 Sep 2026 09:32:53 +0000
-Message-ID: <566279.rc4103139369@nixpkgs.nixlore.dev>
-In-Reply-To: <566279.rc4086206874@nixpkgs.nixlore.dev>
-References: <566279@nixpkgs.nixlore.dev> <566279.rc4086206874@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 09:33:06 +0000
+Message-ID: <566279.rc4103141199@nixpkgs.nixlore.dev>
+In-Reply-To: <566279.rc4086233654@nixpkgs.nixlore.dev>
+References: <566279@nixpkgs.nixlore.dev> <566279.rc4086233654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#discussion_r4103139369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566279#discussion_r4103141199
 X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/opengym.nix b/nixos/modules/services/web-apps/opengym.nix
-> @@ -0,0 +1,196 @@
+> diff --git a/pkgs/by-name/op/opengym/package.nix b/pkgs/by-name/op/opengym/package.nix
+> @@ -0,0 +1,105 @@
 > [...]
-> +        DynamicUser = true;
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        PrivateTmp = true;
-> +      };
-> +    };
+> +      inherit (finalAttrs) version;
 > +
-> +    services.caddy = lib.mkIf cfg.caddyIntegration.enable {
+> +      __structuredAttrs = true;
+> +
+> +      src = fetchFromGitHub {
+> +        owner = "hasaneyldrm";
+> +        repo = "exercises-dataset";
+> +        rev = "master";
 
-Should be fine. I changed the options a bit so that nginx works, I believe the current config should be good. I already have caddy running so I can't really test that though.
+Done. Confirmed it worked with the update script
