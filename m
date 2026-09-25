@@ -1,115 +1,66 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] disktree: init at 0.10.1
-Date: Fri, 25 Sep 2026 12:25:56 +0000
-Message-ID: <566832.patch.c4878dda49bf@nixpkgs.nixlore.dev>
-In-Reply-To: <566832@nixpkgs.nixlore.dev>
-References: <566832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osv-scanner: use buildGo127Module
+Date: Fri, 25 Sep 2026 12:26:40 +0000
+Message-ID: <566833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566832/commits/c4878dda49bf3b1cfd34d1cbc5faa7adf980281d
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566833
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the latest GPUI disk usage treemap release with desktop integration.
+Upstream's `go.mod` can require a newer Go release than what Nixpkgs
+currently packages — e.g. `osv-scanner` 2.6.0 requires `go >= 1.27.0`,
+while Nixpkgs currently ships Go 1.26.7 by default. Building with
+`buildGo127Module` pins the toolchain used for this package to 1.27
+directly, so this doesn't block future version bumps.
 
-Release notes: https://github.com/tobi/disktree/releases/tag/v0.10.1
+No functional change at the currently pinned version (2.5.1) — verified
+it still builds and reports the correct version.
 
-Assisted-by: Codex (GPT-6)
+Supersedes #566631, which took a `prePatch`-based approach to rewrite
+the `go.mod` directive instead. This is a distinct, simpler approach
+using `buildGo127Module` directly, as suggested in review on that PR.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/di/disktree/package.nix | 85 ++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/di/disktree/package.nix
 
-diff --git a/pkgs/by-name/di/disktree/package.nix b/pkgs/by-name/di/disktree/package.nix
-new file mode 100644
-index 000000000000..463cde3d702f
---- /dev/null
-+++ b/pkgs/by-name/di/disktree/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  desktop-file-utils,
-+  makeBinaryWrapper,
-+  fontconfig,
-+  freetype,
-+  libGL,
-+  libxcb,
-+  libxkbcommon,
-+  openssl,
-+  vulkan-loader,
-+  wayland,
-+  gitMinimal,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "disktree";
-+  version = "0.10.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tobi";
-+    repo = "disktree";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HoJjSLQeLEK20SpEd40DakAwV6WTdtcWM779YCjI3Jk=";
-+  };
-+
-+  cargoHash = "sha256-+IG75eHRo1+4Sg5dq+b77UWYLKQlqPH30WtAnND/Cbk=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    desktop-file-utils
-+    makeBinaryWrapper
-+  ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    libGL
-+    libxcb
-+    libxkbcommon
-+    openssl
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  cargoBuildFlags = [ "--package=disktree-app" ];
-+  cargoTestFlags = [ "--package=disktree-core" ];
-+
-+  postInstall = ''
-+    install -Dm644 assets/disktree.svg \
-+      "$out/share/icons/hicolor/scalable/apps/disktree.svg"
-+    install -d "$out/share/applications"
-+    substitute packaging/disktree.desktop.in \
-+      "$out/share/applications/disktree.desktop" \
-+      --replace-fail '@BINDIR@' "$out/bin" \
-+      --replace-fail '@VERSION@' '${finalAttrs.version}'
-+    desktop-file-validate "$out/share/applications/disktree.desktop"
-+  '';
-+
-+  postFixup = ''
-+    patchelf "$out/bin/disktree" --add-rpath ${
-+      lib.makeLibraryPath [
-+        libGL
-+        vulkan-loader
-+        wayland
-+      ]
-+    }
-+    wrapProgram "$out/bin/disktree" \
-+      --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+  '';
-+
-+  meta = {
-+    description = "Disk usage treemap for finding and removing files";
-+    homepage = "https://github.com/tobi/disktree";
-+    changelog = "https://github.com/tobi/disktree/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ domenkozar ];
-+    mainProgram = "disktree";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+This PR description was drafted with the assistance of Claude Sonnet 5
+(claude-sonnet-5), reviewed and understood by me before submission, per
+the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566833
+base-commit: 751359fcc0ce04884131e00a1d53ea9304ac9d54
