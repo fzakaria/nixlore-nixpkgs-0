@@ -1,17 +1,17 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.anonymizer: 3.2.2 -> 3.2.3
-Date: Fri, 25 Sep 2026 18:08:01 +0000
-Message-ID: <566854.c5837182383@nixpkgs.nixlore.dev>
-In-Reply-To: <566854@nixpkgs.nixlore.dev>
-References: <566854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agent-browser: run tests sequentially to fix flakiness
+Date: Fri, 25 Sep 2026 18:09:45 +0000
+Message-ID: <566845.r5321042838@nixpkgs.nixlore.dev>
+In-Reply-To: <566845@nixpkgs.nixlore.dev>
+References: <566845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566854#issuecomment-5837182383
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566845#pullrequestreview-5321042838
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse I didn't backport https://github.com/NixOS/nixpkgs/pull/566457 because it was breaking
+Approved.
 
-(aside from all the CVEs, the package was just entirely broken, so maybe it's justifiable...)
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
