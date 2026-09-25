@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "willowispll" <willowispll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Thu, 24 Sep 2026 00:19:08 +0000
-Message-ID: <516682.c5805147044@nixpkgs.nixlore.dev>
-In-Reply-To: <516682@nixpkgs.nixlore.dev>
-References: <516682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: 0.26.0 -> 0.26.0.1
+Date: Fri, 25 Sep 2026 20:27:30 +0000
+Message-ID: <516847.c5839103758@nixpkgs.nixlore.dev>
+In-Reply-To: <516847@nixpkgs.nixlore.dev>
+References: <516847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-5805147044
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516847#issuecomment-5839103758
+X-GitHub-Login: willowispll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/i-tried-to-update-the-packages-and-now-it-wont-rebuild/80244/8
+@sikmir Hi! Would you be interested in pring lsp for hare?
