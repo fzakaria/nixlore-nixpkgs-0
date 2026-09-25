@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] ocaml_make: fix homepage
+Subject: [PATCH 12/20] gimpPlugins.fourier: fix homepage
 Date: Fri, 25 Sep 2026 22:34:06 +0000
-Message-ID: <566990.patch.b1d78e6fea1f@nixpkgs.nixlore.dev>
-In-Reply-To: <566990@nixpkgs.nixlore.dev>
-References: <566990@nixpkgs.nixlore.dev>
+Message-ID: <566991.patch.5c044b086eab@nixpkgs.nixlore.dev>
+In-Reply-To: <566991@nixpkgs.nixlore.dev>
+References: <566991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/b1d78e6fea1fa45d7b844488ce830bd95f3da455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566991/commits/5c044b086eab53c2cdf476f66669051b82be924e
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/ocaml_make/package.nix | 2 +-
+ pkgs/applications/graphics/gimp/plugins/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oc/ocaml_make/package.nix b/pkgs/by-name/oc/ocaml_make/package.nix
-index 0f1431e07418..2e3e91da1c8f 100644
---- a/pkgs/by-name/oc/ocaml_make/package.nix
-+++ b/pkgs/by-name/oc/ocaml_make/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-   setupHook = ./setup-hook.sh;
- 
-   meta = {
--    homepage = "http://www.ocaml.info/home/ocaml_sources.html";
-+    homepage = "https://mmottl.github.io/ocaml-makefile/";
-     description = "Generic OCaml Makefile for GNU Make";
-     license = with lib.licenses; [
-       lgpl21Only
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 80bac1e59244..6bf0409a0a89 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -208,7 +208,7 @@ lib.makeScope pkgs.newScope (
+       meta = {
+         broken = gimp.apiVersion != "2.0";
+         description = "GIMP plug-in to do the fourier transform";
+-        homepage = "https://people.via.ecp.fr/~remi/soft/gimp/gimp_plugin_en.php3#fourier";
++        homepage = "https://www.lprp.fr/gimp_plugin_en/";
+         license = lib.licenses.gpl3Plus;
+       };
+     };
