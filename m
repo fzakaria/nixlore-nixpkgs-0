@@ -1,15 +1,15 @@
 From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] k3s: update all packages
-Date: Fri, 25 Sep 2026 19:23:30 +0000
-Message-ID: <563699.merged.1790364210@nixpkgs.nixlore.dev>
-In-Reply-To: <563699@nixpkgs.nixlore.dev>
-References: <563699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] rke2: update all packages
+Date: Fri, 25 Sep 2026 19:50:32 +0000
+Message-ID: <563729.c5838605875@nixpkgs.nixlore.dev>
+In-Reply-To: <563729@nixpkgs.nixlore.dev>
+References: <563729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563729#issuecomment-5838605875
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f9f5ce84f18113031959d66d03b101f202895d03.
+Yeah, we missed the branch off (and also skipped rke2-136.0 on master). Until now I was going to accept that it's not on stable, but I'm fine with backporting if you want to.
