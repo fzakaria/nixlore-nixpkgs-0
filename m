@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] bossa: fix homepage
+Subject: [PATCH 02/19] regionset: fix homepage
 Date: Fri, 25 Sep 2026 22:34:03 +0000
-Message-ID: <566992.patch.31ca8427464d@nixpkgs.nixlore.dev>
-In-Reply-To: <566992@nixpkgs.nixlore.dev>
-References: <566992@nixpkgs.nixlore.dev>
+Message-ID: <566993.patch.26b96f313882@nixpkgs.nixlore.dev>
+In-Reply-To: <566993@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/31ca8427464db5db553134142224958ea13396c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/26b96f3138829980a8f51adb7c91fd7d329c6fb3
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bossa/package.nix | 2 +-
+ pkgs/by-name/re/regionset/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bo/bossa/package.nix b/pkgs/by-name/bo/bossa/package.nix
-index 72b7f2a9a18b..edec7fea75ef 100644
---- a/pkgs/by-name/bo/bossa/package.nix
-+++ b/pkgs/by-name/bo/bossa/package.nix
-@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-       Atmel's SAM-BA software. BOSSA is an acronym for Basic Open
-       Source SAM-BA Application to reflect that goal.
-     '';
--    homepage = "http://www.shumatech.com/web/products/bossa";
-+    homepage = "https://github.com/shumatech/BOSSA";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
-   };
+diff --git a/pkgs/by-name/re/regionset/package.nix b/pkgs/by-name/re/regionset/package.nix
+index 1c366fde1e2e..07044ed00997 100644
+--- a/pkgs/by-name/re/regionset/package.nix
++++ b/pkgs/by-name/re/regionset/package.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     inherit version;
+-    homepage = "http://linvdr.org/projects/regionset/";
++    homepage = "https://manpages.debian.org/trixie/regionset/regionset.8.en.html";
+     description = "Tool for changing the region code setting of DVD players";
+     mainProgram = "regionset";
+     license = lib.licenses.gpl2Plus;
