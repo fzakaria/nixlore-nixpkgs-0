@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: [Regression] Update stable to systemd v260.5 and unstable to v291.3
-Date: Fri, 25 Sep 2026 20:39:45 +0000
-Message-ID: <566659.c5839264794@nixpkgs.nixlore.dev>
-In-Reply-To: <566659@nixpkgs.nixlore.dev>
-References: <566659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 2.3.2 -> 2.3.3
+Date: Fri, 25 Sep 2026 21:31:05 +0000
+Message-ID: <566664.r5322930521@nixpkgs.nixlore.dev>
+In-Reply-To: <566664@nixpkgs.nixlore.dev>
+References: <566664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566659#issuecomment-5839264794
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566664#pullrequestreview-5322930521
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ooh interesting, i thought there only was one regression. That might have been too optimistic. Sorry for linking the wrong patch without reading properly.
+Approved.
+
+Reviewed-by: Atry <Atry@users.noreply.github.com>
