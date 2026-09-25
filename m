@@ -1,17 +1,18 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] resources: 1.10.2 -> 51
-Date: Fri, 25 Sep 2026 19:10:34 +0000
-Message-ID: <565399.c5838113523@nixpkgs.nixlore.dev>
-In-Reply-To: <565399@nixpkgs.nixlore.dev>
-References: <565399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.20.2 -> 0.21.6
+Date: Fri, 25 Sep 2026 19:50:10 +0000
+Message-ID: <565444.c5838601463@nixpkgs.nixlore.dev>
+In-Reply-To: <565444@nixpkgs.nixlore.dev>
+References: <565444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565399#issuecomment-5838113523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565444#issuecomment-5838601463
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://gitlab.gnome.org/GNOME/Incubator/resources/-/compare/v1.10.2...51.0
+changelog: https://github.com/modrinth/code/releases/tag/v0.21.4
+diff: https://github.com/modrinth/code/compare/v0.20.2...v0.21.4
 
-Seems fine with me.
+LGTM.
