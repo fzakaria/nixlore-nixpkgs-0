@@ -1,15 +1,27 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.deriving: enable for Rocq 9.2
-Date: Fri, 25 Sep 2026 08:38:58 +0000
-Message-ID: <566692.c5829483199@nixpkgs.nixlore.dev>
-In-Reply-To: <566692@nixpkgs.nixlore.dev>
-References: <566692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 08:39:44 +0000
+Message-ID: <566754.rc4102760999@nixpkgs.nixlore.dev>
+In-Reply-To: <566754.patch.8f6784c045a8@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev> <566754.patch.8f6784c045a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566692#issuecomment-5829483199
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102760999
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/512
+> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +
+> +    strictDeps = true;
+> +
+> +    patches = [
+> +      ./0001-nixos.patch
+> +    ];
+> +
+> +    postPatch = ''
+
+Reorder this to have every phase at the same place in the file.
