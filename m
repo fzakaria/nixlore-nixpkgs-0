@@ -1,12 +1,12 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] perlPackages.perlldap: fix homepage
-Date: Fri, 25 Sep 2026 22:15:34 +0000
-Message-ID: <566986.patch.bfcfd51f055b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] perlPackages.Imager: fix homepage
+Date: Fri, 25 Sep 2026 22:15:35 +0000
+Message-ID: <566986.patch.dcaf78e94a62@nixpkgs.nixlore.dev>
 In-Reply-To: <566986@nixpkgs.nixlore.dev>
 References: <566986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566986/commits/bfcfd51f055bfe52fd0dedd29df47d395fbd1b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566986/commits/dcaf78e94a62a0445ccc89f0bdfca2550b20bdaa
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d34f295b2c02..172db8afe99b 100644
+index 172db8afe99b..881c62f834fb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -28287,7 +28287,7 @@ with self;
-     propagatedBuildInputs = [ ConvertASN1 ];
+@@ -17274,7 +17274,7 @@ with self;
      meta = {
-       description = "LDAP client library";
--      homepage = "https://ldap.perl.org";
-+      homepage = "https://github.com/perl-ldap/perl-ldap";
+       changelog = "https://metacpan.org/release/TONYC/Imager-${version}/source/Changes";
+       description = "Perl extension for Generating 24 bit Images";
+-      homepage = "http://imager.perl.org";
++      homepage = "https://metacpan.org/pod/Imager";
        license = with lib.licenses; [
          artistic1
          gpl1Plus
