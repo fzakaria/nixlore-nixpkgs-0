@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.*: move pkgs to by-name
-Date: Fri, 25 Sep 2026 14:13:23 +0000
-Message-ID: <564934.merged.1790345603@nixpkgs.nixlore.dev>
-In-Reply-To: <564934@nixpkgs.nixlore.dev>
-References: <564934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninjabrain-bot: force swing look&feel
+Date: Fri, 25 Sep 2026 15:02:39 +0000
+Message-ID: <564864.merged.1790348559@nixpkgs.nixlore.dev>
+In-Reply-To: <564864@nixpkgs.nixlore.dev>
+References: <564864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564934
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564864
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0215b312c887040ff82d9c1ab40262d4286133a.
+Merged into master as c9304769acfad7c80803880dbcc5cc5de3729818.
