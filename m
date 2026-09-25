@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] tre: fix homepage
+Subject: [PATCH 15/19] opcr-policy: fix homepage
 Date: Fri, 25 Sep 2026 22:34:16 +0000
-Message-ID: <566992.patch.c1939dc1c0df@nixpkgs.nixlore.dev>
-In-Reply-To: <566992@nixpkgs.nixlore.dev>
-References: <566992@nixpkgs.nixlore.dev>
+Message-ID: <566993.patch.8def5c5ded90@nixpkgs.nixlore.dev>
+In-Reply-To: <566993@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/c1939dc1c0df8df10520c294050021700ad08f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/8def5c5ded90989f177f6d06b48db80c270e88be
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/tre/package.nix | 2 +-
+ pkgs/by-name/op/opcr-policy/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tr/tre/package.nix b/pkgs/by-name/tr/tre/package.nix
-index 268f561fbaf5..7be8eda8a933 100644
---- a/pkgs/by-name/tr/tre/package.nix
-+++ b/pkgs/by-name/tr/tre/package.nix
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/op/opcr-policy/package.nix b/pkgs/by-name/op/opcr-policy/package.nix
+index bea87985e315..c456cce2a73e 100644
+--- a/pkgs/by-name/op/opcr-policy/package.nix
++++ b/pkgs/by-name/op/opcr-policy/package.nix
+@@ -40,7 +40,7 @@ buildGoModule (finalAttrs: {
  
    meta = {
-     description = "Lightweight and robust POSIX compliant regexp matching library";
--    homepage = "https://laurikari.net/tre/";
-+    homepage = "https://github.com/laurikari/tre";
-     changelog = "https://github.com/laurikari/tre/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd2;
-     mainProgram = "agrep";
+     mainProgram = "policy";
+-    homepage = "https://www.openpolicyregistry.io/";
++    homepage = "https://openpolicycontainers.com/";
+     changelog = "https://github.com/opcr-io/policy/releases/tag/v${finalAttrs.version}";
+     description = "CLI for managing authorization policies";
+     longDescription = ''
