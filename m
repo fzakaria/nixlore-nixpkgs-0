@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jgclark.vscode-todo-highlight: 2.0.8 -> 2.2.5
-Date: Fri, 25 Sep 2026 18:28:52 +0000
-Message-ID: <566363.merged.1790360932@nixpkgs.nixlore.dev>
-In-Reply-To: <566363@nixpkgs.nixlore.dev>
-References: <566363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: 8.21.0 -> 8.22.0
+Date: Fri, 25 Sep 2026 18:29:44 +0000
+Message-ID: <566254.merged.1790360984@nixpkgs.nixlore.dev>
+In-Reply-To: <566254@nixpkgs.nixlore.dev>
+References: <566254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566254
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc19b30f5668217b6e18d86f8d412ddc7803cc1.
+Merged into master as 92b912d2dbdf3d05529077546ca18c6b1f6e68a7.
