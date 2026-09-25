@@ -1,35 +1,41 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-auditable: 0.7.5 -> 0.7.6
-Date: Fri, 25 Sep 2026 14:09:39 +0000
-Message-ID: <566863.patch.dbdb68335519@nixpkgs.nixlore.dev>
-In-Reply-To: <566863@nixpkgs.nixlore.dev>
-References: <566863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diamond: 2.2.7 -> 2.2.8
+Date: Fri, 25 Sep 2026 14:12:35 +0000
+Message-ID: <566720.r5318703784@nixpkgs.nixlore.dev>
+In-Reply-To: <566720@nixpkgs.nixlore.dev>
+References: <566720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566863/commits/dbdb68335519781735586947280306f9089eff6f
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566720#pullrequestreview-5318703784
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-auditable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
-index 064df430d374..8f20da716052 100644
---- a/pkgs/by-name/ca/cargo-auditable/package.nix
-+++ b/pkgs/by-name/ca/cargo-auditable/package.nix
-@@ -19,9 +19,9 @@ let
-     auditable-bootstrap = bootstrap;
-   };
- 
--  version = "0.7.5";
--  hash = "sha256-0VONJCv/msLcGenItWMLJ7DH79RTD6vsU9gX/nphh1g=";
--  cargoHash = "sha256-/iAYib+xDQSJ8B559/V7b994ErSUGsPSDx64jFF5B6I=";
-+  version = "0.7.6";
-+  hash = "sha256-vQks5XIrKnYiK71kNA5BaOO51L/l+witMbvVFuNNGsQ=";
-+  cargoHash = "sha256-82cPKy3CHddMvNBCObns3ycOn6iaZ8QDhf06HvhZZhc=";
- 
-   # cargo-auditable cannot be built with cargo-auditable until cargo-auditable is built
-   bootstrap = auditableBuilder {
+## :white_check_mark: `nixpkgs-review` result for [#566720](https://github.com/NixOS/nixpkgs/pull/566720)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566720`
+Commit: [`dacd1ca0f4f343c2473578c29c9d7896a722f968`](https://github.com/NixOS/nixpkgs/commit/dacd1ca0f4f343c2473578c29c9d7896a722f968) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dacd1ca0f4f343c2473578c29c9d7896a722f968..pull/566720/head))
+Merge: [`97efbbbf9fb5e7ee8d7c13af4d8b4aed478b1c03`](https://github.com/NixOS/nixpkgs/commit/97efbbbf9fb5e7ee8d7c13af4d8b4aed478b1c03)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/36141984767/attempts/1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diamond
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- diamond
+
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
