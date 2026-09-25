@@ -1,15 +1,26 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_xcodegen_2.44.2_=E2=86=92_2.46.0?=
-Date: Fri, 25 Sep 2026 18:00:33 +0000
-Message-ID: <566906.c5837072365@nixpkgs.nixlore.dev>
-In-Reply-To: <566906@nixpkgs.nixlore.dev>
-References: <566906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfetch: init at 1.0.1
+Date: Fri, 25 Sep 2026 18:05:26 +0000
+Message-ID: <566894.rc4107286001@nixpkgs.nixlore.dev>
+In-Reply-To: <566894.patch.9f39b86cf47f@nixpkgs.nixlore.dev>
+References: <566894@nixpkgs.nixlore.dev> <566894.patch.9f39b86cf47f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566906#issuecomment-5837072365
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894#discussion_r4107286001
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I recall correctly this was blocked on us upgrading from Swift 5.10 to a 6.x version, which has now been merged into staging (🎉). I should be able to get to this soon
+> diff --git a/pkgs/by-name/xf/xfetch/package.nix b/pkgs/by-name/xf/xfetch/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+Lets use `finalAttrs` nixpkgs pattern instead of `rec` to avoid its drawbacks!
+- #315337
