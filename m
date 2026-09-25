@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] cabin: fix homepage
+Subject: [PATCH 04/19] sbsigntool: fix homepage
 Date: Fri, 25 Sep 2026 22:34:05 +0000
-Message-ID: <566992.patch.5f2cf844f55e@nixpkgs.nixlore.dev>
-In-Reply-To: <566992@nixpkgs.nixlore.dev>
-References: <566992@nixpkgs.nixlore.dev>
+Message-ID: <566993.patch.f7ebc7c77312@nixpkgs.nixlore.dev>
+In-Reply-To: <566993@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/5f2cf844f55e83c3d68ee362705f0f34bb5a224c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/f7ebc7c77312f59b00a34c35c6efb2b3e32e4008
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cabin/package.nix | 2 +-
+ pkgs/by-name/sb/sbsigntool/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cabin/package.nix b/pkgs/by-name/ca/cabin/package.nix
-index 53869193e01a..fa1c758ea3d3 100644
---- a/pkgs/by-name/ca/cabin/package.nix
-+++ b/pkgs/by-name/ca/cabin/package.nix
-@@ -38,7 +38,7 @@ stdenvNoCC.mkDerivation rec {
-       adjusted. The curved stem endings have a 10 degree angle. E and F have
-       shorter center arms. M is splashed.
-     '';
--    homepage = "http://www.impallari.com/cabin";
-+    homepage = "https://github.com/impallari/Cabin";
-     license = lib.licenses.ofl;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
+diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
+index f0031367fea8..1b9cad610339 100644
+--- a/pkgs/by-name/sb/sbsigntool/package.nix
++++ b/pkgs/by-name/sb/sbsigntool/package.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Tools for maintaining UEFI signature databases";
+-    homepage = "http://jk.ozlabs.org/docs/sbkeysync-maintaing-uefi-key-databases";
++    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git";
+     maintainers = with lib.maintainers; [
+       hmenke
+       raitobezarius
