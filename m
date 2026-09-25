@@ -1,21 +1,30 @@
-From: "aHilsberg" <aHilsberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fix(runNixOSTest):_QMPAPIError_constructor_refe?= =?utf-8?q?ring_to_wrong_fields_of_qmp_error_m=E2=80=A6?=
-Date: Fri, 25 Sep 2026 07:18:11 +0000
-Message-ID: <566264.c5828497016@nixpkgs.nixlore.dev>
-In-Reply-To: <566264@nixpkgs.nixlore.dev>
-References: <566264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 10.07.1 -> 10.08.0
+Date: Fri, 25 Sep 2026 07:28:18 +0000
+Message-ID: <566416.c5828619812@nixpkgs.nixlore.dev>
+In-Reply-To: <566416@nixpkgs.nixlore.dev>
+References: <566416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566264#issuecomment-5828497016
-X-GitHub-Login: aHilsberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566416#issuecomment-5828619812
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any way to write a regression-test for that?
+@tobim wants to merge this PR.
 
-Something like this ^ @Ma27 ?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tobim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tobim is a maintainer of all touched packages on the staging branch.
 
----
-
-Regarding the commit message checks: should i rename them, or can it be squashed with a commit msg matching the wanted format?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
