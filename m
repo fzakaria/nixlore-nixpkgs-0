@@ -1,19 +1,26 @@
-From: "briancarbone" <briancarbone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-staging, winePackages.unstable: 11.16 -> 11.18
-Date: Fri, 25 Sep 2026 22:26:33 +0000
-Message-ID: <562801.c5840511116@nixpkgs.nixlore.dev>
-In-Reply-To: <562801@nixpkgs.nixlore.dev>
-References: <562801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
+Date: Fri, 25 Sep 2026 22:34:05 +0000
+Message-ID: <562582.r5323321490@nixpkgs.nixlore.dev>
+In-Reply-To: <562582@nixpkgs.nixlore.dev>
+References: <562582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562801#issuecomment-5840511116
-X-GitHub-Login: briancarbone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#pullrequestreview-5323321490
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Wine is unmaintained?
-> 
-> Maintained, but not all maintainers available 24/7. I haven't access to my home computer for a week due vacation, then have more priorities than check games.
+Thanks for contributing to the documentation
 
-Just reacting to the label nixpkgs-ci applied.
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
