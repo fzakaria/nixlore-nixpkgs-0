@@ -1,15 +1,30 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysusers: fix group membership for non-static UIDs
-Date: Fri, 25 Sep 2026 15:23:35 +0000
-Message-ID: <566883.c5834900126@nixpkgs.nixlore.dev>
-In-Reply-To: <566883@nixpkgs.nixlore.dev>
-References: <566883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-09-13 -> 0-unstable-2026-09-25
+Date: Fri, 25 Sep 2026 15:23:38 +0000
+Message-ID: <566764.c5834900661@nixpkgs.nixlore.dev>
+In-Reply-To: <566764@nixpkgs.nixlore.dev>
+References: <566764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566883#issuecomment-5834900126
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566764#issuecomment-5834900661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be honest: I won't invest time into sysusers as I believe it's effectively a dead end for us now in Nixpkgs and I believe you should use Userborn instead. This doesn't mean we shouldn't merge this but just that I won't invest time in it.
+@samiser wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: samiser is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: samiser is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
