@@ -1,37 +1,17 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.mlx{,-bin,-metal}: add Darwin wheel packaging
-Date: Fri, 25 Sep 2026 17:03:12 +0000
-Message-ID: <524484.rc4106817214@nixpkgs.nixlore.dev>
-In-Reply-To: <524484.patch.79b4a3dc4da6@nixpkgs.nixlore.dev>
-References: <524484@nixpkgs.nixlore.dev> <524484.patch.79b4a3dc4da6@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 17:05:55 +0000
+Message-ID: <524484.c5836328031@nixpkgs.nixlore.dev>
+In-Reply-To: <524484@nixpkgs.nixlore.dev>
+References: <524484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524484#discussion_r4106817214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524484#issuecomment-5836328031
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx/bin.nix b/pkgs/development/python-modules/mlx/bin.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +      owner = "ml-explore";
-> +      repo = "mlx";
-> +      tag = "v${finalAttrs.version}";
-> +      hash = wheelSources.testSourceHash;
-> +    };
-> +  };
-> +
-> +  passthru.tests = callPackage ./tests.nix {
+Could you please update the passthru tests to avoid these spurious attributes from `callPackage`? And since you may have to push again, consider squashing some of the commits where it makes sense, some (like the one adding the missed license entry or adding a maintainer) probably rather belong to the initial commit introducing the package.
 
-`nixpkgs-review` caught smth here. This should be:
-
-```nix
-  passthru.tests.mlxTest = (callPackage ./tests.nix {
-    mlx = finalAttrs.finalPackage;
-    metalSupport = true;
-    src = finalAttrs.passthru.srcs.testSource;
-  }).mlxTest;
-```
-
-(same in `default.nix`).
+Once `passthru.tests` is fixed, I'll merge. Sorry for not spotting it right away.
