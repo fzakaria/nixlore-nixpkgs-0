@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmail-desktop: 1.7.{0,1} -> 1.8.0
-Date: Fri, 25 Sep 2026 04:46:11 +0000
-Message-ID: <566610.r5313480455@nixpkgs.nixlore.dev>
-In-Reply-To: <566610@nixpkgs.nixlore.dev>
-References: <566610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] libfaketime: fix build on darwin
+Date: Fri, 25 Sep 2026 04:51:19 +0000
+Message-ID: <566671.merged.1790311879@nixpkgs.nixlore.dev>
+In-Reply-To: <566671@nixpkgs.nixlore.dev>
+References: <566671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566610#pullrequestreview-5313480455
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566671
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Merged into staging-next as 77e8b0fc4ddbfcc760f6dd2090995fa4ba95987e.
