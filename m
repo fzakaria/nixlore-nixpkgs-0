@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multica-cli: 0.4.43 -> 0.5.3
-Date: Fri, 25 Sep 2026 18:48:34 +0000
-Message-ID: <566747.c5837802617@nixpkgs.nixlore.dev>
-In-Reply-To: <566747@nixpkgs.nixlore.dev>
-References: <566747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bouncy-ball-3d: init at 1.0
+Date: Fri, 25 Sep 2026 18:48:41 +0000
+Message-ID: <566806.rc4107641613@nixpkgs.nixlore.dev>
+In-Reply-To: <566806.rc4107640269@nixpkgs.nixlore.dev>
+References: <566806@nixpkgs.nixlore.dev> <566806.rc4107640269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566747#issuecomment-5837802617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566806#discussion_r4107641613
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AkosSeres wants to merge this PR.
+> diff --git a/pkgs/by-name/bo/bouncy-ball-3d/package.nix b/pkgs/by-name/bo/bouncy-ball-3d/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pname = "bouncy-ball-3d";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "invent.kde.org";
+> +    owner = "hein";
+> +    repo = "bouncy-ball-3d";
+> +    rev = "v${finalAttrs.version}";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://invent.kde.org/hein/bouncy-ball-3d/-/tags/v1.0
