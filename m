@@ -1,17 +1,15 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
-Date: Fri, 25 Sep 2026 05:17:05 +0000
-Message-ID: <565702.c5827209402@nixpkgs.nixlore.dev>
-In-Reply-To: <565702@nixpkgs.nixlore.dev>
-References: <565702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
+Date: Fri, 25 Sep 2026 06:05:13 +0000
+Message-ID: <565961.c5827668443@nixpkgs.nixlore.dev>
+In-Reply-To: <565961@nixpkgs.nixlore.dev>
+References: <565961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#issuecomment-5827209402
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961#issuecomment-5827668443
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @reckenrode for this amazing work! 
-
-Any chance for 6.4.0 with android/musl/wasm sdk's?
+rebased against master. usage commit dropped.
