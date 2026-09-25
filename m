@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "briancarbone" <briancarbone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jellyfin: miscellaneous security fixes from 12.0
-Date: Fri, 25 Sep 2026 13:59:48 +0000
-Message-ID: <562686.c5833656509@nixpkgs.nixlore.dev>
-In-Reply-To: <562686@nixpkgs.nixlore.dev>
-References: <562686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging, winePackages.unstable: 11.16 -> 11.18
+Date: Fri, 25 Sep 2026 14:50:09 +0000
+Message-ID: <562801.c5834395749@nixpkgs.nixlore.dev>
+In-Reply-To: <562801@nixpkgs.nixlore.dev>
+References: <562801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562686#issuecomment-5833656509
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562801#issuecomment-5834395749
+X-GitHub-Login: briancarbone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport for the two remaining issues here: https://github.com/NixOS/nixpkgs/pull/566858
+Wine is unmaintained?
