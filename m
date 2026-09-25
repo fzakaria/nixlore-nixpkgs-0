@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/firefly-iii{,-data-importer}: don't run as nginx group
-Date: Fri, 25 Sep 2026 14:20:41 +0000
-Message-ID: <514719.merged.1790346041@nixpkgs.nixlore.dev>
-In-Reply-To: <514719@nixpkgs.nixlore.dev>
-References: <514719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyroaring: 1.0.4 -> 1.1.0
+Date: Fri, 25 Sep 2026 21:51:09 +0000
+Message-ID: <514658.c5840163365@nixpkgs.nixlore.dev>
+In-Reply-To: <514658@nixpkgs.nixlore.dev>
+References: <514658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514719
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514658#issuecomment-5840163365
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b1475a50ac40104c4eb7a2807835cddb780d37c.
+Whilst @r-ryantm's `nixpkgs-review` invocation reported a package failure, this isn't reproducible on the same branch rebased against upstream `master`.
+
+Therefore, I'm gonna go ahead and approve this for merge.
