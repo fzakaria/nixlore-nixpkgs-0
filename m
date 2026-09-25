@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifpal: 1.4.10 -> 1.6.1
-Date: Fri, 25 Sep 2026 07:38:46 +0000
-Message-ID: <566748.patch.2b1bcbf5ca52@nixpkgs.nixlore.dev>
-In-Reply-To: <566748@nixpkgs.nixlore.dev>
-References: <566748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayshadow: init at 1.0.1
+Date: Fri, 25 Sep 2026 07:45:19 +0000
+Message-ID: <566733.c5828821845@nixpkgs.nixlore.dev>
+In-Reply-To: <566733@nixpkgs.nixlore.dev>
+References: <566733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566748/commits/2b1bcbf5ca52e9fca0341463c6b4181361962d18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566733#issuecomment-5828821845
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/verifpal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/verifpal/package.nix b/pkgs/by-name/ve/verifpal/package.nix
-index 7b38cde0f324..acf89203a192 100644
---- a/pkgs/by-name/ve/verifpal/package.nix
-+++ b/pkgs/by-name/ve/verifpal/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "verifpal";
--  version = "1.4.10";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "symbolicsoft";
-     repo = "verifpal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Cg8qaOGAGRYPacbv4WswcEkQrNRSh5xtO5y6gsUW3x8=";
-+    hash = "sha256-7OeGuZV8M/0/Hjn3gD+iEqsPmSNAgUK/Usf4eEXoNJ4=";
-   };
- 
--  cargoHash = "sha256-c5cnkZD5XPpYab0JOF8L5h7U5GbvHBzLXH1jq4b5Y1w=";
-+  cargoHash = "sha256-7uMs6DSZVUFZh1UBzAtyqJhQjuUVen0O9Mx8vmbMedY=";
- 
-   meta = {
-     homepage = "https://verifpal.com/";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566733`
+Commit: [`f5b03af0fb67e07c022351b8ebaebc9199b0d8c6`](https://github.com/NixOS/nixpkgs/commit/f5b03af0fb67e07c022351b8ebaebc9199b0d8c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f5b03af0fb67e07c022351b8ebaebc9199b0d8c6..pull/566733/head))
+Merge: [`24bf1558616bcd7395e87cf54f009ac4fe84db74`](https://github.com/NixOS/nixpkgs/commit/24bf1558616bcd7395e87cf54f009ac4fe84db74)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/36109083623/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wayshadow
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wayshadow
