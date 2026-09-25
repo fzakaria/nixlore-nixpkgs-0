@@ -1,29 +1,29 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add Gramps Web packages
-Date: Fri, 25 Sep 2026 10:08:21 +0000
-Message-ID: <566475.rc4103471024@nixpkgs.nixlore.dev>
-In-Reply-To: <566475.patch.db1544a0646f@nixpkgs.nixlore.dev>
-References: <566475@nixpkgs.nixlore.dev> <566475.patch.db1544a0646f@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 10:09:02 +0000
+Message-ID: <566475.rc4103477422@nixpkgs.nixlore.dev>
+In-Reply-To: <566475.patch.ede07026d199@nixpkgs.nixlore.dev>
+References: <566475@nixpkgs.nixlore.dev> <566475.patch.ede07026d199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4103471024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4103477422
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gramps-object-query-language/default.nix b/pkgs/development/python-modules/gramps-object-query-language/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/python-modules/gramps-ql/default.nix b/pkgs/development/python-modules/gramps-ql/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
 > +  ];
 > +
-> +  pythonImportsCheck = [ "gramps_object_query_language" ];
+> +  pythonImportsCheck = [ "gramps_ql" ];
 > +
 > +  meta = {
-> +    description = "Gramps query language and compiler to SQL for gramps-web-api";
-> +    homepage = "https://github.com/dsblank/gramps-object-query-language";
-> +    changelog = "https://github.com/dsblank/gramps-object-query-language/releases/tag/${finalAttrs.version}";
+> +    description = "GQL - the Gramps Query Language";
+> +    homepage = "https://github.com/DavidMStraub/gramps-ql";
+> +    changelog = "https://github.com/DavidMStraub/gramps-ql/releases/tag/v${finalAttrs.version}";
 
 ```suggestion
-    changelog = "https://github.com/dsblank/gramps-object-query-language/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/DavidMStraub/gramps-ql/releases/tag/${finalAttrs.src.tag}";
 ```
