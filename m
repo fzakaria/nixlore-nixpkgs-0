@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pihole-ftl: 6.7 -> 6.7.1
-Date: Fri, 25 Sep 2026 14:51:04 +0000
-Message-ID: <565914.c5834413337@nixpkgs.nixlore.dev>
-In-Reply-To: <565914@nixpkgs.nixlore.dev>
-References: <565914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: 11.4.3 -> 11.7.1
+Date: Fri, 25 Sep 2026 14:52:30 +0000
+Message-ID: <565925.merged.1790347950@nixpkgs.nixlore.dev>
+In-Reply-To: <565925@nixpkgs.nixlore.dev>
+References: <565925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565914#issuecomment-5834413337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565925
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566879
+Merged into staging-next as add458b2a4b92d5e483a9082babb30d74e9b295d.
