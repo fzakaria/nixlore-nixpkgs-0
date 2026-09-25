@@ -1,21 +1,24 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 12:26:43 +0000
-Message-ID: <566754.rc4104461138@nixpkgs.nixlore.dev>
-In-Reply-To: <566754.rc4103707545@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev> <566754.rc4103707545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/systemd/network: use upstream default for privacy extensions
+Date: Fri, 25 Sep 2026 12:29:49 +0000
+Message-ID: <566834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4104461138
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix b/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix
-> @@ -0,0 +1,54 @@
-> +{
-> +  lib,
-> +  stdenv,
+Bot-based backport to `release-26.05`, triggered by a label in #566312.
 
-This is needed because node-gyp builds stuff (sqlite mainly)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566834
+base-commit: 471aaa4dc66354b29de0c99f8c7b5eff6db3bd39
