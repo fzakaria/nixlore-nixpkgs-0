@@ -1,61 +1,67 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos/tests/podman: add docker compat test
-Date: Fri, 25 Sep 2026 16:09:53 +0000
-Message-ID: <566901.patch.124acf345a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] containers-shortnames: init at 2025.03.19
+Date: Fri, 25 Sep 2026 16:09:54 +0000
+Message-ID: <566901.patch.464de51c34bb@nixpkgs.nixlore.dev>
 In-Reply-To: <566901@nixpkgs.nixlore.dev>
 References: <566901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566901/commits/124acf345a2c625a78aa0a30d429a2e2ebe6952a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566901/commits/464de51c34bbe6fe6b72d7d65a1fac8cac7e4689
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/podman/default.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .../co/containers-shortnames/package.nix      | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/co/containers-shortnames/package.nix
 
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 64ca81833af9..7862851a65ef 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -74,6 +74,14 @@ import ../make-test-python.nix (
-             isNormalUser = true;
-           };
-         };
-+      docker_compat =
-+        { pkgs, ... }:
-+        {
-+          virtualisation.podman = {
-+            enable = true;
-+            dockerCompat = true;
-+          };
-+        };
-     };
- 
-     testScript = ''
-@@ -90,6 +98,7 @@ import ../make-test-python.nix (
-       rootless.wait_for_unit("sockets.target")
-       dns.wait_for_unit("sockets.target")
-       docker.wait_for_unit("sockets.target")
-+      docker_compat.wait_for_unit("sockets.target")
-       start_all()
- 
-       with subtest("Run container as root with runc"):
-@@ -251,6 +260,15 @@ import ../make-test-python.nix (
-           rootless.wait_until_succeeds(su_cmd("podman ps | grep quadlet"), timeout=20)
-           rootless.systemctl("stop quadlet", "alice")
- 
-+      with subtest("Docker compat works"):
-+          docker_compat.succeed("tar cv --files-from /dev/null | docker import - scratchimg")
-+          docker_compat.succeed(
-+            "docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin localhost/scratchimg /bin/sleep 10"
-+          )
-+          docker_compat.succeed("docker ps | grep sleeping")
-+          docker_compat.succeed("podman ps | grep sleeping")
-+          docker_compat.succeed("docker stop sleeping")
-+          docker_compat.succeed("docker rm sleeping")
-       # TODO: add docker-compose test
- 
-     '';
+diff --git a/pkgs/by-name/co/containers-shortnames/package.nix b/pkgs/by-name/co/containers-shortnames/package.nix
+new file mode 100644
+index 000000000000..fb878af94fc5
+--- /dev/null
++++ b/pkgs/by-name/co/containers-shortnames/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "containers-shortnames";
++  version = "2025.03.19";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "containers";
++    repo = "shortnames";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Rq1mMZFo8Eyqxcp+SBa/zrE7OZfbjblfAGPBumjuikk=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 shortnames.conf $out/share/containers/registries.conf.d/000-shortnames.conf
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    shortnames = "${finalAttrs.finalPackage}/share/containers/registries.conf.d/000-shortnames.conf";
++  };
++
++  meta = {
++    description = "Registry alias names for shortnames to fully specified container image names";
++    homepage = "https://github.com/containers/shortnames";
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.podman ];
++    maintainers = [ lib.maintainers.marie ];
++  };
++})
