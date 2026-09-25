@@ -1,27 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bouncy-ball-3d: init at 1.0
-Date: Fri, 25 Sep 2026 18:48:41 +0000
-Message-ID: <566806.rc4107641613@nixpkgs.nixlore.dev>
-In-Reply-To: <566806.rc4107640269@nixpkgs.nixlore.dev>
-References: <566806@nixpkgs.nixlore.dev> <566806.rc4107640269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] redis: 8.8.2 -> 8.8.3
+Date: Fri, 25 Sep 2026 18:50:38 +0000
+Message-ID: <566916.merged.1790362238@nixpkgs.nixlore.dev>
+In-Reply-To: <566916@nixpkgs.nixlore.dev>
+References: <566916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566806#discussion_r4107641613
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566916
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bouncy-ball-3d/package.nix b/pkgs/by-name/bo/bouncy-ball-3d/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pname = "bouncy-ball-3d";
-> +  version = "1.0";
-> +
-> +  src = fetchFromGitLab {
-> +    domain = "invent.kde.org";
-> +    owner = "hein";
-> +    repo = "bouncy-ball-3d";
-> +    rev = "v${finalAttrs.version}";
-
-https://invent.kde.org/hein/bouncy-ball-3d/-/tags/v1.0
+Merged into release-26.05 as a8df74140288e046f95b1d201c46889c5b063fe4.
