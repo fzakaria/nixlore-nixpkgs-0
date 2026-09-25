@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] isso: fix homepage
+Subject: [PATCH 03/20] jshon: fix homepage
 Date: Fri, 25 Sep 2026 22:33:57 +0000
-Message-ID: <566990.patch.a745123455a7@nixpkgs.nixlore.dev>
-In-Reply-To: <566990@nixpkgs.nixlore.dev>
-References: <566990@nixpkgs.nixlore.dev>
+Message-ID: <566991.patch.46be02bcd7b0@nixpkgs.nixlore.dev>
+In-Reply-To: <566991@nixpkgs.nixlore.dev>
+References: <566991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990/commits/a745123455a7d8ca71e3b792aded414450ccf6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566991/commits/46be02bcd7b08b03b69a13ed8249ab60e8902374
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isso/package.nix | 2 +-
+ pkgs/by-name/js/jshon/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/is/isso/package.nix b/pkgs/by-name/is/isso/package.nix
-index 0ffaead83077..71b4ab9a4d09 100644
---- a/pkgs/by-name/is/isso/package.nix
-+++ b/pkgs/by-name/is/isso/package.nix
-@@ -73,7 +73,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/js/jshon/package.nix b/pkgs/by-name/js/jshon/package.nix
+index b2bfd1290487..f45b5b9660f6 100644
+--- a/pkgs/by-name/js/jshon/package.nix
++++ b/pkgs/by-name/js/jshon/package.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation {
+   '';
+ 
    meta = {
-     description = "Commenting server similar to Disqus";
-     mainProgram = "isso";
--    homepage = "https://posativ.org/isso/";
-+    homepage = "https://isso-comments.de";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fgaz ];
-   };
+-    homepage = "http://kmkeen.com/jshon";
++    homepage = "https://github.com/keenerd/jshon";
+     description = "JSON parser designed for maximum convenience within the shell";
+     mainProgram = "jshon";
+     license = lib.licenses.free;
