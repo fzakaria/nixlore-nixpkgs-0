@@ -1,50 +1,311 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] immich: enable __structuredAttrs and strictDeps
-Date: Fri, 25 Sep 2026 12:23:25 +0000
-Message-ID: <566831.patch.8a57f7e3e988@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] [26.05] immich_3: init at 3.2.4
+Date: Fri, 25 Sep 2026 12:23:26 +0000
+Message-ID: <566831.patch.c51202dcc5b7@nixpkgs.nixlore.dev>
 In-Reply-To: <566831@nixpkgs.nixlore.dev>
 References: <566831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566831/commits/8a57f7e3e9884944689aa03d2ce05bf850134cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566831/commits/c51202dcc5b76e35718a721fd851978f1800bd4a
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 885c7ab6581f0c3f31c7d8d42f901acf3c70ae20)
+Not-cherry-picked-because: we are keeping the v2 package in stable
 ---
- pkgs/by-name/im/immich/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../im/immich-machine-learning/package.nix    |   1 +
+ pkgs/by-name/im/immich_3/package.nix          | 272 ++++++++++++++++++
+ 2 files changed, 273 insertions(+)
+ create mode 100644 pkgs/by-name/im/immich_3/package.nix
 
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index a00894cd16af..85774449d8e4 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -33,6 +33,7 @@
-   pango,
-   perl,
-   pixman,
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index dc1986098909..8830a891d520 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -21,6 +21,7 @@ python.pkgs.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "huggingface-hub"
+     "numpy"
++    "onnx"
+     "pillow"
+     "pydantic-settings"
+   ];
+diff --git a/pkgs/by-name/im/immich_3/package.nix b/pkgs/by-name/im/immich_3/package.nix
+new file mode 100644
+index 000000000000..e32fa6b4685a
+--- /dev/null
++++ b/pkgs/by-name/im/immich_3/package.nix
+@@ -0,0 +1,272 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  pnpm_11,
++  python3,
++  nodejs,
++  node-gyp,
++  runCommand,
++  nixosTests,
++  immich-machine-learning,
++  # build-time deps
++  pkg-config,
++  makeWrapper,
++  binaryen,
++  curl,
++  cacert,
++  extism-js,
++  unzip,
++  # runtime deps
++  cairo,
++  exiftool,
++  giflib,
++  jellyfin-ffmpeg, # Immich depends on the jellyfin customizations, see https://github.com/NixOS/nixpkgs/issues/351943
++  imagemagick,
++  libjpeg,
++  libpng,
++  libraw,
++  libheif,
++  librsvg,
++  pango,
++  perl,
++  pixman,
 +  runtimeShellPackage,
-   vips_8_17, # thumbnail generation fails with vips 8.18
-   buildPackages,
- }:
-@@ -117,6 +118,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
-   version = "2.7.5";
- 
++  vips,
++  buildPackages,
++}:
++let
++  pnpm = pnpm_11;
++
++  esbuild' = buildPackages.esbuild.override {
++    buildGoModule =
++      args:
++      buildPackages.buildGoModule (
++        args
++        // rec {
++          version = "0.28.2";
++          src = fetchFromGitHub {
++            owner = "evanw";
++            repo = "esbuild";
++            tag = "v${version}";
++            hash = "sha256-I1u+9U5Oj/KzxSjCxwyitwSuDKimatkbC3R2OtaUsfM=";
++          };
++          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++        }
++      );
++  };
++
++  buildLock = {
++    sources =
++      map
++        (p: {
++          name = p.pname;
++          inherit (p) version;
++          inherit (p.src) rev;
++        })
++        [
++          imagemagick
++          libheif
++          libraw
++        ];
++
++    packages = [ ];
++  };
++
++  # The geodata website is not versioned, so we use the internet archive
++  geodata =
++    let
++      timestamp = "20260911002105";
++      date =
++        "${lib.substring 0 4 timestamp}-${lib.substring 4 2 timestamp}-${lib.substring 6 2 timestamp}T"
++        + "${lib.substring 8 2 timestamp}:${lib.substring 10 2 timestamp}:${lib.substring 12 2 timestamp}Z";
++    in
++    runCommand "immich-geodata"
++      {
++        outputHash = "sha256-zxMbIEFF5MA2qkAbXs4sD4EQFWfCYt8t3AaC0m0LtEY=";
++        outputHashMode = "recursive";
++        nativeBuildInputs = [
++          cacert
++          curl
++          unzip
++        ];
++
++        meta.license = lib.licenses.cc-by-40;
++      }
++      ''
++        mkdir $out
++        url="https://web.archive.org/web/${timestamp}/http://download.geonames.org/export/dump"
++        curl -Lo ./cities500.zip "$url/cities500.zip"
++        curl -Lo $out/admin1CodesASCII.txt "$url/admin1CodesASCII.txt"
++        curl -Lo $out/admin2Codes.txt "$url/admin2Codes.txt"
++        curl -Lo $out/ne_10m_admin_0_countries.geojson \
++          https://github.com/nvkelso/natural-earth-vector/raw/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
++
++        unzip ./cities500.zip -d $out/
++        echo "${date}" > $out/geodata-date.txt
++      '';
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "immich";
++  version = "3.2.4";
++
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "immich";
-@@ -161,6 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     # Required for sharp
-     vips'
++  src = fetchFromGitHub {
++    owner = "immich-app";
++    repo = "immich";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/wWep6A/ryocuGMOElcD1lOEwT6tJDdwa5HAcCZUXSs=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-N6eaRcJxik1wzGE1H/LnKR1JUcSc8iswPFkIGymOKVA=";
++  };
++
++  postPatch = ''
++    substituteInPlace server/src/services/database-backup.service.ts \
++      --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
++  '';
++
++  nativeBuildInputs = [
++    binaryen
++    extism-js
++    nodejs
++    pkg-config
++    pnpmConfigHook
++    pnpm
++    python3
++    makeWrapper
++    node-gyp # for building node_modules/sharp from source
++  ];
++
++  buildInputs = [
++    jellyfin-ffmpeg
++    imagemagick
++    libraw
++    libheif
++    # https://github.com/Automattic/node-canvas/blob/master/Readme.md#compiling
++    cairo
++    giflib
++    libjpeg
++    libpng
++    librsvg
++    pango
++    pixman
++    # Required for sharp
++    vips
 +    # Required for some packages in node_modules
 +    runtimeShellPackage
-   ];
- 
-   env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
++  ];
++
++  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
++  env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
++  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
++  env.npm_config_nodedir = nodejs;
++
++  buildPhase = ''
++    runHook preBuild
++
++    # If exiftool-vendored.pl isn't found, exiftool is searched for on the PATH
++    rm node_modules/.pnpm/node_modules/exiftool-vendored.pl
++
++    pnpm --filter immich... --filter immich-web... --filter @immich/plugin-core... build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    local -r packageOut="$out/lib/node_modules/immich"
++
++    # install node_modules and built files in $out
++    # upstream uses pnpm deploy to build their docker images
++    pnpm --filter immich deploy --prod --no-optional "$packageOut"
++
++    # build sharp from source
++    pnpm --dir "$packageOut/node_modules/sharp" exec npm run build
++
++    # remove build artifacts that bloat the closure
++    find "$packageOut/node_modules" \( \
++      -name config.gypi \
++      -o -name .deps \
++      -o -name '*Makefile' \
++      -o -name '*.target.mk' \
++    \) -exec rm -r {} +
++
++    mkdir -p "$packageOut/build/plugins/immich-plugin-core"
++    cp -r packages/plugin-core/{dist,manifest.json} "$packageOut/build/plugins/immich-plugin-core/"
++    cp -r web/build "$packageOut/build/www"
++    ln -s '${geodata}' "$packageOut/build/geodata"
++
++    echo '${builtins.toJSON buildLock}' > "$packageOut/build/build-lock.json"
++
++    makeWrapper '${lib.getExe nodejs}' "$out/bin/immich-admin" \
++      --add-flags "$packageOut/dist/main" \
++      --add-flags immich-admin
++    makeWrapper '${lib.getExe nodejs}' "$out/bin/server" \
++      --add-flags "$packageOut/dist/main" \
++      --chdir "$packageOut" \
++      --set IMMICH_BUILD_DATA "$packageOut/build" \
++      --set NODE_ENV production \
++      --suffix PATH : '${
++        lib.makeBinPath [
++          exiftool
++          jellyfin-ffmpeg
++          perl # exiftool-vendored checks for Perl even if exiftool comes from $PATH
++        ]
++      }'
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    tests = {
++      immich = nixosTests.immich.extendNixOS {
++        module = {
++          services.immich.package = finalAttrs.finalPackage;
++        };
++      };
++      immich-vectorchord-reindex = nixosTests.immich-vectorchord-reindex.extendNixOS {
++        module = {
++          services.immich.package = finalAttrs.finalPackage;
++        };
++      };
++    };
++
++    machine-learning = immich-machine-learning.override {
++      immich = finalAttrs.finalPackage;
++    };
++
++    inherit
++      geodata
++      pnpm
++      ;
++  };
++
++  meta = {
++    changelog = "https://github.com/immich-app/immich/releases/tag/${finalAttrs.src.tag}";
++    description = "Self-hosted photo and video backup solution";
++    homepage = "https://immich.app/";
++    license = with lib.licenses; [
++      agpl3Only
++      cc-by-40 # geonames
++    ];
++    maintainers = with lib.maintainers; [
++      diogotcorreia
++      dotlambda
++      jvanbruegge
++      Scrumplex
++      titaniumtown
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
++    mainProgram = "server";
++  };
++})
