@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umbriel: 0-unstable-2026-09-13 -> 0-unstable-2026-09-25
-Date: Fri, 25 Sep 2026 08:42:19 +0000
-Message-ID: <566764.patch.d6eb78b15919@nixpkgs.nixlore.dev>
-In-Reply-To: <566764@nixpkgs.nixlore.dev>
-References: <566764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 08:43:14 +0000
+Message-ID: <566754.rc4102784921@nixpkgs.nixlore.dev>
+In-Reply-To: <566754.r5315464686@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev> <566754.r5315464686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566764/commits/d6eb78b15919b91fee3caa18446bcda0fb01f187
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102784921
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umbriel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/grist-core.nix b/nixos/modules/services/web-apps/grist-core.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +    warnings =
+> +      optional (cfg.environment.GRIST_BOOT_KEY != null)
+> +        "GRIST_BOOT_KEY is world-readable in the Nix Store, you should remove it when your instance is configured or set it in the environment file as a secret.";
+> +
+> +    services.grist = {
+> +      package = lib.mkDefault pkgs.grist-core.override { enterpriseEdition = cfg.enableEnterprise; };
+> +      environment = {
+> +        REDIS_URL = lib.mkIf cfg.enableRedis "redis://localhost:${builtins.toString config.services.redis.servers.grist.port}";
 
-diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
-index ff357a012b71..8070fade2d7b 100644
---- a/pkgs/by-name/um/umbriel/package.nix
-+++ b/pkgs/by-name/um/umbriel/package.nix
-@@ -30,7 +30,7 @@
- }:
- stdenv.mkDerivation {
-   pname = "umbriel";
--  version = "0-unstable-2026-09-13";
-+  version = "0-unstable-2026-09-25";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -39,8 +39,8 @@ stdenv.mkDerivation {
-     owner = "noctalia-dev";
-     repo = "umbriel";
-     # No tagged releases yet
--    rev = "11c0c99b85c5aa579224cf0d2302f4f7356ac5c4";
--    hash = "sha256-Ot18ZKFwRSPzyXhSkDhLOI8nAXfeoFPuB04Jk5DkzV4=";
-+    rev = "834607334f9bb13a22b1e2a53bf47cfbfa5be7dd";
-+    hash = "sha256-2xnCu7VEW4OywjVW9dwYLQg0Gl4aDNKKrJnX8eGH/rY=";
-   };
- 
-   nativeBuildInputs = [
+You can remove `lib.` in `lib.mkIf` (already inherited)
