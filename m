@@ -1,69 +1,49 @@
-From: "Marvin Preuss" <marvin@xsteadfastx.org>
+From: "hey2022" <hey2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-slack: 26.07 -> 26.09.1
-Date: Fri, 25 Sep 2026 07:20:11 +0000
-Message-ID: <566738.patch.0cd79d4a1e24@nixpkgs.nixlore.dev>
-In-Reply-To: <566738@nixpkgs.nixlore.dev>
-References: <566738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isolate: 2.5 -> 2.7
+Date: Fri, 25 Sep 2026 07:20:19 +0000
+Message-ID: <566739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566738/commits/0cd79d4a1e2488c38fa8187961605e2bbe147fe1
-X-GitHub-Login: xsteadfastx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566739
+X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The message mention tests panic on a nil user login in the test context.
-They've been broken upstream since 26.08 — CI runs staticcheck, not go
-test.
+## Things done
 
-Fix the changelog URL while here: tags are v0.XXXX.Y, so v26.09.1 never
-resolved.
+Update isolate from 2.5 -> 2.7. It seems like this packages hasn't been updated in a while, i'm willing to maintain it.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ma/mautrix-slack/package.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index 4a678bc4e146..4937865be384 100644
---- a/pkgs/by-name/ma/mautrix-slack/package.nix
-+++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -14,21 +14,27 @@
- }:
- buildGoModule rec {
-   pname = "mautrix-slack";
--  version = "26.07";
--  tag = "v0.2607.0";
-+  version = "26.09.1";
-+  tag = "v0.2609.1";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "slack";
-     inherit tag;
--    hash = "sha256-ccUw9yspgZp4EUkv5WDBt4mAE1bez7iuPQ1CofjxjDw=";
-+    hash = "sha256-zaAuRPgrTTdT/nEGN3ULsBqpFPE7iJKFYOB20mXqXUs=";
-   };
- 
--  vendorHash = "sha256-Q0KQ+azkJq5+qJiY4cgTObpJZa7uWOBZ3BNZnJOQ4TE=";
-+  vendorHash = "sha256-HgS1dLhMui1Eq4K0KIMajq3cVrNj0Pq4ss6cSRE9V7E=";
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
-+  # These tests call slackBlocksToMatrix with a context that has no user login,
-+  # but GetMentionedMessageURL unconditionally type-asserts it from the context.
-+  # Upstream's CI never runs `go test`, so the test remains broken.
-+  # https://github.com/mautrix/slack/blob/v0.2609.1/pkg/msgconv/blocks_test.go#L98
-+  checkFlags = [ "-skip=TestSlackBlocksToMatrixMessageMention" ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-@@ -44,7 +50,7 @@ buildGoModule rec {
-   meta = {
-     description = "Matrix-Slack puppeting bridge";
-     homepage = "https://github.com/mautrix/slack";
--    changelog = "https://github.com/mautrix/slack/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/mautrix/slack/blob/${src.rev}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ BonusPlay ];
-     mainProgram = "mautrix-slack";
+GitHub: https://github.com/NixOS/nixpkgs/pull/566739
+base-commit: 76f66a75c27e2db836e7d20d245c680e0293f2b1
