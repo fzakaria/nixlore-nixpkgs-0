@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
-Date: Fri, 25 Sep 2026 20:31:50 +0000
-Message-ID: <566927.c5839160121@nixpkgs.nixlore.dev>
-In-Reply-To: <566927@nixpkgs.nixlore.dev>
-References: <566927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _9router: 0.5.75 -> 0.5.86
+Date: Fri, 25 Sep 2026 20:32:44 +0000
+Message-ID: <566886.c5839172645@nixpkgs.nixlore.dev>
+In-Reply-To: <566886@nixpkgs.nixlore.dev>
+References: <566886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#issuecomment-5839160121
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566886#issuecomment-5839172645
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@imcvampire wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: imcvampire is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 566927`
-Commit: [`c8df32f031a55f515c35e276aa5156865b4cfad8`](https://github.com/NixOS/nixpkgs/commit/c8df32f031a55f515c35e276aa5156865b4cfad8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8df32f031a55f515c35e276aa5156865b4cfad8..pull/566927/head))
-Merge: [`2278bfbd2806f958a2bb06e101a55af378f7a5eb`](https://github.com/NixOS/nixpkgs/commit/2278bfbd2806f958a2bb06e101a55af378f7a5eb)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36181409609/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- spotifast
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
