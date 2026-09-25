@@ -1,65 +1,162 @@
-From: "devfbe" <devfbe@users.noreply.github.com>
+From: "Felix Becker" <felix+git@becker.koeln>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/paperless: run paperless-manage through systemd-run
-Date: Fri, 25 Sep 2026 13:07:03 +0000
-Message-ID: <566842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/paperless: run paperless-manage through systemd-run
+Date: Fri, 25 Sep 2026 13:07:04 +0000
+Message-ID: <566842.patch.a769b8c47358@nixpkgs.nixlore.dev>
+In-Reply-To: <566842@nixpkgs.nixlore.dev>
+References: <566842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566842/commits/a769b8c47358890c43a74e937ee5c220195bf2d3
 X-GitHub-Login: devfbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.paperless.environmentFile` is documented as a systemd `EnvironmentFile`, and the services load it as one. The `paperless-manage` wrapper, however, `source`s the same file with bash. The two parsers disagree on quoting: systemd takes an unquoted value verbatim, bash strips its quotes. A valid systemd env file such as
-```
-PAPERLESS_SOCIALACCOUNT_PROVIDERS={"openid_connect": {"APPS": [...]}}
-```
-therefore works for the services, but `paperless-manage` fails in `paperless/settings` with `json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes`, so every management command (reindex, createsuperuser, shell, ...) is unusable on such a setup.
+services.paperless.environmentFile is a systemd EnvironmentFile and the
+services load it as one, but the paperless-manage wrapper sourced it
+with bash. The parsers disagree on quoting: an unquoted JSON value like
+PAPERLESS_SOCIALACCOUNT_PROVIDERS={"openid_connect": ...} is valid for
+systemd, while bash strips its quotes (or, with whitespace, does not
+export it at all), so management commands failed with a JSONDecodeError
+or silently ran with a different configuration than the services.
 
-This PR makes the wrapper use systemd's parser instead of re-implementing it in bash. It runs `manage.py` through `systemd-run --wait --pipe --pty` as `cfg.user` with the same `EnvironmentFile=` list as the services and the same static environment (`systemd.globalEnvironment // env`, the merge used for NixOS services). The same pattern is already used by other modules (lasuite-docs, lasuite-drive, atticd, gotosocial, linkding, dawarich).
+Run manage.py through systemd-run with the same EnvironmentFile= list
+and static environment as the services instead, like other modules do.
+The exporter runs as the paperless user and cannot start transient
+units, so it now gets its environment from systemd directly and calls
+paperless without the wrapper.
 
-`paperless-exporter` runs as `cfg.user`, which cannot start transient units. It no longer goes through the wrapper. Instead it gets `EnvironmentFile=` and `environment` from systemd like the other services, depends on `paperless-secret-key.service`, and calls the paperless binary directly.
+Extend the NixOS test with an unquoted JSON value in environmentFile
+that paperless-manage has to see.
 
-Behaviour changes:
-- `paperless-manage` needs root (or polkit), because it starts a transient unit. If `environmentFile` is readable by root only, this is no change, since the old wrapper had to read it before switching users. The paperless user can no longer call the wrapper directly.
-- The caller's environment is no longer forwarded (previously `sudo -E`).
-- Stdin/stdout piping (`paperless-manage shell < script.py`), interactive use (pty) and exit codes work as before.
-
-The NixOS test now sets an `environmentFile` with an unquoted JSON value and checks that `paperless-manage` sees it. That subtest fails against the current module and passes with this change.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.paperless`
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`: the new wrapper on a production paperless-ngx 3.1.3 instance (check, shell via pipe and pty, exit codes, env parity with the services)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-This change was developed with the help of Claude Code (Claude Opus 5.5). I reviewed the diff and tested it as described above.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566842
-base-commit: cb8acbd37adcf44e9051761bf3fca8c9092837d9
+ nixos/modules/services/misc/paperless.nix | 52 ++++++++++++++---------
+ nixos/tests/paperless.nix                 | 18 +++++++-
+ 2 files changed, 49 insertions(+), 21 deletions(-)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index db2406603c39..566714ef435d 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -57,25 +57,33 @@ let
+       toString s
+   ) cfg.settings);
+ 
++  # Run manage.py through systemd, so that `environmentFile` is parsed by
++  # systemd's EnvironmentFile= parser, exactly as for the services. Sourcing it
++  # from bash instead diverges on quoting, e.g. unquoted JSON values such as
++  # PAPERLESS_SOCIALACCOUNT_PROVIDERS={"openid_connect": ...} lose their quotes.
+   manage = pkgs.writeShellScriptBin "paperless-manage" ''
+-    set -o allexport # Export the following env vars
+-    ${lib.toShellVars env}
+-    ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+-    if [[ -z "''${PAPERLESS_SECRET_KEY:-}" && -e '${secretKeyFile}' ]]; then
+-      source '${secretKeyFile}'
+-    fi
+-
+-    cd '${cfg.dataDir}'
+-    sudo=exec
+-    if [[ "$USER" != ${cfg.user} ]]; then
++    exec ${lib.getExe' config.systemd.package "systemd-run"} \
++      --quiet --collect --wait --pipe --pty \
++      --service-type=exec \
++      --slice=system-paperless.slice \
++      --working-directory=${lib.escapeShellArg cfg.dataDir} \
++      -p User=${lib.escapeShellArg cfg.user} \
++      -p EnvironmentFile=-${lib.escapeShellArg secretKeyFile} \
+       ${
+-        if config.security.sudo.enable then
+-          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
+-        else
+-          ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
+-      }
+-    fi
+-    $sudo ${lib.getExe cfg.package} "$@"
++        lib.optionalString (
++          cfg.environmentFile != null
++        ) "-p EnvironmentFile=${lib.escapeShellArg cfg.environmentFile}"
++      } \
++      ${
++        # Same merge as for NixOS services (systemd-lib: globalEnvironment // environment),
++        # so the CLI also gets e.g. LOCALE_ARCHIVE and TZDIR.
++        lib.concatStringsSep " " (
++          lib.mapAttrsToList (name: value: "-E ${lib.escapeShellArg "${name}=${value}"}") (
++            lib.filterAttrs (_: v: v != null) (config.systemd.globalEnvironment // env)
++          )
++        )
++      } \
++      ${lib.getExe cfg.package} "$@"
+   '';
+ 
+   defaultServiceConfig = {
+@@ -724,7 +732,14 @@ in
+           serviceConfig = {
+             User = cfg.user;
+             WorkingDirectory = cfg.dataDir;
++            # Like the other services, and unlike paperless-manage (which needs
++            # root to start a transient unit), the exporter gets its
++            # environment from systemd directly.
++            EnvironmentFile = defaultServiceConfig.EnvironmentFile;
+           };
++          environment = env;
++          requires = [ "paperless-secret-key.service" ];
++          after = [ "paperless-secret-key.service" ];
+           unitConfig =
+             let
+               services = [
+@@ -743,9 +758,8 @@ in
+               OnSuccess = services;
+             };
+           enableStrictShellChecks = true;
+-          path = [ manage ];
+           script = ''
+-            paperless-manage document_exporter ${cfg.exporter.directory} ${
++            ${lib.getExe cfg.package} document_exporter ${cfg.exporter.directory} ${
+               lib.cli.toCommandLineShellGNU { } cfg.exporter.settings
+             }
+           '';
+diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+index d9691fd2cb43..0aa19d514a23 100644
+--- a/nixos/tests/paperless.nix
++++ b/nixos/tests/paperless.nix
+@@ -24,6 +24,11 @@
+                 configureNginx = true;
+                 domain = "localhost";
+                 passwordFile = builtins.toFile "password" "admin";
++                # Unquoted JSON is valid systemd EnvironmentFile syntax, but not
++                # valid shell: paperless-manage must parse it like the services.
++                environmentFile = builtins.toFile "paperless-env" ''
++                  PAPERLESS_SOCIALACCOUNT_PROVIDERS={"openid_connect": {"APPS": []}}
++                '';
+ 
+                 exporter = {
+                   enable = true;
+@@ -71,6 +76,15 @@
+       with subtest("Task-queue gets ready"):
+         node.wait_for_unit("paperless-task-queue.service")
+ 
++      with subtest("paperless-manage sees the same environment as the services"):
++        node.succeed("paperless-manage check")
++        node.succeed(
++          "echo 'from django.conf import settings; "
++          "assert settings.SOCIALACCOUNT_PROVIDERS == {\"openid_connect\": {\"APPS\": []}}' "
++          "| paperless-manage shell"
++        )
++        node.fail("paperless-manage shell -c 'raise SystemExit(3)'")
++
+       with subtest("Add a png document via the web interface"):
+         node.succeed(
+           "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black "
+@@ -119,9 +133,9 @@
+           assert "1 timers listed." in timers, "incorrect number of timers"
+ 
+           # Double check that our attrset option override works as expected
+-          cmdline = node.succeed("grep 'paperless-manage' $(systemctl cat paperless-exporter | grep ExecStart | cut -f 2 -d=)")
++          cmdline = node.succeed("grep 'document_exporter' $(systemctl cat paperless-exporter | grep ExecStart | cut -f 2 -d=)")
+           print(f"Exporter command line {cmdline!r}")
+-          assert cmdline.strip() == "paperless-manage document_exporter /var/lib/paperless/export --compare-checksums --delete --no-progress-bar --no-thumbnail", "Unexpected exporter command line"
++          assert cmdline.strip().endswith("/bin/paperless-ngx document_exporter /var/lib/paperless/export --compare-checksums --delete --no-progress-bar --no-thumbnail"), "Unexpected exporter command line"
+ 
+     test_paperless(simple)
+     simple.send_monitor_command("quit")
