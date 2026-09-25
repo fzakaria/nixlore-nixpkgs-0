@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: kdePackages.plasma-pa
-Date: Fri, 25 Sep 2026 14:31:29 +0000
-Message-ID: <566869.c5834121801@nixpkgs.nixlore.dev>
-In-Reply-To: <566869@nixpkgs.nixlore.dev>
-References: <566869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayvnc: 0.10.1 -> 0.10.2
+Date: Fri, 25 Sep 2026 14:32:08 +0000
+Message-ID: <566843.r5318911481@nixpkgs.nixlore.dev>
+In-Reply-To: <566843@nixpkgs.nixlore.dev>
+References: <566843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566869#issuecomment-5834121801
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566843#pullrequestreview-5318911481
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-symptoms seem suspiciously similar to the others under #463706
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
