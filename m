@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] regionset: fix homepage
-Date: Fri, 25 Sep 2026 22:34:03 +0000
-Message-ID: <566993.patch.26b96f313882@nixpkgs.nixlore.dev>
-In-Reply-To: <566993@nixpkgs.nixlore.dev>
-References: <566993@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] tmate: fix homepage
+Date: Fri, 25 Sep 2026 22:34:04 +0000
+Message-ID: <566989.patch.7b537436f57b@nixpkgs.nixlore.dev>
+In-Reply-To: <566989@nixpkgs.nixlore.dev>
+References: <566989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/26b96f3138829980a8f51adb7c91fd7d329c6fb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566989/commits/7b537436f57bb2015a2ec0b7c335f6c6c5b5deac
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/regionset/package.nix | 2 +-
+ pkgs/by-name/tm/tmate/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/regionset/package.nix b/pkgs/by-name/re/regionset/package.nix
-index 1c366fde1e2e..07044ed00997 100644
---- a/pkgs/by-name/re/regionset/package.nix
-+++ b/pkgs/by-name/re/regionset/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/tm/tmate/package.nix b/pkgs/by-name/tm/tmate/package.nix
+index 46ba8b43305f..a72ae4c788db 100644
+--- a/pkgs/by-name/tm/tmate/package.nix
++++ b/pkgs/by-name/tm/tmate/package.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+   dontUseCmakeConfigure = true;
  
    meta = {
-     inherit version;
--    homepage = "http://linvdr.org/projects/regionset/";
-+    homepage = "https://manpages.debian.org/trixie/regionset/regionset.8.en.html";
-     description = "Tool for changing the region code setting of DVD players";
-     mainProgram = "regionset";
-     license = lib.licenses.gpl2Plus;
+-    homepage = "https://tmate.io/";
++    homepage = "https://github.com/tmate-io/tmate";
+     description = "Instant Terminal Sharing";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
