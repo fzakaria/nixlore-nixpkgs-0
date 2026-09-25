@@ -1,15 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.16.0 -> 0.17.0
-Date: Fri, 25 Sep 2026 15:04:00 +0000
-Message-ID: <566362.c5834618791@nixpkgs.nixlore.dev>
-In-Reply-To: <566362@nixpkgs.nixlore.dev>
-References: <566362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hermitcli: 0.52.3 -> 0.53.0
+Date: Fri, 25 Sep 2026 15:05:56 +0000
+Message-ID: <566102.merged.1790348756@nixpkgs.nixlore.dev>
+In-Reply-To: <566102@nixpkgs.nixlore.dev>
+References: <566102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566362#issuecomment-5834618791
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f036c2688b646a211c2ff463ff421e5ab7cdf765.
