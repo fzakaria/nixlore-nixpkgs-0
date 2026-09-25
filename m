@@ -1,22 +1,22 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: remove unreachable homepages
-Date: Fri, 25 Sep 2026 22:07:22 +0000
-Message-ID: <566973.rc4109017145@nixpkgs.nixlore.dev>
-In-Reply-To: <566973.rc4108992738@nixpkgs.nixlore.dev>
-References: <566973@nixpkgs.nixlore.dev> <566973.rc4108992738@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 22:07:44 +0000
+Message-ID: <566973.rc4109018934@nixpkgs.nixlore.dev>
+In-Reply-To: <566973.rc4108997093@nixpkgs.nixlore.dev>
+References: <566973@nixpkgs.nixlore.dev> <566973.rc4108997093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4109017145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4109018934
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
-> @@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ny/nylon/package.nix b/pkgs/by-name/ny/nylon/package.nix
+> @@ -33,7 +33,6 @@ stdenv.mkDerivation (finalAttrs: {
+>    env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 >  
 >    meta = {
->      description = "Dragon Labs CR-8 Host Driver and Utilities";
-> -    homepage = "https://dragnlabs.com/";
+> -    homepage = "http://monkey.org/~marius/nylon";
 
-The source is reachable: https://dragnlabs.com/host-tools/dlcr_host_v0.3.0.zip
+The source is reachable: https://monkey.org/~marius/nylon/nylon-1.21.tar.gz
