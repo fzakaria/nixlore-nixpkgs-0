@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtk: 0.49.0 -> 0.50.0
-Date: Fri, 25 Sep 2026 08:53:05 +0000
-Message-ID: <566769.patch.9e4e2e6bad57@nixpkgs.nixlore.dev>
-In-Reply-To: <566769@nixpkgs.nixlore.dev>
-References: <566769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 08:53:32 +0000
+Message-ID: <566754.rc4102855875@nixpkgs.nixlore.dev>
+In-Reply-To: <566754@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566769/commits/9e4e2e6bad57f63056cea02b07160f510f7284f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102855875
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/grist-core.nix b/nixos/modules/services/web-apps/grist-core.nix
+> @@ -0,0 +1,266 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = cfg.environment.GRIST_SANDBOX_FLAVOR == "gvisor";
+> +        message = "grist only supports gvisor sandboxing";
 
-diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-index e8592dc749d6..23e41ecc3f7d 100644
---- a/pkgs/by-name/rt/rtk/package.nix
-+++ b/pkgs/by-name/rt/rtk/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rtk";
--  version = "0.49.0";
-+  version = "0.50.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rtk-ai";
-     repo = "rtk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wlb+yPTsMiZsh3AKzLNM1eFpOvbnLgLb/cCsLG/YrJU=";
-+    hash = "sha256-cQq+iJ6L7YTc9oinNw1X+qt8PkDhYM/mi7tXMJf7fp8=";
-   };
- 
--  cargoHash = "sha256-cgRtXTd75uKInBnf6dP6e4KHyA2IP9lLEKwVzGq16gg=";
-+  cargoHash = "sha256-COpR8TZJgim/WxRG//bEKc4tAEWy0GfkGcFK/dnpRlQ=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+```suggestion
+        message = "The current Grist module only supports gVisor sandboxing";
+```
