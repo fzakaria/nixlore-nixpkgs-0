@@ -1,27 +1,24 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 08:36:11 +0000
-Message-ID: <566754.rc4102736772@nixpkgs.nixlore.dev>
-In-Reply-To: <566754.patch.8f6784c045a8@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev> <566754.patch.8f6784c045a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tyrolienne: 1.2.2 -> 1.2.4
+Date: Fri, 25 Sep 2026 08:36:29 +0000
+Message-ID: <566762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4102736772
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +  prefetch-yarn-deps,
-> +  node-gyp-build,
-> +  node-gyp,
-> +  node-pre-gyp,
-> +  fixup-yarn-lock,
-> +
-> +  sandboxEnv ? [ ],
-> +  pythonFun ?
+Bot-based backport to `release-26.05`, triggered by a label in #566680.
 
-I would have put an `pythonExtraPackages` argument instead and putting `pythonEnv` in a let in. It avoids to be required to provide the default package list again if we want to add a new package.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566762
+base-commit: d8c7a54889b958ce7baf2a21a10e4856d28e0c6d
