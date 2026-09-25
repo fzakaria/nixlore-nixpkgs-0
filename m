@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-collaboration-ui: 3.0.3 -> 3.0.4
-Date: Fri, 25 Sep 2026 21:44:24 +0000
-Message-ID: <566970.patch.f6388d5bc419@nixpkgs.nixlore.dev>
-In-Reply-To: <566970@nixpkgs.nixlore.dev>
-References: <566970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.7 -> 2.1.8
+Date: Fri, 25 Sep 2026 21:44:30 +0000
+Message-ID: <566926.merged.1790372670@nixpkgs.nixlore.dev>
+In-Reply-To: <566926@nixpkgs.nixlore.dev>
+References: <566926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566970/commits/f6388d5bc4198a6d40bb4e7d0e94ebb63c578843
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyter-collaboration-ui/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-index 545c8159260e..36cfbadd9c95 100644
---- a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jupyter-collaboration-ui";
--  version = "3.0.3";
-+  version = "3.0.4";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   src = fetchPypi {
-     pname = "jupyter_collaboration_ui";
-     inherit (finalAttrs) version;
--    hash = "sha256-rhzn916lgkn7K4E/9RCYYzU4ghWZv6DTeYKX/ZeA+X0=";
-+    hash = "sha256-gbEADAcxiIyBv174IAkehWX0LanXANwTZHELRWo874M=";
-   };
- 
-   build-system = [
+Merged into release-26.05 as 17c7ac6bc04e112a00291f7b02e1c53e0354f4c1.
