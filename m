@@ -1,17 +1,33 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossover: init at 26.3.0
-Date: Fri, 25 Sep 2026 23:06:12 +0000
-Message-ID: <545022.c5840859544@nixpkgs.nixlore.dev>
-In-Reply-To: <545022@nixpkgs.nixlore.dev>
-References: <545022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
+Date: Fri, 25 Sep 2026 23:09:09 +0000
+Message-ID: <544993.rc4109294586@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.rc3989154547@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.rc3989154547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545022#issuecomment-5840859544
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4109294586
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @shymega I think crossover is significantly harder to package on Linux than macOS. I was running this locally for a while now without any issues and thought of upstreaming it -> hence, the PR. I wasn't really aware of your PR (bad research on my side 🙈 ). Though, I'm currently also unable to test on Linux, so the macOS part is all I can contribute right now. But it would be great to have Linux support as well. Having a look at the wine package might help.
+> diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  # Same repository (and release hashes) as rocq-core
+> +  # release = { version = "rocq-core src hash for that version"; };
+> +  release = {
+> +    "${version'}".sha256 = (rocq-core'.src.hash);
+> +  };
+> +  releaseRev = v: "V${v}";
+> +  # NOTE: directly reusing `rocq-core.src` falls into the `case = isString` of
+> +  # the mkRocqDerivation fetcher, causing to set the package version as "dev"
 
-No worries, just wanted to raise it. It is harder, but it is also possible. I've kept you as a maintainer in my PR, so we can work together on this!
+With the last attempts at the commits, the CIs passed for master!
+
+https://github.com/rocq-community/coq-nix-toolbox/actions/runs/36198346307?pr=497
+
+I had to be more careful handling the dev/master versions of both rocqide and rocq-core!
+
+what's interesting in the code of latest commits is the definition of setupSrc
