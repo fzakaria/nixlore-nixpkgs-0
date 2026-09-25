@@ -1,39 +1,37 @@
-From: "Katsumi Takeuchi" <contact@recutita.com>
+From: "rszyma" <rszyma.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/35] nixos/systemd: don't restart systemd-bless-boot.service on switch
-Date: Fri, 25 Sep 2026 21:22:27 +0000
-Message-ID: <566964.patch.8bc6839c6ace@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/35] nixos/qemu-vm: restore symlink resolution in sharedDirectories
+Date: Fri, 25 Sep 2026 21:22:28 +0000
+Message-ID: <566964.patch.08e23790f9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <566964@nixpkgs.nixlore.dev>
 References: <566964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566964/commits/8bc6839c6ace8b3a26059c1038f343acade64f24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566964/commits/08e23790f9f2c6ed829fefb8a1f2f7ae0afde7c6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-running `systemd-bless-boot good` after the current boot has been
-blessed exits 1, so restarting the unit on a systemd update leaves it
-failed for the rest of the boot. It still runs at boot, so boot counting
-is unaffected.
-
-Assisted-by: Claude Code with Opus 5 medium (Anthropic)
+9p did resolve directory symlinks passed via
+sharedDirectories.<item>.source, and new implementation doesn't.
+Under the new virtiofs implementation, mounting symlinks manifests
+failures only when trying to access the mount in the VM, with an error:
+$ ls /mnt/my_shared_dir
+ls: /mnt/my_shared_dir: Input/output error
 ---
- nixos/modules/system/boot/systemd.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/virtualisation/qemu-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index acfb213b98e0..a2078f1ce456 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -820,6 +820,10 @@ in
-     systemd.services.systemd-random-seed.restartIfChanged = false;
-     systemd.services.systemd-remount-fs.restartIfChanged = false;
-     systemd.services.systemd-update-utmp.restartIfChanged = false;
-+    # `systemd-bless-boot good` fails once the current boot has been blessed.
-+    systemd.services.systemd-bless-boot = lib.mkIf cfg.package.withBootloader {
-+      restartIfChanged = false;
-+    };
-     systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
-     systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
-     systemd.services.systemd-importd = lib.mkIf cfg.package.withImportd {
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 3afe34f0a2a7..19d70a1d1447 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -333,7 +333,7 @@ let
+         lib.mapAttrsToList (tag: share: ''
+           ${lib.getExe hostPkgs.virtiofsd} \
+             --socket-path="$NIX_VIRTIOFS_DIR"/"${tag}" \
+-            --shared-dir="${share.source}" \
++            --shared-dir="$(readlink -f "${share.source}")" \
+             ${if share.writable then "--writeback" else "--readonly"} \
+             --sandbox=none \
+             --seccomp=none \
