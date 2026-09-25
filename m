@@ -1,20 +1,15 @@
-From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
-Date: Fri, 25 Sep 2026 11:39:57 +0000
-Message-ID: <554287.c5831774158@nixpkgs.nixlore.dev>
-In-Reply-To: <554287@nixpkgs.nixlore.dev>
-References: <554287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmapi: 0.0.34 -> 0.0.35
+Date: Fri, 25 Sep 2026 12:33:44 +0000
+Message-ID: <554452.merged.1790339624@nixpkgs.nixlore.dev>
+In-Reply-To: <554452@nixpkgs.nixlore.dev>
+References: <554452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#issuecomment-5831774158
-X-GitHub-Login: kunkka19xx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554452
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fuck you mean unmaintained?
-
-I think that's a bot assigned label, and the name "unmaintained" is just misleading for new packages.
-Maybe "new package" label would be more accurate.
-
-But that's just my guess.
+Merged into master as 3e4cd4e13b8fde5e8801656dc513f0526d6c2013.
