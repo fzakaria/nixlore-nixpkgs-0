@@ -1,59 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd/network: use upstream default for privacy extensions
-Date: Fri, 25 Sep 2026 12:29:50 +0000
-Message-ID: <566834.patch.4ba2be8ce587@nixpkgs.nixlore.dev>
-In-Reply-To: <566834@nixpkgs.nixlore.dev>
-References: <566834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rmapi: 0.0.34 -> 0.0.35
+Date: Fri, 25 Sep 2026 12:34:04 +0000
+Message-ID: <566835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566834/commits/4ba2be8ce5871b9931ff0d420348672daa67fa5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566835
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Privacy extensions were previously enabled through a udev rule, which
-was then ported to networkd in [1]. But because networkd ships with
-IPv6PrivacyExtensions=no by default[2], the udev rule used to get
-overruled when the interface was managed through networkd.
+Bot-based backport to `release-26.05`, triggered by a label in #554452.
 
-The migration thereforce introduced a serious undocumented behavior
-change by enabling IPv6 privacy extensions for all links managed by
-networkd.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-[1] https://github.com/nixos/nixpkgs/commit/bb954cddf529ba4d37c5c675cde34e116699031f
-[2] https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#IPv6PrivacyExtensions=
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-(cherry picked from commit 428bcb1fbe9328d5e484dc6e450a06696f7a7b14)
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/modules/system/boot/networkd.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 2b14caac86fa..c812a9dc6479 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -2497,11 +2497,6 @@ let
-   networkdOptions = {
-     networkConfig = mkOption {
-       default = { };
--      defaultText = lib.literalExpression ''
--        {
--          IPv6PrivacyExtensions = true;
--        }
--      '';
-       example = {
-         SpeedMeter = true;
-         ManageForeignRoutingPolicyRules = false;
-@@ -4001,10 +3996,7 @@ let
-       };
- 
-       config = {
--        networkConfig = {
--          IPv6PrivacyExtensions = lib.mkOptionDefault true;
--        }
--        // optionalAttrs (config.routeTables != { }) {
-+        networkConfig = optionalAttrs (config.routeTables != { }) {
-           RouteTable = mapAttrsToList (name: number: "${name}:${toString number}") config.routeTables;
-         };
-       };
+GitHub: https://github.com/NixOS/nixpkgs/pull/566835
+base-commit: 471aaa4dc66354b29de0c99f8c7b5eff6db3bd39
