@@ -1,47 +1,55 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.iris: use github mirror
-Date: Fri, 25 Sep 2026 08:48:45 +0000
-Message-ID: <566768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.iris: use github mirror
+Date: Fri, 25 Sep 2026 08:48:46 +0000
+Message-ID: <566768.patch.51dc2094fc04@nixpkgs.nixlore.dev>
+In-Reply-To: <566768@nixpkgs.nixlore.dev>
+References: <566768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566768/commits/51dc2094fc04a40d3e3d61a92da31dfd30cc5c53
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566768
-base-commit: c6e9440dabb1a93f0b978bd85b9246ec49fde223
+ pkgs/development/rocq-modules/iris/default.nix  | 7 +++++--
+ pkgs/development/rocq-modules/stdpp/default.nix | 7 +++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/rocq-modules/iris/default.nix b/pkgs/development/rocq-modules/iris/default.nix
+index b72d89b48340..8aed6e9e6629 100644
+--- a/pkgs/development/rocq-modules/iris/default.nix
++++ b/pkgs/development/rocq-modules/iris/default.nix
+@@ -9,8 +9,11 @@
+ let
+   derivation = mkRocqDerivation {
+     pname = "iris";
+-    domain = "gitlab.mpi-sws.org";
+-    owner = "iris";
++    # MPI's gitlab is unfortunately under siege of various LLM scrappers
++    # and had to establish some strong rate limiting, a mirror is put on github
++    # domain = "gitlab.mpi-sws.org";
++    # owner = "iris";
++    owner = "rocq-iris";
+     inherit version;
+     defaultVersion =
+       let
+diff --git a/pkgs/development/rocq-modules/stdpp/default.nix b/pkgs/development/rocq-modules/stdpp/default.nix
+index 2c32d70f171d..d87a9b130d62 100644
+--- a/pkgs/development/rocq-modules/stdpp/default.nix
++++ b/pkgs/development/rocq-modules/stdpp/default.nix
+@@ -9,8 +9,11 @@
+ mkRocqDerivation {
+   pname = "stdpp";
+   inherit version;
+-  domain = "gitlab.mpi-sws.org";
+-  owner = "iris";
++  # MPI's gitlab is unfortunately under siege of various LLM scrappers
++  # and had to establish some strong rate limiting, a mirror is put on github
++  # domain = "gitlab.mpi-sws.org";
++  # owner = "iris";
++  owner = "rocq-iris";
+   defaultVersion =
+     let
+       case = case: out: { inherit case out; };
