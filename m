@@ -1,15 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatten-references-graph: add license
-Date: Fri, 25 Sep 2026 12:17:21 +0000
-Message-ID: <562123.merged.1790338641@nixpkgs.nixlore.dev>
-In-Reply-To: <562123@nixpkgs.nixlore.dev>
-References: <562123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dejavu-fonts: add license to wrapper
+Date: Fri, 25 Sep 2026 12:21:15 +0000
+Message-ID: <562118.r5317529554@nixpkgs.nixlore.dev>
+In-Reply-To: <562118@nixpkgs.nixlore.dev>
+References: <562118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562118#pullrequestreview-5317529554
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69bc8514b7fdd65ddd7b01f4e64905fc984bf906.
+Uh, this package seems useless. See https://github.com/NixOS/nixpkgs/pull/566829
