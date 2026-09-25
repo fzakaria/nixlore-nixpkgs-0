@@ -1,51 +1,48 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Daniel McCarney" <daniel@binaryparadox.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustls-ffi: 0.15.3 -> 0.15.4
-Date: Fri, 25 Sep 2026 18:51:19 +0000
-Message-ID: <566922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustls-ffi: 0.15.3 -> 0.15.4
+Date: Fri, 25 Sep 2026 18:51:20 +0000
+Message-ID: <566922.patch.1df0b0003e82@nixpkgs.nixlore.dev>
+In-Reply-To: <566922@nixpkgs.nixlore.dev>
+References: <566922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566922/commits/1df0b0003e82943aae6fd06c3a3f925b082dc88a
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses [GHSA-2mjx-qc3c-rqvc](https://github.com/rustls/rustls/security/advisories/GHSA-2mjx-qc3c-rqvc) by updating `rustls-ffi` from 0.15.3 to 0.15.4. See the [upstream release notes](https://github.com/rustls/rustls-ffi/releases/tag/v0.15.4) for more information.
+This addresses GHSA-2mjx-qc3c-rqvc by updating rustls-ffi from 0.15.3 to
+0.15.4. See the upstream release notes for more information:
 
-cc @lesuisse
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+  https://github.com/rustls/rustls-ffi/releases/tag/v0.15.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566922
-base-commit: 62b445de19f9bb63ea6edf58a7d4a29a97b96e0f
+ pkgs/by-name/ru/rustls-ffi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustls-ffi/package.nix b/pkgs/by-name/ru/rustls-ffi/package.nix
+index 4d13a8ae531c..7eb2cd924b3f 100644
+--- a/pkgs/by-name/ru/rustls-ffi/package.nix
++++ b/pkgs/by-name/ru/rustls-ffi/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rustls-ffi";
+-  version = "0.15.3";
++  version = "0.15.4";
+ 
+   src = fetchFromGitHub {
+     owner = "rustls";
+     repo = "rustls-ffi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ayD9A9ZiQX3pkRJ4T+EyDsNroGuTdR2xEXcfz6D3MY8=";
++    hash = "sha256-bhh9KtL7AvRLX1W6+FKdimq+YZsIsQHFdVKf1h1i0Jo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-5FJb6cuQMT2NWQvbxip+medxcEUtSnZaKu8QR2YFKzc=";
++    hash = "sha256-22MIs5vjWu9IbjrpbPnp4g3i+nR6v7qxQoMhfve5SDM=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
