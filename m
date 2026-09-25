@@ -1,49 +1,66 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "Joseph Fox-Rabinovitz" <joseph.fox-rabinovitz@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpclient: fix missing gnused in vpnc-script wrapper
-Date: Fri, 25 Sep 2026 22:36:05 +0000
-Message-ID: <566994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpclient: fix missing gnused in vpnc-script wrapper
+Date: Fri, 25 Sep 2026 22:36:06 +0000
+Message-ID: <566994.patch.d926e5429cf5@nixpkgs.nixlore.dev>
+In-Reply-To: <566994@nixpkgs.nixlore.dev>
+References: <566994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566994/commits/d926e5429cf5190c8053b299df613cf7eed5d183
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `vpnc-script` bundled with this package relies on `gnused` via `PATH`, but the entry was missing. Discovered this when I tried to wrap in a `systemd` one-shot service that did not have access to my normal `PATH`. The missing `sed` executable makes the `ip route` fix in `fix_ip_get_output` fail with a message that it's missing, but not bring down the whole script.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566994
-base-commit: b7a3adaa108b0625c6fc87546b87fec8806868d5
+ pkgs/by-name/gp/gpclient/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
+index 298550f140d5..6c2ea4f66e6f 100644
+--- a/pkgs/by-name/gp/gpclient/package.nix
++++ b/pkgs/by-name/gp/gpclient/package.nix
+@@ -13,6 +13,7 @@
+   gmp,
+   gnutls,
+   gnugrep,
++  gnused,
+   gpauth,
+   gtk3,
+   iproute2,
+@@ -29,6 +30,7 @@
+   perl,
+   pkg-config,
+   systemd,
++  unixtools,
+   zlib,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+ }:
+@@ -141,7 +143,9 @@ rustPlatform.buildRustPackage {
+             coreutils
+             gawk
+             gnugrep
++            gnused
+             net-tools
++            unixtools.ps
+           ]
+           ++ lib.optionals stdenv.hostPlatform.isLinux [
+             iproute2
+@@ -155,6 +159,17 @@ rustPlatform.buildRustPackage {
+     substituteInPlace $out/lib/NetworkManager/dispatcher.d/pre-down.d/gpclient.down \
+       --replace-fail /usr/bin/gpclient $out/bin/gpclient
+ 
++    # The dispatcher skips dotfiles, so the .gpclient-nm-hook-wrapped
++    # payload next to the wrapper is not run as a second script.
++    wrapProgram "$out/lib/NetworkManager/dispatcher.d/gpclient-nm-hook" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          coreutils
++          gnugrep
++          unixtools.ps
++        ]
++      }"
++
+     install -Dm644 packaging/files/usr/share/applications/gpgui.desktop \
+       $out/share/applications/gpgui.desktop
+     substituteInPlace $out/share/applications/gpgui.desktop \
