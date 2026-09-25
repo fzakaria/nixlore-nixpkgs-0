@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.16.0 -> 0.17.0
-Date: Fri, 25 Sep 2026 15:28:57 +0000
-Message-ID: <566362.merged.1790350137@nixpkgs.nixlore.dev>
-In-Reply-To: <566362@nixpkgs.nixlore.dev>
-References: <566362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add Gramps Web packages
+Date: Fri, 25 Sep 2026 15:48:19 +0000
+Message-ID: <566475.rc4106208453@nixpkgs.nixlore.dev>
+In-Reply-To: <566475.rc4103397587@nixpkgs.nixlore.dev>
+References: <566475@nixpkgs.nixlore.dev> <566475.rc4103397587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4106208453
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76004110d13586ab7d26d7613bbcab79c0e6f0c9.
+> diff --git a/pkgs/by-name/gr/gramps-webapi/package.nix b/pkgs/by-name/gr/gramps-webapi/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "gramps_webapi" ];
+> +
+> +  meta = {
+> +    description = "RESTful web API for Gramps, the backend of Gramps Web";
+> +    homepage = "https://www.grampsweb.org/";
+> +    changelog = "https://github.com/gramps-project/gramps-web-api/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.agpl3Only;
+
+Fixed, thanks for catching that. Should indeed be agpl3Plus.
