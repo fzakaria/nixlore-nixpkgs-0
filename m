@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "rsareth" <rsareth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lomiri.lomiri: 0.6.1 -> 0.6.2
-Date: Fri, 25 Sep 2026 08:34:29 +0000
-Message-ID: <566204.c5829429040@nixpkgs.nixlore.dev>
-In-Reply-To: <566204@nixpkgs.nixlore.dev>
-References: <566204@nixpkgs.nixlore.dev>
+Subject: Re: asdf-vm: 0.20.1 build broken as upstream tag does not exist
+Date: Fri, 25 Sep 2026 08:36:05 +0000
+Message-ID: <566395.c5829449433@nixpkgs.nixlore.dev>
+In-Reply-To: <566395@nixpkgs.nixlore.dev>
+References: <566395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566204#issuecomment-5829429040
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566395#issuecomment-5829449433
+X-GitHub-Login: rsareth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked into it, and it seems like that doesn't work on master either. And it completes without issues on OfBorg. I guess this is fine as-is then...
+Thank you for the fix. I am facing this issue too.
