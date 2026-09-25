@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] fastd: fix homepage
+Subject: [PATCH 15/20] mozillavpn: fix homepage
 Date: Fri, 25 Sep 2026 22:34:12 +0000
-Message-ID: <566991.patch.e1c46a15b08c@nixpkgs.nixlore.dev>
-In-Reply-To: <566991@nixpkgs.nixlore.dev>
-References: <566991@nixpkgs.nixlore.dev>
+Message-ID: <566992.patch.018142060d13@nixpkgs.nixlore.dev>
+In-Reply-To: <566992@nixpkgs.nixlore.dev>
+References: <566992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566991/commits/e1c46a15b08c991f72f8443d7874989d5780fa5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/018142060d130b19476ded1503ea38c60a295255
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fastd/package.nix | 2 +-
+ pkgs/by-name/mo/mozillavpn/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fa/fastd/package.nix b/pkgs/by-name/fa/fastd/package.nix
-index 6c53a65b74b4..386e5d5dffa5 100644
---- a/pkgs/by-name/fa/fastd/package.nix
-+++ b/pkgs/by-name/fa/fastd/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index 365d85d8fff1..182ddaeabe56 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -128,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
-     description = "Fast and Secure Tunneling Daemon";
--    homepage = "https://projects.universe-factory.net/projects/fastd/wiki";
-+    homepage = "https://fastd.readthedocs.io/";
-     license = with lib.licenses; [
-       bsd2
-       bsd3
+     description = "Client for the Mozilla VPN service";
+     mainProgram = "mozillavpn";
+-    homepage = "https://vpn.mozilla.org/";
++    homepage = "https://www.mozilla.org/en-US/products/vpn/";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [ andersk ];
+     platforms = lib.platforms.linux;
