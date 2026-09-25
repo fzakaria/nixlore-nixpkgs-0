@@ -1,27 +1,19 @@
-From: "sophiebsw" <sophiebsw@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archon-lite: 9.5.0 -> 9.6.80
-Date: Fri, 25 Sep 2026 19:49:34 +0000
-Message-ID: <566936.c5838594269@nixpkgs.nixlore.dev>
-In-Reply-To: <566936@nixpkgs.nixlore.dev>
-References: <566936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: use go_1_27
+Date: Fri, 25 Sep 2026 19:49:38 +0000
+Message-ID: <566859.rc4108087169@nixpkgs.nixlore.dev>
+In-Reply-To: <566859.patch.d0cb4ec4a214@nixpkgs.nixlore.dev>
+References: <566859@nixpkgs.nixlore.dev> <566859.patch.d0cb4ec4a214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566936#issuecomment-5838594269
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566859#discussion_r4108087169
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/circleci-cli/package.nix b/pkgs/by-name/ci/circleci-cli/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566936`
-Commit: `d08a069e9836bea10545fb7078d413a562cb858a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- archon-lite
+```suggestion
+buildGo127Module (finalAttrs: {
+```
