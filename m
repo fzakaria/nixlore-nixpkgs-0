@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Adjust to cudatoolkit being moved to alias
-Date: Fri, 25 Sep 2026 19:07:40 +0000
-Message-ID: <566794.merged.1790363260@nixpkgs.nixlore.dev>
-In-Reply-To: <566794@nixpkgs.nixlore.dev>
-References: <566794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.2 -> 1.9.3
+Date: Fri, 25 Sep 2026 19:08:36 +0000
+Message-ID: <566851.r5321687049@nixpkgs.nixlore.dev>
+In-Reply-To: <566851@nixpkgs.nixlore.dev>
+References: <566851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566794
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566851#pullrequestreview-5321687049
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b7c21327f91a4876e0c4c793f09c804e9bd98f1.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
