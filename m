@@ -1,24 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archon-lite: 9.5.0 -> 9.6.80
-Date: Fri, 25 Sep 2026 20:01:03 +0000
-Message-ID: <566936.c5838739427@nixpkgs.nixlore.dev>
-In-Reply-To: <566936@nixpkgs.nixlore.dev>
-References: <566936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.55.0 -> 0.56.0
+Date: Fri, 25 Sep 2026 20:01:10 +0000
+Message-ID: <566933.c5838741055@nixpkgs.nixlore.dev>
+In-Reply-To: <566933@nixpkgs.nixlore.dev>
+References: <566933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566936#issuecomment-5838739427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566933#issuecomment-5838741055
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+@Hythera wants to merge this PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-566936-to-release-26.05 origin/release-26.05
-cd .worktree/backport-566936-to-release-26.05
-git switch --create backport-566936-to-release-26.05
-git cherry-pick -x d08a069e9836bea10545fb7078d413a562cb858a
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
