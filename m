@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] ir-lv2: fix homepage
+Subject: [PATCH 02/20] adminirevo: fix homepage
 Date: Fri, 25 Sep 2026 22:33:59 +0000
-Message-ID: <566991.patch.f82a025716af@nixpkgs.nixlore.dev>
-In-Reply-To: <566991@nixpkgs.nixlore.dev>
-References: <566991@nixpkgs.nixlore.dev>
+Message-ID: <566992.patch.7e1f7e6130c6@nixpkgs.nixlore.dev>
+In-Reply-To: <566992@nixpkgs.nixlore.dev>
+References: <566992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566991/commits/f82a025716af70ca9a3aa65cc51d4f7ac50b9cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/7e1f7e6130c6ef5f183ca8f17b4b0ae16623f56a
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ir/ir-lv2/package.nix | 2 +-
+ pkgs/by-name/ad/adminerevo/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ir/ir-lv2/package.nix b/pkgs/by-name/ir/ir-lv2/package.nix
-index 4cf18e18afbf..7ad02d12b1e9 100644
---- a/pkgs/by-name/ir/ir-lv2/package.nix
-+++ b/pkgs/by-name/ir/ir-lv2/package.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+diff --git a/pkgs/by-name/ad/adminerevo/package.nix b/pkgs/by-name/ad/adminerevo/package.nix
+index ea8d1a939637..5c7e99c4fa21 100644
+--- a/pkgs/by-name/ad/adminerevo/package.nix
++++ b/pkgs/by-name/ad/adminerevo/package.nix
+@@ -64,7 +64,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
    meta = {
--    homepage = "http://factorial.hu/plugins/lv2/ir";
-+    homepage = "https://tomscii.sig7.se/plugins/ir.lv2/";
-     description = "Low-latency, realtime, high performance signal convolver especially for creating reverb effects.";
-     license = lib.licenses.gpl2;
-     maintainers = [ lib.maintainers.magnetophon ];
+     description = "Database management in a single PHP file";
+-    homepage = "https://docs.adminerevo.org";
++    homepage = "https://github.com/adminerevo/adminerevo";
+     license = with lib.licenses; [
+       asl20
+       gpl2Only
