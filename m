@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djvu2pdf: drop
-Date: Fri, 25 Sep 2026 17:59:31 +0000
-Message-ID: <566584.merged.1790359171@nixpkgs.nixlore.dev>
-In-Reply-To: <566584@nixpkgs.nixlore.dev>
-References: <566584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdns-scanner: 0.28.0 -> 1.0.0
+Date: Fri, 25 Sep 2026 18:37:29 +0000
+Message-ID: <566573.r5321355874@nixpkgs.nixlore.dev>
+In-Reply-To: <566573@nixpkgs.nixlore.dev>
+References: <566573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566584
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566573#pullrequestreview-5321355874
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 079d2b0afb22314dca63f94ac6b1d1032aa45d8b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
