@@ -1,25 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2025)
-Date: Fri, 25 Sep 2026 17:46:47 +0000
-Message-ID: <566550.rc4107142377@nixpkgs.nixlore.dev>
-In-Reply-To: <566550@nixpkgs.nixlore.dev>
-References: <566550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwayland-satellite: 0.8.2 -> 0.8.3
+Date: Fri, 25 Sep 2026 17:48:13 +0000
+Message-ID: <566386.c5836897571@nixpkgs.nixlore.dev>
+In-Reply-To: <566386@nixpkgs.nixlore.dev>
+References: <566386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566550#discussion_r4107142377
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566386#issuecomment-5836897571
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/termscp/package.nix b/pkgs/by-name/te/termscp/package.nix
-> @@ -72,5 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        gepbird
->      ];
->      platforms = with lib.platforms; linux ++ darwin;
-> +    # last successful hydra build on darwin was in 2025
-> +    broken = stdenvNoCC.hostPlatform.isDarwin;
+> Are you interested in adding yourself as maintainer?
 
-This package no longer tries to build on darwin since https://github.com/NixOS/nixpkgs/pull/565247
-```suggestion
-```
+Yeah, I'm fine with adopting xwl-s.
+
+> The others seems to be kinda unresponsive.
+
+Story of my life...
