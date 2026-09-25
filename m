@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] brutalmaze: fix homepage
+Subject: [PATCH 03/19] schemamap: fix homepage
 Date: Fri, 25 Sep 2026 22:34:04 +0000
-Message-ID: <566992.patch.08ee34cfc530@nixpkgs.nixlore.dev>
-In-Reply-To: <566992@nixpkgs.nixlore.dev>
-References: <566992@nixpkgs.nixlore.dev>
+Message-ID: <566993.patch.9f143c4ce1b6@nixpkgs.nixlore.dev>
+In-Reply-To: <566993@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/08ee34cfc53040cf42f11f29fd41a4a1f87beb92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/9f143c4ce1b6bbbca179c68ed03889204ed900e5
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/brutalmaze/package.nix | 2 +-
+ pkgs/by-name/sc/schemamap/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/br/brutalmaze/package.nix b/pkgs/by-name/br/brutalmaze/package.nix
-index f4118c4dd8cb..bd83f5ce34be 100644
---- a/pkgs/by-name/br/brutalmaze/package.nix
-+++ b/pkgs/by-name/br/brutalmaze/package.nix
-@@ -36,7 +36,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/sc/schemamap/package.nix b/pkgs/by-name/sc/schemamap/package.nix
+index fb2c5272530d..6fcd7e611dc4 100644
+--- a/pkgs/by-name/sc/schemamap/package.nix
++++ b/pkgs/by-name/sc/schemamap/package.nix
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage rec {
    meta = {
-     description = "Minimalist thrilling shoot 'em up game";
-     mainProgram = "brutalmaze";
--    homepage = "https://brutalmaze.rtfd.io";
-+    homepage = "https://brutalmaze.readthedocs.io";
-     license = lib.licenses.agpl3Plus;
-     maintainers = [ lib.maintainers.McSinyx ];
-   };
+     changelog = "https://github.com/schemamap/schemamap/releases/tag/v${version}";
+     description = "Instant batch data import for Postgres";
+-    homepage = "https://schemamap.io";
++    homepage = "https://github.com/schemamap/schemamap";
+     license = lib.licenses.mit;
+     mainProgram = "schemamap";
+     maintainers = with lib.maintainers; [ thenonameguy ];
