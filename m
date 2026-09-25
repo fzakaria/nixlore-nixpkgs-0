@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-shell: refresh icons after profile switches
-Date: Fri, 25 Sep 2026 18:27:49 +0000
-Message-ID: <561029.c5837466119@nixpkgs.nixlore.dev>
-In-Reply-To: <561029@nixpkgs.nixlore.dev>
-References: <561029@nixpkgs.nixlore.dev>
+Subject: Re: Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step
+Date: Fri, 25 Sep 2026 18:48:26 +0000
+Message-ID: <560835.closed.1790362106@nixpkgs.nixlore.dev>
+In-Reply-To: <560835@nixpkgs.nixlore.dev>
+References: <560835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561029#issuecomment-5837466119
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560835
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7633
+Closed.
