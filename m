@@ -1,31 +1,49 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] argus: fix homepage
+Subject: [PATCH 00/19] treewide: fix homepages [5/10]
 Date: Fri, 25 Sep 2026 22:34:01 +0000
-Message-ID: <566992.patch.0dc19430932c@nixpkgs.nixlore.dev>
-In-Reply-To: <566992@nixpkgs.nixlore.dev>
-References: <566992@nixpkgs.nixlore.dev>
+Message-ID: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/0dc19430932ca5230c25253965dc0d4ef856613b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argus/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Part of #565116. This replaces homepages that are no longer reachable with appropriate substitutes.
 
-diff --git a/pkgs/by-name/ar/argus/package.nix b/pkgs/by-name/ar/argus/package.nix
-index 9a008f0cc9a3..67bebb95a1ac 100644
---- a/pkgs/by-name/ar/argus/package.nix
-+++ b/pkgs/by-name/ar/argus/package.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-       know what is going on in your network, right now or historically,
-       you will find Argus a useful tool.
-     '';
--    homepage = "http://qosient.com/argus";
-+    homepage = "https://openargus.org";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566993
+base-commit: e4403976dac2a9ade720b6fc5cc004c383f9cdc4
