@@ -1,71 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DCMTK through 3.7.0 Heap Over-read via NumberOfFrames
-Date: Fri, 25 Sep 2026 09:45:45 +0000
-Message-ID: <566788@nixpkgs.nixlore.dev>
+Subject: Rpm: rpm: shell command injection via macro expansion of source/spec file basenames when installing a source rpm
+Date: Fri, 25 Sep 2026 09:45:48 +0000
+Message-ID: <566789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566789
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2754)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2755)
 
-## [CVE-2026-97059](https://nvd.nist.gov/vuln/detail/CVE-2026-97059)
+## [CVE-2026-95521](https://nvd.nist.gov/vuln/detail/CVE-2026-95521)
 
-**8.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**DCMTK through 3.7.0 Heap Over-read via NumberOfFrames**
-DCMTK through 3.7.0 contains a heap over-read vulnerability in ConcatenationLoader that copies pixel data frames without validating the PixelData buffer length against the declared NumberOfFrames. Attackers can craft malicious DICOM instances declaring more frames than the buffer contains to trigger heap over-reads that crash the application or leak adjacent heap memory.
+**Rpm: rpm: shell command injection via macro expansion of source/spec file basenames when installing a source rpm**
+A command injection flaw was found in rpm. Installing or rebuilding a source RPM whose source or spec file basenames contain a %() macro construct causes rpm to execute an attacker-controlled shell command via popen() while relocating the source file list. This allows arbitrary command execution as the invoking (typically non-root) user, simply by installing, rebuilding, or otherwise processing an untrusted .src.rpm.
 
 ### References
 
-- [DCMTK Redmine Issue #1281](https://support.dcmtk.org/redmine/issues/1281) (`issue-tracking`)
-- [Fixed heap over-read in ConcatenationLoader](https://github.com/DCMTK/dcmtk/commit/18379d5b8d234977cc30644e9e70d76d89c87285) (`patch`)
-- [Validate buffer length in extractBinaryFrames](https://github.com/DCMTK/dcmtk/commit/c33790827a192a598d20463af701a8b819f46ec1) (`patch`)
-- https://github.com/DCMTK/dcmtk/blob/ccfd10b84ff3c9a40b7b331698aedf06d421fc43/dcmfg/libsrc/concatenationloader.cc#L334-L360 (`technical-description`)
-- https://github.com/DCMTK/dcmtk/blob/ccfd10b84ff3c9a40b7b331698aedf06d421fc43/dcmfg/libsrc/concatenationloader.cc#L399-L430 (`technical-description`)
-- https://github.com/DCMTK/dcmtk (`product`)
-- [VulnCheck Advisory: DCMTK through 3.7.0 Heap Over-read via NumberOfFrames](https://www.vulncheck.com/advisories/dcmtk-through-3.7.0-heap-over-read-via-numberofframes) (`third-party-advisory`)
+- https://access.redhat.com/security/cve/CVE-2026-95521 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2537812](https://bugzilla.redhat.com/show_bug.cgi?id=2537812) (`issue-tracking`, `x_refsource_REDHAT`)
 
 ### Affected packages
 
-- `dcmtk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dcmtk+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @iimog
+- `rpm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rpm+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -73,4 +51,4 @@ Affected package maintainers: cc @iimog
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/566788
+GitHub: https://github.com/NixOS/nixpkgs/issues/566789
