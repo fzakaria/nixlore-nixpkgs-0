@@ -1,179 +1,53 @@
 From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/tests/podman: add dns test
-Date: Fri, 25 Sep 2026 16:09:57 +0000
-Message-ID: <566901.patch.97d1692abbdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] nixos/doc/rl-2611: document Podman 6 upgrade
+Date: Fri, 25 Sep 2026 16:09:58 +0000
+Message-ID: <566901.patch.e6dfba8a8c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <566901@nixpkgs.nixlore.dev>
 References: <566901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566901/commits/97d1692abbdf70a529022e33438a67bd910fb084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566901/commits/e6dfba8a8c8e5467efc80b77fde17f3e4142ef0a
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix          |  1 +
- nixos/tests/podman/default.nix     | 20 --------
- nixos/tests/podman/dns.nix         | 78 ++++++++++++++++++++++++++++++
- pkgs/by-name/po/podman/package.nix |  3 +-
- 4 files changed, 81 insertions(+), 21 deletions(-)
- create mode 100644 nixos/tests/podman/dns.nix
+ .../manual/release-notes/rl-2611.section.md   | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 782908e3a6b5..535adc98e9f4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1521,6 +1521,7 @@ in
-   plotinus = runTest ./plotinus.nix;
-   pocket-id = runTest ./pocket-id.nix;
-   podman = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./podman/default.nix { };
-+  podman-dns = runTest ./podman/dns.nix;
-   podman-tls-ghostunnel = handleTestOn [
-     "aarch64-linux"
-     "x86_64-linux"
-diff --git a/nixos/tests/podman/default.nix b/nixos/tests/podman/default.nix
-index 7862851a65ef..6000318c6e0f 100644
---- a/nixos/tests/podman/default.nix
-+++ b/nixos/tests/podman/default.nix
-@@ -47,13 +47,6 @@ import ../make-test-python.nix (
-             isNormalUser = true;
-           };
-         };
--      dns =
--        { pkgs, ... }:
--        {
--          virtualisation.podman.enable = true;
--
--          virtualisation.podman.defaultNetwork.settings.dns_enabled = true;
--        };
-       docker =
-         { pkgs, ... }:
-         {
-@@ -96,7 +89,6 @@ import ../make-test-python.nix (
-       rootful.wait_for_unit("sockets.target")
-       rootful_norunc.wait_for_unit("sockets.target")
-       rootless.wait_for_unit("sockets.target")
--      dns.wait_for_unit("sockets.target")
-       docker.wait_for_unit("sockets.target")
-       docker_compat.wait_for_unit("sockets.target")
-       start_all()
-@@ -221,18 +213,6 @@ import ../make-test-python.nix (
-           )
-           rootful.succeed("podman rm journald")
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index ba0ca252488e..02be43451402 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -229,6 +229,30 @@
+   Deployments running the server and worker in the same network namespace must also set at least the worker
+   `AUTHENTIK_LISTEN__HTTP` address so that the server and worker do not bind to the same address.
  
--      with subtest("aardvark-dns"):
--          dns.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
--          dns.succeed(
--              "podman run -d --name=webserver -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin -w ${pkgs.writeTextDir "index.html" "<h1>Testing</h1>"} scratchimg ${pkgs.python3}/bin/python -m http.server 8000"
--          )
--          dns.succeed("podman ps | grep webserver")
--          dns.wait_until_succeeds(
--              "podman run --rm --name=client -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg ${pkgs.curl}/bin/curl http://webserver:8000 | grep Testing"
--          )
--          dns.succeed("podman stop webserver")
--          dns.succeed("podman rm webserver")
--
-       with subtest("A podman member can use the docker cli"):
-           docker.succeed(su_cmd("docker version"))
++- `podman` has been updated to Podman 6.
++  - BoltDB support was dropped. Podman has been automatically migrating to SQLite since 5.8.0 on system reboots.
++  - `iptables` support was dropped, Podman now unconditionally uses its `nftables` backend.
++    This has the side effect that DNS in custom networks no longer works for rootful containers without a corresponding firewall rule when using the `iptables` or `nftables` firewall backend.
++    The `firewalld` backend is not affected.
++    `virtualisation.podman.dns` has been introduced to allow DNS traffic configuration.
++    Network interfaces whose name starts with `podman` are allowed by default.
++    If you have custom podman networks with non-default interface names, add them to `virtualisation.podman.dns.interfaces`.
++
++  - `netavark` is now the only supported networking backend.
++  - `slirp4netns` is no longer supported for rootless networking, `pasta` is now the default and only available option.
++    Existing containers using `slirp4netns` must be migrated using `podman system migrate`.
++  - Configuration was rewritten and now follows the [UAPI.6 Configuration Files Specification](https://uapi-group.org/specifications/specs/configuration_files_specification/).
++
++    See https://github.com/podman-container-tools/podman/blob/v6.0.0/contrib/design-docs/config-file-parsing.md.
++
++    Configuration files are now split into common, rootful and rootless versions.
++    `virtualisation.containers` was updated to support the new configuration format.
++
++    Configurations which set `graphroot` or `runroot` must move these from the common configuration to the rootful config
++    because rootless podman reads this configuration now as well.
++  - Upgrading with `nixos-rebuild boot` and rebooting is recommended, to complete the BoltDB migration and drop stale iptables rules.
++  - See upstream release notes: https://github.com/podman-container-tools/podman/blob/v6.1.2/RELEASE_NOTES.md#600
++
+ - `qt.platformTheme` no longer supports the `gtk2` option as GTK 2 had reached end-of-life and will be removed in Nixpkgs.
  
-diff --git a/nixos/tests/podman/dns.nix b/nixos/tests/podman/dns.nix
-new file mode 100644
-index 000000000000..a473030ef8ab
---- /dev/null
-+++ b/nixos/tests/podman/dns.nix
-@@ -0,0 +1,78 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "podman-dns";
-+
-+  meta = {
-+    maintainers = lib.teams.podman.members;
-+  };
-+
-+  nodes = {
-+    dns_iptables = {
-+      virtualisation.podman = {
-+        enable = true;
-+        defaultNetwork.settings.dns_enabled = true;
-+        dns.interfaces = [ "custom" ];
-+      };
-+
-+      networking.firewall.backend = "iptables";
-+    };
-+    dns_nftables = {
-+      virtualisation.podman = {
-+        enable = true;
-+        defaultNetwork.settings.dns_enabled = true;
-+        dns.interfaces = [ "custom" ];
-+      };
-+
-+      networking.firewall.backend = "nftables";
-+      networking.nftables.enable = true;
-+    };
-+    dns_firewalld = {
-+      virtualisation.podman = {
-+        enable = true;
-+        defaultNetwork.settings.dns_enabled = true;
-+      };
-+
-+      networking.firewall.backend = "firewalld";
-+      services.firewalld.enable = true;
-+      networking.nftables.enable = true;
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+
-+    def test_podman(node, network = None, interface = None):
-+        network_arg = ""
-+        if network is not None:
-+            network_arg = f"--network={network}"
-+            if interface is None:
-+                node.succeed(f"podman network create {network}")
-+            else:
-+                node.succeed(f"podman network create {network} --interface-name {interface}")
-+
-+        node.succeed(
-+            f"podman run -d {network_arg} --name=webserver -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin -w ${pkgs.writeTextDir "index.html" "<h1>Testing</h1>"} scratchimg ${pkgs.python3}/bin/python -m http.server 8000"
-+        )
-+        node.succeed("podman ps | grep webserver")
-+        node.wait_until_succeeds(
-+            f"podman run --rm {network_arg} --name=client -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg ${pkgs.curl}/bin/curl http://webserver:8000 | grep Testing"
-+        )
-+        node.succeed("podman stop webserver")
-+        node.succeed("podman rm webserver")
-+
-+        if network is not None:
-+            node.succeed(f"podman network rm {network}")
-+
-+    for node in machines:
-+        node.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+
-+        with subtest(f"aardvark-dns on node {node.name} in the default network"):
-+            test_podman(node, None)
-+
-+        with subtest(f"aardvark-dns on node {node.name} in a custom network"):
-+            test_podman(node, "custom", "custom")
-+
-+        with subtest(f"aardvark-dns on node {node.name} in an auto-named network"):
-+            test_podman(node, "auto", None)
-+  '';
-+}
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 985dd2ab9bae..8cf9df059f3e 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -158,9 +158,10 @@ buildGoModule (finalAttrs: {
- 
-   passthru = {
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
--      inherit (nixosTests) podman;
-       # related modules
-       inherit (nixosTests)
-+        podman
-+        podman-dns
-         podman-tls-ghostunnel
-         ;
-       oci-containers-podman = nixosTests.oci-containers.podman;
+ - `services.paperless` has been updated to paperless-ngx 3.0, a major release; review the [upstream v3 migration guide](https://docs.paperless-ngx.com/migration-v3/) before upgrading.
