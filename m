@@ -1,27 +1,17 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
-Date: Fri, 25 Sep 2026 12:39:09 +0000
-Message-ID: <566754.rc4104557197@nixpkgs.nixlore.dev>
-In-Reply-To: <566754.rc4102736772@nixpkgs.nixlore.dev>
-References: <566754@nixpkgs.nixlore.dev> <566754.rc4102736772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rmapi: 0.0.34 -> 0.0.35
+Date: Fri, 25 Sep 2026 12:44:16 +0000
+Message-ID: <566835.r5317754164@nixpkgs.nixlore.dev>
+In-Reply-To: <566835@nixpkgs.nixlore.dev>
+References: <566835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4104557197
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566835#pullrequestreview-5317754164
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +  prefetch-yarn-deps,
-> +  node-gyp-build,
-> +  node-gyp,
-> +  node-pre-gyp,
-> +  fixup-yarn-lock,
-> +
-> +  sandboxEnv ? [ ],
-> +  pythonFun ?
+Approved.
 
-Is it good now ?
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
