@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diamond: 2.2.7 -> 2.2.8
-Date: Fri, 25 Sep 2026 14:25:06 +0000
-Message-ID: <566720.c5834027787@nixpkgs.nixlore.dev>
-In-Reply-To: <566720@nixpkgs.nixlore.dev>
-References: <566720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshwifty: 0.4.10-beta-release -> 0.4.11-beta-release
+Date: Fri, 25 Sep 2026 14:25:07 +0000
+Message-ID: <566802.c5834028042@nixpkgs.nixlore.dev>
+In-Reply-To: <566802@nixpkgs.nixlore.dev>
+References: <566802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566720#issuecomment-5834027787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566802#issuecomment-5834028042
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@debtquity wants to merge this PR.
+@ungeskriptet wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
+- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
