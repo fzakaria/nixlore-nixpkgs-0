@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
-Date: Fri, 25 Sep 2026 14:24:21 +0000
-Message-ID: <519077.rc4105472818@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 14:26:11 +0000
+Message-ID: <519077.rc4105488626@nixpkgs.nixlore.dev>
 In-Reply-To: <519077.patch.e746bfdc57ff@nixpkgs.nixlore.dev>
 References: <519077@nixpkgs.nixlore.dev> <519077.patch.e746bfdc57ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#discussion_r4105472818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#discussion_r4105488626
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ut/ut2004/game.nix b/pkgs/by-name/ut/ut2004/game.nix
 > @@ -0,0 +1,172 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    autoPatchelfHook
-> +    copyDesktopItems
-> +    imagemagick
-> +    libarchive
-> +  ];
+> +    icon_src=ut2004/Help/Unreal.ico
+> +    mkdir -p icons/hicolor/{16x16,32x32,48x48}
+> +    magick -background none "$icon_src[5]" icons/hicolor/16x16/ut2004.png
+> +    magick -background none "$icon_src[7]" icons/hicolor/32x32/ut2004.png
+> +    magick -background none "$icon_src[6]" icons/hicolor/48x48/ut2004.png
+> +  '';
 > +
-> +  unpackPhase = ''
+> +  installPhase = ''
 
-If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
-
-It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
-
-Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
-
-## Examples
-
-### Before
-
-```nix
-  installPhase = ''
-    your commands
-  '';
-```
-
-### After
-
-```nix
-  installPhase = ''
-    runHook preInstall
-
-    your commands
-
-    runHook postInstall
-  '';
-```
-
-Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md
+Missing phase hooks as well.
