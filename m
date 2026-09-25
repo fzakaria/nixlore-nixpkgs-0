@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seqkit: 2.13.0 -> 2.14.0
-Date: Fri, 25 Sep 2026 18:51:34 +0000
-Message-ID: <566426.r5321518900@nixpkgs.nixlore.dev>
-In-Reply-To: <566426@nixpkgs.nixlore.dev>
-References: <566426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcc: 0.6.3 -> 0.6.4
+Date: Fri, 25 Sep 2026 18:52:24 +0000
+Message-ID: <566429.r5321528510@nixpkgs.nixlore.dev>
+In-Reply-To: <566429@nixpkgs.nixlore.dev>
+References: <566429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566426#pullrequestreview-5321518900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566429#pullrequestreview-5321528510
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
