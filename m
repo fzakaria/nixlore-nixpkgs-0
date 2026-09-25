@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] np2kai: Drop OPNA2608 from meta.maintainers, mark Unfree
-Date: Fri, 25 Sep 2026 11:09:31 +0000
-Message-ID: <566812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] np2kai: Remove OPNA2608 from meta.maintainers
+Date: Fri, 25 Sep 2026 11:09:32 +0000
+Message-ID: <566812.patch.cf87de9290d8@nixpkgs.nixlore.dev>
+In-Reply-To: <566812@nixpkgs.nixlore.dev>
+References: <566812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566812/commits/cf87de9290d8fa947621c1ef80c2334baadb3ca1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #565364.
+I no longer trust the upstream maintainer, so I will no longer look after this.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c4166100d0fc26d9159693dff6691f8e625e8ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566812
-base-commit: ed8ae0bd4d5124620230af6bfdd354ed44e1dc80
+ pkgs/by-name/np/np2kai/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/np/np2kai/package.nix b/pkgs/by-name/np/np2kai/package.nix
+index 3245c09ad3fb..e7b64870179d 100644
+--- a/pkgs/by-name/np/np2kai/package.nix
++++ b/pkgs/by-name/np/np2kai/package.nix
+@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "PC-9801 series emulator";
+     homepage = "https://github.com/AZO234/NP2kai";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ OPNA2608 ];
++    maintainers = [ ];
+     mainProgram = "${if enableX11 then "x" else "sdl"}np21kai";
+     platforms = lib.platforms.x86;
+   };
