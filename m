@@ -1,36 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] np2kai: Change license to Unfree
-Date: Fri, 25 Sep 2026 11:09:33 +0000
-Message-ID: <566812.patch.d8e240aac2f3@nixpkgs.nixlore.dev>
-In-Reply-To: <566812@nixpkgs.nixlore.dev>
-References: <566812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dsinternals: fix license
+Date: Fri, 25 Sep 2026 11:10:47 +0000
+Message-ID: <566813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566812/commits/d8e240aac2f3b5459427d09761bac712c216a32f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566813
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Licensing information on the repo cannot be fully trusted. This is a fork of Neko Project II, whose source code lacked a proper license for most of its bits, making it source-available Unfree code.
+Fixed an incorrect license. License-changing commit: https://github.com/p0dalirius/pydsinternals/commit/f1036beb808f91a1c77ca86cc8e7a2a3de384f5d
 
-(cherry picked from commit d454d2ec4736e669c256bddbc750850d83ed3402)
+Related to - https://github.com/NixOS/nixpkgs/issues/564638
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/np/np2kai/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/np/np2kai/package.nix b/pkgs/by-name/np/np2kai/package.nix
-index e7b64870179d..947addd0aa32 100644
---- a/pkgs/by-name/np/np2kai/package.nix
-+++ b/pkgs/by-name/np/np2kai/package.nix
-@@ -121,7 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "PC-9801 series emulator";
-     homepage = "https://github.com/AZO234/NP2kai";
--    license = lib.licenses.mit;
-+    # Information on the repo is untrustworthy.
-+    # This is a fork from the original np2, which lacked any licensing information for most of its code -> Unfree
-+    license = lib.licenses.unfree;
-     maintainers = [ ];
-     mainProgram = "${if enableX11 then "x" else "sdl"}np21kai";
-     platforms = lib.platforms.x86;
+GitHub: https://github.com/NixOS/nixpkgs/pull/566813
+base-commit: 3d663a05754312dfb337ca82fffdee42be92dbd8
