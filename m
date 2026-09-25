@@ -1,17 +1,31 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossover: init at 26.3.0
-Date: Fri, 25 Sep 2026 22:29:08 +0000
-Message-ID: <545022.c5840540685@nixpkgs.nixlore.dev>
-In-Reply-To: <545022@nixpkgs.nixlore.dev>
-References: <545022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
+Date: Fri, 25 Sep 2026 22:37:54 +0000
+Message-ID: <544993.rc4109176363@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.rc4062413392@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.rc4062413392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545022#issuecomment-5840540685
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4109176363
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to admit, I'm surprised this PR was merged when https://github.com/NixOS/nixpkgs/pull/464408 does the same thing, but for both Linux and Darwin. I'm making a PR to add Linux support on top of this PR, but I think we could have worked together on this. Having only Darwin supports limits a significant subset of Nix users from using Crossover.
+> diff --git a/pkgs/development/rocq-modules/rocqide-server/default.nix b/pkgs/development/rocq-modules/rocqide-server/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  mkRocqDerivation,
+> +  rocq-core,
+> +  version ? null,
+> +}:
+> +
+> +let
+> +  # If the version is not set, use the rocq-core version
+> +  version' = if isNull version then rocq-core.version else version;
 
-Just food for thought.. I recognise https://github.com/NixOS/nixpkgs/pull/464408 took a while to get going, though. I think I've got a fix for the license issue.
+Both were unfortunately not sufficient ;(
+
+`rocq-core` appears to be defined using `version = "master"` in the derivations that fetch the upstream of `rocq-prover/rocq` but end up as `rocq-core-dev` with `version = dev` after the builds. Thus I needed more version checks to make it work. But it should be fixed now!
+
+My solution may not be minimal but I feel that it is understandable and not too complicated without adding more maintainability burden for future releases.
