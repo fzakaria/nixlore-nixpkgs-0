@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: replace get_generations with a shell-based approach
-Date: Thu, 24 Sep 2026 18:27:56 +0000
-Message-ID: <560972.rc4097062497@nixpkgs.nixlore.dev>
-In-Reply-To: <560972.rc4091879274@nixpkgs.nixlore.dev>
-References: <560972@nixpkgs.nixlore.dev> <560972.rc4091879274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.0.3 -> 4.1.1
+Date: Fri, 25 Sep 2026 10:46:44 +0000
+Message-ID: <560798.c5831127182@nixpkgs.nixlore.dev>
+In-Reply-To: <560798@nixpkgs.nixlore.dev>
+References: <560798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560972#discussion_r4097062497
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560798#issuecomment-5831127182
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-
-Yes, good catch.
+@NixOS/nixpkgs-merge-bot merge
