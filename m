@@ -1,49 +1,52 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.donut-shellcode: restrict to x86 and x64
-Date: Fri, 25 Sep 2026 20:36:10 +0000
-Message-ID: <566950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.donut-shellcode: restrict to x86 and x64
+Date: Fri, 25 Sep 2026 20:36:11 +0000
+Message-ID: <566950.patch.85957cfb70f2@nixpkgs.nixlore.dev>
+In-Reply-To: <566950@nixpkgs.nixlore.dev>
+References: <566950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566950/commits/85957cfb70f21dce23fa0c0ad774c2cefe056018
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #563742
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566950
-base-commit: b29f52ef6dac07536605acc3316a7764e653fc36
+ .../python-modules/donut-shellcode/default.nix           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/donut-shellcode/default.nix b/pkgs/development/python-modules/donut-shellcode/default.nix
+index 118ffa80a5b2..e2d2593ce311 100644
+--- a/pkgs/development/python-modules/donut-shellcode/default.nix
++++ b/pkgs/development/python-modules/donut-shellcode/default.nix
+@@ -5,7 +5,7 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "donut-shellcode";
+   version = "1.1";
+   pyproject = true;
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "TheWover";
+     repo = "donut";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-gKa7ngq2+r4EYRdwH9AWnJodJjCdppzKch4Ve/4ZPhk=";
+   };
+ 
+@@ -27,8 +27,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to generate x86, x64, or AMD64+x86 position-independent shellcode";
+     homepage = "https://github.com/TheWover/donut";
+-    changelog = "https://github.com/TheWover/donut/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/TheWover/donut/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    platforms = with lib.platforms; i686 ++ x86_64;
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
