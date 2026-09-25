@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 11.4.3 -> 11.7.1
-Date: Fri, 25 Sep 2026 13:36:34 +0000
-Message-ID: <565925.r5318315184@nixpkgs.nixlore.dev>
-In-Reply-To: <565925@nixpkgs.nixlore.dev>
-References: <565925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: Rephrase doc-comment of 'legacyPackages'
+Date: Fri, 25 Sep 2026 13:48:47 +0000
+Message-ID: <565820.closed.1790344127@nixpkgs.nixlore.dev>
+In-Reply-To: <565820@nixpkgs.nixlore.dev>
+References: <565820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565925#pullrequestreview-5318315184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565820
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed without merging.
