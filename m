@@ -1,26 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfetch: init at 1.0.1
-Date: Fri, 25 Sep 2026 18:05:26 +0000
-Message-ID: <566894.rc4107286001@nixpkgs.nixlore.dev>
-In-Reply-To: <566894.patch.9f39b86cf47f@nixpkgs.nixlore.dev>
-References: <566894@nixpkgs.nixlore.dev> <566894.patch.9f39b86cf47f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtt: 11 -> 12
+Date: Fri, 25 Sep 2026 18:06:12 +0000
+Message-ID: <566702.r5321001670@nixpkgs.nixlore.dev>
+In-Reply-To: <566702@nixpkgs.nixlore.dev>
+References: <566702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894#discussion_r4107286001
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566702#pullrequestreview-5321001670
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfetch/package.nix b/pkgs/by-name/xf/xfetch/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+Approved.
 
-Lets use `finalAttrs` nixpkgs pattern instead of `rec` to avoid its drawbacks!
-- #315337
+Reviewed-by: linuxissuper <linuxissuper@users.noreply.github.com>
