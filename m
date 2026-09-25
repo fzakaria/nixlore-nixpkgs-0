@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Teamofeyy" <Teamofeyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmapi: 0.0.34 -> 0.0.35
-Date: Fri, 25 Sep 2026 12:34:05 +0000
-Message-ID: <554452.c5832435978@nixpkgs.nixlore.dev>
-In-Reply-To: <554452@nixpkgs.nixlore.dev>
-References: <554452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
+Date: Fri, 25 Sep 2026 12:39:40 +0000
+Message-ID: <554287.c5832514830@nixpkgs.nixlore.dev>
+In-Reply-To: <554287@nixpkgs.nixlore.dev>
+References: <554287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554452#issuecomment-5832435978
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#issuecomment-5832514830
+X-GitHub-Login: Teamofeyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566835
+I understand that this is most likely a false positive from the bot. I’m just worried that this tag might cause the review to take much longer.
