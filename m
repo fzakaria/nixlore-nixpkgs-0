@@ -1,60 +1,29 @@
-From: "hustlerone" <nine-ball@tutanota.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains: patch update_src.py so you can update oss IDE variants
-Date: Fri, 25 Sep 2026 17:42:14 +0000
-Message-ID: <566914.patch.d701ebd1867d@nixpkgs.nixlore.dev>
-In-Reply-To: <566914@nixpkgs.nixlore.dev>
-References: <566914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.anonymizer: 3.2.2 -> 3.2.3
+Date: Fri, 25 Sep 2026 17:44:11 +0000
+Message-ID: <566854.c5836844325@nixpkgs.nixlore.dev>
+In-Reply-To: <566854@nixpkgs.nixlore.dev>
+References: <566854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914/commits/d701ebd1867d3d290db22e283c4314444d55ad6c
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566854#issuecomment-5836844325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jetbrains/updater/jetbrains_nix_updater/update_src.py      | 3 +++
- .../updater/jetbrains_nix_updater/update_src_maven.py          | 2 +-
- pkgs/applications/editors/jetbrains/updater/updateInfo.json    | 2 +-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+@ap-1 wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src.py
-index 205f9d5d8c6d..65ae8571e46c 100644
---- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src.py
-+++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src.py
-@@ -151,6 +151,9 @@ def generate_jps_hash(config: UpdaterConfig, root_path: Path) -> str:
- 
- def run_src_update(ide: Ide, info: VersionInfo, config: UpdaterConfig) -> bool:
-     variant = ide.name.removesuffix("-oss")
-+    if variant.endswith("idea"):
-+        variant = variant.removeprefix("intellij-")
-+
-     try:
-         intellij_hash, intellij_outpath = prefetch_intellij_community(
-             variant, info.version
-diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py
-index 9213a0685068..f3dc4cfb748a 100644
---- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py
-+++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_src_maven.py
-@@ -93,7 +93,7 @@ def get_maven_deps_for_ide(config: UpdaterConfig, ide: Ide) -> list[dict]:
-                 "--out-link",
-                 root_path,
-                 "--attr",
--                f"jetbrains.{ide.name}.src.src",
-+                f"{ide.name}.src.src",
-             ],
-             cwd=config.nixpkgs_root,
-         )
-diff --git a/pkgs/applications/editors/jetbrains/updater/updateInfo.json b/pkgs/applications/editors/jetbrains/updater/updateInfo.json
-index 67c1d746eebc..13506a0efcc6 100644
---- a/pkgs/applications/editors/jetbrains/updater/updateInfo.json
-+++ b/pkgs/applications/editors/jetbrains/updater/updateInfo.json
-@@ -39,7 +39,7 @@
-       "aarch64-darwin": "https://download.jetbrains.com/idea/ideaIU-{version}-aarch64.dmg"
-     }
-   },
--  "intellij-dea-oss": {
-+  "intellij-idea-oss": {
-     "channel": "IU-RELEASE-licensing-RELEASE",
-     "urls": {}
-   },
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
