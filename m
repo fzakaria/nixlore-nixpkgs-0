@@ -1,27 +1,27 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.mlx{,-bin,-metal}: add Darwin wheel packaging
-Date: Fri, 25 Sep 2026 15:25:55 +0000
-Message-ID: <524484.rc4106015605@nixpkgs.nixlore.dev>
-In-Reply-To: <524484.patch.07f0d85e7d8e@nixpkgs.nixlore.dev>
-References: <524484@nixpkgs.nixlore.dev> <524484.patch.07f0d85e7d8e@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 15:31:24 +0000
+Message-ID: <524484.rc4106061609@nixpkgs.nixlore.dev>
+In-Reply-To: <524484.patch.79b4a3dc4da6@nixpkgs.nixlore.dev>
+References: <524484@nixpkgs.nixlore.dev> <524484.patch.79b4a3dc4da6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524484#discussion_r4106015605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524484#discussion_r4106061609
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx/metal.nix b/pkgs/development/python-modules/mlx/metal.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/development/python-modules/mlx/bin.nix b/pkgs/development/python-modules/mlx/bin.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +    updateScript = callPackage ./update-wheels.nix { };
-> +  };
+> +      "mlx-bin ${finalAttrs.version} requires mlx-metal ${finalAttrs.version}, but got ${mlx-metal.version}";
+> +    [ mlx-metal ];
 > +
-> +  meta = {
-> +    description = "Prebuilt Metal runtime for MLX";
-> +    homepage = "https://github.com/ml-explore/mlx";
-> +    changelog = "https://github.com/ml-explore/mlx/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
+> +  postInstall = ''
+> +    # The Python wheel expects libmlx.dylib and mlx.metallib to live under
+> +    # mlx/lib next to the extension module, but those files are shipped by the
+> +    # separate mlx-metal wheel.
+> +    ln -s ${mlx-metal}/${python.sitePackages}/mlx/lib $out/${python.sitePackages}/mlx/lib
 
-There's also metal_cpp inside the package that is `asl20`.
+We should also symlink `include` and `share`.
