@@ -1,62 +1,47 @@
-From: "LCS-Dev" <xtremexspc@gmail.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbqn: 0.11.0 -> 0.12.0
-Date: Fri, 25 Sep 2026 21:14:10 +0000
-Message-ID: <566959.patch.95cf472d5bef@nixpkgs.nixlore.dev>
-In-Reply-To: <566959@nixpkgs.nixlore.dev>
-References: <566959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hid-t150: 0.8a -> 1.0
+Date: Fri, 25 Sep 2026 21:14:39 +0000
+Message-ID: <566960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566959/commits/95cf472d5bef2e3c6ec16b198884c2c740170078
-X-GitHub-Login: LCS-Dev-Ergos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566960
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Singeli moves to 5187ed3, the commit that CBQN v0.12.0 pins as its
-build/singeliSubmodule. The bytecode and replxx pins are unchanged
-upstream, so those sources stay as they are.
+## Things done
 
-Changes: https://github.com/dzaima/CBQN/compare/v0.11.0...v0.12.0
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/interpreters/bqn/cbqn/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/interpreters/bqn/cbqn/sources.nix b/pkgs/development/interpreters/bqn/cbqn/sources.nix
-index 605837c4d735..2ef5a4078683 100644
---- a/pkgs/development/interpreters/bqn/cbqn/sources.nix
-+++ b/pkgs/development/interpreters/bqn/cbqn/sources.nix
-@@ -11,13 +11,13 @@
-     let
-       self = {
-         pname = "cbqn";
--        version = "0.11.0";
-+        version = "0.12.0";
- 
-         src = fetchFromGitHub {
-           owner = "dzaima";
-           repo = "CBQN";
-           rev = "v${self.version}";
--          hash = "sha256-ZXhCFLLUVJTgpJqMd97EMSoE4fwuqBJ742kzV662bnY=";
-+          hash = "sha256-QQuquhkD6engjcYG4HZwrJ0MVevwdOB2DM7uVn+r++U=";
-         };
-       };
-     in
-@@ -49,13 +49,13 @@
- 
-   singeli = {
-     pname = "singeli";
--    version = "0-unstable-2025-11-19";
-+    version = "0-unstable-2026-03-12";
- 
-     src = fetchFromGitHub {
-       owner = "mlochbaum";
-       repo = "Singeli";
--      rev = "2936c66b061b9df61cafc1f8d07a7ed53bf10bee";
--      hash = "sha256-vxxGmc0eQxKZN7G0GCGx7xjOWgB1a1jJIcbfbaQd2do=";
-+      rev = "5187ed3aa22a2257b63c04a5498ec756fa6263cb";
-+      hash = "sha256-7tCXKW/xEbZxlqG2GjqA2oVNel2EWb7I04aMyrZHVOE=";
-     };
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/566960
+base-commit: 8462f03cf6f6a51615428a474f83e9c14c154a5a
