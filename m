@@ -1,49 +1,58 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
-Date: Fri, 25 Sep 2026 11:24:21 +0000
-Message-ID: <566817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
+Date: Fri, 25 Sep 2026 11:24:22 +0000
+Message-ID: <566817.patch.6a5313a96312@nixpkgs.nixlore.dev>
+In-Reply-To: <566817@nixpkgs.nixlore.dev>
+References: <566817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817/commits/6a5313a96312059871eda9d7a23c718b778c9760
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/fcitx/fcitx5/compare/5.1.22...5.1.23
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566817
-base-commit: d94f7c365cceb294d4af9fd49a17a5733fd05e6f
+ pkgs/by-name/fc/fcitx5/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5/package.nix b/pkgs/by-name/fc/fcitx5/package.nix
+index 39d55091b4e2..c85319bf48fd 100644
+--- a/pkgs/by-name/fc/fcitx5/package.nix
++++ b/pkgs/by-name/fc/fcitx5/package.nix
+@@ -44,15 +44,15 @@ let
+     hash = "sha256-xEpdeEeSXuqeTS0EdI1ELNKN2SmaC1cu99kerE9abOs=";
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5";
+-  version = "5.1.22";
++  version = "5.1.23";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-t0Xn15su7nij9ll7EbQeIC75ScSwCoPOgPtTbuP4xN8=";
++    repo = finalAttrs.pname;
++    tag = finalAttrs.version;
++    hash = "sha256-5RDLAUqIOQiDt8CsMFXof8Y7F79Reyhpv7tcW57uw+Y=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -103,6 +103,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
+ 
+   passthru = {
+     updateScript = ./update.py;
+@@ -119,4 +120,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ poscat ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
