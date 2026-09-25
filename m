@@ -1,17 +1,17 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.restic: check that ExecStart is generated
-Date: Thu, 24 Sep 2026 17:56:15 +0000
-Message-ID: <564192.r5308173778@nixpkgs.nixlore.dev>
-In-Reply-To: <564192@nixpkgs.nixlore.dev>
-References: <564192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: 5.3p15 -> 5.3p20
+Date: Fri, 25 Sep 2026 06:23:52 +0000
+Message-ID: <564188.c5827890890@nixpkgs.nixlore.dev>
+In-Reply-To: <564188@nixpkgs.nixlore.dev>
+References: <564188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564192#pullrequestreview-5308173778
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564188#issuecomment-5827890890
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7628
