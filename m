@@ -1,31 +1,26 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/styleguide: reader assumption wording
-Date: Fri, 25 Sep 2026 14:42:28 +0000
-Message-ID: <566876.patch.9948fcd66874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/styleguide: wording changes
+Date: Fri, 25 Sep 2026 14:43:09 +0000
+Message-ID: <566876.r5319023051@nixpkgs.nixlore.dev>
 In-Reply-To: <566876@nixpkgs.nixlore.dev>
 References: <566876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566876/commits/9948fcd66874b2cd43c6918cace315150e30d436
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566876#pullrequestreview-5319023051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/styleguide.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation
 
-diff --git a/doc/styleguide.md b/doc/styleguide.md
-index c31bd6358dfe..6f3c63ca201a 100644
---- a/doc/styleguide.md
-+++ b/doc/styleguide.md
-@@ -2,7 +2,7 @@
- 
- Use this page as a reference and style guide for our internal and external documentation.
- 
--## Knowledge Expectations
-+## Assumptions about the reader
- 
- **Assume competence, not familiarity.**
- 
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
