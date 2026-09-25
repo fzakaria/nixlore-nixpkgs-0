@@ -1,44 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disktree: init at 0.10.1
-Date: Fri, 25 Sep 2026 19:53:29 +0000
-Message-ID: <566832.c5838641719@nixpkgs.nixlore.dev>
-In-Reply-To: <566832@nixpkgs.nixlore.dev>
-References: <566832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
+Date: Fri, 25 Sep 2026 19:53:55 +0000
+Message-ID: <566927.c5838647332@nixpkgs.nixlore.dev>
+In-Reply-To: <566927@nixpkgs.nixlore.dev>
+References: <566927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566832#issuecomment-5838641719
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#issuecomment-5838647332
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Command: `nixpkgs-review pr 566832`
-Commit: [`5e45b1d1a8ec835671d0ff340c156b986b38da56`](https://github.com/NixOS/nixpkgs/commit/5e45b1d1a8ec835671d0ff340c156b986b38da56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e45b1d1a8ec835671d0ff340c156b986b38da56..pull/566832/head))
-Merge: [`ec5cf9ea31f117c3b34699a9dd2e3f1d0912f938`](https://github.com/NixOS/nixpkgs/commit/ec5cf9ea31f117c3b34699a9dd2e3f1d0912f938)
+Command: `nixpkgs-review pr 566927`
+Commit: [`0c6f3474d785944c116800e15a44ff8365fa0211`](https://github.com/NixOS/nixpkgs/commit/0c6f3474d785944c116800e15a44ff8365fa0211) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c6f3474d785944c116800e15a44ff8365fa0211..pull/566927/head))
+Merge: [`4a46c0b129caff8fc6dea8d5de2efae403cdffe9`](https://github.com/NixOS/nixpkgs/commit/4a46c0b129caff8fc6dea8d5de2efae403cdffe9)
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36180583695/attempts/1
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36177354770/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- disktree
+  :white_check_mark: 1 package built:
+
+- spotifast
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- disktree
+  :white_check_mark: 1 package built:
+
+- spotifast
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- spotifast
