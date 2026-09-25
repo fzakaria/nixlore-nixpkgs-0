@@ -1,48 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttt: init at 1.8.0
-Date: Fri, 25 Sep 2026 19:35:36 +0000
-Message-ID: <566783.c5838424649@nixpkgs.nixlore.dev>
-In-Reply-To: <566783@nixpkgs.nixlore.dev>
-References: <566783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: avoid duplicating element-web
+Date: Fri, 25 Sep 2026 19:36:52 +0000
+Message-ID: <566867.r5321924425@nixpkgs.nixlore.dev>
+In-Reply-To: <566867@nixpkgs.nixlore.dev>
+References: <566867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566783#issuecomment-5838424649
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566867#pullrequestreview-5321924425
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Tested
 
-Command: `nixpkgs-review pr 566783`
-Commit: [`3ad0b658849dc5ad39526d7c5309bcdbf406428d`](https://github.com/NixOS/nixpkgs/commit/3ad0b658849dc5ad39526d7c5309bcdbf406428d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad0b658849dc5ad39526d7c5309bcdbf406428d..pull/566783/head))
-Merge: [`9563438de6cc910f2bc5f4f9310f5db257ec27c6`](https://github.com/NixOS/nixpkgs/commit/9563438de6cc910f2bc5f4f9310f5db257ec27c6)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36180022828/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ttt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ttt
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ttt
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
