@@ -1,17 +1,15 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.34.1
-Date: Fri, 25 Sep 2026 06:58:57 +0000
-Message-ID: <566690.r5314589250@nixpkgs.nixlore.dev>
-In-Reply-To: <566690@nixpkgs.nixlore.dev>
-References: <566690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.29.0 -> 1.30.0
+Date: Fri, 25 Sep 2026 07:00:11 +0000
+Message-ID: <566681.c5828298549@nixpkgs.nixlore.dev>
+In-Reply-To: <566681@nixpkgs.nixlore.dev>
+References: <566681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566690#pullrequestreview-5314589250
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566681#issuecomment-5828298549
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xhalo32 <xhalo32@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
