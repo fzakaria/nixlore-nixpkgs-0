@@ -1,36 +1,45 @@
-From: "Andreas Hartmann" <hartan@7x.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/nixos-tests: Clarify preconditions for `enableDebugHook`
-Date: Fri, 25 Sep 2026 12:54:58 +0000
-Message-ID: <566839.patch.2bbca8d4f8cc@nixpkgs.nixlore.dev>
-In-Reply-To: <566839@nixpkgs.nixlore.dev>
-References: <566839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapfast: init at 0.19.0
+Date: Fri, 25 Sep 2026 12:55:02 +0000
+Message-ID: <566828.c5832715380@nixpkgs.nixlore.dev>
+In-Reply-To: <566828@nixpkgs.nixlore.dev>
+References: <566828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839/commits/2bbca8d4f8ccf8aa345f97002c4535de42b032e6
-X-GitHub-Login: har7an
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566828#issuecomment-5832715380
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes readers immediately aware of common pitfalls when attempting
-to perform interactive NixOS test debugging.
----
- nixos/lib/testing/run.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index 25372bd23bdd..0e5a7a96c471 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -102,6 +102,11 @@ in
-         hook into the sandbox to connect with either the test driver via
-         `socat readline tcp:127.0.0.1:4444` or with the VMs via SSH and vsocks
-         (see also `sshBackdoor.enable`).
-+
-+        When using this option, consider running tests with build log output
-+        enabled and without remote builders. Otherwise you will not see the
-+        command required to attach to the test controller, and you cannot
-+        connect to the test controller, respectively.
-       '';
-     };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 566828`
+Commit: [`812178536d34334dfc31ed33d35d47dca97d44c7`](https://github.com/NixOS/nixpkgs/commit/812178536d34334dfc31ed33d35d47dca97d44c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/812178536d34334dfc31ed33d35d47dca97d44c7..pull/566828/head))
+Merge: [`712e206ef8dacfb705185f4165e640379ef28398`](https://github.com/NixOS/nixpkgs/commit/712e206ef8dacfb705185f4165e640379ef28398)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36134784540/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zapfast
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zapfast
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
