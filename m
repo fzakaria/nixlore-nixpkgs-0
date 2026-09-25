@@ -1,15 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.7 -> 2.1.8
-Date: Fri, 25 Sep 2026 21:36:30 +0000
-Message-ID: <566926.c5839985795@nixpkgs.nixlore.dev>
-In-Reply-To: <566926@nixpkgs.nixlore.dev>
-References: <566926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edhm-ui: 3.0.71 -> 3.0.72
+Date: Fri, 25 Sep 2026 21:38:14 +0000
+Message-ID: <566961.c5840006357@nixpkgs.nixlore.dev>
+In-Reply-To: <566961@nixpkgs.nixlore.dev>
+References: <566961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566926#issuecomment-5839985795
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566961#issuecomment-5840006357
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566961`
+Commit: `36aedebf62c77d33fba2f65e8947a0b7c5bda139`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- edhm-ui
