@@ -1,44 +1,49 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump korthout/backport-action from 4.6.0 to 4.6.1
-Date: Fri, 25 Sep 2026 11:24:00 +0000
-Message-ID: <566816.patch.cdb0fb82cead@nixpkgs.nixlore.dev>
-In-Reply-To: <566816@nixpkgs.nixlore.dev>
-References: <566816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
+Date: Fri, 25 Sep 2026 11:24:21 +0000
+Message-ID: <566817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566816/commits/cdb0fb82cead4787f6bed86b5aec921f6fa8dacf
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.6.0 to 4.6.1.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/2e830a1d0b8269505846ddd407a70876913ad1f8...6b65649031ac6d18ffdfd0c0820e9436f3fde22b)
+Diff: https://github.com/fcitx/fcitx5/compare/5.1.22...5.1.23
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-version: 4.6.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index ba5c06452664..6df5e18009fa 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -51,7 +51,7 @@ jobs:
- 
-       - name: Create backport PRs
-         id: backport
--        uses: korthout/backport-action@2e830a1d0b8269505846ddd407a70876913ad1f8 # v4.6.0
-+        uses: korthout/backport-action@6b65649031ac6d18ffdfd0c0820e9436f3fde22b # v4.6.1
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           add_author_as_reviewer: true
+GitHub: https://github.com/NixOS/nixpkgs/pull/566817
+base-commit: d94f7c365cceb294d4af9fd49a17a5733fd05e6f
