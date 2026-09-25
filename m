@@ -1,51 +1,143 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapfast: init at 0.19.0
-Date: Fri, 25 Sep 2026 12:12:08 +0000
-Message-ID: <566828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapfast: init at 0.19.0
+Date: Fri, 25 Sep 2026 12:12:09 +0000
+Message-ID: <566828.patch.45d5edeefbb2@nixpkgs.nixlore.dev>
+In-Reply-To: <566828@nixpkgs.nixlore.dev>
+References: <566828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566828/commits/45d5edeefbb278a353fe21d4c33230959ac57f50
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `zapfast`, a fast native WhatsApp client.
-
-Upstream: https://github.com/crmne/zapfast
-License: MIT
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566828
-base-commit: ea978a42a83a0ffb82838af486b0e7d6076b2e23
+ pkgs/by-name/za/zapfast/package.nix | 118 ++++++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/za/zapfast/package.nix
+
+diff --git a/pkgs/by-name/za/zapfast/package.nix b/pkgs/by-name/za/zapfast/package.nix
+new file mode 100644
+index 000000000000..48aacdff553b
+--- /dev/null
++++ b/pkgs/by-name/za/zapfast/package.nix
+@@ -0,0 +1,118 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  perl,
++  makeWrapper,
++  icnsify,
++  nix-update-script,
++  rcodesign,
++  alsa-lib,
++  libGL,
++  libx11,
++  libxkbcommon,
++  wayland,
++  libxcursor,
++  libxi,
++  libxrandr,
++  liberation_ttf,
++  apple-sdk_15,
++}:
++
++let
++  runtimeLibraries = [
++    libxkbcommon
++    wayland
++    libGL
++    libx11
++    libxcursor
++    libxi
++    libxrandr
++  ];
++in
++rustPlatform.buildRustPackage rec {
++  pname = "zapfast";
++  version = "0.19.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "crmne";
++    repo = "zapfast";
++    tag = "v${version}";
++    hash = "sha256-FDB9iAkDL2uaHKpSam1ehc8yGbrYbZy2A5NqE2oXs8Q=";
++  };
++
++  cargoHash = "sha256-VOpJLNyR8yl2NbEg17rCw/Uzci9d65pdwChlyj7o0H0=";
++
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++    perl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    rcodesign
++    icnsify
++  ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++      libGL
++      libx11
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
++
++  env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
++
++  cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--lib"
++    "--bin"
++    "zapfast"
++    # skips "--test" "macos_menu", AppKit menus test fails in build sandbox
++  ];
++
++  postFixup =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      wrapProgram $out/bin/zapfast \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      rcodesign sign "$out/Applications/ZapFast.app"
++    '';
++
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 packaging/applications/zapfast.desktop \
++        $out/share/applications/zapfast.desktop
++
++      install -Dm644 packaging/icons/zapfast.svg \
++        $out/share/icons/hicolor/scalable/apps/zapfast.svg
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      app="$out/Applications/ZapFast.app/Contents"
++      mkdir -p "$app/MacOS" "$app/Resources"
++      cp "$out/bin/zapfast" "$app/MacOS/zapfast"
++      icnsify packaging/macos/icon-1024.png -o "$app/Resources/zapfast.icns"
++      substitute packaging/macos/Info.plist "$app/Info.plist" \
++        --replace-fail __VERSION__ "${version}"
++    '';
++
++  passthru.updateScript = nix-update-script { };
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Fast native WhatsApp client";
++    homepage = "https://zapfast.rocks";
++    changelog = "https://github.com/crmne/zapfast/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ iedame ];
++    mainProgram = "zapfast";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}
