@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: fix 2.32.3-1 hash
-Date: Fri, 25 Sep 2026 10:56:17 +0000
-Message-ID: <566492.c5831242760@nixpkgs.nixlore.dev>
-In-Reply-To: <566492@nixpkgs.nixlore.dev>
-References: <566492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.14.0 -> 2.16.0
+Date: Fri, 25 Sep 2026 10:59:23 +0000
+Message-ID: <566281.merged.1790333963@nixpkgs.nixlore.dev>
+In-Reply-To: <566281@nixpkgs.nixlore.dev>
+References: <566281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566492#issuecomment-5831242760
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566281
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sigh... I do not have that much time right now. Can someone else please create a PR to fix that?
+Merged into master as 479ab39195944ef2be5e134d09f04e40eb6c7367.
