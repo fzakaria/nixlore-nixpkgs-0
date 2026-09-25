@@ -1,26 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/github-script:_only_trigger_Maintainers_elig?= =?utf-8?q?ible_to_merge_message_=E2=80=A6?=
-Date: Fri, 25 Sep 2026 16:32:54 +0000
-Message-ID: <566539.rc4106575626@nixpkgs.nixlore.dev>
-In-Reply-To: <566539@nixpkgs.nixlore.dev>
-References: <566539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
+Date: Fri, 25 Sep 2026 17:23:41 +0000
+Message-ID: <566358.c5836577133@nixpkgs.nixlore.dev>
+In-Reply-To: <566358@nixpkgs.nixlore.dev>
+References: <566358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539#discussion_r4106575626
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#issuecomment-5836577133
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -355,7 +355,16 @@ export async function handleMerge({
->        '',
->      ]
->  
-> -    if (eligible.size > 0 && !eligible.has(comment.user.id)) {
-> +    // Display Tip only if this is ready to merge by a maintainer
-> +    if (
-> +      (committers.intersection(approvals).size > 0 ||
-> +        (pull_request.user.login === 'nixpkgs-ci[bot]' &&
-
-if this clause is true, anyone should be able to merge, right? It would be better to update the message to reflect this
+The `nixpkgs-commit-linting` app sounds like a good idea to me. If we redo `‎ci/github-script/lint-commits.js‎` to that then I'd be happy to rebase this PR onto that and change to the same patter.
