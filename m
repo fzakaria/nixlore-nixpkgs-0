@@ -1,64 +1,61 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/ovn: init module
-Date: Fri, 25 Sep 2026 02:37:32 +0000
-Message-ID: <566699@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] openvswitch: allow read-only server config
+Date: Fri, 25 Sep 2026 02:37:33 +0000
+Message-ID: <566699.patch.d168798597a2@nixpkgs.nixlore.dev>
+In-Reply-To: <566699@nixpkgs.nixlore.dev>
+References: <566699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699/commits/d168798597a2c7442c516b2da844cae0ba40f56c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a nixos module for ovn. It also adds a new feature to openvswitch to
-allow to set external_ids in the local ovsdb - ovn module uses it to configure
-its settings.
+ovsdb-server only reads --config-file and rejects attempts to modify
+it through unixctl. Open the file read-only so immutable configurations
+from the Nix store can be used directly.
 
-The module supports basics: standalone and raft dbs (with tls); means to
-configure arbitrary external_ids; plus support for co-located controller
-instances (multiple chassis per node). (The last one is, arguably, an advanced
-configuration, but I added support because the module options shape would need
-an incompatible change later if we were not to lie down the groundwork now.)
+The OVN module added in subsequent commits uses these configurations.
 
+Assisted-by: Codex, gpt-5.6-sol high
 ---
+ pkgs/by-name/op/openvswitch/package.nix               |  3 +++
+ .../patches/allow-read-only-server-config.patch       | 11 +++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
 
-~~The series currently includes a few fixes for ovs and ovn that I need to upstream
-first before this series is merged. Marking as WIP. Posted for discussion.~~
-
-A few trivial patches are still vendorized. This is ready for review.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/566699
-base-commit: c83a35f1200b806ab5047b29e7933539dd62ebc9
+diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
+index 85541ae0868f..da0966aa6832 100644
+--- a/pkgs/by-name/op/openvswitch/package.nix
++++ b/pkgs/by-name/op/openvswitch/package.nix
+@@ -48,9 +48,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "tools"
+   ];
+ 
++  # Vendor Patchwork patches; the site is often unavailable.
+   patches = [
+     # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
+     ./patches/disable-bash-arg-completion-test.patch
++    # https://patchwork.ozlabs.org/project/openvswitch/patch/20260927232339.33508-1-ihar.hrachyshka@gmail.com/
++    ./patches/allow-read-only-server-config.patch
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch b/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
+new file mode 100644
+index 000000000000..641a5a703099
+--- /dev/null
++++ b/pkgs/by-name/op/openvswitch/patches/allow-read-only-server-config.patch
+@@ -0,0 +1,11 @@
++diff --git a/ovsdb/ovsdb-server.c b/ovsdb/ovsdb-server.c
++index 960f29048..49026768b 100644
++--- a/ovsdb/ovsdb-server.c
+++++ b/ovsdb/ovsdb-server.c
++@@ -644,5 +644,5 @@ reconfigure_ovsdb_server(struct server_config *server_config)
++     if (config_file_path) {
++-        file = fopen(config_file_path, "r+b");
+++        file = fopen(config_file_path, "rb");
++         if (!file) {
++             VLOG_ERR("failed to open configuration file '%s': %s",
++                      config_file_path, ovs_strerror(errno));
