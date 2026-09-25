@@ -1,51 +1,88 @@
-From: "xscriptor" <xscriptor@users.noreply.github.com>
+From: "X" <164530146+xscriptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfetch: init at 1.0.1
-Date: Fri, 25 Sep 2026 15:40:18 +0000
-Message-ID: <566894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfetch: init at 1.0.1
+Date: Fri, 25 Sep 2026 15:40:19 +0000
+Message-ID: <566894.patch.9f39b86cf47f@nixpkgs.nixlore.dev>
+In-Reply-To: <566894@nixpkgs.nixlore.dev>
+References: <566894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566894/commits/9f39b86cf47f47a5772d8c976d722d5d0129f5e8
 X-GitHub-Login: xscriptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [xfetch](https://github.com/xfetch-cli/xfetch), a fast, customizable cross-platform system information fetch tool for the terminal, written in Rust. It is built from source with `rustPlatform.buildRustPackage` using the `v1.0.1` release tag, and includes a `passthru.tests.version` smoke test (`xfetch --version`).
-
-> AI disclosure: the latest revision of this PR (hash fixes, `finalAttrs`/`tag` changes, the `passthru.tests.version` test and this description) was produced with the assistance of OpenCode v2.0.26 running DeepSeek V4.1 Flash, under my review. The package was built and its test suite was run before pushing.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/tree/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566894
-base-commit: 314fdd4533c7a0911ad4b25c1de333f58ba5e1b8
+ maintainers/maintainer-list.nix    |  6 ++++
+ pkgs/by-name/xf/xfetch/package.nix | 45 ++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/xf/xfetch/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6d26cf7b7477..267d70c2d312 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -32371,6 +32371,12 @@
+     githubId = 47603387;
+     name = "Mihók Martin";
+   };
++  xscriptor = {
++    email = "x@xscriptor.com";
++    github = "xscriptor";
++    githubId = 164530146;
++    name = "xscriptor";
++  };
+   xsteadfastx = {
+     email = "marvin@xsteadfastx.org";
+     github = "xsteadfastx";
+diff --git a/pkgs/by-name/xf/xfetch/package.nix b/pkgs/by-name/xf/xfetch/package.nix
+new file mode 100644
+index 000000000000..13ff0dda046a
+--- /dev/null
++++ b/pkgs/by-name/xf/xfetch/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  testers,
++  coreutils,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "xfetch";
++  version = "1.0.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "xfetch-cli";
++    repo = "xfetch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-5RBo7T/56ii/NjBi451sh49QXuelNCabxXhPrqjy50c=";
++  };
++
++  cargoHash = "sha256-6P8G57PNGMjEooEenx3M0YnMx4EKnI7WzUZqJ3Zs2Bk=";
++
++  nativeCheckInputs = [ coreutils ];
++
++  preCheck = ''
++    export HOME="$TMPDIR"
++    export XDG_CACHE_HOME="$TMPDIR/.cache"
++    export XDG_CONFIG_HOME="$TMPDIR/.config"
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++  };
++
++  meta = {
++    description = "Fast, customizable system information fetch tool for the terminal";
++    homepage = "https://github.com/xfetch-cli/xfetch";
++    changelog = "https://github.com/xfetch-cli/xfetch/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "xfetch";
++    maintainers = with lib.maintainers; [ xscriptor ];
++    platforms = lib.platforms.all;
++  };
++})
