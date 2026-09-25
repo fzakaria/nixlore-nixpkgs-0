@@ -1,37 +1,37 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] ovn: fix ACL CT TCP tests with newer Ncat
-Date: Fri, 25 Sep 2026 02:37:37 +0000
-Message-ID: <566699.patch.0cba821be3e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] ovn: honor --no-monitor for database servers
+Date: Fri, 25 Sep 2026 02:37:38 +0000
+Message-ID: <566699.patch.8a980751d3e6@nixpkgs.nixlore.dev>
 In-Reply-To: <566699@nixpkgs.nixlore.dev>
 References: <566699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699/commits/0cba821be3e55e9db31cdce93db1f86066cbb177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566699/commits/8a980751d3e6d18fd212979621d6dda10cbe727b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the listener --no-shutdown fix so Ncat clients do not exit
-before sending the test data. This fixes the intermittent system test
-failure seen with Ncat 7.96 and newer.
+Database startup unconditionally enables the OVS monitor despite the
+existing --no-monitor option. Make it conditional so the NixOS module
+can let systemd supervise and restart database servers directly.
 ---
  pkgs/by-name/ov/ovn/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ov/ovn/package.nix b/pkgs/by-name/ov/ovn/package.nix
-index 952e5d443953..8eb91262fc65 100644
+index 8eb91262fc65..874f7cc1949d 100644
 --- a/pkgs/by-name/ov/ovn/package.nix
 +++ b/pkgs/by-name/ov/ovn/package.nix
-@@ -75,6 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/ovn-org/ovn/commit/196afaf300bcd5a50a68917ba6c96282752a2b02.patch";
-       hash = "sha256-4Mo3SWbFcm1GM5jPfqTp71YUDtDn/BzrU8gB7fzb640=";
+@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/ovn-org/ovn/commit/fb3dbe3d9fb0c4e46874480b6ad30b4014b24b03.patch";
+       hash = "sha256-C3nucwyyouMY+CcfZQJrwIlpqq9Oh6vwuxKDKHnsQBA=";
      })
-+    # Prevent early listener FINs from interrupting ACL CT TCP tests.
++    # Allow systemd to supervise database servers directly.
 +    (fetchpatch {
-+      url = "https://github.com/ovn-org/ovn/commit/aa02ed31006e11b556ee8d1f6dc9e2539e2b70d2.patch";
-+      hash = "sha256-PLA7jP8p7uxvlJbGicxmRg4ueKW/pOMlNpphJ0epSLw=";
++      url = "https://github.com/ovn-org/ovn/commit/27d229960ae0c23683238b6a2744b8e31fa65e12.patch";
++      hash = "sha256-DT+jykJcsL9Kt0HbVk7e3X5p7S70sKMLSY6rRldZYeQ=";
 +    })
-   ];
- 
-   nativeBuildInputs = [
+     # Retry storing chassis indices and serialize concurrent allocations.
+     (fetchpatch {
+       url = "https://github.com/ovn-org/ovn/commit/cb3f002fcb4fa7987e63a40332bccdee96286311.patch";
