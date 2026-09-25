@@ -1,30 +1,30 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] pstree: remove homepage
-Date: Fri, 25 Sep 2026 21:51:10 +0000
-Message-ID: <566973.patch.b5316849fd48@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] obex_data_server: remove homepage
+Date: Fri, 25 Sep 2026 21:51:11 +0000
+Message-ID: <566973.patch.dbe2bc26d8cb@nixpkgs.nixlore.dev>
 In-Reply-To: <566973@nixpkgs.nixlore.dev>
 References: <566973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973/commits/b5316849fd48a38209e855f6583b7ce153f958fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973/commits/dbe2bc26d8cb8821b6ff4fdfb39b6ebc8e7bb630
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/pstree/package.nix | 1 -
+ pkgs/by-name/ob/obex_data_server/package.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ps/pstree/package.nix b/pkgs/by-name/ps/pstree/package.nix
-index 9ab45b646084..334ce16f568c 100644
---- a/pkgs/by-name/ps/pstree/package.nix
-+++ b/pkgs/by-name/ps/pstree/package.nix
-@@ -33,7 +33,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/ob/obex_data_server/package.nix b/pkgs/by-name/ob/obex_data_server/package.nix
+index cc02979615cd..606fa67647d2 100644
+--- a/pkgs/by-name/ob/obex_data_server/package.nix
++++ b/pkgs/by-name/ob/obex_data_server/package.nix
+@@ -42,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
    meta = {
-     description = "Show the set of running processes as a tree";
--    homepage = "http://www.thp.uni-duisburg.de/pstree/";
-     license = lib.licenses.gpl2;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
+-    homepage = "http://wiki.muiline.com/obex-data-server";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Plus;
+   };
