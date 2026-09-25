@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] rotp: fix homepage
-Date: Fri, 25 Sep 2026 22:34:14 +0000
-Message-ID: <566993.patch.368bd947c787@nixpkgs.nixlore.dev>
-In-Reply-To: <566993@nixpkgs.nixlore.dev>
-References: <566993@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] sphinx-fortran: fix homepage
+Date: Fri, 25 Sep 2026 22:34:15 +0000
+Message-ID: <566992.patch.81f75338fcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <566992@nixpkgs.nixlore.dev>
+References: <566992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993/commits/368bd947c787f63c45b0b3751e94bf66be232a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566992/commits/81f75338fcf149d01438fd6a401551f3aa1ac0db
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rotp/package.nix | 2 +-
+ pkgs/development/python-modules/sphinx-fortran/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ro/rotp/package.nix b/pkgs/by-name/ro/rotp/package.nix
-index 171eb688bdcc..4a8a8d913b17 100644
---- a/pkgs/by-name/ro/rotp/package.nix
-+++ b/pkgs/by-name/ro/rotp/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/python-modules/sphinx-fortran/default.nix b/pkgs/development/python-modules/sphinx-fortran/default.nix
+index 76e1f9f24e06..4d835b25630d 100644
+--- a/pkgs/development/python-modules/sphinx-fortran/default.nix
++++ b/pkgs/development/python-modules/sphinx-fortran/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage {
  
    meta = {
-     description = ''Open-source modernization of the 1993 classic "Master of Orion", written in Java'';
--    homepage = "https://www.remnantsoftheprecursors.com/";
-+    homepage = "https://github.com/rayfowler/rotp-public";
- 
-     # See LICENSE file in source repo for more details.
-     license = with lib.licenses; [
+     description = "Fortran domain and autodoc extensions to Sphinx";
+-    homepage = "http://sphinx-fortran.readthedocs.org/";
++    homepage = "http://sphinx-fortran.readthedocs.io/";
+     license = lib.licenses.cecill21;
+     maintainers = with lib.maintainers; [ loicreynier ];
+   };
