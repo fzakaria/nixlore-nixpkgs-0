@@ -1,22 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove unreachable homepages
-Date: Fri, 25 Sep 2026 22:10:41 +0000
-Message-ID: <566973.rc4109035261@nixpkgs.nixlore.dev>
-In-Reply-To: <566973.rc4108992738@nixpkgs.nixlore.dev>
-References: <566973@nixpkgs.nixlore.dev> <566973.rc4108992738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: fix URL handling
+Date: Fri, 25 Sep 2026 22:12:04 +0000
+Message-ID: <566976.r5323194898@nixpkgs.nixlore.dev>
+In-Reply-To: <566976@nixpkgs.nixlore.dev>
+References: <566976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4109035261
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566976#pullrequestreview-5323194898
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
-> @@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    meta = {
->      description = "Dragon Labs CR-8 Host Driver and Utilities";
-> -    homepage = "https://dragnlabs.com/";
+Approved.
 
-https://dragnlabs.com/ is reachable here, just a `Dragon Labs is Coming Soon` but it seems to be working.
+Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
