@@ -1,15 +1,27 @@
-From: "RumBugen" <RumBugen@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecs-agent: 1.106.2 -> 1.107.0
-Date: Fri, 25 Sep 2026 09:25:33 +0000
-Message-ID: <566695.c5830056214@nixpkgs.nixlore.dev>
-In-Reply-To: <566695@nixpkgs.nixlore.dev>
-References: <566695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 09:25:51 +0000
+Message-ID: <566754.rc4103083809@nixpkgs.nixlore.dev>
+In-Reply-To: <566754.rc4102885549@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev> <566754.rc4102885549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566695#issuecomment-5830056214
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4103083809
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    meta = {
+> +      maintainers = with lib.maintainers; [
+> +        sinavir
+> +      ];
+> +      description = "Grist is the evolution of spreadsheets";
+
+yes
