@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: fix ssh rule for multiple clients
-Date: Fri, 25 Sep 2026 12:11:09 +0000
-Message-ID: <550440.r5317440252@nixpkgs.nixlore.dev>
-In-Reply-To: <550440@nixpkgs.nixlore.dev>
-References: <550440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/river: init, kwm: init at 0.3.0, kwim: init at 0.2.0
+Date: Fri, 25 Sep 2026 19:42:31 +0000
+Message-ID: <550395.r5321970073@nixpkgs.nixlore.dev>
+In-Reply-To: <550395@nixpkgs.nixlore.dev>
+References: <550395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550440#pullrequestreview-5317440252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#pullrequestreview-5321970073
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
