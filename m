@@ -1,46 +1,70 @@
-From: "bloominstrong" <bloominstrong@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.6.21 -> 2.6.23
-Date: Fri, 25 Sep 2026 21:07:48 +0000
-Message-ID: <566840.c5839640797@nixpkgs.nixlore.dev>
-In-Reply-To: <566840@nixpkgs.nixlore.dev>
-References: <566840@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: kdePackages.plasma-pa
+Date: Fri, 25 Sep 2026 21:12:37 +0000
+Message-ID: <566869.c5839695529@nixpkgs.nixlore.dev>
+In-Reply-To: <566869@nixpkgs.nixlore.dev>
+References: <566869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566840#issuecomment-5839640797
-X-GitHub-Login: bloominstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566869#issuecomment-5839695529
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566840`
-Commit: `3fbe37278b147c6911e1796d51f1b5463ed95e7a`
-
+difference is in the generated intermediate `applet/.rcc/qmlcache/org.kde.plasma.volume_KDEDProxy_qml.cpp`
+```diff
+244,293c244
+< extern const QQmlPrivate::AOTCompiledFunction aotBuiltFunctions[] = {
+< { 2, 0, [](QV4::ExecutableCompilationUnit *contextUnit, QMetaType *argTypes) {
+<     struct { QV4::ExecutableCompilationUnit *compilationUnit; } c { contextUnit };
+<     const auto *aotContext = &c;
+<     Q_UNUSED(aotContext);
+<     argTypes[0] = QMetaType::fromType<QObject *>();
+< }, 
+<     [](const QQmlPrivate::AOTCompiledContext *aotContext, void **argv) {
+< Q_UNUSED(aotContext)
+< Q_UNUSED(argv)
+< // expression for proxy at line 14, column 9
+< struct Storage : QQmlPrivate::AOTTrackedLocalsStorage {
+< Storage(const QQmlPrivate::AOTCompiledContext *ctxt, void **a)   : aotContext(ctxt), argv(a) {}
+< void markObjects(QV4::MarkStack *markStack) const final {    Q_UNUSED(markStack);
+<     aotContext->mark(v2_0, markStack);
+< }
+< const QQmlPrivate::AOTCompiledContext *aotContext;
+< void **argv;
+< QObject *v2_0 = nullptr;
+< };
+< Storage s(aotContext, argv);
+< aotContext->setLocals(&s);
+< // generate_LoadQmlContextPropertyLookup
+< #ifndef QT_NO_DEBUG
+< aotContext->setInstructionPointer(2);
+< #endif
+< while (!aotContext->loadContextIdLookup(3, &s.v2_0)) {
+< #ifdef QT_NO_DEBUG
+< aotContext->setInstructionPointer(2);
+< #endif
+< aotContext->initLoadContextIdLookup(3);
+< if (aotContext->engine->hasError()) {
+< aotContext->setReturnValueUndefined();
+< if (argv[0]) {
+<     *static_cast<QObject * *>(argv[0]) = nullptr;
+< }
+< return;
+< }
+< }
+< {
+< }
+< {
+< }
+< // generate_Ret
+< if (argv[0]) {
+<     *static_cast<QObject * *>(argv[0]) = s.v2_0;
+< }
+< return;
+< }
+<  },{ 0, 0, nullptr, nullptr }};
 ---
-### `x86_64-linux`
-
-  ✅ 20 packages built:
-
-- CuboCore.coretoppings
-- amnezia-vpn
-- calyx-vpn
-- connman
-- connmanFull
-- connman_dmenu
-- crowbar
-- eddie
-- ivpn-service
-- ivpn-ui
-- kdePackages.plasma-mobile
-- kdePackages.plasma-nm
-- kdePackages.plasma-setup
-- namespaced-openvpn
-- networkmanager-openvpn
-- nordvpn
-- openvpn
-- openvpn-auth-ldap
-- pritunl-client
-- riseup-vpn
+> extern const QQmlPrivate::AOTCompiledFunction aotBuiltFunctions[] = { { 0, 0, nullptr, nullptr } };
+```
