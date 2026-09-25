@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parted: 3.7 -> 3.8
-Date: Fri, 25 Sep 2026 18:57:17 +0000
-Message-ID: <566522.merged.1790362637@nixpkgs.nixlore.dev>
-In-Reply-To: <566522@nixpkgs.nixlore.dev>
-References: <566522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.69.0 -> 0.70.1
+Date: Fri, 25 Sep 2026 18:59:48 +0000
+Message-ID: <566415.merged.1790362788@nixpkgs.nixlore.dev>
+In-Reply-To: <566415@nixpkgs.nixlore.dev>
+References: <566415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566522
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566415
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac0ad1efd3aef08ed3a6005c9adf90122253b383.
+Merged into master as e5eba588522b600a71932e988cafc0d592e94372.
