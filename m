@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ast-metrics: init at 0.43.1
-Date: Fri, 25 Sep 2026 18:37:30 +0000
-Message-ID: <562000.r5321356162@nixpkgs.nixlore.dev>
-In-Reply-To: <562000@nixpkgs.nixlore.dev>
-References: <562000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcevcdec: 4.2.1 -> 4.2.2
+Date: Fri, 25 Sep 2026 21:27:14 +0000
+Message-ID: <562017.r5322903819@nixpkgs.nixlore.dev>
+In-Reply-To: <562017@nixpkgs.nixlore.dev>
+References: <562017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#pullrequestreview-5321356162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562017#pullrequestreview-5322903819
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
