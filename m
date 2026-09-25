@@ -1,70 +1,37 @@
 From: "Anjishnu Banerjee" <kaezr.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qmk-udev-rules: migrate to new qmk_udev repo 0.1.23
-Date: Fri, 25 Sep 2026 10:37:48 +0000
-Message-ID: <566801.patch.fa1cf69240ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers; fix formatting
+Date: Fri, 25 Sep 2026 10:37:49 +0000
+Message-ID: <566801.patch.718aa46465cc@nixpkgs.nixlore.dev>
 In-Reply-To: <566801@nixpkgs.nixlore.dev>
 References: <566801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566801/commits/fa1cf69240ff36349488f7dfe3f220c7c2bcf694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566801/commits/718aa46465cc37b81d03471a634b4f84194fee92
 X-GitHub-Login: kaezrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (claude-sonnet-4-6)
 ---
- pkgs/by-name/qm/qmk-udev-rules/package.nix | 25 +++++++++++-----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ maintainers/maintainer-list.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/qm/qmk-udev-rules/package.nix b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-index 74527eaf3597..78dabc4da183 100644
---- a/pkgs/by-name/qm/qmk-udev-rules/package.nix
-+++ b/pkgs/by-name/qm/qmk-udev-rules/package.nix
-@@ -10,34 +10,33 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmk-udev-rules";
--  version = "0.27.13";
-+  version = "0.1.23";
- 
-   src = fetchFromGitHub {
-     owner = "qmk";
--    repo = "qmk_firmware";
--    tag = finalAttrs.version;
--    hash = "sha256-Zs508OQ0RYCg0f9wqR+VXUmVvhP/jCA3piwRq2ZpR84=";
-+    repo = "qmk_udev";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LpyYjngahl4ws0e8l3cSYiPc23Okiq1uhff/oAj9uMo=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9264a819469c..bc7276966456 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14661,10 +14661,10 @@
+     githubId = 99148867;
    };
- 
--  dontBuild = true;
--
-   nativeBuildInputs = [
-     udevCheckHook
-   ];
- 
-   doInstallCheck = true;
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -D util/udev/50-qmk.rules $out/lib/udev/rules.d/50-qmk.rules
-+  installFlags = [
-+    "PREFIX=$(out)"
-+  ];
- 
--    runHook postInstall
-+  postInstall = ''
-+    substituteInPlace $out/lib/udev/rules.d/50-qmk.rules \
-+      --replace-fail 'qmk_id %S%p' "$out/lib/udev/qmk_id %S%p"
-   '';
- 
-   meta = {
--    homepage = "https://github.com/qmk/qmk_firmware";
--    description = "Official QMK udev rules list";
-+    homepage = "https://github.com/qmk/qmk_udev";
-+    description = "A small program that udev uses to identify QMK keyboards";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
+   kaezrr = {
+-     name = "Anjishnu Banerjee";
+-     email = "kaezr.dev@gmail.com";
+-     github = "kaezrr";
+-     githubId = 107052359;
++    name = "Anjishnu Banerjee";
++    email = "kaezr.dev@gmail.com";
++    github = "kaezrr";
++    githubId = 107052359;
+   };
+   kagehisa = {
+     name = "Sven Woelfel";
