@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qui: 1.29.0 -> 1.30.0
-Date: Fri, 25 Sep 2026 07:02:17 +0000
-Message-ID: <566681.c5828321721@nixpkgs.nixlore.dev>
-In-Reply-To: <566681@nixpkgs.nixlore.dev>
-References: <566681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h2: 2.4.240 -> 2.5.252
+Date: Fri, 25 Sep 2026 07:03:05 +0000
+Message-ID: <566682.c5828329633@nixpkgs.nixlore.dev>
+In-Reply-To: <566682@nixpkgs.nixlore.dev>
+References: <566682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566681#issuecomment-5828321721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566682#issuecomment-5828329633
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pta2002 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: pta2002 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pta2002 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 566682`
+Commit: [`e7f4e32639ff5c0a7036ffadb4ca79f1d5acc516`](https://github.com/NixOS/nixpkgs/commit/e7f4e32639ff5c0a7036ffadb4ca79f1d5acc516) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7f4e32639ff5c0a7036ffadb4ca79f1d5acc516..pull/566682/head))
+Merge: [`d7b5da48be2a7cc7fd7a69ede976c30fd39b8456`](https://github.com/NixOS/nixpkgs/commit/d7b5da48be2a7cc7fd7a69ede976c30fd39b8456)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/36105304818/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- h2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- h2
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- h2
