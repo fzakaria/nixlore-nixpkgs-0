@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 2.3.0 -> 2.3.1
+Subject: Re: [PATCH 0/1] haskellPackages: Adjust to cudatoolkit being moved to alias
 Date: Fri, 25 Sep 2026 19:07:40 +0000
-Message-ID: <566722.r5321678654@nixpkgs.nixlore.dev>
-In-Reply-To: <566722@nixpkgs.nixlore.dev>
-References: <566722@nixpkgs.nixlore.dev>
+Message-ID: <566794.merged.1790363260@nixpkgs.nixlore.dev>
+In-Reply-To: <566794@nixpkgs.nixlore.dev>
+References: <566794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566722#pullrequestreview-5321678654
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566794
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3b7c21327f91a4876e0c4c793f09c804e9bd98f1.
