@@ -1,42 +1,26 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] miniupnpd: add booxter as maintainer
-Date: Fri, 25 Sep 2026 20:15:10 +0000
-Message-ID: <566944.patch.94ffc354fcfb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] miniupnpd: require nftables, drop iptables support
+Date: Fri, 25 Sep 2026 20:15:52 +0000
+Message-ID: <566944.r5322267100@nixpkgs.nixlore.dev>
 In-Reply-To: <566944@nixpkgs.nixlore.dev>
 References: <566944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566944/commits/94ffc354fcfb09e0f4d772ea054668895f99b8f3
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566944#pullrequestreview-5322267100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/miniupnpd.nix | 2 ++
- pkgs/by-name/mi/miniupnpd/package.nix           | 1 +
- 2 files changed, 3 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/networking/miniupnpd.nix b/nixos/modules/services/networking/miniupnpd.nix
-index 4b140c06d9f4..f3947559fa37 100644
---- a/nixos/modules/services/networking/miniupnpd.nix
-+++ b/nixos/modules/services/networking/miniupnpd.nix
-@@ -110,4 +110,6 @@ in
-       };
-     };
-   };
-+
-+  meta.maintainers = pkgs.miniupnpd.meta.maintainers;
- }
-diff --git a/pkgs/by-name/mi/miniupnpd/package.nix b/pkgs/by-name/mi/miniupnpd/package.nix
-index 71b54b1b4707..f55b27a7ba18 100644
---- a/pkgs/by-name/mi/miniupnpd/package.nix
-+++ b/pkgs/by-name/mi/miniupnpd/package.nix
-@@ -86,6 +86,7 @@ stdenv.mkDerivation rec {
-     description = "Daemon that implements the UPnP Internet Gateway Device (IGD) specification";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.bsd3;
-+    maintainers = [ lib.maintainers.booxter ];
-     mainProgram = "miniupnpd";
-   };
- }
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
