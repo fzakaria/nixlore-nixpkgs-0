@@ -1,15 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.14.0 -> 2.15.0
-Date: Fri, 25 Sep 2026 15:51:27 +0000
-Message-ID: <566368.merged.1790351487@nixpkgs.nixlore.dev>
-In-Reply-To: <566368@nixpkgs.nixlore.dev>
-References: <566368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add Gramps Web packages
+Date: Fri, 25 Sep 2026 15:53:48 +0000
+Message-ID: <566475.rc4106254332@nixpkgs.nixlore.dev>
+In-Reply-To: <566475.rc4103420878@nixpkgs.nixlore.dev>
+References: <566475@nixpkgs.nixlore.dev> <566475.rc4103420878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566368
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566475#discussion_r4106254332
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b6eeaa6f90344b19543cff897719d40b2282428f.
+> diff --git a/pkgs/development/python-modules/gedcom7/default.nix b/pkgs/development/python-modules/gedcom7/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "gedcom7" ];
+> +
+> +  meta = {
+> +    description = "GEDCOM 7 parser and serializer for Python";
+> +    homepage = "https://github.com/DavidMStraub/python-gedcom7";
+> +    changelog = "https://github.com/DavidMStraub/python-gedcom7/releases/tag/v${finalAttrs.version}";
+
+Applied your suggestion.
+
+For context: I'd originally used `finalAttrs.version` deliberately: there's an open nixpkgs issue (#367739) about `finalAttrs.src.tag` breaking if `src` is ever overridden to use `rev`.
