@@ -1,15 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: 1.5.2 -> 1.6.0
-Date: Fri, 25 Sep 2026 11:37:38 +0000
-Message-ID: <566800.c5831746355@nixpkgs.nixlore.dev>
-In-Reply-To: <566800@nixpkgs.nixlore.dev>
-References: <566800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_tools_versioned: fix license
+Date: Fri, 25 Sep 2026 11:37:44 +0000
+Message-ID: <566807.merged.1790336264@nixpkgs.nixlore.dev>
+In-Reply-To: <566807@nixpkgs.nixlore.dev>
+References: <566807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566800#issuecomment-5831746355
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566807
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as db6b1341719181fdd8f823326720fcf1623a890d.
