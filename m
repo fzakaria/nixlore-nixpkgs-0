@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/35] Merge master into staging-nixos
-Date: Fri, 25 Sep 2026 21:22:29 +0000
-Message-ID: <566964.patch.b989eaeac76e@nixpkgs.nixlore.dev>
-In-Reply-To: <566964@nixpkgs.nixlore.dev>
-References: <566964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.donut-shellcode: restrict to x86 and x64
+Date: Fri, 25 Sep 2026 21:22:30 +0000
+Message-ID: <566950.r5322864347@nixpkgs.nixlore.dev>
+In-Reply-To: <566950@nixpkgs.nixlore.dev>
+References: <566950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566964/commits/b989eaeac76ecc4024e4f981ef06f18bc14bb58b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566950#pullrequestreview-5322864347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b989eaeac76ecc4024e4f981ef06f18bc14bb58b is a merge and has no patch of its own.]
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
