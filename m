@@ -1,19 +1,15 @@
-From: "JakeHillion" <JakeHillion@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-librespot: 0.9.0 -> 0.10.3
-Date: Tue, 22 Sep 2026 16:51:46 +0000
-Message-ID: <548552.r5281074420@nixpkgs.nixlore.dev>
-In-Reply-To: <548552@nixpkgs.nixlore.dev>
-References: <548552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
+Date: Fri, 25 Sep 2026 09:56:57 +0000
+Message-ID: <548454.c5830467047@nixpkgs.nixlore.dev>
+In-Reply-To: <548454@nixpkgs.nixlore.dev>
+References: <548454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548552#pullrequestreview-5281074420
-X-GitHub-Login: JakeHillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#issuecomment-5830467047
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-0.10.0 looks good to me. This brings in new support for Spotify DJ, which I've tested and works. Tested the PCM output path, DJ & non-DJ streams, all works as expected casting over the network.
-
-Reviewed-by: JakeHillion <JakeHillion@users.noreply.github.com>
+@caniko thanks for testing my PR :) but I think your patch is better handled upstream.
