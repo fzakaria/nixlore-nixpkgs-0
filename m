@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuma-cp: 2.14.4 -> 2.14.5
-Date: Fri, 25 Sep 2026 02:42:27 +0000
-Message-ID: <566042.merged.1790304147@nixpkgs.nixlore.dev>
-In-Reply-To: <566042@nixpkgs.nixlore.dev>
-References: <566042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
+Date: Fri, 25 Sep 2026 05:17:05 +0000
+Message-ID: <565702.c5827209402@nixpkgs.nixlore.dev>
+In-Reply-To: <565702@nixpkgs.nixlore.dev>
+References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566042
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#issuecomment-5827209402
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f768e1ecb0fc3eeafe79f4c0ac269bc06e96b0fe.
+Thank you @reckenrode for this amazing work! 
+
+Any chance for 6.4.0 with android/musl/wasm sdk's?
