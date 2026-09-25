@@ -1,19 +1,26 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Incorrect licenses
-Date: Fri, 25 Sep 2026 13:38:48 +0000
-Message-ID: <564638.c5833350078@nixpkgs.nixlore.dev>
-In-Reply-To: <564638@nixpkgs.nixlore.dev>
-References: <564638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.*: move pkgs to by-name
+Date: Fri, 25 Sep 2026 13:40:31 +0000
+Message-ID: <564934.r5318357201@nixpkgs.nixlore.dev>
+In-Reply-To: <564934@nixpkgs.nixlore.dev>
+References: <564934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564638#issuecomment-5833350078
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564934#pullrequestreview-5318357201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m thinking of manually going through ~300–500 of these first, mainly to build up some experience and document the recurring exceptions. I’ve gone through the first 50 and already found 9 different corner cases.
+Thanks for contributing to the documentation
 
-Once I have a good understanding of the exceptions, I’d like to try building a similar updater for all packages where the source code is available.
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-The GitHub API also isn’t always reliable for license information.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
