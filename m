@@ -1,29 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-bug: 0.10.1 -> 0.11.0
-Date: Fri, 25 Sep 2026 15:15:02 +0000
-Message-ID: <565938.rc4105921708@nixpkgs.nixlore.dev>
-In-Reply-To: <565938.patch.d347ac79db8d@nixpkgs.nixlore.dev>
-References: <565938@nixpkgs.nixlore.dev> <565938.patch.d347ac79db8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libx11: add patch for CVE-2026-88806
+Date: Fri, 25 Sep 2026 15:16:18 +0000
+Message-ID: <565975.c5834795575@nixpkgs.nixlore.dev>
+In-Reply-To: <565975@nixpkgs.nixlore.dev>
+References: <565975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565938#discussion_r4105921708
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565975#issuecomment-5834795575
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-bug/package.nix b/pkgs/by-name/gi/git-bug/package.nix
-> @@ -1,30 +1,103 @@
-> [...]
-> +  __structuredAttrs = true;
->  
->    src = fetchFromGitHub {
->      owner = "git-bug";
->      repo = "git-bug";
->      rev = "v${finalAttrs.version}";
-> -    sha256 = "sha256-iLYhVv6QMZStuNtxvvIylFSVb1zLfC58NU2QJChFfug=";
-> +    sha256 = "sha256-lyQy6P929SQcmXZ1GI+5MtXoYD0b0xr69X9/y+1xCUs=";
+## `nixpkgs-review` result
 
-```suggestion
-    hash = "sha256-lyQy6P929SQcmXZ1GI+5MtXoYD0b0xr69X9/y+1xCUs=";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565975 --checkout commit --package libx11.tests --package xterm --package libx11`
+Commit: `ee5168c7c4bfbaa5bf59364f9047b4078c3725f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- libx11
+- libx11.dev (libx11.dev.dev, libx11.dev.man)
+- libx11.man (libx11.man.dev, libx11.man.man)
+- libx11.tests.pkg-config
+- xterm
