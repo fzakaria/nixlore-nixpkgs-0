@@ -1,19 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nccl4py: 0.5.0 -> 0.6.0
-Date: Fri, 25 Sep 2026 11:55:47 +0000
-Message-ID: <566419.r5317315921@nixpkgs.nixlore.dev>
-In-Reply-To: <566419@nixpkgs.nixlore.dev>
-References: <566419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb{,2-server}: fix license
+Date: Fri, 25 Sep 2026 11:57:51 +0000
+Message-ID: <566337.rc4104254043@nixpkgs.nixlore.dev>
+In-Reply-To: <566337.patch.3d936cbb36dc@nixpkgs.nixlore.dev>
+References: <566337@nixpkgs.nixlore.dev> <566337.patch.3d936cbb36dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566419#pullrequestreview-5317315921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566337#discussion_r4104254043
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/influxdb2-server/package.nix b/pkgs/by-name/in/influxdb2-server/package.nix
+> @@ -138,7 +138,10 @@ buildGoModule {
+>  
+>    meta = {
+>      description = "Open-source distributed time series database";
+> -    license = lib.licenses.mit;
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Same here. v2 seems to be MIT only as well
