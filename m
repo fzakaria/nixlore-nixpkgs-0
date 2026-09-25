@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fmoda3" <fmoda3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-core-utils: 7.2.1 -> 7.3.1
-Date: Fri, 25 Sep 2026 01:00:32 +0000
-Message-ID: <566691.patch.96b3daaf8a57@nixpkgs.nixlore.dev>
-In-Reply-To: <566691@nixpkgs.nixlore.dev>
-References: <566691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 2.3.1 -> 2.4.0
+Date: Fri, 25 Sep 2026 01:11:05 +0000
+Message-ID: <566687.c5824989239@nixpkgs.nixlore.dev>
+In-Reply-To: <566687@nixpkgs.nixlore.dev>
+References: <566687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566691/commits/96b3daaf8a576081578dadd950e3b3b4ab1f9269
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566687#issuecomment-5824989239
+X-GitHub-Login: fmoda3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/node-core-utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
-index 091781f0678e..4234a2eb47cc 100644
---- a/pkgs/by-name/no/node-core-utils/package.nix
-+++ b/pkgs/by-name/no/node-core-utils/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "node-core-utils";
--  version = "7.2.1";
-+  version = "7.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "node-core-utils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5RY4hXGbGyyUptDZhNIO/cDm7c4w4JaWLUfqRppJsp8=";
-+    hash = "sha256-JvZ6/S9QYDPMrPsCAET1Q6P8gwblDyDpKicsYulUg4Y=";
-   };
- 
--  npmDepsHash = "sha256-UTGun+Rt0wMCCtCjYzhYYLw9Y0XqEV93PuXnDwIg59k=";
-+  npmDepsHash = "sha256-aE8KH+BQUu8D20DBvWJmr8RWCa85bHjAWEDNZ8l2okg=";
- 
-   dontNpmBuild = true;
-   dontNpmPrune = true;
+@NixOS/nixpkgs-merge-bot merge
