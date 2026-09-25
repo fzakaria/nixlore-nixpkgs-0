@@ -1,37 +1,27 @@
-From: "Anjishnu Banerjee" <kaezr.dev@gmail.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers; fix formatting
-Date: Fri, 25 Sep 2026 10:37:49 +0000
-Message-ID: <566801.patch.718aa46465cc@nixpkgs.nixlore.dev>
-In-Reply-To: <566801@nixpkgs.nixlore.dev>
-References: <566801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grist-core: init at 1.7.19
+Date: Fri, 25 Sep 2026 10:40:01 +0000
+Message-ID: <566754.rc4103727574@nixpkgs.nixlore.dev>
+In-Reply-To: <566754.rc4102751115@nixpkgs.nixlore.dev>
+References: <566754@nixpkgs.nixlore.dev> <566754.rc4102751115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566801/commits/718aa46465cc37b81d03471a634b4f84194fee92
-X-GitHub-Login: kaezrr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566754#discussion_r4103727574
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +      "--ignore-engines"
+> +      "--ignore-platform"
+> +      "--no-progress"
+> +      "--non-interactive"
+> +      "--offline"
+> +    ];
+> +
+> +    configurePhase = ''
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9264a819469c..bc7276966456 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14661,10 +14661,10 @@
-     githubId = 99148867;
-   };
-   kaezrr = {
--     name = "Anjishnu Banerjee";
--     email = "kaezr.dev@gmail.com";
--     github = "kaezrr";
--     githubId = 107052359;
-+    name = "Anjishnu Banerjee";
-+    email = "kaezr.dev@gmail.com";
-+    github = "kaezrr";
-+    githubId = 107052359;
-   };
-   kagehisa = {
-     name = "Sven Woelfel";
+It seems we can in fact. Don't remeber why we did not use it
