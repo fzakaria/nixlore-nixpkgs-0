@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recode: 3.7.15 -> 3.7.16
-Date: Fri, 25 Sep 2026 18:19:05 +0000
-Message-ID: <566343.r5321142004@nixpkgs.nixlore.dev>
-In-Reply-To: <566343@nixpkgs.nixlore.dev>
-References: <566343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rancher: 2.15.1 -> 2.15.2
+Date: Fri, 25 Sep 2026 18:19:41 +0000
+Message-ID: <566344.r5321147568@nixpkgs.nixlore.dev>
+In-Reply-To: <566344@nixpkgs.nixlore.dev>
+References: <566344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566343#pullrequestreview-5321142004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566344#pullrequestreview-5321147568
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
