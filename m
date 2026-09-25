@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] exim: 4.99.5 -> 4.100.1
-Date: Fri, 25 Sep 2026 17:42:37 +0000
-Message-ID: <565460.merged.1790358157@nixpkgs.nixlore.dev>
-In-Reply-To: <565460@nixpkgs.nixlore.dev>
-References: <565460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatoolkit: move to aliases from all-packages
+Date: Fri, 25 Sep 2026 18:51:00 +0000
+Message-ID: <565306.c5837846397@nixpkgs.nixlore.dev>
+In-Reply-To: <565306@nixpkgs.nixlore.dev>
+References: <565306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565460
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565306#issuecomment-5837846397
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f16dc723a243931e453815e859c75f40aa894bf8.
+Some fixes for haskell after this: #566794.
