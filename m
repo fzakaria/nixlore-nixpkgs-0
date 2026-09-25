@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.social-auth-core: 5.1.0 -> 5.1.1
-Date: Fri, 25 Sep 2026 13:32:11 +0000
-Message-ID: <566459.reopened.1790343131@nixpkgs.nixlore.dev>
+Date: Fri, 25 Sep 2026 13:32:22 +0000
+Message-ID: <566459.closed.1790343142@nixpkgs.nixlore.dev>
 In-Reply-To: <566459@nixpkgs.nixlore.dev>
 References: <566459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
