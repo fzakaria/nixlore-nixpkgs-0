@@ -1,65 +1,50 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dejavu_fontsEnv: drop
-Date: Fri, 25 Sep 2026 12:20:56 +0000
-Message-ID: <566829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dejavu_fontsEnv: drop
+Date: Fri, 25 Sep 2026 12:20:57 +0000
+Message-ID: <566829.patch.f59162fa374a@nixpkgs.nixlore.dev>
+In-Reply-To: <566829@nixpkgs.nixlore.dev>
+References: <566829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566829/commits/f59162fa374a4f7bfccd705fdc760c5ac8175708
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #562118
-
 It really just contains a single symlink pointing $out/share to ${dejavu_fonts}/share
-```
---- /nix/store/nl0g3sw2iqy7fv76191w4aqcw8mkbhgk-dejavu-fonts-2.37
-+++ /nix/store/71mxn2pyq807r32qsd2mdszkajhlb39q-dejavu-fonts-2.37
-│   --- /tmp/diffoscope_2quqyb3e_store/tmpgq9txsq1
-├── +++ /nix/store/71mxn2pyq807r32qsd2mdszkajhlb39q-dejavu-fonts-2.37/share
-│ ├── stat {}
-│ │ @@ -1,7 +1,7 @@
-│ │  
-│ │ -  Size: 67        	Blocks: 8          IO Block: 4096   symbolic link
-│ │ -Device: 254,0	Access: (0777/lrwxrwxrwx)  Uid: (    0/    root)   Gid: (    0/    root)
-│ │ +  Size: 4096      	Blocks: 8          IO Block: 4096   directory
-│ │ +Device: 254,0	Access: (0555/dr-xr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
-│ │  
-│ │  Modify: 1970-01-01 00:00:01.000000000 +0000
-```
-## Things done
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566829
-base-commit: 6ed00368f4fef9624a1fbb5666c1068821787daa
+ pkgs/by-name/de/dejavu_fontsEnv/package.nix | 9 ---------
+ pkgs/top-level/aliases.nix                  | 1 +
+ 2 files changed, 1 insertion(+), 9 deletions(-)
+ delete mode 100644 pkgs/by-name/de/dejavu_fontsEnv/package.nix
+
+diff --git a/pkgs/by-name/de/dejavu_fontsEnv/package.nix b/pkgs/by-name/de/dejavu_fontsEnv/package.nix
+deleted file mode 100644
+index 2e215d31f691..000000000000
+--- a/pkgs/by-name/de/dejavu_fontsEnv/package.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{
+-  buildEnv,
+-  dejavu_fonts,
+-}:
+-
+-buildEnv {
+-  inherit (dejavu_fonts) pname version;
+-  paths = [ dejavu_fonts.out ];
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ca4ea516f18d..561545e6b042 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -690,6 +690,7 @@ mapAliases {
+   deepsea = throw "deepsea has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
+   defuddle-cli = warnAlias "defuddle-cli has been renamed to/replaced by 'defuddle'" defuddle; # Added 2026-04-16
+   degit-rs = throw "'degit-rs' has been removed because it is unmaintained upstream and has vulnerable dependencies."; # Added 2025-07-11
++  dejavu_fontsEnv = throw "'dejavu_fontsEnv' has been removed as its content is identical to 'dejavu_fonts'."; # Added 2026-09-25
+   deltachat-cursed = throw "'deltachat-cursed' has been renamed to/replaced by 'arcanechat-tui'"; # Converted to throw 2025-10-27
+   deltatouch = throw "'deltatouch' has been removed as it depended on qt5 webengine which reached EOL"; # Added 2026-04-25
+   desktop-postflop = throw "'desktop-postflop' has been removed as it has been unmaintained upstream since October 2023 and depended on webkitgtk 4.0"; # Added 2026-06-07
