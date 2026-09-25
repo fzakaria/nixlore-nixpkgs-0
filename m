@@ -1,51 +1,34 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "FireFly" <firefly@firefly.nu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-option: show option value more conservatively
-Date: Fri, 25 Sep 2026 23:16:30 +0000
-Message-ID: <567000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-option: show option value more conservatively
+Date: Fri, 25 Sep 2026 23:16:31 +0000
+Message-ID: <567000.patch.e31070ee4303@nixpkgs.nixlore.dev>
+In-Reply-To: <567000@nixpkgs.nixlore.dev>
+References: <567000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567000/commits/e31070ee4303c7fd2f94620bea01a11ed95cc7bb
 X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported in #453165, `nixos-option` currently dies if you ask it to print an option whose value is a module where suboptions lack a defined value at all.  This is because we try to pretty-print the value, and accessing the value of an option without one defined throws.
-
-Not really wanting to write a full second pretty-printer, this uses the same `safeToPretty` helper as the recursive case already uses, so that the value is printed as a red `«error»`. This way, at least one can read the other information `nixos-option` provides.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use safeToPretty helper for showing the option value also in the non-
+recursive case.  This avoids fully erroring out when e.g. a suboption
+lacks a defined value and we try to (recursively) pretty-print it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567000
-base-commit: dc24891ed057191a65d8b645247feb71b4c28188
+ pkgs/by-name/ni/nixos-option/nixos-option.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ni/nixos-option/nixos-option.nix b/pkgs/by-name/ni/nixos-option/nixos-option.nix
+index 9ffe7beb62c6..b7c892980bd5 100644
+--- a/pkgs/by-name/ni/nixos-option/nixos-option.nix
++++ b/pkgs/by-name/ni/nixos-option/nixos-option.nix
+@@ -125,7 +125,7 @@ let
+     in
+     lib.concatStringsSep "\n\n" (
+       lib.concatLists [
+-        (entry true "Value" (toPretty value))
++        (entry true "Value" (safeToPretty value))
+         (entry (option ? default) "Default" (toPretty option.default))
+         (entry (option ? type) "Type" (option.type.description))
+         (entry (option ? description) "Description" (lib.removeSuffix "\n" option.description))
