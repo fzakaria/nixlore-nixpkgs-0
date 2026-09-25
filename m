@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.14.0 -> 2.16.0
-Date: Fri, 25 Sep 2026 11:39:26 +0000
-Message-ID: <566281.c5831767995@nixpkgs.nixlore.dev>
-In-Reply-To: <566281@nixpkgs.nixlore.dev>
-References: <566281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb{,2-server}: fix license
+Date: Fri, 25 Sep 2026 11:55:46 +0000
+Message-ID: <566337.rc4104239899@nixpkgs.nixlore.dev>
+In-Reply-To: <566337.patch.3d936cbb36dc@nixpkgs.nixlore.dev>
+References: <566337@nixpkgs.nixlore.dev> <566337.patch.3d936cbb36dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566281#issuecomment-5831767995
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566337#discussion_r4104239899
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566821
+> diff --git a/pkgs/by-name/in/influxdb/package.nix b/pkgs/by-name/in/influxdb/package.nix
+> @@ -100,7 +100,10 @@ buildGoModule (finalAttrs: {
+>  
+>    meta = {
+>      description = "Open-source distributed time series database";
+> -    license = lib.licenses.mit;
+> +    license = with lib.licenses; [
+> +      asl20
+> +      mit
+> +    ];
+
+Any source for this? From what I could tell 1.12.2 was MIT: https://github.com/influxdata/influxdb/blob/v1.12.2/README.md
