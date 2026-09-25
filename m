@@ -1,21 +1,40 @@
-From: "jackboykin" <jackboykin@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] ghostscript: 10.07.1 -> 10.08.0
-Date: Fri, 25 Sep 2026 17:55:40 +0000
-Message-ID: <566918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 10.07.1 -> 10.08.0
+Date: Fri, 25 Sep 2026 17:55:41 +0000
+Message-ID: <566918.patch.8fe8bd33e44e@nixpkgs.nixlore.dev>
+In-Reply-To: <566918@nixpkgs.nixlore.dev>
+References: <566918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566918/commits/8fe8bd33e44e4bd6b9edd89e143995763b59848a
 X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick of #566416 from staging. Close if it's not worth bringing forward.
-
-ghostscript 10.08.0 fixes [CVE-2026-39919](https://nvd.nist.gov/vuln/detail/CVE-2026-39919) (CVSS 9.3) and the bugs behind a [public command-execution PoC](https://github.com/v12-security/pocs/tree/main/ghostscript), which can chain into code execution through Dolphin from a single link click.
-
-cc @vcunat @tobim
-
+https://ghostscript.readthedocs.io/en/gs10.08.0/News.html
+(cherry picked from commit e909f2a01d67cdeeed13d9ae470934ce48c1dae2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566918
-base-commit: add458b2a4b92d5e483a9082babb30d74e9b295d
+ pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index 6cd7c4b18ed1..f879a04b18ef 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -67,13 +67,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.07.1";
++  version = "10.08.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }/ghostscript-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
++    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
+   };
+ 
+   patches = [
