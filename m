@@ -1,51 +1,31 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspcud: fix license
-Date: Fri, 25 Sep 2026 11:15:15 +0000
-Message-ID: <566814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspcud: fix license
+Date: Fri, 25 Sep 2026 11:15:16 +0000
+Message-ID: <566814.patch.b341ee38ccd0@nixpkgs.nixlore.dev>
+In-Reply-To: <566814@nixpkgs.nixlore.dev>
+References: <566814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566814/commits/b341ee38ccd050cf5de13822733fd45d4787267c
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. License-changing commit: https://github.com/potassco/aspcud/commit/446d8f31824926d8dc5c44f9560bc692f8e3e9df
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566814
-base-commit: 9a4cace81924169a5c0355122fb160c0ad7d9d43
+ pkgs/by-name/as/aspcud/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/as/aspcud/package.nix b/pkgs/by-name/as/aspcud/package.nix
+index 5d83cc86be8c..6ea1d69aa2c3 100644
+--- a/pkgs/by-name/as/aspcud/package.nix
++++ b/pkgs/by-name/as/aspcud/package.nix
+@@ -53,6 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://potassco.org/aspcud/";
+     platforms = lib.platforms.all;
+     maintainers = [ lib.maintainers.hakuch ];
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.mit;
+   };
+ })
