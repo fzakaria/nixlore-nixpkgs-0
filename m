@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] ne: fix homepage
-Date: Sat, 26 Sep 2026 10:22:09 +0000
-Message-ID: <567134.patch.175461cb6c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] meli: fix homepage
+Date: Sat, 26 Sep 2026 10:22:10 +0000
+Message-ID: <567134.patch.946c51de5279@nixpkgs.nixlore.dev>
 In-Reply-To: <567134@nixpkgs.nixlore.dev>
 References: <567134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567134/commits/175461cb6c1d2e3bff3b29f11536940538ea4e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567134/commits/946c51de527982491981e257d4dd666b33fb4406
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/ne/package.nix | 2 +-
+ pkgs/by-name/me/meli/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/ne/package.nix b/pkgs/by-name/ne/ne/package.nix
-index fe98c81a2018..1e66a2085226 100644
---- a/pkgs/by-name/ne/ne/package.nix
-+++ b/pkgs/by-name/ne/ne/package.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index f4332eba458c..633ffb9d93fb 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage rec {
    meta = {
-     description = "Nice editor";
--    homepage = "https://ne.di.unimi.it/";
-+    homepage = "https://github.com/vigna/ne";
-     changelog = "https://github.com/vigna/ne/releases/tag/${finalAttrs.version}";
-     downloadPage = "https://github.com/vigna/ne";
-     longDescription = ''
+     description = "Terminal e-mail client and e-mail client library";
+     mainProgram = "meli";
+-    homepage = "https://meli.delivery";
++    homepage = "https://meli-email.org/";
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [
+       _0x4A6F
