@@ -1,65 +1,77 @@
-From: "moeleak" <moeleak@users.noreply.github.com>
+From: "MoeLeak" <i@leak.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: use static Noto CJK fonts on linux
-Date: Sat, 26 Sep 2026 05:06:04 +0000
-Message-ID: <567062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: use static Noto CJK fonts on linux
+Date: Sat, 26 Sep 2026 05:06:05 +0000
+Message-ID: <567062.patch.751885f83960@nixpkgs.nixlore.dev>
+In-Reply-To: <567062@nixpkgs.nixlore.dev>
+References: <567062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567062/commits/751885f839601ba99cb9ba5f95321b07bb9a6cce
 X-GitHub-Login: moeleak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WeChat on Linux bundles its own statically linked Qt 5.15 and FreeType. With the variable Noto CJK fonts that `noto-fonts-cjk-sans` ships (`NotoSansCJK-VF.otf.ttc`), text typed into the message input box is rendered at the fonts' default Thin weight, while chat messages render at the expected weight. This affects the default NixOS font setup, since `fonts.enableDefaultPackages` (enabled by default for graphical desktops) installs the variable fonts.
+WeChat on Linux bundles its own statically linked Qt 5.15 and FreeType.
+With the variable Noto CJK fonts (NotoSansCJK-VF.otf.ttc, as shipped by
+noto-fonts-cjk-sans), text in the message input box is rendered at the
+fonts' default Thin weight, while chat messages render at the expected
+weight.
 
-This change points WeChat at its own fontconfig config, exported as `FONTCONFIG_FILE` from the FHS env profile, which:
+Point WeChat at a fontconfig config that includes the system one, hides
+the variable Noto CJK fonts and adds noto-fonts-cjk-sans-static instead.
 
-- includes the system `/etc/fonts/fonts.conf`, so system and user font settings still apply;
-- rejects the variable Noto Sans CJK, Noto Sans Mono CJK and Noto Serif CJK font files;
-- adds `noto-fonts-cjk-sans-static`, so CJK text still falls back to Noto Sans CJK.
-
-Only the CJK variable fonts are hidden. Other variable fonts such as the Latin Noto Sans default to their Regular instance and render fine.
-
-Trade-off: `noto-fonts-cjk-sans-static` (~125 MiB) is added to the closure of `wechat` on Linux. Darwin is unaffected.
-
-Tested on NixOS x86_64-linux: with this change, the running WeChat process has `FONTCONFIG_FILE` set and maps `NotoSansCJK-Regular.ttc` instead of `NotoSansCJK-VF.otf.ttc`, and the input box renders at regular weight.
-
-Related open PRs that also touch `linux.nix`: #539457 (sets `LC_NUMERIC=C` via `runScript`) and #560225 (draft refactor to the deb source). I'm happy to rebase on whichever lands first.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-AI disclosure: the change, the commit message and this description were drafted with Claude Code (Claude Opus 5.5). I reviewed them and tested the change on my NixOS machine.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567062
-base-commit: fc805333a7b12d3e2926d1bfdeb59629a8f78baa
+ pkgs/by-name/we/wechat/linux.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/by-name/we/wechat/linux.nix b/pkgs/by-name/we/wechat/linux.nix
+index 6c0773050cce..44bae8b106f7 100644
+--- a/pkgs/by-name/we/wechat/linux.nix
++++ b/pkgs/by-name/we/wechat/linux.nix
+@@ -4,6 +4,8 @@
+   src,
+   meta,
+   appimageTools,
++  noto-fonts-cjk-sans-static,
++  writeText,
+ }:
+ 
+ let
+@@ -13,12 +15,35 @@ let
+       patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/wechat/wechat
+     '';
+   };
++
++  # WeChat (which statically links Qt and FreeType) renders the variable Noto
++  # CJK fonts at their default Thin weight in places such as the message input
++  # box. Hide them from WeChat and provide the static fonts instead.
++  fontsConf = writeText "wechat-fonts.conf" ''
++    <?xml version="1.0"?>
++    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
++    <fontconfig>
++      <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
++      <dir>${noto-fonts-cjk-sans-static}/share/fonts</dir>
++      <selectfont>
++        <rejectfont>
++          <glob>*/NotoSansCJK-VF.otf.ttc</glob>
++          <glob>*/NotoSansMonoCJK-VF.otf.ttc</glob>
++          <glob>*/NotoSerifCJK-VF.otf.ttc</glob>
++        </rejectfont>
++      </selectfont>
++    </fontconfig>
++  '';
+ in
+ appimageTools.wrapAppImage {
+   inherit pname version meta;
+ 
+   src = appimageContents;
+ 
++  profile = ''
++    export FONTCONFIG_FILE=${fontsConf}
++  '';
++
+   extraInstallCommands = ''
+     mkdir -p $out/share/applications
+     cp ${appimageContents}/wechat.desktop $out/share/applications/
