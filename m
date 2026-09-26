@@ -1,15 +1,15 @@
-From: "LCS-Dev-Ergos" <LCS-Dev-Ergos@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.lldb: fix build on darwin
-Date: Sat, 26 Sep 2026 17:36:09 +0000
-Message-ID: <567008.c5848374298@nixpkgs.nixlore.dev>
-In-Reply-To: <567008@nixpkgs.nixlore.dev>
-References: <567008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dblab: 0.50.0 -> 0.51.0
+Date: Sat, 26 Sep 2026 17:39:17 +0000
+Message-ID: <566962.merged.1790444357@nixpkgs.nixlore.dev>
+In-Reply-To: <566962@nixpkgs.nixlore.dev>
+References: <566962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567008#issuecomment-5848374298
-X-GitHub-Login: LCS-Dev-Ergos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566962
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for running the review! The `lldb-manpages` failure isn't caused by this change: it fails the same way on master, on Linux as well (e.g. https://hydra.nixos.org/build/346824230), because LLDB 23's `docs/conf.py` now imports `llvm_sphinx` from `utils/docs`, which isn't part of the source we unpack for LLDB. I'd rather keep this PR to the codesign fix, but I'm happy to look at the manpages in a separate PR.
+Merged into master as 05b6359eca00b6c5de86e37d0eaa5bc60158f26d.
