@@ -1,15 +1,15 @@
-From: "aurelivia" <aurelivia@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
-Date: Thu, 24 Sep 2026 17:11:46 +0000
-Message-ID: <475318.c5818692486@nixpkgs.nixlore.dev>
-In-Reply-To: <475318@nixpkgs.nixlore.dev>
-References: <475318@nixpkgs.nixlore.dev>
+Subject: Re: epiphany: wrong font on startup page
+Date: Sat, 26 Sep 2026 11:04:09 +0000
+Message-ID: <475132.c5845714779@nixpkgs.nixlore.dev>
+In-Reply-To: <475132@nixpkgs.nixlore.dev>
+References: <475132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-5818692486
-X-GitHub-Login: aurelivia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475132#issuecomment-5845714779
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera Hiya, I feel a bit bad, and I've considered just sticking to it anyways as I said I would, but I've actually moved off of waterfox a while ago for various reasons (rip arkenfox), so it's probably a good idea not to have me as a maintainer for a package I no longer actively use... Sorry about that.
+Upstream problem https://invent.kde.org/plasma/kde-gtk-config/-/merge_requests/151
