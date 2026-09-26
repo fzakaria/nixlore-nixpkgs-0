@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: petsc (rocm)
-Date: Sat, 26 Sep 2026 13:20:27 +0000
-Message-ID: <566900.c5846602076@nixpkgs.nixlore.dev>
-In-Reply-To: <566900@nixpkgs.nixlore.dev>
-References: <566900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tern: init at 2.4.3
+Date: Sat, 26 Sep 2026 13:25:16 +0000
+Message-ID: <566903.merged.1790429116@nixpkgs.nixlore.dev>
+In-Reply-To: <566903@nixpkgs.nixlore.dev>
+References: <566903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566900#issuecomment-5846602076
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566903
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can turn off the accelerator to suppress the error, but do we then still test the right thing? 
-Alternatively, one could also turn off the install check when building with HIP.
+Merged into master as d94f7c365cceb294d4af9fd49a17a5733fd05e6f.
