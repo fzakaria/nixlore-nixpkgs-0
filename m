@@ -1,59 +1,58 @@
-From: "salehihassen" <salehihassen@users.noreply.github.com>
+From: "Saleh Hassen" <14154689+salehihassen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] displaylink: 6.2.0-30 -> 6.3.0-48
-Date: Sat, 26 Sep 2026 21:26:03 +0000
-Message-ID: <567247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] displaylink: 6.2.0-30 -> 6.3.0-48
+Date: Sat, 26 Sep 2026 21:26:04 +0000
+Message-ID: <567247.patch.4963f015b002@nixpkgs.nixlore.dev>
+In-Reply-To: <567247@nixpkgs.nixlore.dev>
+References: <567247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567247/commits/4963f015b0021fd12508316140e458f66c6d94c6
 X-GitHub-Login: salehihassen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex CLI, GPT-6-Sol
-
-Version bump update displaylink package from 6.2.0-30 to 6.3.0-48, a display link manager used for some docking stations to connect peripherals and monitors.
-
-Release notes from Synaptics: https://www.synaptics.com/sites/default/files/release_notes/2026-06/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.3-Release%20Notes.txt
-
-Heavily based off of a previous PR performing a version bump: https://github.com/NixOS/nixpkgs/pull/447963
-
-other PRs related to displaylink I may need to keep an eye on
-- all: https://github.com/NixOS/nixpkgs/pulls?q=displaylink+is%3Aopen
-- open: https://github.com/NixOS/nixpkgs/pulls?q=displaylink+is%3Aopen
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567247
-base-commit: 46f87a0f8d923f3b5bc7eb1e76969cf76a7dfc81
+ pkgs/os-specific/linux/displaylink/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index 980e59b2bf57..7334330eb0db 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -28,28 +28,28 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "displaylink";
+-  version = "6.2.0-30";
++  version = "6.3.0-48";
+ 
+   src = requireFile rec {
+-    name = "displaylink-620.zip";
+-    hash = "sha256-JQO7eEz4pdoPkhcn9tIuy5R4KyfsCniuw6eXw/rLaYE=";
++    name = "displaylink-630.zip";
++    hash = "sha256-cmmFbHUnBgxRMhXOG1o2/vB02Oicq4m8qxPfNCrM4Jg=";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
+       sources from here:
+ 
+-      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-62
++      https://www.synaptics.com/products/displaylink-usb-graphics-software-ubuntu-63
+ 
+       Once you have downloaded the file, please use the following
+       commands and re-run the installation:
+ 
+-      mv $PWD/"DisplayLink USB Graphics Software for Ubuntu6.2-EXE.zip" $PWD/${name}
++      mv $PWD/"DisplayLink USB Graphics Software for Ubuntu6.3-EXE.zip" $PWD/${name}
+       nix-prefetch-url file://$PWD/${name}
+ 
+       Alternatively, you can use the following command to download the
+       file directly:
+ 
+-      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2025-09/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.2-EXE.zip
++      nix-prefetch-url --name ${name} https://www.synaptics.com/sites/default/files/exe_files/2026-06/DisplayLink%20USB%20Graphics%20Software%20for%20Ubuntu6.3-EXE.zip
+     '';
+   };
+ 
