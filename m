@@ -1,42 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.14.7 -> 2.15.2
-Date: Sat, 26 Sep 2026 20:24:38 +0000
-Message-ID: <567130.c5849593035@nixpkgs.nixlore.dev>
-In-Reply-To: <567130@nixpkgs.nixlore.dev>
-References: <567130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
+Date: Sat, 26 Sep 2026 20:33:29 +0000
+Message-ID: <567231.c5849653076@nixpkgs.nixlore.dev>
+In-Reply-To: <567231@nixpkgs.nixlore.dev>
+References: <567231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567130#issuecomment-5849593035
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567231#issuecomment-5849653076
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin:
-```
-       > FAILED tests/test_js.py::AccountLimitsTest::test_account_limits - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_fetch_pull_subscribe_bind - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_allow_atomic - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_allow_msg_schedules - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_compression - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_consumer_limits - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_consumer_metadata - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_first_seq - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_mirror_removal - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_persist_mode - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_stream_source_opt_start_time - TimeoutError
-       > FAILED tests/test_js.py::V210FeaturesTest::test_subject_transforms - TimeoutError
-       > FAILED tests/test_js.py::BadStreamNamesTest::test_add_stream_invalid_names - TimeoutError
-       > FAILED tests/test_js.py::BadStreamNamesTest::test_consumer_methods_reject_invalid_names - TimeoutError
-       > FAILED tests/test_js.py::BadStreamNamesTest::test_object_watch_updates_only - TimeoutError
-       > FAILED tests/test_js.py::BadStreamNamesTest::test_stream_methods_reject_invalid_names - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_add_service - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_custom_queue_group - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_custom_queue_group_multiple_responses - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_groups - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_monitoring_handlers - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_request_respond - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_service_basics - TimeoutError
-       > FAILED tests/test_micro_service.py::MicroServiceTest::test_service_stats - TimeoutError
-       > = 197 failed, 67 passed, 23 skipped, 22 deselected, 2 warnings in 4060.32s (1:07:40) =
-```
+@iedame wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
