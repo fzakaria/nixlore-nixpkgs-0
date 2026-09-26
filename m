@@ -1,57 +1,62 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/51] paperclip: build the runner from the full source tree
-Date: Sat, 26 Sep 2026 21:01:12 +0000
-Message-ID: <567242.patch.6c202a38947d@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/51] nixosTests.paperclip: pass hire verification for the remote gateway
+Date: Sat, 26 Sep 2026 21:01:13 +0000
+Message-ID: <567242.patch.3e9ab0ec68f6@nixpkgs.nixlore.dev>
 In-Reply-To: <567242@nixpkgs.nixlore.dev>
 References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/6c202a38947d8f6bf5f54b06770a18fc69a7cd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/3e9ab0ec68f613b436c16068f63ee348893e3bec
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Runner tests read repository-root fixtures through CARGO_MANIFEST_DIR,
-such as tests/runner-e2e/fixtures/native-completion/. A source narrowed
-to packages/paperclip-runner fails to compile those tests. Keep the
-whole tree and point cargoRoot and the test patches at the package path.
+The updated application verifies each hired agent with its adapter's
+environment test. That test rejects a remote plain-HTTP Hermes gateway,
+even with the insecure escape hatch, and probes /health. Serve /health
+from the fake gateway, and reach the separate worker VM through a
+loopback forward on the controller instead of the escape hatch.
 ---
- pkgs/by-name/pa/paperclip/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ nixos/tests/paperclip.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paperclip/package.nix b/pkgs/by-name/pa/paperclip/package.nix
-index 8d99c5badcb4..bc9d11dcb5d9 100644
---- a/pkgs/by-name/pa/paperclip/package.nix
-+++ b/pkgs/by-name/pa/paperclip/package.nix
-@@ -54,9 +54,11 @@ let
-     inherit version;
-     strictDeps = true;
-     __structuredAttrs = true;
--    src = "${src}/packages/paperclip-runner";
--    cargoRoot = "runner";
--    buildAndTestSubdir = "runner";
-+    # Runner tests read repository-root fixtures through CARGO_MANIFEST_DIR,
-+    # so keep the whole source tree rather than the package subdirectory.
-+    inherit src;
-+    cargoRoot = "packages/paperclip-runner/runner";
-+    buildAndTestSubdir = "packages/paperclip-runner/runner";
-     # Keep the exact lockfile from the pinned source in nixpkgs: reading a
-     # fetched derivation at evaluation time fails with IFD disabled in CI.
-     cargoLock.lockFile = ./Cargo.lock;
-@@ -70,12 +72,12 @@ let
-       which
-     ];
-     postPatch = ''
--      substituteInPlace runner/crates/runner-core/tests/process_supervisor.rs \
-+      substituteInPlace packages/paperclip-runner/runner/crates/runner-core/tests/process_supervisor.rs \
-         --replace-fail '"/usr/bin/which"' '"${which}/bin/which"'
-       # This process-exit probe clears PATH before spawning kill.
--      substituteInPlace runner/crates/runner-core/tests/native_provider_backend.rs \
-+      substituteInPlace packages/paperclip-runner/runner/crates/runner-core/tests/native_provider_backend.rs \
-         --replace-fail 'Command::new("kill")' 'Command::new("${procps}/bin/kill")'
--      substituteInPlace runner/crates/runner-core/src/process_supervisor.rs \
-+      substituteInPlace packages/paperclip-runner/runner/crates/runner-core/src/process_supervisor.rs \
-         --replace-fail 'Command::new("kill")' 'Command::new("${procps}/bin/kill")'
-     '';
-   };
+diff --git a/nixos/tests/paperclip.nix b/nixos/tests/paperclip.nix
+index 9fe8feea2fb4..6a943da49735 100644
+--- a/nixos/tests/paperclip.nix
++++ b/nixos/tests/paperclip.nix
+@@ -131,6 +131,9 @@ let
+                 return
+             if not self.authorized():
+                 return
++            if self.path == "/health":
++                self.send_json(200, {"status": "ok"})
++                return
+             if self.path == "/v1/capabilities":
+                 self.send_json(200, {"features": {"runs_execution_context": {
+                     "version": 1, "mode": "precondition", "backends": ["local"],
+@@ -246,9 +249,8 @@ in
+                 name = "Remote worker";
+                 adapterType = "hermes_gateway";
+                 adapterConfig = {
+-                  apiBaseUrl = "http://worker:8642";
++                  apiBaseUrl = "http://127.0.0.1:8642";
+                   paperclipApiUrl = "http://controller:3115";
+-                  dangerouslyAllowInsecureRemoteHttp = true;
+                   waitForJobs = true;
+                 };
+               };
+@@ -256,6 +258,13 @@ in
+             };
+           };
+         };
++        # Hire verification refuses remote plain HTTP even with the escape hatch.
++        # Reach the separate worker VM through a loopback forward instead.
++        systemd.services.hermes-gateway-forward = {
++          wantedBy = [ "multi-user.target" ];
++          before = [ "paperclip-control.service" ];
++          serviceConfig.ExecStart = "${pkgs.socat}/bin/socat TCP-LISTEN:8642,bind=127.0.0.1,fork,reuseaddr TCP:worker:8642";
++        };
+         systemd.services.paperclip-control.serviceConfig.Restart = lib.mkForce "no";
+         # Startup recovery and explicit Stop own this deterministic journey.
+         # Keep a periodic sweep from racing the final verified-stop assertion.
