@@ -1,48 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mochi: 26.8.2 -> 26.9.2
-Date: Sat, 26 Sep 2026 15:45:24 +0000
-Message-ID: <567190.patch.7e6cdfebf75b@nixpkgs.nixlore.dev>
-In-Reply-To: <567190@nixpkgs.nixlore.dev>
-References: <567190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] ci/pinned.json: update
+Date: Sat, 26 Sep 2026 15:45:32 +0000
+Message-ID: <567191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567190/commits/7e6cdfebf75b53c347313305112ddbab9fe7d7cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567191
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mochi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of #566326.
 
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index 4a5dd48d1801..3415e0190848 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -12,14 +12,14 @@
- 
- let
-   pname = "mochi";
--  version = "26.8.2";
-+  version = "26.9.2";
- 
-   linux = appimageTools.wrapType2 rec {
-     inherit pname version meta;
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
--      hash = "sha256-4UHdao4mj7BjS2wMZv9f1+gKjgsihbMvpHmqI6Pvhq4=";
-+      hash = "sha256-uhsmIhuub3cKiOozfdVbD3yuHfEx+bWypt66kMIROCg=";
-     };
- 
-     appimageContents = appimageTools.extract { inherit pname version src; };
-@@ -42,7 +42,7 @@ let
- 
-     src = fetchurl {
-       url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
--      hash = "sha256-xmQNM0uk0FQYnJ+afxsD6GoR6H7tfE9tBk2Gt2O0HGc=";
-+      hash = "sha256-DqniDFVgGlKQn8sdddzT2fzR7TN87gBL97ZcU0pRrHw=";
-     };
- 
-     sourceRoot = ".";
+- **workflows/*: use self-repository syntax**
+- **ci/pinned.json: update**
+- **various: fix formatting**
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567191
+base-commit: dae920c55718d2dd554fc03f3c10556e90d14057
