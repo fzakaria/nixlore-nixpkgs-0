@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Valerie9686" <Valerie9686@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender-oneapi: init
-Date: Sat, 26 Sep 2026 01:56:39 +0000
-Message-ID: <541907.c5842167407@nixpkgs.nixlore.dev>
-In-Reply-To: <541907@nixpkgs.nixlore.dev>
-References: <541907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Sat, 26 Sep 2026 10:58:17 +0000
+Message-ID: <541813.c5845675388@nixpkgs.nixlore.dev>
+In-Reply-To: <541813@nixpkgs.nixlore.dev>
+References: <541813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#issuecomment-5842167407
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5845675388
+X-GitHub-Login: Valerie9686
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+~~hey uhm tebriel this pr seems to have broken the `audiomuseai` plugin:~~
+```sh
+error: Refusing to evaluate package 'audiomuseai-8' in /nix/store/2s013d7g7sna6rls7nk0yy8343h6mdiw-source/pkgs/by-name/na/navidrome/plugins/audiomuseai/package.nix:21 because it is not available on the requested hostPlatform:
+         hostPlatform.system = "x86_64-linux"
+         package.meta.platforms = [
+           "wasm64-wasip1"
+           "wasm32-wasip1"
+         ]
+         package.meta.badPlatforms = [ ]
+```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7637
+~~or is this expected and I should add `wasm64-wasip1` as a supported platform?~~
+
+for future readers: RTFM moment: https://github.com/NixOS/nixpkgs/pull/541813/changes#r3670060949
