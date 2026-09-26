@@ -1,19 +1,15 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartgit: 26.1.052 -> 26.1.055, add aarch64-linux support
-Date: Sat, 26 Sep 2026 17:23:10 +0000
-Message-ID: <566988.r5326721440@nixpkgs.nixlore.dev>
-In-Reply-To: <566988@nixpkgs.nixlore.dev>
-References: <566988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dblab: 0.50.0 -> 0.51.0
+Date: Sat, 26 Sep 2026 17:28:42 +0000
+Message-ID: <566962.c5848321760@nixpkgs.nixlore.dev>
+In-Reply-To: <566962@nixpkgs.nixlore.dev>
+References: <566962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566988#pullrequestreview-5326721440
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566962#issuecomment-5848321760
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me.
-
-Reviewed-by: tmssngr <tmssngr@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
