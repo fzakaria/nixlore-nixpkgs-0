@@ -1,84 +1,49 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openvpn: 2.6.21 -> 2.6.23
-Date: Sat, 26 Sep 2026 10:16:45 +0000
-Message-ID: <567105.r5325583481@nixpkgs.nixlore.dev>
-In-Reply-To: <567105@nixpkgs.nixlore.dev>
-References: <567105@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] treewide: fix homepages [6/10]
+Date: Sat, 26 Sep 2026 10:20:24 +0000
+Message-ID: <567133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567105#pullrequestreview-5325583481
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567133
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Part of #565116. This replaces homepages that are no longer reachable with appropriate substitutes.
 
-Looks good, test failure is unrelated
+## Things done
 
-## `nixpkgs-review` result
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review pr 567105 --tests`
-Commit: `09941bdb35dc26f787ea65187acb5fe9a8733011`
-
----
-### `aarch64-linux`
-
-  ❌ 1 package failed to build:
-
-- connman.tests.connman (connmanFull.tests.connman)
-
-  ✅ 1 test built:
-
-- eddie.tests.version
-
-  ✅ 20 packages built:
-
-- CuboCore.coretoppings
-- amnezia-vpn
-- calyx-vpn
-- connman
-- connman-gtk
-- connmanFull
-- connman_dmenu
-- crowbar
-- eddie
-- htb-toolkit
-- ivpn-service
-- kdePackages.plasma-mobile
-- kdePackages.plasma-nm
-- kdePackages.plasma-setup
-- namespaced-openvpn
-- networkmanager-openvpn
-- openvpn
-- openvpn-auth-ldap
-- pritunl-client
-- riseup-vpn
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-connman.tests.connman
-<pre>client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-client # bash: line 1: iw: command not found
-!!! Test &quot;Can set up a wireless access point&quot; failed with error: &quot;action timed out after 900.59 seconds (timeout=900)&quot;
-!!! Traceback (most recent call last):
-!!!   File &quot;&lt;string&gt;&quot;, line 18, in &lt;module&gt;
-!!!     client.wait_until_succeeds(&quot;iw wlan0 info | grep -q nixos-test&quot;)
-!!!
-!!! RequestedAssertionFailed: action timed out after 900.59 seconds (timeout=900)
-cleanup
-kill QemuMachine (pid 16)
-client # qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/76jq0mngg7m8zv5yjz1qgg0xspzi8x2w-python3-3.13.15/bin/python3.13)
-kill QemuMachine (pid 17)
-router # qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/76jq0mngg7m8zv5yjz1qgg0xspzi8x2w-python3-3.13.15/bin/python3.13)
-(finished: cleanup, in 0.13 seconds)</pre>
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/567133
+base-commit: 0346891a2e7f54c76d2bdf1b3d3a949b856fa656
