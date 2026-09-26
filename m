@@ -1,31 +1,30 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {libapparmor,apparmor-*}: add CPE
-Date: Sat, 26 Sep 2026 19:28:15 +0000
-Message-ID: <567224.patch.3d8bcf1c4141@nixpkgs.nixlore.dev>
-In-Reply-To: <567224@nixpkgs.nixlore.dev>
-References: <567224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.32.2 -> 2.34.0
+Date: Sat, 26 Sep 2026 19:29:40 +0000
+Message-ID: <567196.c5849197434@nixpkgs.nixlore.dev>
+In-Reply-To: <567196@nixpkgs.nixlore.dev>
+References: <567196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567224/commits/3d8bcf1c41410d3d780cf090717134d587a63cc9
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567196#issuecomment-5849197434
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libapparmor/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
-index 66c68b1a0620..6b51edcba633 100644
---- a/pkgs/by-name/li/libapparmor/package.nix
-+++ b/pkgs/by-name/li/libapparmor/package.nix
-@@ -107,5 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     maintainers = lib.teams.apparmor.members;
-     platforms = lib.platforms.linux;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "canonical" finalAttrs.version // {
-+      product = "apparmor";
-+    };
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
