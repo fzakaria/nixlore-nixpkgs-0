@@ -1,17 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.llvm.llvm: backport patches to support arm64e.x1 support in base llvm
-Date: Sat, 26 Sep 2026 12:32:25 +0000
-Message-ID: <567075.rc4111376786@nixpkgs.nixlore.dev>
-In-Reply-To: <567075.rc4110936935@nixpkgs.nixlore.dev>
-References: <567075@nixpkgs.nixlore.dev> <567075.rc4110936935@nixpkgs.nixlore.dev>
+Subject: Re: nixos/grist: gVisor error when using grist
+Date: Sat, 26 Sep 2026 12:35:03 +0000
+Message-ID: <567132.c5846313322@nixpkgs.nixlore.dev>
+In-Reply-To: <567132@nixpkgs.nixlore.dev>
+References: <567132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567075#discussion_r4111376786
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567132#issuecomment-5846313322
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/llvm/default.nix b/pkgs/development/rocm-modules/llvm/default.nix
-
-I see `lldb` and `libunwind` are also touched by the above patches but they don't appear to be built as part of `rocmPackages.llvm`
+Can you try to run with DEBUG=1 ?
