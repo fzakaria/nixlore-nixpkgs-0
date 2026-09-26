@@ -1,26 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/github-script:_only_trigger_Maintainers_elig?= =?utf-8?q?ible_to_merge_message_=E2=80=A6?=
-Date: Sat, 26 Sep 2026 18:50:06 +0000
-Message-ID: <566539.rc4112387222@nixpkgs.nixlore.dev>
-In-Reply-To: <566539.rc4106575626@nixpkgs.nixlore.dev>
-References: <566539@nixpkgs.nixlore.dev> <566539.rc4106575626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xwayland-satellite: 0.8.2 -> 0.8.3
+Date: Sat, 26 Sep 2026 19:04:21 +0000
+Message-ID: <566386.c5849003391@nixpkgs.nixlore.dev>
+In-Reply-To: <566386@nixpkgs.nixlore.dev>
+References: <566386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539#discussion_r4112387222
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566386#issuecomment-5849003391
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
-> @@ -355,7 +355,16 @@ export async function handleMerge({
->        '',
->      ]
->  
-> -    if (eligible.size > 0 && !eligible.has(comment.user.id)) {
-> +    // Display Tip only if this is ready to merge by a maintainer
-> +    if (
-> +      (committers.intersection(approvals).size > 0 ||
-> +        (pull_request.user.login === 'nixpkgs-ci[bot]' &&
-
-oops, misremembered.
+I was about to create the PR myself. Thanks for the bump.
