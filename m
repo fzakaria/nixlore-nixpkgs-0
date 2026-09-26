@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] clutter-gtk: fix homepage
-Date: Sat, 26 Sep 2026 10:26:28 +0000
-Message-ID: <567139.patch.8798f8b35a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] clutter-gst: fix homepage
+Date: Sat, 26 Sep 2026 10:26:29 +0000
+Message-ID: <567139.patch.002ad24aeb44@nixpkgs.nixlore.dev>
 In-Reply-To: <567139@nixpkgs.nixlore.dev>
 References: <567139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567139/commits/8798f8b35a1779c7227066a83e3d85f56bd94050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567139/commits/002ad24aeb444ccb9d299fdc9b22ae12460e99be
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clutter-gtk/package.nix | 2 +-
+ pkgs/by-name/cl/clutter-gst/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/cl/clutter-gtk/package.nix b/pkgs/by-name/cl/clutter-gtk/package.nix
-index 036171764216..e87e95a6469d 100644
---- a/pkgs/by-name/cl/clutter-gtk/package.nix
-+++ b/pkgs/by-name/cl/clutter-gtk/package.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
- 
+diff --git a/pkgs/by-name/cl/clutter-gst/package.nix b/pkgs/by-name/cl/clutter-gst/package.nix
+index 29d424469a71..c9329b10f4d0 100644
+--- a/pkgs/by-name/cl/clutter-gst/package.nix
++++ b/pkgs/by-name/cl/clutter-gst/package.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
    meta = {
-     description = "Clutter-GTK";
+     description = "GStreamer bindings for clutter";
+ 
 -    homepage = "http://www.clutter-project.org/";
-+    homepage = "https://gitlab.gnome.org/Archive/clutter-gtk";
++    homepage = "https://gitlab.gnome.org/Archive/clutter-gst";
+ 
      license = lib.licenses.lgpl2Plus;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
+ 
