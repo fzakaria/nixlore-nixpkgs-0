@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-files: 43 -> 45
-Date: Sat, 26 Sep 2026 21:02:14 +0000
-Message-ID: <560113.c5849855095@nixpkgs.nixlore.dev>
-In-Reply-To: <560113@nixpkgs.nixlore.dev>
-References: <560113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-podman: 129 -> 131
+Date: Sat, 26 Sep 2026 21:02:15 +0000
+Message-ID: <560114.c5849855219@nixpkgs.nixlore.dev>
+In-Reply-To: <560114@nixpkgs.nixlore.dev>
+References: <560114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560113#issuecomment-5849855095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560114#issuecomment-5849855219
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
