@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Ign1x" <Ign1x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.plasma-pa: fix reproducibility
-Date: Sat, 26 Sep 2026 09:27:17 +0000
-Message-ID: <567097.c5845024266@nixpkgs.nixlore.dev>
-In-Reply-To: <567097@nixpkgs.nixlore.dev>
-References: <567097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: support Linux at 26.924.22138
+Date: Sat, 26 Sep 2026 09:28:01 +0000
+Message-ID: <567112.closed.1790414881@nixpkgs.nixlore.dev>
+In-Reply-To: <567112@nixpkgs.nixlore.dev>
+References: <567112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567097#issuecomment-5845024266
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567112
+X-GitHub-Login: Ign1x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-behavior may change after https://github.com/NixOS/nixpkgs/pull/561955 - moving this to 'draft' for now to re-test when that's in.
+Closed without merging.
