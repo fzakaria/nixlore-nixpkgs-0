@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] incus-lts: backport 7.5 security fixes
-Date: Sat, 26 Sep 2026 17:32:48 +0000
-Message-ID: <567207.c5848350158@nixpkgs.nixlore.dev>
-In-Reply-To: <567207@nixpkgs.nixlore.dev>
-References: <567207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.23.0 -> 1.24.0
+Date: Sat, 26 Sep 2026 17:37:36 +0000
+Message-ID: <567186.c5848384816@nixpkgs.nixlore.dev>
+In-Reply-To: <567186@nixpkgs.nixlore.dev>
+References: <567186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567207#issuecomment-5848350158
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567186#issuecomment-5848384816
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@herbetom wants to merge this PR.
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 635c31da39dc83948a63cdd35d9487afc75801d9 → 6f02ff318769aa23ce9ffcadf5edd89b1b3dd7d2
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: herbetom is a maintainer of all touched packages on the release-26.05 branch.
+Expand this for a reproducible command.
+```sh
+npb --base 635c31da39dc83948a63cdd35d9487afc75801d9 --head 3266bda1d1e74cf82f19949c6ba1e46318ee33a2 --patch 3266bda1d1e74cf82f19949c6ba1e46318ee33a2...6f02ff318769aa23ce9ffcadf5edd89b1b3dd7d2 -s aarch64-linux -s x86_64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `cargo-binstall`
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `cargo-binstall`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `cargo-binstall`
