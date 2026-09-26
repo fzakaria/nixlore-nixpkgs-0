@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openvpn: security issues < 2.6.22
-Date: Sat, 26 Sep 2026 08:55:42 +0000
-Message-ID: <561155.closed.1790412942@nixpkgs.nixlore.dev>
-In-Reply-To: <561155@nixpkgs.nixlore.dev>
-References: <561155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vineflower: init at 1.12.0
+Date: Sat, 26 Sep 2026 10:39:17 +0000
+Message-ID: <561417.rc4111114348@nixpkgs.nixlore.dev>
+In-Reply-To: <561417.rc3962408153@nixpkgs.nixlore.dev>
+References: <561417@nixpkgs.nixlore.dev> <561417.rc3962408153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561155
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561417#discussion_r4111114348
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/vi/vineflower/package.nix b/pkgs/by-name/vi/vineflower/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  jre_headless,
+> +  makeWrapper,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vineflower";
+> +  version = "1.12.0";
+> +
+
+done
