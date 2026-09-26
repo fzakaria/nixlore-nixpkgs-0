@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modd: unstable-2021-12-15 -> 0.8-unstable-2025-05-23
-Date: Sat, 26 Sep 2026 23:45:13 +0000
-Message-ID: <567275.c5851006078@nixpkgs.nixlore.dev>
-In-Reply-To: <567275@nixpkgs.nixlore.dev>
-References: <567275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mons: fix version, switch to hash
+Date: Sat, 26 Sep 2026 23:47:42 +0000
+Message-ID: <567281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567275#issuecomment-5851006078
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567281
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- #541820
+  - [pinned commit](https://github.com/Ventto/mons/commit/375bbba3aa700c8b3b33645a7fb70605c8b0ff0c)
+  - [tags](https://github.com/Ventto/mons/tags)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+## Things done
 
-Command: `nixpkgs-review pr 567275`
-Commit: [`adec105cb49a4ec6defe40de5bd6bc66ce694caa`](https://github.com/NixOS/nixpkgs/commit/adec105cb49a4ec6defe40de5bd6bc66ce694caa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/adec105cb49a4ec6defe40de5bd6bc66ce694caa..pull/567275/head))
-Merge: [`0f683dd4587ffb84bd5e06aa25c5dc63476ab2e7`](https://github.com/NixOS/nixpkgs/commit/0f683dd4587ffb84bd5e06aa25c5dc63476ab2e7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36280072410/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- modd
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- modd
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- modd
+GitHub: https://github.com/NixOS/nixpkgs/pull/567281
+base-commit: 9dc197bee4a2c664cd03dfae2d7263f927e33ed2
