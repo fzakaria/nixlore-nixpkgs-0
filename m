@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fehnomenal" <fehnomenal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mlxbf-bootctl: various
-Date: Sat, 26 Sep 2026 23:06:42 +0000
-Message-ID: <567268.c5850743812@nixpkgs.nixlore.dev>
-In-Reply-To: <567268@nixpkgs.nixlore.dev>
-References: <567268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dust3d: init at 1.1.6, dust3d-unstable: init at 1.1.6-unstable-2026-09-26
+Date: Sat, 26 Sep 2026 23:06:51 +0000
+Message-ID: <567271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567268#issuecomment-5850743812
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567271
+X-GitHub-Login: fehnomenal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Added dust3d a crossplatform 3d modelling tool.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Question as I'm not sure about the update scripts: will this work this way?
 
-Command: `nixpkgs-review pr 567268`
-Commit: [`1dd53512c65524a06e0268cada237c1c241d751e`](https://github.com/NixOS/nixpkgs/commit/1dd53512c65524a06e0268cada237c1c241d751e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1dd53512c65524a06e0268cada237c1c241d751e..pull/567268/head))
-Merge: [`0ec97a6d3815df4ebd5140dadee48ddd37b31cc7`](https://github.com/NixOS/nixpkgs/commit/0ec97a6d3815df4ebd5140dadee48ddd37b31cc7)
+## Things done
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36278085365/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mlxbf-bootctl
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/567271
+base-commit: e443f5081e3de02a2678745609f267596976d07c
