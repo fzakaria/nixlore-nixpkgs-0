@@ -1,17 +1,22 @@
 From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: remove unreachable homepages
-Date: Sat, 26 Sep 2026 19:26:32 +0000
-Message-ID: <566973.rc4112491706@nixpkgs.nixlore.dev>
-In-Reply-To: <566973.rc4112484185@nixpkgs.nixlore.dev>
-References: <566973@nixpkgs.nixlore.dev> <566973.rc4112484185@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 19:27:57 +0000
+Message-ID: <566973.rc4112496792@nixpkgs.nixlore.dev>
+In-Reply-To: <566973.rc4108992738@nixpkgs.nixlore.dev>
+References: <566973@nixpkgs.nixlore.dev> <566973.rc4108992738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4112491706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973#discussion_r4112496792
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst/typst-packages-from-universe.toml b/pkgs/by-name/ty/typst/typst-packages-from-universe.toml
+> diff --git a/pkgs/by-name/li/libdlcr/package.nix b/pkgs/by-name/li/libdlcr/package.nix
+> @@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    meta = {
+>      description = "Dragon Labs CR-8 Host Driver and Utilities";
+> -    homepage = "https://dragnlabs.com/";
 
-Good to know, but unfortunate. I'll drop these commits
+I've dropped the commit
