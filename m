@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llmfit: 1.1.15 -> 1.1.16
-Date: Sat, 26 Sep 2026 10:45:47 +0000
-Message-ID: <566987.c5845585052@nixpkgs.nixlore.dev>
-In-Reply-To: <566987@nixpkgs.nixlore.dev>
-References: <566987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.144 -> 0.9.146
+Date: Sat, 26 Sep 2026 10:51:26 +0000
+Message-ID: <566930.merged.1790419886@nixpkgs.nixlore.dev>
+In-Reply-To: <566930@nixpkgs.nixlore.dev>
+References: <566930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566987#issuecomment-5845585052
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to post a patch to this PR if you can. If not, send me a URL I can fetch from, I'll push it! :wink:
+Merged into master as 74435dcdae840e9770652a7bf7754c2ef7b257e1.
