@@ -1,13 +1,13 @@
-From: "rpearce" <rpearce@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashcards: 0.1.3 -> 0.2.0
-Date: Sat, 26 Sep 2026 04:50:55 +0000
-Message-ID: <567054.c5843304949@nixpkgs.nixlore.dev>
-In-Reply-To: <567054@nixpkgs.nixlore.dev>
-References: <567054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: disable daemon_auto_start
+Date: Sat, 26 Sep 2026 04:56:23 +0000
+Message-ID: <567051.c5843336283@nixpkgs.nixlore.dev>
+In-Reply-To: <567051@nixpkgs.nixlore.dev>
+References: <567051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567054#issuecomment-5843304949
-X-GitHub-Login: rpearce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567051#issuecomment-5843336283
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567054`
-Commit: `720dc99755f90e5442ee33fe7766dced72aff2b1`
+Command: `nixpkgs-review pr 567051`
+Commit: `dfd9ad2abfb21fc977f2fe636af8f0d18c0b0d60`
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- bashcards
+- codex
+- codex-acp
+- t3code
