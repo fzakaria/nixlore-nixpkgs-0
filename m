@@ -1,37 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blackbox-terminal: 0.14.0-unstable-2025-08-29 -> 0.15.2
-Date: Sat, 26 Sep 2026 15:59:49 +0000
-Message-ID: <567193.c5847691626@nixpkgs.nixlore.dev>
-In-Reply-To: <567193@nixpkgs.nixlore.dev>
-References: <567193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.32.2 -> 2.34.0
+Date: Sat, 26 Sep 2026 15:59:57 +0000
+Message-ID: <567196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193#issuecomment-5847691626
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567196
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#567193](https://github.com/NixOS/nixpkgs/pull/567193)
+Bot-based backport to `release-26.05`, triggered by a label in #567026.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 567193`
-Commit: [`c8082540122bf9c5cb2cca3985290ff826b8b897`](https://github.com/NixOS/nixpkgs/commit/c8082540122bf9c5cb2cca3985290ff826b8b897) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8082540122bf9c5cb2cca3985290ff826b8b897..pull/567193/head))
-Merge: [`2861337d689d7448c3b02410e1593c2cd54a1f5f`](https://github.com/NixOS/nixpkgs/commit/2861337d689d7448c3b02410e1593c2cd54a1f5f)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/36253566355/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blackbox-terminal
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- blackbox-terminal
+GitHub: https://github.com/NixOS/nixpkgs/pull/567196
+base-commit: d7f1017e42d4baab067166568b6d1bf18fdd545b
