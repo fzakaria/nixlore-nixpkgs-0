@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] swh_lv2: fix homepage
-Date: Sat, 26 Sep 2026 10:20:31 +0000
-Message-ID: <567133.patch.cc13425f74ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] ssdeep: fix homepage
+Date: Sat, 26 Sep 2026 10:20:32 +0000
+Message-ID: <567133.patch.f3f379d4583e@nixpkgs.nixlore.dev>
 In-Reply-To: <567133@nixpkgs.nixlore.dev>
 References: <567133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567133/commits/cc13425f74ab1bd1e68fc16bbf42fc91c41dd052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567133/commits/f3f379d4583ee5468e386ac0b02c690d1eaf32a4
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swh_lv2/package.nix | 2 +-
+ pkgs/by-name/ss/ssdeep/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sw/swh_lv2/package.nix b/pkgs/by-name/sw/swh_lv2/package.nix
-index b8d6427ccfbe..a9588df4f712 100644
---- a/pkgs/by-name/sw/swh_lv2/package.nix
-+++ b/pkgs/by-name/sw/swh_lv2/package.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = "make install-system";
- 
+diff --git a/pkgs/by-name/ss/ssdeep/package.nix b/pkgs/by-name/ss/ssdeep/package.nix
+index 00f7c0e87487..c30f3ed87a05 100644
+--- a/pkgs/by-name/ss/ssdeep/package.nix
++++ b/pkgs/by-name/ss/ssdeep/package.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = {
--    homepage = "http://plugin.org.uk";
-+    homepage = "https://github.com/swh/lv2";
-     description = "LV2 version of Steve Harris' SWH plugins";
-     longDescription = ''
-       SWH plugins include:
+     description = "Program for calculating fuzzy hashes";
+     mainProgram = "ssdeep";
+-    homepage = "http://www.ssdeep.sf.net";
++    homepage = "https://ssdeep-project.github.io/ssdeep/index.html";
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.thoughtpolice ];
