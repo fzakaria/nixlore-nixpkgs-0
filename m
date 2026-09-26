@@ -1,17 +1,15 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboxPlugins.netbox-fms: 0.3.0 -> 0.5.0, netboxPlugins.netbox-fms: fix meta.changelog
-Date: Sat, 26 Sep 2026 13:22:06 +0000
-Message-ID: <567151.r5326032045@nixpkgs.nixlore.dev>
-In-Reply-To: <567151@nixpkgs.nixlore.dev>
-References: <567151@nixpkgs.nixlore.dev>
+Subject: Re: nixos/grist: gVisor error when using grist
+Date: Sat, 26 Sep 2026 13:24:30 +0000
+Message-ID: <567132.c5846628780@nixpkgs.nixlore.dev>
+In-Reply-To: <567132@nixpkgs.nixlore.dev>
+References: <567132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567151#pullrequestreview-5326032045
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567132#issuecomment-5846628780
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>
+I tested again the nixos test in an interactive fashion and I couldn't reproduce. Similarly the script in the test should catch those kind of errors as it created an empty document and writes to it. I guess there is something interfering with grist
