@@ -1,86 +1,84 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.plasma-pa: fix reproducibility
-Date: Sat, 26 Sep 2026 08:43:07 +0000
-Message-ID: <567097.patch.27c7600bcbab@nixpkgs.nixlore.dev>
-In-Reply-To: <567097@nixpkgs.nixlore.dev>
-References: <567097@nixpkgs.nixlore.dev>
+Subject: codex: 0.156.1 fails to start
+Date: Sat, 26 Sep 2026 08:43:18 +0000
+Message-ID: <567098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567097/commits/27c7600bcbab920f8ff9532400cc1eab08e96faf
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567098
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #566869
----
- pkgs/kde/plasma/plasma-pa/default.nix         |  5 +++
- .../plasma/plasma-pa/reproducible-build.patch | 43 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/kde/plasma/plasma-pa/reproducible-build.patch
+### Nixpkgs version
 
-diff --git a/pkgs/kde/plasma/plasma-pa/default.nix b/pkgs/kde/plasma/plasma-pa/default.nix
-index 8213000dc40e..633b0649cb8f 100644
---- a/pkgs/kde/plasma/plasma-pa/default.nix
-+++ b/pkgs/kde/plasma/plasma-pa/default.nix
-@@ -7,6 +7,11 @@
- mkKdeDerivation {
-   pname = "plasma-pa";
- 
-+  patches = [
-+    # https://invent.kde.org/plasma/plasma-pa/-/merge_requests/431
-+    ./reproducible-build.patch
-+  ];
-+
-   extraNativeBuildInputs = [ pkg-config ];
-   extraBuildInputs = [
-     libcanberra
-diff --git a/pkgs/kde/plasma/plasma-pa/reproducible-build.patch b/pkgs/kde/plasma/plasma-pa/reproducible-build.patch
-new file mode 100644
-index 000000000000..153f4a42d01b
---- /dev/null
-+++ b/pkgs/kde/plasma/plasma-pa/reproducible-build.patch
-@@ -0,0 +1,43 @@
-+commit 6cb12c0865c3584a883801d9754c8b1187df610e
-+Author: Arnout Engelen <arnout@bzzt.net>
-+Date:   Sat Sep 26 09:42:56 2026 +0200
-+
-+    fix build nondeterminism
-+    
-+    This is a possible fix for https://bugs.kde.org/show_bug.cgi?id=526254
-+    
-+    I'll admit this is a bit of a stab in the dark, but the nondeterminism
-+    I observed was that the code for 'proxy' on line 14
-+    of `applet/KDEDProxy.qml` was not consistently generated, and that
-+    refers to `kded`, which is possibly tied to `src/kded`, in which case
-+    it might make sense that 'src' would need to be included before
-+    'applet'.
-+    
-+    The nondeterminism does appear to trigger quite easily without this
-+    change (by varying the build parallelism and retrying a few times),
-+    which goes away after this change.
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index b5de4e1d..cd751300 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -115,8 +115,8 @@ ecm_set_disabled_deprecation_versions(QT 6.11.0
-+ )
-+ 
-+ add_subdirectory(autotests)
-+-add_subdirectory(applet)
-+ add_subdirectory(src)
-++add_subdirectory(applet)
-+ add_subdirectory(appiumtests)
-+ 
-+ # add clang-format target for all our real source files
-+diff --git a/applet/CMakeLists.txt b/applet/CMakeLists.txt
-+index fb03cd85..6fc7ee0a 100644
-+--- a/applet/CMakeLists.txt
-++++ b/applet/CMakeLists.txt
-+@@ -13,3 +13,5 @@ plasma_add_applet(org.kde.plasma.volume
-+         main.xml
-+     GENERATE_APPLET_CLASS
-+ )
-++
-++add_dependencies(org.kde.plasma.volume plasma-volume-declarative)
+- Unstable (26.11)
+
+### Describe the bug
+
+When I start `codex` from unstable i get this message:
+
+```
+  Error: this CLI has no complete local package; install a packaged Codex CLI or use the standalone installer
+  To work without the background server, rerun the same command with --no-daemon (including resume or fork and its arguments).
+```
+
+### Steps to reproduce
+
+1. Run `codex`
+
+### Expected behaviour
+
+Codex starts/
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.52, NixOS, 26.05 (Yarara), 26.05.10620.f5c082a40f75`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"home-manager-26.05.tar.gz, nixos-26.05, nixpkgs-unstable, plasma-manager, sops-nix"`
+ - nixpkgs: `/nix/store/qk7n57mzv9m6x9dm9qbj4nhkc300ag8b-nixos-26.05/nixos`
+
+### Notify maintainers
+
+      @delafthi
+      @jeafleohj
+      @malo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/567098
