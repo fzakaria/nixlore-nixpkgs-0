@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.44 -> 0.3.45
-Date: Sat, 26 Sep 2026 10:37:02 +0000
-Message-ID: <567100.c5845535906@nixpkgs.nixlore.dev>
-In-Reply-To: <567100@nixpkgs.nixlore.dev>
-References: <567100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Sat, 26 Sep 2026 10:37:06 +0000
+Message-ID: <567102.c5845536296@nixpkgs.nixlore.dev>
+In-Reply-To: <567102@nixpkgs.nixlore.dev>
+References: <567102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567100#issuecomment-5845535906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567102#issuecomment-5845536296
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567100`
-Commit: `42271917a0011c0cde0b8e50789780ca47e3cbd5`
+Command: `nixpkgs-review pr 567102`
+Commit: `db397ab0c0d24e59ba915a95360dfd3db2710fbe`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 13 packages built:
 
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-mediaconnect
+- python313Packages.mypy-boto3-rekognition
+- python313Packages.mypy-boto3-wellarchitected
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-mediaconnect
+- python314Packages.mypy-boto3-rekognition
+- python314Packages.mypy-boto3-wellarchitected
