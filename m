@@ -1,37 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.torch-bin: apply mkl root patch from source variant
-Date: Sat, 26 Sep 2026 10:51:10 +0000
-Message-ID: <567144.patch.c475fba93cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.torchvision: provide cuda libs for compatibility with torch-bin
+Date: Sat, 26 Sep 2026 10:51:11 +0000
+Message-ID: <567144.patch.c974aa5d2d00@nixpkgs.nixlore.dev>
 In-Reply-To: <567144@nixpkgs.nixlore.dev>
 References: <567144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567144/commits/c475fba93cd1eb5b703283d82d159916388a0bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567144/commits/c974aa5d2d00eaa552b182b451ff2904b0304d12
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes building torchcodec with torch-bin
 ---
- pkgs/development/python-modules/torch/bin/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/torchvision/default.nix            | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/torch/bin/default.nix b/pkgs/development/python-modules/torch/bin/default.nix
-index 2cf391ce2f24..a12c853714b0 100644
---- a/pkgs/development/python-modules/torch/bin/default.nix
-+++ b/pkgs/development/python-modules/torch/bin/default.nix
-@@ -134,6 +134,13 @@ buildPythonPackage {
-   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     addAutoPatchelfSearchPath "$out/${python.sitePackages}/torch/lib"
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index ecdabb44fb44..e1164bece82e 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -50,7 +50,16 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     libjpeg_turbo
+     libpng
+     torch.cxxdev
+-  ];
++  ]
++  ++ lib.optionals cudaSupport (
++    with cudaPackages;
++    [
++      cuda_cudart # cuda_runtime.h
++      libcublas # cublas_v2.h
++      libcusolver # cusolverDn.h
++      libcusparse # cusparse.h
++    ]
++  );
  
-+    # Any consumer that doesn't set MKL_ROOT (e.g. torchcodec) would fail RPATH_CHANGE at install time,
-+    # as those paths collapse to /lib, /lib/intel64
-+    (
-+      cd $out/${python.sitePackages}/torch/share/cmake/Caffe2
-+      patch -p2 < ${../source/disable-cmake-mkl-rpath.patch}
-+    )
-+
-     mkdir -p "$cxxdev"
-   '';
- 
+   dependencies = [
+     numpy
