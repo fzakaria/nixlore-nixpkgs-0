@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boilr: 1.9.6 -> 1.10.1
-Date: Sat, 26 Sep 2026 15:06:33 +0000
-Message-ID: <567184.patch.9a5e044663ad@nixpkgs.nixlore.dev>
-In-Reply-To: <567184@nixpkgs.nixlore.dev>
-References: <567184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: 2.14 -> 2.16
+Date: Sat, 26 Sep 2026 15:07:24 +0000
+Message-ID: <567181.r5326333803@nixpkgs.nixlore.dev>
+In-Reply-To: <567181@nixpkgs.nixlore.dev>
+References: <567181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567184/commits/9a5e044663adf9f1306c208f53fdea2a5aeaaf39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#pullrequestreview-5326333803
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boilr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bo/boilr/package.nix b/pkgs/by-name/bo/boilr/package.nix
-index 72b2765b4048..67b84d482e35 100644
---- a/pkgs/by-name/bo/boilr/package.nix
-+++ b/pkgs/by-name/bo/boilr/package.nix
-@@ -39,16 +39,16 @@ let
- in
- rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
-   pname = "BoilR";
--  version = "1.9.6";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "PhilipK";
-     repo = "BoilR";
-     tag = "v.${version}";
--    hash = "sha256-qCY/I3ACrs5mWpgN+xmWi42rF9Mzqxxce2DIA+R1RNs=";
-+    hash = "sha256-1//4P/Elx/bScyU9iAIc5ToNHSda1RapVnmv0KVklC0=";
-   };
- 
--  cargoHash = "sha256-9B2NcFO/Bj553yaOMi7oBZJTFtCQmBnJkU9nK+vjThU=";
-+  cargoHash = "sha256-jclZq45yeOJ9F/tnJ9KhLAvkREER45qB08n0md0SHn0=";
- 
-   nativeBuildInputs = [
-     perl
+The PR's base branch is set to `master`, but 796 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 5f5458dc42bf4391dc5f85e7682decb8c78e8756 2b54e3f6499fb2c0825615f0303a46460be473ad
+  git push --force-with-lease
+  ```
