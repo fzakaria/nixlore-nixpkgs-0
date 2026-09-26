@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
-Date: Sat, 26 Sep 2026 19:57:34 +0000
-Message-ID: <566773.c5849396419@nixpkgs.nixlore.dev>
-In-Reply-To: <566773@nixpkgs.nixlore.dev>
-References: <566773@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: can't run actions that contain hashFiles() function
+Date: Sat, 26 Sep 2026 20:17:44 +0000
+Message-ID: <566909.c5849542824@nixpkgs.nixlore.dev>
+In-Reply-To: <566909@nixpkgs.nixlore.dev>
+References: <566909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566773#issuecomment-5849396419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566909#issuecomment-5849542824
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567231
+Regarding marking the package broken, this issue is subtle, because the runner works, it will only fail if you use one of built-in functions that still require node20. I'm currently aware of `hashFiles()` as that's what's throwing this error, but there probably others.
+
+So if somebody is never using those functions things might continue to work.
+
+Is there some kind of workaround I could use? I tried to unblock node20, but it failed to build.
