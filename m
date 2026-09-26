@@ -1,27 +1,24 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macos-defaults: 0.2.0 -> 0.3.0
-Date: Sat, 26 Sep 2026 19:46:50 +0000
-Message-ID: <567229.c5849322966@nixpkgs.nixlore.dev>
-In-Reply-To: <567229@nixpkgs.nixlore.dev>
-References: <567229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
+Date: Sat, 26 Sep 2026 19:57:31 +0000
+Message-ID: <567231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567229#issuecomment-5849322966
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #566773.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 567229`
-Commit: `71fa691f40c2409e21940f36106c5ad8395c3c56`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- macos-defaults
+GitHub: https://github.com/NixOS/nixpkgs/pull/567231
+base-commit: 5e2305d577ca00acbba631b05cb1094d172b29f3
