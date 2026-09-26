@@ -1,46 +1,34 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "mtnash" <git@mtna.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] discourse: fix eval on unsupported systems
-Date: Sat, 26 Sep 2026 18:21:10 +0000
-Message-ID: <567217.patch.0cb84c1db8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/discourse: update config to match v2026.8.0
+Date: Sat, 26 Sep 2026 18:21:11 +0000
+Message-ID: <567217.patch.cb9bc9228621@nixpkgs.nixlore.dev>
 In-Reply-To: <567217@nixpkgs.nixlore.dev>
 References: <567217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567217/commits/0cb84c1db8ca12f786077fc0efddd5790746c354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567217/commits/cb9bc9228621aeaf0c79a879b4685a699d5516cf
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60d1e6fd7dc9af8b678a6a1589f61adbfc5440dc)
+(cherry picked from commit bf1b9393620b98d45bd2e1f7e568385ddeacc474)
 ---
- pkgs/servers/web-apps/discourse/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/discourse.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index d9102d56d003..121ebac89e83 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -59,8 +59,8 @@ let
-   src = fetchFromGitHub {
-     owner = "discourse";
-     repo = "discourse";
--    rev = "v${version}";
--    sha256 = "sha256-sGygaOCygtDVjg8uBGdDVaRouUKib8aAukaBAY8aQ9w=";
-+    tag = "v${version}";
-+    hash = "sha256-sGygaOCygtDVjg8uBGdDVaRouUKib8aAukaBAY8aQ9w=";
-   };
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+index 7ad8705ae658..e5e61b73bac1 100644
+--- a/nixos/modules/services/web-apps/discourse.nix
++++ b/nixos/modules/services/web-apps/discourse.nix
+@@ -644,8 +644,8 @@ in
+       s3_role_arn = null;
+       s3_role_session_name = null;
  
-   pnpm = pnpm_10;
-@@ -589,7 +589,10 @@ let
-     };
-     meta = {
-       homepage = "https://www.discourse.org/";
--      platforms = lib.platforms.linux;
-+      platforms = [
-+        "x86_64-linux"
-+        "aarch64-linux"
-+      ];
-       maintainers = with lib.maintainers; [
-         leona
-         talyz
+-      max_user_api_reqs_per_minute = 20;
+-      max_user_api_reqs_per_day = 2880;
++      max_user_api_reqs_per_minute = 50;
++      max_user_api_reqs_per_day = 4000;
+       max_admin_api_reqs_per_minute = 60;
+       max_reqs_per_ip_per_minute = 200;
+       max_reqs_per_ip_per_10_seconds = 50;
