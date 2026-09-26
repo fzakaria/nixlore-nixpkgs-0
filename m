@@ -1,27 +1,27 @@
-From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.1
-Date: Sat, 26 Sep 2026 14:51:28 +0000
-Message-ID: <566467.rc4111716414@nixpkgs.nixlore.dev>
-In-Reply-To: <566467.rc4111714315@nixpkgs.nixlore.dev>
-References: <566467@nixpkgs.nixlore.dev> <566467.rc4111714315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci/pinned.json: update
+Date: Sat, 26 Sep 2026 15:34:02 +0000
+Message-ID: <566326.rc4111834293@nixpkgs.nixlore.dev>
+In-Reply-To: <566326.rc4111531779@nixpkgs.nixlore.dev>
+References: <566326@nixpkgs.nixlore.dev> <566326.rc4111531779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566467#discussion_r4111716414
-X-GitHub-Login: tbaldwin-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566326#discussion_r4111834293
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/il/ilspycmd/package.nix b/pkgs/by-name/il/ilspycmd/package.nix
-> @@ -30,10 +31,14 @@ buildDotnetModule (finalAttrs: {
+> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
+> @@ -13,6 +13,13 @@ inputs:
 > [...]
-> +  dotnet-sdk = dotnetCorePackages.sdk_11_0;
-> +  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-> +  # Nixpkgs restores one runtime ID at a time, while upstream locks several.
-> +  dotnetRestoreFlags = [ "--force-evaluate" ];
->  
->    projectFile = "ICSharpCode.ILSpyCmd/ICSharpCode.ILSpyCmd.csproj";
->    nugetDeps = ./deps.json;
-> +  passthru.updateScript = nix-update-script { };
+>    using: composite
+>    steps:
+> +    # We don't actually need anything in this directory, but we need a small
+> +    # sparse checkout, and this directory is small.
+> +    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+> +      with:
+> +        persist-credentials: false
+> +        sparse-checkout: .github/actions
 
-I'm fine with leaving it in here for the minor rev bumps just wondering.
+The checkout is very fast (<2s), and it would be more boilerplate, so I think it's not worth it.
