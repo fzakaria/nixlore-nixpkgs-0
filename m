@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-code: 8.3.2 -> 8.4.0
-Date: Sat, 26 Sep 2026 11:50:25 +0000
-Message-ID: <567043.merged.1790423425@nixpkgs.nixlore.dev>
-In-Reply-To: <567043@nixpkgs.nixlore.dev>
-References: <567043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add missing `meta` attributes
+Date: Sat, 26 Sep 2026 11:50:46 +0000
+Message-ID: <566836.r5325820142@nixpkgs.nixlore.dev>
+In-Reply-To: <566836@nixpkgs.nixlore.dev>
+References: <566836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567043
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566836#pullrequestreview-5325820142
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0346891a2e7f54c76d2bdf1b3d3a949b856fa656.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
