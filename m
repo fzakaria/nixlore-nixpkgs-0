@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuvio: init at 0.1.25-alpha
-Date: Sat, 26 Sep 2026 06:12:53 +0000
-Message-ID: <563138.c5843802757@nixpkgs.nixlore.dev>
-In-Reply-To: <563138@nixpkgs.nixlore.dev>
-References: <563138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpaste: Configure update script
+Date: Sat, 26 Sep 2026 09:21:04 +0000
+Message-ID: <563510.r5325374611@nixpkgs.nixlore.dev>
+In-Reply-To: <563510@nixpkgs.nixlore.dev>
+References: <563510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#issuecomment-5843802757
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563510#pullrequestreview-5325374611
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7640
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
