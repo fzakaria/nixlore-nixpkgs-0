@@ -1,50 +1,47 @@
-From: "ilovelinux" <ilovelinux@users.noreply.github.com>
+From: "Alexis (Poliorcetics) Bourget" <ab_contribs@poliorcetiq.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] datamodel-code-generator: fix `mainProgram`
-Date: Sat, 26 Sep 2026 16:04:28 +0000
-Message-ID: <567199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] datamodel-code-generator: fix `mainProgram`
+Date: Sat, 26 Sep 2026 16:04:29 +0000
+Message-ID: <567199.patch.2047417be9a9@nixpkgs.nixlore.dev>
+In-Reply-To: <567199@nixpkgs.nixlore.dev>
+References: <567199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567199/commits/2047417be9a9e30398893528c1ee0a5dc568e3d1
 X-GitHub-Login: ilovelinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Currently running `nix run nixpkgs#datamodel-code-generator -- --help`
+produces an error:
 
-- Backport of https://github.com/NixOS/nixpkgs/pull/561943
-- Cherry-picking https://github.com/NixOS/nixpkgs/commit/f35afa3df0d71ad8ea929a338138b12bb11f9859
+```
+error: unable to execute '/nix/store/v99ll0sn384sv52fy4mhxdyqic6438hk-python3.13-datamodel-code-generator-0.71.0/bin/datamodel-code-generator': No such file or directory
+```
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+because of:
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+```bash
+$ nix build nixpkgs#datamodel-code-generator
+$ ls -la result/bin/
+.r-xr-xr-x 2.9k root  1 Jan  1970 .datamodel-codegen-wrapped
+.r-xr-xr-x 1.8k root  1 Jan  1970 datamodel-codegen
+```
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit f35afa3df0d71ad8ea929a338138b12bb11f9859)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567199
-base-commit: d74bd50df09bca9f95b18ca480247a9e2004d18d
+ .../python-modules/datamodel-code-generator/default.nix         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/datamodel-code-generator/default.nix b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+index e542fbc0acbb..7e4cee264425 100644
+--- a/pkgs/development/python-modules/datamodel-code-generator/default.nix
++++ b/pkgs/development/python-modules/datamodel-code-generator/default.nix
+@@ -116,6 +116,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/koxudaxi/datamodel-code-generator/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ tochiaha ];
+-    mainProgram = "datamodel-code-generator";
++    mainProgram = "datamodel-codegen";
+   };
+ }
