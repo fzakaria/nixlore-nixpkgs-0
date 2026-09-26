@@ -1,56 +1,51 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
-Date: Sat, 26 Sep 2026 23:11:28 +0000
-Message-ID: <567242.c5850777747@nixpkgs.nixlore.dev>
-In-Reply-To: <567242@nixpkgs.nixlore.dev>
-References: <567242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmh: fix version; enable strictDeps, structuredAttrs
+Date: Sat, 26 Sep 2026 23:13:29 +0000
+Message-ID: <567272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5850777747
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567272
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #541820
+  - [pinned commit](http://git.marmaro.de/?p=mmh;a=commit;h=7e93dee44df1a7e8f551a2e408a600b2e90a0974)
+  - [tags](http://git.marmaro.de/?p=mmh;a=tags)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 567242 --package nixosTests.paperclip`
-Commit: [`a38195c3c159ab3fc2a0c36df935a5f33bfc5252`](https://github.com/NixOS/nixpkgs/commit/a38195c3c159ab3fc2a0c36df935a5f33bfc5252) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a38195c3c159ab3fc2a0c36df935a5f33bfc5252..pull/567242/head))
-Merge: [`b7b32bcc9c8a894cd57267f95e057b054605b088`](https://github.com/NixOS/nixpkgs/commit/b7b32bcc9c8a894cd57267f95e057b054605b088)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36277512426
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.paperclip
-
----
-
-Error logs: `x86_64-linux`
-
-nixosTests.paperclip
-<pre>controller # cur[   56.679615] paperclip-deployment[951]: {&quot;level&quot;:40,&quot;time&quot;:1790464257963,&quot;pid&quot;:951,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:4,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/auth/get-session&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;controller:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:51514},&quot;routePath&quot;:&quot;/get-session&quot;,&quot;res&quot;:{&quot;statusCode&quot;:401,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;41&quot;,&quot;etag&quot;:&quot;W/\&quot;29-bKDQy8JRU1JyDsxM4DcYf0xmhrw\&quot;&quot;}},&quot;responseTime&quot;:2,&quot;msg&quot;:&quot;GET /api/auth/get-session 401&quot;}
-controller # l: (22) The requested URL returned error: 401
-controller: output:
-!!! Traceback (most recent call last):
-!!!   File &quot;&lt;string&gt;&quot;, line 17, in &lt;module&gt;
-!!!     controller.succeed(&quot;curl -fsS -b /run/board-cookies http://controller:3115/api/auth/get-session &gt; /run/board-session.json&quot;)
-!!!
-!!! RequestedAssertionFailed: command `curl -fsS -b /run/board-cookies http://controller:3115/api/auth/get-session &gt; /run/board-session.json` failed (exit code 22)
-cleanup
-kill QemuMachine (pid 88)
-controller # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14)
-controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
-controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
-controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
-kill QemuMachine (pid 45)
-worker # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14)
-worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
-worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
-worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
-(finished: cleanup, in 0.54 seconds)</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/567272
+base-commit: e158d9ed9b51c98974c5e66e1ba1c9e0255fecaa
