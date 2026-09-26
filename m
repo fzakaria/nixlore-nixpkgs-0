@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odamex: 12.2.0 -> 12.3.0
-Date: Sat, 26 Sep 2026 22:50:32 +0000
-Message-ID: <567265.patch.f28d53e12c50@nixpkgs.nixlore.dev>
-In-Reply-To: <567265@nixpkgs.nixlore.dev>
-References: <567265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mjpg-streamer: unstable-2019-05-24 -> 1.0.0
+Date: Sat, 26 Sep 2026 22:51:25 +0000
+Message-ID: <567266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567265/commits/f28d53e12c50105b86a8d47f850123103a460e8f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567266
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b7a4c7b977430dbdb25a8b2243a5901db0cbbc4)
----
- pkgs/by-name/od/odamex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Part of #541820
+## Things done
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index b98c575dda8f..972b7a209065 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -43,13 +43,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odamex";
--  version = "12.2.0";
-+  version = "12.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "odamex";
-     repo = "odamex";
-     tag = finalAttrs.version;
--    hash = "sha256-cRQtY4C0gjzheE4cG8aPjzAoPf/Hm05a6tidsbce7uM=";
-+    hash = "sha256-JT8flyIEHfCejJnRd+bpUGKNAM746i51EuTItLho5WE=";
-     fetchSubmodules = true;
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567266
+base-commit: b321f387adb46075a9087025048cd52324b41ae6
