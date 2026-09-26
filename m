@@ -1,15 +1,15 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 15.4.0 -> 15.5.1
-Date: Sat, 26 Sep 2026 18:42:01 +0000
-Message-ID: <567216.c5848844635@nixpkgs.nixlore.dev>
-In-Reply-To: <567216@nixpkgs.nixlore.dev>
-References: <567216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isponsorblocktv: fix with async-cache 2.x
+Date: Sat, 26 Sep 2026 18:42:10 +0000
+Message-ID: <567212.c5848845586@nixpkgs.nixlore.dev>
+In-Reply-To: <567212@nixpkgs.nixlore.dev>
+References: <567212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567216#issuecomment-5848844635
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567212#issuecomment-5848845586
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+26.05 is, in fact, still packaging async-cache 1.x, so no need for a backport.
