@@ -1,19 +1,224 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Fri, 25 Sep 2026 10:03:27 +0000
-Message-ID: <550774.r5316333246@nixpkgs.nixlore.dev>
-In-Reply-To: <550774@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
+Date: Sat, 26 Sep 2026 13:09:19 +0000
+Message-ID: <550864.c5846530059@nixpkgs.nixlore.dev>
+In-Reply-To: <550864@nixpkgs.nixlore.dev>
+References: <550864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#pullrequestreview-5316333246
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550864#issuecomment-5846530059
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Command: `nixpkgs-review rev HEAD --print-result --no-shell`
+Commit: `eefe53efa64dc1c2efc357d3b20f240fd3d49037`
+
+---
+### `x86_64-linux`
+
+  ⏩ 13 packages marked as broken and skipped:
+
+- chickenPackages_5.chickenEggs.gemini
+- chickenPackages_5.chickenEggs.gemini-client
+- chickenPackages_5.chickenEggs.lsp-server
+- chickenPackages_5.chickenEggs.magic-pipes
+- chickenPackages_5.chickenEggs.matchertext
+- chickenPackages_5.chickenEggs.slib-wt-tree
+- chickenPackages_5.chickenEggs.srfi-137
+- chickenPackages_5.chickenEggs.srfi-38
+- chickenPackages_5.chickenEggs.srfi-48
+- chickenPackages_6.chickenEggs.feathers
+- chickenPackages_6.chickenEggs.ggplot
+- chickenPackages_6.chickenEggs.pdf
+- chickenPackages_6.chickenEggs.spiffy-uri-match
+
+  ✅ 182 packages built:
+
+- chickenPackages_5.chickenEggs.7off
+- chickenPackages_5.chickenEggs.bloom-filter
+- chickenPackages_5.chickenEggs.chicken-blob
+- chickenPackages_5.chickenEggs.clucker
+- chickenPackages_5.chickenEggs.color
+- chickenPackages_5.chickenEggs.commands
+- chickenPackages_5.chickenEggs.comparse
+- chickenPackages_5.chickenEggs.edn
+- chickenPackages_5.chickenEggs.edward
+- chickenPackages_5.chickenEggs.ersatz
+- chickenPackages_5.chickenEggs.fcp
+- chickenPackages_5.chickenEggs.generalized-arrays
+- chickenPackages_5.chickenEggs.hascheme
+- chickenPackages_5.chickenEggs.henrietta-cache-git
+- chickenPackages_5.chickenEggs.hmac
+- chickenPackages_5.chickenEggs.arcadedb
+- chickenPackages_5.chickenEggs.http-session
+- chickenPackages_5.chickenEggs.blob-utils
+- chickenPackages_5.chickenEggs.inotify
+- chickenPackages_5.chickenEggs.awful-static-pages
+- chickenPackages_5.chickenEggs.integer-map
+- chickenPackages_5.chickenEggs.ipfs
+- chickenPackages_5.chickenEggs.json-rpc
+- chickenPackages_5.chickenEggs.logger
+- chickenPackages_5.chickenEggs.json-utils
+- chickenPackages_5.chickenEggs.llm
+- chickenPackages_5.chickenEggs.lowdown
+- chickenPackages_5.chickenEggs.awful-sql-de-lite
+- chickenPackages_5.chickenEggs.markdown-svnwiki
+- chickenPackages_5.chickenEggs.medea
+- chickenPackages_5.chickenEggs.beaker
+- chickenPackages_5.chickenEggs.message-digest-type
+- chickenPackages_5.chickenEggs.moremacros
+- chickenPackages_5.chickenEggs.msgpack
+- chickenPackages_5.chickenEggs.md2
+- chickenPackages_5.chickenEggs.awful-sse
+- chickenPackages_5.chickenEggs.array-morphisms
+- chickenPackages_5.chickenEggs.message-digest-utils
+- chickenPackages_5.chickenEggs.message-digest
+- chickenPackages_5.chickenEggs.multipart-form-data
+- chickenPackages_5.chickenEggs.orm
+- chickenPackages_5.chickenEggs.nitrate
+- chickenPackages_5.chickenEggs.minissh
+- chickenPackages_5.chickenEggs.parley
+- chickenPackages_5.chickenEggs.orm-db-rqlite
+- chickenPackages_5.chickenEggs.pandoc
+- chickenPackages_5.chickenEggs.oauthtoothy
+- chickenPackages_5.chickenEggs.oauth
+- chickenPackages_5.chickenEggs.pebble
+- chickenPackages_5.chickenEggs.posix-regex
+- chickenPackages_5.chickenEggs.phosphate
+- chickenPackages_5.chickenEggs.pbkdf2
+- chickenPackages_5.chickenEggs.r7rs
+- chickenPackages_5.chickenEggs.r7rs-tools
+- chickenPackages_5.chickenEggs.pwdb
+- chickenPackages_5.chickenEggs.raw
+- chickenPackages_5.chickenEggs.awful
+- chickenPackages_5.chickenEggs.awful-main
+- chickenPackages_5.chickenEggs.pastiche
+- chickenPackages_5.chickenEggs.redis
+- chickenPackages_5.chickenEggs.schematic
+- chickenPackages_5.chickenEggs.awful-salmonella-tar
+- chickenPackages_5.chickenEggs.simple-logger
+- chickenPackages_5.chickenEggs.remote-mailbox
+- chickenPackages_5.chickenEggs.scm2wiki
+- chickenPackages_5.chickenEggs.array-morphisms-blas
+- chickenPackages_5.chickenEggs.srfi-105
+- chickenPackages_5.chickenEggs.srfi-123
+- chickenPackages_5.chickenEggs.schematra
+- chickenPackages_5.chickenEggs.srfi-113
+- chickenPackages_5.chickenEggs.sq
+- chickenPackages_5.chickenEggs.schematra-csrf
+- chickenPackages_5.chickenEggs.awful-sqlite3
+- chickenPackages_5.chickenEggs.srfi-144
+- chickenPackages_5.chickenEggs.srfi-135
+- chickenPackages_5.chickenEggs.srfi-143
+- chickenPackages_5.chickenEggs.srfi-151
+- chickenPackages_5.chickenEggs.awful-ssl
+- chickenPackages_5.chickenEggs.sourcehut
+- chickenPackages_5.chickenEggs.srfi-207
+- chickenPackages_5.chickenEggs.orm-db-sqlite
+- chickenPackages_5.chickenEggs.srfi-170
+- chickenPackages_5.chickenEggs.srfi-214
+- chickenPackages_5.chickenEggs.srfi-180
+- chickenPackages_5.chickenEggs.srfi-209
+- chickenPackages_5.chickenEggs.srfi-217
+- chickenPackages_5.chickenEggs.srfi-253
+- chickenPackages_5.chickenEggs.srfi-228
+- chickenPackages_5.chickenEggs.srfi-225
+- chickenPackages_5.chickenEggs.srfi-259
+- chickenPackages_5.chickenEggs.srfi-64
+- chickenPackages_5.chickenEggs.srfi-179
+- chickenPackages_5.chickenEggs.srfi-174
+- chickenPackages_5.chickenEggs.srfi-78
+- chickenPackages_5.chickenEggs.srfi-178
+- chickenPackages_5.chickenEggs.stty
+- chickenPackages_5.chickenEggs.srfi-27
+- chickenPackages_5.chickenEggs.thread-utils
+- chickenPackages_5.chickenEggs.srfi-194
+- chickenPackages_5.chickenEggs.toml
+- chickenPackages_5.chickenEggs.transducers
+- chickenPackages_5.chickenEggs.timed-resource
+- chickenPackages_5.chickenEggs.srfi-252
+- chickenPackages_5.chickenEggs.transmission
+- chickenPackages_5.chickenEggs.x11-colors
+- chickenPackages_5.chickenEggs.topham
+- chickenPackages_5.chickenEggs.schematra-session
+- chickenPackages_5.chickenEggs.xdg-basedir
+- chickenPackages_5.chickenEggs.srfi-67
+- chickenPackages_5.chickenEggs.tick
+- chickenPackages_6.chickenEggs.abnf
+- chickenPackages_6.chickenEggs.byte-sequence
+- chickenPackages_6.chickenEggs.array-morphisms
+- chickenPackages_6.chickenEggs.comparse
+- chickenPackages_6.chickenEggs.awful
+- chickenPackages_6.chickenEggs.color
+- chickenPackages_6.chickenEggs.crunch
+- chickenPackages_6.chickenEggs.bloom-filter
+- chickenPackages_6.chickenEggs.csm
+- chickenPackages_6.chickenEggs.coops-utils
+- chickenPackages_6.chickenEggs.dynamic-import
+- chickenPackages_6.chickenEggs.dot-locking
+- chickenPackages_6.chickenEggs.csv-abnf
+- chickenPackages_6.chickenEggs.fancypants
+- chickenPackages_6.chickenEggs.awful-main
+- chickenPackages_6.chickenEggs.fusion-arrays
+- chickenPackages_6.chickenEggs.foreigners
+- chickenPackages_6.chickenEggs.getopt-utils
+- chickenPackages_6.chickenEggs.ersatz
+- chickenPackages_6.chickenEggs.http-session
+- chickenPackages_6.chickenEggs.fcp
+- chickenPackages_6.chickenEggs.awful-sse
+- chickenPackages_6.chickenEggs.inotify
+- chickenPackages_6.chickenEggs.json-abnf
+- chickenPackages_6.chickenEggs.internet-message
+- chickenPackages_6.chickenEggs.hmac
+- chickenPackages_6.chickenEggs.json-rpc
+- chickenPackages_6.chickenEggs.matchertext
+- chickenPackages_6.chickenEggs.icu
+- chickenPackages_6.chickenEggs.message-digest
+- chickenPackages_6.chickenEggs.memcached
+- chickenPackages_6.chickenEggs.message-digest-type
+- chickenPackages_5.chickenEggs.nanograd
+- chickenPackages_6.chickenEggs.lowdown
+- chickenPackages_6.chickenEggs.message-digest-utils
+- chickenPackages_6.chickenEggs.message-digest-utility
+- chickenPackages_6.chickenEggs.nutils
+- chickenPackages_6.chickenEggs.posix-mq
+- chickenPackages_6.chickenEggs.posix-shm
+- chickenPackages_6.chickenEggs.posix-utils
+- chickenPackages_6.chickenEggs.pserializer
+- chickenPackages_6.chickenEggs.pebble
+- chickenPackages_6.chickenEggs.rfc3339
+- chickenPackages_6.chickenEggs.pbkdf2
+- chickenPackages_6.chickenEggs.scsh-process
+- chickenPackages_6.chickenEggs.smtp
+- chickenPackages_5.chickenEggs.http-curl
+- chickenPackages_6.chickenEggs.srfi-105
+- chickenPackages_6.chickenEggs.srfi-123
+- chickenPackages_6.chickenEggs.srfi-179
+- chickenPackages_6.chickenEggs.srfi-64
+- chickenPackages_6.chickenEggs.srfi-69-weak
+- chickenPackages_6.chickenEggs.tabular
+- chickenPackages_6.chickenEggs.stty
+- chickenPackages_6.chickenEggs.tcprepl
+- chickenPackages_6.chickenEggs.tiny-prolog
+- chickenPackages_6.chickenEggs.srfi-19
+- chickenPackages_6.chickenEggs.typeclass
+- chickenPackages_6.chickenEggs.tkgui
+- chickenPackages_6.chickenEggs.uri-match
+- chickenPackages_6.chickenEggs.lazy-ffi
+- chickenPackages_6.chickenEggs.srfi-29
+- chickenPackages_6.chickenEggs.totp
+- chickenPackages_6.chickenEggs.array-morphisms-blas
+- chickenPackages_6.chickenEggs.leveldb
+- chickenPackages_5.chickenEggs.awful-postgresql
+- chickenPackages_6.chickenEggs.cairo
+- chickenPackages_5.chickenEggs.svnwiki2html
+- chickenPackages_5.chickenEggs.pseudo-meta-egg-info
+- chickenPackages_5.chickenEggs.qwiki
+- chickenPackages_5.chickenEggs.svn-client
+- chickenPackages_6.chickenEggs.mpi
