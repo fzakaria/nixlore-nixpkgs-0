@@ -1,27 +1,35 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.fetchRepoProject: init
-Date: Sat, 26 Sep 2026 17:38:17 +0000
-Message-ID: <560963.rc4112178774@nixpkgs.nixlore.dev>
-In-Reply-To: <560963.rc4111193440@nixpkgs.nixlore.dev>
-References: <560963@nixpkgs.nixlore.dev> <560963.rc4111193440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: fix repository initialization checks
+Date: Sat, 26 Sep 2026 17:53:27 +0000
+Message-ID: <560908.r5326802895@nixpkgs.nixlore.dev>
+In-Reply-To: <560908@nixpkgs.nixlore.dev>
+References: <560908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560963#discussion_r4112178774
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560908#pullrequestreview-5326802895
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchrepoproject/tests.nix b/pkgs/build-support/fetchrepoproject/tests.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  # use different manifest in repo
-> +  sel4test-manifestName = testers.invalidateFetcherByDrvHash fetchRepoProject {
-> +    name = "sel4test-manifestName";
-> +    manifest = "https://github.com/seL4/sel4test-manifest.git";
-> +    manifestName = "master.xml";
-> +    rev = "refs/tags/16.0.0";
-> +    hash = "sha256-H8hxCCa4etdh8+4dSA91mr7BnqvaJsK3Bdik9dx3vSI=";
+Approved.
 
-ah yes this references an unpinned branch... will fix.
+I tested that `--no-lock` actually makes `restic cat config` succeed when the repository is locked, so that alone probably fixes this specific situation. But the additional guard makes sense given that we only want to init when the repository does not exist.
+
+Thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560908 --package restic.tests`
+Commit: `e93369306761124f88fcb4bde02fa6a09bc8c8c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restic.tests.restic
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
