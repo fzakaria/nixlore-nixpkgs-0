@@ -1,88 +1,49 @@
-From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cosmic-player: crash on video play, playbin not found
-Date: Sat, 26 Sep 2026 10:59:18 +0000
-Message-ID: <567145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] flake-checker: 0.2.13 -> 0.2.14
+Date: Sat, 26 Sep 2026 11:05:23 +0000
+Message-ID: <567141.r5325710994@nixpkgs.nixlore.dev>
+In-Reply-To: <567141@nixpkgs.nixlore.dev>
+References: <567141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567145
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567141#pullrequestreview-5325710994
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Stable (26.05)
+> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Describe the bug
+At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/dc4225f56786d36d05f9d6277944a6223888e9cc/CONTRIBUTING.md#changes-acceptable-for-releases)
 
-Fixed by #539492
-Cosmic Player currently crashes on any attempt to play any video in stable NixOS. This is probably because this line isn't working:
-```
-libcosmicAppWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
-```
+> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
+> Here are some examples of changes that are okay to backport:
+> - ✔️ New packages, modules and functions
+> - ✔️ Security fixes
+> - ✔️ Package version updates
+>   - ✔️ Patch versions with fixes
+>   - ✔️ Minor versions with new functionality, but no breaking changes
 
-### Steps to reproduce
+I took a look at [the changelog for version 0.2.14 of Nix Flake Checker](https://github.com/DeterminateSystems/flake-checker/releases/tag/v0.2.14). There’s only one change in the changelog, and it does not appear to be a breaking change. Therefore, I think that the changes that this pull request make are acceptable for release.
 
-- Install cosmic-player on 26.05
-- Try to play any video
-
-### Expected behaviour
-
-Cosmic Player should be able to play videos
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-> cosmic-player 20221014T234233.mp4
-
-~/Videos/Library
->
-thread 'main' (41275) panicked at src/video.rs:26:10:
-called `Result::unwrap()` on an `Err` value: Error { domain: gst_parse_error, code: 1, message: "no element \"playbin\"" }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.52, NixOS, 26.05 (Yarara), 26.05.9904.4c7870105e7f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"home-manager-26.05.tar.gz, nixos-26.05, nixos-unstable"`
- - nixpkgs: `/nix/store/qk7n57mzv9m6x9dm9qbj4nhkc300ag8b-nixos-26.05/nixos`
-
-### Notify maintainers
-
-@alyssais @nyabinary @HeitorAugustoLN @Pandapip1 @a-kenji @drakon64 @thefossguy 
+I tested this pull request out on NixOS 26.05.20260920.6d663c0. Nix Flake Checker succeeded when I expected it to, and it gave errors when I expected it to.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 567141 --tests`
+Commit: `32eb6c68984ce3daa2b505d10ca1bcb4430cfa96`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/567145
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- flake-checker
+
+Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
