@@ -1,63 +1,30 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hare-lsp: init at 0.2.1
-Date: Sat, 26 Sep 2026 14:43:05 +0000
-Message-ID: <567177.patch.7d7d39e6c717@nixpkgs.nixlore.dev>
-In-Reply-To: <567177@nixpkgs.nixlore.dev>
-References: <567177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 11.2.0 -> 11.3.0
+Date: Sat, 26 Sep 2026 14:43:57 +0000
+Message-ID: <567085.c5847165350@nixpkgs.nixlore.dev>
+In-Reply-To: <567085@nixpkgs.nixlore.dev>
+References: <567085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567177/commits/7d7d39e6c717511df3151e39ed90c0a933a9de73
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567085#issuecomment-5847165350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hare-lsp/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ha/hare-lsp/package.nix
+@ProxyVT wants to merge this PR.
 
-diff --git a/pkgs/by-name/ha/hare-lsp/package.nix b/pkgs/by-name/ha/hare-lsp/package.nix
-new file mode 100644
-index 000000000000..9b2934e0d424
---- /dev/null
-+++ b/pkgs/by-name/ha/hare-lsp/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromSourcehut,
-+  hareHook,
-+  hareThirdParty,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hare-lsp";
-+  version = "0.2.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromSourcehut {
-+    owner = "~whynothugo";
-+    repo = "hare-lsp";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-uXH/T6JOA9cBFcLhCwY0mf4AA/VSrtVEiKfpAiVq2Ik=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hareHook
-+    hareThirdParty.hare-json
-+  ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "Language server implementation for Hare";
-+    homepage = "https://git.sr.ht/~whynothugo/hare-lsp";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "hare-lsp";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ProxyVT is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ProxyVT is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
