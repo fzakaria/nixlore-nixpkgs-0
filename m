@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: fix homepages [6/10]
-Date: Sat, 26 Sep 2026 10:46:30 +0000
-Message-ID: <567133.r5325653428@nixpkgs.nixlore.dev>
-In-Reply-To: <567133@nixpkgs.nixlore.dev>
-References: <567133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Sat, 26 Sep 2026 10:46:36 +0000
+Message-ID: <567102.merged.1790419596@nixpkgs.nixlore.dev>
+In-Reply-To: <567102@nixpkgs.nixlore.dev>
+References: <567102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567133#pullrequestreview-5325653428
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567102
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 4c5785c6f1c86e82d289accf37088f78475752ac.
