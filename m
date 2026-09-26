@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "gimura2022" <gimura2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: re-add erroneously dropped patch
-Date: Sat, 26 Sep 2026 18:18:40 +0000
-Message-ID: <567010.r5326877577@nixpkgs.nixlore.dev>
-In-Reply-To: <567010@nixpkgs.nixlore.dev>
-References: <567010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csol: fix build on darwin
+Date: Sat, 26 Sep 2026 18:19:43 +0000
+Message-ID: <566939.r5326880496@nixpkgs.nixlore.dev>
+In-Reply-To: <566939@nixpkgs.nixlore.dev>
+References: <566939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567010#pullrequestreview-5326877577
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566939#pullrequestreview-5326880496
+X-GitHub-Login: gimura2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Reviewed-by: gimura2022 <gimura2022@users.noreply.github.com>
