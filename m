@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newflasher: 60 -> 61
-Date: Sat, 26 Sep 2026 13:41:02 +0000
-Message-ID: <567164.patch.e7a752528924@nixpkgs.nixlore.dev>
-In-Reply-To: <567164@nixpkgs.nixlore.dev>
-References: <567164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] deskflow: Add @shymega to maintainers list
+Date: Sat, 26 Sep 2026 13:42:25 +0000
+Message-ID: <567154.c5846745318@nixpkgs.nixlore.dev>
+In-Reply-To: <567154@nixpkgs.nixlore.dev>
+References: <567154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567164/commits/e7a752528924d8b8947650c6ca58452e4ad9ce8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567154#issuecomment-5846745318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newflasher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@flacks wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/newflasher/package.nix b/pkgs/by-name/ne/newflasher/package.nix
-index ad7e0ab81095..3b2842119ffb 100644
---- a/pkgs/by-name/ne/newflasher/package.nix
-+++ b/pkgs/by-name/ne/newflasher/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "newflasher";
--  version = "60";
-+  version = "61";
- 
-   src = fetchFromGitHub {
-     owner = "munjeni";
-     repo = "newflasher";
-     tag = "${finalAttrs.version}";
--    hash = "sha256-YmFY0WPT92f5zN10TEfuRv2mzhEweqeZEpzWCK4otYg=";
-+    hash = "sha256-9qEGFzA5sMn+1MOKNTJeBukurzytksXitgXraPL0KDU=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: flacks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: flacks is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
