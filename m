@@ -1,41 +1,47 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moka-icon-theme: fix version, modernize
-Date: Sat, 26 Sep 2026 23:35:37 +0000
-Message-ID: <567279.patch.6985801c1723@nixpkgs.nixlore.dev>
-In-Reply-To: <567279@nixpkgs.nixlore.dev>
-References: <567279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
+Date: Sat, 26 Sep 2026 23:41:11 +0000
+Message-ID: <567242.c5850982343@nixpkgs.nixlore.dev>
+In-Reply-To: <567242@nixpkgs.nixlore.dev>
+References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567279/commits/6985801c17234c85a38c0989a51d11f485939053
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5850982343
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moka-icon-theme/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moka-icon-theme/package.nix b/pkgs/by-name/mo/moka-icon-theme/package.nix
-index 6ce987e42127..fe57299b97e0 100644
---- a/pkgs/by-name/mo/moka-icon-theme/package.nix
-+++ b/pkgs/by-name/mo/moka-icon-theme/package.nix
-@@ -13,13 +13,16 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "moka-icon-theme";
--  version = "unstable-2019-05-29";
-+  version = "5.4.0-unstable-2019-05-30";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "snwh";
-     repo = "moka-icon-theme";
-     rev = "c0355ea31e5cfdb6b44d8108f602d66817546a09";
--    sha256 = "0m4kfarkl94wdhsds2q1l9x5hfa9l3117l8j6j7qm7sf7yzr90c8";
-+    hash = "sha256-iIGUvz9On4qPNBLRE8KgSTlYeqIBC900bJwkOrNyk1Q=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 567242 --package paperclip --additional-package nixosTests.paperclip`
+Commit: [`b5ed274eb69fe455d2a9d1a44f45f736b0be8b6f`](https://github.com/NixOS/nixpkgs/commit/b5ed274eb69fe455d2a9d1a44f45f736b0be8b6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5ed274eb69fe455d2a9d1a44f45f736b0be8b6f..pull/567242/head))
+Merge: [`83f9bf197891513bf200e74659dd321eb3f72758`](https://github.com/NixOS/nixpkgs/commit/83f9bf197891513bf200e74659dd321eb3f72758)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36278876041
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-567242-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/9faalirvh023zfjbnfn7l3z60148nxz8-vm-test-run-paperclip \
+  /nix/store/k78g5fqcz8b1cpwindsm5y1k698drc77-paperclip-0.3.1-unstable-2026-09-26
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.paperclip
+
+  :white_check_mark: 1 package built:
+
+- paperclip
