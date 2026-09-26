@@ -1,17 +1,30 @@
-From: "AWildLeon" <AWildLeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] technitium-dns-server: 15.4.0 -> 15.5.1
-Date: Sat, 26 Sep 2026 18:50:59 +0000
-Message-ID: <567216.c5848909714@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 18:53:23 +0000
+Message-ID: <567216.c5848926749@nixpkgs.nixlore.dev>
 In-Reply-To: <567216@nixpkgs.nixlore.dev>
 References: <567216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567216#issuecomment-5848909714
-X-GitHub-Login: AWildLeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567216#issuecomment-5848926749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FabianRig 
+@AWildLeon wants to merge this PR.
 
-You dont need to do Manual PR's anymore this bot will do it for us.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AWildLeon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AWildLeon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
