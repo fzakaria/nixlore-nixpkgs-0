@@ -1,35 +1,157 @@
 From: "Peter Bittner" <peter@painless.software>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add bittner
-Date: Sat, 26 Sep 2026 21:09:19 +0000
-Message-ID: <567245.patch.823afd124ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] recordly: init at 1.4.0
+Date: Sat, 26 Sep 2026 21:09:20 +0000
+Message-ID: <567245.patch.38bd56c322df@nixpkgs.nixlore.dev>
 In-Reply-To: <567245@nixpkgs.nixlore.dev>
 References: <567245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567245/commits/823afd124ca4f59e12b83d7e1d530fa004316d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567245/commits/38bd56c322dfda508ccb5e6ff4df6a7847a8ca7f
 X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Builds from source against the nixpkgs electron, with ffmpeg supplied
+through the wrapper's PATH. Auto-captions need whisper.cpp, which the
+user installs separately, and the bundled updater is switched off.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/re/recordly/package.nix | 129 +++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/re/recordly/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 050f0d950ba3..06f871ca2b4d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3801,6 +3801,12 @@
-     github = "bitbloxhub";
-     githubId = 45184892;
-   };
-+  bittner = {
-+    email = "peter@painless.software";
-+    github = "bittner";
-+    githubId = 665072;
-+    name = "Peter Bittner";
+diff --git a/pkgs/by-name/re/recordly/package.nix b/pkgs/by-name/re/recordly/package.nix
+new file mode 100644
+index 000000000000..2d43121c2dc6
+--- /dev/null
++++ b/pkgs/by-name/re/recordly/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  autoPatchelfHook,
++  buildNpmPackage,
++  copyDesktopItems,
++  electron,
++  ffmpeg-headless,
++  fetchFromGitHub,
++  libx11,
++  libxrandr,
++  libxt,
++  libxtst,
++  makeDesktopItem,
++  makeWrapper,
++  nix-update-script,
++  nodejs_22,
++}:
++buildNpmPackage (finalAttrs: {
++  pname = "recordly";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "webadderallorg";
++    repo = "Recordly";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2vyaSpyfjQA8p9sfw5Gksj5jDTGKWu31FDLiPW9F+ow=";
 +  };
-   bizmyth = {
-     email = "andrew.p.council@gmail.com";
-     github = "bizmythy";
++
++  nodejs = nodejs_22;
++
++  __structuredAttrs = true;
++
++  npmDepsHash = "sha256-GvW+VOaRyWVd2MMu9VRVQIktswGgeFJFpQVM5U+2PCw=";
++
++  # uiohook-napi ships N-API prebuilts that autoPatchelfHook fixes up, and the
++  # remaining install scripts only fetch sources for platforms we do not build.
++  npmRebuildFlags = [ "--ignore-scripts" ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  buildInputs = [
++    libx11
++    libxrandr
++    libxt
++    libxtst
++  ];
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  buildPhase = ''
++    runHook preBuild
++
++    npm exec tsc
++    npm exec vite build
++    node scripts/normalize-electron-main-cjs.mjs
++    node scripts/smoke-electron-main-cjs.mjs
++
++    npm exec electron-builder -- \
++      --dir \
++      -c.electronDist=${electron.dist} \
++      -c.electronVersion=${electron.version} \
++      -c.npmRebuild=false
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/recordly
++    cp -r release/linux*-unpacked/{locales,resources{,.pak}} $out/share/recordly
++
++    makeWrapper ${lib.getExe electron} $out/bin/recordly \
++      --add-flags $out/share/recordly/resources/app.asar \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]} \
++      --set-default ELECTRON_IS_DEV 0 \
++      --set-default RECORDLY_DISABLE_AUTO_UPDATES 1 \
++      --inherit-argv0
++
++    for size in 16 24 32 48 64 128 256 512 1024; do
++      install -Dm644 icons/icons/png/''${size}x''${size}.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/recordly.png
++    done
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "recordly";
++      desktopName = "Recordly";
++      comment = finalAttrs.meta.description;
++      icon = "recordly";
++      exec = "recordly %u";
++      categories = [
++        "AudioVideo"
++        "Video"
++        "Recorder"
++      ];
++      startupWMClass = "Recordly";
++      terminal = false;
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Creator-focused screen recorder with auto-zoom, cursor effects, and backgrounds";
++    longDescription = ''
++      Creator-focused screen recorder with auto-zoom, cursor effects,
++      backgrounds and annotations.
++
++      Automatic captions are generated by whisper.cpp, which is not installed
++      alongside Recordly. Install the whisper-cpp package to enable them, or
++      point Recordly at a whisper-cli executable under Caption settings.
++    '';
++    homepage = "https://recordly.dev";
++    changelog = "https://github.com/webadderallorg/Recordly/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "recordly";
++    maintainers = with lib.maintainers; [ bittner ];
++    platforms = lib.platforms.linux;
++  };
++})
