@@ -1,15 +1,17 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-podman: 129 -> 131
-Date: Sat, 26 Sep 2026 20:57:26 +0000
-Message-ID: <560114.c5849820559@nixpkgs.nixlore.dev>
-In-Reply-To: <560114@nixpkgs.nixlore.dev>
-References: <560114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-files: 43 -> 45
+Date: Sat, 26 Sep 2026 20:59:55 +0000
+Message-ID: <560113.r5327417269@nixpkgs.nixlore.dev>
+In-Reply-To: <560113@nixpkgs.nixlore.dev>
+References: <560113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560114#issuecomment-5849820559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560113#pullrequestreview-5327417269
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
