@@ -1,15 +1,35 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: portfolio: All Securities list is invisible
-Date: Sat, 26 Sep 2026 13:18:07 +0000
-Message-ID: <567025.c5846587084@nixpkgs.nixlore.dev>
-In-Reply-To: <567025@nixpkgs.nixlore.dev>
-References: <567025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tern: init at 2.4.3
+Date: Sat, 26 Sep 2026 13:19:13 +0000
+Message-ID: <566903.r5326023901@nixpkgs.nixlore.dev>
+In-Reply-To: <566903@nixpkgs.nixlore.dev>
+References: <566903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567025#issuecomment-5846587084
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566903#pullrequestreview-5326023901
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GUI Reset from Help menu didn't fix it. I fixed it by clicking on the gear icon to show/hide columns and deselecting and selecting again all columns that should have been displayed. This was a shot in the dark, I don't know if "fix" is a proper term, it's more like a workaround.
+Approved.
+
+Thanks, this looks great!
+
+Welcome to nixpkgs :) Hope to see you again soon!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566903`
+Commit: `9324ab88f2a23ca21b28b84fe3de161b21402098`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tern
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
