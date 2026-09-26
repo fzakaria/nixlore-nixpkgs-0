@@ -1,31 +1,30 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] rnm: fix homepage
-Date: Sat, 26 Sep 2026 10:20:45 +0000
-Message-ID: <567133.patch.12ae23e533cc@nixpkgs.nixlore.dev>
-In-Reply-To: <567133@nixpkgs.nixlore.dev>
-References: <567133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdelay: 1.2.0 -> 1.2.3
+Date: Sat, 26 Sep 2026 10:21:05 +0000
+Message-ID: <567124.c5845436171@nixpkgs.nixlore.dev>
+In-Reply-To: <567124@nixpkgs.nixlore.dev>
+References: <567124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567133/commits/12ae23e533cc591c7a0c24eec2561399c64754be
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567124#issuecomment-5845436171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rn/rnm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@mrtnvgr wants to merge this PR.
 
-diff --git a/pkgs/by-name/rn/rnm/package.nix b/pkgs/by-name/rn/rnm/package.nix
-index 23f69f186ba8..b8dcd5b7457d 100644
---- a/pkgs/by-name/rn/rnm/package.nix
-+++ b/pkgs/by-name/rn/rnm/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   meta = {
--    homepage = "https://neurobin.org/projects/softwares/unix/rnm/";
-+    homepage = "https://github.com/neurobin/rnm";
-     description = "Bulk rename utility";
-     changelog = "https://github.com/neurobin/rnm/blob/${finalAttrs.version}/ChangeLog";
-     platforms = lib.platforms.all;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mrtnvgr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrtnvgr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
