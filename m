@@ -1,186 +1,47 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convey: init at 50.2-1
-Date: Sat, 26 Sep 2026 10:49:24 +0000
-Message-ID: <567143.patch.3da6fd3924e0@nixpkgs.nixlore.dev>
-In-Reply-To: <567143@nixpkgs.nixlore.dev>
-References: <567143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.torch-bin: make compatibler to replace from source built torch
+Date: Sat, 26 Sep 2026 10:51:08 +0000
+Message-ID: <567144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567143/commits/3da6fd3924e075259f0ebd4a08bd777c48733693
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convey/package.nix | 161 +++++++++++++++++++++++++++++
- 1 file changed, 161 insertions(+)
- create mode 100644 pkgs/by-name/co/convey/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/co/convey/package.nix b/pkgs/by-name/co/convey/package.nix
-new file mode 100644
-index 000000000000..3af8f7197948
---- /dev/null
-+++ b/pkgs/by-name/co/convey/package.nix
-@@ -0,0 +1,161 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  pkg-config,
-+  gtk4,
-+  vala,
-+  enchant,
-+  wrapGAppsHook3,
-+  meson,
-+  ninja,
-+  desktop-file-utils,
-+  gnome-online-accounts,
-+  gsettings-desktop-schemas,
-+  adwaita-icon-theme,
-+  libpeas2,
-+  libsecret,
-+  gmime3,
-+  isocodes,
-+  icu,
-+  libxml2,
-+  gettext,
-+  sqlite,
-+  json-glib,
-+  itstool,
-+  libgee,
-+  webkitgtk_6_0,
-+  python3,
-+  gnutls,
-+  cacert,
-+  xvfb-run,
-+  glibcLocales,
-+  dbus,
-+  shared-mime-info,
-+  libunwind,
-+  folks,
-+  glib-networking,
-+  gobject-introspection,
-+  gspell,
-+  libstemmer,
-+  libytnef,
-+  libhandy,
-+  gsound,
-+  cmake,
-+  gcr_4,
-+  libspelling,
-+  libadwaita,
-+  gst_all_1,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "convey";
-+  version = "50.2-1";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "donnybeelo";
-+    repo = "convey";
-+    tag = finalAttrs.version;
-+    hash = "sha256-YFdAhC7xPGaqEdDuv1Kb6b1NHjivfkc+TnXEGhpkdQw=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    gettext
-+    gobject-introspection
-+    itstool
-+    libxml2 # for xmllint for xml-stripblanks preprocessing
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    vala
-+    wrapGAppsHook3
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    adwaita-icon-theme
-+    enchant
-+    folks
-+    gcr_4
-+    glib-networking
-+    gmime3
-+    gnome-online-accounts
-+    gsettings-desktop-schemas
-+    gsound
-+    gspell
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-base
-+    gtk4
-+    icu
-+    isocodes
-+    json-glib
-+    libadwaita
-+    libgee
-+    libhandy
-+    libpeas2
-+    libsecret
-+    libspelling
-+    libstemmer
-+    libunwind
-+    libxml2
-+    libytnef
-+    sqlite
-+    webkitgtk_6_0
-+  ];
-+
-+  nativeCheckInputs = [
-+    dbus
-+    gnutls # for certtool
-+    cacert # trust store for glib-networking
-+    xvfb-run
-+    glibcLocales # required by Geary.ImapDb.DatabaseTest/utf8_case_insensitive_collation
-+  ];
-+
-+  mesonFlags = [
-+    "-Dprofile=release"
-+    "-Dcontractor=enabled" # install the contractor file (Pantheon specific)
-+  ];
-+
-+  postPatch = ''
-+    chmod +x build-aux/git_version.py
-+    patchShebangs build-aux/git_version.py
-+    chmod +x desktop/convey-attach
-+  '';
-+
-+  # Some tests time out.
-+  doCheck = false;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    NO_AT_BRIDGE=1 \
-+    GIO_EXTRA_MODULES=$GIO_EXTRA_MODULES:${glib-networking}/lib/gio/modules \
-+    HOME=$TMPDIR \
-+    XDG_DATA_DIRS=$XDG_DATA_DIRS:${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${shared-mime-info}/share:${folks}/share/gsettings-schemas/${folks.name} \
-+    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-+      --config-file=${dbus}/share/dbus-1/session.conf \
-+      meson test -v --no-stdsplit
-+
-+    runHook postCheck
-+  '';
-+
-+  preFixup = ''
-+    # Add geary to path for geary-attach
-+    gappsWrapperArgs+=(--prefix PATH : "$out/bin")
-+  '';
-+
-+  meta = {
-+    homepage = "https://gitlab.gnome.org/donnybeelo/convey";
-+    changelog = "https://gitlab.gnome.org/donnybeelo/convey/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
-+    description = "Mail client for GNOME 3";
-+    teams = [ lib.teams.gnome ];
-+    license = lib.licenses.lgpl21Plus;
-+    platforms = lib.platforms.linux;
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567144
+base-commit: 07dcb2ddeaf11fdc9a4565b3f6ae816599faac93
