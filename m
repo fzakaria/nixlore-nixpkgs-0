@@ -1,30 +1,15 @@
-From: "RTUnreal" <unreal@rtinf.net>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icu*: add license
-Date: Sat, 26 Sep 2026 16:01:07 +0000
-Message-ID: <567198.patch.c96e84833638@nixpkgs.nixlore.dev>
-In-Reply-To: <567198@nixpkgs.nixlore.dev>
-References: <567198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: 2.14 -> 2.16
+Date: Sat, 26 Sep 2026 16:02:05 +0000
+Message-ID: <567181.c5847707903@nixpkgs.nixlore.dev>
+In-Reply-To: <567181@nixpkgs.nixlore.dev>
+References: <567181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567198/commits/c96e84833638c5176b9558b1d84ff0ca4f358984
-X-GitHub-Login: RTUnreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567181#issuecomment-5847707903
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/icu/make-icu.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
-index 7dd0310648ea..b5118f833ba1 100644
---- a/pkgs/development/libraries/icu/make-icu.nix
-+++ b/pkgs/development/libraries/icu/make-icu.nix
-@@ -88,6 +88,7 @@ let
-       description = "Unicode and globalization support library";
-       homepage = "https://icu.unicode.org/";
-       maintainers = with lib.maintainers; [ raskin ];
-+      license = lib.licenses.unicode-30;
-       pkgConfigModules = [
-         "icu-i18n"
-         "icu-io"
+https://github.com/ofborg test grub installer.simple installer.simpleUefiGrub installer.simpleUefiGrubSpecialisation installer.fullDiskEncryption os-prober bootspec.grub bootspec.legacy-boot nixos-rebuild-install-bootloader boot.uefiCdrom boot.uefiUsb boot.biosCdrom boot.biosUsb installer.separateBoot installer.separateBootFat installer.separateBootZfs installer.zfsroot installer.lvm installer.btrfsSubvols installer.swraid installer.bcache installer.bcachefsSimple installer.simpleLabels installer.simpleProvided installer.encryptedFSWithKeyfile
