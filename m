@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pnpm_10_latest: init at 10.34.5, migrate consumers
-Date: Thu, 24 Sep 2026 18:56:58 +0000
-Message-ID: <558969.r5308826587@nixpkgs.nixlore.dev>
-In-Reply-To: <558969@nixpkgs.nixlore.dev>
-References: <558969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.harlequin-postgres: 1.3.1 -> 1.6.0
+Date: Sat, 26 Sep 2026 05:48:53 +0000
+Message-ID: <559033.r5324802306@nixpkgs.nixlore.dev>
+In-Reply-To: <559033@nixpkgs.nixlore.dev>
+References: <559033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558969#pullrequestreview-5308826587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559033#pullrequestreview-5324802306
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: pcboy <pcboy@users.noreply.github.com>
