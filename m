@@ -1,25 +1,50 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] deskflow: Refactor to add Darwin support
-Date: Sat, 26 Sep 2026 10:02:04 +0000
-Message-ID: <567129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] deskflow: Run tests sequentially to prevent race conditions
+Date: Sat, 26 Sep 2026 10:02:05 +0000
+Message-ID: <567129.patch.507db32816e9@nixpkgs.nixlore.dev>
+In-Reply-To: <567129@nixpkgs.nixlore.dev>
+References: <567129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567129/commits/507db32816e914f32a95e62193e218fc95aa28a8
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual cherry-pick backport of #535029 to `release-26.05`.
+Deskflow writes to a config file and reads it back during `checkPhase`
+(specifically, the unit tests), and due to parallelism, this causes a
+race condition, and fails the unit tests.
 
-Cherry-picking #535029 alone onto `release-26.05` conflicted, since its diff assumes two earlier deskflow commits that hadn't been backported yet. This PR backports the full chain so `release-26.05`'s `deskflow` matches `master` exactly:
+This commit disables the implicit tests that run during build with
+CMake, and *explicitly* runs the unit tests in `checkPhase`, with `-j1`,
+as well as the legacy tests, which mean the tests will not race against
+the same file.
 
-- 9a792a7ac3a4 deskflow: Run tests sequentially to prevent race conditions
-- c23b6d8f1b0e deskflow: Add @shymega to maintainers list
-- 08699b49e7ff deskflow: Refactor to add Darwin support (#535029)
+Relates to build failure in #503256.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
+(cherry picked from commit 9a792a7ac3a4fb4a8e04f0a189b48ecc262f3b34)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567129
-base-commit: 17a25e1e8a981ca7a3cbe14a2aa7705dd7106d13
+ pkgs/by-name/de/deskflow/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
+index f159d015d3a3..dec4016133dd 100644
+--- a/pkgs/by-name/de/deskflow/package.nix
++++ b/pkgs/by-name/de/deskflow/package.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DCMAKE_SKIP_RPATH=ON" # Avoid generating incorrect RPATH
++    "-DSKIP_BUILD_TESTS=ON" # Perform unit tests in `checkPhase` manually, with one job at a time.
+   ];
+ 
+   strictDeps = true;
+@@ -99,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preCheck
+ 
+     export QT_QPA_PLATFORM=offscreen
++    ctest --test-dir  "src/unittests" --output-on-failure
+     ./bin/legacytests
+ 
+     runHook postCheck
