@@ -1,15 +1,27 @@
-From: "kutyel" <kutyel@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Thu, 24 Sep 2026 09:05:05 +0000
-Message-ID: <521260.c5811171414@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-mouse: unstable-2024-02-23 -> 7.2.0
+Date: Sat, 26 Sep 2026 08:51:03 +0000
+Message-ID: <521083.rc4110752262@nixpkgs.nixlore.dev>
+In-Reply-To: <521083.rc3262693592@nixpkgs.nixlore.dev>
+References: <521083@nixpkgs.nixlore.dev> <521083.rc3262693592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-5811171414
-X-GitHub-Login: kutyel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521083#discussion_r4110752262
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when is this being merged? 👀
+> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+> @@ -8,21 +8,29 @@
+> [...]
+> -    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-/p+Vg5SzyIH2m0OWthKQ3xgV1KJlAlr1M0bdIi8O2Po=";
+>    };
+>  
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +  enableParallelBuilding = true;
+
+`__structuredAttrs = true;` is fine (but not strictly necessary), the other two are merely noise (enabled by default/no effect for a pure python package)
