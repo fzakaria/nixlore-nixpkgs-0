@@ -1,47 +1,56 @@
-From: "LCS-Dev" <xtremexspc@gmail.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.lldb: fix build on darwin
-Date: Sat, 26 Sep 2026 00:15:38 +0000
-Message-ID: <567008.patch.9fd9652966c5@nixpkgs.nixlore.dev>
-In-Reply-To: <567008@nixpkgs.nixlore.dev>
-References: <567008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: add `libdbusmenu-gtk3` to the available libraries
+Date: Sat, 26 Sep 2026 00:16:16 +0000
+Message-ID: <567009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567008/commits/9fd9652966c579a890e14f850ef9d77933204fba
-X-GitHub-Login: LCS-Dev-Ergos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567009
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLDB 23 always ad-hoc signs the lldb driver on Apple platforms, even without a codesigning identity, and does so through `xcrun codesign`, which is not available in the sandbox. Provide sigtool's codesign and point CMake at it directly.
+Firefox can export its menu bar to a global menu, for example the Plasma Global Menu. To turn this on, set these prefs:
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+- `widget.gtk.global-menu.enabled`
+- `widget.gtk.global-menu.wayland.enabled` (also needed on Wayland)
+
+To do this, Firefox loads `libdbusmenu-glib.so.4` and `libdbusmenu-gtk3.so.4` at runtime. The wrapper did not put these libraries in `LD_LIBRARY_PATH`, so Firefox could not find them. Firefox then did not export a menu and did not show an error, so the global menu stayed empty.
+
+This PR adds `libdbusmenu-gtk3` (which has both libraries) to the libraries of the wrapper on Linux. Firefox loads them only when the pref is on, so there is no change in behavior when the pref is off.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/compilers/llvm/common/lldb/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
-index ec43ac177fce..e1503a2ecc83 100644
---- a/pkgs/development/compilers/llvm/common/lldb/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
-@@ -94,6 +94,11 @@ stdenv.mkDerivation (
-       makeWrapper
-       lua5_3
-     ]
-+    # LLDB 23 ad-hoc signs the driver on Darwin even without an identity, via
-+    # `xcrun codesign`, which the sandbox lacks; sigtool provides `codesign`.
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast release_version "23") [
-+      darwin.sigtool
-+    ]
-     ++ lib.optionals enableManpages [
-       python3.pkgs.sphinx
-       python3.pkgs.myst-parser
-@@ -130,6 +135,9 @@ stdenv.mkDerivation (
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       (lib.cmakeBool "LLDB_USE_SYSTEM_DEBUGSERVER" true)
-     ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast release_version "23") [
-+      (lib.cmakeFeature "CMAKE_CODESIGN" "codesign")
-+    ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-       (lib.cmakeFeature "LLDB_CODESIGN_IDENTITY" "") # codesigning makes nondeterministic
-     ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/567009
+base-commit: 4775b2ca8bed8ec8f07a06a815e9c9ab94b64403
