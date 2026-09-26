@@ -1,130 +1,84 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/grist: gVisor error when using grist
-Date: Sat, 26 Sep 2026 10:13:41 +0000
-Message-ID: <567132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openvpn: 2.6.21 -> 2.6.23
+Date: Sat, 26 Sep 2026 10:16:45 +0000
+Message-ID: <567105.r5325583481@nixpkgs.nixlore.dev>
+In-Reply-To: <567105@nixpkgs.nixlore.dev>
+References: <567105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567132
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567105#pullrequestreview-5325583481
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.11)
+Looks good, test failure is unrelated
 
-### Describe the bug
+## `nixpkgs-review` result
 
-The grist service is unusable due to an exception whenever the gVisor sandbox is called.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 567105 --tests`
+Commit: `09941bdb35dc26f787ea65187acb5fe9a8733011`
 
-```nix
-services.grist = {
-    enable = true;
-};
-```
+---
+### `aarch64-linux`
 
-Go to the grist URL.
-In the 2nd step of the initial setup, gVisor has the following error: `Error: [Sandbox] [Sandbox] PipeFromSandbox is closed: Exception: gvisor runsc problem: ["runsc", "-root", "/tmp/runsc", "-rootless", "-network", "none", "run", "_tmp_tmp9_wved5b"]`.
+  ❌ 1 package failed to build:
 
-If I ignore this error, the rest of the setup works fine.
-However, after I create an empty document, if I try to type anything in a cell, I get the same error.
+- connman.tests.connman (connmanFull.tests.connman)
 
-I tried:
-- Setting `SYS_PTRACE` capability as per [the official docs](the https://support.getgrist.com/self-managed/#ptrace-not-available)
-- Removing all the systemd sandboxing between `ProtectHome` and `PrivateMounts`, along with the `DynamicUser`
+  ✅ 1 test built:
 
-But that did not work.
-After these tests, the systemd service contains the following:
-```
-# /etc/systemd/system/grist-core.service -> /nix/store/1x08fvkr4dh9gkq9qfb4h85m4a6wad5q-unit-grist-core.service/grist-core.service
-[Unit]
-After=network.target
-Description=Grist Core
-Wants=network.target
+- eddie.tests.version
 
-[Service]
-Environment="APP_HOME_URL=https://grist.t.nicomem.com:9001"
-Environment="GRIST_DATA_DIR=/var/lib/grist-core/docs"
-Environment="GRIST_HOST=127.0.0.1"
-Environment="GRIST_INST_DIR=/var/lib/grist-core"
-Environment="GRIST_SANDBOX_FLAVOR=gvisor"
-Environment="GRIST_USER_ROOT=/var/lib/grist-core"
-Environment="GVISOR_AVAILABLE=1"
-Environment="GVISOR_FLAGS=-rootless"
-Environment="LOCALE_ARCHIVE=/nix/store/hvznc01w42na6hiad627833ci4dhjvnc-glibc-locales-2.42-84/lib/locale/locale-archive"
-Environment="NODE_PATH=[...]"
-Environment="PATH=[...]"
-Environment="PORT=58979"
-Environment="TYPEORM_DATABASE=/var/lib/grist-core/db.sqlite"
-Environment="TYPEORM_TYPE=sqlite"
-Environment="TZDIR=/nix/store/fh8svr4ds87z84iarfnxrlfpjlbmc816-tzdata-2026c/share/zoneinfo"
-AmbientCapabilities=SYS_PTRACE
-CapabilityBoundingSet=SYS_PTRACE
-Delegate=yes
-ExecStart=/nix/store/v6wsd9nyglmwh32yn7w8z11dq9cksg4m-nodejs-24.20.0/bin/node /nix/store/df3zr73q1wxpnk4l4yq3bzydd2csk5rl-grist-core-1.7.19/grist-core/_build/stubs/app/server/server.js
-Restart=always
-StateDirectory=grist-core
-WorkingDirectory=/var/lib/grist-core
+  ✅ 20 packages built:
 
-[Install]
-WantedBy=multi-user.target
-```
-
-### Expected behaviour
-
-No gVisor exception when using grist
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-journalctl grist logs:
-
-2026-09-26 09:20:56.274 - error: ActiveDoc ActiveDoc background initialization failed Error: ActiveDoc initialization failed: Error: [Sandbox] PipeToSandbox is closed: Exception: gvisor runsc problem: ["runsc", "-root", "/tmp/runsc", "-rootless", "-network", "none", "run", "_tmp_tmpt_qnz2h8"]
-     at ActiveDoc._finishInitialization (/nix/store/df3zr73q1wxpnk4l4yq3bzydd2csk5rl-grist-core-1.7.19/grist-core/_build/app/server/lib/ActiveDoc.js:2623:23) org=docs, email=you@example.com, userId=5, altSessionId=uaYt25TtPBgyuGq6eTTRYo, age=0, clientId=e46279dfcca0fefc, counter=25, access=owners, docId=1JRkE5szEN9FRsxyyeEBac
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.52, NixOS, 26.11 (Zokor), 26.11.20260926.36bebc5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/jghbyrlclxakfi2y41lsphqlzbp95qsd-source`
-
-### Notify maintainers
-
-@sinavir 
+- CuboCore.coretoppings
+- amnezia-vpn
+- calyx-vpn
+- connman
+- connman-gtk
+- connmanFull
+- connman_dmenu
+- crowbar
+- eddie
+- htb-toolkit
+- ivpn-service
+- kdePackages.plasma-mobile
+- kdePackages.plasma-nm
+- kdePackages.plasma-setup
+- namespaced-openvpn
+- networkmanager-openvpn
+- openvpn
+- openvpn-auth-ldap
+- pritunl-client
+- riseup-vpn
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+connman.tests.connman
+<pre>client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+client # bash: line 1: iw: command not found
+!!! Test &quot;Can set up a wireless access point&quot; failed with error: &quot;action timed out after 900.59 seconds (timeout=900)&quot;
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 18, in &lt;module&gt;
+!!!     client.wait_until_succeeds(&quot;iw wlan0 info | grep -q nixos-test&quot;)
+!!!
+!!! RequestedAssertionFailed: action timed out after 900.59 seconds (timeout=900)
+cleanup
+kill QemuMachine (pid 16)
+client # qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/76jq0mngg7m8zv5yjz1qgg0xspzi8x2w-python3-3.13.15/bin/python3.13)
+kill QemuMachine (pid 17)
+router # qemu-system-aarch64: terminating on signal 15 from pid 8 (/nix/store/76jq0mngg7m8zv5yjz1qgg0xspzi8x2w-python3-3.13.15/bin/python3.13)
+(finished: cleanup, in 0.13 seconds)</pre>
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/567132
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
