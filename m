@@ -1,43 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] blackbox-terminal: remove unused sassc dependency
-Date: Sat, 26 Sep 2026 15:52:04 +0000
-Message-ID: <567193.patch.2c18b45a3dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blackbox-terminal: add update script
+Date: Sat, 26 Sep 2026 15:52:05 +0000
+Message-ID: <567193.patch.c8082540122b@nixpkgs.nixlore.dev>
 In-Reply-To: <567193@nixpkgs.nixlore.dev>
 References: <567193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193/commits/2c18b45a3dc1f0409fac56556baaa24ccddc4ddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193/commits/c8082540122bf9c5cb2cca3985290ff826b8b897
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blackbox-terminal/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/bl/blackbox-terminal/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/bl/blackbox-terminal/package.nix b/pkgs/by-name/bl/blackbox-terminal/package.nix
-index c4c547dca2c3..53b59a0efad5 100644
+index 53b59a0efad5..e33607ecc19e 100644
 --- a/pkgs/by-name/bl/blackbox-terminal/package.nix
 +++ b/pkgs/by-name/bl/blackbox-terminal/package.nix
-@@ -9,7 +9,6 @@
-   gtk4,
-   vte-gtk4,
-   json-glib,
--  sassc,
-   libadwaita,
-   pcre2,
-   libxml2,
-@@ -43,11 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     vala
--    sassc
-     wrapGAppsHook4
-     python3
-     desktop-file-utils # For update-desktop-database
+@@ -17,6 +17,7 @@
+   python3,
+   desktop-file-utils,
+   wrapGAppsHook4,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -58,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libgee
    ];
+ 
++  passthru.updateScript = nix-update-script { };
 +
-   buildInputs = [
-     gtk4
-     vte-gtk4
+   meta = {
+     description = "Elegant and customizable terminal for GNOME";
+     homepage = "https://gitlab.gnome.org/raggesilver/blackbox";
