@@ -1,28 +1,42 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: provide cross-compilers in buildGoModule instead of Go
-Date: Sat, 26 Sep 2026 04:39:57 +0000
-Message-ID: <565065.rc4110201324@nixpkgs.nixlore.dev>
-In-Reply-To: <565065.rc4065117141@nixpkgs.nixlore.dev>
-References: <565065@nixpkgs.nixlore.dev> <565065.rc4065117141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 4.0.19.2979 -> 4.0.20.3014
+Date: Sat, 26 Sep 2026 13:12:17 +0000
+Message-ID: <565157.c5846548965@nixpkgs.nixlore.dev>
+In-Reply-To: <565157@nixpkgs.nixlore.dev>
+References: <565157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565065#discussion_r4110201324
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565157#issuecomment-5846548965
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -394,6 +399,12 @@ lib.extendMkDerivation {
->            runHook postInstall
->          '';
->  
-> +      # TODO: Does this need to go somewhere else?
-> +      depsBuildTarget = lib.optional (stdenv.hostPlatform != stdenv.targetPlatform) targetCC;
-> +
-> +      #      Commented out because threads.package doesn't exist?
-> +      #      depsTargetTarget = lib.optional stdenv.targetPlatform.isMinGW targetPackages.threads.package;
+## :x: `nixpkgs-review` result
 
-```suggestion
-      depsTargetTarget = lib.optional stdenv.targetPlatform.isMinGW targetPackages.windows.pthreads;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565157`
+Commit: [`92270594a141f6724f72ccd064ec6e4b68623d53`](https://github.com/NixOS/nixpkgs/commit/92270594a141f6724f72ccd064ec6e4b68623d53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92270594a141f6724f72ccd064ec6e4b68623d53..pull/565157/head))
+Merge: [`c30067e69b65bb3e10d59fb534985f786d84bbc4`](https://github.com/NixOS/nixpkgs/commit/c30067e69b65bb3e10d59fb534985f786d84bbc4)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/36243822860/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sonarr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sonarr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- sonarr
