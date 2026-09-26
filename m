@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20260812 -> 20260925
-Date: Sat, 26 Sep 2026 00:50:10 +0000
-Message-ID: <567002.c5841683106@nixpkgs.nixlore.dev>
-In-Reply-To: <567002@nixpkgs.nixlore.dev>
-References: <567002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpclient: fix missing gnused in vpnc-script wrapper
+Date: Sat, 26 Sep 2026 00:52:54 +0000
+Message-ID: <566994.merged.1790383974@nixpkgs.nixlore.dev>
+In-Reply-To: <566994@nixpkgs.nixlore.dev>
+References: <566994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567002#issuecomment-5841683106
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566994
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the previous update had a regression, I would like verify that it actually works this time. Anyone has such a CPU? @JohnAZoidberg maybe?
+Merged into master as 39a142b363ea562f05832151b7e87d7ab8bc796a.
