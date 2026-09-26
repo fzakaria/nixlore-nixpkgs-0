@@ -1,47 +1,54 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megacmd: 2.5.2 -> 2.6.0
-Date: Sat, 26 Sep 2026 17:16:40 +0000
-Message-ID: <567208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megacmd: 2.5.2 -> 2.6.0
+Date: Sat, 26 Sep 2026 17:16:41 +0000
+Message-ID: <567208.patch.12bf4869c075@nixpkgs.nixlore.dev>
+In-Reply-To: <567208@nixpkgs.nixlore.dev>
+References: <567208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567208/commits/12bf4869c075df783ed2eec4fb77a463149a819b
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567208
-base-commit: 601cdefea293a16b71e52bd8f36f2c366f5a3d02
+ pkgs/by-name/me/megacmd/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/me/megacmd/package.nix b/pkgs/by-name/me/megacmd/package.nix
+index a15384815f64..c9a0f1af80ef 100644
+--- a/pkgs/by-name/me/megacmd/package.nix
++++ b/pkgs/by-name/me/megacmd/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "megacmd";
+-  version = "2.5.2";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = "${finalAttrs.version}_Linux";
+     fetchSubmodules = true;
+     postCheckout = "git -C $out/sdk rev-parse --short HEAD > $out/sdk/.gitrev";
+-    hash = "sha256-RE4n4igAXhYNshnjjyeb2McmBKt5HY0oZ+U5SMMtQ2I=";
++    hash = "sha256-sqclkEm6BCyk6GhMutyt9TGsevGIwrTMGSwrPGar1nI=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -67,11 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "check_function_exists(aio_write, HAVE_AIO_RT)" "check_function_exists(aio_write HAVE_AIO_RT)"
+ 
+     # cryptopp on nixpkgs has libcryptopp.pc, not libcrypto++.pc
+-    # libicui18n is needed (https://github.com/meganz/sdk/pull/2769)
+     substituteInPlace sdk/cmake/modules/sdklib_libraries.cmake \
+-      --replace-fail "pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcrypto++)" "pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcryptopp)" \
+-      --replace-fail "find_package(ICU COMPONENTS uc data REQUIRED)" "find_package(ICU COMPONENTS i18n uc data REQUIRED)" \
+-      --replace-fail "target_link_libraries(SDKlib PRIVATE ICU::uc ICU::data)" "target_link_libraries(SDKlib PRIVATE ICU::i18n ICU::uc ICU::data)"
++      --replace-fail "pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcrypto++)" "pkg_check_modules(cryptopp REQUIRED IMPORTED_TARGET libcryptopp)"
+   '';
+ 
+   enableParallelBuilding = true;
