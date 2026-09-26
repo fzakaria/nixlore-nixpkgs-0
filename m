@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microsoft-edge, msedgedriver: refactor, add darwin support
-Date: Sat, 26 Sep 2026 20:38:21 +0000
-Message-ID: <565662.c5849688128@nixpkgs.nixlore.dev>
-In-Reply-To: <565662@nixpkgs.nixlore.dev>
-References: <565662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdcat: 2.7.1 -> 2.17.0
+Date: Sat, 26 Sep 2026 20:38:24 +0000
+Message-ID: <565559.merged.1790455104@nixpkgs.nixlore.dev>
+In-Reply-To: <565559@nixpkgs.nixlore.dev>
+References: <565559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565662#issuecomment-5849688128
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ulrikstrid Thank you for merging the latest update, I rebased this and I am running nixpkgs-review-gha. Could you please take a quick look and test it out?
-
-Edit: Updated my install using this PR version, everything working as expected.
+Merged into master as 547eb0a41380854c8ad51ee9b089f7f8f2f83f52.
