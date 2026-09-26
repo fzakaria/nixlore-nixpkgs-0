@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perplexity-mcp: 0-unstable-2026-08-27 -> 0-unstable-2026-09-25
-Date: Sat, 26 Sep 2026 15:28:03 +0000
-Message-ID: <567162.merged.1790436483@nixpkgs.nixlore.dev>
-In-Reply-To: <567162@nixpkgs.nixlore.dev>
-References: <567162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alac: drop
+Date: Sat, 26 Sep 2026 15:28:41 +0000
+Message-ID: <567178.r5326389260@nixpkgs.nixlore.dev>
+In-Reply-To: <567178@nixpkgs.nixlore.dev>
+References: <567178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567178#pullrequestreview-5326389260
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3af669deef280dbedb875d79caa31e239ea9c938.
+Approved.
+
+LGTM
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
