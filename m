@@ -1,30 +1,27 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] remarkable-mouse: unstable-2024-02-23 -> 7.2.0
-Date: Sat, 26 Sep 2026 08:57:14 +0000
-Message-ID: <521083.rc4110772094@nixpkgs.nixlore.dev>
-In-Reply-To: <521083.rc3262695688@nixpkgs.nixlore.dev>
-References: <521083@nixpkgs.nixlore.dev> <521083.rc3262695688@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 10:21:04 +0000
+Message-ID: <521083.c5845436009@nixpkgs.nixlore.dev>
+In-Reply-To: <521083@nixpkgs.nixlore.dev>
+References: <521083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521083#discussion_r4110772094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521083#issuecomment-5845436009
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
-> @@ -8,21 +8,29 @@
-> [...]
->    pyproject = true;
-> -  build-system = [ setuptools ];
-> +  build-system = [
-> +    setuptools
-> +    hatchling
-> +  ];
->  
->    propagatedBuildInputs = [
+## `nixpkgs-review` result
 
-`dependencies` is the preferred way for `buildPythonPackage`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-from Nixpkgs Manual (stable):
-> `dependencies ? []`: Aside from propagating dependencies, buildPythonPackage also injects code into and  wraps executables with the paths included in this list. Items listed in `install_requires` go here.
+Command: `nixpkgs-review pr 521083`
+Commit: `548f76008439a4318fe30da150b2d24ef2ad8d74`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- remarkable-mouse
