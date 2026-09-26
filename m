@@ -1,16 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave{,-origin}: 1.95.104 -> 1.96.59
-Date: Sat, 26 Sep 2026 15:24:57 +0000
-Message-ID: <567185.c5847450993@nixpkgs.nixlore.dev>
-In-Reply-To: <567185@nixpkgs.nixlore.dev>
-References: <567185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perplexity-mcp: 0-unstable-2026-08-27 -> 0-unstable-2026-09-25
+Date: Sat, 26 Sep 2026 15:28:03 +0000
+Message-ID: <567162.merged.1790436483@nixpkgs.nixlore.dev>
+In-Reply-To: <567162@nixpkgs.nixlore.dev>
+References: <567162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567185#issuecomment-5847450993
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why CI is saying "unmaintained" now; the maintainers haven't changed recently.
-Might give the workflow a read later.
+Merged into master as 3af669deef280dbedb875d79caa31e239ea9c938.
