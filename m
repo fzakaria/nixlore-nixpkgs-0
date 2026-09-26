@@ -1,47 +1,61 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] precice-config-visualizer: unstable-2022-02-23 -> 1.1.4
-Date: Sat, 26 Sep 2026 08:14:59 +0000
-Message-ID: <567086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] precice-config-visualizer: unstable-2022-02-23 -> 1.1.4
+Date: Sat, 26 Sep 2026 08:15:00 +0000
+Message-ID: <567086.patch.db47e7430020@nixpkgs.nixlore.dev>
+In-Reply-To: <567086@nixpkgs.nixlore.dev>
+References: <567086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567086/commits/db47e7430020edbe03ee26e410483bde5cbeb45b
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567086
-base-commit: a61d303b15cd7bd393d97a472db4bf4d27640959
+ .../pr/precice-config-visualizer/package.nix     | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/pr/precice-config-visualizer/package.nix b/pkgs/by-name/pr/precice-config-visualizer/package.nix
+index 8a4d02bbc1fa..9033fce9fae8 100644
+--- a/pkgs/by-name/pr/precice-config-visualizer/package.nix
++++ b/pkgs/by-name/pr/precice-config-visualizer/package.nix
+@@ -4,23 +4,27 @@
+   fetchFromGitHub,
+ }:
+ 
+-python3Packages.buildPythonApplication {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "config-visualizer";
+-  version = "unstable-2022-02-23";
++  version = "1.1.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "precice";
+     repo = "config-visualizer";
+-    rev = "60f2165f25352c8261f370dc4ceb64a8b422d4ec";
+-    hash = "sha256-2dnpkec9hN4oAqwu+1WmDJrfeu+JbfqZ6guv3bC4H1c=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-IYQwAaWFSoYBsGMclAk+dDedwZqKsVV+/RLHB1xAahY=";
+   };
+ 
+-  build-system = with python3Packages; [ setuptools ];
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-git-versioning
++  ];
+ 
+   dependencies = with python3Packages; [
+     lxml
+     pydot
++    typing-extensions
+   ];
+ 
+   doCheck = false;
+@@ -32,4 +36,4 @@ python3Packages.buildPythonApplication {
+     maintainers = with lib.maintainers; [ Scriptkiddi ];
+     mainProgram = "precice-config-visualizer";
+   };
+-}
++})
