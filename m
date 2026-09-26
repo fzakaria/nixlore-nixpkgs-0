@@ -1,19 +1,21 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2026.9.1 -> 2026.9.3
-Date: Sat, 26 Sep 2026 09:46:43 +0000
-Message-ID: <566676.r5325495582@nixpkgs.nixlore.dev>
-In-Reply-To: <566676@nixpkgs.nixlore.dev>
-References: <566676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest-busted: init at 1.3.1
+Date: Sat, 26 Sep 2026 12:10:09 +0000
+Message-ID: <566563.c5846154528@nixpkgs.nixlore.dev>
+In-Reply-To: <566563@nixpkgs.nixlore.dev>
+References: <566563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566676#pullrequestreview-5325495582
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566563#issuecomment-5846154528
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Please squash both commits into one
+> 
+> Done
 
-Approved automatically following the successful run of `nixpkgs-review`.
+It should include `Assisted-by:` in the commit description
 
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+But that's a nitpick TBH, LGTM anyway
