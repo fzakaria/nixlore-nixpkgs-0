@@ -1,36 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/58] squawk: correct license to Apache-2.0 OR MIT
-Date: Sat, 26 Sep 2026 23:28:55 +0000
-Message-ID: <567277.patch.bef73692a09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/58] syshud: correct license to GPL-3.0-only
+Date: Sat, 26 Sep 2026 23:28:56 +0000
+Message-ID: <567277.patch.c2e579e2afb6@nixpkgs.nixlore.dev>
 In-Reply-To: <567277@nixpkgs.nixlore.dev>
 References: <567277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/bef73692a09bfd762673280452a00cf38fdf7db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/c2e579e2afb670745bbadb54511401077e88769d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/squawk/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/sy/syshud/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
-index b6aab1b1e8a2..6466ed11c500 100644
---- a/pkgs/by-name/sq/squawk/package.nix
-+++ b/pkgs/by-name/sq/squawk/package.nix
-@@ -50,7 +50,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Linter for PostgreSQL, focused on migrations";
-     homepage = "https://squawkhq.com";
-     changelog = "https://github.com/sbdchd/squawk/blob/v${finalAttrs.version}/CHANGELOG.md";
--    license = lib.licenses.gpl3Only;
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-     maintainers = [ lib.maintainers.dibenzepin ];
+diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
+index a32e4128a61d..a07075b007c4 100644
+--- a/pkgs/by-name/sy/syshud/package.nix
++++ b/pkgs/by-name/sy/syshud/package.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Simple heads up display written in gtkmm 4";
+     mainProgram = "syshud";
+     homepage = "https://github.com/System64fumo/syshud";
+-    license = lib.licenses.wtfpl;
++    license = lib.licenses.gpl3Only;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ colinsane ];
    };
- })
