@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Macbucheron1" <Macbucheron1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vineflower: init at 1.12.0
-Date: Sat, 26 Sep 2026 13:55:06 +0000
-Message-ID: <561417.rc4111565723@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 14:05:16 +0000
+Message-ID: <561417.rc4111593010@nixpkgs.nixlore.dev>
 In-Reply-To: <561417.rc4111564485@nixpkgs.nixlore.dev>
 References: <561417@nixpkgs.nixlore.dev> <561417.rc4111564485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561417#discussion_r4111565723
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561417#discussion_r4111593010
+X-GitHub-Login: Macbucheron1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  __darwinAllowLocalNetworking = true; # required by mitm-cache on Darwin
 
-Darwin build is failing due to gradle networking issues, let's try preferring IPv4 to fix it.
+about the comments do i need to have that much comment ? I got review last time and someone told me "we just do that every time".
+What do you think ?
