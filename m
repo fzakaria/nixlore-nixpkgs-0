@@ -1,41 +1,57 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] timeshift: 25.12.4 -> 26.09.0
-Date: Sat, 26 Sep 2026 02:28:10 +0000
-Message-ID: <567037.patch.237afb11b7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xviewer: 3.4.16 -> 3.4.17
+Date: Sat, 26 Sep 2026 02:28:11 +0000
+Message-ID: <567037.patch.472e9e61c4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <567037@nixpkgs.nixlore.dev>
 References: <567037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567037/commits/237afb11b7c05eb4365486a245ef5fd40c8efac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567037/commits/472e9e61c4e0a1d402f07ec0cd7f811e55167db4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/25.12.4...26.09.0
+https://github.com/linuxmint/xviewer/compare/3.4.16...3.4.17
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xv/xviewer/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index 4d7b535eb8ae..1026d0ed6d44 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
+index 1d1309d7792b..f69e97fd2092 100644
+--- a/pkgs/by-name/xv/xviewer/package.nix
++++ b/pkgs/by-name/xv/xviewer/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   docbook_xsl,
+   exempi,
+   gdk-pixbuf,
+@@ -35,23 +34,15 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "timeshift";
--  version = "25.12.4";
-+  version = "26.09.0";
-   outputs = [
-     "out"
-     "man"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "xviewer";
+-  version = "3.4.16";
++  version = "3.4.17";
+ 
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "timeshift";
-     tag = finalAttrs.version;
--    hash = "sha256-4iK9RngcqwR0sYo9AXcTwEQ1eoPQPbAmwM5k/rcgU9s=";
-+    hash = "sha256-mMG3rMC4wH8bpwfEntEJfFhn8gXoZf7iLraxTysttQ8=";
+     repo = "xviewer";
+     rev = finalAttrs.version;
+-    hash = "sha256-ayd91gVLuSUVlCxaPSBbx7hg4tthVTaBEnl5V9YYbQw=";
++    hash = "sha256-U6p79pgiXdCLLnLZ4h3fvXj9UXG0atBccoBXGvAM5Yo=";
    };
  
-   postPatch = ''
+-  patches = [
+-    # build: Add support for GIRepository-2.0.
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/xviewer/commit/74d7d4ba2584c658ae6fb87208543671664943cc.patch";
+-      hash = "sha256-lL4MTvC2RvdVZ4O5RaYyK+1sHnLGPYzGNbZ99aN22U8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     docbook_xsl
+     gobject-introspection
