@@ -1,52 +1,49 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.untokenize: fix build with Python 3.14
-Date: Sat, 26 Sep 2026 23:26:52 +0000
-Message-ID: <567276.patch.a43e841f9a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <567276@nixpkgs.nixlore.dev>
-References: <567276@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/58] treewide: fix licenses
+Date: Sat, 26 Sep 2026 23:28:48 +0000
+Message-ID: <567277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567276/commits/a43e841f9a7e2671a7515f54ba5f9293abf53a56
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/untokenize/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Tracking #564638
 
-diff --git a/pkgs/development/python-modules/untokenize/default.nix b/pkgs/development/python-modules/untokenize/default.nix
-index b12a9f382db7..d20b84fd01de 100644
---- a/pkgs/development/python-modules/untokenize/default.nix
-+++ b/pkgs/development/python-modules/untokenize/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pythonAtLeast,
-   unittestCheckHook,
- }:
- 
-@@ -11,14 +10,18 @@ buildPythonPackage rec {
-   version = "0.1.1";
-   format = "setuptools";
- 
--  # https://github.com/myint/untokenize/issues/4
--  disabled = pythonAtLeast "3.14";
--
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "3865dbbbb8efb4bb5eaa72f1be7f3e0be00ea8b7f125c69cbd1f5fda926f37a2";
-   };
- 
-+  # the deprecated ast.Constant.s alias was removed in Python 3.14
-+  # https://github.com/myint/untokenize/pull/6
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "body[0].value.s" "body[0].value.value"
-+  '';
-+
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567277
+base-commit: 2c8f089cd7e141e885d6cf7be64c7497fd469d48
