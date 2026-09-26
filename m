@@ -1,38 +1,46 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mons: fix version, switch to hash
-Date: Sat, 26 Sep 2026 23:47:43 +0000
-Message-ID: <567281.patch.5b1ba3ec4584@nixpkgs.nixlore.dev>
-In-Reply-To: <567281@nixpkgs.nixlore.dev>
-References: <567281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] molly-brown: fix version; enable strictDeps, structuredAttrs
+Date: Sat, 26 Sep 2026 23:49:38 +0000
+Message-ID: <567280.c5851032349@nixpkgs.nixlore.dev>
+In-Reply-To: <567280@nixpkgs.nixlore.dev>
+References: <567280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567281/commits/5b1ba3ec458407164050f8fa2615ebf83ab70a34
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567280#issuecomment-5851032349
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mons/package.nix b/pkgs/by-name/mo/mons/package.nix
-index 47f846b37559..95242ef5e4cd 100644
---- a/pkgs/by-name/mo/mons/package.nix
-+++ b/pkgs/by-name/mo/mons/package.nix
-@@ -13,13 +13,13 @@
- 
- resholve.mkDerivation {
-   pname = "mons";
--  version = "unstable-2020-03-20";
-+  version = "0.8.2-unstable-2020-03-20";
- 
-   src = fetchFromGitHub {
-     owner = "Ventto";
-     repo = "mons";
-     rev = "375bbba3aa700c8b3b33645a7fb70605c8b0ff0c";
--    sha256 = "19r5y721yrxhd9jp99s29jjvm0p87vl6xfjlcj38bljq903f21cl";
-+    hash = "sha256-lAXhBkhY0oWGZFS6bug+6IK6pUxCp3RlarBnH8TxJac=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 567280`
+Commit: [`a13f675062bf578253ab232727c1d5f4ed88f52d`](https://github.com/NixOS/nixpkgs/commit/a13f675062bf578253ab232727c1d5f4ed88f52d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a13f675062bf578253ab232727c1d5f4ed88f52d..pull/567280/head))
+Merge: [`3f74c42f42ee32239ff9bce4e9c19cbac536ef65`](https://github.com/NixOS/nixpkgs/commit/3f74c42f42ee32239ff9bce4e9c19cbac536ef65)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36280320439/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- molly-brown
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- molly-brown
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- molly-brown
