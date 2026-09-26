@@ -1,65 +1,19 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mlxbf-bootctl: modernize
-Date: Sat, 26 Sep 2026 23:00:29 +0000
-Message-ID: <567268.patch.ffd546323a80@nixpkgs.nixlore.dev>
-In-Reply-To: <567268@nixpkgs.nixlore.dev>
-References: <567268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.inline-snapshot: 0.34.2 -> 0.35.4
+Date: Sat, 26 Sep 2026 23:05:20 +0000
+Message-ID: <567267.r5327941519@nixpkgs.nixlore.dev>
+In-Reply-To: <567267@nixpkgs.nixlore.dev>
+References: <567267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567268/commits/ffd546323a806dd5aa8a3cec61a253eb34b8c7c4
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567267#pullrequestreview-5327941519
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ml/mlxbf-bootctl/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ml/mlxbf-bootctl/package.nix b/pkgs/by-name/ml/mlxbf-bootctl/package.nix
-index c7e2321be2ea..dd9e4fe57e46 100644
---- a/pkgs/by-name/ml/mlxbf-bootctl/package.nix
-+++ b/pkgs/by-name/ml/mlxbf-bootctl/package.nix
-@@ -3,10 +3,15 @@
-   fetchFromGitHub,
-   lib,
- }:
--
--stdenv.mkDerivation rec {
-+let
-+  stableVersion = "1.1.6";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mlxbf-bootctl";
--  version = "1.1-6-unstable-2025-01-16";
-+  version = "${stableVersion}-unstable-2025-01-16";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-@@ -16,14 +21,16 @@ stdenv.mkDerivation rec {
-   };
- 
-   installPhase = ''
-+    runHook preInstall
-     install -D mlxbf-bootctl $out/bin/mlxbf-bootctl
-+    runHook postInstall
-   '';
- 
-   meta = {
-     description = "Control BlueField boot partitions";
-     homepage = "https://github.com/Mellanox/mlxbf-bootctl";
-     license = lib.licenses.bsd2;
--    changelog = "https://github.com/Mellanox/mlxbf-bootctl/releases/tag/${pname}-${version}";
-+    changelog = "https://github.com/Mellanox/mlxbf-bootctl/releases/tag/${finalAttrs.pname}-${stableVersion}";
-     # This package is supposed to only run on a BlueField. Thus aarch64-linux
-     # is the only relevant platform.
-     platforms = [ "aarch64-linux" ];
-@@ -32,4 +39,4 @@ stdenv.mkDerivation rec {
-       thillux
-     ];
-   };
--}
-+})
+The PR's base branch is set to `master`, but this PR causes 9796 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
