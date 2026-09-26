@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ua-generator: 2.1.5 -> 2.1.6
-Date: Sat, 26 Sep 2026 08:47:16 +0000
-Message-ID: <566997.merged.1790412436@nixpkgs.nixlore.dev>
-In-Reply-To: <566997@nixpkgs.nixlore.dev>
-References: <566997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llmfit: 1.1.15 -> 1.1.16
+Date: Sat, 26 Sep 2026 08:48:03 +0000
+Message-ID: <566987.c5844721980@nixpkgs.nixlore.dev>
+In-Reply-To: <566987@nixpkgs.nixlore.dev>
+References: <566987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566987#issuecomment-5844721980
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ff91299c7c160749fca96aaadb54f4dd62dd670.
+I guess we need `__darwinAllowLocalNetworking = true;`
