@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
-Date: Sat, 26 Sep 2026 21:27:51 +0000
-Message-ID: <567242.r5327514573@nixpkgs.nixlore.dev>
-In-Reply-To: <567242@nixpkgs.nixlore.dev>
-References: <567242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bacon: 3.25.0 -> 3.26.0
+Date: Sat, 26 Sep 2026 21:28:39 +0000
+Message-ID: <567166.c5850042269@nixpkgs.nixlore.dev>
+In-Reply-To: <567166@nixpkgs.nixlore.dev>
+References: <567166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#pullrequestreview-5327514573
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567166#issuecomment-5850042269
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 567166`
+Commit: `e726f8c33395c32fc77404cc09a16fa235757c5a`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bacon
