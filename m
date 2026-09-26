@@ -1,27 +1,23 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: avoid duplicating element-web
-Date: Sat, 26 Sep 2026 08:58:47 +0000
-Message-ID: <566867.c5844795687@nixpkgs.nixlore.dev>
-In-Reply-To: <566867@nixpkgs.nixlore.dev>
-References: <566867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.9.1 -> 2.10.0
+Date: Sat, 26 Sep 2026 09:04:51 +0000
+Message-ID: <566932.rc4110802604@nixpkgs.nixlore.dev>
+In-Reply-To: <566932.rc4108384123@nixpkgs.nixlore.dev>
+References: <566932@nixpkgs.nixlore.dev> <566932.rc4108384123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566867#issuecomment-5844795687
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566932#discussion_r4110802604
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/au/aurral/package.json.patch b/pkgs/by-name/au/aurral/package.json.patch
+> @@ -7,7 +7,7 @@ index 5e1328e5..0f289597 100644
+>     "private": true,
+>     "type": "module",
+>  -  "engines": {
+> --    "node": "22.23.x"
+> +-    "node": "26.8.x"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566867`
-Commit: `8a66a0b8fb36bf8a79c6fbf7b92d7f4dd3c6df93`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- element-desktop
+@booxter I tested and it fails unfortunately. I tried with `26.x` and `26.x.x`.
