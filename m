@@ -1,12 +1,12 @@
 From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unifi-endpoint: init at 1.0.4-20; nixos/unifi-endpoint: init
-Date: Sat, 26 Sep 2026 10:37:04 +0000
-Message-ID: <566483.rc4111110164@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 10:37:58 +0000
+Message-ID: <566483.rc4111111840@nixpkgs.nixlore.dev>
 In-Reply-To: <566483.patch.ba0bdf6f9cf0@nixpkgs.nixlore.dev>
 References: <566483@nixpkgs.nixlore.dev> <566483.patch.ba0bdf6f9cf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483#discussion_r4111110164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483#discussion_r4111111840
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/unifi-endpoint.nix b/nixos/modules/programs/unifi-endpoint.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +    # Upstream rules: let the active local session start the VPN helper
-> +    # without a password prompt.
-> +    security.polkit.enable = true;
-> +    environment.etc."polkit-1/rules.d/50-unifi-endpoint.rules".source =
-> +      "${cfg.package}/etc/polkit-1/rules.d/50-unifi-endpoint.rules";
 > +
-> +    # The helper brings the tunnel up with wg-quick; keep NetworkManager off it.
-> +    networking.networkmanager.unmanaged = [ "interface-name:ui-vpn" ];
+> +    # The executables, systemd units and polkit exec.path all hardcode
+> +    # /usr/lib/UniFi-Endpoint, and the daemon rejects any client whose
+> +    # /proc/<pid>/exe is not under it. A symlink would resolve to the store
+> +    # path, so the package has to be bind-mounted there. This is a service
+> +    # rather than a fileSystems entry because switch-to-configuration only
+> +    # remounts changed mount units, which would keep the old package bound.
+> +    systemd.services.unifi-endpoint-mount = {
 
-What happens if we don't do it?
+Maybe `systemd.mounts` would be a better fit?
