@@ -1,62 +1,41 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/51] nixosTests.paperclip: pass hire verification for the remote gateway
-Date: Sat, 26 Sep 2026 21:01:13 +0000
-Message-ID: <567242.patch.3e9ab0ec68f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/51] nixosTests.paperclip: report the stuck state when a run times out
+Date: Sat, 26 Sep 2026 21:01:14 +0000
+Message-ID: <567242.patch.e76230dd1635@nixpkgs.nixlore.dev>
 In-Reply-To: <567242@nixpkgs.nixlore.dev>
 References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/3e9ab0ec68f613b436c16068f63ee348893e3bec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/e76230dd1635d9df5ae191dcfdedf6d7fc79d2aa
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updated application verifies each hired agent with its adapter's
-environment test. That test rejects a remote plain-HTTP Hermes gateway,
-even with the insecure escape hatch, and probes /health. Serve /health
-from the fake gateway, and reach the separate worker VM through a
-loopback forward on the controller instead of the escape hatch.
+Print the heartbeat run, the agent lifecycle state and the fake
+gateway's run log before re-raising. The timeout then names its cause
+instead of only the elapsed time.
 ---
- nixos/tests/paperclip.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ nixos/tests/paperclip.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/paperclip.nix b/nixos/tests/paperclip.nix
-index 9fe8feea2fb4..6a943da49735 100644
+index 6a943da49735..195c21a8c6bd 100644
 --- a/nixos/tests/paperclip.nix
 +++ b/nixos/tests/paperclip.nix
-@@ -131,6 +131,9 @@ let
-                 return
-             if not self.authorized():
-                 return
-+            if self.path == "/health":
-+                self.send_json(200, {"status": "ok"})
-+                return
-             if self.path == "/v1/capabilities":
-                 self.send_json(200, {"features": {"runs_execution_context": {
-                     "version": 1, "mode": "precondition", "backends": ["local"],
-@@ -246,9 +249,8 @@ in
-                 name = "Remote worker";
-                 adapterType = "hermes_gateway";
-                 adapterConfig = {
--                  apiBaseUrl = "http://worker:8642";
-+                  apiBaseUrl = "http://127.0.0.1:8642";
-                   paperclipApiUrl = "http://controller:3115";
--                  dangerouslyAllowInsecureRemoteHttp = true;
-                   waitForJobs = true;
-                 };
-               };
-@@ -256,6 +258,13 @@ in
-             };
-           };
-         };
-+        # Hire verification refuses remote plain HTTP even with the escape hatch.
-+        # Reach the separate worker VM through a loopback forward instead.
-+        systemd.services.hermes-gateway-forward = {
-+          wantedBy = [ "multi-user.target" ];
-+          before = [ "paperclip-control.service" ];
-+          serviceConfig.ExecStart = "${pkgs.socat}/bin/socat TCP-LISTEN:8642,bind=127.0.0.1,fork,reuseaddr TCP:worker:8642";
-+        };
-         systemd.services.paperclip-control.serviceConfig.Restart = lib.mkForce "no";
-         # Startup recovery and explicit Stop own this deterministic journey.
-         # Keep a periodic sweep from racing the final verified-stop assertion.
+@@ -339,7 +339,14 @@ in
+     def invoke():
+         controller.succeed(f"curl -fsS -b /run/board-cookies -H 'Content-Type: application/json' -H 'Origin: {board_url}' --data '{{}}' {board_url}/api/agents/{agent_id}/heartbeat/invoke > /run/invoked.json")
+         run_id = json.loads(controller.succeed("cat /run/invoked.json"))["id"]
+-        controller.wait_until_succeeds(f"curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{run_id} | jq -e '.status == \"succeeded\"'", timeout=120)
++        try:
++            controller.wait_until_succeeds(f"curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{run_id} | jq -e '.status == \"succeeded\"'", timeout=120)
++        except Exception:
++            # Name the stuck state rather than only the timeout.
++            print(controller.execute(f"curl -sS -b /run/board-cookies {board_url}/api/heartbeat-runs/{run_id} | jq '{{status, error, errorCode, failureCode, invocationSource}}'")[1])
++            print(controller.execute(f"curl -sS -b /run/board-cookies {board_url}/api/agents/{agent_id} | jq '{{status, lifecycleState, lifecycleHolds, pauseReason}}'")[1])
++            print(worker.execute("curl -sS http://localhost:8642/__fixture/status")[1])
++            raise
+         return run_id
+ 
+     invoke()
