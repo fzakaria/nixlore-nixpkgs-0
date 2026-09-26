@@ -1,10 +1,12 @@
-From: "rpearce" <rpearce@users.noreply.github.com>
+From: "Robert W. Pearce" <me@robertwpearce.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashcards: 0.1.3 -> 0.2.0
-Date: Sat, 26 Sep 2026 04:36:47 +0000
-Message-ID: <567054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashcards: 0.1.3 -> 0.2.0
+Date: Sat, 26 Sep 2026 04:36:48 +0000
+Message-ID: <567054.patch.720dc99755f9@nixpkgs.nixlore.dev>
+In-Reply-To: <567054@nixpkgs.nixlore.dev>
+References: <567054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567054/commits/720dc99755f90e5442ee33fe7766dced72aff2b1
 X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,51 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/rpearce/bashcards/blob/v0.2.0/CHANGELOG.md
 
-0.2.0 fixes every deck ending after its first card on bash 5.2 and newer. The current package is built against bash 5.3, so it has this bug: a 4-card deck shows only its first card. The man page also moved from section 8 to section 1, so the install phase uses `installManPage bashcards.1` now, since `bashcards.8` no longer exists.
+0.2.0 fixes every deck ending after its first card on bash 5.2 and
+newer. The man page moved from section 8 to section 1, so it's
+installed with installManPage now.
 
-Also:
+Also adds bashNonInteractive to buildInputs, so patchShebangs has an
+explicit host bash, and checks the version with versionCheckHook.
 
-- `fetchFromGitHub` uses `tag` and an SRI `hash`
-- `bashNonInteractive` in `buildInputs`, so the shebang gets patched from an explicit host input instead of stdenv's bash on `HOST_PATH`. It's the same bash and the same closure as before.
-- `versionCheckHook`
-- `meta.changelog`
-
-I'm the upstream author and the maintainer of this package.
-
-This change and this description were prepared with Claude Code (Claude Opus 5.5), and I've reviewed both.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567054
-base-commit: fc805333a7b12d3e2926d1bfdeb59629a8f78baa
+ pkgs/by-name/ba/bashcards/package.nix | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bashcards/package.nix b/pkgs/by-name/ba/bashcards/package.nix
+index 643ba4ebd692..ebb905c9acf0 100644
+--- a/pkgs/by-name/ba/bashcards/package.nix
++++ b/pkgs/by-name/ba/bashcards/package.nix
+@@ -2,29 +2,43 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bashNonInteractive,
++  installShellFiles,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bashcards";
+-  version = "0.1.3";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rpearce";
+     repo = "bashcards";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "1rpqrh0022sbrjvd55a0jvpdqhhka5msf8dsz6adbbmxy3xzgdid";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WKqXX3+E5zZ5zYlfUT8q7VF8MFi8zCVH/pc6BPLX5v8=";
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++  buildInputs = [ bashNonInteractive ];
++
+   dontBuild = true;
++
+   installPhase = ''
+-    mkdir -p $out/bin $out/share/man/man8
+-    cp bashcards.8 $out/share/man/man8/
+-    cp bashcards $out/bin/
++    runHook preInstall
++
++    install -Dm755 bashcards -t "$out/bin"
++    installManPage bashcards.1
++
++    runHook postInstall
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Practice flashcards in bash";
+     homepage = "https://github.com/rpearce/bashcards/";
++    changelog = "https://github.com/rpearce/bashcards/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ rpearce ];
+     platforms = lib.platforms.all;
