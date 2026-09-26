@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/58] ansible-doctor: correct license to GPL-3.0-only
-Date: Sat, 26 Sep 2026 23:29:18 +0000
-Message-ID: <567277.patch.ef0fdf616080@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/58] python3Packages.phonopy: correct license to BSD-3-Clause
+Date: Sat, 26 Sep 2026 23:29:19 +0000
+Message-ID: <567277.patch.b7bc1187ae83@nixpkgs.nixlore.dev>
 In-Reply-To: <567277@nixpkgs.nixlore.dev>
 References: <567277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/ef0fdf6160803ea4e44bd3978e97d1e528ee9a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/b7bc1187ae83ec773c3c1d40b0b035577ecfee27
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ansible-doctor/package.nix | 2 +-
+ pkgs/development/python-modules/phonopy/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/an/ansible-doctor/package.nix b/pkgs/by-name/an/ansible-doctor/package.nix
-index 6a0a4155b51d..12087d68efbb 100644
---- a/pkgs/by-name/an/ansible-doctor/package.nix
-+++ b/pkgs/by-name/an/ansible-doctor/package.nix
-@@ -57,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     mainProgram = "ansible-doctor";
-     homepage = "https://github.com/thegeeklab/ansible-doctor";
-     changelog = "https://github.com/thegeeklab/ansible-doctor/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.lgpl3Only;
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ tboerger ];
-   };
- })
+diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
+index 6b5a70f2d7d6..196b5c0f6e3d 100644
+--- a/pkgs/development/python-modules/phonopy/default.nix
++++ b/pkgs/development/python-modules/phonopy/default.nix
+@@ -82,7 +82,7 @@ buildPythonPackage (finalAttrs: {
+     description = "Modulefor phonon calculations at harmonic and quasi-harmonic levels";
+     homepage = "https://phonopy.github.io/phonopy/";
+     changelog = "http://phonopy.github.io/phonopy/changelog.html";
+-    license = lib.licenses.bsd0;
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       psyanticy
+       chn
