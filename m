@@ -1,32 +1,42 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/51] nixosTests.paperclip: serialize heartbeat policy request
-Date: Sat, 26 Sep 2026 21:00:55 +0000
-Message-ID: <567242.patch.57c742003ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/51] paperclip: qualify consolidated source and protected API key files
+Date: Sat, 26 Sep 2026 21:00:56 +0000
+Message-ID: <567242.patch.46da4a722386@nixpkgs.nixlore.dev>
 In-Reply-To: <567242@nixpkgs.nixlore.dev>
 References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/57c742003ddd361e90c29f0e1368898414faba52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/46da4a722386c3d4b9a7117343fe6b56b1b3230e
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/paperclip.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/pa/paperclip/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/paperclip.nix b/nixos/tests/paperclip.nix
-index c8a0b4dd4d6a..b9ea103c66cd 100644
---- a/nixos/tests/paperclip.nix
-+++ b/nixos/tests/paperclip.nix
-@@ -303,7 +303,8 @@ in
-     worker.succeed("curl -fsS http://localhost:8642/__fixture/status | jq -e '.runs[\"fixture-5\"].status == \"cancelled\" and .runs[\"fixture-5\"].stops == 1'")
-     # The default permits concurrent runs; bound this agent to one slot so a
-     # second board invoke is a genuine queued successor before the crash.
--    controller.succeed(f"curl -fsS -X PATCH -b /run/board-cookies -H 'Content-Type: application/json' -H 'Origin: {board_url}' --data '{{\"runtimeConfig\":{{\"heartbeat\":{{\"wakeOnDemand\":true,\"maxConcurrentRuns\":1}}}}' {board_url}/api/agents/{agent_id} > /run/serial-agent.json")
-+    serial_policy = json.dumps({"runtimeConfig": {"heartbeat": {"wakeOnDemand": True, "maxConcurrentRuns": 1}}})
-+    controller.succeed(f"curl -fsS -X PATCH -b /run/board-cookies -H 'Content-Type: application/json' -H 'Origin: {board_url}' --data '{serial_policy}' {board_url}/api/agents/{agent_id} > /run/serial-agent.json")
-     controller.succeed("jq -e '.runtimeConfig.heartbeat.maxConcurrentRuns == 1' /run/serial-agent.json")
-     worker.succeed("install -m 0600 -o hermes-fixture -g hermes-fixture /dev/null /var/lib/hermes-fixture/hold-next")
-     controller.succeed(f"curl -fsS -b /run/board-cookies -H 'Content-Type: application/json' -H 'Origin: {board_url}' --data '{{}}' {board_url}/api/agents/{agent_id}/heartbeat/invoke > /run/crash-active.json")
+diff --git a/pkgs/by-name/pa/paperclip/package.nix b/pkgs/by-name/pa/paperclip/package.nix
+index 4361a77c8186..af58757f50f6 100644
+--- a/pkgs/by-name/pa/paperclip/package.nix
++++ b/pkgs/by-name/pa/paperclip/package.nix
+@@ -33,8 +33,8 @@ let
+   src = fetchFromGitHub {
+     owner = "caniko";
+     repo = "paperclip";
+-    rev = "001a8caa1a7e549a8a331b908050f4d12ec3fbfa";
+-    hash = "sha256-4Y4iD4gYNUkkL+YwKFdhHc2TV9M0yLyt0NmeZztidus=";
++    rev = "ab7ab21addba77e4552044ad556d0a73bebdfd7d";
++    hash = "sha256-/nma6Hx9ygYeBkpZrL2oONoIJFQJvXCxfSjCGZ6avcU=";
+   };
+   runtimePath = lib.makeBinPath [
+     coreutils
+@@ -225,6 +225,8 @@ runCommand "paperclip-${version}"
+     passthru = {
+       inherit runtime unwrapped;
+       runnerd = runner;
++      # The exact source implements protected POSIX credential-file reads.
++      supportsPaperclipApiKeyFile = true;
+     };
+   }
+   ''
