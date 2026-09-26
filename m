@@ -1,17 +1,30 @@
-From: "gimura2022" <gimura2022@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csol: fix build on darwin
-Date: Sat, 26 Sep 2026 18:19:43 +0000
-Message-ID: <566939.r5326880496@nixpkgs.nixlore.dev>
-In-Reply-To: <566939@nixpkgs.nixlore.dev>
-References: <566939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] edhm-ui: 3.0.71 -> 3.0.72
+Date: Sat, 26 Sep 2026 18:26:42 +0000
+Message-ID: <566975.c5848737032@nixpkgs.nixlore.dev>
+In-Reply-To: <566975@nixpkgs.nixlore.dev>
+References: <566975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566939#pullrequestreview-5326880496
-X-GitHub-Login: gimura2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566975#issuecomment-5848737032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@GraysonTinker wants to merge this PR.
 
-Reviewed-by: gimura2022 <gimura2022@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: GraysonTinker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: GraysonTinker is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
