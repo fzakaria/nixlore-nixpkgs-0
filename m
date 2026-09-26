@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Wed, 23 Sep 2026 06:14:25 +0000
-Message-ID: <548689.r5287521973@nixpkgs.nixlore.dev>
-In-Reply-To: <548689@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-winrm: 3.7 -> 3.9
+Date: Sat, 26 Sep 2026 04:53:35 +0000
+Message-ID: <548990.c5843320308@nixpkgs.nixlore.dev>
+In-Reply-To: <548990@nixpkgs.nixlore.dev>
+References: <548990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#pullrequestreview-5287521973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548990#issuecomment-5843320308
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Closing as superseded: 4a27f595107c fixed the Ruby 3.4 startup failure on master, and 3.9 is no longer the latest release (upstream is at v4.1).
