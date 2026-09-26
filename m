@@ -1,53 +1,72 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos-rebuild-ng: extract kernelVersion, nixosVersion and specialisation from nixos-version
-Date: Sat, 26 Sep 2026 20:40:42 +0000
-Message-ID: <567238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos-version: add --kernel-version and --specialisations
+Date: Sat, 26 Sep 2026 20:40:43 +0000
+Message-ID: <567238.patch.6025007e0e22@nixpkgs.nixlore.dev>
+In-Reply-To: <567238@nixpkgs.nixlore.dev>
+References: <567238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567238/commits/6025007e0e2267beda27e5d52d598c79162fd5e7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this PR we needed to parse the filesystem to extract some information to build the `nixos-rebuild list-generation` output. We already used `nixos-version --configuration-revision` to extract the `configurationRevision` key, but now we can use the `nixos-version --json` output to extract all the information we need, since this PR added support for `kernelVersion` and `specialisation` fields (`nixosVersion` was already available before hand).
-
-This is a first step to allow `nixos-rebuild list-generation` to target remote hosts. The second step will come after a new Nix version is released with NixOS/nix#5144 and that version is used by default by nixpkgs. After that we can also run the `nix-env --list-generations` remotely to get all generations before scrapping the additional information needed by `nixos-rebuild list-generations`.
-
-This PR is a minor breaking change for anyone using an older generation of NixOS since some data will be missing, but I am not sure most people will care.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567238
-base-commit: cf19af06b16c787eb700d47460424a2c5794ddd9
+ nixos/modules/installer/tools/nixos-version.sh | 15 +++++++++++++++
+ nixos/modules/installer/tools/tools.nix        | 10 +++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
+index 39e34a3718cb..c9ca4a634d82 100644
+--- a/nixos/modules/installer/tools/nixos-version.sh
++++ b/nixos/modules/installer/tools/nixos-version.sh
+@@ -20,6 +20,21 @@ case "$1" in
+     fi
+     echo "@configurationRevision@"
+     ;;
++  --kernel-version)
++    if [[ "@kernelVersion@" =~ "@" ]]; then
++      echo "$0: kernel version is unknown" >&2
++      exit 1
++    fi
++    echo "@kernelVersion@"
++    ;;
++  --specialisations)
++    if [[ -z "@specialisations@" ]]; then
++      echo "$0: no specialisations found" >&2
++      exit 1
++    else
++      echo "@specialisations@"
++    fi
++    ;;
+   --json)
+     cat <<EOF
+ @json@
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 38feb4165cf4..7757a8b4e836 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -53,13 +53,21 @@ let
+   nixos-version = makeProg {
+     name = "nixos-version";
+     src = ./nixos-version.sh;
+-    replacements = {
++    replacements = rec {
+       inherit (pkgs) runtimeShell;
+       inherit (config.system.nixos) version codeName revision;
+       inherit (config.system) configurationRevision;
++      kernelVersion =
++        if config.boot.kernel.enable then config.boot.kernelPackages.kernel.version else null;
++      specialisations = lib.attrNames config.specialisation;
++
+       json = builtins.toJSON (
+         {
+           nixosVersion = config.system.nixos.version;
++          inherit kernelVersion specialisations;
++        }
++        // lib.optionalAttrs (kernelVersion != null) {
++          inherit kernelVersion;
+         }
+         // lib.optionalAttrs (config.system.nixos.revision != null) {
+           nixpkgsRevision = config.system.nixos.revision;
