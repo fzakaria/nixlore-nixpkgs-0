@@ -1,27 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ci/pinned.json: update
-Date: Sat, 26 Sep 2026 13:40:55 +0000
-Message-ID: <566326.rc4111531779@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 13:43:54 +0000
+Message-ID: <566326.rc4111538815@nixpkgs.nixlore.dev>
 In-Reply-To: <566326.patch.fb37e8e8bd6c@nixpkgs.nixlore.dev>
 References: <566326@nixpkgs.nixlore.dev> <566326.patch.fb37e8e8bd6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566326#discussion_r4111531779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566326#discussion_r4111538815
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/actions/checkout/action.yml b/.github/actions/checkout/action.yml
-> @@ -13,6 +13,13 @@ inputs:
+> diff --git a/.github/workflows/pull-request-target.yml b/.github/workflows/pull-request-target.yml
+> @@ -92,15 +92,15 @@ jobs:
 > [...]
->    using: composite
->    steps:
-> +    # We don't actually need anything in this directory, but we need a small
-> +    # sparse checkout, and this directory is small.
-> +    - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
-> +      with:
-> +        persist-credentials: false
-> +        sparse-checkout: .github/actions
+>        mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+>        targetSha: ${{ needs.prepare.outputs.targetSha }}
+>  
+>    eval:
+>      name: Eval
+>      needs: [prepare]
+> -    uses: ./.github/workflows/eval.yml
+> +    uses: $/.github/workflows/eval.yml
 
-Do we actually need a checkout, or would we be able to init an empty/bare repo and configure the relevant config & remotes? I assume the latter it more boilerplate, so probably not worth it if this checkout is fast.
+**Out of scope:** A great next step after using `$/` to reference actions and workflows would be using `github.workflow_sha` for checking out `ci/` support files. At that point our whole CI stack will be in sync, even when the workflow comes from a different branch to the event's branch (such as `pull_request_target`).
