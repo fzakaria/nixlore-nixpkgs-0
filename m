@@ -1,15 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: Add `changelog` field to `meta` attrset
-Date: Fri, 25 Sep 2026 23:07:27 +0000
-Message-ID: <564308.c5840869270@nixpkgs.nixlore.dev>
-In-Reply-To: <564308@nixpkgs.nixlore.dev>
-References: <564308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 6.1.0 -> 7.0.0
+Date: Sat, 26 Sep 2026 04:48:47 +0000
+Message-ID: <564448.c5843292032@nixpkgs.nixlore.dev>
+In-Reply-To: <564448@nixpkgs.nixlore.dev>
+References: <564448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564308#issuecomment-5840869270
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564448#issuecomment-5843292032
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have opened https://gitlab.com/BuildGrid/buildbox/buildbox/-/merge_requests/1262 as part of https://gitlab.com/BuildGrid/buildbox/buildbox/-/work_items/203, and I hope this will get merged. Once it is, it should be sufficient for getting this PR merged.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7639
