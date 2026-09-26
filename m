@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] odamex: 12.2.0 -> 12.3.0
-Date: Sat, 26 Sep 2026 23:19:00 +0000
-Message-ID: <567265.c5850834079@nixpkgs.nixlore.dev>
-In-Reply-To: <567265@nixpkgs.nixlore.dev>
-References: <567265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmh: fix version; enable strictDeps, structuredAttrs
+Date: Sat, 26 Sep 2026 23:19:57 +0000
+Message-ID: <567272.c5850840976@nixpkgs.nixlore.dev>
+In-Reply-To: <567272@nixpkgs.nixlore.dev>
+References: <567272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567265#issuecomment-5850834079
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567272#issuecomment-5850840976
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 567272`
+Commit: [`ef9988601313b9cdd071de65047b24e611d3003a`](https://github.com/NixOS/nixpkgs/commit/ef9988601313b9cdd071de65047b24e611d3003a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef9988601313b9cdd071de65047b24e611d3003a..pull/567272/head))
+Merge: [`d6be844c4594499858ccfec8d3a01536369e2dd7`](https://github.com/NixOS/nixpkgs/commit/d6be844c4594499858ccfec8d3a01536369e2dd7)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36278772458/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mmh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mmh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
