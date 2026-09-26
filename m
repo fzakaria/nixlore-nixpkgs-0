@@ -1,43 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perplexity-mcp: 0-unstable-2026-08-27 -> 0-unstable-2026-09-25
-Date: Sat, 26 Sep 2026 13:37:58 +0000
-Message-ID: <567162.patch.c25fee756f66@nixpkgs.nixlore.dev>
-In-Reply-To: <567162@nixpkgs.nixlore.dev>
-References: <567162@nixpkgs.nixlore.dev>
+Subject: Newelle: No module named 'huggingface_hub'
+Date: Sat, 26 Sep 2026 13:40:21 +0000
+Message-ID: <567163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567162/commits/c25fee756f669ad75aee1e1be20e8276f6fac9e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567163
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perplexity-mcp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pe/perplexity-mcp/package.nix b/pkgs/by-name/pe/perplexity-mcp/package.nix
-index c751ed92ac63..ab59279fe9b4 100644
---- a/pkgs/by-name/pe/perplexity-mcp/package.nix
-+++ b/pkgs/by-name/pe/perplexity-mcp/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "perplexity-mcp";
--  version = "0-unstable-2026-08-27";
-+  version = "0-unstable-2026-09-25";
- 
-   src = fetchFromGitHub {
-     owner = "perplexityai";
-     repo = "modelcontextprotocol";
--    rev = "c73c8561bbc2d9eb666334a53c311b50f4f4cf76";
--    hash = "sha256-zOYRSTK5N79l3jAEnPMuBrYDMyD5zm0QKEopqwlV7/E=";
-+    rev = "c58e4ad254608952606f09a40934ab6cca65bfad";
-+    hash = "sha256-j0DiITMVEw7e6Cw42kW5iPwIdRt//X2a3Dm2S3IXsbU=";
-   };
- 
--  npmDepsHash = "sha256-eKLKHkoXcmk1OdPkgIQjPKBFXEwnV7nKeE98weE25+0=";
-+  npmDepsHash = "sha256-wKw19ha7hQrBTM0caEBZazV6qC+VXihV6i0nf8H/u+Q=";
- 
-   passthru = {
-     updateScript = nix-update-script {
+- Unstable (26.11)
+
+### Describe the bug
+
+Select "Local Model" -> "Model Library" and choose any model, nothing happens. Console shows:
+
+```console
+Traceback (most recent call last):
+  File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/ysdyjhqrwj4dkmkfawl8kij6j6xyfq00-newelle-1.5.0/share/newelle/newelle/handlers/llm/llama_cpp_handler.py", line 440, in install_model
+    from huggingface_hub import hf_hub_download, HfApi
+ModuleNotFoundError: No module named 'huggingface_hub'
+```
+
+### Steps to reproduce
+
+Select "Local Model" -> "Model Library" and choose any model.
+
+### Expected behaviour
+
+Download a model.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.7, NixOS, 26.11 (Zokor), 26.11.20260925.e94cb15`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/2s013d7g7sna6rls7nk0yy8343h6mdiw-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/567163
