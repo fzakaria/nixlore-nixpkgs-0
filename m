@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omegat: 6.0.1 -> 6.1.1
-Date: Fri, 25 Sep 2026 16:56:25 +0000
-Message-ID: <555910.merged.1790355385@nixpkgs.nixlore.dev>
-In-Reply-To: <555910@nixpkgs.nixlore.dev>
-References: <555910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.comfy-aimdo: 0.5.3 -> 0.5.5
+Date: Sat, 26 Sep 2026 20:14:12 +0000
+Message-ID: <555693.closed.1790453652@nixpkgs.nixlore.dev>
+In-Reply-To: <555693@nixpkgs.nixlore.dev>
+References: <555693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555910
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6594daa62c671dc7c1cc4cbcbb796aa09dbab22.
+Closed without merging.
