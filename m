@@ -1,47 +1,50 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.treelog: 1.0 -> 2.0
-Date: Sat, 26 Sep 2026 08:17:13 +0000
-Message-ID: <567088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.treelog: 1.0 -> 2.0
+Date: Sat, 26 Sep 2026 08:17:14 +0000
+Message-ID: <567088.patch.a59f38a3129a@nixpkgs.nixlore.dev>
+In-Reply-To: <567088@nixpkgs.nixlore.dev>
+References: <567088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567088/commits/a59f38a3129a23a08ed6cc6562617857830a32c8
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567088
-base-commit: a61d303b15cd7bd393d97a472db4bf4d27640959
+ pkgs/development/python-modules/treelog/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/treelog/default.nix b/pkgs/development/python-modules/treelog/default.nix
+index c3140c16f81c..518ab9885a70 100644
+--- a/pkgs/development/python-modules/treelog/default.nix
++++ b/pkgs/development/python-modules/treelog/default.nix
+@@ -3,20 +3,24 @@
+   buildPythonPackage,
+   fetchPypi,
+   setuptools,
++  flit-core,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "treelog";
+-  version = "1.0";
++  version = "2.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    sha256 = "0hnivz4p4llky6djxgcsr9r3j4vr46mkjvp0ksybhpx0fsnhdi81";
++    hash = "sha256-zwsTVtrnUyncn8ezHLa/YU2JpmcI3fnC815zmFtPhk4=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    flit-core
++  ];
+ 
+   dependencies = [ typing-extensions ];
+ 
