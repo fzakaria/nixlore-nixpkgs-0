@@ -1,15 +1,30 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deskflow: Refactor to add Darwin support
-Date: Fri, 25 Sep 2026 14:57:25 +0000
-Message-ID: <535029.c5834523481@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 06:41:22 +0000
+Message-ID: <535029.c5843986426@nixpkgs.nixlore.dev>
 In-Reply-To: <535029@nixpkgs.nixlore.dev>
 References: <535029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#issuecomment-5834523481
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#issuecomment-5843986426
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst Can you test again? I applied @levonk's patch, which seems to build on Linux, but it sounds like integration tests might be troublesome. Seeing as Deskflow does this in their upstream CI, I don't _think_ Nixpkgs needs to be overly concerned with those tests.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535029`
+Commit: [`08699b49e7ff5473d45e5c134f2ba88c3694b3ce`](https://github.com/NixOS/nixpkgs/commit/08699b49e7ff5473d45e5c134f2ba88c3694b3ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08699b49e7ff5473d45e5c134f2ba88c3694b3ce..pull/535029/head))
+Merge: [`395810484789e1e85fbcccacebb49bdcfef6df70`](https://github.com/NixOS/nixpkgs/commit/395810484789e1e85fbcccacebb49bdcfef6df70)
+
+Triggered by @FliegendeWurst (12560461)
+Logs: https://github.com/FliegendeWurst/nixpkgs-review-gha/actions/runs/36224124042/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- deskflow
