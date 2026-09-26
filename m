@@ -1,15 +1,23 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Noah765" <Noah765@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.165 -> 0.3.169
-Date: Sat, 26 Sep 2026 10:29:23 +0000
-Message-ID: <567046.c5845491268@nixpkgs.nixlore.dev>
-In-Reply-To: <567046@nixpkgs.nixlore.dev>
-References: <567046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: fix homepages [2/10]
+Date: Sat, 26 Sep 2026 10:32:35 +0000
+Message-ID: <566990.rc4111101058@nixpkgs.nixlore.dev>
+In-Reply-To: <566990.patch.fd2e76de2c66@nixpkgs.nixlore.dev>
+References: <566990@nixpkgs.nixlore.dev> <566990.patch.fd2e76de2c66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567046#issuecomment-5845491268
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566990#discussion_r4111101058
+X-GitHub-Login: Noah765
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ri/rinf_cli/package.nix b/pkgs/by-name/ri/rinf_cli/package.nix
+> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    meta = {
+>      description = "Framework for creating cross-platform Rust apps leveraging Flutter";
+> -    homepage = "https://rinf.cunarist.com";
+> +    homepage = "https://github.com/cunarist/rinf";
+
+The site is still online, it got moved to https://cunarist.github.io/rinf
