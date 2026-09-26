@@ -1,15 +1,27 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step
-Date: Fri, 25 Sep 2026 18:48:26 +0000
-Message-ID: <560835.closed.1790362106@nixpkgs.nixlore.dev>
-In-Reply-To: <560835@nixpkgs.nixlore.dev>
-References: <560835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.fetchRepoProject: init
+Date: Sat, 26 Sep 2026 11:09:20 +0000
+Message-ID: <560963.rc4111193440@nixpkgs.nixlore.dev>
+In-Reply-To: <560963.patch.a1fd1fc75c73@nixpkgs.nixlore.dev>
+References: <560963@nixpkgs.nixlore.dev> <560963.patch.a1fd1fc75c73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560835
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560963#discussion_r4111193440
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/build-support/fetchrepoproject/tests.nix b/pkgs/build-support/fetchrepoproject/tests.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  # use different manifest in repo
+> +  sel4test-manifestName = testers.invalidateFetcherByDrvHash fetchRepoProject {
+> +    name = "sel4test-manifestName";
+> +    manifest = "https://github.com/seL4/sel4test-manifest.git";
+> +    manifestName = "master.xml";
+> +    rev = "refs/tags/16.0.0";
+> +    hash = "sha256-H8hxCCa4etdh8+4dSA91mr7BnqvaJsK3Bdik9dx3vSI=";
+
+I'm getting a different hash for this one
