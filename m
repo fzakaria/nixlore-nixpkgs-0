@@ -1,15 +1,56 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.inline-snapshot: 0.34.2 -> 0.35.4
-Date: Sat, 26 Sep 2026 23:09:29 +0000
-Message-ID: <567267.closed.1790464169@nixpkgs.nixlore.dev>
-In-Reply-To: <567267@nixpkgs.nixlore.dev>
-References: <567267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
+Date: Sat, 26 Sep 2026 23:11:28 +0000
+Message-ID: <567242.c5850777747@nixpkgs.nixlore.dev>
+In-Reply-To: <567242@nixpkgs.nixlore.dev>
+References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567267
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5850777747
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 567242 --package nixosTests.paperclip`
+Commit: [`a38195c3c159ab3fc2a0c36df935a5f33bfc5252`](https://github.com/NixOS/nixpkgs/commit/a38195c3c159ab3fc2a0c36df935a5f33bfc5252) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a38195c3c159ab3fc2a0c36df935a5f33bfc5252..pull/567242/head))
+Merge: [`b7b32bcc9c8a894cd57267f95e057b054605b088`](https://github.com/NixOS/nixpkgs/commit/b7b32bcc9c8a894cd57267f95e057b054605b088)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36277512426
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.paperclip
+
+---
+
+Error logs: `x86_64-linux`
+
+nixosTests.paperclip
+<pre>controller # cur[   56.679615] paperclip-deployment[951]: {&quot;level&quot;:40,&quot;time&quot;:1790464257963,&quot;pid&quot;:951,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:4,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/auth/get-session&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;controller:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:51514},&quot;routePath&quot;:&quot;/get-session&quot;,&quot;res&quot;:{&quot;statusCode&quot;:401,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;41&quot;,&quot;etag&quot;:&quot;W/\&quot;29-bKDQy8JRU1JyDsxM4DcYf0xmhrw\&quot;&quot;}},&quot;responseTime&quot;:2,&quot;msg&quot;:&quot;GET /api/auth/get-session 401&quot;}
+controller # l: (22) The requested URL returned error: 401
+controller: output:
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 17, in &lt;module&gt;
+!!!     controller.succeed(&quot;curl -fsS -b /run/board-cookies http://controller:3115/api/auth/get-session &gt; /run/board-session.json&quot;)
+!!!
+!!! RequestedAssertionFailed: command `curl -fsS -b /run/board-cookies http://controller:3115/api/auth/get-session &gt; /run/board-session.json` failed (exit code 22)
+cleanup
+kill QemuMachine (pid 88)
+controller # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14)
+controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-09-26T23:10:58Z INFO  virtiofsd] Client disconnected, shutting down
+kill QemuMachine (pid 45)
+worker # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/bin/python3.14)
+worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-09-26T23:10:59Z INFO  virtiofsd] Client disconnected, shutting down
+(finished: cleanup, in 0.54 seconds)</pre>
