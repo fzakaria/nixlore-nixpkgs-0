@@ -1,92 +1,59 @@
-From: "marcg" <marcgrec@tuta.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ankiAddons.crowdanki: init at 0.9.6
-Date: Sat, 26 Sep 2026 09:38:54 +0000
-Message-ID: <567116.patch.55e8f55a0cee@nixpkgs.nixlore.dev>
-In-Reply-To: <567116@nixpkgs.nixlore.dev>
-References: <567116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?django-allauth_before_65.19.4_does_not_have_the_expected_limits?= =?utf-8?q?_on_=E2=80=A6?=
+Date: Sat, 26 Sep 2026 09:43:36 +0000
+Message-ID: <567117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567116/commits/55e8f55a0ceee05963596009eb6483be34c29390
-X-GitHub-Login: marcg03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567117
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude (claude.ai), Claude Opus 5.5
----
- .../an/anki/addons/crowdanki/default.nix      | 52 +++++++++++++++++++
- pkgs/by-name/an/anki/addons/default.nix       |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/an/anki/addons/crowdanki/default.nix
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2760)
 
-diff --git a/pkgs/by-name/an/anki/addons/crowdanki/default.nix b/pkgs/by-name/an/anki/addons/crowdanki/default.nix
-new file mode 100644
-index 000000000000..186b7d7e6d5a
---- /dev/null
-+++ b/pkgs/by-name/an/anki/addons/crowdanki/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  anki,
-+  anki-utils,
-+  fetchFromGitHub,
-+}:
-+let
-+  pythonEnv = anki.python.withPackages (
-+    ps: with ps; [
-+      cached-property
-+      dulwich
-+      pyfunctional
-+      pygtrie
-+      pyyaml
-+    ]
-+  );
-+in
-+anki-utils.buildAnkiAddon (finalAttrs: {
-+  pname = "crowdanki";
-+  version = "0.9.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "stvad";
-+    repo = "crowdanki";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-j6yucnZF/Q04+KFGX3+FGs9DojAx0Xc50055f/eprqU=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/crowd_anki";
-+
-+  preInstall = "ln -s ${pythonEnv}/${anki.python.sitePackages} dist";
-+
-+  meta = {
-+    description = "Facilitate cooperation on creation of Anki notes and decks";
-+    longDescription = ''
-+      This add-on must have its snapshot_path configured.
-+
-+      Example:
-+
-+      ```nix
-+      pkgs.ankiAddons.crowdanki.withConfig {
-+        config = {
-+          snapshot_path = "/home/user/.local/share/crowdanki";
-+        };
-+      }
-+      ```
-+    '';
-+    homepage = "https://github.com/stvad/crowdanki";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ marcg03 ];
-+  };
-+})
-diff --git a/pkgs/by-name/an/anki/addons/default.nix b/pkgs/by-name/an/anki/addons/default.nix
-index 7645d7a9967a..68cda18fc101 100644
---- a/pkgs/by-name/an/anki/addons/default.nix
-+++ b/pkgs/by-name/an/anki/addons/default.nix
-@@ -12,6 +12,8 @@
- 
-   anki-quizlet-importer-extended = callPackage ./anki-quizlet-importer-extended { };
- 
-+  crowdanki = callPackage ./crowdanki { };
-+
-   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
- 
-   image-occlusion-enhanced = callPackage ./image-occlusion-enhanced { };
+## [CVE-2026-97764](https://nvd.nist.gov/vuln/detail/CVE-2026-97764)
+
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
+
+**django-allauth before 65.19.4 does not have the expected limits on …**
+django-allauth before 65.19.4 does not have the expected limits on failed login attempts because, in some common configurations, an attacker can leverage the handling of diacritics (e.g., accents) for a higher effective limit.
+
+### References
+
+- https://docs.allauth.org/en/latest/release-notes/recent.html (`release-notes`)
+- https://pypi.org/project/django-allauth/ (`product`)
+- https://codeberg.org/allauth/django-allauth/commit/4379e7931fe7572aacc4f3b4b5f2298d5f3ecc96 (`patch`)
+- https://codeberg.org/allauth/django-allauth/commit/4e252aa2be7cef5d72d78049d6fb07cb27a89c83 (`patch`)
+- https://codeberg.org/allauth/django-allauth/commit/ae472772c8f93bcb972205c9d7159051cf6f413a (`technical-description`, `related`)
+
+### Affected packages
+
+- `python313Packages.django-allauth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.django-allauth+in%3Atitle+-%3E+in%3Atitle))
+- `python314Packages.django-allauth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.django-allauth+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @DerDennisOP
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/567117
