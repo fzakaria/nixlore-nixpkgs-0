@@ -1,51 +1,41 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minc_widgets: fix version, modernize
-Date: Sat, 26 Sep 2026 22:41:15 +0000
-Message-ID: <567262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minc_widgets: fix version, modernize
+Date: Sat, 26 Sep 2026 22:41:16 +0000
+Message-ID: <567262.patch.9404b59d8431@nixpkgs.nixlore.dev>
+In-Reply-To: <567262@nixpkgs.nixlore.dev>
+References: <567262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567262/commits/9404b59d8431648ba32041c0d190255657c7645e
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - [pinned commit](https://github.com/BIC-MNI/minc-widgets/commit/f08b643894c81a1a2e0fbfe595a17a42ba8906db)
-  - [tags](https://github.com/BIC-MNI/minc-widgets/tags)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567262
-base-commit: 46f87a0f8d923f3b5bc7eb1e76969cf76a7dfc81
+ pkgs/by-name/mi/minc_widgets/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/minc_widgets/package.nix b/pkgs/by-name/mi/minc_widgets/package.nix
+index 7cfeb7437535..efabe6092791 100644
+--- a/pkgs/by-name/mi/minc_widgets/package.nix
++++ b/pkgs/by-name/mi/minc_widgets/package.nix
+@@ -14,13 +14,16 @@
+ 
+ stdenv.mkDerivation {
+   pname = "minc-widgets";
+-  version = "unstable-2016-04-20";
++  version = "1.0.0-unstable-2016-04-20";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "BIC-MNI";
+     repo = "minc-widgets";
+     rev = "f08b643894c81a1a2e0fbfe595a17a42ba8906db";
+-    sha256 = "1b9g6lf37wpp211ikaji4rf74rl9xcmrlyqcw1zq3z12ji9y33bm";
++    hash = "sha256-dY3hU5Qi/IF/4Ax7mivriWZyXCZRqhlDEPfyMxw1L60=";
+   };
+ 
+   patches = [
