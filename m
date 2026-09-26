@@ -1,22 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages_{8..11}: add support for cross compilation
-Date: Fri, 25 Sep 2026 22:38:33 +0000
-Message-ID: <564606.rc4109179238@nixpkgs.nixlore.dev>
-In-Reply-To: <564606.rc4109169342@nixpkgs.nixlore.dev>
-References: <564606@nixpkgs.nixlore.dev> <564606.rc4109169342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] budgie-backgrounds: 3.0 -> 4.1
+Date: Sat, 26 Sep 2026 03:50:05 +0000
+Message-ID: <564889.merged.1790394605@nixpkgs.nixlore.dev>
+In-Reply-To: <564889@nixpkgs.nixlore.dev>
+References: <564889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564606#discussion_r4109179238
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564889
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
-> @@ -550,6 +578,7 @@ stdenv.mkDerivation {
->      platforms = [
->        "x86_64-linux"
->        "aarch64-linux"
-> +      "riscv64-linux"
-
-I suppose the best way to deal with that is leave the platform here but mark it broken
+Merged into master as 38e2c5aa442a81c19ed088c1e35b34d53608826e.
