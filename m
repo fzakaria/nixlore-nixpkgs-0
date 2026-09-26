@@ -1,75 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.evosax: 0.2.0 -> 0.3.1
-Date: Sat, 26 Sep 2026 08:50:08 +0000
-Message-ID: <567101.patch.a9468d53e3ba@nixpkgs.nixlore.dev>
-In-Reply-To: <567101@nixpkgs.nixlore.dev>
-References: <567101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Sat, 26 Sep 2026 08:50:29 +0000
+Message-ID: <567102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567101/commits/a9468d53e3ba64fd551aca52deccce68110a382a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567102
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/evosax/default.nix         | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/evosax/default.nix b/pkgs/development/python-modules/evosax/default.nix
-index e0de3f633427..66aa3647a67b 100644
---- a/pkgs/development/python-modules/evosax/default.nix
-+++ b/pkgs/development/python-modules/evosax/default.nix
-@@ -14,24 +14,24 @@
-   numpy,
- 
-   # tests
--  # brax, (unpackaged)
--  # gymnax, (unpackaged)
-+  brax,
-   pytestCheckHook,
-   torch,
-   torchvision,
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "evosax";
--  version = "0.2.0";
-+  version = "0.3.1";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "RobertTLange";
-     repo = "evosax";
--    tag = "v.${version}";
--    hash = "sha256-ye5IHM8Pn/+BXI9kcB3W281Gna9hXV8DwsaJ9Xu06fU=";
-+    tag = "v.${finalAttrs.version}";
-+    hash = "sha256-iuhqlpwU4puAxzepXAixpBrLajkGNgBxXijwoNX36+8=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -47,8 +47,8 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "evosax" ];
- 
-   nativeCheckInputs = [
--    # brax
--    # gymnax
-+    brax
-+    # gymnax (unpackaged)
-     pytestCheckHook
-     torch
-     torchvision
-@@ -80,8 +80,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Evolution Strategies in JAX";
-     homepage = "https://github.com/RobertTLange/evosax";
--    changelog = "https://github.com/RobertTLange/evosax/releases/tag/v.${version}";
-+    changelog = "https://github.com/RobertTLange/evosax/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567102
+base-commit: 1ff91299c7c160749fca96aaadb54f4dd62dd670
