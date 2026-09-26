@@ -1,19 +1,15 @@
 From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
-Date: Sat, 26 Sep 2026 13:04:18 +0000
-Message-ID: <566817.rc4111447181@nixpkgs.nixlore.dev>
-In-Reply-To: <566817.patch.6a5313a96312@nixpkgs.nixlore.dev>
-References: <566817@nixpkgs.nixlore.dev> <566817.patch.6a5313a96312@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 13:04:24 +0000
+Message-ID: <566817.r5325983266@nixpkgs.nixlore.dev>
+In-Reply-To: <566817@nixpkgs.nixlore.dev>
+References: <566817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817#discussion_r4111447181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817#pullrequestreview-5325983266
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5/package.nix b/pkgs/by-name/fc/fcitx5/package.nix
-
-```suggestion
-__structuredAttrs = true;
-```
+Changes requested.
