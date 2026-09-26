@@ -1,34 +1,52 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/51] paperclip: pin strict native evidence retention candidate
-Date: Sat, 26 Sep 2026 21:01:08 +0000
-Message-ID: <567242.patch.387b928b11e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/51] paperclip nixos test: verify restored revoked key before release
+Date: Sat, 26 Sep 2026 21:01:09 +0000
+Message-ID: <567242.patch.921ffc6b6ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <567242@nixpkgs.nixlore.dev>
 References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/387b928b11e5379b49fe3dcbaf3fd3cbb8fc0833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242/commits/921ffc6b6ef3e56a58751007ad1c7dfa598f2e1b
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Match the application candidate that requests 31 days of hosted evidence while keeping the qualification minimum at 30 full days. The preceding runtime source passed all 48 hosted application jobs. Independently verified 8150 Git blobs and modes, the exact archive and source NAR hashes, and unchanged dependency locks. Matching raw package/VM evidence remains mandatory.
+Probe the saved callback credential directly from the worker after database restore, while the encrypted lease and queued successor remain held. Require HTTP 401 before allowing settlement, and recheck every ownership hold after the request.
 ---
- pkgs/by-name/pa/paperclip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/paperclip.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/by-name/pa/paperclip/package.nix b/pkgs/by-name/pa/paperclip/package.nix
-index 69923b869528..c1f935b2b5b7 100644
---- a/pkgs/by-name/pa/paperclip/package.nix
-+++ b/pkgs/by-name/pa/paperclip/package.nix
-@@ -33,8 +33,8 @@ let
-   src = fetchFromGitHub {
-     owner = "caniko";
-     repo = "paperclip";
--    rev = "078dfacdddd083f5da45ebbee1c3e91d59bfa5b8";
--    hash = "sha256-Azv5UFq6V7Y0WJg1ZyGFrdlSdApubc9j10ErJw9rM40=";
-+    rev = "da988533a14575d9c7404f410ac8b56fa6319293";
-+    hash = "sha256-nZ+kMLduRy7KghrgszgL+Exy8GtMBRcPQKg3QZ+4bEU=";
-   };
-   runtimePath = lib.makeBinPath [
-     coreutils
+diff --git a/nixos/tests/paperclip.nix b/nixos/tests/paperclip.nix
+index df789bedb4ff..9fe8feea2fb4 100644
+--- a/nixos/tests/paperclip.nix
++++ b/nixos/tests/paperclip.nix
+@@ -416,6 +416,28 @@ in
+     assert owned_lease() == crash_lease
+     controller.succeed(f"curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{successor_id} | jq -e '.status == \"queued\"'")
+     worker.succeed("curl -fsS http://localhost:8642/__fixture/status | jq -e '(.runs | length) == 6'")
++    # Probe the saved revoked key directly while restored ownership still holds.
++    revoked_callback_probe = f"""
++    import urllib.error
++    import urllib.request
++    from pathlib import Path
++
++    request = urllib.request.Request(
++        "http://controller:3115/api/companies/{company_id}/issues?limit=1",
++        headers=dict(Authorization="Bearer " + Path("/var/lib/hermes-fixture/callback-key").read_text().strip()),
++    )
++    try:
++        with urllib.request.urlopen(request, timeout=10) as response:
++            status = response.status
++    except urllib.error.HTTPError as error:
++        status = error.code
++    assert status == 401, "Restored revoked callback key returned HTTP " + str(status)
++    """
++    worker.succeed("${pkgs.python3}/bin/python3 -c " + shlex.quote(revoked_callback_probe))
++    assert owned_lease() == crash_lease
++    controller.succeed(f"curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{crash_id} | jq -e '.status == \"running\"'")
++    controller.succeed(f"curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{successor_id} | jq -e '.status == \"queued\"'")
++    worker.succeed("curl -fsS http://localhost:8642/__fixture/status | jq -e '.runs[\"fixture-6\"].status == \"running\" and (.runs | length) == 6'")
+     # Only a verified parent-terminal response releases the restored checkpoint.
+     worker.succeed("rm /var/lib/hermes-fixture/stop-blocked")
+     controller.succeed(f"curl -fsS -b /run/board-cookies -H 'Content-Type: application/json' -H 'Origin: {board_url}' --data '{{}}' {board_url}/api/heartbeat-runs/{crash_id}/cancel | jq -e '.status == \"cancelled\" and .resultJson.executionCancellation.state == \"acknowledged\"'")
