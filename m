@@ -1,15 +1,19 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rojo: 7.6.1 -> 7.7.0
-Date: Sat, 26 Sep 2026 15:02:36 +0000
-Message-ID: <567179.merged.1790434956@nixpkgs.nixlore.dev>
-In-Reply-To: <567179@nixpkgs.nixlore.dev>
-References: <567179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perplexity-mcp: 0-unstable-2026-08-27 -> 0-unstable-2026-09-25
+Date: Sat, 26 Sep 2026 15:03:23 +0000
+Message-ID: <567162.r5326315552@nixpkgs.nixlore.dev>
+In-Reply-To: <567162@nixpkgs.nixlore.dev>
+References: <567162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567179
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567162#pullrequestreview-5326315552
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dae920c55718d2dd554fc03f3c10556e90d14057.
+Approved.
+
+LGTM
+
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
