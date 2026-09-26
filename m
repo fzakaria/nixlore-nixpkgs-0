@@ -1,55 +1,78 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Kaukov" <Kaukov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qcelemental: 0.51.1 -> 0.51.2
-Date: Sat, 26 Sep 2026 08:08:06 +0000
-Message-ID: <567006.c5844491227@nixpkgs.nixlore.dev>
-In-Reply-To: <567006@nixpkgs.nixlore.dev>
-References: <567006@nixpkgs.nixlore.dev>
+Subject: Re: sqlit-tui: dependency paramiko v4.0.0 onwards breaks SSH tunneling support
+Date: Sat, 26 Sep 2026 08:09:20 +0000
+Message-ID: <566760.c5844498193@nixpkgs.nixlore.dev>
+In-Reply-To: <566760@nixpkgs.nixlore.dev>
+References: <566760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567006#issuecomment-5844491227
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566760#issuecomment-5844498193
+X-GitHub-Login: Kaukov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> Yes, you can even do that yourself for the time being, though unfortunately, it's a bit more contrived for python libraries and applications. See https://wiki.nixos.org/wiki/Overlays#Python_Packages_Overlay for an example.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Overriding `paramiko` globally causes many build failures. However, overriding `sqlit-tui` and its own `python3Packages` did the trick perfectly fine:
 
-Command: `nixpkgs-review pr 567006`
-Commit: [`871aa6883c42d6d8effe1b7472f67940e563d5e4`](https://github.com/NixOS/nixpkgs/commit/871aa6883c42d6d8effe1b7472f67940e563d5e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/871aa6883c42d6d8effe1b7472f67940e563d5e4..pull/567006/head))
-Merge: [`bd3627926055a36f53e6d6d624bfadbc82b712c9`](https://github.com/NixOS/nixpkgs/commit/bd3627926055a36f53e6d6d624bfadbc82b712c9)
+```nix
+{ lib, ... }:
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/36228609066/attempts/1
+final: prev: {
+  sqlit-tui = prev.sqlit-tui.override {
+    python3Packages = prev.python3.pkgs.overrideScope (
+      pyfinal: pyprev: {
+        paramiko = pyprev.buildPythonPackage rec {
+          pname = "paramiko";
+          version = "3.5.1";
+          pyproject = true;
 
----
-### `x86_64-linux`
-:white_check_mark: 6 packages built:
+          src = pyprev.fetchPypi {
+            inherit pname version;
+            hash = "sha256-ssZlvEWyshW9fX8DmQGxSwZ9oA86EeZkCZX9WPJmSCI=";
+          };
 
-- python313Packages.qcelemental
-- python313Packages.qcengine
-- python313Packages.simple-dftd3
-- python314Packages.qcelemental
-- python314Packages.qcengine
-- python314Packages.simple-dftd3
+          build-system = [ pyfinal.setuptools ];
 
----
-### `aarch64-linux`
-:white_check_mark: 6 packages built:
+          dependencies = with pyfinal; [
+            bcrypt
+            cryptography
+            pynacl
+          ];
 
-- python313Packages.qcelemental
-- python313Packages.qcengine
-- python313Packages.simple-dftd3
-- python314Packages.qcelemental
-- python314Packages.qcengine
-- python314Packages.simple-dftd3
+          optional-dependencies = {
+            gssapi = with pyfinal; [
+              pyasn1
+              gssapi
+            ];
+            ed25519 = [ ];
+            invoke = with pyfinal; [ invoke ];
+          };
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
+          nativeCheckInputs =
+            with pyfinal;
+            [
+              icecream
+              mock
+              pytestCheckHook
+              pytest-relaxed
+            ]
+            ++ lib.flatten (builtins.attrValues optional-dependencies);
 
-- python313Packages.qcelemental
-- python313Packages.qcengine
-- python314Packages.qcelemental
-- python314Packages.qcengine
+          patches = [
+            # Fix usage of dsa keys
+            # https://github.com/paramiko/paramiko/pull/1606/
+            (prev.fetchpatch {
+              url = "https://github.com/paramiko/paramiko/commit/18e38b99f515056071fb27b9c1a4f472005c324a.patch";
+              hash = "sha256-bPDghPeLo3NiOg+JwD5CJRRLv2VEqmSx1rOF2Tf8ZDA=";
+            })
+          ];
+        };
+      }
+    );
+  };
+}
+```
+
+Now I'm wondering whether it's feasible, valid, or even possible to do this for nixpkgs. It's a niche package with an even nicher dependency for a specific use-case, and because of this change it pulls a lot of older dependencies. Is there an official procedure or guidelines for cases such as this one, other than creating a local overlay?
