@@ -1,41 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ign1x" <Ign1x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 1.170.0 -> 1.171.3
-Date: Sat, 26 Sep 2026 08:50:50 +0000
-Message-ID: <567103.patch.05015870d574@nixpkgs.nixlore.dev>
-In-Reply-To: <567103@nixpkgs.nixlore.dev>
-References: <567103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] con-terminal: init at 0.1.0-beta.111
+Date: Sat, 26 Sep 2026 08:51:08 +0000
+Message-ID: <567099.c5844745741@nixpkgs.nixlore.dev>
+In-Reply-To: <567099@nixpkgs.nixlore.dev>
+References: <567099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567103/commits/05015870d57480007603cc69f60d10383d097a83
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567099#issuecomment-5844745741
+X-GitHub-Login: Ign1x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/v1.170.0...v1.171.3
+  ## ✅ nixpkgs-review result
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.171.3
----
- pkgs/by-name/qo/qovery-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  Generated using nixpkgs-review 4.0.0 (local run)
 
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index 24ce1314be30..b0f0ca71bedb 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.170.0";
-+  version = "1.171.3";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dNKAHPkEtAwzfzj0hX6cZIWzGCBxRZpsAuQlGpxoca8=";
-+    hash = "sha256-XGBhtyAxm9cVceYAY7YLkNbwC7sMdD8TyzKJrAc6ThU=";
-   };
- 
-   vendorHash = "sha256-XfvbfEVeHMTtNmxqfuOxl4PhH756rIRPnbNPRpyaSuU=";
+  Command: `nixpkgs-review pr 567099 --no-shell --systems x86_64-linux -p con-terminal --print-result`
+  Commit: `8b72c29e0d097e1ae0664beece2f0d1969bca4c5`
+  Merge: `1a728dd0c92740255d9755664946929673cbf9ac`
+
+  x86_64-linux
+
+  ✅ 1 package built:
+  con-terminal
