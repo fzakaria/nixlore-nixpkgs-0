@@ -1,10 +1,12 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proj: Fix compatibility issue with mapnik
-Date: Sat, 26 Sep 2026 16:28:49 +0000
-Message-ID: <567204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proj: Fix compatibility issue with mapnik
+Date: Sat, 26 Sep 2026 16:28:50 +0000
+Message-ID: <567204.patch.a7c694d3d807@nixpkgs.nixlore.dev>
+In-Reply-To: <567204@nixpkgs.nixlore.dev>
+References: <567204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567204/commits/a7c694d3d807468e71866166d1e09f3db4500c6a
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,39 +21,34 @@ CMake Error in CMakeLists.txt:
 
   version .
 ```
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567204
-base-commit: d45fb8d4ac4af5c16ce7b306c0f9bab42da1dbcc
+ pkgs/by-name/pr/proj/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/pr/proj/package.nix b/pkgs/by-name/pr/proj/package.nix
+index 90edb8a6665a..326f2c579c16 100644
+--- a/pkgs/by-name/pr/proj/package.nix
++++ b/pkgs/by-name/pr/proj/package.nix
+@@ -14,6 +14,7 @@
+   python3,
+   cacert,
+   writableTmpDirAsHomeHook,
++  fetchpatch2,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # https://github.com/OSGeo/PROJ/pull/3252
+     ./only-add-curl-for-static-builds.patch
++
++    # Unbreak mapnik
++    (fetchpatch2 {
++      name = "fix_issue_with_target_compile_features.patch";
++      # https://github.com/OSGeo/PROJ/pull/4863
++      url = "https://github.com/OSGeo/PROJ/commit/7ea0fd3ba479845464b34ccf5265b8e6d055cde5.patch?full_index=1";
++      hash = "sha256-IIe0T1/8Jv7tvhUupFn46PaFi7zggAT79EC55cmxHSs=";
++    })
+   ];
+ 
+   outputs = [
