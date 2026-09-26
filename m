@@ -1,19 +1,48 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.27.1 -> 7.27.2
-Date: Sat, 26 Sep 2026 12:59:14 +0000
-Message-ID: <563913.r5325976126@nixpkgs.nixlore.dev>
-In-Reply-To: <563913@nixpkgs.nixlore.dev>
-References: <563913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apm-cli: 0.29.0 -> 0.32.0
+Date: Sat, 26 Sep 2026 14:25:21 +0000
+Message-ID: <563718.c5847037698@nixpkgs.nixlore.dev>
+In-Reply-To: <563718@nixpkgs.nixlore.dev>
+References: <563718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563913#pullrequestreview-5325976126
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563718#issuecomment-5847037698
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-Reviewed-by: aciceri <aciceri@users.noreply.github.com>
+Command: `nixpkgs-review pr 563718`
+Commit: [`cb0296095bd85bf7c180e12f30015358985684f6`](https://github.com/NixOS/nixpkgs/commit/cb0296095bd85bf7c180e12f30015358985684f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb0296095bd85bf7c180e12f30015358985684f6..pull/563718/head))
+Merge: [`c37a625108080a1b250b4afd2b95475370ebf3a1`](https://github.com/NixOS/nixpkgs/commit/c37a625108080a1b250b4afd2b95475370ebf3a1)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/36248219333/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
