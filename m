@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gerrit: 3.14.2 -> 3.14.4
-Date: Sat, 26 Sep 2026 08:11:47 +0000
-Message-ID: <566495.merged.1790410307@nixpkgs.nixlore.dev>
-In-Reply-To: <566495@nixpkgs.nixlore.dev>
-References: <566495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2025)
+Date: Sat, 26 Sep 2026 08:32:21 +0000
+Message-ID: <566550.r5325188712@nixpkgs.nixlore.dev>
+In-Reply-To: <566550@nixpkgs.nixlore.dev>
+References: <566550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566495
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566550#pullrequestreview-5325188712
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6128a2a1e33470e66630815823941c7ad3cba21.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
