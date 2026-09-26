@@ -2,9 +2,9 @@ From: "kido5217" <kido5217@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: ida-free: file dialog aborts ("Settings schema 'org.gtk.Settings.FileChooser' is not installed")
 Date: Sat, 26 Sep 2026 20:22:50 +0000
-Message-ID: <567236@nixpkgs.nixlore.dev>
+Message-ID: <567237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567237
 X-GitHub-Login: kido5217
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -75,7 +75,7 @@ AI assistance: this report was drafted with opencode (DeepSeek V4.1 Flash) and r
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
+- [X] I assert that this is a bug and not a support request.
 - [X] I assert that this is not a duplicate of an existing issue.
 - [X] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
 - [X] I assert that I have read the automation/AI policy and that this issue report complies with it.
@@ -88,4 +88,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/567236
+GitHub: https://github.com/NixOS/nixpkgs/issues/567237
