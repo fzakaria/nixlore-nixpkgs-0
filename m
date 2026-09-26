@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tzdata: 2026.3 -> 2026.4
-Date: Sat, 26 Sep 2026 01:07:10 +0000
-Message-ID: <563404.merged.1790384830@nixpkgs.nixlore.dev>
-In-Reply-To: <563404@nixpkgs.nixlore.dev>
-References: <563404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuvio: init at 0.1.25-alpha
+Date: Sat, 26 Sep 2026 06:06:43 +0000
+Message-ID: <563138.c5843754156@nixpkgs.nixlore.dev>
+In-Reply-To: <563138@nixpkgs.nixlore.dev>
+References: <563138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563404
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#issuecomment-5843754156
+X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3e4de0bf7228fcf13a60c17c5a810a48744f5757.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563138`
+Commit: `6ffcf3c3fa45ea0193d6163a9eec2022254e3626`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nuvio
