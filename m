@@ -1,50 +1,23 @@
-From: "Scriptkiddi" <fritz@otlinghaus.it>
+From: "Ign1x" <Ign1x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.treelog: 1.0 -> 2.0
-Date: Sat, 26 Sep 2026 08:17:14 +0000
-Message-ID: <567088.patch.a59f38a3129a@nixpkgs.nixlore.dev>
-In-Reply-To: <567088@nixpkgs.nixlore.dev>
-References: <567088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepseek-harness-desktop: init at 0.17.2
+Date: Sat, 26 Sep 2026 08:18:30 +0000
+Message-ID: <567080.c5844551171@nixpkgs.nixlore.dev>
+In-Reply-To: <567080@nixpkgs.nixlore.dev>
+References: <567080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567088/commits/a59f38a3129a23a08ed6cc6562617857830a32c8
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567080#issuecomment-5844551171
+X-GitHub-Login: Ign1x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/treelog/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+  ## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/treelog/default.nix b/pkgs/development/python-modules/treelog/default.nix
-index c3140c16f81c..518ab9885a70 100644
---- a/pkgs/development/python-modules/treelog/default.nix
-+++ b/pkgs/development/python-modules/treelog/default.nix
-@@ -3,20 +3,24 @@
-   buildPythonPackage,
-   fetchPypi,
-   setuptools,
-+  flit-core,
-   typing-extensions,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "treelog";
--  version = "1.0";
-+  version = "2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "0hnivz4p4llky6djxgcsr9r3j4vr46mkjvp0ksybhpx0fsnhdi81";
-+    hash = "sha256-zwsTVtrnUyncn8ezHLa/YU2JpmcI3fnC815zmFtPhk4=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    flit-core
-+  ];
- 
-   dependencies = [ typing-extensions ];
- 
+  Generated using `nixpkgs-review`.
+
+  Command: `nixpkgs-review pr 567080 --eval local --checkout commit --no-shell --systems x86_64-linux -p deepseek-harness-desktop`
+  Commit: `8594d2e25cf5c3807d135d49136a0f1caa0b0ff6`
+
+  ### x86_64-linux
+  ✅ 1 package built: `deepseek-harness-desktop`
