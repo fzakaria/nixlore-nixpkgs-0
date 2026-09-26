@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LCS-Dev-Ergos" <LCS-Dev-Ergos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.50.0 -> 0.51.0
-Date: Sat, 26 Sep 2026 17:32:47 +0000
-Message-ID: <566962.c5848350000@nixpkgs.nixlore.dev>
-In-Reply-To: <566962@nixpkgs.nixlore.dev>
-References: <566962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.lldb: fix build on darwin
+Date: Sat, 26 Sep 2026 17:36:09 +0000
+Message-ID: <567008.c5848374298@nixpkgs.nixlore.dev>
+In-Reply-To: <567008@nixpkgs.nixlore.dev>
+References: <567008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566962#issuecomment-5848350000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567008#issuecomment-5848374298
+X-GitHub-Login: LCS-Dev-Ergos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks for running the review! The `lldb-manpages` failure isn't caused by this change: it fails the same way on master, on Linux as well (e.g. https://hydra.nixos.org/build/346824230), because LLDB 23's `docs/conf.py` now imports `llvm_sphinx` from `utils/docs`, which isn't part of the source we unpack for LLDB. I'd rather keep this PR to the codesign fix, but I'm happy to look at the manpages in a separate PR.
