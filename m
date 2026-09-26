@@ -1,47 +1,43 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: use toLower on CPE product field
-Date: Sat, 26 Sep 2026 20:02:10 +0000
-Message-ID: <567232.patch.033b03871d23@nixpkgs.nixlore.dev>
-In-Reply-To: <567232@nixpkgs.nixlore.dev>
-References: <567232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge, msedgedriver: 153.0.4234.48 -> 154.0.4258.37
+Date: Sat, 26 Sep 2026 20:04:26 +0000
+Message-ID: <567231.c5849444284@nixpkgs.nixlore.dev>
+In-Reply-To: <567231@nixpkgs.nixlore.dev>
+References: <567231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567232/commits/033b03871d23ef4e0c9ce4300020a0928766f729
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567231#issuecomment-5849444284
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CPEs are defined as case-sensitive, yet they almost always use lowercase in the real world.
-Using the package name as-is causes issues on things such as `SDL2_image`,
-where the CPE product field should actually just be `sdl2_image`.
+## :white_check_mark: `nixpkgs-review` result
 
-The alternative to doing `toLower` here is to `// { product = "sdl2_image"}`,
-which is fine and works, but I believe this generalization to be a slightly
-less incorrect default. Capital letters in package names in nixpkgs are
-deprecated anyways, i suspect this actually impacts very few packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 567231`
+Commit: [`d5d1e23cafd483a5ab16dcead94d9cc5eb3aabc3`](https://github.com/NixOS/nixpkgs/commit/d5d1e23cafd483a5ab16dcead94d9cc5eb3aabc3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5d1e23cafd483a5ab16dcead94d9cc5eb3aabc3..pull/567231/head))
+Merge: [`11c09fdc8f94985e5bbae00014a81d7652ad63c6`](https://github.com/NixOS/nixpkgs/commit/11c09fdc8f94985e5bbae00014a81d7652ad63c6)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36268015673/attempts/1
+
 ---
- pkgs/stdenv/generic/check-meta.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 724e8b8ccac4..2ead64d011ee 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -23,6 +23,7 @@ let
-     optional
-     optionalString
-     seq
-+    toLower
-     unsafeGetAttrPos
-     warn
-     all
-@@ -537,7 +538,7 @@ let
-           defaultCPEParts = {
-             part = "a";
-             #vendor = null;
--            ${if attrs.pname or null != null then "product" else null} = attrs.pname;
-+            ${if attrs.pname or null != null then "product" else null} = toLower attrs.pname;
-             #version = null;
-             #update = null;
-             edition = "*";
+  :white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
