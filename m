@@ -1,17 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] systemd: 261.3 -> 262
-Date: Sat, 26 Sep 2026 16:43:00 +0000
-Message-ID: <559244.c5848001131@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 16:54:02 +0000
+Message-ID: <559244.c5848078337@nixpkgs.nixlore.dev>
 In-Reply-To: <559244@nixpkgs.nixlore.dev>
 References: <559244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244#issuecomment-5848001131
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244#issuecomment-5848078337
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They are listed as passthru.tests, i'd like to run those passthru tests conveniently on aarch64-linux and can't
+`systemd-sysupdate.{service,timer}` are now aliases for `systemd-sysupdate-update.{service,timer}`, but the NixOS module doesn't install them. Same with `systemd-udevd-control.socket` and `systemd-udevd-varlink.socket`.
 
-Sure but that's a separate concern: (1) it wasn't changed by this PR and (2) we should target changes to the list of tests to master so in no case does it make sense to address here.
+I guess you might classify those as NixOS module issues? Maybe a follow-up is the right place.
