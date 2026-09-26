@@ -1,38 +1,30 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.13.8 -> 3.13.10
-Date: Sat, 26 Sep 2026 21:51:48 +0000
-Message-ID: <567254.patch.4c38e9375ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <567254@nixpkgs.nixlore.dev>
-References: <567254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-09-11 -> 0-unstable-2026-09-25
+Date: Sat, 26 Sep 2026 21:52:31 +0000
+Message-ID: <567128.c5850209551@nixpkgs.nixlore.dev>
+In-Reply-To: <567128@nixpkgs.nixlore.dev>
+References: <567128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567254/commits/4c38e9375ef95665e27e9065c8b93072aca17e8c
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567128#issuecomment-5850209551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-Not-cherry-picked-because: Original patch does not apply on stable
----
- pkgs/by-name/ge/gerrit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
-index 38edf2be48e0..453b0e02f7a7 100644
---- a/pkgs/by-name/ge/gerrit/package.nix
-+++ b/pkgs/by-name/ge/gerrit/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gerrit";
--  version = "3.13.8";
-+  version = "3.13.10";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${finalAttrs.version}.war";
--    hash = "sha256-7/S+SuXItnBabW0e5h/n9tezhW5sV/Ix8CmEOdx9EYA=";
-+    hash = "sha256-Pn06NU4HxaqQ0lp6OGOz32FVFfFor9r1z/A1ewZqkpc=";
-   };
- 
-   buildCommand = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
