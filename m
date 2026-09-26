@@ -1,27 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goredo: 2.6.0 -> 2.10.0, modernize, update homepage and source URL
-Date: Fri, 25 Sep 2026 14:27:17 +0000
-Message-ID: <527897.c5834059695@nixpkgs.nixlore.dev>
-In-Reply-To: <527897@nixpkgs.nixlore.dev>
-References: <527897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.harlequin-odbc: init at 0.4.0 and add flag
+Date: Sat, 26 Sep 2026 05:58:42 +0000
+Message-ID: <527799.r5324825527@nixpkgs.nixlore.dev>
+In-Reply-To: <527799@nixpkgs.nixlore.dev>
+References: <527799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527897#issuecomment-5834059695
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527799#pullrequestreview-5324825527
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the `checkPhase` like so:
-```nix
-  checkPhase = ''
-    runHook preCheck
-    export PATH="$GOPATH/bin:$PATH"
+Approved.
 
-    # Patch generated perl script by hand as patchShebangs is not available during test execution
-    sed -i 's,/usr/bin/env perl,${lib.getExe perl},' t/goredo-executable-rel.t
-
-    (cd t; prove -f .)
-    runHook postCheck
-  '';
-```
+Reviewed-by: pcboy <pcboy@users.noreply.github.com>
