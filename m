@@ -1,8 +1,8 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.32.2 -> 2.34.0
-Date: Sat, 26 Sep 2026 19:22:45 +0000
-Message-ID: <567196.closed.1790450565@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 19:22:48 +0000
+Message-ID: <567196.reopened.1790450568@nixpkgs.nixlore.dev>
 In-Reply-To: <567196@nixpkgs.nixlore.dev>
 References: <567196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
