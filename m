@@ -1,21 +1,16 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-info: Takes over several minutes to run
+Subject: Re: nixos/grist: gVisor error when using grist
 Date: Sat, 26 Sep 2026 13:35:04 +0000
-Message-ID: <567087.c5846697650@nixpkgs.nixlore.dev>
-In-Reply-To: <567087@nixpkgs.nixlore.dev>
-References: <567087@nixpkgs.nixlore.dev>
+Message-ID: <567132.c5846697566@nixpkgs.nixlore.dev>
+In-Reply-To: <567132@nixpkgs.nixlore.dev>
+References: <567132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567087#issuecomment-5846697650
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567132#issuecomment-5846697566
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the issue on my machine, but I had a quick look at the [source code](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/nix/info/info.sh) of `nix-info`. It does a few small test builds that [embed the current time](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/nix/info/multiuser.nix), so they are forced to rebuild every time.
-
-Interestingly, substituters are not disabled, so Nix first queries the configured caches for the build output (this might be a bug?). Since the output path changes every time, it shouldn't be in the cache anyway.
-
-There might be something funny going on with your network, causing Nix to time out when contacting one of the caches before falling back to a local build.
-
-I was able to reproduce similar behavior with a custom substituter that just hangs and never responds.
+~It may be related to the fact that I have my `/` filesystem with the `noexec` option (`/nix` does not have `noexec` however)~
+This still happens even when `/` does not have the `noexec` option
