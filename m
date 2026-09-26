@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ign1x" <Ign1x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slint-tr-extractor: 1.17.1 -> 1.18.1
-Date: Sat, 26 Sep 2026 07:31:48 +0000
-Message-ID: <567079.patch.de37ec11387e@nixpkgs.nixlore.dev>
-In-Reply-To: <567079@nixpkgs.nixlore.dev>
-References: <567079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepseek-harness-desktop: init at 0.17.2
+Date: Sat, 26 Sep 2026 07:31:53 +0000
+Message-ID: <567080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567079/commits/de37ec11387e68a49155d52b431429f0b536e568
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567080
+X-GitHub-Login: Ign1x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slint-tr-extractor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds [DeepSeek Harness Desktop](https://github.com/dsh-tauri/deepseek-harness-desktop), a Tauri desktop application for running DeepSeek Harness locally.
 
-diff --git a/pkgs/by-name/sl/slint-tr-extractor/package.nix b/pkgs/by-name/sl/slint-tr-extractor/package.nix
-index 3955135e2b11..55655863271b 100644
---- a/pkgs/by-name/sl/slint-tr-extractor/package.nix
-+++ b/pkgs/by-name/sl/slint-tr-extractor/package.nix
-@@ -7,13 +7,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "slint-tr-extractor";
--  version = "1.17.1";
-+  version = "1.18.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-ytJLH7CcfLjpzRXljTUZS1rzueBljGXwpDOpKKdBJ+k=";
-+    hash = "sha256-QgVPJ607mEOSbKU/o+osZ4rgvKOaf5gBHYwW0TBi1sk=";
-   };
--  cargoHash = "sha256-D+wHG+e2gVt7I7h0KobY4bLkphZJXWaTCoSp2gpNctE=";
-+  cargoHash = "sha256-/a39Jc29XdirQNWjt4Fu9sUGqAxlB0rtYEiU3Kv1rP0=";
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+The package installs the upstream x86_64 Linux `.deb`, patches its ELF dependencies, and retains the bundled resources, desktop entry, and icons. Its `passthru.updateScript` checks GitHub Releases for new versions.
+
+ **AI disclosure:** This contribution was prepared with Codex (OpenAI GPT-6) assistance. The commit includes the required `Assisted-by:` trailer. Please keep this PR in draft until the contributor has reviewed the changes and tested the GUI.
+
+  ## Things done
+
+  - Built on platform:
+    - [x] x86_64-linux
+    - [ ] aarch64-linux
+    - [ ] aarch64-darwin
+  - [x] Built with `nix-build . -A deepseek-harness-desktop --no-out-link`.
+  - [x] Ran the nixpkgs update script; it detected the current GitHub Release, `0.17.2`.
+  - [x] Checked Nix formatting and validated the desktop file.
+  - [ ] Ran `nixpkgs-review`.
+  - [ ] Tested GUI startup and basic functionality on NixOS.
+  - [ ] Reviewed the contribution against the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567080
+base-commit: 36bebc5639fda7c20265de714291da8b628475ee
