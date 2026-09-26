@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] cozy: fix homepage
-Date: Sat, 26 Sep 2026 10:23:19 +0000
-Message-ID: <567135.patch.2e383b90a447@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] comicneue: fix homepage
+Date: Sat, 26 Sep 2026 10:23:20 +0000
+Message-ID: <567135.patch.12bc86c88fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <567135@nixpkgs.nixlore.dev>
 References: <567135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567135/commits/2e383b90a4478e6ff2a3cbb1ef14878f92f789fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567135/commits/12bc86c88fd3915dd76e170c3624218030b99b55
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cozy/package.nix | 2 +-
+ pkgs/by-name/co/comic-neue/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cozy/package.nix b/pkgs/by-name/co/cozy/package.nix
-index 4cb9fcfbb301..29e66f3446cc 100644
---- a/pkgs/by-name/co/cozy/package.nix
-+++ b/pkgs/by-name/co/cozy/package.nix
-@@ -75,7 +75,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/co/comic-neue/package.nix b/pkgs/by-name/co/comic-neue/package.nix
+index c57c3661b2a9..7b601f6b8555 100644
+--- a/pkgs/by-name/co/comic-neue/package.nix
++++ b/pkgs/by-name/co/comic-neue/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+   '';
  
    meta = {
-     description = "Modern audio book player for Linux";
--    homepage = "https://cozy.geigi.de/";
-+    homepage = "https://github.com/geigi/cozy";
-     maintainers = with lib.maintainers; [
-       makefu
-       aleksana
+-    homepage = "http://comicneue.com/";
++    homepage = "https://github.com/crozynski/comicneue";
+     description = "Casual type face: Make your lemonade stand look like a fortune 500 company";
+     longDescription = ''
+       ComicNeue is inspired by Comic Sans but more regular. It was
