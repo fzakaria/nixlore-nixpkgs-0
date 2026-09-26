@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: discourage upstream developers from submitting their own projects
-Date: Fri, 25 Sep 2026 22:20:26 +0000
-Message-ID: <558617.c5840452025@nixpkgs.nixlore.dev>
-In-Reply-To: <558617@nixpkgs.nixlore.dev>
-References: <558617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc4: init at 3.0.24-unstable-2026-10-07
+Date: Sat, 26 Sep 2026 04:27:23 +0000
+Message-ID: <558714.c5843156112@nixpkgs.nixlore.dev>
+In-Reply-To: <558714@nixpkgs.nixlore.dev>
+References: <558714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558617#issuecomment-5840452025
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558714#issuecomment-5843156112
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it touches policy, I _prefer_ if another committer approves it before merge. But if they don't in a week or two, I'd probably merge then. Seems not controversial.
+Great, I think all that’s left now is a review
