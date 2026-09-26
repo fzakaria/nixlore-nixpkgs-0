@@ -1,15 +1,17 @@
-From: "ice1000" <ice1000@users.noreply.github.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk27: init at 27.0.1.1+4
-Date: Sat, 26 Sep 2026 02:50:17 +0000
-Message-ID: <565775.c5842527715@nixpkgs.nixlore.dev>
-In-Reply-To: <565775@nixpkgs.nixlore.dev>
-References: <565775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.tp_smapi: patch strncpy
+Date: Sat, 26 Sep 2026 04:03:06 +0000
+Message-ID: <565825.c5842999743@nixpkgs.nixlore.dev>
+In-Reply-To: <565825@nixpkgs.nixlore.dev>
+References: <565825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565775#issuecomment-5842527715
-X-GitHub-Login: ice1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565825#issuecomment-5842999743
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the great work!
+@iedame This package is one of the packages that have never built successfully on `x86_64-linux`.
+
+- https://github.com/NixOS/nixpkgs/issues/566956
