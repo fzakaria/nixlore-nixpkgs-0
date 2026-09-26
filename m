@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-09-11 -> 0-unstable-2026-09-25
-Date: Sat, 26 Sep 2026 21:58:52 +0000
-Message-ID: <567128.merged.1790459932@nixpkgs.nixlore.dev>
-In-Reply-To: <567128@nixpkgs.nixlore.dev>
-References: <567128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] recordly: init at 1.4.0
+Date: Sat, 26 Sep 2026 21:59:07 +0000
+Message-ID: <567245.c5850255549@nixpkgs.nixlore.dev>
+In-Reply-To: <567245@nixpkgs.nixlore.dev>
+References: <567245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567245#issuecomment-5850255549
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80477fd2bec4d3efefda215158f9a5f8fae29a92.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- recordly
+
+Built on `x86_64-linux` only, against master `c65a6145`.
