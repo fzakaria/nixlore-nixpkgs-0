@@ -1,15 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] google-fonts: split into individual font packages
-Date: Fri, 25 Sep 2026 07:45:10 +0000
-Message-ID: <511127.c5828819949@nixpkgs.nixlore.dev>
-In-Reply-To: <511127@nixpkgs.nixlore.dev>
-References: <511127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workmux: init at 0.1.184
+Date: Sat, 26 Sep 2026 05:02:56 +0000
+Message-ID: <511317.rc4110256984@nixpkgs.nixlore.dev>
+In-Reply-To: <511317.patch.5f304eaa0ebb@nixpkgs.nixlore.dev>
+References: <511317@nixpkgs.nixlore.dev> <511317.patch.5f304eaa0ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511127#issuecomment-5828819949
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511317#discussion_r4110256984
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze You’ll need to update when #566566 is merged because the update introduces a new font.
+> diff --git a/pkgs/by-name/wo/workmux/package.nix b/pkgs/by-name/wo/workmux/package.nix
+
+this could use `installAgentSkills`
