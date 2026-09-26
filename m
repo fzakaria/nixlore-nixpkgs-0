@@ -1,17 +1,15 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
-Date: Tue, 22 Sep 2026 12:43:27 +0000
-Message-ID: <445146.c5776722634@nixpkgs.nixlore.dev>
-In-Reply-To: <445146@nixpkgs.nixlore.dev>
-References: <445146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] asr-debugger: init at 0.1.1
+Date: Sat, 26 Sep 2026 14:15:45 +0000
+Message-ID: <445149.closed.1790432145@nixpkgs.nixlore.dev>
+In-Reply-To: <445149@nixpkgs.nixlore.dev>
+References: <445149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-5776722634
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445149
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Systemd needs env vars inconsistently on both services and CLI tools, and the reviewer disagreed with global env vars and instead suggested a localectl wrapper, which I never got around to implementing because I disagreed and thought it was a bad idea, and have just been carrying this patch to my local nixpkgs since then
-
-I see, thanks for the answer!
+Closed without merging.
