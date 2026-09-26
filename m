@@ -1,27 +1,22 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] elmPackages.elm-watch: init at 1.2.6
-Date: Sat, 26 Sep 2026 19:46:39 +0000
-Message-ID: <515825.c5849321546@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 19:55:35 +0000
+Message-ID: <515825.r5327205692@nixpkgs.nixlore.dev>
 In-Reply-To: <515825@nixpkgs.nixlore.dev>
 References: <515825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515825#issuecomment-5849321546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515825#pullrequestreview-5327205692
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+PR seems good to me. I would just ask you to split this in two commits as following:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. commit that just adds you as a maintainer with message `maintainers: add Myxogastria0808`
+2. commit that adds elm-watch with message `elmPackages.elm-watch: init at 1.2.6`
 
-Command: `nixpkgs-review pr 515825`
-Commit: `4912fd292f5b14cd7220245405991d5a6edd79c3`
+I know it's a bit pedantic but many commiters don't like if we batch these two together because according to guidelines these should be separate commits following its own commit message rules.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- elmPackages.elm-watch
+Once this is done we can merge this.
