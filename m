@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bloominstrong" <github@mail.bloominstrong.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] openvpn: 2.6.21 -> 2.6.23
-Date: Sat, 26 Sep 2026 08:56:03 +0000
-Message-ID: <567105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvpn: 2.6.21 -> 2.6.23
+Date: Sat, 26 Sep 2026 08:56:04 +0000
+Message-ID: <567105.patch.09941bdb35dc@nixpkgs.nixlore.dev>
+In-Reply-To: <567105@nixpkgs.nixlore.dev>
+References: <567105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567105/commits/09941bdb35dc26f787ea65187acb5fe9a8733011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566840.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3fbe37278b147c6911e1796d51f1b5463ed95e7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567105
-base-commit: 62a20c238c9d18a5dece73500c4d8660649d0981
+ pkgs/tools/networking/openvpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
+index a61d981d53f0..3aca471c2a70 100644
+--- a/pkgs/tools/networking/openvpn/default.nix
++++ b/pkgs/tools/networking/openvpn/default.nix
+@@ -23,11 +23,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openvpn";
+-  version = "2.6.21";
++  version = "2.6.23";
+ 
+   src = fetchurl {
+     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-JMthheVEpHMj1nmLA9OfI2fZbyJ77pzRVD6O1Sgxmxc=";
++    hash = "sha256-QEHHCRYr7BMlq/WqjPJ6JVzEd8Y0sV7jEEEccB/ECpY=";
+   };
+ 
+   nativeBuildInputs = [
