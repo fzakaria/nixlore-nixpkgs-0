@@ -1,57 +1,107 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.llvm.llvm: backport patches to support arm64e.x1 support in base llvm
-Date: Sat, 26 Sep 2026 06:58:22 +0000
-Message-ID: <567075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.llvm.llvm: backport patches to support arm64e_x1
+Date: Sat, 26 Sep 2026 06:58:23 +0000
+Message-ID: <567075.patch.004334035041@nixpkgs.nixlore.dev>
+In-Reply-To: <567075@nixpkgs.nixlore.dev>
+References: <567075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567075/commits/00433403504180db1ad0a5b2ac6011414b741be1
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rocm fork of llvm uses 22.0.0 as a base until 7.2.4. The release after that is release 10 and it jumps to llvm 23.0.0 as a base. ~~Removing the patch allows llvm to build again for hardware other than `arm64e.x1`.~~
-
-~~If support need to be extended to `arm64e.x1` before the update to Rocm 10 a separate patch would need to be created. I don't have access to relevant hardware so I won't be attempting that change.~~
-
-@LunNova provided necessary patch changes to support `arm64e.x1` in `rocmPackages.llvm.llvm`
-
-cc @NixOS/rocm
-cc @vcunat
-Closes: https://github.com/NixOS/nixpkgs/issues/565696
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+PR #564039 introduced support for arm64e_x1 in base llvm. The support
+required changes introduced in 22.1.0 not otherwise present in amd fork
+of llvm based on 22.0.0. Backport additional patches to get allow the
+patch to cleanly apply.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567075
-base-commit: caa0ccbe110ef30193d17b033008c680ba60799b
+ .../development/rocm-modules/llvm/default.nix | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/pkgs/development/rocm-modules/llvm/default.nix b/pkgs/development/rocm-modules/llvm/default.nix
+index 1ff69dea9692..4e6223888708 100644
+--- a/pkgs/development/rocm-modules/llvm/default.nix
++++ b/pkgs/development/rocm-modules/llvm/default.nix
+@@ -314,6 +314,35 @@ overrideLlvmPackagesRocm (s: {
+         hash = "sha256-6Pj3pRESaho60YhXWwaQxEKteSuziZseeT4FbZqZANk=";
+       })
+     ]
++    # https://github.com/NixOS/nixpkgs/pull/564039 introduces minimal-arm64e_x1-support.patch that depends on llvm 22.1.0
++    # Patches to clang, compiler-rt-libc, and these patches bridge the gap between llvm 22.0.0 and ~22.1.8
++    # arm64e_x1: Can be removed when upgrading to rocm 10
++    ++ [
++      (fetchpatch {
++        name = "wasm-add-wasm32-linux-muslwali-target.patch";
++        url = "https://github.com/llvm/llvm-project/commit/7e7c923b5890e62f4b5920c2f8a2e51f586a186c.patch";
++        relative = "llvm";
++        hash = "sha256-KbM7M4osxaaxkn5UN+csNm+aKvaWgJ0KQnKHHpI+Qxo=";
++      })
++      (fetchpatch {
++        name = "adt-allow-arbitrary-number-of-cases-in-stringswitch.patch";
++        url = "https://github.com/llvm/llvm-project/commit/8642762ac356f0b8432b78d7a32c1f5213e494b3.patch";
++        relative = "llvm";
++        hash = "sha256-aQBmMSJ+aunE7HLpfIizBH7Be1kmcN6nxUk2sV9d3Qo=";
++      })
++      (fetchpatch {
++        name = "adt-migrate-stringswitch-cases-to-new-overload.patch";
++        url = "https://github.com/llvm/llvm-project/commit/2ed7baafc3bf5b4321e3f77dfb1ce291e62bcadc.patch";
++        relative = "llvm";
++        hash = "sha256-cV9POhuJFCnjCdPL6Lym2cmKLeW/2k34N2rwauxU7MA=";
++      })
++      (fetchpatch {
++        name = "lfi-introduce-aarch64-lfi-target.patch";
++        url = "https://github.com/llvm/llvm-project/commit/2c05ae4b8f85927d55f862fdf61bea564e2ea944.patch";
++        relative = "llvm";
++        hash = "sha256-yxvmZg3BTlIrNeer90cYnF7yuRyraeVg1nbiaRVr+zc=";
++      })
++    ]
+     ++ old.patches
+     ++ [
+       ./perf-increase-namestring-size.patch
+@@ -408,6 +437,27 @@ overrideLlvmPackagesRocm (s: {
+             hash = "sha256-73IDPGZWKX4vny3x5FJ3/NQw8XRad9UNwfYkvQdMB4s=";
+           })
+         ]
++        # arm64e_x1: Can be removed when upgrading to rocm 10
++        ++ [
++          (fetchpatch {
++            name = "wasm-add-wasm32-linux-muslwali-target.patch";
++            url = "https://github.com/llvm/llvm-project/commit/7e7c923b5890e62f4b5920c2f8a2e51f586a186c.patch";
++            relative = "clang";
++            hash = "sha256-QGqil4rs9wFFa8J25ghWKTE8YG2+AbGG81dt5ReAw9k=";
++          })
++          (fetchpatch {
++            name = "adt-migrate-stringswitch-cases-to-new-overload.patch";
++            url = "https://github.com/llvm/llvm-project/commit/2ed7baafc3bf5b4321e3f77dfb1ce291e62bcadc.patch";
++            relative = "clang";
++            hash = "sha256-w9sS+pwawHqxGkTAWMinzF1r9ZyWMTmI119X/NdQoc8=";
++          })
++          (fetchpatch {
++            name = "lfi-introduce-aarch64-lfi-target.patch";
++            url = "https://github.com/llvm/llvm-project/commit/2c05ae4b8f85927d55f862fdf61bea564e2ea944.patch";
++            relative = "clang";
++            hash = "sha256-CcwqLvhDAJSr3dkRDqJKe3pVD2G+w5JMgtGkUx6pUPc=";
++          })
++        ]
+         ++ old.patches
+         ++ [
+           # Never add FHS include paths
+@@ -509,6 +559,16 @@ overrideLlvmPackagesRocm (s: {
+       isGNU = false;
+     };
+   compiler-rt-libc = s.prev.compiler-rt-libc.overrideAttrs (old: {
++    patches = [
++      # arm64e_x1: Can be removed when upgrading to rocm 10
++      (fetchpatch {
++        name = "lfi-introduce-aarch64-lfi-target.patch";
++        url = "https://github.com/llvm/llvm-project/commit/2c05ae4b8f85927d55f862fdf61bea564e2ea944.patch";
++        relative = "compiler-rt";
++        hash = "sha256-xgvVXG+IGa9qwv60ioER6N5nC7XPRPEDHVUrQ5n9RBI=";
++      })
++    ]
++    ++ old.patches;
+     meta = old.meta // llvmMeta;
+   });
+   compiler-rt = s.final.compiler-rt-libc;
