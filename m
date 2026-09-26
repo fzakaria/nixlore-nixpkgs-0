@@ -1,32 +1,30 @@
-From: "ign1x" <ign1x@ign1x.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deepseek-harness-desktop: satisfy nixpkgs-vet
-Date: Sat, 26 Sep 2026 07:31:55 +0000
-Message-ID: <567080.patch.8594d2e25cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <567080@nixpkgs.nixlore.dev>
-References: <567080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.37.0 -> 1.37.1
+Date: Sat, 26 Sep 2026 07:35:55 +0000
+Message-ID: <567070.c5844306121@nixpkgs.nixlore.dev>
+In-Reply-To: <567070@nixpkgs.nixlore.dev>
+References: <567070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567080/commits/8594d2e25cf5c3807d135d49136a0f1caa0b0ff6
-X-GitHub-Login: Ign1x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567070#issuecomment-5844306121
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (OpenAI GPT-6)
----
- pkgs/by-name/de/deepseek-harness-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@saschagrunert wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/deepseek-harness-desktop/package.nix b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-index d7194001b3f8..a82fcadc5615 100644
---- a/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-+++ b/pkgs/by-name/de/deepseek-harness-desktop/package.nix
-@@ -22,6 +22,8 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deepseek-harness-desktop";
-   version = "0.17.2";
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/download/v${finalAttrs.version}/Deepseek.Harness.Desktop_${finalAttrs.version}_amd64.deb";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
