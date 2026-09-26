@@ -1,15 +1,15 @@
-From: "Ign1x" <Ign1x@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: support Linux at 26.924.22138
-Date: Sat, 26 Sep 2026 09:28:01 +0000
-Message-ID: <567112.closed.1790414881@nixpkgs.nixlore.dev>
-In-Reply-To: <567112@nixpkgs.nixlore.dev>
-References: <567112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: install complete package layout
+Date: Sat, 26 Sep 2026 09:30:00 +0000
+Message-ID: <567108.c5845047967@nixpkgs.nixlore.dev>
+In-Reply-To: <567108@nixpkgs.nixlore.dev>
+References: <567108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567112
-X-GitHub-Login: Ign1x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567108#issuecomment-5845047967
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please keep the PR template.
