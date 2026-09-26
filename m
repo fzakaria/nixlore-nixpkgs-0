@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datalad: 1.3.4 -> 1.4.0
-Date: Thu, 17 Sep 2026 16:11:33 +0000
-Message-ID: <509111.closed.1789661493@nixpkgs.nixlore.dev>
-In-Reply-To: <509111@nixpkgs.nixlore.dev>
-References: <509111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: remove util-linuxMinimal assertion when building for Linux
+Date: Sat, 26 Sep 2026 13:48:41 +0000
+Message-ID: <509478.merged.1790430521@nixpkgs.nixlore.dev>
+In-Reply-To: <509478@nixpkgs.nixlore.dev>
+References: <509478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509111
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 49c71bd4a7d6217ffa006fe340f94481ca862cbb.
