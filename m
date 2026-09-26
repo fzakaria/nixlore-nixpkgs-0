@@ -1,15 +1,16 @@
-From: "ahan98" <ahan98@users.noreply.github.com>
+From: "Myxogastria0808" <Myxogastria0808@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Sat, 26 Sep 2026 16:25:12 +0000
-Message-ID: <515904.c5847873965@nixpkgs.nixlore.dev>
-In-Reply-To: <515904@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elmPackages.elm-watch: init at 1.2.6
+Date: Sat, 26 Sep 2026 19:08:41 +0000
+Message-ID: <515825.c5849034493@nixpkgs.nixlore.dev>
+In-Reply-To: <515825@nixpkgs.nixlore.dev>
+References: <515825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#issuecomment-5847873965
-X-GitHub-Login: ahan98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515825#issuecomment-5849034493
+X-GitHub-Login: Myxogastria0808
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any reason this hasn't been merged yet?
+@turboMaCk 
+Thank you for offering to help! I've rebased this PR onto the latest master and squashed everything into a single commit. The package itself is unchanged. Could you take a look when you have time?
