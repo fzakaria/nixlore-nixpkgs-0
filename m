@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/58] python3Packages.pyrevolve: correct license to MIT
-Date: Sat, 26 Sep 2026 23:29:44 +0000
-Message-ID: <567277.patch.f8323f203184@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/58] libvdpau-va-gl: correct license to MIT
+Date: Sat, 26 Sep 2026 23:29:45 +0000
+Message-ID: <567277.patch.d66a736e2319@nixpkgs.nixlore.dev>
 In-Reply-To: <567277@nixpkgs.nixlore.dev>
 References: <567277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/f8323f203184c1ce5280464a3f8119f177a046e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567277/commits/d66a736e23194c5422f0aad7510aeb56e710f6c6
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrevolve/default.nix | 2 +-
+ pkgs/by-name/li/libvdpau-va-gl/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
-index 568a2a6089d1..f53bbe452c48 100644
---- a/pkgs/development/python-modules/pyrevolve/default.nix
-+++ b/pkgs/development/python-modules/pyrevolve/default.nix
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/devitocodes/pyrevolve";
-     changelog = "https://github.com/devitocodes/pyrevolve/releases/tag/${src.tag}";
-     description = "Python library to manage checkpointing for adjoints";
--    license = lib.licenses.epl10;
+diff --git a/pkgs/by-name/li/libvdpau-va-gl/package.nix b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+index 3cf6844260b3..e002b24f5126 100644
+--- a/pkgs/by-name/li/libvdpau-va-gl/package.nix
++++ b/pkgs/by-name/li/libvdpau-va-gl/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+   meta = {
+     homepage = "https://github.com/i-rinat/libvdpau-va-gl";
+     description = "VDPAU driver with OpenGL/VAAPI backend";
+-    license = lib.licenses.lgpl3;
 +    license = lib.licenses.mit;
-     maintainers = [ ];
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.johnrtitor ];
    };
- }
