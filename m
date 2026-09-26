@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-town: 24.0.0 -> 24.1.0
-Date: Sat, 26 Sep 2026 14:13:49 +0000
-Message-ID: <567176.patch.cc074fd4463c@nixpkgs.nixlore.dev>
-In-Reply-To: <567176@nixpkgs.nixlore.dev>
-References: <567176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.6.3 -> 3.7.0
+Date: Sat, 26 Sep 2026 14:17:38 +0000
+Message-ID: <567152.merged.1790432258@nixpkgs.nixlore.dev>
+In-Reply-To: <567152@nixpkgs.nixlore.dev>
+References: <567152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567176/commits/cc074fd4463c4787a467edaae80cd0e9a5962f97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567152
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-town/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
-index 12369e8fffbf..ecbc1ab490f8 100644
---- a/pkgs/by-name/gi/git-town/package.nix
-+++ b/pkgs/by-name/gi/git-town/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-town";
--  version = "24.0.0";
-+  version = "24.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Es2FextJFPV3SVIIuZOv7EjUHwFar3C5wBMlWlhMu1M=";
-+    hash = "sha256-GY/aec9agBahpTUtss+1/PCab4CJSFGd9hG3dSZLWXw=";
-   };
- 
-   vendorHash = null;
+Merged into master as 37834d7f0acb7104c3a84f39680e879a287db95f.
