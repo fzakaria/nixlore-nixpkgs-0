@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-admin-datta: drop
-Date: Sat, 26 Sep 2026 00:55:48 +0000
-Message-ID: <566460.merged.1790384148@nixpkgs.nixlore.dev>
-In-Reply-To: <566460@nixpkgs.nixlore.dev>
-References: <566460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linuxPackages.nvidiaPackages: fetch open kernel module sources from NVIDIA, move nvidia-modprobe into nvidiaPackages
+Date: Sat, 26 Sep 2026 02:06:13 +0000
+Message-ID: <566223.c5842234720@nixpkgs.nixlore.dev>
+In-Reply-To: <566223@nixpkgs.nixlore.dev>
+References: <566223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566460
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-5842234720
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 000835d8be3a09bd3b2c2269007270ae509b5e45.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7638
