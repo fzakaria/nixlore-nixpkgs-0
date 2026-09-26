@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bacon: 3.25.0 -> 3.26.0
-Date: Sat, 26 Sep 2026 15:30:19 +0000
-Message-ID: <567166.c5847487286@nixpkgs.nixlore.dev>
+Date: Sat, 26 Sep 2026 15:33:18 +0000
+Message-ID: <567166.r5326400075@nixpkgs.nixlore.dev>
 In-Reply-To: <567166@nixpkgs.nixlore.dev>
 References: <567166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567166#issuecomment-5847487286
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567166#pullrequestreview-5326400075
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567166`
-Commit: `e726f8c33395c32fc77404cc09a16fa235757c5a`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- bacon
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- bacon
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- bacon
+@GaetanLepage Could you please report these test failures upstream? If this is really something that is currently expected to fail on Darwin, they should be either put behind a conditional compilation flag or fixed otherwise. This would also allow us to link to that issue in the comments, so it is easy to follow up on this later.
