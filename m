@@ -1,73 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: disable tests for optional dependencies
-Date: Fri, 25 Sep 2026 11:24:27 +0000
-Message-ID: <544215.r5317059807@nixpkgs.nixlore.dev>
-In-Reply-To: <544215@nixpkgs.nixlore.dev>
-References: <544215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scholarsome: init at 1.2.0-unstable-2024-07-24, nixos/scholarsome: init
+Date: Sat, 26 Sep 2026 15:27:17 +0000
+Message-ID: <544112.r5326385830@nixpkgs.nixlore.dev>
+In-Reply-To: <544112@nixpkgs.nixlore.dev>
+References: <544112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544215#pullrequestreview-5317059807
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544112#pullrequestreview-5326385830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Reproduced the error, diff between the package from this PR and master:
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-```
-nix-diff /nix/store/99ck0s5ypyd94lpja7x00graabcwmn87-python3.14-detect-secrets-1.5.0.drv /nix/store/2zhpm17y945hqjm1y75q0agmz3hdirl1-python3.14-detect-secrets-1.5.0.drv
---- /nix/store/99ck0s5ypyd94lpja7x00graabcwmn87-python3.14-detect-secrets-1.5.0.drv
-+++ /nix/store/2zhpm17y945hqjm1y75q0agmz3hdirl1-python3.14-detect-secrets-1.5.0.drv
-Environment:
-  disabledTestPaths:
-    +
-```
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-So this PR just set `disabledTestPaths` to an empty list
-
----
-
-Tested builds using
-
-```nix
-let
-  pkgsLinux = import ./. { system = "x86_64-linux"; };
-  pkgsAarch = import ./. { system = "aarch64-linux"; };
-  pkgsDarwin = import ./. { system = "aarch64-darwin"; };
-
-  mkPkg = pkgs: [
-    {
-      name = pkgs.hostPlatform.system + "_false_false";
-      path = (
-        pkgs.python3Packages.detect-secrets.override {
-          withGibberish = false;
-          withWordList = false;
-        }
-      );
-    }
-    {
-      name = pkgs.hostPlatform.system + "_true_false";
-      path = (
-        pkgs.python3Packages.detect-secrets.override {
-          withGibberish = true;
-          withWordList = false;
-        }
-      );
-    }
-    {
-      name = pkgs.hostPlatform.system + "_false_true";
-      path = (
-        pkgs.python3Packages.detect-secrets.override {
-          withGibberish = false;
-          withWordList = true;
-        }
-      );
-    }
-  ];
-in
-pkgsLinux.linkFarm "eofkofe" (mkPkg pkgsLinux ++ mkPkg pkgsAarch ++ mkPkg pkgsDarwin)
-```
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
