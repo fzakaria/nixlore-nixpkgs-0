@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] home-assistant.python3Packages.pytest-homeassistant-custom-component: 0.13.366 -> 0.13.367
-Date: Sun, 27 Sep 2026 16:36:20 +0000
-Message-ID: <567554.patch.1ec6be517aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] home-assistant-custom-components.cover_time_based: 4.11.0 -> 4.13.0
+Date: Sun, 27 Sep 2026 16:36:21 +0000
+Message-ID: <567554.patch.36ed951d7fae@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/1ec6be517aaa23029f521eeffcb3574ad7b4b3ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/36ed951d7fae7d8bfe8ef77f85cf80901f574635
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.367/CHANGELOG.md
+https://github.com/Sese-Schneider/ha-cover-time-based/blob/v4.13.0/CHANGELOG.md
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../custom-components/cover_time_based/package.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index e0b844a9c776..8ec6a656be3f 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix b/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
+index 585c25686555..366b92014de8 100644
+--- a/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
+@@ -9,13 +9,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "Sese-Schneider";
+   domain = "cover_time_based";
+-  version = "4.11.0";
++  version = "4.13.0";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.366";
-+  version = "0.13.367";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     tag = version;
--    hash = "sha256-XNzVIBamQGDUhABw+ml5ZT0jDP8yPSu/OLgKODZsVAc=";
-+    hash = "sha256-XVpmQaDhN/CnazYMn23VDLwFnL1E5R8jv57wqADjp2w=";
+   src = fetchFromGitHub {
+     inherit (finalAttrs) owner;
+     repo = "ha-cover-time-based";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-x6+xQCR3UmoIDp9JCnl86g8HTJMlo9Jz+eXXpu/oMGU=";
++    hash = "sha256-J5yTdjJTIOzq5miC5GpLshMAkklEYnajEyPN4AyyHIU=";
    };
  
-   patches = [
+   nativeCheckInputs = [
