@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opentelemetry-instrumentation-urllib3: add mocket
-Date: Sun, 27 Sep 2026 21:29:59 +0000
-Message-ID: <567662.patch.96b0ae40db51@nixpkgs.nixlore.dev>
-In-Reply-To: <567662@nixpkgs.nixlore.dev>
-References: <567662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mlxtend: 0.24.0 -> 0.25.0
+Date: Sun, 27 Sep 2026 21:34:52 +0000
+Message-ID: <567618.c5860029839@nixpkgs.nixlore.dev>
+In-Reply-To: <567618@nixpkgs.nixlore.dev>
+References: <567618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567662/commits/96b0ae40db51f27810ae1b09132f69bb6fe9455c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567618#issuecomment-5860029839
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../opentelemetry-instrumentation-urllib3/default.nix           | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-index ee2b18f00773..9bccc9526e6f 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-urllib3/default.nix
-@@ -16,6 +16,7 @@
- 
-   # tests
-   httpretty,
-+  mocket,
-   opentelemetry-test-utils,
-   pytestCheckHook,
-   respx,
-@@ -48,6 +49,7 @@ buildPythonPackage {
- 
-   nativeCheckInputs = [
-     httpretty
-+    mocket
-     opentelemetry-test-utils
-     pytestCheckHook
-     respx
+fixes https://github.com/NixOS/nixpkgs/issues/567630
