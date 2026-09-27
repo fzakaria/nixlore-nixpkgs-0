@@ -1,31 +1,54 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-desktop: ignore pre-releases
-Date: Sun, 27 Sep 2026 18:00:52 +0000
-Message-ID: <567577.patch.aaa8dc2b4b93@nixpkgs.nixlore.dev>
-In-Reply-To: <567577@nixpkgs.nixlore.dev>
-References: <567577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cgtcalc: 0-unstable-2025-10-11 -> 0.2.0-unstable-2026-08-07
+Date: Sun, 27 Sep 2026 18:04:13 +0000
+Message-ID: <567578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567577/commits/aaa8dc2b4b9324fbf1578461cc544febd47ab07f
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567578
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+with swift 6 merged we can finally update this
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 052d934c2a54..11432d1c8e9a 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "1.29.3";
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
--    (nix-update-script { })
-+    (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
-     (lib.getExe (writeShellApplication {
-       name = "podman-desktop-dependencies-updater";
-       runtimeInputs = [
+https://github.com/NixOS/nixpkgs/pull/557896
+
+use the new swiftpm machinery:
+https://github.com/NixOS/nixpkgs/blob/staging-next/doc/languages-frameworks/swift.section.md#packaging-with-swiftpm-ssec-swift-packaging-with-swiftpm
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567578
+base-commit: 99ce514ef8b49ab870f1ef5fb10e4467f3960be1
