@@ -1,25 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender-oneapi: init
-Date: Sun, 27 Sep 2026 13:55:38 +0000
-Message-ID: <541907.rc4115600163@nixpkgs.nixlore.dev>
-In-Reply-To: <541907.patch.5a4b81602a89@nixpkgs.nixlore.dev>
-References: <541907@nixpkgs.nixlore.dev> <541907.patch.5a4b81602a89@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
+Date: Sun, 27 Sep 2026 15:02:33 +0000
+Message-ID: <541616.rc4115817544@nixpkgs.nixlore.dev>
+In-Reply-To: <541616.patch.961b5dea8c27@nixpkgs.nixlore.dev>
+References: <541616@nixpkgs.nixlore.dev> <541616.patch.961b5dea8c27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#discussion_r4115600163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#discussion_r4115817544
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-> @@ -158,6 +167,10 @@ stdenv'.mkDerivation (finalAttrs: {
->    + (lib.optionalString rocmSupport ''
->      substituteInPlace extern/hipew/src/hipew.c --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
->      substituteInPlace extern/hipew/src/hipew.c --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
+> diff --git a/pkgs/by-name/ll/llvm-mos/package.nix b/pkgs/by-name/ll/llvm-mos/package.nix
 
-```suggestion
-    substituteInPlace extern/hipew/src/hipew.c \
-      --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"' \
-      --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
-```
+The review commits should be squashed into the init commit
