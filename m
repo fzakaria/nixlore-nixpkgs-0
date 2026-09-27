@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.9.3 -> 1.10.2
-Date: Sun, 27 Sep 2026 19:15:02 +0000
-Message-ID: <567497.c5858937589@nixpkgs.nixlore.dev>
-In-Reply-To: <567497@nixpkgs.nixlore.dev>
-References: <567497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: 3.7.3 -> 3.8.1
+Date: Sun, 27 Sep 2026 19:18:23 +0000
+Message-ID: <567180.c5858980459@nixpkgs.nixlore.dev>
+In-Reply-To: <567180@nixpkgs.nixlore.dev>
+References: <567180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567497#issuecomment-5858937589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567180#issuecomment-5858980459
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567602
+Not backporting might be a good idea for now, https://github.com/umap-project/umap/issues/3434
