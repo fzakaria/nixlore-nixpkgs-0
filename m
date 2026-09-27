@@ -1,17 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xonotic: add Darwin app bundle support
-Date: Sun, 27 Sep 2026 01:53:36 +0000
-Message-ID: <521771.c5851771595@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 07:08:53 +0000
+Message-ID: <521771.c5853655090@nixpkgs.nixlore.dev>
 In-Reply-To: <521771@nixpkgs.nixlore.dev>
 References: <521771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521771#issuecomment-5851771595
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521771#issuecomment-5853655090
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this is better! I'm a bit unfamiliar with package variations, but I think this is at least as good as it used to be?
-
-And I tried to build the assets from source(just for fun) but WOW is that absurdly complex, do not recommend, the fetchzip remains :)
+A couple of quick requests: could you please move xonotic to by-name using git mv in a separate commit before the refactor? This hopefully keeps the Git history intact as a rename instead of a deletion for the `default.nix`. We'll also need to set `__structuredAttrs = true;`
