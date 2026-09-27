@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 156.0-1 -> 156.0.1-1
-Date: Sun, 27 Sep 2026 10:03:04 +0000
-Message-ID: <565910.c5854882857@nixpkgs.nixlore.dev>
-In-Reply-To: <565910@nixpkgs.nixlore.dev>
-References: <565910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
+Date: Sun, 27 Sep 2026 10:48:36 +0000
+Message-ID: <565961.c5855174713@nixpkgs.nixlore.dev>
+In-Reply-To: <565961@nixpkgs.nixlore.dev>
+References: <565961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565910#issuecomment-5854882857
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961#issuecomment-5855174713
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567416
+updated PR to 2025.9.15
