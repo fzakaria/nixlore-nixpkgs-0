@@ -1,49 +1,59 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pkgconf-lite: use in darwin stdenv
-Date: Sun, 27 Sep 2026 00:28:51 +0000
-Message-ID: <567296.patch.d039575148f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libpkgconf: build with meson
+Date: Sun, 27 Sep 2026 00:28:52 +0000
+Message-ID: <567296.patch.0ba7cee0799f@nixpkgs.nixlore.dev>
 In-Reply-To: <567296@nixpkgs.nixlore.dev>
 References: <567296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567296/commits/d039575148f0564754b6666e7d2c376737cffac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567296/commits/0ba7cee0799f12f518386aa82369257fc9569daa
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgconf 3.0 deprecates the autotools-based build system in favor of
-meson. this is all well and good, except for the fact that pkgconf is
-used at a very low part of the darwin stdenv. they provide two paths out
-of this: using muon as an alternative to meson, and using pkgconf-lite,
-which provides reduced functionality but is built using only standard
-make.
+the autotools-based build system is deprecated as of the 3.0 release,
+and is slated for removal in the 3.1 release.
 
-in the interest of reducing the number of packages utilized within
-stdenv, and given that we do not require functionality beyond that of
-standard pkg-config in the darwin stdenv, we opt for the latter
-approach. accordingly, this uses pkgconf-lite in place of libpkgconf
-within the darwin stdenv. this breaks the cycle when using meson to
-build pkgconf.
+https://github.com/pkgconf/pkgconf/blob/fcab40f51baaf84463e7b15ac51770b82e604907/NEWS#L7-L12
 ---
- pkgs/stdenv/darwin/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/by-name/li/libpkgconf/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 83bf9cf58815..3c9305f0fc9f 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -574,12 +574,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         # Trying to add libresolv as a dependency causes an infinite recursion. Use pkgconf instead.
-         pkg-config =
-           (super.pkg-config.override {
--            pkg-config = self.libpkgconf.override {
--              removeReferencesTo = self.removeReferencesTo.override {
--                # Avoid an infinite recursion by using the previous stage‘s sigtool.
--                signingUtils = prevStage.darwin.signingUtils.override { inherit (prevStage.darwin) sigtool; };
--              };
--            };
-+            pkg-config = self.pkgconf-lite;
-             baseBinName = "pkgconf";
-           }).overrideAttrs
-             # Passthru the wrapped pkgconf’s stdenv to make the bootstrap assertions happy.
+diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
+index 9cd2b0d80369..8765b41a3875 100644
+--- a/pkgs/by-name/li/libpkgconf/package.nix
++++ b/pkgs/by-name/li/libpkgconf/package.nix
+@@ -2,12 +2,10 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  autoconf,
+-  automake,
+-  libtool,
++  meson,
++  ninja,
+   removeReferencesTo,
+   gitUpdater,
+-  autoreconfHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,15 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
+-    automake
+-    autoconf
+-    libtool
++    meson
++    ninja
+     removeReferencesTo
+-    autoreconfHook
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+   # Debian has outputs like these too
+   # (https://packages.debian.org/source/bullseye/pkgconf), so it is safe to
+   # remove those references
