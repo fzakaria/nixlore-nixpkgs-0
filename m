@@ -1,53 +1,26 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.vfblib: 0.11.7 -> 0.12.2
-Date: Sun, 27 Sep 2026 09:25:53 +0000
-Message-ID: <567395.patch.93a1968667e6@nixpkgs.nixlore.dev>
-In-Reply-To: <567395@nixpkgs.nixlore.dev>
-References: <567395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/styleguide: separate quoted examples to render as multiple lines
+Date: Sun, 27 Sep 2026 09:26:06 +0000
+Message-ID: <567393.r5329727728@nixpkgs.nixlore.dev>
+In-Reply-To: <567393@nixpkgs.nixlore.dev>
+References: <567393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567395/commits/93a1968667e677b2b159afd84c109724e8614178
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567393#pullrequestreview-5329727728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vfblib/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/development/python-modules/vfblib/default.nix b/pkgs/development/python-modules/vfblib/default.nix
-index c2ec176fcfc6..046ee25a96a0 100644
---- a/pkgs/development/python-modules/vfblib/default.nix
-+++ b/pkgs/development/python-modules/vfblib/default.nix
-@@ -15,19 +15,19 @@
- 
- buildPythonPackage rec {
-   pname = "vfblib";
--  version = "0.11.7";
-+  version = "0.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "LucasFonts";
-     repo = "vfbLib";
-     tag = "v${version}";
--    hash = "sha256-q+k0C6bc81otH3PipbY3a54uZND9wuL5YBxbir3QszQ=";
-+    hash = "sha256-QjGER9jlNc6sbbWGDrJ5Xa2qZLQgV9Pa3ENnOd4snuc=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.12.1,<0.13" "uv_build"
-+      --replace-fail "uv_build>=0.12.23,<0.13" "uv_build"
-   '';
- 
-   build-system = [
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "ufonormalizer"
-+    "fonttools"
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
