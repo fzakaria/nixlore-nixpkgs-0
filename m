@@ -1,70 +1,83 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/29] home-assistant-custom-components.meshcore: 2.8.0 -> 2.10.0
-Date: Sun, 27 Sep 2026 16:36:39 +0000
-Message-ID: <567554.patch.8da337995994@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/29] python3Packages.resize-image: init at 0.4.0
+Date: Sun, 27 Sep 2026 16:36:40 +0000
+Message-ID: <567554.patch.63b99ccb68de@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/8da33799599475e6a128bf57526cd73c5885ecb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/63b99ccb68dea3dfab982dc2d8d10cdb43b49d94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.9.0
-https://github.com/meshcore-dev/meshcore-ha/releases/tag/v2.10.0
+New dependency for odl-renderer, for opendisplay stack in home-assistant.
 ---
- .../custom-components/meshcore/package.nix     | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../python-modules/resize-image/default.nix   | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/resize-image/default.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-index 72074dbc23a0..8088a811b432 100644
---- a/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/meshcore/package.nix
-@@ -8,19 +8,20 @@
-   paho-mqtt,
-   pynacl,
-   pytest-asyncio,
-+  pytest-homeassistant-custom-component,
-   pytestCheckHook,
- }:
- 
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "meshcore-dev";
-   domain = "meshcore";
--  version = "2.8.0";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "meshcore-dev";
-     repo = "meshcore-ha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K1DYBcuAilcKBzQVSUQvoA9OoxUbtfISYNY8IwgUdZk=";
-+    hash = "sha256-I4AUa66/XmXSb40suDGab6om2m/qJiUysXQdniT42bw=";
-   };
- 
-   dependencies = [
-@@ -37,9 +38,22 @@ buildHomeAssistantComponent (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-homeassistant-custom-component
-     pytestCheckHook
-   ];
- 
-+  disabledTestPaths = [
-+    # https://github.com/meshcore-dev/meshcore-ha/issues/363
-+    "tests_integration/test_dedup_eviction.py"
-+    "tests_integration/test_execute_command_authorization.py"
-+    "tests_integration/test_repeater_firmware_button.py"
-+    "tests_integration/test_multihub_messaging.py"
-+    "tests_integration/test_create_contact_sensor.py"
-+    "tests_integration/test_config_flow.py"
-+    "tests/test_cli_command.py::test_command_ui_records_when_flag_set"
-+    "tests/test_cli_command.py::test_command_ui_noop_on_empty_input"
+diff --git a/pkgs/development/python-modules/resize-image/default.nix b/pkgs/development/python-modules/resize-image/default.nix
+new file mode 100644
+index 000000000000..eeaac9ca7021
+--- /dev/null
++++ b/pkgs/development/python-modules/resize-image/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  pillow,
++  python-resize-image,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "resize-image";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-nlJvyKSUKUNLcleBfrNH3wKh0Q97+d8laIa5POm7IeM=";
++  };
++
++  build-system = [
++    setuptools
 +  ];
 +
-   meta = {
-     changelog = "https://github.com/meshcore-dev/meshcore-ha/releases/tag/${finalAttrs.src.tag}";
-     description = "Home Assistant integration for MeshCore";
++  dependencies = [
++    pillow
++    python-resize-image
++  ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [
++    "resize"
++  ];
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Commandline utility to resize an image";
++    homepage = "https://github.com/jaymu53/resize-image";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f24c5c53788b..6c3a3b02d68a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18098,6 +18098,8 @@ self: super: with self; {
+ 
+   resend = callPackage ../development/python-modules/resend { };
+ 
++  resize-image = callPackage ../development/python-modules/resize-image { };
++
+   resize-right = callPackage ../development/python-modules/resize-right { };
+ 
+   resolvelib = callPackage ../development/python-modules/resolvelib { };
