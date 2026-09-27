@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonshine: 0.16.0 -> 0.16.1
-Date: Sun, 27 Sep 2026 12:28:22 +0000
-Message-ID: <563172.merged.1790512102@nixpkgs.nixlore.dev>
-In-Reply-To: <563172@nixpkgs.nixlore.dev>
-References: <563172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuvio: init at 0.1.25-alpha
+Date: Sun, 27 Sep 2026 14:27:27 +0000
+Message-ID: <563138.rc4115700498@nixpkgs.nixlore.dev>
+In-Reply-To: <563138.patch.6c250f6d7f39@nixpkgs.nixlore.dev>
+References: <563138@nixpkgs.nixlore.dev> <563138.patch.6c250f6d7f39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#discussion_r4115700498
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c00ff2cb2d8c42da34cdcbdb4fd33ec7e4aa437.
+> diff --git a/pkgs/by-name/nu/nuvio/package.nix b/pkgs/by-name/nu/nuvio/package.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +  temurin-bin-17,
+> +  webkitgtk_4_1,
+> +  wrapGAppsHook3,
+> +  writeShellScript,
+> +  writeText,
+> +}:
+> +let
+> +  # Listed once, used three times: buildInputs, LD_LIBRARY_PATH, GST plugin path.
+
+```suggestion
+```
