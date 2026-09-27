@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davs2: add cpe information
-Date: Sun, 27 Sep 2026 10:06:38 +0000
-Message-ID: <567370.merged.1790503598@nixpkgs.nixlore.dev>
-In-Reply-To: <567370@nixpkgs.nixlore.dev>
-References: <567370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.24.1 -> 7.25.0
+Date: Sun, 27 Sep 2026 10:09:11 +0000
+Message-ID: <567345.c5854919881@nixpkgs.nixlore.dev>
+In-Reply-To: <567345@nixpkgs.nixlore.dev>
+References: <567345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567370
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567345#issuecomment-5854919881
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b87c053411d26fbd807187d2a9487662edcbcd5.
+@NixOS/nixpkgs-merge-bot merge
