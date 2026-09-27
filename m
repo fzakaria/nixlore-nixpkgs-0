@@ -1,53 +1,26 @@
-From: "Kenji Berthold" <aks.kenji@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/cosmic: remove filler words
-Date: Sun, 27 Sep 2026 09:18:01 +0000
-Message-ID: <567388.patch.127988eea9f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/cosmic: remove filler words
+Date: Sun, 27 Sep 2026 09:18:45 +0000
+Message-ID: <567388.r5329703820@nixpkgs.nixlore.dev>
 In-Reply-To: <567388@nixpkgs.nixlore.dev>
 References: <567388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567388/commits/127988eea9f4a8b188fea177266bc645ac295c17
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567388#pullrequestreview-5329703820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Align with the documentation styleguide and remove filler words.
----
- doc/languages-frameworks/cosmic.section.md | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/doc/languages-frameworks/cosmic.section.md b/doc/languages-frameworks/cosmic.section.md
-index 9e07985b1295..3538275a7f77 100644
---- a/doc/languages-frameworks/cosmic.section.md
-+++ b/doc/languages-frameworks/cosmic.section.md
-@@ -5,7 +5,7 @@
- COSMIC (Computer Operating System Main Interface Components) is a desktop environment developed by
- System76, primarily for the Pop!_OS Linux distribution. Applications in the COSMIC ecosystem are
- written in Rust and use libcosmic, which builds on the Iced GUI framework. This section explains
--how to properly package and integrate COSMIC applications within Nix.
-+how to package and integrate COSMIC applications within Nix.
- 
- ### libcosmicAppHook {#ssec-cosmic-libcosmic-app-hook}
- 
-@@ -17,7 +17,7 @@ and wrapping applications based on libcosmic. It handles many common requirement
- - Managing Vergen environment variables for build-time information
- - Setting up Rust linker flags for specific libraries
- 
--To use the hook, simply add it to your package's `nativeBuildInputs`:
-+Add the hook to your package's `nativeBuildInputs`:
- 
- ```nix
- {
-@@ -61,8 +61,9 @@ rustPlatform.buildRustPackage {
- }
- ```
- 
--Note that `cosmic-settings` is a separate application and not a part of the libcosmic settings
--system itself. It's included by default in `libcosmicAppHook` only to provide these fallback theme
-+> [!Note]
-+> `cosmic-settings` is a separate application and not a part of the libcosmic settings
-+> system itself. It's included by default in `libcosmicAppHook` only to provide these fallback theme
- settings.
- 
- ### Icons {#ssec-cosmic-icons}
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
