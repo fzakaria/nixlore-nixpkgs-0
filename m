@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cheat: 4.5.0 -> 5.1.0
-Date: Sun, 27 Sep 2026 03:48:10 +0000
-Message-ID: <521325.merged.1790480890@nixpkgs.nixlore.dev>
-In-Reply-To: <521325@nixpkgs.nixlore.dev>
-References: <521325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
+Date: Sun, 27 Sep 2026 12:20:31 +0000
+Message-ID: <521260.c5855766858@nixpkgs.nixlore.dev>
+In-Reply-To: <521260@nixpkgs.nixlore.dev>
+References: <521260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521325
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-5855766858
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d5d270900d3fc75655ea2d9d248b234f6631439.
+> when is this being merged? 👀
+
+Last time I looked, we still had the blockers in https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-5552353283 - and I don't think anybody had the time to look into them, yet.
