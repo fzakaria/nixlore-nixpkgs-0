@@ -1,39 +1,34 @@
-From: "George Shammas" <george@shamm.as>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] ocamlPackages.sail: keep a single output
-Date: Sun, 27 Sep 2026 09:38:19 +0000
-Message-ID: <567406.patch.8d741da18fb9@nixpkgs.nixlore.dev>
-In-Reply-To: <567406@nixpkgs.nixlore.dev>
-References: <567406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Zabbix70: 7.0.30 -> 7.0.31
+Date: Sun, 27 Sep 2026 09:38:20 +0000
+Message-ID: <567398.c5854715203@nixpkgs.nixlore.dev>
+In-Reply-To: <567398@nixpkgs.nixlore.dev>
+References: <567398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567406/commits/8d741da18fb92eaa56b09551bcb72bb94e86a139
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567398#issuecomment-5854715203
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sail loads its dune-site plugins, and the libraries they link against,
-through findlib at runtime, so the library can't be split into a
-separate dev output without creating a reference cycle.
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: AI-George AI-Shammas <ai-georgyo@shamm.as>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567398`
+Commit: `6e8a16a15008a478e47913980cb3bf8239690df2`
+
 ---
- pkgs/development/ocaml-modules/sail/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/ocaml-modules/sail/default.nix b/pkgs/development/ocaml-modules/sail/default.nix
-index 5a11bdfa8bb2..72c76e3e7ca7 100644
---- a/pkgs/development/ocaml-modules/sail/default.nix
-+++ b/pkgs/development/ocaml-modules/sail/default.nix
-@@ -74,6 +74,10 @@ buildDunePackage {
-     dune runtest ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-     runHook postCheck
-   '';
-+  # sail loads its dune-site plugins, and the libraries they link against,
-+  # through findlib at runtime, so the library can't be split into a
-+  # separate "dev" output.
-+  outputs = [ "out" ];
-   installPhase = ''
-     runHook preInstall
-     dune install --prefix $out --libdir $OCAMLFIND_DESTDIR
+  ✅ 8 packages built:
+
+- zabbix70.agent
+- zabbix70.agent2
+- zabbix70.proxy-pgsql
+- zabbix70.proxy-mysql
+- zabbix70.proxy-sqlite
+- zabbix70.server (zabbix70.server-pgsql)
+- zabbix70.web
+- zabbix70.server-mysql
