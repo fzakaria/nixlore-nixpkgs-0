@@ -1,27 +1,18 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rush-lyrics: 6.7.1 -> 7.1.0, support aarch64-linux
-Date: Sun, 27 Sep 2026 17:41:06 +0000
-Message-ID: <567570.c5858201699@nixpkgs.nixlore.dev>
-In-Reply-To: <567570@nixpkgs.nixlore.dev>
-References: <567570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.52.6 -> 2.54.0
+Date: Sun, 27 Sep 2026 17:43:04 +0000
+Message-ID: <567572.r5331393959@nixpkgs.nixlore.dev>
+In-Reply-To: <567572@nixpkgs.nixlore.dev>
+References: <567572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567570#issuecomment-5858201699
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567572#pullrequestreview-5331393959
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567570`
-Commit: `9baa2f2292879f4ceef3fffd07d5f9e14f8082cf`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rush-lyrics
+The PR's base branch is set to `master`, and this PR causes 549 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
