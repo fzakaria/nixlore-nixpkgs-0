@@ -1,68 +1,37 @@
 From: "Yiheng He" <yiheng.he@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/isolate: add a readonly finalPackage option for config wrapper
-Date: Sun, 27 Sep 2026 00:09:20 +0000
-Message-ID: <567288.patch.462e436821f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/isolate: wrap package using binary wrapper
+Date: Sun, 27 Sep 2026 00:09:21 +0000
+Message-ID: <567288.patch.7ce4ac0ce510@nixpkgs.nixlore.dev>
 In-Reply-To: <567288@nixpkgs.nixlore.dev>
 References: <567288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567288/commits/462e436821f55f03547567ea3475c5dadea90616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567288/commits/7ce4ac0ce510192848e13583f909e693eaea5499
 X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it easy to create security wrappers around isolate if someone doesn't want to run everything with sudo
+Shell wrappers drop the effective UID when invoked through a setuid
+security wrapper, causing isolate to fail with "Must be started as
+root".
+
+Use makeBinaryWrapper so the effective UID is preserved while still
+setting ISOLATE_CONFIG_FILE.
 ---
- nixos/modules/security/isolate.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ nixos/modules/security/isolate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/security/isolate.nix b/nixos/modules/security/isolate.nix
-index 38582281b588..5060d43b9d61 100644
+index 5060d43b9d61..365b177bc7ab 100644
 --- a/nixos/modules/security/isolate.nix
 +++ b/nixos/modules/security/isolate.nix
-@@ -40,6 +40,8 @@ let
-       wrapProgram $out/bin/isolate-cg-keeper \
-         --set ISOLATE_CONFIG_FILE ${configFile}
-     '';
-+
-+    meta = cfg.package.meta;
-   };
- in
- {
-@@ -50,6 +52,14 @@ in
+@@ -31,7 +31,7 @@ let
  
-     package = mkPackageOption pkgs "isolate" { };
+     paths = [ cfg.package ];
  
-+    finalPackage = mkOption {
-+      type = types.package;
-+      readOnly = true;
-+      description = ''
-+        The final isolate package with the generated configuration applied.
-+      '';
-+    };
-+
-     boxRoot = mkOption {
-       type = types.path;
-       default = "/var/lib/isolate/boxes";
-@@ -121,8 +131,10 @@ in
-   };
+-    nativeBuildInputs = [ pkgs.makeWrapper ];
++    nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
  
-   config = mkIf cfg.enable {
-+    security.isolate.finalPackage = isolate;
-+
-     environment.systemPackages = [
--      isolate
-+      cfg.finalPackage
-     ];
- 
-     systemd.services.isolate = {
-@@ -131,7 +143,7 @@ in
-       documentation = [ "man:isolate(1)" ];
-       serviceConfig = {
-         Type = "notify";
--        ExecStart = "${isolate}/bin/isolate-cg-keeper";
-+        ExecStart = lib.getExe' cfg.finalPackage "isolate-cg-keeper";
-         Slice = "isolate.slice";
-         Delegate = true;
-       };
+     postBuild = ''
+       wrapProgram $out/bin/isolate \
