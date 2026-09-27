@@ -1,133 +1,47 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/i2pd: make config check optional
-Date: Sun, 27 Sep 2026 21:40:34 +0000
-Message-ID: <567663.patch.506cd1689e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <567663@nixpkgs.nixlore.dev>
-References: <567663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxModules.brotli: 1.0.0rc-unstable-2022-04-29 -> 1.0.0rc-unstable-2023-10-09, build dynamic
+Date: Sun, 27 Sep 2026 21:41:10 +0000
+Message-ID: <567664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567663/commits/506cd1689e8b5b02d3ba039ef2446d56e3b913a6
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567664
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration check starts i2pd and can error on valid configurations whose
-listen addresses are absent from the builder.
+## Things done
 
-This adds services.i2pd.checkConfig, defaulting to true, to avoid building
-local-only address substitutions in the config check.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Also adding myself as a maintainer.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/i2pd.nix | 83 +++++++++++++---------
- 1 file changed, 48 insertions(+), 35 deletions(-)
-
-diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index 74d2c178d154..d204022c1f79 100644
---- a/nixos/modules/services/networking/i2pd.nix
-+++ b/nixos/modules/services/networking/i2pd.nix
-@@ -151,6 +151,16 @@ in
-     {
-       enable = lib.mkEnableOption "`i2pd` (I2P network router)";
-       package = lib.mkPackageOption pkgs "i2pd" { };
-+      checkConfig = lib.mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to check the configuration at build time by starting i2pd.
-+
-+          i2pd has no parse-only mode, so this check can fail when configured
-+          listen addresses are unavailable in the build environment.
-+        '';
-+      };
-       gracefulShutdown = lib.mkEnableOption "" // {
-         description = ''
-           If true, i2pd will wait for transit connections to close.
-@@ -475,41 +485,43 @@ in
-           '';
-     in
-     lib.mkIf cfg.enable {
--      system.checks = lib.optional (with pkgs.stdenv; buildPlatform.system == hostPlatform.system) (
--        pkgs.runCommand "services.i2pd.check-i2pd.conf" { }
--          # sh
--          ''
--            set -euo pipefail
--            i2pd="${lib.getExe cfg.package}"
--            conf="${i2pdCheckedConfig.conf}"
--            tunconf="${i2pdCheckedConfig.tunconf}"
--
--            opts="$("$i2pd" --help | grep -Eo "^  --\S*port(udp)? arg" | sed "s/ arg\$/=0/g")"
--
--            echo Checking "$conf"
--            ok=
--            while read line; do
--              case "$line" in
--                *none*i2pd*starting...*)
--                  [[ -z "$ok" ]] && ok=1
--                  kill -s INT $(cat pidfile)
--                  ;;
--                *critical*)
--                  ok=0
--                  ;;
--              esac
--            done < <(
--              "$i2pd" \
--                --pidfile=pidfile --loglevel=critical --datadir=datadir \
--                --conf="$conf" --tunconf="$tunconf" \
--                $opts 2>&1 \
--                | tee /dev/stderr
--            )
--            [[ "$ok" != "1" ]] && exit 1
--
--            touch $out
--          ''
--      );
-+      system.checks =
-+        lib.optional (cfg.checkConfig && (with pkgs.stdenv; buildPlatform.system == hostPlatform.system))
-+          (
-+            pkgs.runCommand "services.i2pd.check-i2pd.conf" { }
-+              # sh
-+              ''
-+                set -euo pipefail
-+                i2pd="${lib.getExe cfg.package}"
-+                conf="${i2pdCheckedConfig.conf}"
-+                tunconf="${i2pdCheckedConfig.tunconf}"
-+
-+                opts="$("$i2pd" --help | grep -Eo "^  --\S*port(udp)? arg" | sed "s/ arg\$/=0/g")"
-+
-+                echo Checking "$conf"
-+                ok=
-+                while read line; do
-+                  case "$line" in
-+                    *none*i2pd*starting...*)
-+                      [[ -z "$ok" ]] && ok=1
-+                      kill -s INT $(cat pidfile)
-+                      ;;
-+                    *critical*)
-+                      ok=0
-+                      ;;
-+                  esac
-+                done < <(
-+                  "$i2pd" \
-+                    --pidfile=pidfile --loglevel=critical --datadir=datadir \
-+                    --conf="$conf" --tunconf="$tunconf" \
-+                    $opts 2>&1 \
-+                    | tee /dev/stderr
-+                )
-+                [[ "$ok" != "1" ]] && exit 1
-+
-+                touch $out
-+              ''
-+          );
- 
-       systemd.services.i2pd = {
-         description = "Minimal I2P router";
-@@ -576,6 +588,7 @@ in
-     maintainers = with lib.maintainers; [
-       N4CH723HR3R
-       one-d-wide
-+      edwtjo
-     ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/567664
+base-commit: bb84a203ca84c70c1bc1de66bcf0488205368913
