@@ -1,44 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clash-verge-rev: 2.5.2 -> 2.5.10
-Date: Sun, 27 Sep 2026 12:42:17 +0000
-Message-ID: <567454.c5855910221@nixpkgs.nixlore.dev>
-In-Reply-To: <567454@nixpkgs.nixlore.dev>
-References: <567454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix{60,70,74}.plugins.{ember-plus,mongodb,mssql,postgresql}: Init
+Date: Sun, 27 Sep 2026 12:45:31 +0000
+Message-ID: <567440.rc4115378099@nixpkgs.nixlore.dev>
+In-Reply-To: <567440.rc4115322205@nixpkgs.nixlore.dev>
+References: <567440@nixpkgs.nixlore.dev> <567440.rc4115322205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567454#issuecomment-5855910221
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567440#discussion_r4115378099
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix b/pkgs/servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix
+> @@ -19,7 +19,7 @@ import ../versions.nix (
+>  
+>      meta = {
+>        description = "Zabbix agent2 plugin for monitoring Ember Plus";
+> -      mainProgram = "";
+> +      mainProgram = "ember-plus";
+>        homepage = "https://www.zabbix.com/documentation/current/en/manual/appendix/config/zabbix_agent2_plugins/ember_plus_plugin";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
-
-Command: `nixpkgs-review pr 567454`
-Commit: [`7949e9dbf03f6bf243f5e9348785563ce3ddfe3a`](https://github.com/NixOS/nixpkgs/commit/7949e9dbf03f6bf243f5e9348785563ce3ddfe3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7949e9dbf03f6bf243f5e9348785563ce3ddfe3a..pull/567454/head))
-Merge: [`f61018f89a0b59cca0a915171f2c5ec17d1cfef0`](https://github.com/NixOS/nixpkgs/commit/f61018f89a0b59cca0a915171f2c5ec17d1cfef0)
-
-Triggered by @HHR2020 (76608828)
-Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/36316942310/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
-
-- clash-verge-rev
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
-
-- clash-verge-rev
+Fixed in 2868eab
