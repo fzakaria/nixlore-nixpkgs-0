@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxStable: remove rtmp as default module
-Date: Sun, 27 Sep 2026 18:08:42 +0000
-Message-ID: <567484.merged.1790532522@nixpkgs.nixlore.dev>
-In-Reply-To: <567484@nixpkgs.nixlore.dev>
-References: <567484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpi-agent: 1.19 -> 1.20
+Date: Sun, 27 Sep 2026 18:15:59 +0000
+Message-ID: <567446.r5331485135@nixpkgs.nixlore.dev>
+In-Reply-To: <567446@nixpkgs.nixlore.dev>
+References: <567446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567484
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567446#pullrequestreview-5331485135
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd2c4ab7548ecac77b6d9f34c15035469203fd3.
+Approved.
+
+Small bump, looks fine let's merge.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567446 --tests`
+Commit: `574943e434d3bba366b299fa359a05cbb6f70aec`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- glpi-agent
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
