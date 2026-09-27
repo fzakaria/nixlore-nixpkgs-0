@@ -1,15 +1,17 @@
-From: "noewaeda" <noewaeda@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: Fix misleading description on enable option
-Date: Sun, 27 Sep 2026 19:46:35 +0000
-Message-ID: <567613.closed.1790538395@nixpkgs.nixlore.dev>
-In-Reply-To: <567613@nixpkgs.nixlore.dev>
-References: <567613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.09.15.05 -> 26.09.27.01
+Date: Sun, 27 Sep 2026 19:46:59 +0000
+Message-ID: <567614.r5331769328@nixpkgs.nixlore.dev>
+In-Reply-To: <567614@nixpkgs.nixlore.dev>
+References: <567614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567613
-X-GitHub-Login: noewaeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567614#pullrequestreview-5331769328
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
