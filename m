@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] cockpit: 366 -> 367
-Date: Sun, 27 Sep 2026 11:36:14 +0000
-Message-ID: <567445.patch.e2fd088a32ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] cockpit: 367 -> 368
+Date: Sun, 27 Sep 2026 11:36:15 +0000
+Message-ID: <567445.patch.15aa2b6fea16@nixpkgs.nixlore.dev>
 In-Reply-To: <567445@nixpkgs.nixlore.dev>
 References: <567445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567445/commits/e2fd088a32ef5e804597c85c20950f0c505c0a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567445/commits/15aa2b6fea162abc99b66e93948e0a738d141d5c
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit edcf7f6b56c1aeeb6054fe740c7b9ae244e6281e)
+(cherry picked from commit 62e7db8d71b46585019abbc0ee51b30a5f27b24c)
 ---
  pkgs/by-name/co/cockpit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 75d89cb1a158..f1069d6d4de8 100644
+index f1069d6d4de8..f65fd0ac7ce4 100644
 --- a/pkgs/by-name/co/cockpit/package.nix
 +++ b/pkgs/by-name/co/cockpit/package.nix
 @@ -54,13 +54,13 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "cockpit";
--  version = "366";
-+  version = "367";
+-  version = "367";
++  version = "368";
  
    src = fetchFromGitHub {
      owner = "cockpit-project";
      repo = "cockpit";
      tag = finalAttrs.version;
--    hash = "sha256-WyV6I8u83ETVLmjJ7Mjh0D1cLY+RQkxGAIMTkRfy3T0=";
-+    hash = "sha256-TWB39cnhU9zgr/FP4FfXEzdMEnjXOs/HamYjSXLVadY=";
+-    hash = "sha256-TWB39cnhU9zgr/FP4FfXEzdMEnjXOs/HamYjSXLVadY=";
++    hash = "sha256-2bFQwK5L0S84nLSkUeHmbNgBkjBJIxR88t/21h5jmps=";
      fetchSubmodules = true;
    };
  
