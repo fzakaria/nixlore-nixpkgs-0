@@ -1,223 +1,109 @@
 From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildgrid: init at 0.8.11
-Date: Sun, 27 Sep 2026 12:31:26 +0000
-Message-ID: <567473.patch.b5a4dac47a2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lorry: init at 3.1.1
+Date: Sun, 27 Sep 2026 12:31:27 +0000
+Message-ID: <567473.patch.f606f9248e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <567473@nixpkgs.nixlore.dev>
 References: <567473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567473/commits/b5a4dac47a2b8a57b7fbe6a444c28894cbc3324c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567473/commits/f606f9248e5c3f0d001a83bbb1de3ef9e2cacd6c
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buildgrid/package.nix | 199 ++++++++++++++++++++++++++
- 1 file changed, 199 insertions(+)
- create mode 100644 pkgs/by-name/bu/buildgrid/package.nix
+ pkgs/by-name/lo/lorry/package.nix | 85 +++++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/lo/lorry/package.nix
 
-diff --git a/pkgs/by-name/bu/buildgrid/package.nix b/pkgs/by-name/bu/buildgrid/package.nix
+diff --git a/pkgs/by-name/lo/lorry/package.nix b/pkgs/by-name/lo/lorry/package.nix
 new file mode 100644
-index 000000000000..ff9e85efbedc
+index 000000000000..c00c727e6a95
 --- /dev/null
-+++ b/pkgs/by-name/bu/buildgrid/package.nix
-@@ -0,0 +1,199 @@
++++ b/pkgs/by-name/lo/lorry/package.nix
+@@ -0,0 +1,85 @@
 +{
 +  lib,
-+  python3Packages,
++  rustPlatform,
 +  fetchFromGitLab,
-+  fetchFromGitHub,
-+  fetchPypi,
 +  nix-update-script,
 +
++  # nativeBuildInputs
++  pkg-config,
++
 +  # buildInputs
-+  buildbox,
-+  fuse3,
-+  bubblewrap,
-+  postgresql,
-+  wget,
 +  openssl,
++  sqlite,
++  cacert,
 +
-+  # tests
++  # Test dependency for SQL queries
++  sqlx-cli,
++
++  # nativeCheckInputs
 +  addBinToPathHook,
-+  gitMinimal,
 +  versionCheckHook,
++  gitMinimal,
++
++  # Optional features (GitHub mirroring)
++  withGitHub ? false,
 +}:
-+let
-+  pycurl = python3Packages.pycurl.overrideAttrs (oldAttrs: rec {
-+    version = "7.46.0";
-+    src = fetchFromGitHub {
-+      owner = "pycurl";
-+      repo = "pycurl";
-+      tag = "REL_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+      hash = "sha256-F40bJ7TYFK2dVkDJGGxl7XV46fKmjwvUYYulcwGL6hk=";
-+    };
-+    patches = [ ];
 +
-+    doCheck = false;
-+    doInstallCheck = false;
-+  });
-+  buildgrid-metering-client = python3Packages.buildPythonApplication (finalAttrs: {
-+    pname = "buildgrid-metering-client";
-+    version = "0.0.4";
-+    format = "pyproject";
-+
-+    src = fetchPypi {
-+      inherit (finalAttrs) pname version;
-+      hash = "sha256-mA1nBIYZ8i/zaJzEe3ZVRcdxgy84HvmIczA0Tpsl06c=";
-+    };
-+
-+    build-system = with python3Packages; [
-+      setuptools
-+    ];
-+
-+    dependencies = with python3Packages; [
-+      pydantic
-+      aiohttp
-+      async-lru
-+      tenacity
-+      cachetools
-+      requests
-+    ];
-+  });
-+  lark-parser = python3Packages.lark.overrideAttrs (
-+    finalAttrs: prevAttrs: {
-+      pname = "lark-parser";
-+      version = "0.12.0";
-+      format = "pyproject";
-+
-+      src = fetchPypi {
-+        inherit (finalAttrs) pname version;
-+        hash = "sha256-FZZ9sfEhQBPcplsRgHRQR7m+RX1z2iJPzaPZ3U6WoTg=";
-+      };
-+
-+      build-system = with python3Packages; [
-+        setuptools
-+        setuptools-scm
-+      ];
-+
-+      # Optional import, but fixes some re known bugs & allows advanced regex features
-+      dependencies = with python3Packages; [
-+        regex
-+      ];
-+    }
-+  );
-+in
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "buildgrid";
-+  version = "0.8.11";
-+  __structuredAttrs = true;
-+  pyproject = true;
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "lorry";
++  version = "3.1.1";
 +
 +  src = fetchFromGitLab {
-+    owner = "BuildGrid";
-+    repo = "buildgrid";
-+    tag = finalAttrs.version;
-+    hash = "sha256-54L+CZO94GMm20BoOnFhGQt244mMIPa8XjmWjmrHiz4=";
++    group = "CodethinkLabs";
++    owner = "lorry";
++    repo = "lorry2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fJ57qJTh0+OyXldMuNEgT1jKXue7npfa2UhzURd+b6Y=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
++  cargoHash = "sha256-QwCpjK0JZl1ExDSuD3O0Ony3E7LLO9/DgfE4OtuOYtU=";
++
++  nativeBuildInputs = [
++    pkg-config
 +  ];
 +
-+  dependencies = [
-+    bubblewrap
-+    buildbox
-+    buildgrid-metering-client
-+    fuse3
-+    lark-parser
++  buildInputs = [
 +    openssl
-+    postgresql
-+    pycurl
-+    wget
-+  ]
-+  ++ (with python3Packages; [
-+    alembic
-+    boto3
-+    botocore
-+    click
-+    cryptography
-+    dnspython
-+    grpcio
-+    grpcio-health-checking
-+    grpcio-reflection
-+    janus
-+    jinja2
-+    jsonschema
-+    mmh3
-+    protobuf
-+    pydantic
-+    pyjwt
-+    pyyaml
-+    requests
-+    sentry-sdk
-+    sqlalchemy
-+  ]);
++    sqlite
++  ];
 +
-+  pythonImportsCheck = [ "buildgrid" ];
++  buildFeatures = lib.optional withGitHub "github";
++
++  env = {
++    OPENSSL_NO_VENDOR = 1;
++    SQLX_OFFLINE = true;
++    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++  };
 +
 +  nativeCheckInputs = [
 +    addBinToPathHook
++    versionCheckHook
 +    gitMinimal
-+  ]
-+  ++ (with python3Packages; [
-+    flaky
-+    pytest-datafiles
-+    pytest-env
-+    pytest-forked
-+    pytest-postgresql
-+    pytest-timeout
-+    pytest-xdist
-+    pytestCheckHook
-+  ]);
-+
-+  checkInputs = with python3Packages; [
-+    fakeredis
-+    flask
-+    flask-cors
-+    jwcrypto
-+    psutil
-+    psycopg
-+    psycopg2
-+    pyopenssl
++    sqlx-cli
 +  ];
 +
-+  # Upstream's pyproject.toml addopts enable pycodestyle-as-test and coverage
-+  # reporting, neither of which are relevant here.
-+  pytestFlags = [
-+    "-o"
-+    "addopts="
-+  ];
++  doInstallCheck = true;
 +
-+  disabledTestPaths = [
-+    # Not a test module, but matched by upstream's `python_files = "tests/*.py"`.
-+    "tests/action_cache.py"
-+    # These all require a `moto_server` instance already running, which
-+    # nixpkgs' test sandbox doesn't provide.
-+    "tests/cas/test_storage.py"
-+    "tests/cas/test_s3_janitor.py"
-+    "tests/cas/test_s3_deletes.py"
-+    "tests/integration/test_cleanup.py"
-+  ];
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
++    ];
++  };
 +
-+  disabledTests = [
-+    # Compares a path against the wrong base directory, producing a path
-+    # outside the test's own temp dir; an upstream test bug independent of packaging.
-+    "test_download_file"
-+    "test_download_file_failure"
-+  ];
-+
-+  doCheck = true;
-+  doInstallCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
++  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "A remote execution service, implementing Google's REAPI and RWAPI.";
-+    homepage = "https://gitlab.com/BuildGrid/buildgrid";
++    changelog = "https://gitlab.com/CodethinkLabs/lorry/lorry2/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "High performance software asset mirroring system";
++    downloadPage = "https://gitlab.com/CodethinkLabs/lorry/lorry2";
++    homepage = "https://lorry.software";
 +    license = lib.licenses.asl20;
-+    mainProgram = "bgd";
++    mainProgram = "lorry";
 +    maintainers = with lib.maintainers; [ shymega ];
 +    platforms = lib.platforms.linux;
 +  };
