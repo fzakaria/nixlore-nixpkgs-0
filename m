@@ -1,243 +1,112 @@
 From: "Jacob Abel" <jacobabel@nullpo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgsCross.x86_64-windows: Fix LLVM build
-Date: Sun, 27 Sep 2026 22:46:17 +0000
-Message-ID: <567686.patch.3ee39e23b905@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] FIXME: llvm: Add patches to fix windows clang (gnu front) build
+Date: Sun, 27 Sep 2026 22:46:18 +0000
+Message-ID: <567686.patch.f752db53e8fc@nixpkgs.nixlore.dev>
 In-Reply-To: <567686@nixpkgs.nixlore.dev>
 References: <567686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567686/commits/3ee39e23b905ade684136b5de6edd17d22e46100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567686/commits/f752db53e8fc5d34c048b68dbe80a94bb040b765
 X-GitHub-Login: OneDeuxTriSeiGo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+TODO: Replace patch URL with upstream URL after PR merge.
+
+Currently some minor bugs in the cmake scripts cause gnu-frontend clang
+to be misidentified as clang-cl resulting in improper option formats
+being used breaking the build. These patches fix that.
+
 Signed-off-by: Jacob Abel <jacobabel@nullpo.dev>
 ---
- .../llvm/common/compiler-rt/default.nix       |  9 +++
- .../compilers/llvm/common/default.nix         | 57 ++++++++-----------
- .../compilers/llvm/common/libcxx/default.nix  | 24 +++++---
- 3 files changed, 49 insertions(+), 41 deletions(-)
+ .../llvm/common/compiler-rt/default.nix          |  5 +++++
+ .../compilers/llvm/common/libc/default.nix       |  9 +++++++--
+ .../compilers/llvm/common/libcxx/default.nix     | 16 ++++++++++++++++
+ .../compilers/llvm/common/llvm/default.nix       |  8 ++++++++
+ 4 files changed, 36 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 3e051ad2c88e..5589393b7e97 100644
+index 5589393b7e97..41db39a6c135 100644
 --- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
 +++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -14,6 +14,7 @@
-   libcxx,
-   linuxHeaders,
-   freebsd,
-+  windows,
+@@ -121,6 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
+     url = "https://github.com/llvm/llvm-project/commit/3dc4fd6dd41100f051a63642f449b16324389c96.patch?full_index=1";
+     hash = "sha256-Av6CN95XjdUagIKh3AAjD0UK8r01fDz0cD0BLjZ70dg=";
+     relative = "compiler-rt";
++  })
++  ++ lib.optional (lib.strings.versionOlder version "23.1.0") (fetchpatch {
++    url = "https://github.com/llvm/llvm-project/commit/77b7183542f7f6b3b47a271324c2ac93feb8f811.patch";
++    hash = "sha256-AEVaejvvgmay6zAqCSPZ6w4LGtySUCzKRqEErm88pIM=";
++    relative = "compiler-rt";
+   });
  
-   # Some platforms have switched to using compiler-rt, but still want a
-   # libgcc.a for ABI compat purposes. The use case would be old code that
-@@ -150,10 +151,18 @@ stdenv.mkDerivation (finalAttrs: {
-         # wrong, or perhaps there is a way to provide an assert.h.
-         "-Wno-error=implicit-function-declaration"
-       ]
-+      ++ lib.optionals (useLLVM && stdenv.targetPlatform.isWindows) [
-+        "-isystem ${windows.sdk}/crt/include"
-+        "-isystem ${windows.sdk}/sdk/include"
-+        "-isystem ${windows.sdk}/sdk/include/ucrt"
-+      ]
-     );
+   nativeBuildInputs = [
+diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+index 0fa1f243cbf8..cd0e7584617f 100644
+--- a/pkgs/development/compilers/llvm/common/libc/default.nix
++++ b/pkgs/development/compilers/llvm/common/libc/default.nix
+@@ -51,10 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
+   # Linux removed `linux/scc.h`, which breaks building compiler-rt. Upstream LLVM has fixed it in LLVM 22 and 23.
+   patches =
+     patches
+-    ++ lib.optional (lib.strings.versionOlder version "22.1.5") (fetchpatch {
++    ++ (lib.optional (lib.strings.versionOlder version "22.1.5") (fetchpatch {
+       url = "https://github.com/llvm/llvm-project/commit/3dc4fd6dd41100f051a63642f449b16324389c96.patch?full_index=1";
+       hash = "sha256-BJwFPeYCBO+PnUMMC/3GSYPgn0vczkkbdw5qcnURPbI=";
+-    });
++    }))
++    ++ (lib.optional (lib.versionOlder version "23.1.0") (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/77b7183542f7f6b3b47a271324c2ac93feb8f811.patch";
++      hash = "sha256-fyvMLfDGJz5ViNFCpgAGhCODRccAbcBBfk98Jvq7brc=";
++      relative = "runtimes";
++    }));
  
-     # Work around clang’s trying to invoke unprefixed-ld on Darwin when `-target` is passed.
-     NIX_CFLAGS_LINK = lib.optionalString (stdenv.hostPlatform.isDarwin) "--ld-path=${stdenv.cc.bintools}/bin/${stdenv.cc.targetPrefix}ld";
-+  }
-+  // lib.optionalAttrs (stdenv.targetPlatform.isWindows && stdenv.cc.bintools.isLLVM) {
-+    RC = "${stdenv.cc.bintools}/bin/${stdenv.cc.targetPrefix}windres";
-   };
- 
-   cmakeFlags = [
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 9afc972ce7c3..1e0b04ce89d9 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -159,6 +159,13 @@ makeScopeWithSplicing' {
- 
-       bintoolsNoLibc' = if bootBintoolsNoLibc == null then self.bintoolsNoLibc else bootBintoolsNoLibc;
-       bintools' = if bootBintools == null then self.bintools else bootBintools;
-+
-+      useLibUnwind = (
-+        !stdenv.targetPlatform.isWasm
-+        && !stdenv.targetPlatform.isFreeBSD
-+        && !stdenv.targetPlatform.isWindows
-+      );
-+
-     in
-     {
-       inherit (metadata) release_version;
-@@ -290,7 +297,7 @@ makeScopeWithSplicing' {
-         extraPackages = [
-           targetLlvmPackages.compiler-rt
-         ]
--        ++ lib.optionals (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD) [
-+        ++ lib.optionals useLibUnwind [
-           targetLlvmPackages.libunwind
-         ];
-         extraBuildCommands = mkExtraBuildCommands cc;
-@@ -299,17 +306,11 @@ makeScopeWithSplicing' {
-           "-Wno-unused-command-line-argument"
-           "-B${targetLlvmPackages.compiler-rt}/lib"
-         ]
--        ++ lib.optional (
--          !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
--        ) "--unwindlib=libunwind"
--        ++ lib.optional (
--          !stdenv.targetPlatform.isWasm
--          && !stdenv.targetPlatform.isFreeBSD
--          && stdenv.targetPlatform.useLLVM or false
--        ) "-lunwind"
-+        ++ (lib.optional useLibUnwind "--unwindlib=libunwind")
-+        ++ (lib.optional (useLibUnwind && stdenv.targetPlatform.useLLVM) "-lunwind")
-         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
-         nixSupport.cc-ldflags =
--          lib.optionals (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD) [
-+          lib.optionals useLibUnwind [
-             "-L${targetLlvmPackages.libunwind}/lib"
-           ]
-           ++ lib.optional stdenv.targetPlatform.isMinGW "-L${targetLlvmPackages.compiler-rt}/lib";
-@@ -326,32 +327,21 @@ makeScopeWithSplicing' {
-         extraPackages = [
-           targetLlvmPackages.compiler-rt-no-libc
-         ]
--        ++
--          lib.optionals
--            (
--              !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
--            )
--            [
--              targetLlvmPackages.libunwind
--            ];
-+        ++ lib.optionals (useLibUnwind && !stdenv.targetPlatform.isDarwin) [
-+          targetLlvmPackages.libunwind
-+        ];
-         extraBuildCommands = mkExtraBuildCommandsBasicRt cc;
-         nixSupport.cc-cflags = [
-           "-rtlib=compiler-rt"
-           "-Wno-unused-command-line-argument"
-           "-B${targetLlvmPackages.compiler-rt-no-libc}/lib"
-         ]
--        ++ lib.optional (
--          !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
--        ) "--unwindlib=libunwind"
--        ++ lib.optional (
--          !stdenv.targetPlatform.isWasm
--          && !stdenv.targetPlatform.isFreeBSD
--          && stdenv.targetPlatform.useLLVM or false
--        ) "-lunwind"
-+        ++ (lib.optional (useLibUnwind && !stdenv.targetPlatform.isDarwin) "--unwindlib=libunwind")
-+        ++ (lib.optional (useLibUnwind && stdenv.targetPlatform.useLLVM) "-lunwind")
-         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
--        nixSupport.cc-ldflags = lib.optionals (
--          !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
--        ) [ "-L${targetLlvmPackages.libunwind}/lib" ];
-+        nixSupport.cc-ldflags = lib.optionals (useLibUnwind && !stdenv.targetPlatform.isDarwin) [
-+          "-L${targetLlvmPackages.libunwind}/lib"
-+        ];
-       };
- 
-       clangWithLibcAndBasicRt = wrapCCWith rec {
-@@ -467,14 +457,15 @@ makeScopeWithSplicing' {
-             overrideCC stdenv buildLlvmPackages.clangWithLibcAndBasicRt;
-       };
- 
--      libunwind = callPackage ./libunwind {
--        stdenv = overrideCC stdenv buildLlvmPackages.clangWithLibcAndBasicRt;
--      };
--
-       openmp = callPackage ./openmp { };
- 
-       mlir = callPackage ./mlir { };
-     }
-+    // lib.optionalAttrs useLibUnwind {
-+      libunwind = callPackage ./libunwind {
-+        stdenv = overrideCC stdenv buildLlvmPackages.clangWithLibcAndBasicRt;
-+      };
-+    }
-     // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "19") {
-       bolt = callPackage ./bolt { };
-     }
+   nativeBuildInputs = [
+     cmake
 diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-index 0273026d0e81..93dbb6c4503b 100644
+index 93dbb6c4503b..8176c52091c2 100644
 --- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
 +++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
-@@ -13,6 +13,7 @@
-   fixDarwinDylibNames,
-   version,
-   freebsd,
-+  windows,
-   cxxabi ? if stdenv.hostPlatform.isFreeBSD then freebsd.libcxxrt else null,
-   libunwind,
-   enableShared ? stdenv.hostPlatform.hasSharedLibraries,
-@@ -27,11 +28,16 @@
- # https://github.com/NixOS/nixpkgs/issues/269548
- assert cxxabi == null || !stdenv.hostPlatform.isDarwin;
- let
--  cxxabiName = "lib${if cxxabi == null then "cxxabi" else cxxabi.libName}";
--  runtimes = [ "libcxx" ] ++ lib.optional (cxxabi == null) "libcxxabi";
+@@ -157,6 +157,22 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs utils/cat_files.py
+   '';
  
-   # Note: useLLVM is likely false for Darwin but true under pkgsLLVM
-   useLLVM = stdenv.hostPlatform.useLLVM or false;
-+  useLibUnwind = (
-+    !stdenv.hostPlatform.isWasm && !stdenv.hostPlatform.isFreeBSD && !stdenv.hostPlatform.isWindows
-+  );
-+  isMsvc = stdenv.hostPlatform.isWindows && useLLVM;
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/aaad35a3876eba9c336449cb9a0012978e45a00e.patch";
++      hash = "sha256-oHS4X1DkdIuiY0hxKrSKuk8/sOfScYx8QaaRv1Eu32I=";
++    })
++    (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/93b261436572e4caab9a7f162c8dc12527951670.patch";
++      hash = "sha256-4w4MqBhxxV5tY5GdEkQSWmd3N+ItEocSV7kKRcf8r3Q=";
++    })
++  ]
++  ++ lib.optional (lib.versionOlder version "23.1.0") (fetchpatch {
++    url = "https://github.com/llvm/llvm-project/commit/77b7183542f7f6b3b47a271324c2ac93feb8f811.patch";
++    hash = "sha256-XKC85UG3dMiH10rzsyjX143p6As1u7SQBRIJNPKZvrQ=";
++    includes = [ "runtimes/CMakeLists.txt" ];
++  });
 +
-+  cxxabiName = "lib${if cxxabi == null then "cxxabi" else cxxabi.libName}";
-+  runtimes = [ "libcxx" ] ++ lib.optional (cxxabi == null && !isMsvc) "libcxxabi";
- 
-   cxxabiCMakeFlags = [
-     (lib.cmakeBool "LIBCXXABI_USE_LLVM_UNWINDER" false)
-@@ -50,10 +56,10 @@ let
-   ];
- 
-   cxxCMakeFlags = [
--    (lib.cmakeFeature "LIBCXX_CXX_ABI" cxxabiName)
-+    (lib.cmakeFeature "LIBCXX_CXX_ABI" (if isMsvc then "none" else cxxabiName))
-     (lib.cmakeBool "LIBCXX_ENABLE_SHARED" enableShared)
-     # https://github.com/llvm/llvm-project/issues/55245
--    (lib.cmakeBool "LIBCXX_ENABLE_STATIC_ABI_LIBRARY" stdenv.hostPlatform.isWindows)
-+    (lib.cmakeBool "LIBCXX_ENABLE_STATIC_ABI_LIBRARY" (stdenv.hostPlatform.isWindows && !isMsvc))
-   ]
-   ++ lib.optionals (cxxabi == null) [
-     # Include libc++abi symbols within libc++.a for static linking libc++;
-@@ -72,15 +78,17 @@ let
-       [
-         (lib.cmakeFeature "LIBCXX_ADDITIONAL_LIBRARIES" "gcc_s")
-       ]
--  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+  ++ lib.optionals (!useLibUnwind) [
-     # Name and documentation claim this is for libc++abi, but its man effect is adding `-lunwind`
-     # to the libc++.so linker script. We want FreeBSD's so-called libgcc instead of libunwind.
-     (lib.cmakeBool "LIBCXXABI_USE_LLVM_UNWINDER" false)
-   ]
-   ++ lib.optionals useLLVM [
-     (lib.cmakeBool "LIBCXX_USE_COMPILER_RT" true)
-+    #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
-+    (lib.cmakeFeature "CMAKE_TRY_COMPILE_TARGET_TYPE" "STATIC_LIBRARY")
-   ]
--  ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isFreeBSD) [
-+  ++ lib.optionals useLibUnwind [
-     (lib.cmakeFeature "LIBCXX_ADDITIONAL_LIBRARIES" "unwind")
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isWasm [
-@@ -101,7 +109,7 @@ let
-     (lib.cmakeBool "UNIX" true) # Required otherwise libc++ fails to detect the correct linker
-   ]
-   ++ cxxCMakeFlags
--  ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags
-+  ++ lib.optionals ((cxxabi == null) && !isMsvc) cxxabiCMakeFlags
-   ++ devExtraCmakeFlags;
- 
- in
-@@ -160,7 +168,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cxxabi
-   ]
--  ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm && !stdenv.hostPlatform.isFreeBSD) [
-+  ++ lib.optionals (useLLVM && useLibUnwind) [
-     libunwind
-   ];
- 
+   nativeBuildInputs = [
+     cmake
+     ninja
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index dd2d7a5def69..eb6b78e68ad7 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -139,6 +139,14 @@ stdenv.mkDerivation (
+       # Originally based off https://reviews.llvm.org/D99484
+       # Latest state: https://github.com/llvm/llvm-project/pull/125376
+       [ (getVersionFile "llvm/gnu-install-dirs.patch") ]
++      ++ [
++        (fetchpatch {
++          url = "https://github.com/llvm/llvm-project/commit/93b261436572e4caab9a7f162c8dc12527951670.patch";
++          hash = "sha256-G5b+rzHJVV0j4W5GRfTvOb0PZkdGrguXsEusF0DX/CQ=";
++          relative = "llvm";
++        })
++      ]
++
+       ++ [
+         # Running the tests involves invoking binaries (like `opt`) that depend on
+         # the LLVM dylibs and reference them by absolute install path (i.e. their
