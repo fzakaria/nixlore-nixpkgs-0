@@ -1,32 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: add cpe information
-Date: Sun, 27 Sep 2026 08:13:59 +0000
-Message-ID: <567368.patch.e7c0ea6129f1@nixpkgs.nixlore.dev>
-In-Reply-To: <567368@nixpkgs.nixlore.dev>
-References: <567368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 3.5.10 -> 3.6.0
+Date: Sun, 27 Sep 2026 08:15:34 +0000
+Message-ID: <567314.c5854127232@nixpkgs.nixlore.dev>
+In-Reply-To: <567314@nixpkgs.nixlore.dev>
+References: <567314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567368/commits/e7c0ea6129f1cb2a511adfeda089645f890bf1eb
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567314#issuecomment-5854127232
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 7f439e6f9e9e..20b20be026d9 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -1112,6 +1112,9 @@ stdenv.mkDerivation (
-         emily
-       ];
-       mainProgram = "ffmpeg";
-+      identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "ffmpeg" finalAttrs.version // {
-+        product = "ffmpeg";
-+      };
-     };
-   }
-   // lib.optionalAttrs withCudaLLVM {
+@NixOS/nixpkgs-merge-bot merge
