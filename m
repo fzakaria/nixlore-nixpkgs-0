@@ -1,89 +1,78 @@
 From: "Dennis Bogers" <dennis@bogers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.parse-crontab: init at 1.0.5
-Date: Sun, 27 Sep 2026 18:06:55 +0000
-Message-ID: <567581.patch.09bdaafef698@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.strsimpy: init at 0.2.1
+Date: Sun, 27 Sep 2026 18:06:56 +0000
+Message-ID: <567581.patch.33ddeb94be12@nixpkgs.nixlore.dev>
 In-Reply-To: <567581@nixpkgs.nixlore.dev>
 References: <567581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567581/commits/09bdaafef698008ccb94fc7556107f0f54914f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567581/commits/33ddeb94be124c3a5fcc0492060fa1df031a9eb3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-fable-5)
-(cherry picked from commit 254d9718be36b8e2fe8aee376829aa3feb1032b1)
+(cherry picked from commit 568ea2997a5ae873eda8164cb2029a1e7477bf10)
 ---
- .../python-modules/parse-crontab/default.nix  | 48 +++++++++++++++++++
+ .../python-modules/strsimpy/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/parse-crontab/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/strsimpy/default.nix
 
-diff --git a/pkgs/development/python-modules/parse-crontab/default.nix b/pkgs/development/python-modules/parse-crontab/default.nix
+diff --git a/pkgs/development/python-modules/strsimpy/default.nix b/pkgs/development/python-modules/strsimpy/default.nix
 new file mode 100644
-index 000000000000..5bad43bffa1e
+index 000000000000..2e4f06ccb44e
 --- /dev/null
-+++ b/pkgs/development/python-modules/parse-crontab/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/strsimpy/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
 +  pytestCheckHook,
-+  python-dateutil,
-+  pytz,
 +  nix-update-script,
 +}:
 +
-+# Distributed on PyPI as "crontab"; not to be confused with python-crontab,
-+# which is packaged as python3Packages.crontab and installs a module with the
-+# same name.
 +buildPythonPackage (finalAttrs: {
-+  pname = "crontab";
-+  version = "1.0.5";
++  pname = "strsimpy";
++  version = "0.2.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "josiahcarlson";
-+    repo = "parse-crontab";
-+    tag = finalAttrs.version;
-+    hash = "sha256-iZS4vkfp93BK5wp1S3qCg0bC7NcT7o5/nNMRI+SXTws=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-CELrV/evhsiCpZobyHIewlgKJn5WP9BQPO0pcgQDcsk=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    python-dateutil
-+    pytz
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "crontab" ];
++  # uses unittest assertion aliases removed in python 3.12
++  disabledTests = [ "testSIFT4" ];
++
++  pythonImportsCheck = [ "strsimpy" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Parse crontab schedules and compute execution times";
-+    homepage = "https://github.com/josiahcarlson/parse-crontab";
-+    license = with lib.licenses; [
-+      lgpl21Only
-+      lgpl3Only
-+    ];
++    description = "String similarity and distance measures library";
++    homepage = "https://github.com/luozhouyang/python-string-similarity";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ denzonl ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a677bae4d627..08c4db1dccb7 100644
+index 08c4db1dccb7..4fbdc468b60e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12290,6 +12290,8 @@ self: super: with self; {
+@@ -19020,6 +19020,8 @@ self: super: with self; {
  
-   parse = callPackage ../development/python-modules/parse { };
+   strpdatetime = callPackage ../development/python-modules/strpdatetime { };
  
-+  parse-crontab = callPackage ../development/python-modules/parse-crontab { };
++  strsimpy = callPackage ../development/python-modules/strsimpy { };
 +
-   parse-type = callPackage ../development/python-modules/parse-type { };
+   structlog = callPackage ../development/python-modules/structlog { };
  
-   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
+   stubserver = callPackage ../development/python-modules/stubserver { };
