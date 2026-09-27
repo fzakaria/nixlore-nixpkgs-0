@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.37.2 -> 0.37.5
-Date: Sun, 27 Sep 2026 09:47:25 +0000
-Message-ID: <567410.patch.4f352c8ff4e2@nixpkgs.nixlore.dev>
-In-Reply-To: <567410@nixpkgs.nixlore.dev>
-References: <567410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/readme: Clarify variable literals
+Date: Sun, 27 Sep 2026 09:47:34 +0000
+Message-ID: <567409.r5329802835@nixpkgs.nixlore.dev>
+In-Reply-To: <567409@nixpkgs.nixlore.dev>
+References: <567409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567410/commits/4f352c8ff4e244528a306b76c00c9f5467b4d8c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567409#pullrequestreview-5329802835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tarpaulin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/ca/cargo-tarpaulin/package.nix b/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-index 858c5ddb275a..d0083ba7abd3 100644
---- a/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-+++ b/pkgs/by-name/ca/cargo-tarpaulin/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-tarpaulin";
--  version = "0.37.2";
-+  version = "0.37.5";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     tag = finalAttrs.version;
--    hash = "sha256-oD8k/M5PChKzG1ek1uH8UP7PoaL9LYot3HCO4Hmetsw=";
-+    hash = "sha256-m3z4hBoktmFZTOhXmsQW9tsmbBGQwL1Pi9163tabjcY=";
-   };
- 
--  cargoHash = "sha256-lZ4wRI1PEcHDxGe8R1mnp/Gk0IDzqXLvosfzkZOIhug=";
-+  cargoHash = "sha256-3dbDxnPTjSsU242gSiEUhhLCRuqsHLFN0ZVJ7oKROeo=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
