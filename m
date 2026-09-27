@@ -1,30 +1,53 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitMinimal: enable rust support
-Date: Sun, 27 Sep 2026 12:52:44 +0000
-Message-ID: <567405.rc4115407759@nixpkgs.nixlore.dev>
-In-Reply-To: <567405.patch.6e9e4313d59b@nixpkgs.nixlore.dev>
-References: <567405@nixpkgs.nixlore.dev> <567405.patch.6e9e4313d59b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xdg-utils: refactor
+Date: Sun, 27 Sep 2026 12:53:51 +0000
+Message-ID: <567481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567405#discussion_r4115407759
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567481
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wasilibc/package.nix b/pkgs/by-name/wa/wasilibc/package.nix
-> @@ -24,13 +33,17 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
->      repo = "wasi-libc";
->      tag = "wasi-sdk-${finalAttrs.version}";
->      hash = "sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=";
+Split off from #488769.
+- Specify `meta.downloadPage` and `meta.changelog`
+- Add `versionCheckHook`
 
-```
-$ nix-build -A wasilibc.src --check
-error: hash mismatch in fixed-output derivation '/nix/store/v7jcvqnahz3l5d9c6n8rg8y0bdar83lr-source.drv':
-           likely URL: (unknown)
-            specified: sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=
-                  got: sha256-7SL/205NkcbJvGsNYX3tjOjwM418y7z0QCUe4WDu4ls=
-        expected path: /nix/store/q6ck9ffigqyqzh4jz87ixi5gf95v1882-source
-             got path: /nix/store/8vkcijkxfm86qhraw3kbmn1g3g30i92q-source
-```
-😉
+Note fyi: Upstream is close to releasing v1.3.0.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567481
+base-commit: 80074c3b67e65f6e308c7031e648de19818286c0
