@@ -1,41 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven_4: 4.0.0-rc-6 -> 4.0.0-rc-7
-Date: Sun, 27 Sep 2026 08:30:33 +0000
-Message-ID: <567363.c5854218423@nixpkgs.nixlore.dev>
-In-Reply-To: <567363@nixpkgs.nixlore.dev>
-References: <567363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: 0.2.2 -> 0.3
+Date: Sun, 27 Sep 2026 08:34:22 +0000
+Message-ID: <567308.merged.1790498062@nixpkgs.nixlore.dev>
+In-Reply-To: <567308@nixpkgs.nixlore.dev>
+References: <567308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567363#issuecomment-5854218423
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567363`
-Commit: `e4c399830251cd35a560b051cf9560d847ee5488`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- maven_4
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- maven_4
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- maven_4
+Merged into master as d56b89f6fbb1cfb24cd0ae0bc1b4317935c9d66b.
