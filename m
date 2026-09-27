@@ -1,66 +1,98 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Rafael Ieda" <60272+iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentyrian: 2.1.20221123 -> 2.1.20260913, adopt
-Date: Sun, 27 Sep 2026 15:19:59 +0000
-Message-ID: <567536.patch.83fd08f76a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opentyrian: add keenanweaver as maintainer
+Date: Sun, 27 Sep 2026 15:20:00 +0000
+Message-ID: <567536.patch.77814d90fc64@nixpkgs.nixlore.dev>
 In-Reply-To: <567536@nixpkgs.nixlore.dev>
 References: <567536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567536/commits/83fd08f76a1e5c3ed6cf46f8cf3911d57bd09bab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567536/commits/77814d90fc6488d8b2125d8a937c90c84707e225
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Keenan Weaver <keenanweaver@protonmail.com>
 ---
- pkgs/by-name/op/opentyrian/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/opentyrian/package.nix | 37 ++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/op/opentyrian/package.nix b/pkgs/by-name/op/opentyrian/package.nix
-index 8e9578c0a7e6..901c69edc650 100644
+index 901c69edc650..5dccd7fd1f67 100644
 --- a/pkgs/by-name/op/opentyrian/package.nix
 +++ b/pkgs/by-name/op/opentyrian/package.nix
-@@ -6,22 +6,23 @@
+@@ -2,17 +2,22 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchzip,
    SDL2,
    SDL2_net,
-   pkg-config,
-+  nix-update-script,
+-  pkg-config,
++  fetchzip,
+   nix-update-script,
++  pkg-config,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "opentyrian";
--  version = "2.1.20221123";
-+  version = "2.1.20260913";
+   version = "2.1.20260913";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "opentyrian";
      repo = "opentyrian";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-fVcc8v1c9uU72X6afEo4VoMo6YuDECQSwDQ/TQjgwUY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zAYn8/JKGtjj3REuQ3WeeKlQ+ifuhwEF7m3ixg/5154=";
-   };
+@@ -31,27 +36,43 @@ stdenv.mkDerivation (finalAttrs: {
+     SDL2_net
+   ];
  
-   data = fetchzip {
-     url = "https://camanis.net/tyrian/tyrian21.zip";
--    sha256 = "1biz6hf6s7qrwn8ky0g6p8w7yg715w7yklpn6258bkks1s15hpdb";
-+    hash = "sha256-q11Ygg56zoWKMPbS6Q8v4Tx/OLrmAT+R5RkfbRw0P64=";
-   };
+-  enableParallelBuilding = true;
+-
+-  makeFlags = [ "prefix=${placeholder "out"}" ];
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "OPENTYRIAN_VERSION=${finalAttrs.src.tag}"
++  ];
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -39,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r $data/* $out/share/games/tyrian/
+   postInstall = ''
+     mkdir -p $out/share/games/tyrian
+-    cp -r $data/* $out/share/games/tyrian/
++    cp -r ${finalAttrs.data}/* $out/share/games/tyrian/
    '';
  
-+  passthru.updateScript = nix-update-script { };
++  doInstallCheck = true;
 +
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  enableParallelBuilding = true;
++  versionCheckKeepEnvironment = [ "HOME" ];
++
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
      description = ''Open source port of the game "Tyrian"'';
-     mainProgram = "opentyrian";
-@@ -49,5 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
+-    mainProgram = "opentyrian";
+     homepage = "https://github.com/opentyrian/opentyrian";
++    changelog = "https://github.com/opentyrian/opentyrian/releases/tag/${finalAttrs.src.tag}";
+     license =
+       with lib.licenses;
+       AND [
          gpl2Plus # opentyrian
          unfree # First-party assets we bundle
        ];
-+    maintainers = with lib.maintainers; [ iedame ];
+-    maintainers = with lib.maintainers; [ iedame ];
++    maintainers = with lib.maintainers; [
++      iedame
++      keenanweaver
++    ];
++    platforms = lib.platforms.unix;
++    mainProgram = "opentyrian";
    };
  })
