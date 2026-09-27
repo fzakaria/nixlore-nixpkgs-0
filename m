@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20260912.ea09098 -> 20260923.616da16
-Date: Sun, 27 Sep 2026 09:23:30 +0000
-Message-ID: <567318.merged.1790501010@nixpkgs.nixlore.dev>
-In-Reply-To: <567318@nixpkgs.nixlore.dev>
-References: <567318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] php85: 8.5.10 -> 8.5.11
+Date: Sun, 27 Sep 2026 09:23:52 +0000
+Message-ID: <567392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567318
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 075e34bdede4a2e284df4d79e18c0babebe3625b.
+Bot-based backport to `release-26.05`, triggered by a label in #566591.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567392
+base-commit: 6b84ff6efac941a142c8ccbe14e0c6e326c162e9
