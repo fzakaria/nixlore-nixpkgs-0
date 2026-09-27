@@ -1,15 +1,15 @@
-From: "panasenco" <panasenco@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picasim: init at 1.4.0
-Date: Mon, 21 Sep 2026 04:34:20 +0000
-Message-ID: <538579.c5755447915@nixpkgs.nixlore.dev>
-In-Reply-To: <538579@nixpkgs.nixlore.dev>
-References: <538579@nixpkgs.nixlore.dev>
+Subject: Re: readest: Images in PDF do not properly render due to outdated dependencies
+Date: Sun, 27 Sep 2026 08:50:45 +0000
+Message-ID: <538807.c5854358040@nixpkgs.nixlore.dev>
+In-Reply-To: <538807@nixpkgs.nixlore.dev>
+References: <538807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538579#issuecomment-5755447915
-X-GitHub-Login: panasenco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538807#issuecomment-5854358040
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nadim147c, apologies for the delay - this is done now!
+I revisited this issue and tried to reproduce it with the [newest readest update](https://github.com/NixOS/nixpkgs/pull/565952) and it seems to be fixed as the images show up correctly even when zooming out. Can you confirm this @dastarruer ?
