@@ -1,42 +1,37 @@
 From: "AI-George AI-Shammas" <ai-georgyo@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] hol_light: refer to the dev output of OCaml libraries
-Date: Sun, 27 Sep 2026 07:22:40 +0000
-Message-ID: <567354.patch.a75ce734ca67@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] ocamlPackages.utop: keep a single output
+Date: Sun, 27 Sep 2026 07:22:41 +0000
+Message-ID: <567354.patch.5eae7a48733f@nixpkgs.nixlore.dev>
 In-Reply-To: <567354@nixpkgs.nixlore.dev>
 References: <567354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567354/commits/a75ce734ca67352f95cf59fcdf8927c45bb6832a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567354/commits/5eae7a48733f8515f25c6fc04cd359e4a611d82e
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCaml libraries may live in the dev output of their package.
+The toplevel loads the utop library at runtime, so the library can't be
+split into a separate dev output without creating a reference cycle.
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
 ---
- pkgs/by-name/ho/hol_light/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/ocaml/utop/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ho/hol_light/package.nix b/pkgs/by-name/ho/hol_light/package.nix
-index 00297dfc320e..47061b8237e8 100644
---- a/pkgs/by-name/ho/hol_light/package.nix
-+++ b/pkgs/by-name/ho/hol_light/package.nix
-@@ -22,14 +22,14 @@ let
- in
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 5f931c391ab6..2f16af9920ea 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -27,6 +27,10 @@ buildDunePackage rec {
  
- let
--  ocamlPath = lib.makeSearchPath "/lib/ocaml/${ocaml.version}/site-lib" [
-+  ocamlPath = lib.makeSearchPathOutput "dev" "/lib/ocaml/${ocaml.version}/site-lib" [
-     camlp5
-     camlp-streams
-     fmt
-     pcre2
-     zarith
-   ];
--  stublibsPath = lib.makeSearchPath "/lib/ocaml/${ocaml.version}/site-lib/stublibs" [
-+  stublibsPath = lib.makeSearchPathOutput "dev" "/lib/ocaml/${ocaml.version}/site-lib/stublibs" [
-     zarith
-     pcre2
-   ];
+   minimalOCamlVersion = "4.11";
+ 
++  # The toplevel loads the utop library at runtime,
++  # so the library can't be split into a separate "dev" output.
++  outputs = [ "out" ];
++
+   src = fetchurl {
+     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
+     hash = "sha256-FOGTkf+LGMFbARc3TU0PxXIAUJV72AKYZQVkuJT6hdo=";
