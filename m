@@ -1,45 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aptakube: 1.20.4 -> 1.20.5
-Date: Sun, 27 Sep 2026 14:31:14 +0000
-Message-ID: <567520.patch.31ec9cb6697c@nixpkgs.nixlore.dev>
-In-Reply-To: <567520@nixpkgs.nixlore.dev>
-References: <567520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix74: 7.4.14 -> 7.4.15
+Date: Sun, 27 Sep 2026 14:31:36 +0000
+Message-ID: <567517.c5856740432@nixpkgs.nixlore.dev>
+In-Reply-To: <567517@nixpkgs.nixlore.dev>
+References: <567517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567520/commits/31ec9cb6697c8b12611b05f996fbe68ab2c0c689
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567517#issuecomment-5856740432
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-index b8d06ab1b713..baa8bc2ce74c 100644
---- a/pkgs/by-name/ap/aptakube/package.nix
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -23,11 +23,11 @@ stdenvNoCC.mkDerivation (
-     sources = {
-       aarch64-darwin = {
-         name = "Aptakube_${finalAttrs.version}_universal.dmg";
--        hash = "sha256-wDfb2B5KMIkQcwO9JkX2b5FpgzJaUSKZTFQCqRkfLls=";
-+        hash = "sha256-qIaTUvZ1RLCucB1FG92rh8rApltstxaq8XEXblnFKrI=";
-       };
-       x86_64-linux = {
-         name = "aptakube_${finalAttrs.version}_amd64.deb";
--        hash = "sha256-HDbRWTNFX2V0kgeFIZPLNLRTRxx/eETQiyLD1Yf6YYg=";
-+        hash = "sha256-YDPEy3wiPohl0Ql5ITNA2UxdpuG4tjGnA0WN6Qt9pd8=";
-       };
-     };
- 
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "aptakube";
--    version = "1.20.4";
-+    version = "1.20.5";
- 
-     __structuredAttrs = true;
-     strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567517`
+Commit: `04c5d96a6387e9791f41cf4437bb2e360e545c81`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- zabbix.agent (zabbix74.agent)
+- zabbix.agent2 (zabbix74.agent2)
+- zabbix.proxy-mysql (zabbix74.proxy-mysql)
+- zabbix.proxy-sqlite (zabbix74.proxy-sqlite)
+- zabbix.server (zabbix.server-pgsql, zabbix74.server, zabbix74.server-pgsql)
+- zabbix.server-mysql (zabbix74.server-mysql)
+- zabbix.web (zabbix74.web)
+- zabbix.proxy-pgsql (zabbix74.proxy-pgsql)
