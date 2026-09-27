@@ -1,30 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badness: 0.23.0 -> 0.24.0
-Date: Sun, 27 Sep 2026 20:45:54 +0000
-Message-ID: <567594.c5859678872@nixpkgs.nixlore.dev>
-In-Reply-To: <567594@nixpkgs.nixlore.dev>
-References: <567594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.citus: 13.0.3 -> 14.2.0
+Date: Sun, 27 Sep 2026 20:47:34 +0000
+Message-ID: <567619.c5859690584@nixpkgs.nixlore.dev>
+In-Reply-To: <567619@nixpkgs.nixlore.dev>
+References: <567619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567594#issuecomment-5859678872
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567619#issuecomment-5859690584
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 567619`
+Commit: `0029d87979c15eee774ef648130381e8f9e80710`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.citus
+- postgresql16Packages.citus
+- postgresql17Packages.citus
+- postgresqlPackages.citus (postgresql18Packages.citus)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.citus
+- postgresql16Packages.citus
+- postgresql17Packages.citus
+- postgresqlPackages.citus (postgresql18Packages.citus)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- postgresql15Packages.citus
+- postgresql16Packages.citus
+- postgresql17Packages.citus
+- postgresqlPackages.citus (postgresql18Packages.citus)
