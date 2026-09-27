@@ -1,19 +1,21 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molly-brown: fix version; enable strictDeps, structuredAttrs
-Date: Sun, 27 Sep 2026 15:27:40 +0000
-Message-ID: <567280.r5330907764@nixpkgs.nixlore.dev>
-In-Reply-To: <567280@nixpkgs.nixlore.dev>
-References: <567280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: enable rust support
+Date: Sun, 27 Sep 2026 15:28:31 +0000
+Message-ID: <567405.rc4115907366@nixpkgs.nixlore.dev>
+In-Reply-To: <567405.rc4115407759@nixpkgs.nixlore.dev>
+References: <567405@nixpkgs.nixlore.dev> <567405.rc4115407759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567280#pullrequestreview-5330907764
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567405#discussion_r4115907366
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/wasilibc/package.nix b/pkgs/by-name/wa/wasilibc/package.nix
+> @@ -24,13 +33,17 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
+>      repo = "wasi-libc";
+>      tag = "wasi-sdk-${finalAttrs.version}";
+>      hash = "sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=";
 
-LGTM, Thanks!
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Fixed + re-tested. Thanks <3
