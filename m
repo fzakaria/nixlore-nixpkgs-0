@@ -1,29 +1,68 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresqlPackages.pgroonga: 4.0.5 -> 4.0.9
-Date: Sun, 27 Sep 2026 11:34:48 +0000
-Message-ID: <566413.rc4115170874@nixpkgs.nixlore.dev>
-In-Reply-To: <566413.rc4097371281@nixpkgs.nixlore.dev>
-References: <566413@nixpkgs.nixlore.dev> <566413.rc4097371281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: allow third-party output plugins in tests
+Date: Sun, 27 Sep 2026 11:51:17 +0000
+Message-ID: <566397.c5855573325@nixpkgs.nixlore.dev>
+In-Reply-To: <566397@nixpkgs.nixlore.dev>
+References: <566397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566413#discussion_r4115170874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566397#issuecomment-5855573325
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-> @@ -11,28 +13,35 @@
-> [...]
-> -  makeFlags = [
-> -    "HAVE_XXHASH=1"
-> -    "HAVE_MSGPACK=1"
-> -    "MSGPACK_PACKAGE_NAME=msgpack-c"
-> +  mesonFlags = [
-> +    (lib.mesonEnable "message_pack" true)
-> +    # upstream's test suite needs ruby
-> +    (lib.mesonBool "test" false)
+## `nixpkgs-review` result
 
-Now the new comment "tests need pgroonga installed on a running server" would have been a valid explanation to disable the tests :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But now we have them. Nice, Thanks.
+Command: `nixpkgs-review pr 566397 --package nixosTests.postgresql.wal2json.postgresql_18 --package nixosTests.postgresql.wal2json.postgresql_19 --package nixosTests.postgresql.wal2json.postgresql_15 --package nixosTests.postgresql.wal2json.postgresql_14 --package postgresql16Packages.pg_squeeze.tests.extension --package postgresql14Packages.pg_squeeze.tests.extension --package nixosTests.postgresql.wal2json.postgresql_17 --package postgresql15Packages.pg_squeeze.tests.extension --package postgresql19Packages.pg_squeeze.tests.extension --package postgresql17Packages.pg_squeeze.tests.extension --package postgresql18Packages.pg_squeeze.tests.extension --package nixosTests.postgresql.wal2json.postgresql_16`
+Commit: `9d5173db3134f69bb98dd158e12ed8a921262313`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.postgresql.wal2json.postgresql_19
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.postgresql.wal2json.postgresql_14
+- nixosTests.postgresql.wal2json.postgresql_15
+- nixosTests.postgresql.wal2json.postgresql_16
+- nixosTests.postgresql.wal2json.postgresql_17
+- nixosTests.postgresql.wal2json.postgresql_18
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pg_squeeze.tests.extension
+- postgresql15Packages.pg_squeeze.tests.extension
+- postgresql16Packages.pg_squeeze.tests.extension
+- postgresql17Packages.pg_squeeze.tests.extension
+- postgresql18Packages.pg_squeeze.tests.extension
+- postgresql19Packages.pg_squeeze.tests.extension
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.postgresql.wal2json.postgresql_19
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.postgresql.wal2json.postgresql_14
+- nixosTests.postgresql.wal2json.postgresql_15
+- nixosTests.postgresql.wal2json.postgresql_16
+- nixosTests.postgresql.wal2json.postgresql_17
+- nixosTests.postgresql.wal2json.postgresql_18
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pg_squeeze.tests.extension
+- postgresql15Packages.pg_squeeze.tests.extension
+- postgresql16Packages.pg_squeeze.tests.extension
+- postgresql17Packages.pg_squeeze.tests.extension
+- postgresql18Packages.pg_squeeze.tests.extension
+- postgresql19Packages.pg_squeeze.tests.extension
