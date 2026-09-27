@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit-cli: 2.18.6 -> 2.18.8
-Date: Sun, 27 Sep 2026 11:48:06 +0000
-Message-ID: <566904.merged.1790509686@nixpkgs.nixlore.dev>
-In-Reply-To: <566904@nixpkgs.nixlore.dev>
-References: <566904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doomseeker: 2023-08-09 -> 1.5.3, modernize
+Date: Sun, 27 Sep 2026 12:02:17 +0000
+Message-ID: <566707.c5855643373@nixpkgs.nixlore.dev>
+In-Reply-To: <566707@nixpkgs.nixlore.dev>
+References: <566707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566904
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566707#issuecomment-5855643373
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a5cb32f217c08dc658a4e3d7b3d2f744c418a0.
+Thanks. Can you title the PR `doomseeker: 2023-08-09 -> 1.5.3, modernize`. Commits look good, but should probably be rebased a bit (like the rec --> finalAttrs change). Probably easier to squash and rebase to one commit. Not required, just a suggestion. Looks good to me as is.
