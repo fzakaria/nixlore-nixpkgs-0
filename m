@@ -1,136 +1,85 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] python3Packages.odl-renderer: init at 0.5.12
-Date: Sun, 27 Sep 2026 16:36:41 +0000
-Message-ID: <567554.patch.61f063af52c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/29] home-assistant-custom-components.opendisplay: 2.0.2 -> 3.0.2
+Date: Sun, 27 Sep 2026 16:36:42 +0000
+Message-ID: <567554.patch.0f35f41ec091@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/61f063af52c333d32b5187a4b5d6cd5a554473ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/0f35f41ec09159adb8fcc1a00d22b5dac26e0766
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency for the home-assistant opendisplay stack.
+https://github.com/OpenDisplay/Home_Assistant_Integration/blob/3.0.2/CHANGELOG.md
 ---
- .../python-modules/odl-renderer/default.nix   | 96 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 98 insertions(+)
- create mode 100644 pkgs/development/python-modules/odl-renderer/default.nix
+ .../custom-components/opendisplay/package.nix  | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/odl-renderer/default.nix b/pkgs/development/python-modules/odl-renderer/default.nix
-new file mode 100644
-index 000000000000..3e133d7446ad
---- /dev/null
-+++ b/pkgs/development/python-modules/odl-renderer/default.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  aiohttp,
-+  pillow,
-+  qrcode,
-+  resize-image,
-+
-+  # optional-dependencies
-+  hypothesis,
-+  imagehash,
-+  syrupy,
-+
-+  # tests
-+  pytest-asyncio,
-+  pytestCheckHook,
+diff --git a/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix b/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
+index ce0781ea8beb..353d7a03086a 100644
+--- a/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
+@@ -8,13 +8,19 @@
+   bleak-retry-connector,
+   python-resize-image,
+   numpy,
++  odl-renderer,
+   qrcode,
++  py-opendisplay,
+   requests-toolbelt,
++  silabs-ble-ota,
+   websocket-client,
+   websockets,
+ 
+   # tests
++  home-assistant,
+   pytest-asyncio,
 +  pytest-cov-stub,
-+  pytest-xdist,
-+  time-machine,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "odl-renderer";
-+  version = "0.5.12";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenDisplay";
-+    repo = "odl-renderer";
-+    tag = "odl-renderer-v${finalAttrs.version}";
-+    hash = "sha256-3XTP5ymW6kbNnBQV9UysCG2O4gqQ6+4TmrIpTiu7JJ0=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+    pillow
-+    qrcode
-+    resize-image
-+  ];
-+
-+  optional-dependencies = {
-+    property = [
-+      hypothesis
-+    ];
-+    visual = [
-+      imagehash
-+      syrupy
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
++  pytest-freezegun,
+   pytest-homeassistant-custom-component,
+   pytestCheckHook,
+ }:
+@@ -22,22 +28,25 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "OpenDisplay";
+   domain = "opendisplay";
+-  version = "2.0.2";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     inherit (finalAttrs) owner;
+     repo = "Home_Assistant_Integration";
+     tag = finalAttrs.version;
+-    hash = "sha256-EmcDY31cTWK+JRErM6EWO0jrQvIaxKXgeI6i5qiwYGU=";
++    hash = "sha256-m76Ie6yBs5evTZ4Myp+YvFzbWnAOBUREoy2R0cKlwuw=";
+   };
+ 
+   dependencies = [
+     bleak
+     bleak-retry-connector
+     numpy
++    odl-renderer
+     python-resize-image
+     qrcode
++    py-opendisplay
+     requests-toolbelt
++    silabs-ble-ota
+     websocket-client
+     websockets
+   ]
+@@ -50,9 +59,12 @@ buildHomeAssistantComponent (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
 +    pytest-cov-stub
-+    pytest-xdist
-+    time-machine
++    pytest-freezegun
+     pytest-homeassistant-custom-component
+     pytestCheckHook
+-  ];
 +  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  disabledTestPaths = [
-+    # likely pillow mismatch, they test exact raw image output match
-+    "tests/visual/test_color_rendering.py::TestGrayColorVisualRegression::test_gray_text_inline_markup"
-+    "tests/visual/test_layouts.py::TestLayoutVisualRegression::test_dashboard_layout"
-+    "tests/visual/test_plot_rendering.py::TestPlotVisualRegression::test_plot_right_legend"
-+    "tests/visual/test_plot_rendering.py::TestPlotVisualRegression::test_plot_with_axes_and_legend"
-+    "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_basic_text"
-+    "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_colors"
-+    "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_size"
-+    "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_sizes"
-+    "tests/visual/test_transform_rendering.py::TestTransformVisualRegression::test_rotated_text"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "odl_renderer"
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "";
-+    homepage = "https://github.com/OpenDisplay/odl-renderer";
-+    changelog = "https://github.com/OpenDisplay/odl-renderer/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c3a3b02d68a..749b10930bd1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12426,6 +12426,8 @@ self: super: with self; {
++  ++ (home-assistant.getPackages "usb" home-assistant.python3Packages);
  
-   odfpy = callPackage ../development/python-modules/odfpy { };
- 
-+  odl-renderer = callPackage ../development/python-modules/odl-renderer { };
-+
-   odp-amsterdam = callPackage ../development/python-modules/odp-amsterdam { };
- 
-   odsgenerator = callPackage ../development/python-modules/odsgenerator { };
+   disabledTestPaths = [
+     # Probably mismatch in fontconfig priorities
