@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83: 8.3.33 -> 8.3.35
-Date: Sun, 27 Sep 2026 09:54:53 +0000
-Message-ID: <567036.c5854832847@nixpkgs.nixlore.dev>
-In-Reply-To: <567036@nixpkgs.nixlore.dev>
-References: <567036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix update script
+Date: Sun, 27 Sep 2026 10:02:12 +0000
+Message-ID: <566914.r5329847807@nixpkgs.nixlore.dev>
+In-Reply-To: <566914@nixpkgs.nixlore.dev>
+References: <566914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567036#issuecomment-5854832847
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914#pullrequestreview-5329847807
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567415
+Approved.
+
+Thanks!
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
