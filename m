@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhik: 0.4.6 -> 0.4.7
-Date: Sun, 27 Sep 2026 17:44:52 +0000
-Message-ID: <567356.r5331399938@nixpkgs.nixlore.dev>
-In-Reply-To: <567356@nixpkgs.nixlore.dev>
-References: <567356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: use nextest
+Date: Sun, 27 Sep 2026 17:44:54 +0000
+Message-ID: <567465.c5858241685@nixpkgs.nixlore.dev>
+In-Reply-To: <567465@nixpkgs.nixlore.dev>
+References: <567465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567356#pullrequestreview-5331399938
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567465#issuecomment-5858241685
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> (Reminder that you can use the merge bot! :))
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Sigh, I always forget when it's not open by the ryan bot.
