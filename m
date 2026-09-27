@@ -1,39 +1,17 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-dotenv: 1.2.2 -> 1.2.3
-Date: Sun, 27 Sep 2026 22:43:40 +0000
-Message-ID: <567685.patch.14112126fb4e@nixpkgs.nixlore.dev>
-In-Reply-To: <567685@nixpkgs.nixlore.dev>
-References: <567685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-dotenv: 1.2.2 -> 1.2.3
+Date: Sun, 27 Sep 2026 22:45:12 +0000
+Message-ID: <567677.r5332481145@nixpkgs.nixlore.dev>
+In-Reply-To: <567677@nixpkgs.nixlore.dev>
+References: <567677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567685/commits/14112126fb4e14b29b13c7f5e322dbd9f6590eb4
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567677#pullrequestreview-5332481145
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-dotenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index 45c24cabc838..a61a543cd199 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-dotenv";
--  version = "1.2.2";
-+  version = "1.2.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "theskumar";
-     repo = "python-dotenv";
-     tag = "v${version}";
--    hash = "sha256-MoBt3QsY5u3r852MtVWZS9tFXpyK8aRZlLG3rpzIVrY=";
-+    hash = "sha256-SfLmKAvMRbeNJOwTYiPf4dAXLxXLnwkDIRex4hai0j0=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, but this PR causes 10401 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
