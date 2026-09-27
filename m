@@ -1,29 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 13:58:50 +0000
-Message-ID: <565378.rc4115610087@nixpkgs.nixlore.dev>
-In-Reply-To: <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev> <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.48.2 -> 0.49.0
+Date: Sun, 27 Sep 2026 13:58:56 +0000
+Message-ID: <565440.c5856507802@nixpkgs.nixlore.dev>
+In-Reply-To: <565440@nixpkgs.nixlore.dev>
+References: <565440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115610087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565440#issuecomment-5856507802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ds/ds4/package.nix b/pkgs/by-name/ds/ds4/package.nix
-> @@ -0,0 +1,215 @@
-> [...]
-> +          pythonEnv
-> +        ]
-> +      } \
-> +      --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
-> +  '';
-> +
-> +  # Only the CPU variant is guaranteed to run without a GPU/device present, so
-> +  # restrict the smoke check to it. GPU variants are validated on real hardware.
-
-```suggestion
-  # Only the CPu variant can run without a GPU
-```
+Successfully created backport PR for `release-26.05`:
+- #567503
