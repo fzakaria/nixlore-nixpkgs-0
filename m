@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdb: make sure python modules are precompiled
-Date: Sun, 27 Sep 2026 10:05:36 +0000
-Message-ID: <567146.closed.1790503536@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 10:05:37 +0000
+Message-ID: <567146.reopened.1790503537@nixpkgs.nixlore.dev>
 In-Reply-To: <567146@nixpkgs.nixlore.dev>
 References: <567146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
