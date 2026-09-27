@@ -1,13 +1,13 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] netbox: 4.6.8 -> 4.7.1
-Date: Sun, 27 Sep 2026 06:59:14 +0000
-Message-ID: <563496.rc4114418517@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 07:33:17 +0000
+Message-ID: <563496.rc4114499789@nixpkgs.nixlore.dev>
 In-Reply-To: <563496.rc4112874058@nixpkgs.nixlore.dev>
 References: <563496@nixpkgs.nixlore.dev> <563496.rc4112874058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#discussion_r4114418517
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#discussion_r4114499789
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      lib.licenses.postgresql
 > +    ];
 
-Upstream seems to only list the postgresql license: https://github.com/Xof/django-pgware/tree/main?tab=License-1-ov-file
-Only that listed on pypi aswell: https://pypi.org/project/django-pgware/
+Good catch! I started from a `nix-init` generated file, and it detected that the content of the LICENSE file was MIT-Modern-Variant, since the last two paragraph are identical, and then combined it with the `pyproject` metadata…
+
+Fixed!
