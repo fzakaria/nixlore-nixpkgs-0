@@ -1,55 +1,100 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "Jappie Klooster" <jappieklooster@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/doc-support: Add official styleguide rendered for documentation
-Date: Sun, 27 Sep 2026 14:18:04 +0000
-Message-ID: <567515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/doc-support: Add official styleguide rendered for documentation
+Date: Sun, 27 Sep 2026 14:18:05 +0000
+Message-ID: <567515.patch.b28cf40e4803@nixpkgs.nixlore.dev>
+In-Reply-To: <567515@nixpkgs.nixlore.dev>
+References: <567515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515/commits/b28cf40e48038ec98e68b47ee50e8f19df7f2aa5
 X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Renders the styleguide:
-
-https://github.com/user-attachments/assets/88a06cd5-baeb-41fb-9929-72949d611c8e
-
-and just a menu item from docs page:
-
-https://github.com/user-attachments/assets/62809ee9-fbb8-4ddb-a4d4-72511ad4c311
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+it uses pandoc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567515
-base-commit: c04bfcc0431bbf4e5cb4965e10f4c6e424237d84
+ doc/doc-support/header-styleguide.html | 10 ++++++++++
+ doc/doc-support/header.html            |  5 ++++-
+ doc/doc-support/package.nix            |  3 +++
+ doc/doc-support/style-guide-style.html | 10 ++++++++++
+ 4 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 doc/doc-support/header-styleguide.html
+ create mode 100644 doc/doc-support/style-guide-style.html
+
+diff --git a/doc/doc-support/header-styleguide.html b/doc/doc-support/header-styleguide.html
+new file mode 100644
+index 000000000000..d840e39cb574
+--- /dev/null
++++ b/doc/doc-support/header-styleguide.html
+@@ -0,0 +1,10 @@
++
++<div class="manual-header">
++    <nav class="manual-header--tabs">
++        <a class="manual-header--tab" href="index.html">Nixpkgs</a>
++        <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">NixOS</a>
++        <a class="manual-header--tab manual-header--tab-active" href="styleguide.html">Styleguide</a>
++
++    </nav>
++    <span class="manual-header--title">Nixpkgs Styleguide</span>
++</div>
+diff --git a/doc/doc-support/header.html b/doc/doc-support/header.html
+index 1c42f4adcf11..9a3e98de2d2f 100644
+--- a/doc/doc-support/header.html
++++ b/doc/doc-support/header.html
+@@ -1,7 +1,10 @@
++
+ <div class="manual-header">
+     <nav class="manual-header--tabs">
+-        <a class="manual-header--tab manual-header--tab-active" href="#">Nixpkgs</a>
++        <a class="manual-header--tab manual-header--tab-active" href="index.html">Nixpkgs</a>
+         <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">NixOS</a>
++        <a class="manual-header--tab" href="styleguide.html">Styleguide</a>
++
+     </nav>
+     <span class="manual-header--title">Nixpkgs Manual</span>
+ </div>
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 5533a4ca38c9..6418db2ce955 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -16,6 +16,7 @@
+   roboto,
+   treefmt,
+   nixosOptionsDoc,
++  pandoc,
+ }:
+ stdenvNoCC.mkDerivation (
+   finalAttrs:
+@@ -106,6 +107,7 @@ stdenvNoCC.mkDerivation (
+         ${documentation-highlighter}/loader.js
+ 
+       cp -t out ./style.css ./anchor.min.js ./anchor-use.js
++      ${pandoc}/bin/pandoc --include-in-header=${./style-guide-style.html} --include-before-body=${./header-styleguide.html} ${../styleguide.md}  > out/styleguide.html
+ 
+       nixos-render-docs manual html \
+         --manpage-urls ./manpage-urls.json \
+@@ -141,6 +143,7 @@ stdenvNoCC.mkDerivation (
+ 
+       mkdir -p $out/nix-support/
+       echo "doc manual $dest index.html" >> $out/nix-support/hydra-build-products
++      echo "styleguide.html" >> $out/nix-support/hydra-build-products
+       echo "doc manual $dest nixpkgs-manual.epub" >> $out/nix-support/hydra-build-products
+ 
+       runHook postInstall
+diff --git a/doc/doc-support/style-guide-style.html b/doc/doc-support/style-guide-style.html
+new file mode 100644
+index 000000000000..98c1eb2d8e1f
+--- /dev/null
++++ b/doc/doc-support/style-guide-style.html
+@@ -0,0 +1,10 @@
++<link rel="stylesheet" type="text/css" href="style.css">
++
++<style>
++  body{
++      padding:0;
++  }
++  #assumptions-about-the-reader{
++      margin-top: 3em;
++  }
++</style>
