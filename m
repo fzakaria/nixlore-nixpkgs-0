@@ -1,13 +1,13 @@
-From: "Sirius902" <Sirius902@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: add libxfixes to xorgDeps
-Date: Sun, 27 Sep 2026 20:36:52 +0000
-Message-ID: <567631.c5859614422@nixpkgs.nixlore.dev>
-In-Reply-To: <567631@nixpkgs.nixlore.dev>
-References: <567631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jenkinsapi: 0.3.17 -> 0.3.23
+Date: Sun, 27 Sep 2026 20:37:07 +0000
+Message-ID: <567629.c5859616221@nixpkgs.nixlore.dev>
+In-Reply-To: <567629@nixpkgs.nixlore.dev>
+References: <567629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567631#issuecomment-5859614422
-X-GitHub-Login: Sirius902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567629#issuecomment-5859616221
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567631`
-Commit: `0158ecfa910b3dbcc997a34582ffb212b4fb06f3`
+Command: `nixpkgs-review pr 567629`
+Commit: `16754faf479ebd063f79dc31af5e26c54ff7a153`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 2 packages built:
 
-- bottles
+- python313Packages.jenkinsapi
+- python314Packages.jenkinsapi
