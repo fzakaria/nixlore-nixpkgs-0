@@ -1,19 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] freenet-core: init at 0.2.106, nixos/freenet-core: add service
-Date: Sun, 27 Sep 2026 19:00:11 +0000
-Message-ID: <545814.c5858800276@nixpkgs.nixlore.dev>
-In-Reply-To: <545814@nixpkgs.nixlore.dev>
-References: <545814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexiv2: init at 2.16.0
+Date: Sun, 27 Sep 2026 22:22:01 +0000
+Message-ID: <546026.c5860378376@nixpkgs.nixlore.dev>
+In-Reply-To: <546026@nixpkgs.nixlore.dev>
+References: <546026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545814#issuecomment-5858800276
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546026#issuecomment-5860378376
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://github.com/freenet/freenet-core/pull/5073#issuecomment-5684851421
-
-> Because nix is now a deployment path, the governing constraint became Ian's: a peer that does not auto-update is a liability for the network.
-
-I think because upstream freenet fixed the nix support, and that its so unstable, it may not be a good idea to add a freenet package/module to nixpkgs.
+The fix is in #567539, it just temporarily disables the broken tests.
