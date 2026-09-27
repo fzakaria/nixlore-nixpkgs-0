@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: Fix compatibility issue with mapnik
-Date: Sun, 27 Sep 2026 16:56:58 +0000
-Message-ID: <567204.c5857876595@nixpkgs.nixlore.dev>
-In-Reply-To: <567204@nixpkgs.nixlore.dev>
-References: <567204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome{38,40,41,42,43,44,45,46,47}Extensions: drop
+Date: Sun, 27 Sep 2026 16:57:17 +0000
+Message-ID: <567532.merged.1790528237@nixpkgs.nixlore.dev>
+In-Reply-To: <567532@nixpkgs.nixlore.dev>
+References: <567532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567204#issuecomment-5857876595
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567532
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mapnik https://hydra.nixos.org/build/345988088
+Merged into master as e2113362f466b1d6c0c1b06bdf1438d14cbc0cd2.
