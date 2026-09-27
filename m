@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 26.8.2 -> 26.9.2
-Date: Sun, 27 Sep 2026 14:14:33 +0000
-Message-ID: <566705.merged.1790518473@nixpkgs.nixlore.dev>
-In-Reply-To: <566705@nixpkgs.nixlore.dev>
-References: <566705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 27.0.1-58670 -> 27.0.2-58673
+Date: Sun, 27 Sep 2026 14:53:07 +0000
+Message-ID: <566726.c5856934346@nixpkgs.nixlore.dev>
+In-Reply-To: <566726@nixpkgs.nixlore.dev>
+References: <566726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566705
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566726#issuecomment-5856934346
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c04bfcc0431bbf4e5cb4965e10f4c6e424237d84.
+@NixOS/nixpkgs-merge-bot merge
