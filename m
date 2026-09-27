@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xremap: 0.15.13 -> 0.15.14
-Date: Sun, 27 Sep 2026 12:50:19 +0000
-Message-ID: <567470.c5855980083@nixpkgs.nixlore.dev>
-In-Reply-To: <567470@nixpkgs.nixlore.dev>
-References: <567470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: enable rust support
+Date: Sun, 27 Sep 2026 12:52:44 +0000
+Message-ID: <567405.rc4115407759@nixpkgs.nixlore.dev>
+In-Reply-To: <567405.patch.6e9e4313d59b@nixpkgs.nixlore.dev>
+References: <567405@nixpkgs.nixlore.dev> <567405.patch.6e9e4313d59b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567470#issuecomment-5855980083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567405#discussion_r4115407759
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hakan-demirli wants to merge this PR.
+> diff --git a/pkgs/by-name/wa/wasilibc/package.nix b/pkgs/by-name/wa/wasilibc/package.nix
+> @@ -24,13 +33,17 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
+>      repo = "wasi-libc";
+>      tag = "wasi-sdk-${finalAttrs.version}";
+>      hash = "sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: hakan-demirli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hakan-demirli is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+$ nix-build -A wasilibc.src --check
+error: hash mismatch in fixed-output derivation '/nix/store/v7jcvqnahz3l5d9c6n8rg8y0bdar83lr-source.drv':
+           likely URL: (unknown)
+            specified: sha256-iP/SFYvO8zQMwwbY4VvIboO+Kx195L9brpMq8cbsA7c=
+                  got: sha256-7SL/205NkcbJvGsNYX3tjOjwM418y7z0QCUe4WDu4ls=
+        expected path: /nix/store/q6ck9ffigqyqzh4jz87ixi5gf95v1882-source
+             got path: /nix/store/8vkcijkxfm86qhraw3kbmn1g3g30i92q-source
+```
+😉
