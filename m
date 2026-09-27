@@ -1,15 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fromager: temporarily serialize tests
-Date: Sun, 27 Sep 2026 21:54:59 +0000
-Message-ID: <567607.merged.1790546099@nixpkgs.nixlore.dev>
-In-Reply-To: <567607@nixpkgs.nixlore.dev>
-References: <567607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fromager: temporarily serialize tests
+Date: Sun, 27 Sep 2026 21:55:19 +0000
+Message-ID: <567668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567607
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 261ae965db35f28f6c31087a5a9c287900f1987f.
+Bot-based backport to `release-26.05`, triggered by a label in #567607.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567668
+base-commit: 407ad597b493fec49c6fa259f003dbf80a5e4686
