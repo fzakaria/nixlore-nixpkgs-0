@@ -1,17 +1,24 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] xwayland-satellite: 0.8.2 -> 0.8.3
-Date: Sun, 27 Sep 2026 17:20:54 +0000
-Message-ID: <567364.c5858052871@nixpkgs.nixlore.dev>
-In-Reply-To: <567364@nixpkgs.nixlore.dev>
-References: <567364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: 15.4.0 -> 15.5.1
+Date: Sun, 27 Sep 2026 17:23:12 +0000
+Message-ID: <567216.c5858069138@nixpkgs.nixlore.dev>
+In-Reply-To: <567216@nixpkgs.nixlore.dev>
+References: <567216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567364#issuecomment-5858052871
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567216#issuecomment-5858069138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> MithicSpirit is a maintainer of all touched packages on the release-26.05 branch.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Ah, maybe this detail should be added to the documentation. It merely says "of all packages touched by the PR" without specifying that it has to be on the target branch.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-567216-to-release-26.05 origin/release-26.05
+cd .worktree/backport-567216-to-release-26.05
+git switch --create backport-567216-to-release-26.05
+git cherry-pick -x a29dbc255c9c0d3c825689a849f926665053ca61
+```
