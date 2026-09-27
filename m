@@ -1,45 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dorion: 6.13.1 -> 6.13.2
-Date: Sun, 27 Sep 2026 00:02:42 +0000
-Message-ID: <567286.patch.bfdc17373049@nixpkgs.nixlore.dev>
-In-Reply-To: <567286@nixpkgs.nixlore.dev>
-References: <567286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-touch-screen-gui: fix version, modernize
+Date: Sun, 27 Sep 2026 00:03:12 +0000
+Message-ID: <567283.c5851113896@nixpkgs.nixlore.dev>
+In-Reply-To: <567283@nixpkgs.nixlore.dev>
+References: <567283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567286/commits/bfdc17373049aec7e5a4ad159f614c7a7c2e050c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567283#issuecomment-5851113896
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dorion/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-index 0daac4c13d16..b70bf0c500aa 100644
---- a/pkgs/by-name/do/dorion/package.nix
-+++ b/pkgs/by-name/do/dorion/package.nix
-@@ -35,19 +35,19 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dorion";
--  version = "6.13.1";
-+  version = "6.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "SpikeHD";
-     repo = "Dorion";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YyNDzxr+cHC3PL47mblhGH/syCUfxhVUB92rb1GsEbU=";
-+    hash = "sha256-+NG2uOGoJ4oAcsyI7F0gmhXEjuw+QJOskAANk0ynx0c=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-OsoDyaSCrun2hJHNhiqQ9wq1ydE9Zdx9bN9784aEYrw=";
-+  cargoHash = "sha256-V8FHnZLz4K9sShqJbYgiFwXYmTawosKulUGgTvu7Gqo=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 567283`
+Commit: [`9381ad1f2eb3edecb592361bb153a6720c14c625`](https://github.com/NixOS/nixpkgs/commit/9381ad1f2eb3edecb592361bb153a6720c14c625) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9381ad1f2eb3edecb592361bb153a6720c14c625..pull/567283/head))
+Merge: [`e0ff93dc0a180d8e71538a25f3b42dc63ad28962`](https://github.com/NixOS/nixpkgs/commit/e0ff93dc0a180d8e71538a25f3b42dc63ad28962)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36280962906/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mpd-touch-screen-gui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mpd-touch-screen-gui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
