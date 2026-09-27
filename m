@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.9.3 -> 1.10.2
-Date: Sun, 27 Sep 2026 19:08:12 +0000
-Message-ID: <567497.c5858866866@nixpkgs.nixlore.dev>
-In-Reply-To: <567497@nixpkgs.nixlore.dev>
-References: <567497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 12.0.3 -> 12.0.7
+Date: Sun, 27 Sep 2026 19:11:24 +0000
+Message-ID: <567361.c5858897730@nixpkgs.nixlore.dev>
+In-Reply-To: <567361@nixpkgs.nixlore.dev>
+References: <567361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567497#issuecomment-5858866866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567361#issuecomment-5858897730
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 567361`
+Commit: [`5e66c0e2b9f2120296b2a2e193fb640ada6a7bfa`](https://github.com/NixOS/nixpkgs/commit/5e66c0e2b9f2120296b2a2e193fb640ada6a7bfa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e66c0e2b9f2120296b2a2e193fb640ada6a7bfa..pull/567361/head))
+Merge: [`0f6342194b427c8f774828cfe915f3d34d6f80bf`](https://github.com/NixOS/nixpkgs/commit/0f6342194b427c8f774828cfe915f3d34d6f80bf)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36343097097/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nest-cli
