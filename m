@@ -1,15 +1,27 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages with broken sources
-Date: Sun, 27 Sep 2026 14:16:40 +0000
-Message-ID: <565384.c5856633625@nixpkgs.nixlore.dev>
-In-Reply-To: <565384@nixpkgs.nixlore.dev>
-References: <565384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
+Date: Sun, 27 Sep 2026 14:17:56 +0000
+Message-ID: <565378.rc4115670995@nixpkgs.nixlore.dev>
+In-Reply-To: <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
+References: <565378@nixpkgs.nixlore.dev> <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565384#issuecomment-5856633625
-X-GitHub-Login: rc-zb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115670995
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`newlisp` was being fixed in #514276. But it is stuck because I don't know if it is proper to use the archive of another distribution.
+> diff --git a/nixos/modules/services/misc/ds4.nix b/nixos/modules/services/misc/ds4.nix
+> @@ -0,0 +1,320 @@
+> [...]
+> +          RestrictRealtime = true;
+> +          RestrictSUIDSGID = true;
+> +          RestrictAddressFamilies = [
+> +            "AF_INET"
+> +            "AF_INET6"
+> +            "AF_UNIX"
+> +          ];
+> +          SupplementaryGroups = [ "render" ]; # for rocm to access /dev/dri/renderD* devices
+
+I would recommend to give the user that group
