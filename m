@@ -1,41 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.isbnlib: add pkg-resources-backport
-Date: Sun, 27 Sep 2026 20:32:09 +0000
-Message-ID: <567633.patch.62c4412db2c6@nixpkgs.nixlore.dev>
-In-Reply-To: <567633@nixpkgs.nixlore.dev>
-References: <567633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.5 -> 0.8.6
+Date: Sun, 27 Sep 2026 20:32:53 +0000
+Message-ID: <567625.c5859585251@nixpkgs.nixlore.dev>
+In-Reply-To: <567625@nixpkgs.nixlore.dev>
+References: <567625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567633/commits/62c4412db2c62e4d6e78bdec04489bfafba6955b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567625#issuecomment-5859585251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/isbnlib/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+@griffi-gh wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index a6383e0573b1..7907cfcf76c7 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -6,6 +6,7 @@
- 
-   # build-system
-   setuptools,
-+  pkg-resources-backport,
- 
-   # tests
-   pytestCheckHook,
-@@ -29,9 +30,7 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [
--    setuptools # needed for 'pkg_resources'
--  ];
-+  dependencies = [ pkg-resources-backport ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: griffi-gh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: griffi-gh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
