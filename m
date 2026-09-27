@@ -1,49 +1,34 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: =?utf-8?q?Marcell_T=C3=B3th?= <elfenermarcell@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ly: add default session_log setting back
-Date: Sun, 27 Sep 2026 14:54:35 +0000
-Message-ID: <567529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ly: add default session_log setting back
+Date: Sun, 27 Sep 2026 14:54:36 +0000
+Message-ID: <567529.patch.220c688388ad@nixpkgs.nixlore.dev>
+In-Reply-To: <567529@nixpkgs.nixlore.dev>
+References: <567529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567529/commits/220c688388ad290c1b357d8190b3bed5b59cabef
 X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the issue of ly putting its ly-session.log straight into your home directory. This is just 84e16a5d85be91c9bb6031132262ed23e202cd56 (which was reverted) again, since the upstream bug (https://codeberg.org/fairyglade/ly/issues/896) has been fixed.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This fixes the issue of ly putting its ly-session.log straight into your
+home directory. This is just 84e16a5d85be91c9bb6031132262ed23e202cd56
+(which was reverted) again, since the upstream bug
+(https://codeberg.org/fairyglade/ly/issues/896) has been fixed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567529
-base-commit: d4e00cc559c325edc7f8ec7947dd81ef2761c3c4
+ nixos/modules/services/display-managers/ly.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+index c2cecc1d239c..4d327ff07e41 100644
+--- a/nixos/modules/services/display-managers/ly.nix
++++ b/nixos/modules/services/display-managers/ly.nix
+@@ -49,6 +49,7 @@ let
+     setup_cmd = dmcfg.sessionData.wrapper;
+     brightness_up_cmd = "${lib.getExe pkgs.brightnessctl} -q -n s +10%";
+     brightness_down_cmd = "${lib.getExe pkgs.brightnessctl} -q -n s 10%-";
++    session_log = ".local/state/ly-session.log";
+   }
+   // optionalAttrs dmcfg.autoLogin.enable {
+     auto_login_service = "ly-autologin";
