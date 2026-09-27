@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-ide: init at 1.4.200
-Date: Sun, 27 Sep 2026 14:35:02 +0000
-Message-ID: <556070.c5856765560@nixpkgs.nixlore.dev>
-In-Reply-To: <556070@nixpkgs.nixlore.dev>
-References: <556070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freescout: 1.8.235 -> 1.8.241
+Date: Sun, 27 Sep 2026 15:31:18 +0000
+Message-ID: <556331.r5330920003@nixpkgs.nixlore.dev>
+In-Reply-To: <556331@nixpkgs.nixlore.dev>
+References: <556331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556070#issuecomment-5856765560
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556331#pullrequestreview-5330920003
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not build from source?
+Approved.
+
+LGMT. Found no changes in the changelogs that appear to be breaking.
+
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>
