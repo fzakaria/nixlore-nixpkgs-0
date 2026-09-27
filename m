@@ -1,47 +1,53 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.vfblib: 0.11.7 -> 0.12.2
-Date: Sun, 27 Sep 2026 09:25:52 +0000
-Message-ID: <567395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.vfblib: 0.11.7 -> 0.12.2
+Date: Sun, 27 Sep 2026 09:25:53 +0000
+Message-ID: <567395.patch.93a1968667e6@nixpkgs.nixlore.dev>
+In-Reply-To: <567395@nixpkgs.nixlore.dev>
+References: <567395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567395/commits/93a1968667e677b2b159afd84c109724e8614178
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567395
-base-commit: 97059e5ecd707df94f104cfd77b0ac0e2c14881c
+ pkgs/development/python-modules/vfblib/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vfblib/default.nix b/pkgs/development/python-modules/vfblib/default.nix
+index c2ec176fcfc6..046ee25a96a0 100644
+--- a/pkgs/development/python-modules/vfblib/default.nix
++++ b/pkgs/development/python-modules/vfblib/default.nix
+@@ -15,19 +15,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "vfblib";
+-  version = "0.11.7";
++  version = "0.12.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "LucasFonts";
+     repo = "vfbLib";
+     tag = "v${version}";
+-    hash = "sha256-q+k0C6bc81otH3PipbY3a54uZND9wuL5YBxbir3QszQ=";
++    hash = "sha256-QjGER9jlNc6sbbWGDrJ5Xa2qZLQgV9Pa3ENnOd4snuc=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.12.1,<0.13" "uv_build"
++      --replace-fail "uv_build>=0.12.23,<0.13" "uv_build"
+   '';
+ 
+   build-system = [
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "ufonormalizer"
++    "fonttools"
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
