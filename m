@@ -1,42 +1,59 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "Zebreus" <zebreus@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] photini: 2024.9.1 -> 2026.8.0
-Date: Sun, 27 Sep 2026 12:50:02 +0000
-Message-ID: <567480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] photini: 2024.9.1 -> 2026.8.0
+Date: Sun, 27 Sep 2026 12:50:03 +0000
+Message-ID: <567480.patch.167d44ef18f0@nixpkgs.nixlore.dev>
+In-Reply-To: <567480@nixpkgs.nixlore.dev>
+References: <567480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567480/commits/167d44ef18f0918a0521cbd8bbfed69156593e60
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates photini to the latest version 2026.8.0 ([changelog](https://github.com/jim-easterbrook/Photini/blob/2026.8.0/CHANGELOG.txt)).
+Also fix meta.changelog, which pointed to a 404 readthedocs page.
 
-The initial draft for this PR was generated with claude-code and claude opus 5.5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: claude-code with claude opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567480
-base-commit: 46adb4465a4a90127f8e5ef686e6a624a9855edd
+ pkgs/by-name/ph/photini/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ph/photini/package.nix b/pkgs/by-name/ph/photini/package.nix
+index 9b63d78157d3..64218e88a151 100644
+--- a/pkgs/by-name/ph/photini/package.nix
++++ b/pkgs/by-name/ph/photini/package.nix
+@@ -7,21 +7,21 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "photini";
+-  version = "2024.9.1";
++  version = "2026.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jim-easterbrook";
+     repo = "Photini";
+     tag = finalAttrs.version;
+-    hash = "sha256-0jr1mNejCF0yW9LkrrsOTcE4ZPGZrMU9Pnt0eXD+3YQ=";
++    hash = "sha256-IztPABT/CVTyWS0bIrypJ05Gk2UlXr3HN7nLCNpejmE=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools-scm ];
+   dependencies = with python3Packages; [
+     pyside6
+     cachetools
+-    appdirs
++    platformdirs
+     chardet
+     exiv2
+     filetype
+@@ -39,7 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://github.com/jim-easterbrook/Photini";
+-    changelog = "https://photini.readthedocs.io/en/release-${finalAttrs.version}/misc/changelog.html";
++    changelog = "https://github.com/jim-easterbrook/Photini/blob/${finalAttrs.src.tag}/CHANGELOG.txt";
+     description = "Easy to use digital photograph metadata (Exif, IPTC, XMP) editing application";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ zebreus ];
