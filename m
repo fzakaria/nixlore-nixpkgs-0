@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashgbx: 4.4 -> 5.1
-Date: Sun, 27 Sep 2026 23:41:29 +0000
-Message-ID: <567694.c5860909721@nixpkgs.nixlore.dev>
-In-Reply-To: <567694@nixpkgs.nixlore.dev>
-References: <567694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream-plugins: run the test suite as a NixOS VM test
+Date: Sun, 27 Sep 2026 23:41:38 +0000
+Message-ID: <567698.rc4117487093@nixpkgs.nixlore.dev>
+In-Reply-To: <567698.rc4117482305@nixpkgs.nixlore.dev>
+References: <567698@nixpkgs.nixlore.dev> <567698.rc4117482305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567694#issuecomment-5860909721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567698#discussion_r4117487093
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamnorris wants to merge this PR.
+> diff --git a/nixos/tests/buildstream-plugins.nix b/nixos/tests/buildstream-plugins.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      # buildbox-casd finds `buildbox-fuse` on PATH and defaults to real
+> +      # FUSE-based staging, which needs `/dev/fuse` and a working mount
+> +      # path (via setuid `fusermount3`) that the Nix build sandbox can't
+> +      # provide; that's why the plain derivation check has to force the
+> +      # hardlink/copy stager instead. Running here as a VM test instead
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: grahamnorris is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: grahamnorris is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+I think the real issue is that /dev/fuse isn’t accessible
