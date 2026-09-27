@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pydantic-graph: 2.31.1 -> 2.51.0
-Date: Sun, 27 Sep 2026 23:42:35 +0000
-Message-ID: <567680.c5860916840@nixpkgs.nixlore.dev>
-In-Reply-To: <567680@nixpkgs.nixlore.dev>
-References: <567680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream-plugins: run the test suite as a NixOS VM test
+Date: Sun, 27 Sep 2026 23:44:46 +0000
+Message-ID: <567698.rc4117496092@nixpkgs.nixlore.dev>
+In-Reply-To: <567698.rc4117482305@nixpkgs.nixlore.dev>
+References: <567698@nixpkgs.nixlore.dev> <567698.rc4117482305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567680#issuecomment-5860916840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567698#discussion_r4117496092
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add changelog urls into commit message bodies if at all possible next time. I know the range here is huge, so I'm okay with ignoring that rule.
+> diff --git a/nixos/tests/buildstream-plugins.nix b/nixos/tests/buildstream-plugins.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  nodes.machine =
+> +    { pkgs, ... }:
+> +    {
+> +      # buildbox-casd finds `buildbox-fuse` on PATH and defaults to real
+> +      # FUSE-based staging, which needs `/dev/fuse` and a working mount
+> +      # path (via setuid `fusermount3`) that the Nix build sandbox can't
+> +      # provide; that's why the plain derivation check has to force the
+> +      # hardlink/copy stager instead. Running here as a VM test instead
+
+We could, but I think I'd prefer to run the tests that need FUSE in a VM. I don't particularly want to interfere with unprivileged users and mount namespaces, as I think it'll add to the long-term maintenance, and it differs from how upstream test.
