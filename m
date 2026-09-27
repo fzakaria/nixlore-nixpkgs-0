@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: purge utilize in favor of use according to styleguide
-Date: Sun, 27 Sep 2026 09:16:51 +0000
-Message-ID: <567384.r5329696773@nixpkgs.nixlore.dev>
-In-Reply-To: <567384@nixpkgs.nixlore.dev>
-References: <567384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fribidi: 1.0.16 -> 1.0.17, modernize, adopt
+Date: Sun, 27 Sep 2026 09:17:17 +0000
+Message-ID: <567373.merged.1790500637@nixpkgs.nixlore.dev>
+In-Reply-To: <567373@nixpkgs.nixlore.dev>
+References: <567373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567384#pullrequestreview-5329696773
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should only apply the style guide to NixOS option descriptions and actual doc pages. Not to anything in `pkgs/`
+Merged into staging as 760b9fc0f8dd3b3b23e88e9feddf57a1249ea2fd.
