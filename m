@@ -1,29 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt.withConfig: use `runCommand` in place of `runCommandLocal` in `check` drv
-Date: Sun, 27 Sep 2026 14:10:56 +0000
-Message-ID: <567337.rc4115645487@nixpkgs.nixlore.dev>
-In-Reply-To: <567337.rc4114608841@nixpkgs.nixlore.dev>
-References: <567337@nixpkgs.nixlore.dev> <567337.rc4114608841@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Dbus connection error
+Date: Sun, 27 Sep 2026 14:14:44 +0000
+Message-ID: <567313.c5856619643@nixpkgs.nixlore.dev>
+In-Reply-To: <567313@nixpkgs.nixlore.dev>
+References: <567313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567337#discussion_r4115645487
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567313#issuecomment-5856619643
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treefmt/check-wrapper.nix b/pkgs/by-name/tr/treefmt/check-wrapper.nix
-> @@ -11,18 +12,20 @@
->    Input argument is the path to the project tree.
->  */
->  project:
-> -runCommandLocal "${lib.getName wrapper}-check"
-> +runCommand "${lib.getName wrapper}-check"
+Thanks for the detailed report! I'm the author of 5c636d9 and took a close look — as far as I can tell, the regression came from #553446 rather than this commit:
 
-Discussed this in person. The missing piece of the puzzle for me was that forcing a local build means that we must fetch build-time dependencies (treefmt itself, formatters, etc) while fetching from a substituter would only fetch the empty `touch $out` output.
+- Your nixpkgs update fixed it by pulling in the revert of #553446 (#563795), while 5c636d9 is still in effect in master — so if this commit were the cause, the issue would have stayed.
+- In this scenario old and new code behave identically: both list users via logind `ListUsers` (root only shows up once run0 creates a session). With that session alive, the old D-Bus lookups succeed too, so the old code forked the same root child and failed the same way at `new_session()` (`/run/user/0/bus` not up yet). The "/run/user/0 wouldn't exist → skip" behavior mentioned in the other thread is just the new skip branch; the old code had no skip at all.
 
-Since we need to fetch in either scenario, we may as well favour the lightweight option that does not fetch transitive build-time dependencies.
-
-There's probably an argument that in normal usage those inputs should be in-store already. Or you could argue that since `project` is such a moving target, it is likely that you'll need the build-inputs almost every time anyway. However, I suppose it's reasonable for the all-inputs-unchanged scenario to avoid pulling build-inputs and rebuilding, even if that means pulling an empty installable (output) from a substituter.
-
-Therefore, from this perspective, I can get behind this change.
+One real gap this does highlight, though: stc treats "user manager up but session bus not ready" as a hard failure (exit 4). If run0 sessions come back someday, a short wait/retry on the user bus would make that window safe.
