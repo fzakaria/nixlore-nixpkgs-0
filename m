@@ -1,31 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] various: add CPE parts
-Date: Sun, 27 Sep 2026 12:02:15 +0000
-Message-ID: <567438.rc4115258905@nixpkgs.nixlore.dev>
-In-Reply-To: <567438.patch.62a09d5a5070@nixpkgs.nixlore.dev>
-References: <567438@nixpkgs.nixlore.dev> <567438.patch.62a09d5a5070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] traccar: 6.13.0 -> 6.13.3
+Date: Sun, 27 Sep 2026 12:03:11 +0000
+Message-ID: <567460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567438#discussion_r4115258905
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-> @@ -144,5 +144,9 @@ symlinkJoin {
->        mainProgram
->        platforms
->        ;
-> +
-> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "prismlauncher" finalAttrs.version // {
-> +      product = "prism_launcher";
-> +    };
+Bot-based backport to `release-26.05`, triggered by a label in #519008.
 
-```suggestion
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-    identifiers = {
-      inherit (prismlauncher'.meta.identifiers) cpeParts;
-    };
-```
-Why not like this?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567460
+base-commit: 1a9c8398d28845cf3c594f5f231721ce3bc47eef
