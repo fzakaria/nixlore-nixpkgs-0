@@ -1,15 +1,17 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] traccar: 6.13.0 -> 6.13.3
-Date: Sun, 27 Sep 2026 12:06:13 +0000
-Message-ID: <567460.c5855668813@nixpkgs.nixlore.dev>
-In-Reply-To: <567460@nixpkgs.nixlore.dev>
-References: <567460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.10.1_=E2=86=92_2.0.1?=
+Date: Sun, 27 Sep 2026 12:06:49 +0000
+Message-ID: <567439.c5855672823@nixpkgs.nixlore.dev>
+In-Reply-To: <567439@nixpkgs.nixlore.dev>
+References: <567439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567460#issuecomment-5855668813
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567439#issuecomment-5855672823
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixtamal-fulfilling-input-pinning-for-nix/74745/58
