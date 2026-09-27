@@ -1,29 +1,27 @@
-From: "maxicode2" <maxicode2@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] applesauce: 0.5.21 -> 0.5.30
-Date: Sun, 27 Sep 2026 01:51:10 +0000
-Message-ID: <567311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kexec-tools, nixos/kexec: add maintainer
+Date: Sun, 27 Sep 2026 01:52:47 +0000
+Message-ID: <567312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567311
-X-GitHub-Login: maxicode2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567312
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Changelog: https://github.com/Dr-Emann/applesauce/releases/tag/applesauce-cli-v0.5.30
 
 ## Things done
 
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -45,5 +43,5 @@ Changelog: https://github.com/Dr-Emann/applesauce/releases/tag/applesauce-cli-v0
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567311
-base-commit: 7276cb9606b276cc01b488cd60498265f42fcd7e
+GitHub: https://github.com/NixOS/nixpkgs/pull/567312
+base-commit: e38e60d7155bd0848ea3ffe4aacad1c13608c450
