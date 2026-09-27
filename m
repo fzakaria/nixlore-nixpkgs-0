@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "preprocessor" <preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6-camera-bins: fix version
-Date: Sun, 27 Sep 2026 16:53:14 +0000
-Message-ID: <561643.r5331223137@nixpkgs.nixlore.dev>
-In-Reply-To: <561643@nixpkgs.nixlore.dev>
-References: <561643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivsc-firmware: fix version
+Date: Sun, 27 Sep 2026 19:19:29 +0000
+Message-ID: <561652.c5858992261@nixpkgs.nixlore.dev>
+In-Reply-To: <561652@nixpkgs.nixlore.dev>
+References: <561652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561643#pullrequestreview-5331223137
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561652#issuecomment-5858992261
+X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+I see, I didn't realize that. I'll close this 👍
