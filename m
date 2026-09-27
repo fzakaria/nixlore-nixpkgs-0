@@ -1,31 +1,37 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git{Minimal,SVN,Full,-doc}: move to by-name
+Subject: [PATCH 07/27] coq-kernel: refer to the dev output of OCaml libraries
 Date: Sun, 27 Sep 2026 09:38:07 +0000
-Message-ID: <567404.c5854713867@nixpkgs.nixlore.dev>
-In-Reply-To: <567404@nixpkgs.nixlore.dev>
-References: <567404@nixpkgs.nixlore.dev>
+Message-ID: <567406.patch.b992a9a058db@nixpkgs.nixlore.dev>
+In-Reply-To: <567406@nixpkgs.nixlore.dev>
+References: <567406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567404#issuecomment-5854713867
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567406/commits/b992a9a058dbc71708c968a6ce5dabf4faf98551
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 8d5d270900d3fc75655ea2d9d248b234f6631439 → 6eac1f27493b9fcb5cfbc13b2d30c24ccc61873c
+OCaml libraries may live in the dev output of their package.
 
-Expand this for a reproducible command.
-```sh
-npb --base 8d5d270900d3fc75655ea2d9d248b234f6631439 --head 6eac1f27493b9fcb5cfbc13b2d30c24ccc61873c -s x86_64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-Authored-By: AI-George AI-Shammas <ai-georgyo@shamm.as>
+---
+ pkgs/by-name/co/coq-kernel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-### `x86_64-linux`
-
-No changes.
+diff --git a/pkgs/by-name/co/coq-kernel/package.nix b/pkgs/by-name/co/coq-kernel/package.nix
+index 1b674ef7cd43..e64c14243c7d 100644
+--- a/pkgs/by-name/co/coq-kernel/package.nix
++++ b/pkgs/by-name/co/coq-kernel/package.nix
+@@ -83,8 +83,8 @@ let
+       }
+       {
+         name = "OCAMLPATH";
+-        value = lib.concatStringsSep ":" (
+-          map (x: "${x}/lib/ocaml/${coq.ocaml.version}/site-lib/") ([ coq.ocamlPackages.findlib ] ++ packages)
++        value = lib.makeSearchPathOutput "dev" "lib/ocaml/${coq.ocaml.version}/site-lib" (
++          [ coq.ocamlPackages.findlib ] ++ packages
+         );
+       }
+     ];
