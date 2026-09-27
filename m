@@ -1,38 +1,38 @@
 From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.grpcio-reflection: 1.83.1 -> 1.84.0
-Date: Sun, 27 Sep 2026 16:55:29 +0000
-Message-ID: <567560.patch.7da1ce38d962@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.grpcio-status: 1.83.1 -> 1.84.0
+Date: Sun, 27 Sep 2026 16:55:30 +0000
+Message-ID: <567560.patch.cb9818dfd5da@nixpkgs.nixlore.dev>
 In-Reply-To: <567560@nixpkgs.nixlore.dev>
 References: <567560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567560/commits/7da1ce38d9623d7d97969419a978140d650b72aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567560/commits/cb9818dfd5daf64ab9237f557a0ef002c24fd8d5
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio-reflection/default.nix | 4 ++--
+ pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-reflection/default.nix b/pkgs/development/python-modules/grpcio-reflection/default.nix
-index 0b640f0e32d1..793c3e7ae9bc 100644
---- a/pkgs/development/python-modules/grpcio-reflection/default.nix
-+++ b/pkgs/development/python-modules/grpcio-reflection/default.nix
+diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
+index 91cad68190e6..c84e1a0007ef 100644
+--- a/pkgs/development/python-modules/grpcio-status/default.nix
++++ b/pkgs/development/python-modules/grpcio-status/default.nix
 @@ -12,13 +12,13 @@
  # nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-reflection";
+   pname = "grpcio-status";
 -  version = "1.83.1";
 +  version = "1.84.0";
-   pyproject = true;
+   format = "setuptools";
  
    src = fetchPypi {
-     pname = "grpcio_reflection";
+     pname = "grpcio_status";
      inherit version;
--    hash = "sha256-wzlT8urhMTqx0sK2oc7G3a6+Z2PaGyYxmAeS2XkuYjM=";
-+    hash = "sha256-Br89fYzvmvvMch7lIZFlK0SDgxd0JV4XRASw4FUXQbw=";
+-    hash = "sha256-wIyNVT1quW7/rh2SODneIpJvWjFqlC9IpIBA4EfFF68=";
++    hash = "sha256-XK8ounGEuB9hi19/CUhZ/SVBv0KdIYm7vNcVycLNzuI=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''
