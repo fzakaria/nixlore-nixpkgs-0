@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-buildtools: 10.0.1 -> 10.1.0
-Date: Sun, 27 Sep 2026 20:12:22 +0000
-Message-ID: <566882.c5859433246@nixpkgs.nixlore.dev>
-In-Reply-To: <566882@nixpkgs.nixlore.dev>
-References: <566882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ocamlPackages.*: fix homepages
+Date: Sun, 27 Sep 2026 20:36:23 +0000
+Message-ID: <566982.c5859611027@nixpkgs.nixlore.dev>
+In-Reply-To: <566982@nixpkgs.nixlore.dev>
+References: <566982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566882#issuecomment-5859433246
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566982#issuecomment-5859611027
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nixpkgs-merge-bot merge
+thanks!
