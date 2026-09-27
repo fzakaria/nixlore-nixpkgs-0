@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt.withConfig: use `runCommand` in place of `runCommandLocal` in `check` drv
-Date: Sun, 27 Sep 2026 08:13:02 +0000
-Message-ID: <567337.r5329459464@nixpkgs.nixlore.dev>
-In-Reply-To: <567337@nixpkgs.nixlore.dev>
-References: <567337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.unstrctrd: 0.4 -> 0.5
+Date: Sun, 27 Sep 2026 08:13:33 +0000
+Message-ID: <567159.merged.1790496813@nixpkgs.nixlore.dev>
+In-Reply-To: <567159@nixpkgs.nixlore.dev>
+References: <567159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567337#pullrequestreview-5329459464
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567159
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial thoughts. I'm unconvinced we _don't_ want `local` here, as this feels like the normal use-case for it.
-
-It'd also be nice for the two/three changes to be two/three commits, as they seem like distinct logical units.
+Merged into master as 48f36b907942f05436b2cb69acaed031a3e84a1c.
