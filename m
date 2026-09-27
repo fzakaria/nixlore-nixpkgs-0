@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: inline meta.homepage in src url
-Date: Sun, 27 Sep 2026 15:42:37 +0000
-Message-ID: <565396.merged.1790523757@nixpkgs.nixlore.dev>
-In-Reply-To: <565396@nixpkgs.nixlore.dev>
-References: <565396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
+Date: Sun, 27 Sep 2026 19:23:49 +0000
+Message-ID: <565236.r5331691076@nixpkgs.nixlore.dev>
+In-Reply-To: <565236@nixpkgs.nixlore.dev>
+References: <565236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565396
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#pullrequestreview-5331691076
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9040d8353ff7d120075c83fd0d72d1d46be63f0.
+Approved.
+
+I personally think this is the best approach that has been suggested and it fixes an issue that a user is having. Let's get this merged and _then_ we can discuss the bike shed
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
