@@ -1,52 +1,74 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prosody: 13.0.6 -> 13.0.7
-Date: Sun, 27 Sep 2026 06:16:27 +0000
-Message-ID: <567346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prosody: 13.0.6 -> 13.0.7
+Date: Sun, 27 Sep 2026 06:16:28 +0000
+Message-ID: <567346.patch.11dd9038e417@nixpkgs.nixlore.dev>
+In-Reply-To: <567346@nixpkgs.nixlore.dev>
+References: <567346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567346/commits/11dd9038e417ada4a142640e8dfbe035e0592f8d
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream release announcement: https://blog.prosody.im/prosody-13.0.7-released/
-
-I have removed the import of `cloud_notify` from the community modules, since this module is part of prosody by default since v13.0. The community module now consists only of a README file:
-https://hg.prosody.im/prosody-modules/file/e80e68d68faa/mod_cloud_notify
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567346
-base-commit: 819e16381c15492f167d0f15a531407a187f35d6
+ pkgs/by-name/pr/prosody/package.nix | 28 +++++++---------------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prosody/package.nix b/pkgs/by-name/pr/prosody/package.nix
+index 9f613accd815..05b3fc5f7ee3 100644
+--- a/pkgs/by-name/pr/prosody/package.nix
++++ b/pkgs/by-name/pr/prosody/package.nix
+@@ -37,27 +37,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prosody";
+-  version = "13.0.6"; # also update communityModules
++  version = "13.0.7"; # also update communityModules
+ 
+   src = fetchurl {
+     url = "https://prosody.im/downloads/source/prosody-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-7GlvnPViw69KBLB9P7NqHO3MTmmjkv3c/FJLxn2TBQ8=";
++    hash = "sha256-9nHfPHU1xyaa/IlXnqJvwT0QBrQO9d9My3GlYBl/FRs=";
+   };
+ 
+-  # The following community modules are necessary for the nixos module
+-  # prosody module to comply with XEP-0423 and provide a working
+-  # default setup.
+-  nixosModuleDeps = [
+-    "cloud_notify"
+-  ];
+-
+   # A note to all those merging automated updates: Please also update this
+   # attribute as some modules might not be compatible with a newer prosody
+   # version.
+   communityModules = fetchhg {
+     url = "https://hg.prosody.im/prosody-modules";
+-    rev = "15a7749c7acb";
+-    hash = "sha256-RvhPV6YMdwxxIeHhpqXPfBh6087PAPAQV8D+stpXmBs=";
++    rev = "e80e68d68faa";
++    hash = "sha256-WYMWIlWsOywQ02gg5ywrz7G1DqnLLWLQynXHcfl2us0=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -93,16 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # the wrapping should go away once lua hook is fixed
+   postInstall = ''
+-    ${lib.concatMapStringsSep "\n"
+-      (module: ''
+-        cp -r ${finalAttrs.communityModules}/mod_${module} $out/lib/prosody/modules/
+-      '')
+-      (
+-        lib.lists.unique (
+-          finalAttrs.nixosModuleDeps ++ withCommunityModules ++ withOnlyInstalledCommunityModules
+-        )
+-      )
+-    }
++    ${lib.concatMapStringsSep "\n" (module: ''
++      cp -r ${finalAttrs.communityModules}/mod_${module} $out/lib/prosody/modules/
++    '') (lib.lists.unique (withCommunityModules ++ withOnlyInstalledCommunityModules))}
+     make -C tools/migration install
+   '';
+ 
