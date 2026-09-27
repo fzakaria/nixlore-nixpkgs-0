@@ -1,20 +1,48 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Dbus connection error
-Date: Sun, 27 Sep 2026 14:14:44 +0000
-Message-ID: <567313.c5856619643@nixpkgs.nixlore.dev>
-In-Reply-To: <567313@nixpkgs.nixlore.dev>
-References: <567313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mnamer: 2.6.0 -> 2.7.2; adopt
+Date: Sun, 27 Sep 2026 14:16:00 +0000
+Message-ID: <567513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567313#issuecomment-5856619643
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567513
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the detailed report! I'm the author of 5c636d9 and took a close look — as far as I can tell, the regression came from #553446 rather than this commit:
+## Things done
 
-- Your nixpkgs update fixed it by pulling in the revert of #553446 (#563795), while 5c636d9 is still in effect in master — so if this commit were the cause, the issue would have stayed.
-- In this scenario old and new code behave identically: both list users via logind `ListUsers` (root only shows up once run0 creates a session). With that session alive, the old D-Bus lookups succeed too, so the old code forked the same root child and failed the same way at `new_session()` (`/run/user/0/bus` not up yet). The "/run/user/0 wouldn't exist → skip" behavior mentioned in the other thread is just the new skip branch; the old code had no skip at all.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - renamed a directory of torrented files (just nixos ISOs of course) I had flying around locally
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-One real gap this does highlight, though: stc treats "user manager up but session bus not ready" as a hard failure (exit 4). If run0 sessions come back someday, a short wait/retry on the user bus would make that window safe.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567513
+base-commit: edec63ce4fa0527f9c76657d1fc3e6bc5f9b97e7
