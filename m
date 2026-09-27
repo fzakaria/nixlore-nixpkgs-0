@@ -1,15 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.notobuilder: 0-unstable-2026-06-26 -> 0-unstable-2026-09-24
-Date: Sun, 27 Sep 2026 13:56:59 +0000
-Message-ID: <567396.merged.1790517419@nixpkgs.nixlore.dev>
-In-Reply-To: <567396@nixpkgs.nixlore.dev>
-References: <567396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kitty: 0.48.2 -> 0.49.0
+Date: Sun, 27 Sep 2026 13:58:54 +0000
+Message-ID: <567503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567396
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567503
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 333eadd9a506a0785cd039666a69fbcece13c6d0.
+Bot-based backport to `release-26.05`, triggered by a label in #565440.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567503
+base-commit: 53605f6efa3494af4c52d87e637324090cb1e2ca
