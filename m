@@ -1,19 +1,27 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf-indic: use mirror URL for source
-Date: Sun, 27 Sep 2026 10:09:10 +0000
-Message-ID: <566077.r5329871730@nixpkgs.nixlore.dev>
-In-Reply-To: <566077@nixpkgs.nixlore.dev>
-References: <566077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.9.61 -> 0.9.66
+Date: Sun, 27 Sep 2026 11:21:41 +0000
+Message-ID: <566113.c5855379161@nixpkgs.nixlore.dev>
+In-Reply-To: <566113@nixpkgs.nixlore.dev>
+References: <566113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566077#pullrequestreview-5329871730
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566113#issuecomment-5855379161
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Changes look alright and it builds fine for me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Command: `nixpkgs-review pr 566113`
+Commit: `913b6c23f494f54b330f83abe9c9283fe66b0c0d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- graphify
