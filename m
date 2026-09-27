@@ -1,15 +1,26 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport staging-26.05] fribidi: 1.0.16 -> 1.0.17, modernize, adopt
-Date: Sun, 27 Sep 2026 11:31:03 +0000
-Message-ID: <567387.merged.1790508663@nixpkgs.nixlore.dev>
-In-Reply-To: <567387@nixpkgs.nixlore.dev>
-References: <567387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix{60,70,74}.plugins.{ember-plus,mongodb,mssql,postgresql}: Init
+Date: Sun, 27 Sep 2026 11:31:06 +0000
+Message-ID: <567440.r5330106965@nixpkgs.nixlore.dev>
+In-Reply-To: <567440@nixpkgs.nixlore.dev>
+References: <567440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567387
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567440#pullrequestreview-5330106965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 4a1369d33b2fa15c77bf25556e4b5226e27922fe.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
