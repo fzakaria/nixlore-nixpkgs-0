@@ -1,10 +1,12 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cycle: init at 0.1.0
-Date: Sun, 27 Sep 2026 16:26:41 +0000
-Message-ID: <567549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cycle: init at 0.1.0
+Date: Sun, 27 Sep 2026 16:26:42 +0000
+Message-ID: <567549.patch.f745bc24b460@nixpkgs.nixlore.dev>
+In-Reply-To: <567549@nixpkgs.nixlore.dev>
+References: <567549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567549/commits/f745bc24b460ea1c7d076c3d14bb024cf7e4c9d6
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,47 @@ Content-Transfer-Encoding: 8bit
 https://github.com/thedenisnikulin/cycle
 
 Assisted-by: nix-init
-
-Does not have any `--help` or `--version` flag, which is why no `versionCheckHook` is configured.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567549
-base-commit: 6b59be98c8ba40466b4f38e79edb5f4402bf899b
+ pkgs/by-name/cy/cycle/package.nix | 33 +++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/cy/cycle/package.nix
+
+diff --git a/pkgs/by-name/cy/cycle/package.nix b/pkgs/by-name/cy/cycle/package.nix
+new file mode 100644
+index 000000000000..4fef22104a73
+--- /dev/null
++++ b/pkgs/by-name/cy/cycle/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "cycle";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "thedenisnikulin";
++    repo = "cycle";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pQo2Tr/RZPjn5TcKxrk7r+NHbcAZzqza9JQhMdGrKTc=";
++  };
++
++  vendorHash = null;
++
++  ldflags = [ "-s" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Toggle / increment / decrement whatever comes in on stdin";
++    homepage = "https://github.com/thedenisnikulin/cycle";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "cycle";
++  };
++})
