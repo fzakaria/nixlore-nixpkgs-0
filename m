@@ -1,120 +1,51 @@
-From: "Anish Pallati" <i@anish.land>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.citus: 13.0.3 -> 14.2.0
-Date: Sun, 27 Sep 2026 20:10:12 +0000
-Message-ID: <567619.patch.0029d87979c1@nixpkgs.nixlore.dev>
-In-Reply-To: <567619@nixpkgs.nixlore.dev>
-References: <567619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] zug: disable failing test with gcc 16
+Date: Sun, 27 Sep 2026 20:13:13 +0000
+Message-ID: <567620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567619/commits/0029d87979c15eee774ef648130381e8f9e80710
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567620
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/servers/sql/postgresql/ext/citus.nix | 60 +++++++++++++----------
- 1 file changed, 35 insertions(+), 25 deletions(-)
+gcc 16 changed the behavior of std::generate_anonical to match P0952R2, which changes some of the properties of random function output. the simple random_sample test relied on these properties, and now fails. an issue has been open upstream since may 2026, with no response. to work around this, we disable the offending test.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
-index 0eb7b7cb9634..0dcc15df71c1 100644
---- a/pkgs/servers/sql/postgresql/ext/citus.nix
-+++ b/pkgs/servers/sql/postgresql/ext/citus.nix
-@@ -1,7 +1,6 @@
- {
-   curl,
-   fetchFromGitHub,
--  fetchpatch,
-   lib,
-   lz4,
-   postgresql,
-@@ -9,32 +8,53 @@
-   postgresqlTestExtension,
- }:
- 
-+let
-+  # "Our soft policy for Postgres version compatibility is to support Citus'
-+  # latest release with Postgres' 3 latest releases."
-+  # https://www.citusdata.com/updates/v12-0/#deprecated_features
-+  sources = {
-+    "18" = {
-+      version = "14.2.0";
-+      hash = "sha256-iJb+aUcTeN9BLil72/KG8jObU79Cmyl49UDz7iCUAMk=";
-+    };
-+    "17" = {
-+      version = "14.2.0";
-+      hash = "sha256-iJb+aUcTeN9BLil72/KG8jObU79Cmyl49UDz7iCUAMk=";
-+    };
-+    "16" = {
-+      version = "14.2.0";
-+      hash = "sha256-iJb+aUcTeN9BLil72/KG8jObU79Cmyl49UDz7iCUAMk=";
-+    };
-+    "15" = {
-+      version = "13.4.0";
-+      hash = "sha256-o3RFtOlkBvgFFfT1+BlTD6XbAOiSzBPaMi6/m8i7+9k=";
-+    };
-+  };
-+
-+  source =
-+    sources.${lib.versions.major postgresql.version} or {
-+      version = "";
-+      hash = throw "Source for citus is not available for ${postgresql.version}";
-+    };
-+in
- postgresqlBuildExtension (finalAttrs: {
-   pname = "citus";
--  version = "13.0.3";
-+  inherit (source) version;
- 
-   src = fetchFromGitHub {
-     owner = "citusdata";
-     repo = "citus";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tQ2YkMUeziz+dhfXtfuK0x8PWH3vfoJiVbE+YvQ/Gzc=";
-+    inherit (source) hash;
-   };
- 
--  patches = [
--    # Even though this commit is on main since Sep 2023, it hasn't made its way to the release-13.0 branch, yet.
--    # https://github.com/citusdata/citus/pull/7221
--    # Fixes build for PG 16 + 17 on darwin
--    (fetchpatch {
--      url = "https://github.com/citusdata/citus/commit/0f28a69f12418d211ffba5f7ddd222fd0c47daeb.patch";
--      hash = "sha256-8JAM+PUswzbdlAZUpRApgO0eBsMbUHFdFGsdATsG88I=";
--    })
--  ];
--
-   buildInputs = [
-     curl
-     lz4
-   ];
- 
-+  enableUpdateScript = false;
-+
-   passthru.tests.extension = postgresqlTestExtension {
-     inherit (finalAttrs) finalPackage;
-     postgresqlExtraSettings = ''
-@@ -63,20 +83,10 @@ postgresqlBuildExtension (finalAttrs: {
-   };
- 
-   meta = {
--    # "Our soft policy for Postgres version compatibility is to support Citus'
--    # latest release with Postgres' 3 latest releases."
--    # https://www.citusdata.com/updates/v12-0/#deprecated_features
--    broken =
--      lib.versionOlder postgresql.version "15"
--      ||
--        # PostgreSQL 18 support issue upstream: https://github.com/citusdata/citus/issues/7978
--        # Check after next package update.
--        lib.warnIf (finalAttrs.version != "13.0.3") "Is postgresql18Packages.citus still broken?" (
--          lib.versionAtLeast postgresql.version "18"
--        );
-+    broken = !builtins.elem (lib.versions.major postgresql.version) (builtins.attrNames sources);
-     description = "Distributed PostgreSQL as an extension";
-     homepage = "https://www.citusdata.com/";
--    changelog = "https://github.com/citusdata/citus/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/citusdata/citus/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [ anish ];
-     inherit (postgresql.meta) platforms;
+an alternative would be to build zug with `-D_GLIBCXX_USE_OLD_GENERATE_CANONICAL` to opt-out of this behavior, but given that this is somewhat fragile in general, it seems fine to just disable this test. there is another test with a custom deterministic engine to validate that the code isn't broken as well.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567620
+base-commit: bf5dbda6fd1007e8042d69c00f7ae43879a9ce40
