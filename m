@@ -1,51 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] home-assistant-custom-components.econet300: 1.3.2 -> 1.3.3
-Date: Sun, 27 Sep 2026 16:36:35 +0000
-Message-ID: <567554.patch.384d301e771f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] home-assistant-custom-components.elegoo_printer: 2.12.2 -> 2.13.1
+Date: Sun, 27 Sep 2026 16:36:36 +0000
+Message-ID: <567554.patch.cbffad69d4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/384d301e771f4056c3978c837c74fac4c9dabdc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/cbffad69d4d769f68eb003037f5fe7b44aeefaa0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration/releases/tag/v1.3.3
-
-Now licensed under MIT.
+https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v2.13.0
+https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v2.13.1
 ---
- .../home-assistant/custom-components/econet300/package.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-components/elegoo_printer/package.nix      | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/econet300/package.nix b/pkgs/servers/home-assistant/custom-components/econet300/package.nix
-index e15dfd811d8e..0132a3f10f47 100644
---- a/pkgs/servers/home-assistant/custom-components/econet300/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/econet300/package.nix
-@@ -5,7 +5,7 @@
- }:
+diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+index c5b9a4ee0da8..4db2dffa1ad4 100644
+--- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
+@@ -11,6 +11,7 @@
+   websockets,
  
- buildHomeAssistantComponent (finalAttrs: {
--  version = "1.3.2";
-+  version = "1.3.3";
-   domain = "econet300";
-   owner = "jontofront";
+   # tests
++  pytest-asyncio,
+   pytestCheckHook,
+   aiohttp,
+   home-assistant,
+@@ -19,13 +20,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "danielcherubini";
+   domain = "elegoo_printer";
+-  version = "2.12.2";
++  version = "2.13.1";
  
-@@ -13,7 +13,7 @@ buildHomeAssistantComponent (finalAttrs: {
-     owner = "jontofront";
-     repo = "ecoNET-300-Home-Assistant-Integration";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Kbtp5yTsi7QEVaHrK+g/JcS9B3xS1TsH3t54lTPNgAI=";
-+    hash = "sha256-nJ0xoSGmvPNqGKl8nYoNGfL5phXRbDzFsG/0HihLRmk=";
+   src = fetchFromGitHub {
+     owner = "danielcherubini";
+     repo = "elegoo-homeassistant";
+     tag = "v${version}";
+-    hash = "sha256-iso1y8fjX88esIJPtgKQIOLlNYnj6zf9W/WlftQzewU=";
++    hash = "sha256-L3oFUCqxkygiwTTeHR9MMneA5q4+YFHBoNAxqbqp/Sk=";
    };
  
+   dependencies = [
+@@ -37,11 +38,17 @@ buildHomeAssistantComponent rec {
+   ];
+ 
+   nativeCheckInputs = [
++    pytest-asyncio
+     pytestCheckHook
+     aiohttp
+     home-assistant
+   ];
+ 
++  disabledTestPaths = [
++    # https://github.com/danielcherubini/elegoo-homeassistant/issues/419
++    "custom_components/elegoo_printer/tests/test_coordinator.py"
++  ];
++
    meta = {
-@@ -21,6 +21,6 @@ buildHomeAssistantComponent (finalAttrs: {
-     description = "Home Assistant component for Plum ecoNET300 devices";
-     homepage = "https://github.com/jontofront/ecoNET-300-Home-Assistant-Integration";
-     maintainers = with lib.maintainers; [ implr ];
--    license = lib.licenses.unfree;
-+    license = lib.licenses.mit;
-   };
- })
+     changelog = "https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v${version}";
+     description = "Home Assistant integration for Elegoo 3D printers using the SDCP protocol";
