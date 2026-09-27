@@ -1,50 +1,103 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opentyrian2000: init at 2000.20250408
-Date: Sun, 27 Sep 2026 17:22:46 +0000
-Message-ID: <567565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opentyrian2000: init at 2000.20250408
+Date: Sun, 27 Sep 2026 17:22:47 +0000
+Message-ID: <567565.patch.c37641af815a@nixpkgs.nixlore.dev>
+In-Reply-To: <567565@nixpkgs.nixlore.dev>
+References: <567565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567565/commits/c37641af815a0fdbed22d4cb681b85904c9fe2c2
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `opentyrian2000`, an open source port of the game `Tyrian 2000`. It uses freeware assets released by original author Jason Emery https://www.camanis.net.
-https://github.com/KScl/opentyrian2000
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567565
-base-commit: 7f8e85b1b29e629e2b2921065e289eaa6b6a621b
+ pkgs/by-name/op/opentyrian2000/package.nix | 78 ++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/op/opentyrian2000/package.nix
+
+diff --git a/pkgs/by-name/op/opentyrian2000/package.nix b/pkgs/by-name/op/opentyrian2000/package.nix
+new file mode 100644
+index 000000000000..dac0e6fd142e
+--- /dev/null
++++ b/pkgs/by-name/op/opentyrian2000/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  SDL2,
++  SDL2_net,
++  fetchzip,
++  nix-update-script,
++  pkg-config,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "opentyrian2000";
++  version = "2000.20250408";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "KScl";
++    repo = "opentyrian2000";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UFD2Lvx74lUJXwn0ht+0jpPn6kKhjjLY2mP8SGPj0ok=";
++  };
++
++  data = fetchzip {
++    url = "https://www.camanis.net/tyrian/tyrian2000.zip";
++    hash = "sha256-KiYFsbiHtqQCJpXzKL5jyFS+Ho25unqaLGES8+Yj1Nw=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    SDL2
++    SDL2_net
++  ];
++
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "OPENTYRIAN_VERSION=${finalAttrs.src.tag}"
++  ];
++
++  postInstall = ''
++    mkdir -p $out/share/games/opentyrian2000
++    cp -r ${finalAttrs.data}/* $out/share/games/opentyrian2000/
++  '';
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  enableParallelBuilding = true;
++  versionCheckKeepEnvironment = [ "HOME" ];
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = ''Open source port of the game "Tyrian 2000"'';
++    homepage = "https://github.com/KScl/opentyrian2000";
++    changelog = "https://github.com/KScl/opentyrian2000/releases/tag/${finalAttrs.src.tag}";
++    license =
++      with lib.licenses;
++      AND [
++        gpl2Plus # opentyrian2000
++        unfree # First-party assets we bundle
++      ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [
++      iedame
++      keenanweaver
++    ];
++    platforms = lib.platforms.unix;
++    mainProgram = "opentyrian2000";
++  };
++})
