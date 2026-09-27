@@ -1,35 +1,22 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.22.0 -> 3.29.0
-Date: Sun, 27 Sep 2026 11:52:43 +0000
-Message-ID: <567449.c5855582359@nixpkgs.nixlore.dev>
-In-Reply-To: <567449@nixpkgs.nixlore.dev>
-References: <567449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 367 -> 368
+Date: Sun, 27 Sep 2026 11:54:51 +0000
+Message-ID: <567437.c5855595890@nixpkgs.nixlore.dev>
+In-Reply-To: <567437@nixpkgs.nixlore.dev>
+References: <567437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567449#issuecomment-5855582359
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567437#issuecomment-5855595890
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ok @alexandru0-dev I made backports of all the cockpit packages, 3 of the 4 had vulns but I think it's better to keep them in sync since one cockpit-machines update needed to be in sync with cockpit due to internal API changes and I don't want them getting out of sync again.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hmm what do you think about, from here on outwards, just generally backporting all cockpit updates? Maybe not even manually but with automatic backports (which breaks if you skip an update)?
 
-Command: `nixpkgs-review pr 567449`
-Commit: `1dd44e1d17e5cb675b0b890440db0210f398ac7d`
-
----
-### `aarch64-linux`
-
-  ✅ 9 packages built:
-
-- mealie
-- python313Packages.extruct
-- python313Packages.mf2py
-- changedetection-io
-- python314Packages.extruct
-- python314Packages.mf2py
-- python314Packages.recipe-scrapers
-- python313Packages.recipe-scrapers
-- tandoor-recipes
+https://github.com/NixOS/nixpkgs/pull/567445
+https://github.com/NixOS/nixpkgs/pull/567450
+https://github.com/NixOS/nixpkgs/pull/567452
+https://github.com/NixOS/nixpkgs/pull/567456
