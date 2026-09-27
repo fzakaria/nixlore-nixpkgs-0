@@ -1,39 +1,31 @@
-From: "George Shammas" <george@shamm.as>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] coq.withPackages: refer to the dev output of OCaml libraries
-Date: Sun, 27 Sep 2026 09:38:06 +0000
-Message-ID: <567406.patch.481973277cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <567406@nixpkgs.nixlore.dev>
-References: <567406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git{Minimal,SVN,Full,-doc}: move to by-name
+Date: Sun, 27 Sep 2026 09:38:07 +0000
+Message-ID: <567404.c5854713867@nixpkgs.nixlore.dev>
+In-Reply-To: <567404@nixpkgs.nixlore.dev>
+References: <567404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567406/commits/481973277cdd8ea0657501314553ab725d5b4b8c
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567404#issuecomment-5854713867
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCaml libraries may live in the dev output of their package.
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 8d5d270900d3fc75655ea2d9d248b234f6631439 → 6eac1f27493b9fcb5cfbc13b2d30c24ccc61873c
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Co-Authored-By: AI-George AI-Shammas <ai-georgyo@shamm.as>
----
- pkgs/applications/science/logic/coq/with-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Expand this for a reproducible command.
+```sh
+npb --base 8d5d270900d3fc75655ea2d9d248b234f6631439 --head 6eac1f27493b9fcb5cfbc13b2d30c24ccc61873c -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/applications/science/logic/coq/with-packages.nix b/pkgs/applications/science/logic/coq/with-packages.nix
-index 64a85328b15a..8e8df9d762ea 100644
---- a/pkgs/applications/science/logic/coq/with-packages.nix
-+++ b/pkgs/applications/science/logic/coq/with-packages.nix
-@@ -24,9 +24,9 @@ let
- 
-   coqPath = lib.makeSearchPath "/lib/coq/${rocq-version}/user-contrib" allPackages;
- 
--  ocamlPath = lib.makeSearchPath "/lib/ocaml/${coq.ocamlPackages.ocaml.version}/site-lib" (
--    [ coq.ocamlPackages.findlib ] ++ allPackages
--  );
-+  ocamlPath =
-+    lib.makeSearchPathOutput "dev" "/lib/ocaml/${coq.ocamlPackages.ocaml.version}/site-lib"
-+      ([ coq.ocamlPackages.findlib ] ++ allPackages);
- 
-   pathEnvVar = if isRocq then "ROCQPATH" else "COQPATH";
- in
+### `x86_64-linux`
+
+No changes.
