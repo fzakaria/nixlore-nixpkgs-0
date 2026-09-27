@@ -1,52 +1,39 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
+Subject: [PATCH 3/5] cockpit-podman: 127 -> 128
 Date: Sun, 27 Sep 2026 11:49:51 +0000
-Message-ID: <567242.c5855564555@nixpkgs.nixlore.dev>
-In-Reply-To: <567242@nixpkgs.nixlore.dev>
-References: <567242@nixpkgs.nixlore.dev>
+Message-ID: <567456.patch.b7a9723a7798@nixpkgs.nixlore.dev>
+In-Reply-To: <567456@nixpkgs.nixlore.dev>
+References: <567456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5855564555
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567456/commits/b7a9723a77984f2ff781265186a0417325919054
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 567242 --additional-package nixosTests.paperclip`
-Commit: [`087818ad6ad2acf8e89269545dbef118868d92fa`](https://github.com/NixOS/nixpkgs/commit/087818ad6ad2acf8e89269545dbef118868d92fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/087818ad6ad2acf8e89269545dbef118868d92fa..pull/567242/head))
-Merge: [`2701ebc80df3f26c3a9029300df1c2d012b23a22`](https://github.com/NixOS/nixpkgs/commit/2701ebc80df3f26c3a9029300df1c2d012b23a22)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36315304126
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-567242-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
-  ' \
-  /nix/store/59s6vkyaz4s40b76w7avkigdgyb5yb6r-vm-test-run-paperclip \
-  /nix/store/2rf8lga86449iqaf4qhyfj4lship7yqn-paperclip-0.3.1-unstable-2026-09-27
-```
+(cherry picked from commit 1e768f34cd39d208cc21830ad13792020f77a5e3)
 ---
-### `x86_64-linux`
+ pkgs/by-name/co/cockpit-podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.paperclip
-
-  :white_check_mark: 1 package built:
-
-- paperclip
+diff --git a/pkgs/by-name/co/cockpit-podman/package.nix b/pkgs/by-name/co/cockpit-podman/package.nix
+index e14de81eaf25..7a5278395eed 100644
+--- a/pkgs/by-name/co/cockpit-podman/package.nix
++++ b/pkgs/by-name/co/cockpit-podman/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit-podman";
+-  version = "127";
++  version = "128";
+ 
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit-podman";
+     tag = finalAttrs.version;
+-    hash = "sha256-dYwiHvpyzu03ceinPeEuTpnRx4OOmA9/UuIKJNxb1eY=";
++    hash = "sha256-GlnIZGV5nk7o28EUs4H/IdZkgtHG0a9uwCTCS4rCP6c=";
+ 
+     fetchSubmodules = true;
+     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
