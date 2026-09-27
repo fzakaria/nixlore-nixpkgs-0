@@ -1,53 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] home-assistant: fix portainer test hang
-Date: Sun, 27 Sep 2026 16:36:44 +0000
-Message-ID: <567554.patch.51a0e0036e42@nixpkgs.nixlore.dev>
-In-Reply-To: <567554@nixpkgs.nixlore.dev>
-References: <567554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefoxpwa: fix DRM
+Date: Sun, 27 Sep 2026 16:40:33 +0000
+Message-ID: <567555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/51a0e0036e424cddf86143c5f34f7d699b2f5bd8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567555
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix             |  3 +++
- .../patches/portainer-fixture-autouse.patch         | 13 +++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/patches/portainer-fixture-autouse.patch
+Bot-based backport to `release-26.05`, triggered by a label in #550150.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index f033aaee8b8a..a075201e6b16 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -306,6 +306,9 @@ python3Packages.buildPythonApplication rec {
-     # No scaring our users about our install method
-     ./patches/nixos-was-never-supported.patch
- 
-+    # Fix portainer hang due to missing fixture autouse
-+    ./patches/portainer-fixture-autouse.patch
-+
-     # Patch path to ffmpeg binary
-     (replaceVars ./patches/ffmpeg-path.patch {
-       ffmpeg = "${lib.getExe ffmpeg-headless}";
-diff --git a/pkgs/servers/home-assistant/patches/portainer-fixture-autouse.patch b/pkgs/servers/home-assistant/patches/portainer-fixture-autouse.patch
-new file mode 100644
-index 000000000000..05ab53871194
---- /dev/null
-+++ b/pkgs/servers/home-assistant/patches/portainer-fixture-autouse.patch
-@@ -0,0 +1,13 @@
-+diff --git a/tests/components/portainer/conftest.py b/tests/components/portainer/conftest.py
-+index 83840884f64..e87cae0e210 100644
-+--- a/tests/components/portainer/conftest.py
-++++ b/tests/components/portainer/conftest.py
-+@@ -139,7 +139,7 @@ def mock_portainer_client(mock_portainer_watcher: MagicMock) -> Generator[AsyncM
-+         yield client
-+ 
-+ 
-+-@pytest.fixture
-++@pytest.fixture(autouse=True)
-+ def mock_portainer_event_listeners() -> Generator[dict[int, MagicMock]]:
-+     """Mock PortainerEventListener; one MagicMock instance per endpoint_id."""
-+     instances: dict[int, MagicMock] = {}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567555
+base-commit: 140170d94c3c55f68e7a933cb4e98571bba69a73
