@@ -1,70 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] puredata: 0.55-2 -> 0.56-5
-Date: Sun, 27 Sep 2026 21:18:43 +0000
-Message-ID: <567538.c5859915977@nixpkgs.nixlore.dev>
-In-Reply-To: <567538@nixpkgs.nixlore.dev>
-References: <567538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: install per-agent integration assets into share/herdr/integrations
+Date: Sun, 27 Sep 2026 21:23:16 +0000
+Message-ID: <567056.c5859948344@nixpkgs.nixlore.dev>
+In-Reply-To: <567056@nixpkgs.nixlore.dev>
+References: <567056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567538#issuecomment-5859915977
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567056#issuecomment-5859948344
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567538`
-Commit: [`f8a24a2c54e413199b77b9b595e578cfd63ae157`](https://github.com/NixOS/nixpkgs/commit/f8a24a2c54e413199b77b9b595e578cfd63ae157) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8a24a2c54e413199b77b9b595e578cfd63ae157..pull/567538/head))
-Merge: [`b6240b8258964698a5b0ca112ae5d933107007c7`](https://github.com/NixOS/nixpkgs/commit/b6240b8258964698a5b0ca112ae5d933107007c7)
-
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/36348936070/attempts/1
+Command: `nixpkgs-review pr 567056`
+Commit: `45c4cb89956decf371471887103f9dbad4549e0f`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  ✅ 1 package built:
 
-- pd-else
-
-  :white_check_mark: 9 packages built:
-
-- helmholtz
-- cyclone
-- maxlib
-- gem
-- puredata
-- puremapping
-- timbreid
-- zexy
-- magnetophonDSP.VoiceOfFaust
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pd-else
-
-  :white_check_mark: 7 packages built:
-
-- maxlib
-- cyclone
-- puredata
-- puremapping
-- timbreid
-- zexy
-- gem
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- puredata
+- herdr
