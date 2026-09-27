@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/doc-support: Add official styleguide rendered for documentation
-Date: Sun, 27 Sep 2026 14:18:43 +0000
-Message-ID: <567515.r5330649102@nixpkgs.nixlore.dev>
-In-Reply-To: <567515@nixpkgs.nixlore.dev>
-References: <567515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defuddle: 0.19.3 -> 0.19.4
+Date: Sun, 27 Sep 2026 14:19:11 +0000
+Message-ID: <567366.c5856651731@nixpkgs.nixlore.dev>
+In-Reply-To: <567366@nixpkgs.nixlore.dev>
+References: <567366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515#pullrequestreview-5330649102
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567366#issuecomment-5856651731
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+@NixOS/nixpkgs-merge-bot merge
