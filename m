@@ -1,17 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clinfo: 3.0.25.02.14 -> 3.1.26.09.26
-Date: Sun, 27 Sep 2026 06:46:32 +0000
-Message-ID: <567304.r5329180137@nixpkgs.nixlore.dev>
-In-Reply-To: <567304@nixpkgs.nixlore.dev>
-References: <567304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {php,wordpress}: fix cross compile
+Date: Sun, 27 Sep 2026 06:51:55 +0000
+Message-ID: <567068.c5853536950@nixpkgs.nixlore.dev>
+In-Reply-To: <567068@nixpkgs.nixlore.dev>
+References: <567068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567304#pullrequestreview-5329180137
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567068#issuecomment-5853536950
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: athas <athas@users.noreply.github.com>
+Tested this by running a full wordpress site on an aarch64-linux host which was compiled on an x86_64-builder. works fine
