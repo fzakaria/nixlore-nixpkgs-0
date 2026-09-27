@@ -1,40 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/29] python3Packages.pyenphase: 4.0.5 -> 4.0.6
-Date: Sun, 27 Sep 2026 16:36:17 +0000
-Message-ID: <567554.patch.dd12c331130e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/29] home-assistant: 2026.9.3 -> 2026.9.4
+Date: Sun, 27 Sep 2026 16:36:18 +0000
+Message-ID: <567554.patch.aad72e3adec2@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/dd12c331130e37b119a163f070711d6d8a34b2ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/aad72e3adec297b894c302bb5ab743eb8d622527
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyenphase/pyenphase/blob/v4.0.6/CHANGELOG.md
+https://github.com/home-assistant/core/releases/tag/2026.9.4
 ---
- pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
-index eadd66c81bbc..fa72c04b7e8b 100644
---- a/pkgs/development/python-modules/pyenphase/default.nix
-+++ b/pkgs/development/python-modules/pyenphase/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 9d282c78b370..8ebb86717a0c 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyenphase";
--  version = "4.0.5";
-+  version = "4.0.6";
-   pyproject = true;
+ {
+-  version = "2026.9.3";
++  version = "2026.9.4";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index b8dd2c3526e2..f033aaee8b8a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -251,7 +251,7 @@ let
+   extraBuildInputs = extraPackages python3Packages;
  
-   src = fetchFromGitHub {
-     owner = "pyenphase";
-     repo = "pyenphase";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JsKB6sSfUhhMeF6j0MP+sbPmKeCz6c3wlm7TIL5Ls2I=";
-+    hash = "sha256-N9jNlLJDRThCshbbe/9eP77L3+KoJUIFxfgoQHd0ock=";
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2026.9.3";
++  hassVersion = "2026.9.4";
+ 
+ in
+ python3Packages.buildPythonApplication rec {
+@@ -272,13 +272,13 @@ python3Packages.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-oqgvO3mjsHsdujlGp0lwAfH6r0dGBxf0R+lILCTueeQ=";
++    hash = "sha256-DoJ0Y0v6Q+ZoXGcLWHxiPw0ZVAELCTGp/9k3FlgZbm8=";
    };
  
-   pythonRelaxDeps = [ "tenacity" ];
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-J+G3e9jJxdmn9aw4pg9G5qD5QTVKUJkVomLw1Lz/84g=";
++    hash = "sha256-MKb9e2NJnJlZvpVnxLffuMFzFGbeZ6sm5VmKutGrv/c=";
+   };
+ 
+   build-system = with python3Packages; [
