@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomseeker: 2023-08-09 -> 1.5.3, modernize
-Date: Sun, 27 Sep 2026 12:02:17 +0000
-Message-ID: <566707.c5855643373@nixpkgs.nixlore.dev>
-In-Reply-To: <566707@nixpkgs.nixlore.dev>
-References: <566707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcoraza, nginxModules.coraza: init
+Date: Sun, 27 Sep 2026 12:05:51 +0000
+Message-ID: <567023.r5330215129@nixpkgs.nixlore.dev>
+In-Reply-To: <567023@nixpkgs.nixlore.dev>
+References: <567023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566707#issuecomment-5855643373
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567023#pullrequestreview-5330215129
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Can you title the PR `doomseeker: 2023-08-09 -> 1.5.3, modernize`. Commits look good, but should probably be rebased a bit (like the rec --> finalAttrs change). Probably easier to squash and rebase to one commit. Not required, just a suggestion. Looks good to me as is.
+Changes requested.
+
+Having someone maintaining this is a precondition for merging this, I don't want to have the nginx maintainers adopt  more stuff.
