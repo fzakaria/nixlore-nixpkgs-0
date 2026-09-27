@@ -1,17 +1,15 @@
-From: "365tuwe" <365tuwe@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stashcat: 6.52.0 -> 6.54.1
-Date: Sun, 27 Sep 2026 02:21:15 +0000
-Message-ID: <567018.r5328547597@nixpkgs.nixlore.dev>
-In-Reply-To: <567018@nixpkgs.nixlore.dev>
-References: <567018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cinnamon updates 2026-09-26
+Date: Sun, 27 Sep 2026 02:24:10 +0000
+Message-ID: <567037.merged.1790475850@nixpkgs.nixlore.dev>
+In-Reply-To: <567037@nixpkgs.nixlore.dev>
+References: <567037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567018#pullrequestreview-5328547597
-X-GitHub-Login: 365tuwe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567037
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 365tuwe <365tuwe@users.noreply.github.com>
+Merged into master as 09e95147ebc305b27b2909cdf7e2b51e33e88e90.
