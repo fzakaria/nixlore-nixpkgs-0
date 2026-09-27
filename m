@@ -1,39 +1,24 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/noctalia: Add freedesktop sound theme dep
-Date: Sun, 27 Sep 2026 18:21:44 +0000
-Message-ID: <567586.patch.9ef5a9556be6@nixpkgs.nixlore.dev>
-In-Reply-To: <567586@nixpkgs.nixlore.dev>
-References: <567586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] glpi-agent: 1.19 -> 1.20
+Date: Sun, 27 Sep 2026 18:22:32 +0000
+Message-ID: <567587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567586/commits/9ef5a9556be64f12f6e41ed40e1d5b466e9d0a0e
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for 5.2.0 release, only a runtime dep so we don't add it to the
-package
----
- nixos/modules/programs/wayland/noctalia.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #567446.
 
-diff --git a/nixos/modules/programs/wayland/noctalia.nix b/nixos/modules/programs/wayland/noctalia.nix
-index 8230bb71f9e1..ee0505fe7f67 100644
---- a/nixos/modules/programs/wayland/noctalia.nix
-+++ b/nixos/modules/programs/wayland/noctalia.nix
-@@ -33,7 +33,13 @@ in
-   config = lib.mkIf cfg.enable (
-     lib.mkMerge [
-       {
--        environment.systemPackages = [ cfg.package ];
-+        environment.systemPackages = [
-+          cfg.package
-+        ];
-+
-+        # Needed to add the freedesktop sound theme
-+        # It's only a runtime dependency for noctalia, so it's not made a package dependency.
-+        xdg.sounds.enable = true;
- 
-         systemd.user.services.noctalia = lib.mkIf cfg.systemd.enable {
-           description = "Noctalia Wayland desktop shell";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567587
+base-commit: 78918dcb629af9cee2491f69f2d9803ee017c9ad
