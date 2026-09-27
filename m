@@ -1,29 +1,17 @@
-From: "whoomee" <git@miglix.eu>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fribidi: specify identifiers.cpeParts
-Date: Sun, 27 Sep 2026 08:18:51 +0000
-Message-ID: <567373.patch.48ba5d38f2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <567373@nixpkgs.nixlore.dev>
-References: <567373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fribidi: 1.0.16 -> 1.0.17, modernize, adopt
+Date: Sun, 27 Sep 2026 08:20:31 +0000
+Message-ID: <567373.rc4114630777@nixpkgs.nixlore.dev>
+In-Reply-To: <567373.patch.48ba5d38f2ae@nixpkgs.nixlore.dev>
+References: <567373@nixpkgs.nixlore.dev> <567373.patch.48ba5d38f2ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373/commits/48ba5d38f2ae5b71ad7f53f68d5ee8aec40ac857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373#discussion_r4114630777
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fribidi/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/fr/fribidi/package.nix b/pkgs/by-name/fr/fribidi/package.nix
 
-diff --git a/pkgs/by-name/fr/fribidi/package.nix b/pkgs/by-name/fr/fribidi/package.nix
-index e477ea043979..fa1e16a936fd 100644
---- a/pkgs/by-name/fr/fribidi/package.nix
-+++ b/pkgs/by-name/fr/fribidi/package.nix
-@@ -77,5 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     pkgConfigModules = [ "fribidi" ];
-     maintainers = with lib.maintainers; [ tmarkus ];
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version;
-   };
- })
+Does anyone know if we really need to add cc to `depsBuildBuild`? Seems odd.
