@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ocamlPackages.*: fix homepages
-Date: Sun, 27 Sep 2026 20:43:04 +0000
-Message-ID: <566982.merged.1790541784@nixpkgs.nixlore.dev>
-In-Reply-To: <566982@nixpkgs.nixlore.dev>
-References: <566982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.156.1 -> 0.157.0
+Date: Sun, 27 Sep 2026 20:57:45 +0000
+Message-ID: <566823.c5859763440@nixpkgs.nixlore.dev>
+In-Reply-To: <566823@nixpkgs.nixlore.dev>
+References: <566823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566982
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566823#issuecomment-5859763440
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7276cb9606b276cc01b488cd60498265f42fcd7e.
+Looks like we don't test that `codex` runs when bumping versions?.. We should.
