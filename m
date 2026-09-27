@@ -1,49 +1,232 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/62] isabelle: rewrite to avoid binary tarballs
-Date: Sun, 27 Sep 2026 12:04:53 +0000
-Message-ID: <567461@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/62] isabelle: cleanup and use hooks
+Date: Sun, 27 Sep 2026 12:04:54 +0000
+Message-ID: <567461.patch.ec9f01027f49@nixpkgs.nixlore.dev>
+In-Reply-To: <567461@nixpkgs.nixlore.dev>
+References: <567461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461/commits/ec9f01027f49e6548b75aae80c3c3136c6310fce
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is basically a complete rewrite of the isabelle packaging in nixpkgs, moving as much as is feasibly possible into nix derivations, so that we control and build it. This also should fix a problem or two, including the vscodium shell.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567461
-base-commit: 1a9d46887bff0b14383eaec8cd0fa87c7c4baae0
+ pkgs/by-name/is/isabelle/package.nix | 134 +++++++++++++++------------
+ 1 file changed, 75 insertions(+), 59 deletions(-)
+
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 112dbfc00805..76f2b73c682a 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -21,15 +21,26 @@
+   perl,
+   procps,
+   makeDesktopItem,
++  copyDesktopItems,
++  desktopToDarwinBundle,
+   isabelle-components,
+   symlinkJoin,
+   fetchhg,
+   electron,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+   java = openjdk21;
+ 
++  platforms = {
++    x86_64-linux = "x86_64-linux";
++    aarch64-linux = "arm64-linux";
++    aarch64-darwin = "arm64-darwin";
++  };
++
++  platform = platforms."${stdenv.hostPlatform.system}";
++
+   # There have been issues with proofs failing on NixOS in the past,
+   # so we pin polyml to the exact commit that upstream isabelle uses
+   polyml' = polyml.overrideAttrs {
+@@ -149,7 +160,14 @@ stdenv.mkDerivation (finalAttrs: {
+         hash = "sha256-ZQqWabSgh2da+zQpTYLe0vBwTUfVgN2e1FzdyfF2S90=";
+       };
+ 
+-  nativeBuildInputs = [ java ];
++  nativeBuildInputs = [
++    java
++    copyDesktopItems
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    desktopToDarwinBundle
++  ];
+ 
+   buildInputs = [
+     polyml'
+@@ -245,24 +263,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     rm -r heaps
+   ''
+-  + lib.optionalString (stdenv.hostPlatform.system == "x86_64-darwin") ''
+-    substituteInPlace lib/scripts/isabelle-platform \
+-      --replace-fail 'ISABELLE_APPLE_PLATFORM64=arm64-darwin' ""
+-  ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    arch=${
+-      if stdenv.hostPlatform.system == "aarch64-linux" then "arm64-linux" else stdenv.hostPlatform.system
+-    }
+-    for f in contrib/*/$arch/{z3,nunchaku,SPASS,zipperposition}; do
++    for f in contrib/*/${platform}/{z3,nunchaku,SPASS,zipperposition}; do
+       patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f"${lib.optionalString stdenv.hostPlatform.isAarch64 " || true"}
+     done
+-    patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) contrib/bash_process-*/$arch/bash_process
++    patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) contrib/bash_process-*/${platform}/bash_process
+ 
+     ln -sf ${electron}/bin/electron contrib/vscodium-*/*/electron
+     rm contrib/vscodium-*/*/*.so{,.*}
+     rm contrib/vscodium-*/*/chrome*
+ 
+-    for d in contrib/kodkodi-*/jni/$arch; do
++    for d in contrib/kodkodi-*/jni/${platform}; do
+       patchelf --set-rpath "${
+         lib.concatStringsSep ":" [
+           "${java}/lib/openjdk/lib/server"
+@@ -272,11 +283,12 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   ''
+   + lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
+-    patchelf --set-rpath "${lib.getLib stdenv.cc.cc}/lib" contrib/z3-*/$arch/z3
++    patchelf --set-rpath "${lib.getLib stdenv.cc.cc}/lib" contrib/z3-*/${platform}/z3
+   '';
+ 
+   buildPhase = ''
+-    export HOME=$TMP # The build fails if home is not set
++    runHook preBuild
++
+     setup_name=$(basename contrib/isabelle_setup*)
+ 
+     # Stop Isabelle trying to use `/tmp`.
+@@ -300,68 +312,48 @@ stdenv.mkDerivation (finalAttrs: {
+     jar -c -f "$TARGET_DIR/isabelle_setup.jar" -e "isabelle.setup.Setup" -C "$TARGET_DIR" isabelle
+     rm -rf "$TARGET_DIR/isabelle"
+ 
++    bin/isabelle scala_build
++
+     echo "Building HOL heap"
+     ln -s ${polyml'}/bin ./contrib/polyml-*/
+     bin/isabelle build -v -o system_heaps -b HOL
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mv $TMP/$dirname $out
+-    cd $out/$dirname
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share
++    mv $TMP/$dirname $out/share
++    cd $out/share/$dirname
+     bin/isabelle install $out/bin
+ 
+     # icon
+     mkdir -p "$out/share/icons/hicolor/isabelle/apps"
+-    cp "$out/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
++    cp "$out/share/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
+ 
+-    # desktop item
+-    mkdir -p "$out/share"
+-    cp -r "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
++    runHook postInstall
+   '';
+ 
+-  desktopItem = makeDesktopItem {
+-    name = "isabelle";
+-    exec = "isabelle jedit";
+-    icon = "isabelle";
+-    desktopName = "Isabelle";
+-    comment = finalAttrs.meta.description;
+-    categories = [
+-      "Education"
+-      "Science"
+-      "Math"
+-    ];
+-  };
+-
+-  meta = {
+-    description = "Generic proof assistant";
+-    longDescription = ''
+-      Isabelle is a generic proof assistant.  It allows mathematical formulas
+-      to be expressed in a formal language and provides tools for proving those
+-      formulas in a logical calculus.
+-    '';
+-    homepage = "https://isabelle.in.tum.de/";
+-    sourceProvenance = with lib.sourceTypes; [
+-      fromSource
+-      binaryNativeCode # source bundles binary dependencies
+-    ];
+-    license = lib.licenses.bsd3;
+-    maintainers = [
+-      lib.maintainers.jvanbruegge
+-      lib.maintainers.sempiternal-aurora
+-    ];
+-    # need to compile the heaps for host on build
+-    # which requires us to use the host polyml toolchain
+-    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "aarch64-darwin"
+-    ];
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "isabelle";
++      exec = "isabelle jedit";
++      icon = "isabelle";
++      desktopName = "Isabelle";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "Education"
++        "Science"
++        "Math"
++      ];
++    })
++  ];
+ 
+   passthru = {
+     tests.linter = callPackage ./tests/linter.nix { isabelle = finalAttrs.finalPackage; };
++    inherit platform;
+     vampire = vampire';
+     polyml = polyml';
+     cvc5 = cvc5';
+@@ -395,4 +387,28 @@ stdenv.mkDerivation (finalAttrs: {
+         '') components;
+       };
+   };
++
++  meta = {
++    description = "Generic proof assistant";
++    longDescription = ''
++      Isabelle is a generic proof assistant.  It allows mathematical formulas
++      to be expressed in a formal language and provides tools for proving those
++      formulas in a logical calculus.
++    '';
++    homepage = "https://isabelle.in.tum.de/";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode # source bundles binary dependencies
++      binaryBytecode # contains many jars
++    ];
++    license = lib.licenses.bsd3;
++    maintainers = [
++      lib.maintainers.jvanbruegge
++      lib.maintainers.sempiternal-aurora
++    ];
++    # need to compile the heaps for host on build
++    # which requires us to use the host polyml toolchain
++    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
++    platforms = lib.attrNames platforms;
++  };
+ })
