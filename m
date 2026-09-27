@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Dbus connection error
-Date: Sun, 27 Sep 2026 07:27:40 +0000
-Message-ID: <567313.c5853800840@nixpkgs.nixlore.dev>
-In-Reply-To: <567313@nixpkgs.nixlore.dev>
-References: <567313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: 0.21.1 -> 0.22.0
+Date: Sun, 27 Sep 2026 07:28:28 +0000
+Message-ID: <567355.c5853805416@nixpkgs.nixlore.dev>
+In-Reply-To: <567355@nixpkgs.nixlore.dev>
+References: <567355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567313#issuecomment-5853800840
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567355#issuecomment-5853805416
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jmbaur
+And just one tiny personal note on this package, from what I've followed this was the 6th time there was a breaking change in how the upstream is dealing with skills & packaging.
+
+FMPOV they are vibecoding a bit too much. 😂
