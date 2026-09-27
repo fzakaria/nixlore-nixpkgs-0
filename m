@@ -1,37 +1,136 @@
 From: "Yiheng He" <yiheng.he@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/isolate: wrap package using binary wrapper
-Date: Sun, 27 Sep 2026 00:09:21 +0000
-Message-ID: <567288.patch.7ce4ac0ce510@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/isolate: add tests
+Date: Sun, 27 Sep 2026 00:09:22 +0000
+Message-ID: <567288.patch.e55a02ae440a@nixpkgs.nixlore.dev>
 In-Reply-To: <567288@nixpkgs.nixlore.dev>
 References: <567288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567288/commits/7ce4ac0ce510192848e13583f909e693eaea5499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567288/commits/e55a02ae440af85b33ac5a6166c51ad1854fdddf
 X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shell wrappers drop the effective UID when invoked through a setuid
-security wrapper, causing isolate to fail with "Must be started as
-root".
-
-Use makeBinaryWrapper so the effective UID is preserved while still
-setting ISOLATE_CONFIG_FILE.
 ---
- nixos/modules/security/isolate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/isolate.nix | 104 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 77 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/security/isolate.nix b/nixos/modules/security/isolate.nix
-index 5060d43b9d61..365b177bc7ab 100644
---- a/nixos/modules/security/isolate.nix
-+++ b/nixos/modules/security/isolate.nix
-@@ -31,7 +31,7 @@ let
+diff --git a/nixos/tests/isolate.nix b/nixos/tests/isolate.nix
+index fe9ea18a2c6c..199275309beb 100644
+--- a/nixos/tests/isolate.nix
++++ b/nixos/tests/isolate.nix
+@@ -3,36 +3,86 @@
+   name = "isolate";
+   meta.maintainers = with lib.maintainers; [ virchau13 ];
  
-     paths = [ cfg.package ];
+-  nodes.machine =
+-    { ... }:
+-    {
++  nodes = {
++    machine = {
+       security.isolate = {
+         enable = true;
+       };
+     };
  
--    nativeBuildInputs = [ pkgs.makeWrapper ];
-+    nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
- 
-     postBuild = ''
-       wrapProgram $out/bin/isolate \
+-  testScript = ''
+-    bash_path = machine.succeed('realpath $(which bash)').strip()
+-    sleep_path = machine.succeed('realpath $(which sleep)').strip()
+-    def sleep_test(walltime, sleeptime):
+-        return f'isolate --no-default-dirs --wall-time {walltime} ' + \
+-            f'--dir=/box={box_path} --dir=/nix=/nix --run -- ' + \
+-            f"{bash_path} -c 'exec -a sleep {sleep_path} {sleeptime}'"
+-
+-    def sleep_test_cg(walltime, sleeptime):
+-        return f'isolate --cg --no-default-dirs --wall-time {walltime} ' + \
+-            f'--dir=/box={box_path} --dir=/nix=/nix --processes=2 --run -- ' + \
+-            f"{bash_path} -c '( exec -a sleep {sleep_path} {sleeptime} )'"
+-
+-    with subtest("without cgroups"):
+-        box_path = machine.succeed('isolate --init').strip()
+-        machine.succeed(sleep_test(1, 0.5))
+-        machine.fail(sleep_test(0.5, 1))
+-        machine.succeed('isolate --cleanup')
+-    with subtest("with cgroups"):
+-        box_path = machine.succeed('isolate --cg --init').strip()
+-        machine.succeed(sleep_test_cg(1, 0.5))
+-        machine.fail(sleep_test_cg(0.5, 1))
+-        machine.succeed('isolate --cg --cleanup')
+-  '';
++    overridden =
++      { pkgs, ... }:
++      {
++        security.isolate = {
++          enable = true;
++
++          package = pkgs.isolate.overrideAttrs (old: {
++            postInstall = (old.postInstall or "") + ''
++              touch $out/package-override-marker
++            '';
++          });
++        };
++      };
++
++    securityWrapped = { config, ... }: {
++      security.isolate.enable = true;
++      users.groups.test = { };
++      users.users.test = {
++        isSystemUser = true;
++        group = "test";
++      };
++      security.wrappers.isolate = {
++        source = lib.getExe config.security.isolate.finalPackage;
++        owner = "root";
++        group = "test";
++        setuid = true;
++        permissions = "u+rx,g+x";
++      };
++    };
++  };
++
++  testScript =
++    { nodes, ... }:
++    let
++      finalPackage = nodes.machine.security.isolate.finalPackage;
++      overriddenFinalPackage = nodes.overridden.security.isolate.finalPackage;
++    in
++    ''
++      start_all()
++      bash_path = machine.succeed('realpath $(which bash)').strip()
++      sleep_path = machine.succeed('realpath $(which sleep)').strip()
++
++      def sleep_test(walltime, sleeptime):
++          return f'isolate --no-default-dirs --wall-time {walltime} ' + \
++              f'--dir=/box={box_path} --dir=/nix=/nix --run -- ' + \
++              f"{bash_path} -c 'exec -a sleep {sleep_path} {sleeptime}'"
++
++      def sleep_test_cg(walltime, sleeptime):
++          return f'isolate --cg --no-default-dirs --wall-time {walltime} ' + \
++              f'--dir=/box={box_path} --dir=/nix=/nix --processes=2 --run -- ' + \
++              f"{bash_path} -c '( exec -a sleep {sleep_path} {sleeptime} )'"
++
++      with subtest("without cgroups"):
++          box_path = machine.succeed('isolate --init').strip()
++          machine.succeed(sleep_test(1, 0.5))
++          machine.fail(sleep_test(0.5, 1))
++          machine.succeed('isolate --cleanup')
++      with subtest("with cgroups"):
++          box_path = machine.succeed('isolate --cg --init').strip()
++          machine.succeed(sleep_test_cg(1, 0.5))
++          machine.fail(sleep_test_cg(0.5, 1))
++          machine.succeed('isolate --cg --cleanup')
++
++      with subtest("finalPackage"):
++          isolate_path = machine.succeed("realpath $(which isolate)").strip()
++          t.assertEqual(isolate_path, "${lib.getExe finalPackage}")
++      with subtest("package override"):
++          overridden.succeed("test -e ${overriddenFinalPackage}/package-override-marker")
++          isolate_path = overridden.succeed("realpath $(which isolate)").strip()
++          t.assertEqual(isolate_path, "${lib.getExe overriddenFinalPackage}")
++
++      with subtest("setuid security wrapper"):
++          securityWrapped.succeed("sudo -u test -g test isolate --init")
++          securityWrapped.succeed("sudo -u test -g test isolate --cleanup")
++    '';
+ }
