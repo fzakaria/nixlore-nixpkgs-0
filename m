@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromaprint: adopt
-Date: Sun, 27 Sep 2026 18:48:22 +0000
-Message-ID: <567525.r5331575183@nixpkgs.nixlore.dev>
-In-Reply-To: <567525@nixpkgs.nixlore.dev>
-References: <567525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] user-scanner: 1.5.1 -> 1.5.2
+Date: Sun, 27 Sep 2026 18:48:59 +0000
+Message-ID: <567535.merged.1790534939@nixpkgs.nixlore.dev>
+In-Reply-To: <567535@nixpkgs.nixlore.dev>
+References: <567535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567525#pullrequestreview-5331575183
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567535
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as 3773e97d118bd91386947b1028b22f799ccf2acd.
