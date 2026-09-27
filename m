@@ -1,15 +1,15 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelter: 0-unstable-2026-09-06 -> 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 12:12:13 +0000
-Message-ID: <567284.c5855708554@nixpkgs.nixlore.dev>
-In-Reply-To: <567284@nixpkgs.nixlore.dev>
-References: <567284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dockerRegistry: use types.submodule+freeformType for extraConfig
+Date: Sun, 27 Sep 2026 12:13:12 +0000
+Message-ID: <567462.closed.1790511192@nixpkgs.nixlore.dev>
+In-Reply-To: <567462@nixpkgs.nixlore.dev>
+References: <567462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567284#issuecomment-5855708554
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567462
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
