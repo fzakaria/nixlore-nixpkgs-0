@@ -1,25 +1,29 @@
-From: "sjcobb2022" <sjcobb2022@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_19: 19beta3 -> 19beta4
-Date: Sun, 27 Sep 2026 12:21:10 +0000
-Message-ID: <566393.rc4115314405@nixpkgs.nixlore.dev>
-In-Reply-To: <566393.rc4115307784@nixpkgs.nixlore.dev>
-References: <566393@nixpkgs.nixlore.dev> <566393.rc4115307784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stalwart_0_16: 0.16.22 -> 0.16.23
+Date: Sun, 27 Sep 2026 12:40:37 +0000
+Message-ID: <566142.c5855899103@nixpkgs.nixlore.dev>
+In-Reply-To: <566142@nixpkgs.nixlore.dev>
+References: <566142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566393#discussion_r4115314405
-X-GitHub-Login: sjcobb2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566142#issuecomment-5855899103
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgactive.nix b/pkgs/servers/sql/postgresql/ext/pgactive.nix
-> @@ -45,6 +45,9 @@ postgresqlBuildExtension (finalAttrs: {
->    };
->  
->    meta = {
-> +    broken = lib.warnIf (
-> +      finalAttrs.version != "2.1.9"
-> +    ) "Is postgresql19Packages.pgactive still broken?" (lib.versionAtLeast postgresql.version "19");
->      description = "Active-active Replication Extension for PostgreSQL";
+## `nixpkgs-review` result
 
-That is a much saner apprach and as the maintainer of the package I agree.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566142 --package stalwart_0_16.webui --package stalwart_0_16 --package stalwart_0_16.spam-filter`
+Commit: `2d7a50d7b18dda3a38caa8b989d984677ab47df4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- stalwart_0_16
+- stalwart_0_16.spam-filter
+- stalwart_0_16.webui
