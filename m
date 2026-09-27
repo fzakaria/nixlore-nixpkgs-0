@@ -1,54 +1,31 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podman-desktop: ignore pre-releases
-Date: Sun, 27 Sep 2026 18:00:51 +0000
-Message-ID: <567577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman-desktop: ignore pre-releases
+Date: Sun, 27 Sep 2026 18:00:52 +0000
+Message-ID: <567577.patch.aaa8dc2b4b93@nixpkgs.nixlore.dev>
+In-Reply-To: <567577@nixpkgs.nixlore.dev>
+References: <567577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567577/commits/aaa8dc2b4b9324fbf1578461cc544febd47ab07f
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to avoid bumps like https://github.com/NixOS/nixpkgs/pull/567024
-
-Tested that...
-
-- it no longer bumps to 1.30.0
-- it bumps from 1.29.2 to 1.29.3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567577
-base-commit: c4ab5fe26e000758550383aab52874d6f03101a6
+ pkgs/by-name/po/podman-desktop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+index 052d934c2a54..11432d1c8e9a 100644
+--- a/pkgs/by-name/po/podman-desktop/package.nix
++++ b/pkgs/by-name/po/podman-desktop/package.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.29.3";
+ 
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
+-    (nix-update-script { })
++    (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
+     (lib.getExe (writeShellApplication {
+       name = "podman-desktop-dependencies-updater";
+       runtimeInputs = [
