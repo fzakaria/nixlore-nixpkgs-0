@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-unwrapped: 156.0-1 -> 156.0.1-1
-Date: Sun, 27 Sep 2026 10:02:43 +0000
-Message-ID: <565910.merged.1790503363@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 10:03:04 +0000
+Message-ID: <565910.c5854882857@nixpkgs.nixlore.dev>
 In-Reply-To: <565910@nixpkgs.nixlore.dev>
 References: <565910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565910#issuecomment-5854882857
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bf2111ed4447057fb00966a0968c84cccbbd778.
+Successfully created backport PR for `release-26.05`:
+- #567416
