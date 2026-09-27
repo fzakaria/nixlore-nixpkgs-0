@@ -1,39 +1,40 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] noctalia: 5.1.0 -> 5.2.0
-Date: Sun, 27 Sep 2026 18:21:42 +0000
-Message-ID: <567586.patch.d17ed31304c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] noctalia-greeter: 1.5.0 -> 1.6.0
+Date: Sun, 27 Sep 2026 18:21:43 +0000
+Message-ID: <567586.patch.876200807179@nixpkgs.nixlore.dev>
 In-Reply-To: <567586@nixpkgs.nixlore.dev>
 References: <567586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567586/commits/d17ed31304c6da8500d79b5631a89b0e87e727cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567586/commits/876200807179aec292b90c5f2870b1b57be7304a
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://noctalia.dev/changelogs#v5.2.0
 ---
- pkgs/by-name/no/noctalia/package.nix | 4 ++--
+ pkgs/by-name/no/noctalia-greeter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index 44956da4b8ff..0071d6b1d0af 100644
---- a/pkgs/by-name/no/noctalia/package.nix
-+++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -56,13 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/no/noctalia-greeter/package.nix b/pkgs/by-name/no/noctalia-greeter/package.nix
+index d3951e5f4394..474c37db2488 100644
+--- a/pkgs/by-name/no/noctalia-greeter/package.nix
++++ b/pkgs/by-name/no/noctalia-greeter/package.nix
+@@ -32,7 +32,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "noctalia-greeter";
+-  version = "1.5.0";
++  version = "1.6.0";
+ 
    __structuredAttrs = true;
- 
-   pname = "noctalia";
--  version = "5.1.0";
-+  version = "5.2.0";
- 
-   src = fetchFromGitHub {
+   strictDeps = true;
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "noctalia-dev";
-     repo = "noctalia";
+     repo = "noctalia-greeter";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-A7ehoEnAJw4k1Qwpr/WkOkLXWZAVU970uB+sm6nBxP0=";
-+    hash = "sha256-RfRxWi9PfJVSyoLrLj5mQ5vo24FjkgfBIi+UmE96zZo=";
+-    hash = "sha256-JgPgbmlUOKlgCX/KDfRF+z9ID80+Q7CcdaJFh5eaFjU=";
++    hash = "sha256-agpHRmhsUL4ZNFseCNilGSiC/cc0S2tC1ZvC5rXmgtY=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs = [
