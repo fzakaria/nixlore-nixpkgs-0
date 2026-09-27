@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: disable daemon_auto_start
-Date: Sun, 27 Sep 2026 21:24:14 +0000
-Message-ID: <567051.c5859955063@nixpkgs.nixlore.dev>
-In-Reply-To: <567051@nixpkgs.nixlore.dev>
-References: <567051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 3.10.3 -> 3.11.4
+Date: Sun, 27 Sep 2026 21:34:36 +0000
+Message-ID: <566819.merged.1790544876@nixpkgs.nixlore.dev>
+In-Reply-To: <566819@nixpkgs.nixlore.dev>
+References: <566819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567051#issuecomment-5859955063
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566819
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI in https://github.com/NixOS/nixpkgs/pull/566925 I add package metadata to enable voice support, which I think allows to re-enable daemon mode. I am leaving the question of whether disabling it is the right thing to do out of scope for the linked PR though.
+Merged into master as 48813dcbf72139954ca0373a4e31113c8c5daca9.
