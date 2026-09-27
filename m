@@ -1,46 +1,24 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: disable failing test with gcc 16
-Date: Sun, 27 Sep 2026 14:33:14 +0000
-Message-ID: <567521.patch.af867e9b1e83@nixpkgs.nixlore.dev>
-In-Reply-To: <567521@nixpkgs.nixlore.dev>
-References: <567521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-unwrapped: 156.0 -> 156.0.1
+Date: Sun, 27 Sep 2026 14:33:29 +0000
+Message-ID: <567522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567521/commits/af867e9b1e8390332389307ab8a21ce565c4c3f3
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this test is failing because it attempts to bound on the range of random
-numbers. gcc 16 changes the implementation of std::generate_canonical to
-match P0952R2, which changes properties of the observed random output.
-folly bounds closely on these distribution properties, causing failures
-with this new implementation. this thus disables the suite of tests that
-check the random distributions in this way.
+Bot-based backport to `release-26.05`, triggered by a label in #567493.
 
-an alternative would be to build folly with
-`-D_GLIBCXX_USE_OLD_GENERATE_CANONICAL` to opt-out of this behavior, but
-given that this is somewhat fragile in general, it seems fine to just
-disable this suite of tests.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/fo/folly/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 3d9c776c858b..58d4e35319f7 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -182,6 +182,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # fails in containerized environments due to fork behavior
-     "io_async_notification_queue_test.NotificationQueueTest.UseAfterFork"
-+
-+    # several tests in this suite bound on specific ranges of random numbers,
-+    # which is not compatible with gcc 16's implementation of
-+    # "P0952R2: A new specification for std::generate_canonical"
-+    # https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2023/p0952r2.html
-+    "stats_tdigest_test.*/DistributionTest.ReasonableError/*"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     "concurrency_cache_locality_test.CacheLocality.BenchmarkSysfs"
+GitHub: https://github.com/NixOS/nixpkgs/pull/567522
+base-commit: 53605f6efa3494af4c52d87e637324090cb1e2ca
