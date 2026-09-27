@@ -1,29 +1,61 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] netbox: 4.6.8 -> 4.7.1
-Date: Sun, 27 Sep 2026 07:33:17 +0000
-Message-ID: <563496.rc4114499789@nixpkgs.nixlore.dev>
-In-Reply-To: <563496.rc4112874058@nixpkgs.nixlore.dev>
-References: <563496@nixpkgs.nixlore.dev> <563496.rc4112874058@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 08:20:28 +0000
+Message-ID: <563496.r5329497210@nixpkgs.nixlore.dev>
+In-Reply-To: <563496@nixpkgs.nixlore.dev>
+References: <563496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#discussion_r4114499789
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#pullrequestreview-5329497210
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-pgware/default.nix b/pkgs/development/python-modules/django-pgware/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  meta = {
-> +    description = "Useful PostgreSQL-specific Django utiites";
-> +    homepage = "https://github.com/Xof/django-pgware";
-> +    changelog = "https://github.com/Xof/django-pgware/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-> +    license = [
-> +      lib.licenses.mit-modern
-> +      lib.licenses.postgresql
-> +    ];
+Approved.
 
-Good catch! I started from a `nix-init` generated file, and it detected that the content of the LICENSE file was MIT-Modern-Variant, since the last two paragraph are identical, and then combined it with the `pyproject` metadata…
+## `nixpkgs-review` result
 
-Fixed!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563496`
+Commit: `9a084098065be1553f60c5de31365a86e553dd89`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 26 packages built:
+
+- netbox
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-custom-objects
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- python313Packages.django-pgware
+- python314Packages.django-pgware
+
+Reviewed-by: transcaffeine <transcaffeine@users.noreply.github.com>
