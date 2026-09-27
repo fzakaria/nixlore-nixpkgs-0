@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 2.2.1 -> 2.3.0
-Date: Sun, 27 Sep 2026 21:51:28 +0000
-Message-ID: <567289.r5332254003@nixpkgs.nixlore.dev>
-In-Reply-To: <567289@nixpkgs.nixlore.dev>
-References: <567289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fromager: 0.95.0 -> 0.97.0
+Date: Sun, 27 Sep 2026 21:52:05 +0000
+Message-ID: <567090.merged.1790545925@nixpkgs.nixlore.dev>
+In-Reply-To: <567090@nixpkgs.nixlore.dev>
+References: <567090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567289#pullrequestreview-5332254003
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567090
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Merged into master as cf2d74371604e5ac90458262d7bf792fa9f1ce2b.
