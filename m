@@ -1,34 +1,37 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zabbix70: 7.0.30 -> 7.0.31
+Subject: [PATCH 20/27] ocamlPackages.ocaml-solo5.tests: keep a single output
 Date: Sun, 27 Sep 2026 09:38:20 +0000
-Message-ID: <567398.c5854715203@nixpkgs.nixlore.dev>
-In-Reply-To: <567398@nixpkgs.nixlore.dev>
-References: <567398@nixpkgs.nixlore.dev>
+Message-ID: <567406.patch.65efe34ac64c@nixpkgs.nixlore.dev>
+In-Reply-To: <567406@nixpkgs.nixlore.dev>
+References: <567406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567398#issuecomment-5854715203
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567406/commits/65efe34ac64c46a4795db468d6b193e1739c5f32
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The custom installPhase installs everything into $out, so keep a single
+output when buildDunePackage starts splitting outputs by default.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567398`
-Commit: `6e8a16a15008a478e47913980cb3bf8239690df2`
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+Co-Authored-By: AI-George AI-Shammas <ai-georgyo@shamm.as>
 ---
-### `x86_64-linux`
+ pkgs/development/ocaml-modules/ocaml-solo5/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  ✅ 8 packages built:
-
-- zabbix70.agent
-- zabbix70.agent2
-- zabbix70.proxy-pgsql
-- zabbix70.proxy-mysql
-- zabbix70.proxy-sqlite
-- zabbix70.server (zabbix70.server-pgsql)
-- zabbix70.web
-- zabbix70.server-mysql
+diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+index 51e330cd4141..49dc971f3246 100644
+--- a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+@@ -112,6 +112,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+               env.MODE = mode;
+ 
++              # The custom installPhase installs everything into $out.
++              outputs = [ "out" ];
++
+               buildPhase = ''
+                 runHook preBuild
+                 dune build @default
