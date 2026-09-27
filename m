@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] traccar: 6.13.3 -> 6.15.2
-Date: Sun, 27 Sep 2026 13:11:42 +0000
-Message-ID: <567489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traccar: 6.13.3 -> 6.15.2
+Date: Sun, 27 Sep 2026 13:11:43 +0000
+Message-ID: <567489.patch.401aa6ef5642@nixpkgs.nixlore.dev>
+In-Reply-To: <567489@nixpkgs.nixlore.dev>
+References: <567489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567489/commits/401aa6ef56420a4e05a9f07db403f7299b8074be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #556605.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bb3bae30a7647b3b8c3f8613e5acdb80f553d67b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567489
-base-commit: a71ca2a7b9c4f6206dd23c09f3de648e79ed9b9f
+ pkgs/by-name/tr/traccar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
+index d91f3869b083..0a0f0c91a8c9 100644
+--- a/pkgs/by-name/tr/traccar/package.nix
++++ b/pkgs/by-name/tr/traccar/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "traccar";
+-  version = "6.13.3";
++  version = "6.15.2";
+   nativeBuildInputs = [ pkgs.makeWrapper ];
+ 
+   src = fetchzip {
+     stripRoot = false;
+     url = "https://github.com/traccar/traccar/releases/download/v${version}/traccar-other-${version}.zip";
+-    hash = "sha256-QQJ3+QByXkdfGBPA38F8+sQ72NnRbet6zcD3K82JLbI=";
++    hash = "sha256-PxZFun5fxe7Y9xU25WfeuxZGodD/vbs2dSqOzkzJgQc=";
+   };
+ 
+   installPhase = ''
