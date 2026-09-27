@@ -1,15 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.crcmod: migrate to pyproject
-Date: Sun, 27 Sep 2026 15:41:34 +0000
-Message-ID: <561573.merged.1790523694@nixpkgs.nixlore.dev>
-In-Reply-To: <561573@nixpkgs.nixlore.dev>
-References: <561573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivsc-firmware: fix version
+Date: Sun, 27 Sep 2026 15:43:56 +0000
+Message-ID: <561652.rc4115950920@nixpkgs.nixlore.dev>
+In-Reply-To: <561652.patch.f63a558f6e2f@nixpkgs.nixlore.dev>
+References: <561652@nixpkgs.nixlore.dev> <561652.patch.f63a558f6e2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561573
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561652#discussion_r4115950920
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c47d92f7b539ba036019714f41c35b75157744f3.
+> diff --git a/pkgs/by-name/iv/ivsc-firmware/package.nix b/pkgs/by-name/iv/ivsc-firmware/package.nix
+> @@ -6,7 +6,7 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "ivsc-firmware";
+> -  version = "unstable-2024-06-14";
+> +  version = "0-unstable-2024-06-14";
+
+```suggestion
+  version = "20231219-unstable-2024-06-14";
+```
