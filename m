@@ -1,75 +1,51 @@
-From: "Dhananjay Balan" <mail@dbalan.in>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitinerary-workbench: init at unstable-2026-08-20
-Date: Sun, 27 Sep 2026 12:30:54 +0000
-Message-ID: <567471.patch.546c2f4f71c5@nixpkgs.nixlore.dev>
-In-Reply-To: <567471@nixpkgs.nixlore.dev>
-References: <567471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/buildgrid: init module
+Date: Sun, 27 Sep 2026 12:31:09 +0000
+Message-ID: <567472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567471/commits/546c2f4f71c58a0768cfeb35835e82d550dcc98b
-X-GitHub-Login: dbalan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567472
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/gear/default.nix                     |  1 +
- .../kde/gear/kitinerary-workbench/default.nix | 20 +++++++++++++++++++
- pkgs/kde/generated/licenses.json              |  5 +++++
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/kde/gear/kitinerary-workbench/default.nix
+Adds `services.buildgrid`, a NixOS module for [BuildGrid](https://gitlab.com/BuildGrid/buildgrid), a Remote Execution API (REAPI/RWAPI) server implementation. The module exposes the same knobs as upstream's Docker Compose setup (listen address/TLS, local-vs-external PostgreSQL, on-disk CAS path, and which REAPI/RWAPI services each instance exposes) plus a `settings` escape hatch for BuildGrid-specific configuration.
 
-diff --git a/pkgs/kde/gear/default.nix b/pkgs/kde/gear/default.nix
-index e41fcc5285d8..0ed8b4ae1aa9 100644
---- a/pkgs/kde/gear/default.nix
-+++ b/pkgs/kde/gear/default.nix
-@@ -125,6 +125,7 @@
-   kiriki = callPackage ./kiriki { };
-   kiten = callPackage ./kiten { };
-   kitinerary = callPackage ./kitinerary { };
-+  kitinerary-workbench = callPackage ./kitinerary-workbench { };
-   kjournald = callPackage ./kjournald { };
-   kjumpingcube = callPackage ./kjumpingcube { };
-   kldap = callPackage ./kldap { };
-diff --git a/pkgs/kde/gear/kitinerary-workbench/default.nix b/pkgs/kde/gear/kitinerary-workbench/default.nix
-new file mode 100644
-index 000000000000..38a9cfbfaf17
---- /dev/null
-+++ b/pkgs/kde/gear/kitinerary-workbench/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  fetchFromGitLab,
-+  lib,
-+  mkKdeDerivation,
-+}:
-+
-+mkKdeDerivation {
-+  pname = "kitinerary-workbench";
-+  version = "0-unstable-2026-08-20";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "pim";
-+    repo = "kitinerary-workbench";
-+    rev = "d6b87d36c8de216cc64c9dd756532657bd4d2818";
-+    hash = "sha256-JPf783CbwRigZCU7IEQbQbOSj3ue2592O8GDKohp4ug=";
-+  };
-+
-+  meta.mainProgram = "kitinerary-workbench";
-+}
-diff --git a/pkgs/kde/generated/licenses.json b/pkgs/kde/generated/licenses.json
-index cf2383a40669..4f61245898b3 100644
---- a/pkgs/kde/generated/licenses.json
-+++ b/pkgs/kde/generated/licenses.json
-@@ -1478,6 +1478,11 @@
-     "LGPL-2.0-or-later",
-     "ODbL-1.0"
-   ],
-+  "kitinerary-workbench": [
-+    "BSD-3-Clause",
-+    "CC0-1.0",
-+    "LGPL-2.0-or-later"
-+  ],
-   "kjobwidgets": [
-     "BSD-2-Clause",
-     "CC0-1.0",
+Depends on the `buildgrid` package added in #528618.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567472
+base-commit: 1bbd282a79f6f67076b939b2f92b97919541db17
