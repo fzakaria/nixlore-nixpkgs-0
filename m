@@ -1,17 +1,46 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shelter: 0-unstable-2026-09-06 -> 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 12:11:50 +0000
-Message-ID: <567284.r5330230450@nixpkgs.nixlore.dev>
-In-Reply-To: <567284@nixpkgs.nixlore.dev>
-References: <567284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codechecker: build with python313 to fix server startup
+Date: Sun, 27 Sep 2026 12:11:57 +0000
+Message-ID: <567463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567284#pullrequestreview-5330230450
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567463
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Python 3.14 changed the default multiprocessing start method on Linux from fork to forkserver. CodeChecker relies on fork, so `CodeChecker server` crashes on startup with a PicklingError.
 
-Reviewed-by: bandithedoge <bandithedoge@users.noreply.github.com>
+https://github.com/Ericsson/codechecker/issues/4773
+
+#542462 also hit that issue.
+
+The two sentences at the start of this PR message were written by claude-code with claude opus 5.5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567463
+base-commit: 6f35b06544a18a76d218f4951c9e3c5647e4ecfe
