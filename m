@@ -1,31 +1,27 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Sun, 27 Sep 2026 14:11:23 +0000
-Message-ID: <547171.rc4115647127@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.r5330618294@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.r5330618294@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 14:28:16 +0000
+Message-ID: <547171.rc4115702761@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.patch.15105385bc2e@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.patch.15105385bc2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r4115647127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r4115702761
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/secrets/example/basic-config/default.nix b/nixos/modules/security/secrets/example/basic-config/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/args.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/args.py
+> @@ -0,0 +1,74 @@
 > [...]
-> +        type = "multiline";
-> +      };
 > +
-> +      files.greeting.deploy = false;
-> +      generate =
-> +        pkgs:
-> +        pkgs.writeScript "gen-user" ''
-> +          #!/bin/sh
+> +
+> +@dataclass(frozen=True)
+> +class SecretsArgs:
+> +    file: Optional[Path]
+> +    flake: Optional[str]
+> +    json: Optional[str]
+> +    attr: Optional[str]
 
-https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeShellScript
-
-```suggestion
-        pkgs.writeShellScript "gen-user" ''
-```
+Nit: `typing.Optional`, `.List`, `.Dict`, etc., are discouraged. You should instead use `str | None` and lower-case types. See https://github.com/microsoft/pyright/issues/9793#issuecomment-2734467936
