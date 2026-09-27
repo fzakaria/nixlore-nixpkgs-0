@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: use openssl_4 to support ECH
-Date: Sun, 27 Sep 2026 18:00:23 +0000
-Message-ID: <567475.r5331442298@nixpkgs.nixlore.dev>
-In-Reply-To: <567475@nixpkgs.nixlore.dev>
-References: <567475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxStable: remove rtmp as default module
+Date: Sun, 27 Sep 2026 18:01:59 +0000
+Message-ID: <567484.r5331446855@nixpkgs.nixlore.dev>
+In-Reply-To: <567484@nixpkgs.nixlore.dev>
+References: <567484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567475#pullrequestreview-5331442298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567484#pullrequestreview-5331446855
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
