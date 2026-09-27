@@ -1,100 +1,125 @@
 From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pypac: init at 0.19.0
-Date: Sun, 27 Sep 2026 18:36:02 +0000
-Message-ID: <567590.patch.361f014286de@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.markdown-to-confluence: init at 0.6.5
+Date: Sun, 27 Sep 2026 18:36:03 +0000
+Message-ID: <567590.patch.b8a39d278df9@nixpkgs.nixlore.dev>
 In-Reply-To: <567590@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/361f014286defcf104a09ae0b51343ff62c2be26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590/commits/b8a39d278df9a33644eb8a47aef61f2d9ff6eeae
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pypac/default.nix          | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypac/default.nix
+Diff: https://github.com/hunyadi/md2conf/compare/0.6.4...0.6.5
 
-diff --git a/pkgs/development/python-modules/pypac/default.nix b/pkgs/development/python-modules/pypac/default.nix
+Assisted-by: OpenCode (GPT 6.1 Terra)
+---
+ .../markdown-to-confluence/default.nix        | 69 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/markdown-to-confluence/default.nix
+
+diff --git a/pkgs/development/python-modules/markdown-to-confluence/default.nix b/pkgs/development/python-modules/markdown-to-confluence/default.nix
 new file mode 100644
-index 000000000000..8e62bc8c2847
+index 000000000000..ca87f0a70777
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypac/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/markdown-to-confluence/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  buildPythonPackage,
-+  dukpy,
++  cattrs,
 +  fetchFromGitHub,
 +  lib,
-+  pyobjc-framework-SystemConfiguration,
-+  publicsuffixlist,
++  lxml,
++  markdown,
++  orjson,
++  pathspec,
++  pymdown-extensions,
 +  pytestCheckHook,
++  pyyaml,
 +  requests,
 +  setuptools,
-+  stdenv,
-+  wheel,
++  truststore,
++  versionCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pypac";
-+  version = "0.19.0";
++  pname = "markdown-to-confluence";
++  version = "0.6.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "carsonyl";
-+    repo = "pypac";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GOqLeZgyvXXXbz9raLhhmgFfmd4zDPvA/R8kG2lBp9Y=";
++    owner = "hunyadi";
++    repo = "md2conf";
++    tag = finalAttrs.version;
++    hash = "sha256-uDO72KcjG/O89qD0204t0SVkeF8uZsUa3bu9dLeqLCM=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    dukpy
-+    publicsuffixlist
++    cattrs
++    lxml
++    markdown
++    orjson
++    pathspec
++    pymdown-extensions
++    pyyaml
 +    requests
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ pyobjc-framework-SystemConfiguration ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = [
-+    # Require DNS lookups.
-+    "test_isResolvable"
-+    "test_isInNet"
-+    "test_dnsResolve"
-+    "test_dnsResolveEx"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Requires a resolvable local hostname.
-+    "test_myIpAddress"
++    truststore
 +  ];
 +
-+  pythonImportsCheck = [ "pypac" ];
++  pythonRelaxDeps = [
++    "cattrs" # https://github.com/NixOS/nixpkgs/pull/571488
++    "pymdown-extensions" # https://github.com/NixOS/nixpkgs/pull/571450
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    versionCheckHook
++  ];
++
++  disabledTestPaths = [
++    # Requires credentials and a live Confluence instance.
++    "integration_tests"
++  ];
++
++  pythonImportsCheck = [ "md2conf" ];
 +
 +  meta = {
-+    description = "Proxy auto-config and auto-discovery for Python";
-+    homepage = "https://github.com/carsonyl/pypac";
-+    license = lib.licenses.asl20;
++    description = "Publish Markdown files to Confluence wiki";
++    homepage = "https://github.com/hunyadi/md2conf";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ attila ];
++    mainProgram = "md2conf";
 +  };
 +})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 600e59e4f45c..0de50656bea4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2118,6 +2118,8 @@ with pkgs;
+ 
+   matrix-synapse-plugins = recurseIntoAttrs matrix-synapse-unwrapped.plugins;
+ 
++  markdown-to-confluence = with python3Packages; toPythonApplication markdown-to-confluence;
++
+   md2gemini = with python3.pkgs; toPythonApplication md2gemini;
+ 
+   mhonarc = perlPackages.MHonArc;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5a782c1e362..c2ce759b2cac 100644
+index c2ce759b2cac..03627123694b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16154,6 +16154,8 @@ self: super: with self; {
+@@ -10754,6 +10754,8 @@ self: super: with self; {
  
-   pyoxipng = callPackage ../development/python-modules/pyoxipng { };
+   markdown-macros = callPackage ../development/python-modules/markdown-macros { };
  
-+  pypac = callPackage ../development/python-modules/pypac { };
++  markdown-to-confluence = callPackage ../development/python-modules/markdown-to-confluence { };
 +
-   pypager = callPackage ../development/python-modules/pypager { };
+   markdown2 = callPackage ../development/python-modules/markdown2 { };
  
-   pypalazzetti = callPackage ../development/python-modules/pypalazzetti { };
+   markdownify = callPackage ../development/python-modules/markdownify { };
