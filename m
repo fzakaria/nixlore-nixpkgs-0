@@ -1,44 +1,43 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gh: enable separateDebugInfo, use generic buildPhase, enable tests
-Date: Sun, 27 Sep 2026 13:36:24 +0000
-Message-ID: <567443.c5856333828@nixpkgs.nixlore.dev>
-In-Reply-To: <567443@nixpkgs.nixlore.dev>
-References: <567443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix{60,70,74}.plugins.{ember-plus,mongodb,mssql,postgresql}: Init
+Date: Sun, 27 Sep 2026 13:36:58 +0000
+Message-ID: <567440.c5856337706@nixpkgs.nixlore.dev>
+In-Reply-To: <567440@nixpkgs.nixlore.dev>
+References: <567440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567443#issuecomment-5856333828
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567440#issuecomment-5856337706
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567443 --package gh`
-Commit: [`31dc879ffac8681d3b582a141b84d537d426aeb0`](https://github.com/NixOS/nixpkgs/commit/31dc879ffac8681d3b582a141b84d537d426aeb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31dc879ffac8681d3b582a141b84d537d426aeb0..pull/567443/head))
-Merge: [`c707dfbf6db16eb21d8626473c1a36ef98bd9601`](https://github.com/NixOS/nixpkgs/commit/c707dfbf6db16eb21d8626473c1a36ef98bd9601)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/36322759262/attempts/1
+Command: `nixpkgs-review pr 567440 --additional-package zabbix74.plugins.mongodb --additional-package zabbix60.plugins.mongodb --additional-package zabbix74.plugins.mssql --additional-package zabbix60.plugins.mssql --additional-package zabbix74.plugins.ember-plus --additional-package zabbix70.plugins.postgresql --additional-package zabbix60.plugins.postgresql --additional-package zabbix60.plugins.ember-plus --additional-package zabbix70.plugins.ember-plus --additional-package zabbix70.plugins.mssql --additional-package zabbix70.plugins.mongodb --additional-package zabbix74.plugins.postgresql`
+Commit: `ce0b5f253322b8f30d482b2d21f442da0d75e2b0`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :fast_forward: 1 package blacklisted:
 
-- gh
+- tests.nixos-functions.nixos-test
 
----
-### `aarch64-linux`
+  :white_check_mark: 13 packages built:
 
-  :x: 1 package failed to build:
-
-- gh
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- gh
+- nixpkgs-manual
+- zabbix60.plugins.ember-plus
+- zabbix60.plugins.mongodb
+- zabbix60.plugins.mssql
+- zabbix60.plugins.postgresql
+- zabbix70.plugins.ember-plus
+- zabbix70.plugins.mongodb
+- zabbix70.plugins.mssql
+- zabbix70.plugins.postgresql
+- zabbix74.plugins.ember-plus
+- zabbix74.plugins.mongodb
+- zabbix74.plugins.mssql
+- zabbix74.plugins.postgresql
