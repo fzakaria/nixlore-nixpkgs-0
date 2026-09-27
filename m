@@ -1,27 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.covdefaults: init at 2.3.0
-Date: Sun, 27 Sep 2026 15:14:32 +0000
-Message-ID: <567494.rc4115855032@nixpkgs.nixlore.dev>
-In-Reply-To: <567494.patch.ff11fa162838@nixpkgs.nixlore.dev>
-References: <567494@nixpkgs.nixlore.dev> <567494.patch.ff11fa162838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlxbf-bootctl: various
+Date: Sun, 27 Sep 2026 15:14:56 +0000
+Message-ID: <567268.rc4115856505@nixpkgs.nixlore.dev>
+In-Reply-To: <567268.patch.ffd546323a80@nixpkgs.nixlore.dev>
+References: <567268@nixpkgs.nixlore.dev> <567268.patch.ffd546323a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567494#discussion_r4115855032
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567268#discussion_r4115856505
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/covdefaults/default.nix b/pkgs/development/python-modules/covdefaults/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/ml/mlxbf-bootctl/package.nix b/pkgs/by-name/ml/mlxbf-bootctl/package.nix
+> @@ -16,14 +19,16 @@ stdenv.mkDerivation rec {
 > [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "covdefaults" ];
-> +
-> +  meta = {
-> +    description = "A coverage plugin to provide sensible default settings";
-> +    homepage = "https://github.com/asottile/covdefaults";
-> +    changelog = "https://github.com/kavehtehrani/cloudflare-speed-cli/commits/${finalAttrs.src.tag}";
+>    '';
+>  
+>    meta = {
+>      description = "Control BlueField boot partitions";
+>      homepage = "https://github.com/Mellanox/mlxbf-bootctl";
+>      license = lib.licenses.bsd2;
+> -    changelog = "https://github.com/Mellanox/mlxbf-bootctl/releases/tag/${pname}-${version}";
+> +    changelog = "https://github.com/Mellanox/mlxbf-bootctl/releases/tag/${finalAttrs.pname}-${finalAttrs.version}";
 
-This is referencing a different package 😆 😅
+I suppose this changelog will be broken because of the nixpkgs' version scheme substitution?
