@@ -1,27 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm: unbreak flang flags and add GPU OpenMP offloading
-Date: Sat, 26 Sep 2026 17:34:28 +0000
-Message-ID: <564489.rc4112168339@nixpkgs.nixlore.dev>
-In-Reply-To: <564489.patch.2adb5a82e40f@nixpkgs.nixlore.dev>
-References: <564489@nixpkgs.nixlore.dev> <564489.patch.2adb5a82e40f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 6.1.0 -> 7.0.0
+Date: Sun, 27 Sep 2026 14:38:12 +0000
+Message-ID: <564448.c5856796627@nixpkgs.nixlore.dev>
+In-Reply-To: <564448@nixpkgs.nixlore.dev>
+References: <564448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564489#discussion_r4112168339
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564448#issuecomment-5856796627
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -157,6 +159,64 @@ makeScopeWithSplicing' {
-> [...]
-> +      # extraBuildCommands via -L flags.
-> +      gpuOffloadSupport = cudaSupport || rocmSupport;
-> +
-> +      openmpExtraPackages = lib.optionals gpuOffloadSupport [
-> +        targetLlvmPackages.openmp
-> +      ];
-> +
-> +      openmpExtraBuildCommands = lib.optionalString gpuOffloadSupport ''
+## :x: `nixpkgs-review` result
 
-There is a way to do this more nix than bash instead
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 564448`
+Commit: [`7753969e1feb731fac3c6ad01869c997518efab3`](https://github.com/NixOS/nixpkgs/commit/7753969e1feb731fac3c6ad01869c997518efab3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7753969e1feb731fac3c6ad01869c997518efab3..pull/564448/head))
+Merge: [`55d49781d259abe8ad84f06e643bbc62a2bf02b8`](https://github.com/NixOS/nixpkgs/commit/55d49781d259abe8ad84f06e643bbc62a2bf02b8)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/36325939690/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tailspin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tailspin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tailspin
