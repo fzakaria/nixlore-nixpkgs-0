@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add cpe
-Date: Sun, 27 Sep 2026 11:27:03 +0000
-Message-ID: <567429.r5330097348@nixpkgs.nixlore.dev>
-In-Reply-To: <567429@nixpkgs.nixlore.dev>
-References: <567429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 367 -> 368
+Date: Sun, 27 Sep 2026 11:30:10 +0000
+Message-ID: <567437.merged.1790508610@nixpkgs.nixlore.dev>
+In-Reply-To: <567437@nixpkgs.nixlore.dev>
+References: <567437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567429#pullrequestreview-5330097348
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as 63bf123fa0d272afeae48a1dadde91e5bad3b55e.
