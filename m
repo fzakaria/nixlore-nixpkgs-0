@@ -1,39 +1,30 @@
-From: =?utf-8?q?Linnea_Gr=C3=A4f?= <nea@nea.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpstat: fix version detection in setup.py
-Date: Sun, 27 Sep 2026 17:58:03 +0000
-Message-ID: <567576.patch.386fb1a5c853@nixpkgs.nixlore.dev>
-In-Reply-To: <567576@nixpkgs.nixlore.dev>
-References: <567576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.09.16-73cc4b0 -> 2026.09.17-e27a85c
+Date: Sun, 27 Sep 2026 18:00:38 +0000
+Message-ID: <567568.c5858357872@nixpkgs.nixlore.dev>
+In-Reply-To: <567568@nixpkgs.nixlore.dev>
+References: <567568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567576/commits/386fb1a5c85324b17bcfc483865e3c70a40d7964
-X-GitHub-Login: lineargraph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567568#issuecomment-5858357872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httpstat/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ht/httpstat/package.nix b/pkgs/by-name/ht/httpstat/package.nix
-index fc9382a891fe..e8790b593fea 100644
---- a/pkgs/by-name/ht/httpstat/package.nix
-+++ b/pkgs/by-name/ht/httpstat/package.nix
-@@ -17,9 +17,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     sha256 = "sha256-dOHFLw8suvpuZkcKEzq5HktMYBGE7+vtTD609TkAFfw=";
-   };
- 
-+  # python3.8+ changed AST parsing, so until upstream builds against newer versions this has to do
-+  postPatch = ''
-+    substituteInPlace setup.py --replace-fail \
-+      "version=get_version()" \
-+      "version='${finalAttrs.version}'"
-+  '';
-+
-   build-system = with python3Packages; [ setuptools ];
- 
--  doCheck = false; # No tests
-   buildInputs = [ glibcLocales ];
-   runtimeDeps = [ curl ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
