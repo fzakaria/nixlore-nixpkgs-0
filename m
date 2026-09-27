@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poco: 1.15.3 -> 1.15.4
-Date: Sun, 27 Sep 2026 11:07:03 +0000
-Message-ID: <567435.patch.7bb21b40702b@nixpkgs.nixlore.dev>
-In-Reply-To: <567435@nixpkgs.nixlore.dev>
-References: <567435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/readme: Clarify variable literals
+Date: Sun, 27 Sep 2026 11:07:35 +0000
+Message-ID: <567409.rc4115099914@nixpkgs.nixlore.dev>
+In-Reply-To: <567409.patch.2754e18b476b@nixpkgs.nixlore.dev>
+References: <567409@nixpkgs.nixlore.dev> <567409.patch.2754e18b476b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567435/commits/7bb21b40702b7db637776242aaccce21f0ffedce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567409#discussion_r4115099914
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poco/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -133,13 +133,11 @@ A few markups for other kinds of literals are also available:
+> [...]
+> +- `` {var}`pkgs` ``
+> 
+> -These literal kinds are used mostly in NixOS option documentation.
+> +The values will be formatted as inline ``` elements.
+> 
+> -This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/syntax/syntax.html#roles-an-in-line-extension-point).
+> -Though, the feature originates from [reStructuredText](https://www.sphinx-doc.org/en/master/usage/restructuredtext/roles.html#role-manpage) with slightly different syntax.
+> -They are handled by `myst_role` defined per renderer.
 
-diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
-index bbcb46c704ed..f3af2b0bee0e 100644
---- a/pkgs/by-name/po/poco/package.nix
-+++ b/pkgs/by-name/po/poco/package.nix
-@@ -20,12 +20,12 @@
- stdenv.mkDerivation rec {
-   pname = "poco";
- 
--  version = "1.15.3";
-+  version = "1.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "pocoproject";
-     repo = "poco";
--    hash = "sha256-mUONqjbKHvdsTM6zk9/QLEr1lVV6f9I/shLW2B8iqMk=";
-+    hash = "sha256-IpBwGwPY873EqWXOYFOBiuNrJBu1r+dBTOByHZ9Lnhg=";
-     tag = "poco-${version}-release";
-   };
- 
+What's the motivation for removing this context? Is it driven by something in the new style guide?
+
+I can see how this could be related to https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md#links maybe?
