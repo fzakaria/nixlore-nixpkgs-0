@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comfyui-frontend-package: 1.51.10 -> 1.54.7
-Date: Sat, 26 Sep 2026 20:14:11 +0000
-Message-ID: <552541.closed.1790453651@nixpkgs.nixlore.dev>
-In-Reply-To: <552541@nixpkgs.nixlore.dev>
-References: <552541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinklevel: 0.9.4 -> 0.9.7
+Date: Sun, 27 Sep 2026 02:58:28 +0000
+Message-ID: <552514.merged.1790477908@nixpkgs.nixlore.dev>
+In-Reply-To: <552514@nixpkgs.nixlore.dev>
+References: <552514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552514
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 62294804c4eae9abf4522545afbb3638d013f34f.
