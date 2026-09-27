@@ -1,33 +1,66 @@
-From: "Eric Berquist" <eric.berquist@gmail.com>
+From: "levihuayuzhang" <levihuayuzhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.mygpoclient: reenable Darwin tests
-Date: Sun, 27 Sep 2026 02:55:42 +0000
-Message-ID: <567320.patch.4fff559589aa@nixpkgs.nixlore.dev>
-In-Reply-To: <567320@nixpkgs.nixlore.dev>
-References: <567320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_xwayland-satellite_0.8.2_=E2=86=92_0.8.3?=
+Date: Sun, 27 Sep 2026 03:05:29 +0000
+Message-ID: <567321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567320/commits/4fff559589aa94b72a935c4cbf95b7bfd5a6c88f
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567321
+X-GitHub-Login: levihuayuzhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mygpoclient/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/mygpoclient/default.nix b/pkgs/development/python-modules/mygpoclient/default.nix
-index c733972339a4..de72a96366c0 100644
---- a/pkgs/development/python-modules/mygpoclient/default.nix
-+++ b/pkgs/development/python-modules/mygpoclient/default.nix
-@@ -37,10 +37,6 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
--  disabledTestPaths = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
--    "mygpoclient/http_test.py"
--  ];
--
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
+- Unstable (26.11)
+
+### Package name
+
+xwayland-satellite
+
+### Upstream version
+
+0.8.3
+
+### Nixpkgs version
+
+0.8.2
+
+### Changelog
+
+https://github.com/Supreeeme/xwayland-satellite/releases/tag/v0.8.3
+
+### Additional context
+
+Bug fix release.
+
+Notable fixes:
+
+    Fix for new Steam popups (https://github.com/Supreeeme/xwayland-satellite/commit/add2795134593faafce60e404a0a75df68e9ee0c) - thanks @3akev
+    Fix for mouse cursor offset and blur on windows with decorations (https://github.com/Supreeeme/xwayland-satellite/commit/5274bdce3dd96c922c73b00276b2a628356e7f2b) - thanks @mdsitton
+
+### Notify maintainers
+
+@if-loop69420 @sodiboo @getchoo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/567321
