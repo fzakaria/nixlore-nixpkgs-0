@@ -1,37 +1,55 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "sehHeiden" <sehHeiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.citus: 13.0.3 -> 14.2.0
-Date: Sun, 27 Sep 2026 20:17:08 +0000
-Message-ID: <567619.c5859469281@nixpkgs.nixlore.dev>
-In-Reply-To: <567619@nixpkgs.nixlore.dev>
-References: <567619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-{office,nx}: 2024.1234 -> 2026.1504
+Date: Sun, 27 Sep 2026 20:17:55 +0000
+Message-ID: <567623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567619#issuecomment-5859469281
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567623
+X-GitHub-Login: sehHeiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`softmaker-office`: 2024.1234 -> 2026.1504
+`softmaker-office-nx`: 1234 -> 1504
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updates both packages to the current upstream revision and moves the default from the SoftMaker Office 2024 edition to the 2026 edition.
 
-Command: `nixpkgs-review pr 567619 --tests`
-Commit: `0029d87979c15eee774ef648130381e8f9e80710`
+Upstream revision list: https://www.softmaker.com/en/download/servicepacks
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+
+### Test notes (x86_64-linux)
+
+Hashes recomputed from the upstream archives with `nix-prefetch-url`.
+
+- Both packages build.
+- `ldd` reports no missing libraries for textmaker, planmaker and presentations in either package (6 binaries total).
+- Each package installs its three `.desktop` files, the icon links and the mimetype definition.
+- The version string in the binaries is `2026.1504` (`office`) and `Revision: 1504` (`nx`).
+- textmaker from both packages starts and shows a working window. planmaker and presentations were only checked with `ldd`, they were not started.
+- `officeVersion` is kept as the override for users who want to stay on the 2024 edition.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 tests built:
-
-- postgresql17Packages.citus.tests.extension
-- postgresqlPackages.citus.tests.extension (postgresql18Packages.citus.tests.extension)
-- postgresql15Packages.citus.tests.extension
-- postgresql16Packages.citus.tests.extension
-
-  ✅ 4 packages built:
-
-- postgresql15Packages.citus
-- postgresqlPackages.citus (postgresql18Packages.citus)
-- postgresql17Packages.citus
-- postgresql16Packages.citus
+GitHub: https://github.com/NixOS/nixpkgs/pull/567623
+base-commit: 569cbb09a49562dd10e62a3fe0a34b424e3894e9
