@@ -1,17 +1,31 @@
-From: "Samuel-Martineau" <Samuel-Martineau@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Sun, 27 Sep 2026 11:35:14 +0000
-Message-ID: <547171.c5855464104@nixpkgs.nixlore.dev>
-In-Reply-To: <547171@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 14:11:23 +0000
+Message-ID: <547171.rc4115647127@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.r5330618294@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.r5330618294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-5855464104
-X-GitHub-Login: Samuel-Martineau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r4115647127
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is now [NixOS/nix#16300](https://github.com/NixOS/nix/pull/16300)
+> diff --git a/nixos/modules/security/secrets/example/basic-config/default.nix b/nixos/modules/security/secrets/example/basic-config/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +        type = "multiline";
+> +      };
+> +
+> +      files.greeting.deploy = false;
+> +      generate =
+> +        pkgs:
+> +        pkgs.writeScript "gen-user" ''
+> +          #!/bin/sh
 
-I am not sure whether this is actually related / relevant. It seems to be more about providing Nix with the credentials that it needs than general secret/variable management for NixOS systems...
+https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-writeShellScript
+
+```suggestion
+        pkgs.writeShellScript "gen-user" ''
+```
