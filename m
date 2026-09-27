@@ -1,22 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix{60,70,74}.plugins.{ember-plus,mongodb,mssql,postgresql}: Init
-Date: Sun, 27 Sep 2026 12:08:42 +0000
-Message-ID: <567440.rc4115274779@nixpkgs.nixlore.dev>
-In-Reply-To: <567440.patch.ce0b5f253322@nixpkgs.nixlore.dev>
-References: <567440@nixpkgs.nixlore.dev> <567440.patch.ce0b5f253322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.22.0 -> 3.29.0
+Date: Sun, 27 Sep 2026 12:08:46 +0000
+Message-ID: <567449.c5855685206@nixpkgs.nixlore.dev>
+In-Reply-To: <567449@nixpkgs.nixlore.dev>
+References: <567449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567440#discussion_r4115274779
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567449#issuecomment-5855685206
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -28991,6 +28991,13 @@
->      github = "thelissimus";
->      githubId = 70096720;
->    };
-> +  thelolcoder2007 = {
-
-Please add a separate commit adding you as a mainatainer
+I've successfully deployed this.
