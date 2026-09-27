@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python3Packages.django_6: 6.0.8 -> 6.1
-Date: Sat, 26 Sep 2026 15:11:37 +0000
-Message-ID: <550626.merged.1790435497@nixpkgs.nixlore.dev>
-In-Reply-To: <550626@nixpkgs.nixlore.dev>
-References: <550626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marktext: 0.17.0-unstable-2025-11-19 -> 0.19.1 (migrating from yarn to pnpm)
+Date: Sun, 27 Sep 2026 16:45:47 +0000
+Message-ID: <550608.merged.1790527547@nixpkgs.nixlore.dev>
+In-Reply-To: <550608@nixpkgs.nixlore.dev>
+References: <550608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550626
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550608
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 952ccf7a3d510b571142a135a321bf107dbf4828.
+Merged into master as bacb5de9b91aa8347a881a602ad74adf03c713b9.
