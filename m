@@ -1,37 +1,51 @@
 From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresqlPackages.age: update per PostgreSQL major, init for 19
-Date: Sun, 27 Sep 2026 20:49:37 +0000
-Message-ID: <567634.c5859705376@nixpkgs.nixlore.dev>
-In-Reply-To: <567634@nixpkgs.nixlore.dev>
-References: <567634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresqlPackages.{pg_graphql,pg_search}: update, switch to cargo-pgrx 0.19
+Date: Sun, 27 Sep 2026 20:50:31 +0000
+Message-ID: <567639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567634#issuecomment-5859705376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567639
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelogs: [pg_graphql 1.6.2](https://github.com/supabase/pg_graphql/releases/tag/v1.6.2), [pg_search 0.25.10](https://github.com/paradedb/paradedb/releases/tag/v0.25.10)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* Both releases moved to pgrx 0.19
 
-Command: `nixpkgs-review pr 567634 --tests`
-Commit: `7de79b0adf2b5411b626fdbbc97a6d1644697ea2`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 tests built:
-
-- postgresql14Packages.age.tests
-- postgresql19Packages.age.tests
-- postgresql15Packages.age.tests
-- postgresqlPackages.age.tests (postgresql18Packages.age.tests)
-
-  ✅ 4 packages built:
-
-- postgresql14Packages.age
-- postgresql15Packages.age
-- postgresql19Packages.age
-- postgresqlPackages.age (postgresql18Packages.age)
+GitHub: https://github.com/NixOS/nixpkgs/pull/567639
+base-commit: eb2e84e2339e6e06c98fb27b3ff168b5b29eca79
