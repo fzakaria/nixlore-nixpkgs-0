@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcloud: 2.2.1 -> 2.3.0
-Date: Sun, 27 Sep 2026 22:00:38 +0000
-Message-ID: <567289.c5860216271@nixpkgs.nixlore.dev>
-In-Reply-To: <567289@nixpkgs.nixlore.dev>
-References: <567289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos-rebuild-ng: extract kernelVersion, nixosVersion and specialisation from nixos-version
+Date: Sun, 27 Sep 2026 22:02:34 +0000
+Message-ID: <567238.rc4117176109@nixpkgs.nixlore.dev>
+In-Reply-To: <567238.patch.b19cbd07b1a6@nixpkgs.nixlore.dev>
+References: <567238@nixpkgs.nixlore.dev> <567238.patch.b19cbd07b1a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567289#issuecomment-5860216271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567238#discussion_r4117176109
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 wants to merge this PR.
+> diff --git a/nixos/modules/installer/tools/manpages/nixos-version.8 b/nixos/modules/installer/tools/manpages/nixos-version.8
+> @@ -72,6 +72,20 @@ $ nixos-version --configuration-revision
+> [...]
+> +Show the kernel version, e.g.
+> +.Bd -literal -offset indent
+> +$ nixos-version --kernel-version
+> +7.2.5
+> +.Ed
+> +.
+> +.It Fl -specialisations
+> +Show specialisations, separate by spaces, if available, e.g.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Patryk27 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Patryk27 is a maintainer of all touched packages on the master branch.
+s/separate/separate**d**/
 
-:x: Pull Request could not be merged (#305350)
+(Not my mother tongue, tho)
