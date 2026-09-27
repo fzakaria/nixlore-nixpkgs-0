@@ -1,69 +1,47 @@
-From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
+From: "avycado13" <avycado13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumis: init at 0.9.1
-Date: Sun, 27 Sep 2026 16:19:04 +0000
-Message-ID: <567546.patch.2f9f76c8c5da@nixpkgs.nixlore.dev>
-In-Reply-To: <567546@nixpkgs.nixlore.dev>
-References: <567546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] butler: 15.30.0 -> 15.31.0
+Date: Sun, 27 Sep 2026 16:22:29 +0000
+Message-ID: <567547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567546/commits/2f9f76c8c5da7f33ec9cbb44b6a13a89d95cd862
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567547
+X-GitHub-Login: avycado13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lumis/package.nix | 44 +++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/lu/lumis/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/lu/lumis/package.nix b/pkgs/by-name/lu/lumis/package.nix
-new file mode 100644
-index 000000000000..0f085ce7069c
---- /dev/null
-+++ b/pkgs/by-name/lu/lumis/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  cmake,
-+  clang,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "lumis";
-+  version = "0.9.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "leandrocp";
-+    repo = "lumis";
-+    rev = "hex-lumis/v${finalAttrs.version}";
-+    hash = "sha256-xdBCa0KiNPLAFS0frykyk/k29WsHdVWoQ0G+ExG8W/E=";
-+  };
-+
-+  cargoHash = "sha256-uvWlpfdz0iZ2PTNC5HevrvFOq+MQU2Va9HhjTX7elR8=";
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "lumis-cli"
-+  ];
-+
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ clang ];
-+
-+  meta = with lib; {
-+    description = "Syntax Highlighter CLI powered by Tree-sitter and Neovim themes";
-+    homepage = "https://lumis.sh";
-+    changelog = "https://github.com/leandrocp/lumis/releases/tag/hex-lumis/v${finalAttrs.version}";
-+    license = with licenses; [ mit ];
-+    mainProgram = "lumis";
-+    maintainers = with maintainers; [ Freed-Wu ];
-+    platforms = with platforms; all;
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567547
+base-commit: ab69ce2ec3ac9801484a346a3f7062aba2be1eff
