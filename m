@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jared Biel" <jbiel@bushelpowered.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] php82: 8.2.33 -> 8.2.34
-Date: Sun, 27 Sep 2026 09:45:36 +0000
-Message-ID: <567408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php82: 8.2.33 -> 8.2.34
+Date: Sun, 27 Sep 2026 09:45:37 +0000
+Message-ID: <567408.patch.85994ab6b8e0@nixpkgs.nixlore.dev>
+In-Reply-To: <567408@nixpkgs.nixlore.dev>
+References: <567408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567408/commits/85994ab6b8e03439897adef340877460f5ce988a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #567027.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4df552d5637bd803e1556fc0bf1edebf2498edeb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567408
-base-commit: 6b84ff6efac941a142c8ccbe14e0c6e326c162e9
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index e30d548bc606..6adba6358d44 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -69,8 +69,8 @@ let
+ in
+ {
+   php82 = mkPhp {
+-    version = "8.2.33";
+-    hash = "sha256-U2Lyp6DnFoznIv6gBIsaHSjg98wmXEF99nDGVnBpUBg=";
++    version = "8.2.34";
++    hash = "sha256-BGfWOoGQFoEdNf0U9zR2SBOrFJdQN5eQY0KUxyPNdWI=";
+   };
+   php83 = mkPhp {
+     version = "8.3.33";
