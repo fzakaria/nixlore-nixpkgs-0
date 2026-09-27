@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogup: 1.9.3 -> 1.10.2
-Date: Sun, 27 Sep 2026 13:28:15 +0000
-Message-ID: <567497.patch.ed1b00faeed9@nixpkgs.nixlore.dev>
-In-Reply-To: <567497@nixpkgs.nixlore.dev>
-References: <567497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chatzone-desktop: fix URL handling
+Date: Sun, 27 Sep 2026 13:28:51 +0000
+Message-ID: <567340.merged.1790515731@nixpkgs.nixlore.dev>
+In-Reply-To: <567340@nixpkgs.nixlore.dev>
+References: <567340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567497/commits/ed1b00faeed9bccd42a10afeda1b4c60f7a25780
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index ab0d76bc81c5..afaa813ef632 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gogup";
--  version = "1.9.3";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Y2DjbngL0Xp8oleTfRK7SwcPkE6QmpdzZdwI//IL0Qg=";
-+    hash = "sha256-rPIO4MqqVDbf8dtKEvC5fhWnrdeI/QdHq3nQZayGEO0=";
-   };
- 
--  vendorHash = "sha256-u5fP8nBwtoSAVNI6NBlPpMjCc27oZ9/By6wMxHudgR4=";
-+  vendorHash = "sha256-8Y/XBNfo/XgKXrBmOK1+yydTMbdbtUzD1toubS9xC6Q=";
-   doCheck = false;
- 
-   ldflags = [
+Merged into release-26.05 as e9cee27b87e26a8245ac9b18c809f3795bf93ffe.
