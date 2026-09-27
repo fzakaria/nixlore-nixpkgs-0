@@ -1,12 +1,12 @@
 From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pydantic-ai-slim: 2.31.1 -> 2.51.0
+Subject: [PATCH 1/1] python3Packages.pydantic-ai-slim: 2.31.1 -> 2.51.0
 Date: Sun, 27 Sep 2026 22:39:37 +0000
-Message-ID: <567680.patch.04c3a5ee4c23@nixpkgs.nixlore.dev>
-In-Reply-To: <567680@nixpkgs.nixlore.dev>
-References: <567680@nixpkgs.nixlore.dev>
+Message-ID: <567681.patch.9394424eee52@nixpkgs.nixlore.dev>
+In-Reply-To: <567681@nixpkgs.nixlore.dev>
+References: <567681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567680/commits/04c3a5ee4c23e778522a141130c74687b3518566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567681/commits/9394424eee521b5ca3b30dde4b924d86b85ff68f
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
