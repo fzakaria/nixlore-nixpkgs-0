@@ -1,33 +1,31 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "heizeisaburou" <heizeisaburou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] glpi-agent: 1.19 -> 1.20
-Date: Sun, 27 Sep 2026 20:54:24 +0000
-Message-ID: <567587.r5332052482@nixpkgs.nixlore.dev>
-In-Reply-To: <567587@nixpkgs.nixlore.dev>
-References: <567587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uxsm: init at 0.1.0
+Date: Sun, 27 Sep 2026 20:54:32 +0000
+Message-ID: <567642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567587#pullrequestreview-5332052482
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567642
+X-GitHub-Login: heizeisaburou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+uxsm is an X11 session manager for `systemd --user`: it runs the window manager as the main process of a user service, prepares the session environment, holds `graphical-session.target` back until a window manager is really up, starts the XDG autostart entries, and tears the whole session down when the desktop exits. It is the X11 counterpart of uwsm, which nixpkgs already has.
 
-Look fine.
+- Upstream: https://github.com/heizeisaburou/uxsm
+- Release: https://github.com/heizeisaburou/uxsm/releases/tag/v0.1.0
 
-## `nixpkgs-review` result
+It uses the Go standard library only, so `vendorHash = null`. Besides the binary, the package installs the systemd user units and the manual page, which upstream ships as templates with `@BINDIR@` in them, so `postInstall` substitutes the store path.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am the author of uxsm; the first commit adds me to `maintainers/maintainer-list.nix`.
 
-Command: `nixpkgs-review pr 567587`
-Commit: `9ecaefc29c01402b14d402965e1052a8f26be325`
+###### Things done
+
+- Built on platform(s): x86_64-linux
+- Tested the built output: `uxsm version`, `uxsm check`, `uxsm entry --exec --from-table bspwm`, the unit files under `lib/systemd/user`, and the manual page under `share/man/man1`
+- Upstream carries a NixOS VM test of the whole session ―LightDM autologin into bspwm through the generated session entry― in `test/nixos/session.nix`, run with `make test-nixos`, and it passes for this revision
+- Fits CONTRIBUTING.md
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- glpi-agent
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/567642
+base-commit: b646a13af20dcabe363f96473e36f38f187f0100
