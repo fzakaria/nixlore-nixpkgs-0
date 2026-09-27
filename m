@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
-Date: Sun, 27 Sep 2026 19:23:49 +0000
-Message-ID: <565236.r5331691076@nixpkgs.nixlore.dev>
-In-Reply-To: <565236@nixpkgs.nixlore.dev>
-References: <565236@nixpkgs.nixlore.dev>
+Subject: Re: Out-of-bounds write in GraphicsMagick PCD decoder
+Date: Sun, 27 Sep 2026 19:35:09 +0000
+Message-ID: <565262.closed.1790537709@nixpkgs.nixlore.dev>
+In-Reply-To: <565262@nixpkgs.nixlore.dev>
+References: <565262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#pullrequestreview-5331691076
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565262
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I personally think this is the best approach that has been suggested and it fixes an issue that a user is having. Let's get this merged and _then_ we can discuss the bike shed
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Closed.
