@@ -1,78 +1,79 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] doc/javascript: remove superfluous section about pinning pnpm
-Date: Sun, 27 Sep 2026 13:11:56 +0000
-Message-ID: <567490.patch.887b9e1a5d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] doc/javascript: small cleanup of yarn berry section
+Date: Sun, 27 Sep 2026 13:11:57 +0000
+Message-ID: <567490.patch.3827d932a5b4@nixpkgs.nixlore.dev>
 In-Reply-To: <567490@nixpkgs.nixlore.dev>
 References: <567490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567490/commits/887b9e1a5d2891385d314b0731f2509a4fb9bc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567490/commits/3827d932a5b454c8a4b1fa7359876b3325dd3261
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main example already pins pnpm.
-
-This section had been removed before in
-7d318dfe3b95f6ce5f97db40a3b2dee704d75227, but was (accidentally?) added
-back in d925565179c8ca824dd3436f311476341ffc2fcc.
 ---
- .../javascript.section.md                     | 44 +------------------
- 1 file changed, 1 insertion(+), 43 deletions(-)
+ doc/languages-frameworks/javascript.section.md | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 1629b381f224..43c49e32cc6d 100644
+index 43c49e32cc6d..c6a4ded46554 100644
 --- a/doc/languages-frameworks/javascript.section.md
 +++ b/doc/languages-frameworks/javascript.section.md
-@@ -331,49 +331,7 @@ stdenv.mkDerivation (finalAttrs: {
- })
+@@ -563,13 +563,8 @@ To install the package, `yarnInstallHook` uses both `npm` and `yarn` to clean up
+ - `yarnKeepDevDeps`: Disables the removal of devDependencies from `node_modules` before installation.
+ 
+ #### Yarn Berry v3/v4 {#javascript-yarn-v3-v4}
+-Yarn Berry (v3 / v4) versions have similar formats. They start with blocks like these:
+ 
+-```yaml
+-__metadata:
+-  version: 6
+-  cacheKey: 8[cX]
+-```
++Yarn Berry (v3 / v4) versions have similar formats. The `yarn.lock` file starts with blocks like these:
+ 
+ ```yaml
+ __metadata:
+@@ -594,7 +589,6 @@ Explicitly pin the major version. For example, capture the `yarn-berry_Xn` argum
+ 
+ let
+   yarn-berry = yarn-berry_4;
+-
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "foo";
+@@ -617,6 +611,7 @@ stdenv.mkDerivation (finalAttrs: {
  ```
  
--Use a pinned version of pnpm (for example `pnpm_9` or `pnpm_10`) to increase reproducibility. An older version may be required if the package needs a certain lock file version. To do so, pass the `pnpm` argument to `fetchPnpmDeps`. Then override the `pnpm` arg in `pnpmConfigHook`. Here are the changes in the example above to use a pinned pnpm version:
--
--<!-- TODO: Does splicing still work when overriding in nativeBuildInputs here? -->
--
--```diff
-- {
--   fetchPnpmDeps,
--   nodejs,
---  pnpm,
--+  pnpm_10,
--   pnpmConfigHook,
--   stdenv,
-- }:
--+let
--+  # Optionally override pnpm to use a custom nodejs version
--+  # Make sure that the same nodejs version is referenced in nativeBuildInputs
--+  # pnpm = pnpm_10.override { nodejs-slim = nodejs-slim_22; };
--+in
-- stdenv.mkDerivation (finalAttrs: {
--   pname = "foo";
--   version = "0-unstable-1980-01-01";
--
--   src = {
--     #...
--   };
--
--   nativeBuildInputs = [
--     nodejs # in case scripts are run outside of a pnpm call
--     pnpmConfigHook
---    pnpm # At least required by pnpmConfigHook, if not other (custom) phases
--+    pnpm_10 # At least required by pnpmConfigHook, if not other (custom) phases
--   ];
--
--   pnpmDeps = fetchPnpmDeps {
--     inherit (finalAttrs) pname version src;
--+    pnpm = pnpm_10;
--     fetcherVersion = 4;
--     hash = "...";
--   };
-- })
--```
--
--In case you are patching `package.json` or `pnpm-lock.yaml`, make sure to pass `finalAttrs.patches` to the function as well (i.e., `inherit (finalAttrs) patches`).
-+In case you are patching `package.json` or `pnpm-lock.yaml`, make sure to pass `finalAttrs.patches` to the `fetchPnpmDeps` function as well (i.e., `inherit (finalAttrs) patches`).
+ ##### `yarn-berry_X.fetchYarnBerryDeps` {#javascript-fetchYarnBerryDeps}
++
+ `fetchYarnBerryDeps` runs `yarn-berry-fetcher fetch` in a fixed-output-derivation. It is a custom fetcher designed to reproducibly download all files in the `yarn.lock` file, validating their hashes in the process. For git dependencies, it creates a checkout at `${offlineCache}/checkouts/<40-character-commit-hash>` (relying on the git commit hash to describe the contents of the checkout).
  
- #### pnpmConfigHook {#javascript-pnpm-pnpmConfigHook}
+ To produce the `hash` argument for the `fetchYarnBerryDeps` call, run `yarn-berry-fetcher prefetch`:
+@@ -628,14 +623,17 @@ $ yarn-berry-fetcher prefetch </path/to/yarn.lock> [/path/to/missing-hashes.json
+ This prints the hash to stdout. Use it in update scripts to recalculate the hash for a new `yarn.lock`.
  
+ ##### `yarn-berry_X.yarnBerryConfigHook` {#javascript-yarnBerryConfigHook}
++
+ `yarnBerryConfigHook` uses the store path `offlineCache` points to, to run a `yarn install` during the build, producing a usable `node_modules` directory from the downloaded dependencies.
+ 
+ Internally, this uses a patched version of Yarn to ensure git dependencies are re-packed and any attempted downloads fail immediately.
+ 
+ ##### Patching the project's `package.json` or `yarn.lock` files {#javascript-yarnBerry-patching}
++
+ In case patching the project's `package.json` or `yarn.lock` is needed, it's important to pass `finalAttrs.patches` to `fetchYarnBerryDeps` as well, so the patched variants are picked up (i.e., `inherit (finalAttrs) patches`).
+ 
+ ##### Missing hashes in the `yarn.lock` file {#javascript-yarnBerry-missing-hashes}
++
+ Unfortunately, `yarn.lock` files do not include hashes for optional/platform-specific dependencies. This is [by design](https://github.com/yarnpkg/berry/issues/6759).
+ 
+ To compensate for this, run the `yarn-berry-fetcher missing-hashes` subcommand to produce all missing hashes. These are stored in a `missing-hashes.json` file, which needs to be passed to both the build itself, as well as the `fetchYarnBerryDeps` helper:
+@@ -649,7 +647,6 @@ To compensate for this, run the `yarn-berry-fetcher missing-hashes` subcommand t
+ 
+ let
+   yarn-berry = yarn-berry_4;
+-
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "foo";
