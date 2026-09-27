@@ -1,15 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-napalm-plugin: 0.3.5 -> 0.3.6
-Date: Sun, 27 Sep 2026 13:13:48 +0000
-Message-ID: <567426.c5856178833@nixpkgs.nixlore.dev>
-In-Reply-To: <567426@nixpkgs.nixlore.dev>
-References: <567426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] traccar: 6.13.3 -> 6.15.2
+Date: Sun, 27 Sep 2026 13:15:14 +0000
+Message-ID: <567489.c5856188555@nixpkgs.nixlore.dev>
+In-Reply-To: <567489@nixpkgs.nixlore.dev>
+References: <567489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567426#issuecomment-5856178833
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567489#issuecomment-5856188555
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-requires netbox 4.7 , wait for https://github.com/NixOS/nixpkgs/pull/563496
+closes: #564511 #564510
