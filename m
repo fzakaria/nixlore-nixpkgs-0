@@ -1,84 +1,36 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gael.james@aisin-europe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] oterm: add shell completions
-Date: Sun, 27 Sep 2026 22:39:48 +0000
-Message-ID: <567684.patch.d1cf2c286f44@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mistralai: disable mcp>=2.2-only tests under older mcp
+Date: Sun, 27 Sep 2026 22:39:49 +0000
+Message-ID: <567684.patch.0a4b8ebe635b@nixpkgs.nixlore.dev>
 In-Reply-To: <567684@nixpkgs.nixlore.dev>
 References: <567684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567684/commits/d1cf2c286f44c0e627cf6905be726da5a0f34389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567684/commits/0a4b8ebe635b5d77440e48f514240b75d51a2f97
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ot/oterm/package.nix | 36 ++++++++++++++++++++++---------
- 1 file changed, 26 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/mistralai/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index d861535c8bf3..45597d63deb4 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   python3Packages,
-   fetchFromGitHub,
-+  installShellFiles,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -36,21 +37,21 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   dependencies =
-     with pythonPackages;
-     [
--    aiosql
--    aiosqlite
--    ollama
--    packaging
--    pillow
-+      aiosql
-+      aiosqlite
-+      ollama
-+      packaging
-+      pillow
-       pydantic
-       pydantic-ai-harness
-       pydantic-ai-slim
--    python-dotenv
-+      python-dotenv
-       python-multipart
--    textual
--    textual-image
-+      textual
-+      textual-image
-       textual-speedups
--    textualeffects
--    typer
-+      textualeffects
-+      typer
-     ]
-     ++ pydantic-ai-slim.optional-dependencies.anthropic
-     ++ pydantic-ai-slim.optional-dependencies.bedrock
-@@ -74,6 +75,21 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     versionCheckHook
-   ];
+diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
+index 0e32469df6c2..c645d82d3c31 100644
+--- a/pkgs/development/python-modules/mistralai/default.nix
++++ b/pkgs/development/python-modules/mistralai/default.nix
+@@ -108,6 +108,13 @@ buildPythonPackage (finalAttrs: {
  
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  preBuild = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd oterm \
-+      --bash <(_OTERM_COMPLETE=source_bash $out/bin/oterm) \
-+      --fish <(_OTERM_COMPLETE=source_fish $out/bin/oterm) \
-+      --zsh  <(_OTERM_COMPLETE=source_zsh  $out/bin/oterm)
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
+     # ModuleNotFoundError: No module named 'livekit'
+     "src/mistralai/extra/tests/voice_agents/"
++  ]
++  ++ lib.optionals (lib.versionOlder mcp.version "2.2") [
++    # Upstream requires mcp>=2.2,<3 and these test modules import mcp>=2.2 APIs
++    # (MCPError, mcp.client._transport) that are absent from older versions such
++    # as mcp_1, used by some application scopes (e.g. oterm for fastmcp-slim).
++    "src/mistralai/extra/tests/test_connectors_gateway.py"
++    "src/mistralai/extra/tests/test_mcp_streamable_http.py"
+   ];
  
    meta = {
