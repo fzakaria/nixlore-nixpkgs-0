@@ -1,30 +1,51 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mnamer: adopt
-Date: Sun, 27 Sep 2026 14:16:02 +0000
-Message-ID: <567513.patch.05f389cc07ac@nixpkgs.nixlore.dev>
-In-Reply-To: <567513@nixpkgs.nixlore.dev>
-References: <567513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tkey-ssh-agent: fix license
+Date: Sun, 27 Sep 2026 14:16:11 +0000
+Message-ID: <567514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567513/commits/05f389cc07ac3f75d7d873577f1b341963fe9a3d
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567514
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mn/mnamer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixed an incorrect license. Package repo at nixpkgs version: https://github.com/tillitis/tkey-ssh-agent/tree/1bb627fdbdd52fa4c99de0becc577d8bdd30b41b
 
-diff --git a/pkgs/by-name/mn/mnamer/package.nix b/pkgs/by-name/mn/mnamer/package.nix
-index 55af2881cf3d..b0cbc2925692 100644
---- a/pkgs/by-name/mn/mnamer/package.nix
-+++ b/pkgs/by-name/mn/mnamer/package.nix
-@@ -50,6 +50,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     description = "Intelligent and highly configurable media organization utility";
-     mainProgram = "mnamer";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.quantenzitrone ];
-   };
- })
+Related to https://github.com/NixOS/nixpkgs/issues/564638
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567514
+base-commit: c04bfcc0431bbf4e5cb4965e10f4c6e424237d84
