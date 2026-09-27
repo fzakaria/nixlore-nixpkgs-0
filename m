@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 6.5.3 -> 6.5.4
-Date: Sun, 27 Sep 2026 22:43:07 +0000
-Message-ID: <566948.merged.1790548987@nixpkgs.nixlore.dev>
-In-Reply-To: <566948@nixpkgs.nixlore.dev>
-References: <566948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20260812 -> 20260925
+Date: Sun, 27 Sep 2026 23:18:44 +0000
+Message-ID: <567002.c5860760885@nixpkgs.nixlore.dev>
+In-Reply-To: <567002@nixpkgs.nixlore.dev>
+References: <567002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566948
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567002#issuecomment-5860760885
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 307a907beb4cb8fb9d91771c278958dfcf6aa205.
+@NixOS/nixpkgs-merge-bot merge
