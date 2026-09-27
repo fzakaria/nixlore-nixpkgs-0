@@ -1,19 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd.make: fix broken build for linux
-Date: Sun, 27 Sep 2026 22:12:35 +0000
-Message-ID: <565687.c5860310880@nixpkgs.nixlore.dev>
-In-Reply-To: <565687@nixpkgs.nixlore.dev>
-References: <565687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libselinux: 3.10 -> 3.11; restorecond: init at 3.11
+Date: Sun, 27 Sep 2026 22:29:40 +0000
+Message-ID: <565823.rc4117285761@nixpkgs.nixlore.dev>
+In-Reply-To: <565823.patch.636c2fbb900a@nixpkgs.nixlore.dev>
+References: <565823@nixpkgs.nixlore.dev> <565823.patch.636c2fbb900a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565687#issuecomment-5860310880
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565823#discussion_r4117285761
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @iedame A link to this PR is missing in the x86_64-linux tracking issue 😅
-> 
->     * [Tracking: x86_64-linux packages that have never built successfully on Hydra #566956](https://github.com/NixOS/nixpkgs/issues/566956)
+> diff --git a/pkgs/by-name/re/restorecond/package.nix b/pkgs/by-name/re/restorecond/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  glib,
+> +  libselinux,
+> +  libsepol,
+> +  nix-update-script,
+> +  pkg-config,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "restorecond";
 
-Thank you for letting me know, updated some links!
+We should add this to selinuxPackages
