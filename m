@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.6 -> 0.11.7
-Date: Wed, 16 Sep 2026 13:06:52 +0000
-Message-ID: <466156.r5223056555@nixpkgs.nixlore.dev>
-In-Reply-To: <466156@nixpkgs.nixlore.dev>
-References: <466156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: init at unstable-2026-01-11
+Date: Sun, 27 Sep 2026 08:45:52 +0000
+Message-ID: <466385.c5854316764@nixpkgs.nixlore.dev>
+In-Reply-To: <466385@nixpkgs.nixlore.dev>
+References: <466385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466156#pullrequestreview-5223056555
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466385#issuecomment-5854316764
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Closing because I no longer intent to work on this. Fence is better. Use that.
