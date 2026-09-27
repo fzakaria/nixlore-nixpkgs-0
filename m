@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] home-assistant-custom-components.solax_modbus: 2026.09.2 -> 2026.09.3
-Date: Sun, 27 Sep 2026 16:36:25 +0000
-Message-ID: <567554.patch.c2aad662853e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] home-assistant-custom-components.spook: 5.5.0 -> 5.5.1
+Date: Sun, 27 Sep 2026 16:36:26 +0000
+Message-ID: <567554.patch.8446f2f7586a@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/c2aad662853e0cca6022ec5001df5dfb9478e6de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/8446f2f7586a56221175fb9dcf584d3c616a4a85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wills106/homeassistant-solax-modbus/releases/tag/2026.09.3
+https://github.com/frenck/spook/releases/tag/v5.5.1
 ---
- .../home-assistant/custom-components/solax_modbus/package.nix | 4 ++--
+ .../home-assistant/custom-components/spook/package.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-index f0032d2cbc1f..14224d9c8ecd 100644
---- a/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/solax_modbus/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
+index 372cd281a10d..88df1249ade0 100644
+--- a/pkgs/servers/home-assistant/custom-components/spook/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/spook/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "wills106";
-   domain = "solax_modbus";
--  version = "2026.09.2";
-+  version = "2026.09.3";
+   owner = "frenck";
+   domain = "spook";
+-  version = "5.5.0";
++  version = "5.5.1";
  
    src = fetchFromGitHub {
-     owner = "wills106";
-     repo = "homeassistant-solax-modbus";
-     tag = version;
--    hash = "sha256-WxSzlcnwQ32qN1azPKjcfDaPTP1Vpfmc8FbF9XEK9kk=";
-+    hash = "sha256-gGShJ61NlMYBvtaIFms9DHXJfwQ13EwQxLBIUXW2/M8=";
+     inherit owner;
+     repo = domain;
+     tag = "v${version}";
+-    hash = "sha256-AWz8hQLKmhe4mugTCIsvRutknBwgdZS7omBkyFtSEOQ=";
++    hash = "sha256-FT8hpWz3pv63hjUr/kiIJOzT7z/6tclj7CZ2XpQ2JYY=";
    };
  
-   ignoreVersionRequirement = [
+   patches = [ ./remove-sub-integration-symlink-hack.patch ];
