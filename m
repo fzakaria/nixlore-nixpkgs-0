@@ -1,19 +1,19 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc4: init at 3.0.24-unstable-2026-10-07
-Date: Sun, 27 Sep 2026 13:44:16 +0000
-Message-ID: <558714.r5330513706@nixpkgs.nixlore.dev>
-In-Reply-To: <558714@nixpkgs.nixlore.dev>
-References: <558714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: drop
+Date: Sun, 27 Sep 2026 17:01:43 +0000
+Message-ID: <558563.c5857911666@nixpkgs.nixlore.dev>
+In-Reply-To: <558563@nixpkgs.nixlore.dev>
+References: <558563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558714#pullrequestreview-5330513706
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558563#issuecomment-5857911666
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Following what other option removal does I think we should: 
+- change the failing release note from the option reference to plain text
+- add removal note to the current release note (maybe?)
 
-After reviewing there is nothing here I personally would really change or nit.
-
-Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
+(Also you may want to rebase since there was a merge conflict)
