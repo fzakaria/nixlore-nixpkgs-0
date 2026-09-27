@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] netbox: 4.6.8 -> 4.7.1
-Date: Sat, 26 Sep 2026 21:36:10 +0000
-Message-ID: <563496.rc4112874058@nixpkgs.nixlore.dev>
-In-Reply-To: <563496.patch.8f5692f40859@nixpkgs.nixlore.dev>
-References: <563496@nixpkgs.nixlore.dev> <563496.patch.8f5692f40859@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 06:59:14 +0000
+Message-ID: <563496.rc4114418517@nixpkgs.nixlore.dev>
+In-Reply-To: <563496.rc4112874058@nixpkgs.nixlore.dev>
+References: <563496@nixpkgs.nixlore.dev> <563496.rc4112874058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#discussion_r4112874058
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496#discussion_r4114418517
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      lib.licenses.postgresql
 > +    ];
 
-and/or?
+Upstream seems to only list the postgresql license: https://github.com/Xof/django-pgware/tree/main?tab=License-1-ov-file
+Only that listed on pypi aswell: https://pypi.org/project/django-pgware/
