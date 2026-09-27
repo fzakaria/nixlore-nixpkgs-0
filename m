@@ -1,47 +1,58 @@
-From: "gamebeaker" <gamebeaker@users.noreply.github.com>
+From: "gamebeaker" <play4freenew@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinymediamanager: 5.3.2 -> 5.3.3 add nix-update-script
-Date: Sun, 27 Sep 2026 15:00:24 +0000
-Message-ID: <567531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinymediamanager: 5.3.2 -> 5.3.3 add nix-update-script
+Date: Sun, 27 Sep 2026 15:00:25 +0000
+Message-ID: <567531.patch.36c51e902524@nixpkgs.nixlore.dev>
+In-Reply-To: <567531@nixpkgs.nixlore.dev>
+References: <567531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567531/commits/36c51e9025247494d7560e6ba2d891db2a3d3c97
 X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567531
-base-commit: d21e46039fafbd2026132a62b67ae5dc1adfb4dd
+ pkgs/by-name/ti/tinymediamanager/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tinymediamanager/package.nix b/pkgs/by-name/ti/tinymediamanager/package.nix
+index 78f6f47fda5a..950f0495d2be 100644
+--- a/pkgs/by-name/ti/tinymediamanager/package.nix
++++ b/pkgs/by-name/ti/tinymediamanager/package.nix
+@@ -21,6 +21,7 @@
+   makeDesktopItem,
+   makeWrapper,
+   maven,
++  nix-update-script,
+   pipewire,
+   yt-dlp,
+   zenity,
+@@ -47,15 +48,15 @@ let
+ in
+ maven.buildMavenPackage rec {
+   pname = "tinyMediaManager";
+-  version = "5.3.2";
++  version = "5.3.3";
+ 
+-  mvnHash = "sha256-1JRA/5bXR/SpVpYBkqTT5RjQTNRzkhxgRoNSWr0O1fg=";
++  mvnHash = "sha256-pLySrUiZz55ZpTn2JABtnFjoVa1iUlLN7oDeaIg9O8s=";
+ 
+   src = fetchFromGitLab {
+     owner = "tinyMediaManager";
+     repo = "tinyMediaManager";
+     tag = "tinyMediaManager-${version}";
+-    hash = "sha256-t6QcETlKFkahEzE4oY2InKZkvo7YToaV02ZUCvqT0Uw=";
++    hash = "sha256-Z6UAhfJdDy9nfk4R+JBpQfeSTMQZWX4Shhtnaf2Q578=";
+   };
+ 
+   # remove other builds from pom.xml to speed up build
+@@ -153,6 +154,8 @@ maven.buildMavenPackage rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Media management tool";
+     homepage = "https://www.tinymediamanager.org/";
