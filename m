@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] defuddle: 0.19.3 -> 0.19.4
-Date: Sun, 27 Sep 2026 08:10:17 +0000
-Message-ID: <567366.patch.0213fb928229@nixpkgs.nixlore.dev>
-In-Reply-To: <567366@nixpkgs.nixlore.dev>
-References: <567366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt.withConfig: use `runCommand` in place of `runCommandLocal` in `check` drv
+Date: Sun, 27 Sep 2026 08:11:40 +0000
+Message-ID: <567337.rc4114608841@nixpkgs.nixlore.dev>
+In-Reply-To: <567337.patch.668af8472110@nixpkgs.nixlore.dev>
+References: <567337@nixpkgs.nixlore.dev> <567337.patch.668af8472110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567366/commits/0213fb928229bf3dcd08de113e30b3a69a381d20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567337#discussion_r4114608841
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/defuddle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/tr/treefmt/check-wrapper.nix b/pkgs/by-name/tr/treefmt/check-wrapper.nix
+> @@ -11,18 +12,20 @@
+>    Input argument is the path to the project tree.
+>  */
+>  project:
+> -runCommandLocal "${lib.getName wrapper}-check"
+> +runCommand "${lib.getName wrapper}-check"
 
-diff --git a/pkgs/by-name/de/defuddle/package.nix b/pkgs/by-name/de/defuddle/package.nix
-index 451eb3a25391..9c73700cb56c 100644
---- a/pkgs/by-name/de/defuddle/package.nix
-+++ b/pkgs/by-name/de/defuddle/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "defuddle";
--  version = "0.19.3";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "kepano";
-     repo = "defuddle";
-     tag = version;
--    hash = "sha256-fSJsNWShWjv1Riiq0DxkUnmUDlM2rQoqgdM9eD9aMts=";
-+    hash = "sha256-H6/hZVe5nj6GNv00RMu1tKDRhCTvB7PX5gc70JWh9ik=";
-   };
- 
--  npmDepsHash = "sha256-BxGIVt2gkNQkWXQyLnPQQAtCNFJKlXmTctKVAxFzjfM=";
-+  npmDepsHash = "sha256-B5uX7lIfII9nlCHn6d3zchsokpZFOuP1fuRRLJb7g1M=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+`runCommandLocal` was a deliberate choice. I'd want to hear a clear argument for/against before switching.
+
+The rational for using a local build was that running treefmt against a repo is:
+1. likely to be fast, maybe faster than a network roundtrip
+2. cache hits are unlikely anyway, as the `project` input is very likely to change from run-to-run
