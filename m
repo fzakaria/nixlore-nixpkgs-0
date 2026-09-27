@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: fix DRM
-Date: Sun, 27 Sep 2026 16:40:34 +0000
-Message-ID: <550150.c5857758274@nixpkgs.nixlore.dev>
-In-Reply-To: <550150@nixpkgs.nixlore.dev>
-References: <550150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/esphome: convert to new device builder
+Date: Sun, 27 Sep 2026 17:50:33 +0000
+Message-ID: <550245.c5858285527@nixpkgs.nixlore.dev>
+In-Reply-To: <550245@nixpkgs.nixlore.dev>
+References: <550245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550150#issuecomment-5857758274
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550245#issuecomment-5858285527
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567555
+Working on this now.
