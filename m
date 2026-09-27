@@ -1,15 +1,20 @@
-From: "chrisplough" <chrisplough@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] technitium-dns-server: 15.4.0 -> 15.5.1
-Date: Sun, 27 Sep 2026 14:38:15 +0000
-Message-ID: <567216.c5856796971@nixpkgs.nixlore.dev>
-In-Reply-To: <567216@nixpkgs.nixlore.dev>
-References: <567216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: use openssl_4 to support ECH
+Date: Sun, 27 Sep 2026 14:40:18 +0000
+Message-ID: <567475.r5330715104@nixpkgs.nixlore.dev>
+In-Reply-To: <567475@nixpkgs.nixlore.dev>
+References: <567475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567216#issuecomment-5856796971
-X-GitHub-Login: chrisplough
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567475#pullrequestreview-5330715104
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AWildLeon thanks for merging this! Could it get the backport release-26.05 label? We run a three-node Technitium cluster where two nodes are already on 15.5.x, and our NixOS 26.05 node can't sync cluster config with them while it's on 15.4. (I tested the 15.5.0 version, #566791, on x86_64-linux: it built, and nixosTests.technitium-dns-server passed.)
+Approved.
+
+It only seems sensible to do the same stuff in mainline as we do in stable.
+Thank you.
+
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>
