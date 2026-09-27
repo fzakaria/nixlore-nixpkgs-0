@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 14:10:57 +0000
-Message-ID: <565378.rc4115645577@nixpkgs.nixlore.dev>
-In-Reply-To: <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev> <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages with broken sources
+Date: Sun, 27 Sep 2026 14:16:40 +0000
+Message-ID: <565384.c5856633625@nixpkgs.nixlore.dev>
+In-Reply-To: <565384@nixpkgs.nixlore.dev>
+References: <565384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115645577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565384#issuecomment-5856633625
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ds4.nix b/nixos/modules/services/misc/ds4.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +
-> +    # Ensure the ds4 package is available in the system closure (for manual use).
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    systemd.services.ds4-server = {
-> +      description = "ds4-server — DwarfStar local inference HTTP API";
-> +      documentation = [
-> +        "https://github.com/antirez/ds4"
-
-```suggestion
-```
-that is the same link
+`newlisp` was being fixed in #514276. But it is stuck because I don't know if it is proper to use the archive of another distribution.
