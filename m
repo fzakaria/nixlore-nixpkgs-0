@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] home-assistant-custom-components.cover_time_based: 4.11.0 -> 4.13.0
-Date: Sun, 27 Sep 2026 16:36:21 +0000
-Message-ID: <567554.patch.36ed951d7fae@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] home-assistant-custom-components.openai-tts: 3.9.1 -> 3.9.2
+Date: Sun, 27 Sep 2026 16:36:22 +0000
+Message-ID: <567554.patch.fcfe155a42e1@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/36ed951d7fae7d8bfe8ef77f85cf80901f574635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/fcfe155a42e1103157d2e2d8a9effd21c8995d6a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Sese-Schneider/ha-cover-time-based/blob/v4.13.0/CHANGELOG.md
+https://github.com/sfortis/openai_tts/releases/tag/v3.9.2
 ---
- .../custom-components/cover_time_based/package.nix            | 4 ++--
+ .../home-assistant/custom-components/openai-tts/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix b/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
-index 585c25686555..366b92014de8 100644
---- a/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/cover_time_based/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix b/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
+index 2369a961b870..e7da3a5e5520 100644
+--- a/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/openai-tts/package.nix
 @@ -9,13 +9,13 @@
  buildHomeAssistantComponent (finalAttrs: {
-   owner = "Sese-Schneider";
-   domain = "cover_time_based";
--  version = "4.11.0";
-+  version = "4.13.0";
+   owner = "sfortis";
+   domain = "openai_tts";
+-  version = "3.9.1";
++  version = "3.9.2";
  
    src = fetchFromGitHub {
      inherit (finalAttrs) owner;
-     repo = "ha-cover-time-based";
+     repo = "openai_tts";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-x6+xQCR3UmoIDp9JCnl86g8HTJMlo9Jz+eXXpu/oMGU=";
-+    hash = "sha256-J5yTdjJTIOzq5miC5GpLshMAkklEYnajEyPN4AyyHIU=";
+-    hash = "sha256-hpGKSUMJuW2XSAGuqmCIXTtN4Qh2nwOFJWAg5X9JljA=";
++    hash = "sha256-z7PB1/UFdj8GvRIaAgDOBDSXjxfMky63/FRbr4Euj4w=";
    };
  
-   nativeCheckInputs = [
+   dependencies = [ sentence-stream ];
