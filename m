@@ -1,56 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stump: 0.1.7 -> 0.1.10
-Date: Sun, 27 Sep 2026 00:25:29 +0000
-Message-ID: <567294.patch.2053eff1c1d5@nixpkgs.nixlore.dev>
-In-Reply-To: <567294@nixpkgs.nixlore.dev>
-References: <567294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsgolint: 7.0.2001 -> 7.0.2003
+Date: Sun, 27 Sep 2026 00:27:21 +0000
+Message-ID: <567295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567294/commits/2053eff1c1d5a5ff1456a05cc4aa057a09a94980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567295
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stump/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://github.com/oxc-project/tsgolint/releases/tag/v7.0.2003
 
-diff --git a/pkgs/by-name/st/stump/package.nix b/pkgs/by-name/st/stump/package.nix
-index 962e781070a1..c0c62a92b6ea 100644
---- a/pkgs/by-name/st/stump/package.nix
-+++ b/pkgs/by-name/st/stump/package.nix
-@@ -20,13 +20,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stump";
--  version = "0.1.7";
-+  version = "0.1.10";
- 
-   src = fetchFromGitHub {
-     owner = "stumpapp";
-     repo = "stump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ERERTzoh0RoWtVNrOejiyFu7ZmSVgUVGFaTsj36Je48=";
-+    hash = "sha256-MV9vhY15JgiCDN5J62AjI2uSkcM+cYjlT5hocxQXSOA=";
-   };
- 
-   frontend = stdenv.mkDerivation (_: {
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     yarnOfflineCache = fetchYarnDeps {
-       yarnLock = finalAttrs.src + "/yarn.lock";
--      hash = "sha256-x5aZLRhNmoxcrMOQNvNDfuJCfc0ezYazVGm17v3CwqE=";
-+      hash = "sha256-eKp7rRuo1kk8Nq7mK9JwvliUdaV8L03SoKAqXGQfWLg=";
-     };
- 
-     nativeBuildInputs = [
-@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-4qCxyoo1WyurXLEw5Nq291Tglds0Lg1LGHfgZxsoZBQ=";
-+  cargoHash = "sha256-eKS4Cax2HCPpeyjuHRFJy42I8KTwhv1oNH4jKaN+2dQ=";
- 
-   cargoBuildFlags = [
-     "--package"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567295
+base-commit: 51db3848d0162104b0cc77d0be241238d9571ffc
