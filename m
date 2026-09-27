@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.15.13 -> 0.15.14
-Date: Sun, 27 Sep 2026 12:30:37 +0000
-Message-ID: <567470.patch.5ef9cb9b4a11@nixpkgs.nixlore.dev>
-In-Reply-To: <567470@nixpkgs.nixlore.dev>
-References: <567470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitinerary-workbench: init at unstable-2026-08-20
+Date: Sun, 27 Sep 2026 12:30:53 +0000
+Message-ID: <567471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567470/commits/5ef9cb9b4a116c3e9faf42a0a8111a27faef2cc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567471
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+kitinerary-workbench is a Interactive test and inspection tool for developing extractor scripts for [KDE Itinerary](https://invent.kde.org/pim/kitinerary)
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index ad65e67a37c6..04ba66e34142 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -58,13 +58,13 @@ assert (
- );
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.15.13";
-+  version = "0.15.14";
- 
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EOZjn1mObQV1C4VevrVdSPRdqw0q5vCLxDJOlIR19C4=";
-+    hash = "sha256-KwKIHFBnlq2nIh4E1OeVdr4QSPwa+/zn8B44/84rJko=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
- 
--  cargoHash = "sha256-fE4lwnC1AtdK2Ev+NT77Q4PqWU07sHccBbEpzd4YATA=";
-+  cargoHash = "sha256-lkg1bnTEGUO7ce1Y6a1iK5khoswG3trlSthtp3otem4=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+This package **differ from a regular KDE package**, because there is no specified release, users are expected to use the latest HEAD or nightlys to develop the extractor.
+
+It would be nice to include this package in Nix to easily access this tool to develop extractors, I'm unfamiliar with KDE package conventions in nixpkgs, let me know if this is too hacky.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567471
+base-commit: 4c00ff2cb2d8c42da34cdcbdb4fd33ec7e4aa437
