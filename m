@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-cursors: use cursors subdir for updates
-Date: Sun, 27 Sep 2026 13:52:41 +0000
-Message-ID: <561506.c5856457757@nixpkgs.nixlore.dev>
-In-Reply-To: <561506@nixpkgs.nixlore.dev>
-References: <561506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: qualify Playwright container image
+Date: Sun, 27 Sep 2026 15:35:40 +0000
+Message-ID: <561219.merged.1790523340@nixpkgs.nixlore.dev>
+In-Reply-To: <561219@nixpkgs.nixlore.dev>
+References: <561219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561506#issuecomment-5856457757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561219
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it really matter, if we just stick to tags and needlessly update the package every few months?
+Merged into master as d344437491fd18204146a34372a23160d9036850.
