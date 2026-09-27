@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prideflag: init at 0-unstable-2022-08-10
-Date: Sun, 27 Sep 2026 16:04:47 +0000
-Message-ID: <566770.rc4116008956@nixpkgs.nixlore.dev>
-In-Reply-To: <566770.patch.738953713c09@nixpkgs.nixlore.dev>
-References: <566770@nixpkgs.nixlore.dev> <566770.patch.738953713c09@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 16:05:16 +0000
+Message-ID: <566770.rc4116010405@nixpkgs.nixlore.dev>
+In-Reply-To: <566770.rc4116008956@nixpkgs.nixlore.dev>
+References: <566770@nixpkgs.nixlore.dev> <566770.rc4116008956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566770#discussion_r4116008956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566770#discussion_r4116010405
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./fix_path.patch ];
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    install -Dm755 prideflag "$out/bin/prideflag"
-    runHook postInstall
-  '';
-```
+Why not drop the patch and just use installPhase?
