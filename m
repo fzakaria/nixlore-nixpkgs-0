@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jervw" <jervw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] user-scanner: 1.5.1 -> 1.5.2
-Date: Sun, 27 Sep 2026 18:42:56 +0000
-Message-ID: <567535.r5331559555@nixpkgs.nixlore.dev>
-In-Reply-To: <567535@nixpkgs.nixlore.dev>
-References: <567535@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_xwayland-satellite_0.8.2_=E2=86=92_0.8.3?=
+Date: Sun, 27 Sep 2026 18:43:02 +0000
+Message-ID: <567321.c5858669483@nixpkgs.nixlore.dev>
+In-Reply-To: <567321@nixpkgs.nixlore.dev>
+References: <567321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567535#pullrequestreview-5331559555
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567321#issuecomment-5858669483
+X-GitHub-Login: jervw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged #566386
