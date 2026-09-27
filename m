@@ -1,15 +1,19 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mestrenova: init at 14.3.3
-Date: Sat, 26 Sep 2026 22:24:04 +0000
-Message-ID: <532828.reopened.1790461444@nixpkgs.nixlore.dev>
-In-Reply-To: <532828@nixpkgs.nixlore.dev>
-References: <532828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] minimal-bootstrap: Refactor for gcc-ng
+Date: Sun, 27 Sep 2026 14:22:31 +0000
+Message-ID: <532618.r5330659695@nixpkgs.nixlore.dev>
+In-Reply-To: <532618@nixpkgs.nixlore.dev>
+References: <532618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532828
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532618#pullrequestreview-5330659695
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Looks good to me, just needs the lints fixed.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
