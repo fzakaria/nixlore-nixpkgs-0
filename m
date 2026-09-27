@@ -1,34 +1,30 @@
-From: "Jared Biel" <jbiel@bushelpowered.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82: 8.2.33 -> 8.2.34
-Date: Sun, 27 Sep 2026 09:45:37 +0000
-Message-ID: <567408.patch.85994ab6b8e0@nixpkgs.nixlore.dev>
-In-Reply-To: <567408@nixpkgs.nixlore.dev>
-References: <567408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: 1.1.23 -> 1.1.24
+Date: Sun, 27 Sep 2026 09:45:53 +0000
+Message-ID: <567187.c5854772021@nixpkgs.nixlore.dev>
+In-Reply-To: <567187@nixpkgs.nixlore.dev>
+References: <567187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567408/commits/85994ab6b8e03439897adef340877460f5ce988a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567187#issuecomment-5854772021
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4df552d5637bd803e1556fc0bf1edebf2498edeb)
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aciceri wants to merge this PR.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index e30d548bc606..6adba6358d44 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -69,8 +69,8 @@ let
- in
- {
-   php82 = mkPhp {
--    version = "8.2.33";
--    hash = "sha256-U2Lyp6DnFoznIv6gBIsaHSjg98wmXEF99nDGVnBpUBg=";
-+    version = "8.2.34";
-+    hash = "sha256-BGfWOoGQFoEdNf0U9zR2SBOrFJdQN5eQY0KUxyPNdWI=";
-   };
-   php83 = mkPhp {
-     version = "8.3.33";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aciceri is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
