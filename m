@@ -1,17 +1,34 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sleuthkit: 4.14.0 -> 4.15.0, autopsy: 4.22.1 -> 4.23.1
-Date: Sun, 27 Sep 2026 21:16:30 +0000
-Message-ID: <567571.r5332133834@nixpkgs.nixlore.dev>
-In-Reply-To: <567571@nixpkgs.nixlore.dev>
-References: <567571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.22.0 -> 0.25.0
+Date: Sun, 27 Sep 2026 21:18:37 +0000
+Message-ID: <567640.c5859915189@nixpkgs.nixlore.dev>
+In-Reply-To: <567640@nixpkgs.nixlore.dev>
+References: <567640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567571#pullrequestreview-5332133834
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567640#issuecomment-5859915189
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567640 --tests`
+Commit: `bfc0e2f8edf48a701ff05e4ac29dcad750081f05`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 tests built:
+
+- ramalama.tests.mlx
+- ramalama.tests.nocontainer
+- ramalama.tests.podman
+- ramalama.tests.withoutPodman
+
+  :white_check_mark: 1 package built:
+
+- ramalama
