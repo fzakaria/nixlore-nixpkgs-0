@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/esphome: convert to new device builder
-Date: Sun, 27 Sep 2026 19:05:03 +0000
-Message-ID: <550245.rc4116560100@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 19:34:09 +0000
+Message-ID: <550245.rc4116649283@nixpkgs.nixlore.dev>
 In-Reply-To: <550245.rc3824773818@nixpkgs.nixlore.dev>
 References: <550245@nixpkgs.nixlore.dev> <550245.rc3824773818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550245#discussion_r4116560100
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550245#discussion_r4116649283
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      default = "localhost";
 > +      description = "Address of the remote build server";
 
-After further deliberation, I tend to agree. I've changed it to the upstream default.
+I think you only changed `address` and not `remoteBuildAddress` 😅
+I believe we want to change both
