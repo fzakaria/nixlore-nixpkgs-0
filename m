@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: 20260912.ea09098 -> 20260923.616da16
-Date: Sun, 27 Sep 2026 02:39:07 +0000
-Message-ID: <567318.patch.ce1eaf2515f1@nixpkgs.nixlore.dev>
-In-Reply-To: <567318@nixpkgs.nixlore.dev>
-References: <567318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak: fix cross-compilation
+Date: Sun, 27 Sep 2026 02:39:11 +0000
+Message-ID: <567319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567318/commits/ce1eaf2515f1fa336b68bdfa53308c2e2525c664
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567319
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sg/sgt-puzzles/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Before, .kc.sh-wrapped had a shebang for the build platform bash. No good!
 
-diff --git a/pkgs/by-name/sg/sgt-puzzles/package.nix b/pkgs/by-name/sg/sgt-puzzles/package.nix
-index 235c5f7b1369..ef0d4d377068 100644
---- a/pkgs/by-name/sg/sgt-puzzles/package.nix
-+++ b/pkgs/by-name/sg/sgt-puzzles/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sgt-puzzles";
--  version = "20260912.ea09098";
-+  version = "20260923.616da16";
- 
-   src = fetchurl {
-     url = "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${finalAttrs.version}.tar.gz";
--    hash = "sha256-UFgy+02CaCyWXISID9Qu3+1t7F8JMLVaSmR0v9iQRPQ=";
-+    hash = "sha256-zEGcgGC04ivjmKoD4wZR+84Ubu5RBkXDA/tvXxt3t44=";
-   };
- 
-   sgt-puzzles-menu = fetchurl {
+The explicit patchShebangs call is unnecessary; the normal fixup phase works just fine. interpret kc.sh for local testing with normal bash.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567319
+base-commit: 09e95147ebc305b27b2909cdf7e2b51e33e88e90
