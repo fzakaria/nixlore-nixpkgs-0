@@ -1,15 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fribidi: 1.0.16 -> 1.0.17, modernize, adopt
-Date: Sun, 27 Sep 2026 09:17:17 +0000
-Message-ID: <567373.merged.1790500637@nixpkgs.nixlore.dev>
-In-Reply-To: <567373@nixpkgs.nixlore.dev>
-References: <567373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport staging-26.05] fribidi: 1.0.16 -> 1.0.17, modernize, adopt
+Date: Sun, 27 Sep 2026 09:17:40 +0000
+Message-ID: <567387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567387
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 760b9fc0f8dd3b3b23e88e9feddf57a1249ea2fd.
+Bot-based backport to `staging-26.05`, triggered by a label in #567373.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567387
+base-commit: 0eca75219cb6bc2a77d6d6fc9a05573c831c5fa8
