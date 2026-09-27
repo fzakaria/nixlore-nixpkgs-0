@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cockpit-podman: 127 -> 128
-Date: Sun, 27 Sep 2026 11:49:51 +0000
-Message-ID: <567456.patch.b7a9723a7798@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cockpit-podman: 128 -> 129
+Date: Sun, 27 Sep 2026 11:49:52 +0000
+Message-ID: <567456.patch.184bd283412b@nixpkgs.nixlore.dev>
 In-Reply-To: <567456@nixpkgs.nixlore.dev>
 References: <567456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567456/commits/b7a9723a77984f2ff781265186a0417325919054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567456/commits/184bd283412b7a6060b1f8103dcddede0de25bbc
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e768f34cd39d208cc21830ad13792020f77a5e3)
+(cherry picked from commit f12022a2f49dcb3aa440ecc54af48c27de15747a)
 ---
  pkgs/by-name/co/cockpit-podman/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/cockpit-podman/package.nix b/pkgs/by-name/co/cockpit-podman/package.nix
-index e14de81eaf25..7a5278395eed 100644
+index 7a5278395eed..dd679c46317c 100644
 --- a/pkgs/by-name/co/cockpit-podman/package.nix
 +++ b/pkgs/by-name/co/cockpit-podman/package.nix
 @@ -12,13 +12,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "cockpit-podman";
--  version = "127";
-+  version = "128";
+-  version = "128";
++  version = "129";
  
    src = fetchFromGitHub {
      owner = "cockpit-project";
      repo = "cockpit-podman";
      tag = finalAttrs.version;
--    hash = "sha256-dYwiHvpyzu03ceinPeEuTpnRx4OOmA9/UuIKJNxb1eY=";
-+    hash = "sha256-GlnIZGV5nk7o28EUs4H/IdZkgtHG0a9uwCTCS4rCP6c=";
+-    hash = "sha256-GlnIZGV5nk7o28EUs4H/IdZkgtHG0a9uwCTCS4rCP6c=";
++    hash = "sha256-NFEVwDrDgFQphSh7k56wjGsWJslkerJEQ6FFm5xJsfA=";
  
      fetchSubmodules = true;
      postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
