@@ -1,22 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgsrip: 0.1.12 -> 0.2.1; enable tests
-Date: Sun, 27 Sep 2026 10:45:58 +0000
-Message-ID: <567423.c5855158482@nixpkgs.nixlore.dev>
-In-Reply-To: <567423@nixpkgs.nixlore.dev>
-References: <567423@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration-ng: Dbus connection error
+Date: Sun, 27 Sep 2026 10:46:20 +0000
+Message-ID: <567313.c5855160708@nixpkgs.nixlore.dev>
+In-Reply-To: <567313@nixpkgs.nixlore.dev>
+References: <567313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567423#issuecomment-5855158482
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567313#issuecomment-5855160708
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 2 packages failed to build:
-> 
->     * flexget
-> 
->     * flexget.dist
+> Seems that the second PR you linked did cause issues, and got reverted. Are you running from a system that is nixpkgs prior to that revert, perhaps?
 
-[Already failing in Hydra](https://hydra.nixos.org/build/346538826).
+@jmbaur Indeed, updating nixpkgs has fixed the issue. 
+
+Actually, the referenced commit seems to be the culprit of causing the second PR to have failed, but I'll report the issue elsewhere. Thanks.
