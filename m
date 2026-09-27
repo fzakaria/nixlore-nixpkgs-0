@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traccar: 6.13.3 -> 6.15.2
-Date: Sun, 27 Sep 2026 13:11:43 +0000
-Message-ID: <567489.patch.401aa6ef5642@nixpkgs.nixlore.dev>
-In-Reply-To: <567489@nixpkgs.nixlore.dev>
-References: <567489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] doc/javascript: various fixes
+Date: Sun, 27 Sep 2026 13:11:54 +0000
+Message-ID: <567490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567489/commits/401aa6ef56420a4e05a9f07db403f7299b8074be
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567490
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb3bae30a7647b3b8c3f8613e5acdb80f553d67b)
----
- pkgs/by-name/tr/traccar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Highlights:
+- add list of builders/hooks to the empty "Tools Overview" section
+- move `pnpmBuildHook` next to the other pnpm tooling
+- remove duplicate example on how to pin pnpm version
 
-diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-index d91f3869b083..0a0f0c91a8c9 100644
---- a/pkgs/by-name/tr/traccar/package.nix
-+++ b/pkgs/by-name/tr/traccar/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "traccar";
--  version = "6.13.3";
-+  version = "6.15.2";
-   nativeBuildInputs = [ pkgs.makeWrapper ];
- 
-   src = fetchzip {
-     stripRoot = false;
-     url = "https://github.com/traccar/traccar/releases/download/v${version}/traccar-other-${version}.zip";
--    hash = "sha256-QQJ3+QByXkdfGBPA38F8+sQ72NnRbet6zcD3K82JLbI=";
-+    hash = "sha256-PxZFun5fxe7Y9xU25WfeuxZGodD/vbs2dSqOzkzJgQc=";
-   };
- 
-   installPhase = ''
+Inspired by the documentation workshop at nixcon :)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567490
+base-commit: 864eb18daf045769402525d54c7d8b8575c1ffd9
