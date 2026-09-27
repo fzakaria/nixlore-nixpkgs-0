@@ -1,37 +1,50 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: 0.10.0 -> 0.11.0
-Date: Sun, 27 Sep 2026 17:19:59 +0000
-Message-ID: <567556.c5858046282@nixpkgs.nixlore.dev>
-In-Reply-To: <567556@nixpkgs.nixlore.dev>
-References: <567556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentyrian2000: init at 2000.20250408
+Date: Sun, 27 Sep 2026 17:22:46 +0000
+Message-ID: <567565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567556#issuecomment-5858046282
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567565
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adds `opentyrian2000`, an open source port of the game `Tyrian 2000`. It uses freeware assets released by original author Jason Emery https://www.camanis.net.
+https://github.com/KScl/opentyrian2000
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+## Things done
 
-Command: `nixpkgs-review pr 567556`
-Commit: [`4eeb0e431b1775c3edf85bc9bfc6313abfad26b2`](https://github.com/NixOS/nixpkgs/commit/4eeb0e431b1775c3edf85bc9bfc6313abfad26b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4eeb0e431b1775c3edf85bc9bfc6313abfad26b2..pull/567556/head))
-Merge: [`b62e7673661efb688427f2fda075930b4d42a855`](https://github.com/NixOS/nixpkgs/commit/b62e7673661efb688427f2fda075930b4d42a855)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/36336353711/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- miru
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- miru
+GitHub: https://github.com/NixOS/nixpkgs/pull/567565
+base-commit: 7f8e85b1b29e629e2b2921065e289eaa6b6a621b
