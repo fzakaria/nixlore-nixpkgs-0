@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-allauth: 65.19.3 -> 65.19.4
-Date: Sun, 27 Sep 2026 06:02:37 +0000
-Message-ID: <567344.patch.a02a6480a086@nixpkgs.nixlore.dev>
-In-Reply-To: <567344@nixpkgs.nixlore.dev>
-References: <567344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave{,-origin}: 1.95.104 -> 1.96.59
+Date: Sun, 27 Sep 2026 06:09:04 +0000
+Message-ID: <567185.c5853245949@nixpkgs.nixlore.dev>
+In-Reply-To: <567185@nixpkgs.nixlore.dev>
+References: <567185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567344/commits/a02a6480a086e4f0e4cd305491a9883f4cc66dc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567185#issuecomment-5853245949
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-allauth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 000a243dffc7..67a5b25d9b71 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.19.3";
-+  version = "65.19.4";
-   pyproject = true;
- 
-   src = fetchFromCodeberg {
-     owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-hTZe4OWMvTxqhgU95BXPqHCbxRnfRJ/f3gxAJWDYgHY=";
-+    hash = "sha256-7p04T5hebexHMlqYg+DZD4v/P2wyChrG7EcARMgrJkQ=";
-   };
- 
-   nativeBuildInputs = [ gettext ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567185`
+Commit: `ee0b669c8f1f12ce085ccdb9df654e3b37ebec1d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- brave
+- brave-origin
