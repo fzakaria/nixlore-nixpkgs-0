@@ -1,114 +1,756 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/62] isabelleComponents.zstd-jni: init at 1.5.7-6
-Date: Sun, 27 Sep 2026 12:05:51 +0000
-Message-ID: <567461.patch.ade964f2b259@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/62] isabelle: move into isabelleComponents
+Date: Sun, 27 Sep 2026 12:05:52 +0000
+Message-ID: <567461.patch.b6a353d413da@nixpkgs.nixlore.dev>
 In-Reply-To: <567461@nixpkgs.nixlore.dev>
 References: <567461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461/commits/ade964f2b25918abefdcdfa15d9e621d7043ce98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461/commits/b6a353d413da5bc52928bf3ff9f2c6776094a5c6
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isabelle/package.nix          |  6 ++-
- .../is/isabelleComponents/components.nix      |  1 +
- .../isabelleComponents/zstd-jni/default.nix   | 46 +++++++++++++++++++
- 3 files changed, 51 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/is/isabelleComponents/zstd-jni/default.nix
+ .../is/isabelle/fix-copied-permissions.patch  |  10 -
+ pkgs/by-name/is/isabelle/package.nix          | 329 ------------------
+ .../is/isabelleComponents/binary/default.nix  | 329 ++++++++++++++++++
+ .../is/isabelleComponents/components.nix      |   3 +
+ .../fix-copied-permissions.patch              |  10 +
+ pkgs/top-level/all-packages.nix               |   2 +
+ 6 files changed, 344 insertions(+), 339 deletions(-)
+ delete mode 100644 pkgs/by-name/is/isabelle/fix-copied-permissions.patch
+ delete mode 100644 pkgs/by-name/is/isabelle/package.nix
+ create mode 100644 pkgs/by-name/is/isabelleComponents/binary/default.nix
+ create mode 100644 pkgs/by-name/is/isabelleComponents/fix-copied-permissions.patch
 
+diff --git a/pkgs/by-name/is/isabelle/fix-copied-permissions.patch b/pkgs/by-name/is/isabelle/fix-copied-permissions.patch
+deleted file mode 100644
+index 5bfbd583ac34..000000000000
+--- a/pkgs/by-name/is/isabelle/fix-copied-permissions.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/src/Pure/System/isabelle_system.scala
+-+++ b/src/Pure/System/isabelle_system.scala
+-@@ -214,6 +214,7 @@ object Isabelle_System {
+-         Files.copy(src.toPath, target.toPath,
+-           StandardCopyOption.COPY_ATTRIBUTES,
+-           StandardCopyOption.REPLACE_EXISTING)
+-+        target.setWritable(true)
+-       }
+-       catch {
+-         case ERROR(msg) =>
 diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index 34f1b6fd09ed..47389eb1d558 100644
+deleted file mode 100644
+index 47389eb1d558..000000000000
 --- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -97,6 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-     isabelleComponents.sqlite
-     isabelleComponents.stack
-     isabelleComponents.xz-java
-+    isabelleComponents.zstd-jni
-   ]
-   ++ lib.optionals z3Available [
-     isabelleComponents.z3
-@@ -175,7 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'contrib/vscode_extension-20251205' "# in vscodium settings" \
-       --replace-fail 'contrib/vscodium-${isabelleComponents.vscodium.version}' '${isabelleComponents.vscodium.settings}' \
-       --replace-fail 'contrib/xz-java-${isabelleComponents.xz-java.version}' '${isabelleComponents.xz-java.settings}' \
--      --replace-fail 'contrib/zipperposition-2.1-1' '${isabelleComponents.zipperposition.settings}'
-+      --replace-fail 'contrib/zipperposition-2.1-1' '${isabelleComponents.zipperposition.settings}' \
-+      --replace-fail 'contrib/zstd-jni-${isabelleComponents.zstd-jni.version}' '${isabelleComponents.zstd-jni.settings}'
- 
-     rm -rf contrib/bash_process-20240326 contrib/csdp-6.1.1-1 contrib/cvc5-1.2.0-1 \
-            contrib/e-3.2 contrib/flatlaf-3.6.2 contrib/isabelle_setup-20250613 \
-@@ -191,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
-            contrib/minisat-2.2.1-1 contrib/mlton-20241230-1 contrib/pdfjs-5.4.394 \
-            contrib/prismjs-1.30.0 contrib/postgresql-42.7.8 contrib/rsync-3.2.7-1 \
-            contrib/smbc-0.4.1 contrib/solr-9.9.0 contrib/sqlite-3.51.0.0 contrib/stack-2.15.7 \
--           contrib/xz-java-1.10
-+           contrib/xz-java-1.10 contrib/zstd-jni-1.5.7-6
- 
-     substituteInPlace lib/Tools/env \
-       --replace-fail /usr/bin/env ${coreutils}/bin/env
-diff --git a/pkgs/by-name/is/isabelleComponents/components.nix b/pkgs/by-name/is/isabelleComponents/components.nix
-index 51ee3f3530a3..3a9bd2f7d29b 100644
---- a/pkgs/by-name/is/isabelleComponents/components.nix
-+++ b/pkgs/by-name/is/isabelleComponents/components.nix
-@@ -53,4 +53,5 @@ lib.makeScope newScope (self: {
-   xz-java = self.callPackage ./xz-java { };
-   z3 = self.callPackage ./z3 { };
-   zipperposition = self.callPackage ./zipperposition { };
-+  zstd-jni = self.callPackage ./zstd-jni { };
- })
-diff --git a/pkgs/by-name/is/isabelleComponents/zstd-jni/default.nix b/pkgs/by-name/is/isabelleComponents/zstd-jni/default.nix
++++ /dev/null
+@@ -1,329 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  callPackage,
+-  fetchurl,
+-  coreutils,
+-  net-tools,
+-  rlwrap,
+-  procps,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  desktopToDarwinBundle,
+-  isabelleComponents,
+-  symlinkJoin,
+-  writableTmpDirAsHomeHook,
+-}:
+-
+-let
+-  platforms = {
+-    x86_64-linux = "x86_64-linux";
+-    aarch64-linux = "arm64-linux";
+-    aarch64-darwin = "arm64-darwin";
+-  };
+-
+-  platform = platforms."${stdenv.hostPlatform.system}";
+-
+-  z3Available = lib.meta.availableOn stdenv.hostPlatform isabelleComponents.z3;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "isabelle";
+-  version = "2025-2";
+-
+-  dirname = "Isabelle${finalAttrs.version}";
+-
+-  src =
+-    if stdenv.hostPlatform.isDarwin then
+-      fetchurl {
+-        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_macos.tar.gz";
+-        hash = "sha256-jxh0luKV8WmVLpRHRa+eSuAMnBzS7UytvPfYmOREkT4=";
+-      }
+-    else if stdenv.hostPlatform.isx86 then
+-      fetchurl {
+-        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux.tar.gz";
+-        hash = "sha256-ogpQe8fBJw2L6WqfP77AY0U4d4nS3CxNPfYmDUe/szw=";
+-      }
+-    else
+-      fetchurl {
+-        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux_arm.tar.gz";
+-        hash = "sha256-ZQqWabSgh2da+zQpTYLe0vBwTUfVgN2e1FzdyfF2S90=";
+-      };
+-
+-  nativeBuildInputs = [
+-    isabelleComponents.jdk
+-    copyDesktopItems
+-    writableTmpDirAsHomeHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    desktopToDarwinBundle
+-  ];
+-
+-  buildInputs = [
+-    isabelleComponents.polyml
+-    isabelleComponents.verit
+-    isabelleComponents.vampire
+-    isabelleComponents.e
+-    net-tools
+-    isabelleComponents.cvc5
+-    isabelleComponents.csdp
+-    isabelleComponents.zipperposition
+-    isabelleComponents.nunchaku
+-    isabelleComponents.bash_process
+-    isabelleComponents.scala
+-    isabelleComponents.kodkodi
+-    isabelleComponents.bib2xhtml
+-    isabelleComponents.elm
+-    isabelleComponents.eptcs
+-    isabelleComponents.find_facts_web
+-    isabelleComponents.foiltex
+-    isabelleComponents.javamail
+-    isabelleComponents.jedit
+-    isabelleComponents.jfreechart
+-    isabelleComponents.fonts
+-    isabelleComponents.jsoup
+-    isabelleComponents.jortho
+-    isabelleComponents.jsvg
+-    isabelleComponents.lipics
+-    isabelleComponents.llncs
+-    isabelleComponents.opam
+-    isabelleComponents.minisat
+-    isabelleComponents.mlton
+-    isabelleComponents.pdfjs
+-    isabelleComponents.prismjs
+-    isabelleComponents.postgresql_jdbc
+-    isabelleComponents.rsync
+-    isabelleComponents.smbc
+-    isabelleComponents.solr
+-    isabelleComponents.sqlite
+-    isabelleComponents.stack
+-    isabelleComponents.xz-java
+-    isabelleComponents.zstd-jni
+-  ]
+-  ++ lib.optionals z3Available [
+-    isabelleComponents.z3
+-  ];
+-
+-  patches = [
+-    # Make "isabelle build" work when generating documents
+-    # See: https://github.com/NixOS/nixpkgs/issues/289529
+-    ./fix-copied-permissions.patch
+-  ];
+-
+-  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ procps ];
+-
+-  sourceRoot = "${finalAttrs.dirname}${lib.optionalString stdenv.hostPlatform.isDarwin ".app"}";
+-
+-  # The z3 version isabelle uses is only built for x86_64
+-  # even though it can work on apple-silicon with rosetta, leave this up to the user
+-  doCheck = z3Available;
+-  checkPhase = "bin/isabelle build -v HOL-SMT_Examples";
+-
+-  postUnpack = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mv $sourceRoot ${finalAttrs.dirname}
+-    sourceRoot=${finalAttrs.dirname}
+-  '';
+-
+-  postPatch = ''
+-    patchShebangs lib/Tools/ bin/
+-
+-    substituteInPlace src/Pure/ML/ml_settings.scala \
+-      --replace-fail 'polyml_home + Path.basic(ml_platform)' 'Path.explode("${isabelleComponents.polyml}/bin")'
+-
+-    echo ISABELLE_LINE_EDITOR=${rlwrap}/bin/rlwrap >>etc/settings
+-
+-    substituteInPlace etc/components \
+-      --replace-fail 'contrib/bash_process-20240326' '${isabelleComponents.bash_process.settings}' \
+-      --replace-fail 'contrib/bib2xhtml-20190409' '${isabelleComponents.bib2xhtml.settings}' \
+-      --replace-fail 'contrib/csdp-6.1.1-1' '${isabelleComponents.csdp.settings}' \
+-      --replace-fail 'contrib/cvc5-1.2.0-1' '${isabelleComponents.cvc5.settings}' \
+-      --replace-fail 'contrib/e-3.2' '${isabelleComponents.e.settings}' \
+-      --replace-fail 'contrib/easychair-3.5' '${isabelleComponents.easychair.settings}' \
+-      --replace-fail 'contrib/elm-0.19.1' '${isabelleComponents.elm.settings}' \
+-      --replace-fail 'contrib/eptcs-1.7.0' '${isabelleComponents.eptcs.settings}' \
+-      --replace-fail 'contrib/find_facts_web-${isabelleComponents.find_facts_web.version}' '${isabelleComponents.find_facts_web.settings}' \
+-      --replace-fail 'contrib/flatlaf-${isabelleComponents.flatlaf.version}' '${isabelleComponents.flatlaf.settings}' \
+-      --replace-fail 'contrib/foiltex-${isabelleComponents.foiltex.version}' '${isabelleComponents.foiltex.settings}' \
+-      --replace-fail 'contrib/gnu-utils-20211030' '${isabelleComponents.gnu-utils}' \
+-      --replace-fail 'contrib/isabelle_setup-20250613' '${isabelleComponents.setup.settings}' \
+-      --replace-fail 'contrib/isabelle_fonts-20241227' '${isabelleComponents.fonts.settings}' \
+-      --replace-fail 'contrib/javamail-${isabelleComponents.javamail.version}' '${isabelleComponents.javamail.settings}' \
+-      --replace-fail 'contrib/jdk-21.0.9' '${isabelleComponents.jdk.settings}' \
+-      --replace-fail 'contrib/jedit-${isabelleComponents.jedit.version}' '${isabelleComponents.jedit.settings}' \
+-      --replace-fail 'contrib/jfreechart-${isabelleComponents.jfreechart.version}' '${isabelleComponents.jfreechart.settings}' \
+-      --replace-fail 'contrib/jortho-1.0-2' '${isabelleComponents.jortho.settings}' \
+-      --replace-fail 'contrib/jsvg-2.0.0' '${isabelleComponents.jsvg.settings}' \
+-      --replace-fail 'contrib/jsoup-${isabelleComponents.jsoup.version}' '${isabelleComponents.jsoup.settings}' \
+-      --replace-fail 'contrib/kodkodi-${isabelleComponents.kodkodi.version}' '${isabelleComponents.kodkodi.settings}' \
+-      --replace-fail 'contrib/lipics-3.1.3-1' '${isabelleComponents.lipics.settings}' \
+-      --replace-fail 'contrib/llncs-2.25' '${isabelleComponents.llncs.settings}' \
+-      --replace-fail 'contrib/opam-2.0.7' '${isabelleComponents.opam.settings}' \
+-      --replace-fail 'contrib/minisat-2.2.1-2' '${isabelleComponents.minisat.settings}' \
+-      --replace-fail 'contrib/mlton-20241230-1' '${isabelleComponents.mlton.settings}' \
+-      --replace-fail 'contrib/pdfjs-5.4.394' '${isabelleComponents.pdfjs.settings}' \
+-      --replace-fail 'contrib/nunchaku-0.5' '${isabelleComponents.nunchaku.settings}' \
+-      --replace-fail 'contrib/polyml-5.9.2-2' '${isabelleComponents.polyml.settings}' \
+-      --replace-fail 'contrib/prismjs-1.30.0' '${isabelleComponents.prismjs.settings}' \
+-      --replace-fail 'contrib/postgresql-42.7.8' '${isabelleComponents.postgresql_jdbc.settings}' \
+-      --replace-fail 'contrib/rsync-3.2.7-1' '${isabelleComponents.rsync.settings}' \
+-      --replace-fail 'contrib/scala-${isabelleComponents.scala.version}' '${isabelleComponents.scala.settings}' \
+-      --replace-fail 'contrib/smbc-0.4.1' '${isabelleComponents.smbc.settings}' \
+-      --replace-fail 'contrib/solr-${isabelleComponents.solr.version}' '${isabelleComponents.solr.settings}' \
+-      --replace-fail 'contrib/spass-3.8ds-2' '${isabelleComponents.spass.settings}' \
+-      --replace-fail 'contrib/sqlite-${isabelleComponents.sqlite.version}' '${isabelleComponents.sqlite.settings}' \
+-      --replace-fail 'contrib/stack-2.15.7' '${isabelleComponents.stack.settings}' \
+-      --replace-fail 'contrib/vampire-4.8' '${isabelleComponents.vampire.settings}' \
+-      --replace-fail 'contrib/verit-2021.06.2-rmx-3' '${isabelleComponents.verit.settings}' \
+-      --replace-fail 'contrib/vscode_extension-20251205' "# in vscodium settings" \
+-      --replace-fail 'contrib/vscodium-${isabelleComponents.vscodium.version}' '${isabelleComponents.vscodium.settings}' \
+-      --replace-fail 'contrib/xz-java-${isabelleComponents.xz-java.version}' '${isabelleComponents.xz-java.settings}' \
+-      --replace-fail 'contrib/zipperposition-2.1-1' '${isabelleComponents.zipperposition.settings}' \
+-      --replace-fail 'contrib/zstd-jni-${isabelleComponents.zstd-jni.version}' '${isabelleComponents.zstd-jni.settings}'
+-
+-    rm -rf contrib/bash_process-20240326 contrib/csdp-6.1.1-1 contrib/cvc5-1.2.0-1 \
+-           contrib/e-3.2 contrib/flatlaf-3.6.2 contrib/isabelle_setup-20250613 \
+-           contrib/jdk-21.0.9 contrib/kodkodi-1.5.7 contrib/nunchaku-0.5 \
+-           contrib/polyml-5.9.2-2 contrib/scala-3.3.4 contrib/spass-3.8ds-2 \
+-           contrib/vampire-4.8 contrib/verit-2021.06.2-rmx-3 contrib/vscodium-* \
+-           contrib/z3-4.4.0pre-4 contrib/zipperposition-2.1-1 contrib/bib2xhtml-20190409 \
+-           contrib/easychair-3.5 contrib/elm-0.19.1 contrib/eptcs-1.7.0 \
+-           contrib/find_facts_web-20251022 contrib/foiltex-2.1.4b contrib/gnu-utils-20211030 \
+-           contrib/javamail-20251022 contrib/jedit-20251128 contrib/jfreechart-1.5.3 \
+-           contrib/isabelle_fonts-20241227 contrib/jsoup-1.21.2 contrib/jortho-1.0-2 \
+-           contrib/jsvg-2.0.0 contrib/lipics-3.1.3-1 contrib/llncs-2.25 contrib/opam-2.0.7 \
+-           contrib/minisat-2.2.1-1 contrib/mlton-20241230-1 contrib/pdfjs-5.4.394 \
+-           contrib/prismjs-1.30.0 contrib/postgresql-42.7.8 contrib/rsync-3.2.7-1 \
+-           contrib/smbc-0.4.1 contrib/solr-9.9.0 contrib/sqlite-3.51.0.0 contrib/stack-2.15.7 \
+-           contrib/xz-java-1.10 contrib/zstd-jni-1.5.7-6
+-
+-    substituteInPlace lib/Tools/env \
+-      --replace-fail /usr/bin/env ${coreutils}/bin/env
+-
+-    substituteInPlace src/Tools/Setup/src/Environment.java \
+-      --replace-fail 'cmd.add("/usr/bin/env");' "" \
+-      --replace-fail 'cmd.add("bash");' "cmd.add(\"$SHELL\");"
+-
+-    substituteInPlace src/Pure/General/sha1.ML \
+-      --replace-fail '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${isabelleComponents.sha1}/lib/libsha1.so"'
+-
+-    rm -r heaps
+-  ''
+-  + lib.optionalString z3Available ''
+-    substituteInPlace etc/components \
+-      --replace-fail 'contrib/z3-${isabelleComponents.z3.version}' '${isabelleComponents.z3.settings}'
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # Stop Isabelle trying to use `/tmp`.
+-    user_home="$(bin/isabelle getenv -b ISABELLE_HOME_USER)"
+-    mkdir -p "$user_home/etc"
+-    echo 'ISABELLE_TMP_PREFIX="$TMPDIR/isabelle"' > "$user_home/etc/settings"
+-
+-    bin/isabelle scala_build
+-
+-    echo "Building HOL heap"
+-    bin/isabelle build -v -o system_heaps -b HOL
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share
+-    mv $TMP/$dirname $out/share
+-    cd $out/share/$dirname
+-    bin/isabelle install $out/bin
+-
+-    # icon
+-    mkdir -p "$out/share/icons/hicolor/isabelle/apps"
+-    cp "$out/share/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "isabelle";
+-      exec = "isabelle jedit";
+-      icon = "isabelle";
+-      desktopName = "Isabelle";
+-      comment = finalAttrs.meta.description;
+-      categories = [
+-        "Education"
+-        "Science"
+-        "Math"
+-      ];
+-    })
+-    (makeDesktopItem {
+-      name = "isabelle_vscodium";
+-      exec = "isabelle vscode";
+-      icon = "isabelle";
+-      desktopName = "Isabelle (VSCodium)";
+-      comment = finalAttrs.meta.description;
+-      categories = [
+-        "Education"
+-        "Science"
+-        "Math"
+-      ];
+-    })
+-  ];
+-
+-  passthru = {
+-    tests.linter = callPackage ./tests/linter.nix { isabelle = finalAttrs.finalPackage; };
+-    inherit platform;
+-    withComponents =
+-      f:
+-      let
+-        isabelle = finalAttrs.finalPackage;
+-        base = "$out/${isabelle.dirname}";
+-        components = f isabelleComponents;
+-      in
+-      symlinkJoin {
+-        name = "isabelle-with-components-${isabelle.version}";
+-        paths = [ isabelle ];
+-
+-        postBuild = ''
+-          rm $out/bin/*
+-
+-          cd ${base}
+-          rm bin/*
+-          cp ${isabelle}/${isabelle.dirname}/bin/* bin/
+-          rm etc/components
+-          cat ${isabelle}/${isabelle.dirname}/etc/components > etc/components
+-
+-          export HOME=$TMP
+-          bin/isabelle install $out/bin
+-          patchShebangs $out/bin
+-        ''
+-        + lib.concatMapStringsSep "\n" (c: ''
+-          echo ${c.settings} >> ${base}/etc/components
+-        '') components;
+-      };
+-  };
+-
+-  meta = {
+-    description = "Generic proof assistant";
+-    longDescription = ''
+-      Isabelle is a generic proof assistant.  It allows mathematical formulas
+-      to be expressed in a formal language and provides tools for proving those
+-      formulas in a logical calculus.
+-    '';
+-    homepage = "https://isabelle.in.tum.de/";
+-    sourceProvenance = with lib.sourceTypes; [
+-      fromSource
+-      binaryNativeCode # source bundles binary dependencies
+-      binaryBytecode # contains many jars
+-    ];
+-    license = lib.licenses.bsd3;
+-    maintainers = [
+-      lib.maintainers.jvanbruegge
+-      lib.maintainers.sempiternal-aurora
+-    ];
+-    # need to compile the heaps for host on build
+-    # which requires us to use the host polyml toolchain
+-    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+-    platforms = lib.attrNames platforms;
+-  };
+-})
+diff --git a/pkgs/by-name/is/isabelleComponents/binary/default.nix b/pkgs/by-name/is/isabelleComponents/binary/default.nix
 new file mode 100644
-index 000000000000..15507e2fc7f5
+index 000000000000..de1beb0ef853
 --- /dev/null
-+++ b/pkgs/by-name/is/isabelleComponents/zstd-jni/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/is/isabelleComponents/binary/default.nix
+@@ -0,0 +1,329 @@
 +{
 +  lib,
-+  stdenvNoCC,
++  stdenv,
++  callPackage,
 +  fetchurl,
-+  writeTextFile,
-+  autoPatchelfHook,
-+  isabelle,
++  coreutils,
++  net-tools,
++  rlwrap,
++  procps,
++  makeDesktopItem,
++  copyDesktopItems,
++  desktopToDarwinBundle,
++  isabelleComponents,
++  symlinkJoin,
++  writableTmpDirAsHomeHook,
 +}:
 +
 +let
-+  inherit (isabelle) platform;
-+  inherit (stdenvNoCC.hostPlatform) isDarwin extensions;
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "zstd-jni";
-+  version = "1.5.7-6";
-+
-+  src = fetchurl {
-+    url = "https://isabelle.in.tum.de/components/zstd-jni-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-dYqd//VkrvHYNScz4MNINhx7q/0RM8joYDC/NL+DBmc=";
++  platforms = {
++    x86_64-linux = "x86_64-linux";
++    aarch64-linux = "arm64-linux";
++    aarch64-darwin = "arm64-darwin";
 +  };
 +
-+  nativeBuildInputs = lib.optionals (!isDarwin) [
-+    autoPatchelfHook
++  platform = platforms."${stdenv.hostPlatform.system}";
++
++  z3Available = lib.meta.availableOn stdenv.hostPlatform isabelleComponents.z3;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "isabelle";
++  version = "2025-2";
++
++  dirname = "Isabelle${finalAttrs.version}";
++
++  src =
++    if stdenv.hostPlatform.isDarwin then
++      fetchurl {
++        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_macos.tar.gz";
++        hash = "sha256-jxh0luKV8WmVLpRHRa+eSuAMnBzS7UytvPfYmOREkT4=";
++      }
++    else if stdenv.hostPlatform.isx86 then
++      fetchurl {
++        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux.tar.gz";
++        hash = "sha256-ogpQe8fBJw2L6WqfP77AY0U4d4nS3CxNPfYmDUe/szw=";
++      }
++    else
++      fetchurl {
++        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux_arm.tar.gz";
++        hash = "sha256-ZQqWabSgh2da+zQpTYLe0vBwTUfVgN2e1FzdyfF2S90=";
++      };
++
++  nativeBuildInputs = [
++    isabelleComponents.jdk
++    copyDesktopItems
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    desktopToDarwinBundle
 +  ];
++
++  buildInputs = [
++    isabelleComponents.polyml
++    isabelleComponents.verit
++    isabelleComponents.vampire
++    isabelleComponents.e
++    net-tools
++    isabelleComponents.cvc5
++    isabelleComponents.csdp
++    isabelleComponents.zipperposition
++    isabelleComponents.nunchaku
++    isabelleComponents.bash_process
++    isabelleComponents.scala
++    isabelleComponents.kodkodi
++    isabelleComponents.bib2xhtml
++    isabelleComponents.elm
++    isabelleComponents.eptcs
++    isabelleComponents.find_facts_web
++    isabelleComponents.foiltex
++    isabelleComponents.javamail
++    isabelleComponents.jedit
++    isabelleComponents.jfreechart
++    isabelleComponents.fonts
++    isabelleComponents.jsoup
++    isabelleComponents.jortho
++    isabelleComponents.jsvg
++    isabelleComponents.lipics
++    isabelleComponents.llncs
++    isabelleComponents.opam
++    isabelleComponents.minisat
++    isabelleComponents.mlton
++    isabelleComponents.pdfjs
++    isabelleComponents.prismjs
++    isabelleComponents.postgresql_jdbc
++    isabelleComponents.rsync
++    isabelleComponents.smbc
++    isabelleComponents.solr
++    isabelleComponents.sqlite
++    isabelleComponents.stack
++    isabelleComponents.xz-java
++    isabelleComponents.zstd-jni
++  ]
++  ++ lib.optionals z3Available [
++    isabelleComponents.z3
++  ];
++
++  patches = [
++    # Make "isabelle build" work when generating documents
++    # See: https://github.com/NixOS/nixpkgs/issues/289529
++    ../fix-copied-permissions.patch
++  ];
++
++  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ procps ];
++
++  sourceRoot = "${finalAttrs.dirname}${lib.optionalString stdenv.hostPlatform.isDarwin ".app"}";
++
++  # The z3 version isabelle uses is only built for x86_64
++  # even though it can work on apple-silicon with rosetta, leave this up to the user
++  doCheck = z3Available;
++  checkPhase = "bin/isabelle build -v HOL-SMT_Examples";
++
++  postUnpack = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mv $sourceRoot ${finalAttrs.dirname}
++    sourceRoot=${finalAttrs.dirname}
++  '';
++
++  postPatch = ''
++    patchShebangs lib/Tools/ bin/
++
++    substituteInPlace src/Pure/ML/ml_settings.scala \
++      --replace-fail 'polyml_home + Path.basic(ml_platform)' 'Path.explode("${isabelleComponents.polyml}/bin")'
++
++    echo ISABELLE_LINE_EDITOR=${rlwrap}/bin/rlwrap >>etc/settings
++
++    substituteInPlace etc/components \
++      --replace-fail 'contrib/bash_process-20240326' '${isabelleComponents.bash_process.settings}' \
++      --replace-fail 'contrib/bib2xhtml-20190409' '${isabelleComponents.bib2xhtml.settings}' \
++      --replace-fail 'contrib/csdp-6.1.1-1' '${isabelleComponents.csdp.settings}' \
++      --replace-fail 'contrib/cvc5-1.2.0-1' '${isabelleComponents.cvc5.settings}' \
++      --replace-fail 'contrib/e-3.2' '${isabelleComponents.e.settings}' \
++      --replace-fail 'contrib/easychair-3.5' '${isabelleComponents.easychair.settings}' \
++      --replace-fail 'contrib/elm-0.19.1' '${isabelleComponents.elm.settings}' \
++      --replace-fail 'contrib/eptcs-1.7.0' '${isabelleComponents.eptcs.settings}' \
++      --replace-fail 'contrib/find_facts_web-${isabelleComponents.find_facts_web.version}' '${isabelleComponents.find_facts_web.settings}' \
++      --replace-fail 'contrib/flatlaf-${isabelleComponents.flatlaf.version}' '${isabelleComponents.flatlaf.settings}' \
++      --replace-fail 'contrib/foiltex-${isabelleComponents.foiltex.version}' '${isabelleComponents.foiltex.settings}' \
++      --replace-fail 'contrib/gnu-utils-20211030' '${isabelleComponents.gnu-utils}' \
++      --replace-fail 'contrib/isabelle_setup-20250613' '${isabelleComponents.setup.settings}' \
++      --replace-fail 'contrib/isabelle_fonts-20241227' '${isabelleComponents.fonts.settings}' \
++      --replace-fail 'contrib/javamail-${isabelleComponents.javamail.version}' '${isabelleComponents.javamail.settings}' \
++      --replace-fail 'contrib/jdk-21.0.9' '${isabelleComponents.jdk.settings}' \
++      --replace-fail 'contrib/jedit-${isabelleComponents.jedit.version}' '${isabelleComponents.jedit.settings}' \
++      --replace-fail 'contrib/jfreechart-${isabelleComponents.jfreechart.version}' '${isabelleComponents.jfreechart.settings}' \
++      --replace-fail 'contrib/jortho-1.0-2' '${isabelleComponents.jortho.settings}' \
++      --replace-fail 'contrib/jsvg-2.0.0' '${isabelleComponents.jsvg.settings}' \
++      --replace-fail 'contrib/jsoup-${isabelleComponents.jsoup.version}' '${isabelleComponents.jsoup.settings}' \
++      --replace-fail 'contrib/kodkodi-${isabelleComponents.kodkodi.version}' '${isabelleComponents.kodkodi.settings}' \
++      --replace-fail 'contrib/lipics-3.1.3-1' '${isabelleComponents.lipics.settings}' \
++      --replace-fail 'contrib/llncs-2.25' '${isabelleComponents.llncs.settings}' \
++      --replace-fail 'contrib/opam-2.0.7' '${isabelleComponents.opam.settings}' \
++      --replace-fail 'contrib/minisat-2.2.1-2' '${isabelleComponents.minisat.settings}' \
++      --replace-fail 'contrib/mlton-20241230-1' '${isabelleComponents.mlton.settings}' \
++      --replace-fail 'contrib/pdfjs-5.4.394' '${isabelleComponents.pdfjs.settings}' \
++      --replace-fail 'contrib/nunchaku-0.5' '${isabelleComponents.nunchaku.settings}' \
++      --replace-fail 'contrib/polyml-5.9.2-2' '${isabelleComponents.polyml.settings}' \
++      --replace-fail 'contrib/prismjs-1.30.0' '${isabelleComponents.prismjs.settings}' \
++      --replace-fail 'contrib/postgresql-42.7.8' '${isabelleComponents.postgresql_jdbc.settings}' \
++      --replace-fail 'contrib/rsync-3.2.7-1' '${isabelleComponents.rsync.settings}' \
++      --replace-fail 'contrib/scala-${isabelleComponents.scala.version}' '${isabelleComponents.scala.settings}' \
++      --replace-fail 'contrib/smbc-0.4.1' '${isabelleComponents.smbc.settings}' \
++      --replace-fail 'contrib/solr-${isabelleComponents.solr.version}' '${isabelleComponents.solr.settings}' \
++      --replace-fail 'contrib/spass-3.8ds-2' '${isabelleComponents.spass.settings}' \
++      --replace-fail 'contrib/sqlite-${isabelleComponents.sqlite.version}' '${isabelleComponents.sqlite.settings}' \
++      --replace-fail 'contrib/stack-2.15.7' '${isabelleComponents.stack.settings}' \
++      --replace-fail 'contrib/vampire-4.8' '${isabelleComponents.vampire.settings}' \
++      --replace-fail 'contrib/verit-2021.06.2-rmx-3' '${isabelleComponents.verit.settings}' \
++      --replace-fail 'contrib/vscode_extension-20251205' "# in vscodium settings" \
++      --replace-fail 'contrib/vscodium-${isabelleComponents.vscodium.version}' '${isabelleComponents.vscodium.settings}' \
++      --replace-fail 'contrib/xz-java-${isabelleComponents.xz-java.version}' '${isabelleComponents.xz-java.settings}' \
++      --replace-fail 'contrib/zipperposition-2.1-1' '${isabelleComponents.zipperposition.settings}' \
++      --replace-fail 'contrib/zstd-jni-${isabelleComponents.zstd-jni.version}' '${isabelleComponents.zstd-jni.settings}'
++
++    rm -rf contrib/bash_process-20240326 contrib/csdp-6.1.1-1 contrib/cvc5-1.2.0-1 \
++           contrib/e-3.2 contrib/flatlaf-3.6.2 contrib/isabelle_setup-20250613 \
++           contrib/jdk-21.0.9 contrib/kodkodi-1.5.7 contrib/nunchaku-0.5 \
++           contrib/polyml-5.9.2-2 contrib/scala-3.3.4 contrib/spass-3.8ds-2 \
++           contrib/vampire-4.8 contrib/verit-2021.06.2-rmx-3 contrib/vscodium-* \
++           contrib/z3-4.4.0pre-4 contrib/zipperposition-2.1-1 contrib/bib2xhtml-20190409 \
++           contrib/easychair-3.5 contrib/elm-0.19.1 contrib/eptcs-1.7.0 \
++           contrib/find_facts_web-20251022 contrib/foiltex-2.1.4b contrib/gnu-utils-20211030 \
++           contrib/javamail-20251022 contrib/jedit-20251128 contrib/jfreechart-1.5.3 \
++           contrib/isabelle_fonts-20241227 contrib/jsoup-1.21.2 contrib/jortho-1.0-2 \
++           contrib/jsvg-2.0.0 contrib/lipics-3.1.3-1 contrib/llncs-2.25 contrib/opam-2.0.7 \
++           contrib/minisat-2.2.1-1 contrib/mlton-20241230-1 contrib/pdfjs-5.4.394 \
++           contrib/prismjs-1.30.0 contrib/postgresql-42.7.8 contrib/rsync-3.2.7-1 \
++           contrib/smbc-0.4.1 contrib/solr-9.9.0 contrib/sqlite-3.51.0.0 contrib/stack-2.15.7 \
++           contrib/xz-java-1.10 contrib/zstd-jni-1.5.7-6
++
++    substituteInPlace lib/Tools/env \
++      --replace-fail /usr/bin/env ${coreutils}/bin/env
++
++    substituteInPlace src/Tools/Setup/src/Environment.java \
++      --replace-fail 'cmd.add("/usr/bin/env");' "" \
++      --replace-fail 'cmd.add("bash");' "cmd.add(\"$SHELL\");"
++
++    substituteInPlace src/Pure/General/sha1.ML \
++      --replace-fail '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${isabelleComponents.sha1}/lib/libsha1.so"'
++
++    rm -r heaps
++  ''
++  + lib.optionalString z3Available ''
++    substituteInPlace etc/components \
++      --replace-fail 'contrib/z3-${isabelleComponents.z3.version}' '${isabelleComponents.z3.settings}'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Stop Isabelle trying to use `/tmp`.
++    user_home="$(bin/isabelle getenv -b ISABELLE_HOME_USER)"
++    mkdir -p "$user_home/etc"
++    echo 'ISABELLE_TMP_PREFIX="$TMPDIR/isabelle"' > "$user_home/etc/settings"
++
++    bin/isabelle scala_build
++
++    echo "Building HOL heap"
++    bin/isabelle build -v -o system_heaps -b HOL
++
++    runHook postBuild
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p "$out/lib" "$out/${platform}"
-+    cp lib/*.jar "$out/lib"
-+    cp ${platform}/*${extensions.sharedLibrary} "$out/${platform}"
++    mkdir -p $out/bin $out/share
++    mv $TMP/$dirname $out/share
++    cd $out/share/$dirname
++    bin/isabelle install $out/bin
++
++    # icon
++    mkdir -p "$out/share/icons/hicolor/isabelle/apps"
++    cp "$out/share/Isabelle${finalAttrs.version}/lib/icons/isabelle.xpm" "$out/share/icons/hicolor/isabelle/apps/"
 +
 +    runHook postInstall
 +  '';
 +
-+  passthru.settings = writeTextFile {
-+    name = "zstd-jni-settings";
-+    text = ''
-+      ISABELLE_ZSTD_HOME="${finalAttrs.finalPackage}"
++  desktopItems = [
++    (makeDesktopItem {
++      name = "isabelle";
++      exec = "isabelle jedit";
++      icon = "isabelle";
++      desktopName = "Isabelle";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "Education"
++        "Science"
++        "Math"
++      ];
++    })
++    (makeDesktopItem {
++      name = "isabelle_vscodium";
++      exec = "isabelle vscode";
++      icon = "isabelle";
++      desktopName = "Isabelle (VSCodium)";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "Education"
++        "Science"
++        "Math"
++      ];
++    })
++  ];
 +
-+      classpath "$ISABELLE_ZSTD_HOME/lib/zstd-jni-${finalAttrs.version}.jar"
++  passthru = {
++    tests.linter = callPackage ./tests/linter.nix { isabelle = finalAttrs.finalPackage; };
++    inherit platform;
++    withComponents =
++      f:
++      let
++        isabelle = finalAttrs.finalPackage;
++        base = "$out/${isabelle.dirname}";
++        components = f isabelleComponents;
++      in
++      symlinkJoin {
++        name = "isabelle-with-components-${isabelle.version}";
++        paths = [ isabelle ];
++
++        postBuild = ''
++          rm $out/bin/*
++
++          cd ${base}
++          rm bin/*
++          cp ${isabelle}/${isabelle.dirname}/bin/* bin/
++          rm etc/components
++          cat ${isabelle}/${isabelle.dirname}/etc/components > etc/components
++
++          export HOME=$TMP
++          bin/isabelle install $out/bin
++          patchShebangs $out/bin
++        ''
++        + lib.concatMapStringsSep "\n" (c: ''
++          echo ${c.settings} >> ${base}/etc/components
++        '') components;
++      };
++  };
++
++  meta = {
++    description = "Generic proof assistant";
++    longDescription = ''
++      Isabelle is a generic proof assistant.  It allows mathematical formulas
++      to be expressed in a formal language and provides tools for proving those
++      formulas in a logical calculus.
 +    '';
-+    destination = "/etc/settings";
++    homepage = "https://isabelle.in.tum.de/";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode # source bundles binary dependencies
++      binaryBytecode # contains many jars
++    ];
++    license = lib.licenses.bsd3;
++    maintainers = [
++      lib.maintainers.jvanbruegge
++      lib.maintainers.sempiternal-aurora
++    ];
++    # need to compile the heaps for host on build
++    # which requires us to use the host polyml toolchain
++    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
++    platforms = lib.attrNames platforms;
 +  };
 +})
+diff --git a/pkgs/by-name/is/isabelleComponents/components.nix b/pkgs/by-name/is/isabelleComponents/components.nix
+index 3a9bd2f7d29b..4d75becd744c 100644
+--- a/pkgs/by-name/is/isabelleComponents/components.nix
++++ b/pkgs/by-name/is/isabelleComponents/components.nix
+@@ -4,6 +4,9 @@ lib.makeScope newScope (self: {
+   # Helpers
+   addSettings = self.callPackage ./add-settings.nix { };
+ 
++  # Isabelle versions
++  isabelle-bin = self.callPackage ./binary { };
++
+   # Components
+   bash_process = self.callPackage ./bash_process { };
+   bib2xhtml = self.callPackage ./bib2xhtml { };
+diff --git a/pkgs/by-name/is/isabelleComponents/fix-copied-permissions.patch b/pkgs/by-name/is/isabelleComponents/fix-copied-permissions.patch
+new file mode 100644
+index 000000000000..5bfbd583ac34
+--- /dev/null
++++ b/pkgs/by-name/is/isabelleComponents/fix-copied-permissions.patch
+@@ -0,0 +1,10 @@
++--- a/src/Pure/System/isabelle_system.scala
+++++ b/src/Pure/System/isabelle_system.scala
++@@ -214,6 +214,7 @@ object Isabelle_System {
++         Files.copy(src.toPath, target.toPath,
++           StandardCopyOption.COPY_ATTRIBUTES,
++           StandardCopyOption.REPLACE_EXISTING)
+++        target.setWritable(true)
++       }
++       catch {
++         case ERROR(msg) =>
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08d682af6c8d..134cf05aee5c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9879,6 +9879,8 @@ with pkgs;
+     enableUnfree = true;
+   };
+ 
++  isabelle = isabelleComponents.isabelle-bin;
++
+   lean3 = lean;
+ 
+   leo2 = callPackage ../applications/science/logic/leo2 {
