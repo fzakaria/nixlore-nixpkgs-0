@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 14:08:16 +0000
-Message-ID: <565378.rc4115637506@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 14:08:21 +0000
+Message-ID: <565378.rc4115637745@nixpkgs.nixlore.dev>
 In-Reply-To: <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
 References: <565378@nixpkgs.nixlore.dev> <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115637506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115637745
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,12 +18,10 @@ Content-Transfer-Encoding: 8bit
 > +      type = lib.types.nullOr lib.types.int;
 > +    };
 > +
-> +    threads = lib.mkOption {
-> +      description = "Number of inference threads (default: CPU core count).";
+> +    batchSize = lib.mkOption {
+> +      description = "Token batch size for prompt processing.";
 > +      default = null;
-> +      example = 16;
+> +      example = 512;
 > +      type = lib.types.nullOr lib.types.int;
 
-```suggestion
-      type = lib.types.nullOr lib.types.ints.positive;
-```
+Also ints.positive
