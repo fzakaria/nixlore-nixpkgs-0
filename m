@@ -1,86 +1,63 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "Merikei" <Merikei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z-library-desktop: 3.1.0 -> 3.2.1; fix tor
-Date: Sun, 27 Sep 2026 23:27:58 +0000
-Message-ID: <567696.patch.e4e359fd803c@nixpkgs.nixlore.dev>
-In-Reply-To: <567696@nixpkgs.nixlore.dev>
-References: <567696@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_chameleonultragui:_1.3_=E2=86=92_1.3-stableish-2026?= =?utf-8?q?-09-23,_add_maintainer?=
+Date: Sun, 27 Sep 2026 23:28:53 +0000
+Message-ID: <567697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567696/commits/e4e359fd803c298154951be019e976e4460dd979
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567697
+X-GitHub-Login: Merikei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/z-/z-library-desktop/package.nix | 34 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 4 deletions(-)
+https://github.com/GameTec-live/ChameleonUltraGUI/releases/dev
 
-diff --git a/pkgs/by-name/z-/z-library-desktop/package.nix b/pkgs/by-name/z-/z-library-desktop/package.nix
-index 7499a42865fe..0913c311ca74 100644
---- a/pkgs/by-name/z-/z-library-desktop/package.nix
-+++ b/pkgs/by-name/z-/z-library-desktop/package.nix
-@@ -14,15 +14,18 @@
-   buildNpmPackage,
-   removeReferencesTo,
-   xcbuild,
-+  tor,
-+  xray,
-+  obfs4,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "z-library-desktop";
--  version = "3.1.0";
-+  version = "3.2.1";
- 
-   src = fetchurl {
--    url = "https://web.archive.org/web/20260301212456/https://s3proxy-alp.cdn-zlib.sk/swfs_second_public_files/soft/desktop/Z-Library_3.1.0_amd64.deb";
--    hash = "sha256-m1axR0HrqHfoz+1tvhCOr1xq0lVkHjxrrf2KnTA7ZVg=";
-+    url = "https://web.archive.org/web/20260927191559/https://dln1.ncdn.ec/general-files/soft/desktop/Z-Library_3.2.1_amd64.deb";
-+    hash = "sha256-1zmcFIoZWuKUgS4YhyYrsIYISEFD1diEqtNbZvs4lC4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,10 +52,32 @@ stdenv.mkDerivation (finalAttrs: {
-     phome=$out/opt/Z-Library
-     mkdir -p $phome/resources
-     cp -r opt/Z-Library/resources/app $phome/resources
-+    app=$phome/resources/app
-+
-+    rm -rf $app/dist-electron/{configs,tor,xray}
-+
-+    # Looks for bundled binaries under process.resourcesPath,
-+    # which is not correct if we are not using upstream bundled Electron.
-+    substituteInPlace $app/dist-electron/main.js \
-+      --replace-fail 'path.join(process.resourcesPath, "proxies"' \
-+      'path.join(app.getAppPath(), "proxies"' \
-+      --replace-fail 'LD_PRELOAD: path.join(dirname, "./linux-64/libevent-2.1.so.7"),' \
-+      '...process.env,'
-+
-+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Supports tor and xray on linux only, where binaries are searched in fixed dirs.
-+      # Use shipped config files and nixpkgs packaged binaries.
-+      mkdir -p $app/proxies/{torProxy/{configs,linux-64/pluggable_transports},xray-proxy/xray/linux-64}
-+      cp {opt/Z-Library/resources,$app}/proxies/torProxy/configs/torrc_template
-+      cp -r {opt/Z-Library/resources,$app}/proxies/xray-proxy/xray/configs
-+      ln -s ${lib.getExe tor} $app/proxies/torProxy/linux-64/tor
-+      ln -s ${lib.getExe obfs4} $app/proxies/torProxy/linux-64/pluggable_transports/lyrebird
-+      ln -s ${lib.getExe xray} $app/proxies/xray-proxy/xray/linux-64/xray
-+    ''}
- 
-     makeWrapper ${lib.getExe electron} $out/bin/Z-Library \
-       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
--      --add-flags $phome/resources/app \
-+      --add-flags $app \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --inherit-argv0
- 
-@@ -83,6 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.unfree; # Maintainers on AUR emailed the dev to confirm: https://pastebin.com/ss4Nr8pW
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ ulysseszhan ];
-+    sourceProvenance = with lib.sourceTypes; [ obfuscatedCode ];
-     mainProgram = "Z-Library";
-   };
- })
+Thanks @Wilaz for getting v1.3 in to nixpkgs!
+
+Apparently the main branch is considered stableish
+
+> Main is assumed stable ish and everything builds from main and thats it
+— GameTec-live https://github.com/GameTec-live/ChameleonUltraGUI/pull/1008#issuecomment-5847621957
+
+so I've updated to that, and called the version such.
+While calling it `-unstable-` is [_recommended_](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning), per [RFC2119](https://www.rfc-editor.org/info/rfc2119), it's optional as long as the full implications are known and carefully weighed:
+no custom `passthru.updateScript` is in use, and I've added myself as a maintainer to help keep up with future updates :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] connect over USB
+  - [x] read HF tag
+  - [x] use file picker (GNOME)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567697
+base-commit: 02151a19ef620eaeb2b3b0f125bc67af70c7eae1
