@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-escpr2: 1.2.37 -> 1.2.42
-Date: Sun, 27 Sep 2026 12:47:33 +0000
-Message-ID: <565986.merged.1790513253@nixpkgs.nixlore.dev>
-In-Reply-To: <565986@nixpkgs.nixlore.dev>
-References: <565986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] homebox: 0.25.0 -> 0.26.2
+Date: Sun, 27 Sep 2026 13:07:51 +0000
+Message-ID: <565837.c5856136883@nixpkgs.nixlore.dev>
+In-Reply-To: <565837@nixpkgs.nixlore.dev>
+References: <565837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565986
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565837#issuecomment-5856136883
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46adb4465a4a90127f8e5ef686e6a624a9855edd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565837`
+Commit: `7f15308ca724c079812c6b7a6cb23929b69a6e91`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- homebox
+- nixpkgs-manual
