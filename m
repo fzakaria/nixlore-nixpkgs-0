@@ -1,40 +1,41 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] fribidi: 1.0.16 -> 1.0.17
-Date: Sun, 27 Sep 2026 08:18:45 +0000
-Message-ID: <567373.patch.0866ba5e215f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] fribidi: add pango/libass in passthru.tests
+Date: Sun, 27 Sep 2026 08:18:46 +0000
+Message-ID: <567373.patch.3b39b2d0dab3@nixpkgs.nixlore.dev>
 In-Reply-To: <567373@nixpkgs.nixlore.dev>
 References: <567373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373/commits/0866ba5e215f6043db4efdc9f59889ad4f926a4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373/commits/3b39b2d0dab31bd72cb1d851df4c923a181fd6b5
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/fribidi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fr/fribidi/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/fr/fribidi/package.nix b/pkgs/by-name/fr/fribidi/package.nix
-index f8fd5f3171c9..5ba9a58fbfb0 100644
+index 5ba9a58fbfb0..6d36dd5cb5f1 100644
 --- a/pkgs/by-name/fr/fribidi/package.nix
 +++ b/pkgs/by-name/fr/fribidi/package.nix
-@@ -13,7 +13,7 @@
+@@ -9,6 +9,10 @@
+   fixDarwinDylibNames,
+   python3,
+   testers,
++
++  # for passthru.tests
++  pango,
++  libass,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "fribidi";
--  version = "1.0.16";
-+  version = "1.0.17";
- 
-   outputs = [
-     "out"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-GxzeWyNdQEeekb4vDoijCeMhTIq0cOyKJ0TYKlqeoFw=";
-+    sha256 = "sha256-aUnc3ifUHOutH9dB/K/DbVWhAg0thy1KbrORTKq7raI=";
+@@ -49,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
+     };
++    inherit pango libass;
    };
  
-   postPatch = ''
+   meta = {
