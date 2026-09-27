@@ -1,15 +1,17 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clifm: 1.28 -> 1.29
-Date: Sun, 27 Sep 2026 20:33:05 +0000
-Message-ID: <567541.c5859586625@nixpkgs.nixlore.dev>
-In-Reply-To: <567541@nixpkgs.nixlore.dev>
-References: <567541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nih-plug: fix license
+Date: Sun, 27 Sep 2026 20:40:21 +0000
+Message-ID: <567505.r5331977765@nixpkgs.nixlore.dev>
+In-Reply-To: <567505@nixpkgs.nixlore.dev>
+References: <567505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567541#issuecomment-5859586625
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567505#pullrequestreview-5331977765
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
