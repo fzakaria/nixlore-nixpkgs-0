@@ -1,188 +1,139 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/62] isabelleComponents.polyml: init
-Date: Sun, 27 Sep 2026 12:05:05 +0000
-Message-ID: <567461.patch.363714438cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/62] isabelleComponents.sha1: init at 2024
+Date: Sun, 27 Sep 2026 12:05:06 +0000
+Message-ID: <567461.patch.b4ef88f9a6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <567461@nixpkgs.nixlore.dev>
 References: <567461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461/commits/363714438cba3b2b4f9ae0202fca0ec428fbccd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567461/commits/b4ef88f9a6f4ec3149fbd188b65bb25fc88df611
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+sha1 is a unique one, it isn't included in isabelle as a component, so
+we won't provide a settings file (so if it's tried to be included as a
+component, it'll throw an evaluation error)
 ---
- pkgs/by-name/is/isabelle/package.nix          | 42 +++----------------
+ pkgs/by-name/is/isabelle/package.nix          | 27 +------------
  .../is/isabelleComponents/components.nix      |  1 +
- .../is/isabelleComponents/polyml/default.nix  | 40 ++++++++++++++++++
- 3 files changed, 46 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/is/isabelleComponents/polyml/default.nix
+ .../is/isabelleComponents/sha1/default.nix    | 39 +++++++++++++++++++
+ 3 files changed, 41 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/is/isabelleComponents/sha1/default.nix
 
 diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index b664a1164db2..85d8d3be0030 100644
+index 85d8d3be0030..fc61ecd767f0 100644
 --- a/pkgs/by-name/is/isabelle/package.nix
 +++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -8,7 +8,6 @@
-   net-tools,
-   openjdk21,
-   scala_3,
--  polyml,
-   verit,
-   eprover-ho,
-   cvc5,
-@@ -39,27 +38,6 @@ let
+@@ -22,7 +22,6 @@
+   desktopToDarwinBundle,
+   isabelleComponents,
+   symlinkJoin,
+-  fetchhg,
+   electron,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -38,29 +37,6 @@ let
  
    platform = platforms."${stdenv.hostPlatform.system}";
  
--  # There have been issues with proofs failing on NixOS in the past,
--  # so we pin polyml to the exact commit that upstream isabelle uses
--  polyml' = polyml.overrideAttrs {
--    pname = "polyml-for-isabelle";
--    version = "2025-1";
+-  sha1 = stdenv.mkDerivation {
+-    pname = "isabelle-sha1";
+-    version = "2024";
 -
--    src = fetchFromGitHub {
--      owner = "polyml";
--      repo = "polyml";
--      rev = "ccd3e3717f7238b9b5d295fea4b5426182dfc0b6";
--      hash = "sha256-wYW8aSvXzhW3hCDeorkD59j+1S6smzsFXHuPYeqo7z8=";
+-    src = fetchhg {
+-      url = "https://isabelle.sketis.net/repos/sha1";
+-      rev = "0ce12663fe76";
+-      hash = "sha256-DB/ETVZhbT82IMZA97TmHG6gJcGpFavxDKDTwPzIF80=";
 -    };
 -
--    configureFlags = [
--      "--enable-intinf-as-int"
--      "--with-gmp"
--      "--disable-shared"
--    ];
--    buildFlags = [ "compiler" ];
+-    buildPhase = ''
+-      CFLAGS="-fPIC -I."
+-      LDFLAGS="-fPIC -shared"
+-      $CC $CFLAGS -c sha1.c -o sha1.o
+-      $CC $LDFLAGS sha1.o -o libsha1.so
+-    '';
+-
+-    installPhase = ''
+-      mkdir -p $out/lib
+-      cp libsha1.so $out/lib/
+-    '';
 -  };
 -
-   sha1 = stdenv.mkDerivation {
-     pname = "isabelle-sha1";
-     version = "2024";
-@@ -138,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   cvc5' =
+     (cvc5.override {
+       libpoly = libpoly.overrideAttrs {
+@@ -198,7 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail 'cmd.add("bash");' "cmd.add(\"$SHELL\");"
  
-   buildInputs = [
--    polyml'
-+    isabelleComponents.polyml
-     verit
-     isabelleComponents.vampire
-     eprover-ho
-@@ -171,7 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs lib/Tools/ bin/
+     substituteInPlace src/Pure/General/sha1.ML \
+-      --replace-fail '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${sha1}/lib/libsha1.so"'
++      --replace-fail '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${isabelleComponents.sha1}/lib/libsha1.so"'
  
-     substituteInPlace src/Pure/ML/ml_settings.scala \
--      --replace-fail 'polyml_home + Path.basic(ml_platform)' 'Path.explode("${polyml'}/bin")'
-+      --replace-fail 'polyml_home + Path.basic(ml_platform)' 'Path.explode("${isabelleComponents.polyml}/bin")'
- 
-     cat >contrib/verit-*/etc/settings <<EOF
-       ISABELLE_VERIT=${verit}/bin/veriT
-@@ -193,15 +171,6 @@ stdenv.mkDerivation (finalAttrs: {
-       ISABELLE_CSDP=${csdp}/bin/csdp
-     EOF
- 
--    cat >contrib/polyml-*/etc/settings <<EOF
--      ML_SYSTEM_64=true
--      ML_SYSTEM=${polyml'.name}
--      ML_PLATFORM=${stdenv.system}
--      ML_OPTIONS="--minheap 1000"
--      POLYML_HOME="\$COMPONENT"
--      ML_SOURCES="\$POLYML_HOME/src"
--    EOF
--
-     cat >contrib/jdk*/etc/settings <<EOF
-       ISABELLE_JAVA_PLATFORM=${stdenv.system}
-       ISABELLE_JDK_HOME=${java}
-@@ -209,16 +178,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     echo ISABELLE_LINE_EDITOR=${rlwrap}/bin/rlwrap >>etc/settings
- 
--    for comp in contrib/jdk* contrib/polyml-* contrib/verit-* \
-+    for comp in contrib/jdk* contrib/verit-* \
-                 contrib/e-* contrib/cvc5-* contrib/csdp-*; do
-       rm -rf $comp/${if stdenv.hostPlatform.isx86 then "x86" else "arm"}*
-     done
-     rm -rf contrib/*/src
- 
-     substituteInPlace etc/components \
-+      --replace-fail 'contrib/polyml-5.9.2-2' '${isabelleComponents.polyml.settings}' \
-       --replace-fail 'contrib/vampire-4.8' '${isabelleComponents.vampire.settings}'
- 
--    rm -rf contrib/vampire-4.8
-+    rm -rf contrib/polyml-5.9.2-2 contrib/vampire-4.8
- 
-     substituteInPlace lib/Tools/env \
-       --replace-fail /usr/bin/env ${coreutils}/bin/env
-@@ -284,7 +254,6 @@ stdenv.mkDerivation (finalAttrs: {
-     bin/isabelle scala_build
- 
-     echo "Building HOL heap"
--    ln -s ${polyml'}/bin ./contrib/polyml-*/
-     bin/isabelle build -v -o system_heaps -b HOL
- 
-     runHook postBuild
-@@ -323,7 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
+     rm -r heaps
+   ''
+@@ -293,7 +269,6 @@ stdenv.mkDerivation (finalAttrs: {
      tests.linter = callPackage ./tests/linter.nix { isabelle = finalAttrs.finalPackage; };
      inherit platform;
--    polyml = polyml';
      cvc5 = cvc5';
-     sha1 = sha1;
+-    sha1 = sha1;
      withComponents =
+       f:
+       let
 diff --git a/pkgs/by-name/is/isabelleComponents/components.nix b/pkgs/by-name/is/isabelleComponents/components.nix
-index 90319424f402..544dd5e302f8 100644
+index 544dd5e302f8..33d561e4acee 100644
 --- a/pkgs/by-name/is/isabelleComponents/components.nix
 +++ b/pkgs/by-name/is/isabelleComponents/components.nix
-@@ -2,5 +2,6 @@
- 
+@@ -3,5 +3,6 @@
  lib.makeScope newScope (self: {
    isabelle-linter = self.callPackage ./isabelle-linter { };
-+  polyml = self.callPackage ./polyml { };
+   polyml = self.callPackage ./polyml { };
++  sha1 = self.callPackage ./sha1 { };
    vampire = self.callPackage ./vampire { };
  })
-diff --git a/pkgs/by-name/is/isabelleComponents/polyml/default.nix b/pkgs/by-name/is/isabelleComponents/polyml/default.nix
+diff --git a/pkgs/by-name/is/isabelleComponents/sha1/default.nix b/pkgs/by-name/is/isabelleComponents/sha1/default.nix
 new file mode 100644
-index 000000000000..e276571ae4b7
+index 000000000000..cf28aa33e9a0
 --- /dev/null
-+++ b/pkgs/by-name/is/isabelleComponents/polyml/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/is/isabelleComponents/sha1/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  pkgs,
-+  stdenv,
-+  fetchpatch2,
-+  writeTextFile,
 +  lib,
++  stdenv,
++  fetchhg,
 +}:
 +
-+# There have been issues with proofs failing on NixOS in the past,
-+# so we pin polyml to the exact commit that upstream isabelle uses
-+# For the current release, this is 5.9.2, same as nixpkgs
-+pkgs.polyml.overrideAttrs (
-+  finalAttrs: prevAttrs: {
-+    # Derived from https://github.com/polyml/polyml/compare/v5.9.2...fixes-5.9.2
-+    patches = [
-+      # Fix an extra problem with right shifting negative numbers
-+      (fetchpatch2 {
-+        url = "https://github.com/polyml/polyml/commit/64eb08b0a4bcb20d39167550034f30d05a61f121.patch?full_index=1";
-+        hash = "sha256-Xn7Mud67DXikSwSgezXLAt95QeotXrURdY4N+aF/2m4=";
-+      })
-+    ];
++stdenv.mkDerivation {
++  pname = "isabelle-sha1";
++  version = "2024";
 +
-+    configureFlags = lib.remove "--enable-shared" prevAttrs.configureFlags ++ [
-+      "--enable-intinf-as-int"
-+      "--disable-shared"
-+    ];
++  src = fetchhg {
++    url = "https://isabelle.sketis.net/repos/sha1";
++    rev = "0ce12663fe76";
++    hash = "sha256-DB/ETVZhbT82IMZA97TmHG6gJcGpFavxDKDTwPzIF80=";
++  };
 +
-+    passthru.settings = writeTextFile {
-+      name = "polyml-settings";
-+      text = ''
-+        ML_SYSTEM_64=${lib.boolToString stdenv.hostPlatform.is64bit}
-+        ML_SYSTEM=${finalAttrs.finalPackage.name}
-+        ML_PLATFORM=${stdenv.hostPlatform.system}
-+        ML_OPTIONS="--minheap 1000"
-+        POLYML_HOME=${finalAttrs.finalPackage}
-+      '';
-+      destination = "/etc/settings";
-+    };
-+  }
-+)
++  buildPhase = ''
++    CFLAGS="-fPIC -I."
++    LDFLAGS="-fPIC -shared"
++    $CC $CFLAGS -c sha1.c -o sha1.o
++    $CC $LDFLAGS sha1.o -o libsha1.so
++  '';
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp libsha1.so $out/lib/
++  '';
++
++  meta = {
++    description = "Linter component for Isabelle";
++    homepage = "https://github.com/isabelle-prover/isabelle-linter";
++    maintainers = with lib.maintainers; [
++      jvanbruegge
++      sempiternal-aurora
++    ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++  };
++}
