@@ -1,41 +1,46 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] fribidi: add pango/libass in passthru.tests
-Date: Sun, 27 Sep 2026 08:18:46 +0000
-Message-ID: <567373.patch.3b39b2d0dab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fribidi: modernize
+Date: Sun, 27 Sep 2026 08:18:47 +0000
+Message-ID: <567373.patch.7b9d55b62724@nixpkgs.nixlore.dev>
 In-Reply-To: <567373@nixpkgs.nixlore.dev>
 References: <567373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373/commits/3b39b2d0dab31bd72cb1d851df4c923a181fd6b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567373/commits/7b9d55b6272476983ccc9a0239edc8279c7d4a82
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/fribidi/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/fr/fribidi/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/fr/fribidi/package.nix b/pkgs/by-name/fr/fribidi/package.nix
-index 5ba9a58fbfb0..6d36dd5cb5f1 100644
+index 6d36dd5cb5f1..ebf1a65970c7 100644
 --- a/pkgs/by-name/fr/fribidi/package.nix
 +++ b/pkgs/by-name/fr/fribidi/package.nix
-@@ -9,6 +9,10 @@
-   fixDarwinDylibNames,
-   python3,
-   testers,
+@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "fribidi";
+   version = "1.0.17";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-+  # for passthru.tests
-+  pango,
-+  libass,
- }:
+   outputs = [
+     "out"
+     "dev"
+@@ -46,6 +49,13 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -49,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
-     };
-+    inherit pango libass;
-   };
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
-   meta = {
++  mesonFlags = lib.mapAttrsToList lib.mesonBool {
++    tests = finalAttrs.finalPackage.doCheck;
++    docs = true;
++    bin = true;
++    deprecated = true;
++  };
++
+   doCheck = true;
+   nativeCheckInputs = [ python3 ];
+ 
