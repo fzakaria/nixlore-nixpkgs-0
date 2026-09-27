@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
-Date: Sun, 27 Sep 2026 12:28:41 +0000
-Message-ID: <565961.rc4115334651@nixpkgs.nixlore.dev>
-In-Reply-To: <565961.patch.cd9ad348156b@nixpkgs.nixlore.dev>
-References: <565961@nixpkgs.nixlore.dev> <565961.patch.cd9ad348156b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.capnp-rpc{,-net,-unix}: init at 2.1.2
+Date: Sun, 27 Sep 2026 12:35:26 +0000
+Message-ID: <565838.rc4115351598@nixpkgs.nixlore.dev>
+In-Reply-To: <565838.patch.dd6cdf39477e@nixpkgs.nixlore.dev>
+References: <565838@nixpkgs.nixlore.dev> <565838.patch.dd6cdf39477e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961#discussion_r4115334651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565838#discussion_r4115351598
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-> @@ -74,33 +88,87 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/development/ocaml-modules/capnp-rpc/net.nix b/pkgs/development/ocaml-modules/capnp-rpc/net.nix
+> @@ -0,0 +1,53 @@
 > [...]
->    dontUseCargoParallelTests = true;
->  
-> +  cargoTestFlags = [
-> +    # much of the suite moved into the mise-util workspace crate
-> +    "--package"
-> +    "mise"
-> +    "--package"
-> +    "mise-util"
+> +  prometheus,
+> +  ptime,
+> +  tls-eio,
+> +  uri,
+> +  x509,
+> +}:
+> +
+> +buildDunePackage (finalAttrs: {
 
 ```suggestion
-    "--package=mise"
-    "--package=mise-util"
+buildDunePackage {
 ```
