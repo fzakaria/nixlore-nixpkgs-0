@@ -1,15 +1,16 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XMLLibXML: patch for CVE-2026-8177
-Date: Fri, 25 Sep 2026 13:11:36 +0000
-Message-ID: <518848.closed.1790341896@nixpkgs.nixlore.dev>
-In-Reply-To: <518848@nixpkgs.nixlore.dev>
-References: <518848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.13.0 -> 6.13.3
+Date: Sun, 27 Sep 2026 12:03:14 +0000
+Message-ID: <519008.c5855649692@nixpkgs.nixlore.dev>
+In-Reply-To: <519008@nixpkgs.nixlore.dev>
+References: <519008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518848
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519008#issuecomment-5855649692
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #567460
