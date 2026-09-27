@@ -1,15 +1,17 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix update script
-Date: Sun, 27 Sep 2026 10:23:02 +0000
-Message-ID: <566914.c5855006182@nixpkgs.nixlore.dev>
-In-Reply-To: <566914@nixpkgs.nixlore.dev>
-References: <566914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: fix homepages [5/10]
+Date: Sun, 27 Sep 2026 10:24:57 +0000
+Message-ID: <566993.r5329916165@nixpkgs.nixlore.dev>
+In-Reply-To: <566993@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914#issuecomment-5855006182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993#pullrequestreview-5329916165
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-however you should make sure to PR title matches the conventions.
+Approved.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
