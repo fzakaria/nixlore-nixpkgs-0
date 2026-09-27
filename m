@@ -1,40 +1,53 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-ui-canonical: 0.21.6 -> 0.21.7
-Date: Sun, 27 Sep 2026 09:32:09 +0000
-Message-ID: <567400.patch.423c3536366d@nixpkgs.nixlore.dev>
-In-Reply-To: <567400@nixpkgs.nixlore.dev>
-References: <567400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cosmic-osk: init at 1.9.0
+Date: Sun, 27 Sep 2026 09:32:31 +0000
+Message-ID: <567401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567400/commits/423c3536366d819a6317e8af6815dc5874cd3e9f
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567401
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zabbly/incus-ui-canonical/compare/incus-0.21.6...incus-0.21.7
----
- pkgs/by-name/in/incus-ui-canonical/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+cosmic-osk is an on screen keyboard for the COSMIC Desktop Environment.
 
-diff --git a/pkgs/by-name/in/incus-ui-canonical/package.nix b/pkgs/by-name/in/incus-ui-canonical/package.nix
-index f5f3d1c69e22..4fac6562f439 100644
---- a/pkgs/by-name/in/incus-ui-canonical/package.nix
-+++ b/pkgs/by-name/in/incus-ui-canonical/package.nix
-@@ -20,14 +20,14 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "incus-ui-canonical";
--  version = "0.21.6";
-+  version = "0.21.7";
- 
-   src = fetchFromGitHub {
-     owner = "zabbly";
-     repo = "incus-ui-canonical";
-     # only use tags prefixed by incus- they are the tested fork versions
-     tag = "incus-${finalAttrs.version}";
--    hash = "sha256-emg02O8WUk9RWsA3Uz+bIfNXkE1IUa3ob1Xm14AAj98=";
-+    hash = "sha256-8RxAgtcKHCOMPOebENSmDsf7K7BYSv965GU2/xxP8GY=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+source: https://github.com/pop-os/cosmic-osk
+
+CC: @NixOS/cosmic as I think they will find this contribution interesting.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567401
+base-commit: 675e21e47f22a39b8ae4ae06fb24a61a96b4b7b8
