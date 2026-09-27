@@ -1,55 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] python3Packages.imgw-pib: 2.5.1 -> 2.5.2
-Date: Sun, 27 Sep 2026 16:36:16 +0000
-Message-ID: <567554.patch.f29f8515210d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] python3Packages.pyenphase: 4.0.5 -> 4.0.6
+Date: Sun, 27 Sep 2026 16:36:17 +0000
+Message-ID: <567554.patch.dd12c331130e@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/f29f8515210d7c6bc31aa3bb7ad132d1a8725afe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/dd12c331130e37b119a163f070711d6d8a34b2ab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bieniu/imgw-pib/releases/tag/2.5.2
+https://github.com/pyenphase/pyenphase/blob/v4.0.6/CHANGELOG.md
 ---
- pkgs/development/python-modules/imgw-pib/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
-index 5b29b4593a74..0252ced3508b 100644
---- a/pkgs/development/python-modules/imgw-pib/default.nix
-+++ b/pkgs/development/python-modules/imgw-pib/default.nix
-@@ -12,19 +12,19 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
--  syrupy,
-+  syrupy_6,
- }:
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+index eadd66c81bbc..fa72c04b7e8b 100644
+--- a/pkgs/development/python-modules/pyenphase/default.nix
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "imgw-pib";
--  version = "2.5.1";
-+  version = "2.5.2";
+   pname = "pyenphase";
+-  version = "4.0.5";
++  version = "4.0.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = "imgw-pib";
-     tag = finalAttrs.version;
--    hash = "sha256-nxQeYLDf7TEbbvbEygssH0X/sXLnoXoB1teZM8w70jQ=";
-+    hash = "sha256-pvPPdtTO4Eq2fge8gjXMPrFTtw+qnUvVN+FqimFLQqg=";
+     owner = "pyenphase";
+     repo = "pyenphase";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JsKB6sSfUhhMeF6j0MP+sbPmKeCz6c3wlm7TIL5Ls2I=";
++    hash = "sha256-N9jNlLJDRThCshbbe/9eP77L3+KoJUIFxfgoQHd0ock=";
    };
  
-   build-system = [ setuptools ];
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     freezegun
-     pytest-asyncio
-     pytestCheckHook
--    syrupy
-+    syrupy_6
-   ];
- 
-   meta = {
+   pythonRelaxDeps = [ "tenacity" ];
