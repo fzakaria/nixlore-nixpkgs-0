@@ -1,38 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] technitium-dns-server: 15.4.0 -> 15.5.1
-Date: Sun, 27 Sep 2026 19:12:28 +0000
-Message-ID: <567598.c5858908006@nixpkgs.nixlore.dev>
-In-Reply-To: <567598@nixpkgs.nixlore.dev>
-References: <567598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gogup: 1.9.3 -> 1.10.2
+Date: Sun, 27 Sep 2026 19:15:00 +0000
+Message-ID: <567602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567598#issuecomment-5858908006
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #567497.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 567598`
-Commit: [`8e2bdc90c92c3f707dc7eb3a448fd208ed91fa23`](https://github.com/NixOS/nixpkgs/commit/8e2bdc90c92c3f707dc7eb3a448fd208ed91fa23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e2bdc90c92c3f707dc7eb3a448fd208ed91fa23..pull/567598/head))
-Merge: [`55fba332efab89833950c47ec9af989a54e121a3`](https://github.com/NixOS/nixpkgs/commit/55fba332efab89833950c47ec9af989a54e121a3)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @AWildLeon (114652332)
-Logs: https://github.com/AWildLeon/nixpkgs-review-gha/actions/runs/36343303867/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- technitium-dns-server-library
-- technitium-dns-server
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- technitium-dns-server-library
-- technitium-dns-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/567602
+base-commit: cf5e76507c6e23b59f7e0ffcc7baa2a39ddd8442
