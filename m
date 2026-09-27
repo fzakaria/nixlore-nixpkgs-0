@@ -1,200 +1,44 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jevgrep: init at 0.3.0
-Date: Sun, 27 Sep 2026 14:02:45 +0000
-Message-ID: <567507.patch.be068011bced@nixpkgs.nixlore.dev>
-In-Reply-To: <567507@nixpkgs.nixlore.dev>
-References: <567507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] med: 3.10.1 -> 4.0.1
+Date: Sun, 27 Sep 2026 14:02:53 +0000
+Message-ID: <567508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567507/commits/be068011bced2bb62af3e3a04391ff2b2af47840
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567508
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jevgrep/package.nix | 175 ++++++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
- create mode 100644 pkgs/by-name/je/jevgrep/package.nix
+This PR updates med to version 4.0.0 ([changelog](https://github.com/allencch/med/blob/4.0.0/CHANGELOG.md))
 
-diff --git a/pkgs/by-name/je/jevgrep/package.nix b/pkgs/by-name/je/jevgrep/package.nix
-new file mode 100644
-index 000000000000..6c5feb7f58d3
---- /dev/null
-+++ b/pkgs/by-name/je/jevgrep/package.nix
-@@ -0,0 +1,175 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  bun,
-+  nodejs_22,
-+  bash,
-+  gitMinimal,
-+  makeWrapper,
-+  writableTmpDirAsHomeHook,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "jevgrep";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "dzhng";
-+    repo = "jevgrep";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jfCduW0CP1rsyKncekIjegmLHlkMlbXqYDFtJkRJ0bI=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    bun
-+    nodejs_22
-+    makeWrapper
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+
-+    cp -R ${finalAttrs.passthru.nodeModules}/. .
-+    chmod -R u+w node_modules apps packages
-+    patchShebangs node_modules
-+
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    bun scripts/build-cli.ts
-+
-+    runHook postBuild
-+  '';
-+
-+  # let the mock provider bind localhost for the tests
-+  __darwinAllowLocalNetworking = true;
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    # this just enables the flag, but does NOT actually launch docker
-+    # not setting it would (silently) skip the tests
-+    # and we can do so because nix's sandbox already provides the required isolation
-+    JEVGREP_TEST_IN_DOCKER=1 bun test packages/core/test test/evaluator.test.ts test/retrieval.test.ts test/retrieval-freshness.test.ts
-+    node --test packages/core/test-node/provider-protocol.mjs
-+    node --experimental-strip-types --test test/parser/*.test.ts
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    package="$out/lib/jevgrep"
-+    mkdir -p "$package/node_modules"
-+    cp -R apps/cli/dist apps/cli/package.json "$package/"
-+    # the parsers aren't included in the bundle so include them
-+    # but just copy only their dependency closure
-+    cp -RL node_modules/{typescript,pyodide,base-64,ws} "$package/node_modules/"
-+    # skill installer launches npx, which needs a shell and git to fetch skills
-+    makeWrapper ${lib.getExe nodejs_22} "$out/bin/jg" \
-+      --add-flags "$package/dist/bin/index.js" \
-+      --suffix PATH : ${
-+        lib.makeBinPath [
-+          nodejs_22
-+          bash
-+          gitMinimal
-+        ]
-+      }
-+
-+    runHook postInstall
-+  '';
-+
-+  doInstallCheck = stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    export JEVGREP_INSTALLED_BINARY="$out/bin/jg"
-+    export JEVGREP_INSTALLED_PACKAGE="$out/lib/jevgrep"
-+    export JEVGREP_EXPECTED_SKILL="$PWD/skills/jevgrep/SKILL.md"
-+    export JEVGREP_TEST_PATH="${lib.makeBinPath [ nodejs_22 ]}"
-+    node --test --test-reporter=tap --test-concurrency=1 \
-+      --test-name-pattern='^(installed local commands|actual installed search parses Python)' \
-+      test/installed.test.mjs > installed-tests.tap 2>&1 || {
-+        cat installed-tests.tap
-+        exit 1
-+      }
-+    cat installed-tests.tap
-+    # Check that both tests above actually ran and passed
-+    # fail unless the report says "# pass 2"
-+    grep -q '^# pass 2$' installed-tests.tap
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru = {
-+    nodeModules = stdenvNoCC.mkDerivation {
-+      pname = "${finalAttrs.pname}-node-modules";
-+      inherit (finalAttrs) version src;
-+
-+      __structuredAttrs = true;
-+      strictDeps = true;
-+      nativeBuildInputs = [
-+        bun
-+        writableTmpDirAsHomeHook
-+      ];
-+      dontConfigure = true;
-+      dontFixup = true;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        export BUN_INSTALL_CACHE_DIR="$TMPDIR/bun-cache"
-+        bun install --frozen-lockfile --ignore-scripts --no-progress \
-+          --linker=hoisted --os='*' --cpu='*'
-+
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p "$out"
-+        find . -type d -name node_modules -prune -exec cp -R --parents '{}' "$out" \;
-+
-+        runHook postInstall
-+      '';
-+
-+      outputHashMode = "recursive";
-+      outputHashAlgo = "sha256";
-+      outputHash = "sha256-cQmcaLg7SGEonMeQuYZ9AGMKHeoZaOavoUbZe3h1kac=";
-+    };
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "nodeModules"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Content-aware source retrieval for coding agents";
-+    homepage = "https://github.com/dzhng/jevgrep";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aaravrav ];
-+    mainProgram = "jg";
-+    platforms = bun.meta.platforms;
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode # Pyodide's webassenbly runtime is prebuilt upstream
-+    ];
-+  };
-+})
+med-ui is now installed directly and the UI files are embedded as Qt resources, so the /opt/med substitution and the med wrapper script are gone.
+Also switch readline for icu, which med uses now.
+
+The initial update to 4.0.0 (not the amended commit that changed the target to 4.0.1) and the second and third sentence of the PR descriptions were generated by claude-code with claude opus 5.5. I reviewed and tested it manually.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567508
+base-commit: 0da35f0624d4ee58607eab34df434fec7c60d6e4
