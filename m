@@ -1,85 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] home-assistant-custom-components.opendisplay: 2.0.2 -> 3.0.2
-Date: Sun, 27 Sep 2026 16:36:42 +0000
-Message-ID: <567554.patch.0f35f41ec091@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] home-assistant-custom-lovelace-modules.multiple-entity-row: 4.11.1 -> 4.12.0
+Date: Sun, 27 Sep 2026 16:36:43 +0000
+Message-ID: <567554.patch.1cf7c4486047@nixpkgs.nixlore.dev>
 In-Reply-To: <567554@nixpkgs.nixlore.dev>
 References: <567554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/0f35f41ec09159adb8fcc1a00d22b5dac26e0766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567554/commits/1cf7c44860475d42d70d83fb4fa2d639e4eb7560
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenDisplay/Home_Assistant_Integration/blob/3.0.2/CHANGELOG.md
+https://github.com/benct/lovelace-multiple-entity-row/blob/v4.12.0/CHANGELOG.md
 ---
- .../custom-components/opendisplay/package.nix  | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../custom-lovelace-modules/multiple-entity-row/package.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix b/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
-index ce0781ea8beb..353d7a03086a 100644
---- a/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/opendisplay/package.nix
-@@ -8,13 +8,19 @@
-   bleak-retry-connector,
-   python-resize-image,
-   numpy,
-+  odl-renderer,
-   qrcode,
-+  py-opendisplay,
-   requests-toolbelt,
-+  silabs-ble-ota,
-   websocket-client,
-   websockets,
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+index deef1c685f91..e98431d86579 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+@@ -10,13 +10,13 @@
  
-   # tests
-+  home-assistant,
-   pytest-asyncio,
-+  pytest-cov-stub,
-+  pytest-freezegun,
-   pytest-homeassistant-custom-component,
-   pytestCheckHook,
- }:
-@@ -22,22 +28,25 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "OpenDisplay";
-   domain = "opendisplay";
--  version = "2.0.2";
-+  version = "3.0.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "multiple-entity-row";
+-  version = "4.11.1";
++  version = "4.12.0";
  
    src = fetchFromGitHub {
-     inherit (finalAttrs) owner;
-     repo = "Home_Assistant_Integration";
-     tag = finalAttrs.version;
--    hash = "sha256-EmcDY31cTWK+JRErM6EWO0jrQvIaxKXgeI6i5qiwYGU=";
-+    hash = "sha256-m76Ie6yBs5evTZ4Myp+YvFzbWnAOBUREoy2R0cKlwuw=";
+     owner = "benct";
+     repo = "lovelace-multiple-entity-row";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rHgB5eFImfQisfyz9AB/ArqqwlpboovnU9iO88sx31c=";
++    hash = "sha256-LlpxVanOD+rbEwSzfrA4GsgYfyEtP+CFfdJV+t2Oxjs=";
    };
  
-   dependencies = [
-     bleak
-     bleak-retry-connector
-     numpy
-+    odl-renderer
-     python-resize-image
-     qrcode
-+    py-opendisplay
-     requests-toolbelt
-+    silabs-ble-ota
-     websocket-client
-     websockets
-   ]
-@@ -50,9 +59,12 @@ buildHomeAssistantComponent (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-+    pytest-freezegun
-     pytest-homeassistant-custom-component
-     pytestCheckHook
--  ];
-+  ]
-+  ++ (home-assistant.getPackages "usb" home-assistant.python3Packages);
- 
-   disabledTestPaths = [
-     # Probably mismatch in fontconfig priorities
+   offlineCache = fetchYarnDeps {
