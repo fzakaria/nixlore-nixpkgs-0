@@ -1,15 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.43.0 -> 0.45.1
-Date: Sun, 27 Sep 2026 19:08:13 +0000
-Message-ID: <567039.c5858866942@nixpkgs.nixlore.dev>
-In-Reply-To: <567039@nixpkgs.nixlore.dev>
-References: <567039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hddtemp: allow to use shell wildcards & eval when building a list of drives to monitor
+Date: Sun, 27 Sep 2026 19:50:29 +0000
+Message-ID: <566889.c5859267299@nixpkgs.nixlore.dev>
+In-Reply-To: <566889@nixpkgs.nixlore.dev>
+References: <566889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567039#issuecomment-5858866942
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566889#issuecomment-5859267299
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really able to test this -- I can't create sandboxes on Docker Sandboxes 39-45 ([issue](https://github.com/docker/sbx-releases/issues/593)). Its fixed in the latest 46.0-rc builds but again, docker-sbx doesn't work for me though I don't know if this is a personal setup issue.
+have not forgotten about but have not had time to check yet, will take a look as soon as I can
