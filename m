@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budslink: init at 0.2.1
-Date: Sun, 27 Sep 2026 20:53:40 +0000
-Message-ID: <564679.rc4116911827@nixpkgs.nixlore.dev>
-In-Reply-To: <564679.patch.5bfd8ef67345@nixpkgs.nixlore.dev>
-References: <564679@nixpkgs.nixlore.dev> <564679.patch.5bfd8ef67345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyrsa: 3.2.6 -> 3.2.7
+Date: Sun, 27 Sep 2026 22:31:32 +0000
+Message-ID: <564956.r5332417909@nixpkgs.nixlore.dev>
+In-Reply-To: <564956@nixpkgs.nixlore.dev>
+References: <564956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564679#discussion_r4116911827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564956#pullrequestreview-5332417909
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  wrapGAppsHook4,
-> +  desktop-file-utils,
-> +  gettext,
-> +  glib,
-> +  gtk4,
-> +  libadwaita,
-> +  gjs,
-> +  bluez,
+Approved.
 
-```suggestion
-```
+Reviewed-by: numinit <numinit@users.noreply.github.com>
