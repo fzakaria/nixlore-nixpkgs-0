@@ -1,31 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurral: 2.9.1 -> 2.10.0
-Date: Sun, 27 Sep 2026 17:28:11 +0000
-Message-ID: <566932.rc4116261981@nixpkgs.nixlore.dev>
-In-Reply-To: <566932.rc4108384123@nixpkgs.nixlore.dev>
-References: <566932@nixpkgs.nixlore.dev> <566932.rc4108384123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashcards: 0.1.3 -> 0.2.0
+Date: Sun, 27 Sep 2026 17:30:56 +0000
+Message-ID: <567054.c5858124699@nixpkgs.nixlore.dev>
+In-Reply-To: <567054@nixpkgs.nixlore.dev>
+References: <567054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566932#discussion_r4116261981
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567054#issuecomment-5858124699
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/aurral/package.json.patch b/pkgs/by-name/au/aurral/package.json.patch
-> @@ -7,7 +7,7 @@ index 5e1328e5..0f289597 100644
->     "private": true,
->     "type": "module",
->  -  "engines": {
-> --    "node": "22.23.x"
-> +-    "node": "26.8.x"
-
-Not sure what you tried but
-
-```json
-  "engines": {
-    "node": "26.x"
-  },
-```
-
-works for me. Please share the diff and log you see.
+For what it's worth, I had Claude Opus 5.5 (xhigh) help me make this work with Bash 3.x and above (this little fun project is broken in Bash 3 and 5). I hand-wrote the project for Bash over 5 years ago, but my pure Bash-fu wasn't enough to do this in a reasonable amount of time.
