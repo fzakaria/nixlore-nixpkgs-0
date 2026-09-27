@@ -1,34 +1,27 @@
-From: "Jade Wilk" <p.wilk@student.reading.ac.uk>
+From: "J0schu" <J0schu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlxtend: add jadewilk maintainer
-Date: Sun, 27 Sep 2026 18:09:02 +0000
-Message-ID: <567583.patch.d735a9d086fb@nixpkgs.nixlore.dev>
-In-Reply-To: <567583@nixpkgs.nixlore.dev>
-References: <567583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: 8.2.4133.52 -> 8.2.4133.76
+Date: Sun, 27 Sep 2026 18:10:04 +0000
+Message-ID: <567574.c5858428406@nixpkgs.nixlore.dev>
+In-Reply-To: <567574@nixpkgs.nixlore.dev>
+References: <567574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567583/commits/d735a9d086fb21fb36097c4258759f2f2d08662d
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567574#issuecomment-5858428406
+X-GitHub-Login: J0schu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mlxtend/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
-index 886238be38e4..5c07d3d086bd 100644
---- a/pkgs/development/python-modules/mlxtend/default.nix
-+++ b/pkgs/development/python-modules/mlxtend/default.nix
-@@ -65,7 +65,10 @@ buildPythonPackage rec {
-     description = "Library of Python tools and extensions for data science";
-     homepage = "https://github.com/rasbt/mlxtend";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ evax ];
-+    maintainers = with lib.maintainers; [
-+      evax
-+      jadewilk
-+    ];
-     platforms = lib.platforms.unix;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567574`
+Commit: `7316a726db147dcb643fbb464d4522d03a268fd0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vivaldi
