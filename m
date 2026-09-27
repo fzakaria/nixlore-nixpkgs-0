@@ -1,51 +1,33 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "Thomas" <thomas.erents@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Zabbix70: 7.0.30 -> 7.0.31
-Date: Sun, 27 Sep 2026 09:28:46 +0000
-Message-ID: <567398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Zabbix70: 7.0.30 -> 7.0.31
+Date: Sun, 27 Sep 2026 09:28:47 +0000
+Message-ID: <567398.patch.6e8a16a15008@nixpkgs.nixlore.dev>
+In-Reply-To: <567398@nixpkgs.nixlore.dev>
+References: <567398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567398/commits/6e8a16a15008a478e47913980cb3bf8239690df2
 X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.zabbix.com/rn/rn7.0.31
-
-Upgrade notes: https://www.zabbix.com/documentation/7.0/en/manual/installation/upgrade_notes_7031
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567398
-base-commit: c04bfcc0431bbf4e5cb4965e10f4c6e424237d84
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 7cc388aaaeb3..f3a5a3543cb6 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -4,8 +4,8 @@ generic: {
+     hash = "sha256-795fbxmJbwIAu1JF44ZgNWZyccex6EYm0mCV8kpvu0I=";
+   };
+   v70 = generic {
+-    version = "7.0.30";
+-    hash = "sha256-wMpAeRGa3uxBNeM1HRuEkVet4HbDUsAGco5zLxcHIyw=";
++    version = "7.0.31";
++    hash = "sha256-nfEGmqHP32e3Ex6T8vX+bQrQBeQWyZAgFv2Mto8zDow=";
+   };
+   v60 = generic {
+     version = "6.0.48";
