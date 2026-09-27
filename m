@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "evanscastonguay" <evanscastonguay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.citus: 13.0.3 -> 14.2.0
-Date: Sun, 27 Sep 2026 20:56:43 +0000
-Message-ID: <567619.merged.1790542603@nixpkgs.nixlore.dev>
-In-Reply-To: <567619@nixpkgs.nixlore.dev>
-References: <567619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omac: init at 1.4.7
+Date: Sun, 27 Sep 2026 20:57:10 +0000
+Message-ID: <567564.closed.1790542630@nixpkgs.nixlore.dev>
+In-Reply-To: <567564@nixpkgs.nixlore.dev>
+References: <567564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567619
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567564
+X-GitHub-Login: evanscastonguay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e21dfa356858f23f571ecabf1f787980b271aa.
+Closed without merging.
