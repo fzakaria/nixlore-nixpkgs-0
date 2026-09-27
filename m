@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.316.0 -> 0.316.1
-Date: Sun, 27 Sep 2026 19:52:04 +0000
-Message-ID: <567610.merged.1790538724@nixpkgs.nixlore.dev>
-In-Reply-To: <567610@nixpkgs.nixlore.dev>
-References: <567610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.09.15.05 -> 26.09.27.01
+Date: Sun, 27 Sep 2026 19:58:04 +0000
+Message-ID: <567614.merged.1790539084@nixpkgs.nixlore.dev>
+In-Reply-To: <567614@nixpkgs.nixlore.dev>
+References: <567614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567610
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6789b948e9acdc8939015a26df754ac472682bd0.
+Merged into master as c89322c9af308a079f0ff5167fc785f1a48cf6d8.
