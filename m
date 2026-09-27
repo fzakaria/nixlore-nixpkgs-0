@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] fromager: temporarily serialize tests
-Date: Sun, 27 Sep 2026 21:55:19 +0000
-Message-ID: <567668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fromager: temporarily serialize tests
+Date: Sun, 27 Sep 2026 21:55:20 +0000
+Message-ID: <567668.patch.3f512e6bffa0@nixpkgs.nixlore.dev>
+In-Reply-To: <567668@nixpkgs.nixlore.dev>
+References: <567668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567668/commits/3f512e6bffa090f39dfea12d03bb3b0ad8a5ca2f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #567607.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fadb9c2f2c506c83d73bcc56aa76e9da20737bdd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567668
-base-commit: 407ad597b493fec49c6fa259f003dbf80a5e4686
+ pkgs/by-name/fr/fromager/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/fr/fromager/package.nix b/pkgs/by-name/fr/fromager/package.nix
+index 0058f2ab34fb..fb34a8e89d5f 100644
+--- a/pkgs/by-name/fr/fromager/package.nix
++++ b/pkgs/by-name/fr/fromager/package.nix
+@@ -57,6 +57,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   # backoff retries: https://github.com/python-wheel-build/fromager/pull/1348
+   env.FROMAGER_HTTP_RETRIES = 0;
+ 
++  # Tests share repository directories and race during setup:
++  # https://github.com/python-wheel-build/fromager/pull/1349
++  dontUsePytestXdist = true;
++
+   pythonImportsCheck = [
+     "fromager"
+   ];
