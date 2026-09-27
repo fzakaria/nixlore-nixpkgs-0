@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] xwayland-satellite: 0.8.2 -> 0.8.3
-Date: Sun, 27 Sep 2026 08:02:37 +0000
-Message-ID: <567364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xwayland-satellite: add mithicspirit as maintainer
+Date: Sun, 27 Sep 2026 08:02:38 +0000
+Message-ID: <567364.patch.753b7b31cd87@nixpkgs.nixlore.dev>
+In-Reply-To: <567364@nixpkgs.nixlore.dev>
+References: <567364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567364/commits/753b7b31cd878e5c6900a8e8e28b4abd1e1e39d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566386.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9bafacb7b2ff8c77a120e1ab434eb16f12c63879)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567364
-base-commit: 6b84ff6efac941a142c8ccbe14e0c6e326c162e9
+ pkgs/by-name/xw/xwayland-satellite/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+index 55440713e509..54576ee4f431 100644
+--- a/pkgs/by-name/xw/xwayland-satellite/package.nix
++++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
+@@ -78,6 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       if-loop69420
+       sodiboo
+       getchoo
++      mithicspirit
+     ];
+     mainProgram = "xwayland-satellite";
+     platforms = lib.platforms.linux;
