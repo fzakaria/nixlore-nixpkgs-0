@@ -1,26 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Initial Categories implementation
-Date: Sun, 27 Sep 2026 07:33:49 +0000
-Message-ID: <559645.r5329345427@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 08:09:40 +0000
+Message-ID: <559645.c5854091067@nixpkgs.nixlore.dev>
 In-Reply-To: <559645@nixpkgs.nixlore.dev>
 References: <559645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559645#pullrequestreview-5329345427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559645#issuecomment-5854091067
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+There is an actual RFC about all that. 
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+>Should this new meta item be mandatory for every new package?
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Not yet, this is a discussion to have when categories are used widely enough and stably enough to see if choosing one is easy.
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+>Should we backfill existing packages?
+
+Eventually, by people who are interested in categorisation.
+
+>How do we handle contradictions?
+>What happens if a maintainer has an opinion about one of the above, but a reviewer disagrees?
+>Arguments about package B belonging in categories X, Y, Z, but then another use saying they belong in F, x, Z, but not Y.
+
+According to the RFC, the categorisation team is considered maintainers of categorisation, and does arbitration in case of disagreements. The people trying to do an implementation are also in the process of creating a team.
+
+>Do we create a new category for every special package?
+
+No, and categorisation team resolves doubts.
+
+> I just don't view any of these as productive use of contributor or maintainer time.
+
+RFC mandates that people interested to fill in this information shall be able to add a mechanism for filling in this information.
