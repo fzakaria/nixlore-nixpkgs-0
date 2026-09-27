@@ -1,32 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] glibc: switch to gettext-tools
-Date: Sun, 27 Sep 2026 13:11:19 +0000
-Message-ID: <567488.patch.06d474e63c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] undo mass rebuild so I can try to build gettext-tools
+Date: Sun, 27 Sep 2026 13:11:20 +0000
+Message-ID: <567488.patch.68d5aa5b95e8@nixpkgs.nixlore.dev>
 In-Reply-To: <567488@nixpkgs.nixlore.dev>
 References: <567488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567488/commits/06d474e63c6a963b7a06fc8461230cbc1061f0ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567488/commits/68d5aa5b95e8eb09b230bf400fcf1e0707118d0d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noted in b7e62e3e73256c62db9d0d2f3250bea01b69fd71, we need `msgfmt` to produce the `.mo` files.
 ---
  pkgs/development/libraries/glibc/common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 4db1dac187ed..c8db93132e5a 100644
+index c8db93132e5a..4db1dac187ed 100644
 --- a/pkgs/development/libraries/glibc/common.nix
 +++ b/pkgs/development/libraries/glibc/common.nix
 @@ -33,7 +33,7 @@
    libpng ? null,
    libidn2,
    bison,
--  gettext,
-+  gettext-tools,
+-  gettext-tools,
++  gettext,
    python3Minimal,
  }:
  
@@ -34,8 +33,8 @@ index 4db1dac187ed..c8db93132e5a 100644
      depsBuildBuild = [ buildPackages.stdenv.cc ];
      nativeBuildInputs = [
        bison
--      gettext
-+      gettext-tools
+-      gettext-tools
++      gettext
        python3Minimal
      ]
      ++ extraNativeBuildInputs;
