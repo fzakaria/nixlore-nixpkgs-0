@@ -1,51 +1,93 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/buildgrid: init module
-Date: Sun, 27 Sep 2026 12:31:09 +0000
-Message-ID: <567472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.buildgrid-metering-client: init at 0.0.4
+Date: Sun, 27 Sep 2026 12:31:10 +0000
+Message-ID: <567472.patch.292ed7a40331@nixpkgs.nixlore.dev>
+In-Reply-To: <567472@nixpkgs.nixlore.dev>
+References: <567472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567472/commits/292ed7a4033175b41123d057544df05cbe38628f
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `services.buildgrid`, a NixOS module for [BuildGrid](https://gitlab.com/BuildGrid/buildgrid), a Remote Execution API (REAPI/RWAPI) server implementation. The module exposes the same knobs as upstream's Docker Compose setup (listen address/TLS, local-vs-external PostgreSQL, on-disk CAS path, and which REAPI/RWAPI services each instance exposes) plus a `settings` escape hatch for BuildGrid-specific configuration.
-
-Depends on the `buildgrid` package added in #528618.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567472
-base-commit: 1bbd282a79f6f67076b939b2f92b97919541db17
+ .../buildgrid-metering-client/default.nix     | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/buildgrid-metering-client/default.nix
+
+diff --git a/pkgs/development/python-modules/buildgrid-metering-client/default.nix b/pkgs/development/python-modules/buildgrid-metering-client/default.nix
+new file mode 100644
+index 000000000000..922f8641af9a
+--- /dev/null
++++ b/pkgs/development/python-modules/buildgrid-metering-client/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++
++  pydantic,
++  aiohttp,
++  async-lru,
++  tenacity,
++  cachetools,
++  requests,
++
++  httpx,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "buildgrid-metering-client";
++  version = "0.0.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-mA1nBIYZ8i/zaJzEe3ZVRcdxgy84HvmIczA0Tpsl06c=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    pydantic
++    aiohttp
++    async-lru
++    tenacity
++    cachetools
++    requests
++  ];
++
++  nativeCheckInputs = [
++    httpx
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "buildgrid_metering" ];
++
++  meta = {
++    description = "Client library of the BuildGrid metering service";
++    homepage = "https://gitlab.com/BuildGrid/buildgrid-metering-client";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ shymega ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0d0c7066b3ea..c51c8b816778 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2762,6 +2762,8 @@ self: super: with self; {
+ 
+   buildcatrust = callPackage ../development/python-modules/buildcatrust { };
+ 
++  buildgrid-metering-client = callPackage ../development/python-modules/buildgrid-metering-client { };
++
+   buildstream-plugins = callPackage ../development/python-modules/buildstream-plugins { };
+ 
+   bumble = callPackage ../development/python-modules/bumble { };
