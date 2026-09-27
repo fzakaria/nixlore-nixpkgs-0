@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "catuhana" <catuhana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sacad_2.8.3_=E2=86=92_3.0.1?=
-Date: Sun, 27 Sep 2026 03:34:59 +0000
-Message-ID: <530385.closed.1790480099@nixpkgs.nixlore.dev>
-In-Reply-To: <530385@nixpkgs.nixlore.dev>
-References: <530385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] impactor: init at 2.5.0
+Date: Sun, 27 Sep 2026 20:27:00 +0000
+Message-ID: <530056.c5859541772@nixpkgs.nixlore.dev>
+In-Reply-To: <530056@nixpkgs.nixlore.dev>
+References: <530056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530385
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530056#issuecomment-5859541772
+X-GitHub-Login: catuhana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing this as iLoader is now upstreamed which I switched to. I also don't use NixOS as much currently, so can't promise maintenance.
