@@ -1,33 +1,17 @@
-From: "scraptux" <git@thomasjasny.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.sas.sas-lsp: 1.20.0 -> 1.21.0
-Date: Sun, 27 Sep 2026 16:48:25 +0000
-Message-ID: <567559.patch.5b93833a9ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <567559@nixpkgs.nixlore.dev>
-References: <567559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: deprecate start(allow_reboot) for start_and_allow_reboot()
+Date: Sun, 27 Sep 2026 16:52:14 +0000
+Message-ID: <567558.r5331219891@nixpkgs.nixlore.dev>
+In-Reply-To: <567558@nixpkgs.nixlore.dev>
+References: <567558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567559/commits/5b93833a9ca78210ace9cef656dcf1103ad39d50
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567558#pullrequestreview-5331219891
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2b79f92e6253..ece8a8869fb8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4193,8 +4193,8 @@ let
-         mktplcRef = {
-           name = "sas-lsp";
-           publisher = "SAS";
--          version = "1.20.0";
--          hash = "sha256-s2CAzAXMXdmCyOoMmyHjz5GRPHi5riDf/Og3SVrW7QI=";
-+          version = "1.21.0";
-+          hash = "sha256-bQQ+bRMsm1F8kiNqudWOp8Tmtmp6aMBtznaPOfCjV6g=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/SAS.sas-lsp/changelog";
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
