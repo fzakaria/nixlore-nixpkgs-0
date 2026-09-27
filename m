@@ -1,47 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfid: add eljamm as maintainer
-Date: Sun, 27 Sep 2026 11:34:46 +0000
-Message-ID: <567444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfid: add eljamm as maintainer
+Date: Sun, 27 Sep 2026 11:34:47 +0000
+Message-ID: <567444.patch.393f08e2324e@nixpkgs.nixlore.dev>
+In-Reply-To: <567444@nixpkgs.nixlore.dev>
+References: <567444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567444/commits/393f08e2324ec18969736119d5f410f010f15a14
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567444
-base-commit: db258a9afd574f17d40217f39c59f8f50bb3bb6a
+ pkgs/by-name/pd/pdfid/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pd/pdfid/package.nix b/pkgs/by-name/pd/pdfid/package.nix
+index 67d233a12a47..8486a9814095 100644
+--- a/pkgs/by-name/pd/pdfid/package.nix
++++ b/pkgs/by-name/pd/pdfid/package.nix
+@@ -38,7 +38,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     homepage = "https://blog.didierstevens.com/programs/pdf-tools/";
+     license = lib.licenses.free;
+     mainProgram = "pdfid";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ eljamm ];
+     platforms = lib.platforms.unix;
+   };
+ })
