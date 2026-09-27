@@ -1,37 +1,33 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc/readme: Clarify and format `:doc` REPL command
-Date: Sun, 27 Sep 2026 08:17:07 +0000
-Message-ID: <567371.patch.b99a7f357d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc/readme: Join overlapping sentences
+Date: Sun, 27 Sep 2026 08:17:08 +0000
+Message-ID: <567371.patch.d06348039d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <567371@nixpkgs.nixlore.dev>
 References: <567371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567371/commits/b99a7f357d30e110a8f5033fb550e5c8b47e00ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567371/commits/d06348039d2f459c697294a866ebb0f8860ae547
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
 ---
- doc/README.md | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ doc/README.md | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/doc/README.md b/doc/README.md
-index 8a4baeb7eb10..45d5283bc515 100644
+index 45d5283bc515..23d68b929a16 100644
 --- a/doc/README.md
 +++ b/doc/README.md
-@@ -21,7 +21,12 @@ This includes getting started guides and onboarding guides for *using* Nixpkgs a
- Write **guides** task-first: lead with a working example, then explain in prose.
- Write **reference** as the specification of functions and attributes.
+@@ -49,9 +49,7 @@ If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.
  
--We are actively working to generate reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code, which also lets you view it locally with `:doc` in `nix repl`.
-+We are actively working to generate reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code, which also lets you view it locally with the `:doc` command in `nix repl`, e.g.:
-+
-+```
-+nix-repl> :l <nixpkgs>
-+nix-repl> :doc lib.mapAttrsToList
-+```
+ ### Development environment
  
- See [Document structure](#document-structure) for a structural template.
+-To reduce repetition, consider using tools from the provided development environment:
+-
+-Load it from the Nixpkgs documentation directory with
++To reduce repetition, consider using tools from the documentation development environment:
  
+ ```ShellSession
+ $ cd /path/to/nixpkgs/doc
