@@ -1,19 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folo: 1.13.0 -> 1.14.0
-Date: Sun, 27 Sep 2026 08:42:50 +0000
-Message-ID: <567158.r5329550090@nixpkgs.nixlore.dev>
-In-Reply-To: <567158@nixpkgs.nixlore.dev>
-References: <567158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: use channels.nixos.org instead of GitHub tarballs
+Date: Sun, 27 Sep 2026 08:43:00 +0000
+Message-ID: <567374.merged.1790498580@nixpkgs.nixlore.dev>
+In-Reply-To: <567374@nixpkgs.nixlore.dev>
+References: <567374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567158#pullrequestreview-5329550090
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567374
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+Merged into master as 21106257bbc1b81936821a06d589048e5463376a.
