@@ -1,19 +1,25 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Sun, 27 Sep 2026 12:49:31 +0000
-Message-ID: <541813.c5855971013@nixpkgs.nixlore.dev>
-In-Reply-To: <541813@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender-oneapi: init
+Date: Sun, 27 Sep 2026 13:55:38 +0000
+Message-ID: <541907.rc4115600163@nixpkgs.nixlore.dev>
+In-Reply-To: <541907.patch.5a4b81602a89@nixpkgs.nixlore.dev>
+References: <541907@nixpkgs.nixlore.dev> <541907.patch.5a4b81602a89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5855971013
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#discussion_r4115600163
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yeah didn’t have an idea on how to make that more obvious glad you found the documentation at least! Sorry for the surprise breakage.
-> 
-> Change the plugin list to a function which then provides the correct pkgsCross. See maybe postgres plugins.
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -158,6 +167,10 @@ stdenv'.mkDerivation (finalAttrs: {
+>    + (lib.optionalString rocmSupport ''
+>      substituteInPlace extern/hipew/src/hipew.c --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"'
+>      substituteInPlace extern/hipew/src/hipew.c --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
 
-I’ll see if I can find some time in the next few days. Home life just changed significantly.
+```suggestion
+    substituteInPlace extern/hipew/src/hipew.c \
+      --replace-fail '"/opt/rocm/hip/lib/libamdhip64.so.${lib.versions.major rocmPackages.clr.version}"' '"${rocmPackages.clr}/lib/libamdhip64.so"' \
+      --replace-fail '"opt/rocm/hip/bin"' '"${rocmPackages.clr}/bin"'
+```
