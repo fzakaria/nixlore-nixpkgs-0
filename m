@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folia-major: 0.7.7 -> 0.7.9
-Date: Sun, 27 Sep 2026 18:20:03 +0000
-Message-ID: <567585.patch.9f523f77d9b5@nixpkgs.nixlore.dev>
-In-Reply-To: <567585@nixpkgs.nixlore.dev>
-References: <567585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] noctalia: 5.1.0 -> 5.2.0; noctalia-greeter: 1.5.0 -> 1.6.0
+Date: Sun, 27 Sep 2026 18:21:41 +0000
+Message-ID: <567586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567585/commits/9f523f77d9b5589bb03c50a616b690cca973079c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567586
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folia-major/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://noctalia.dev/changelogs#v5.2.0, no greeter changelog
 
-diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
-index d303d8f1f637..ea015e3d7b97 100644
---- a/pkgs/by-name/fo/folia-major/package.nix
-+++ b/pkgs/by-name/fo/folia-major/package.nix
-@@ -23,7 +23,7 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "folia-major";
--  version = "0.7.7";
-+  version = "0.7.9";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -32,10 +32,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "chthollyphile";
-     repo = "folia-major";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ay1MUKhJLeVheoeJ8lXirsEbM/0Uz4OTwdYYk723twA=";
-+    hash = "sha256-CVHEuUPonOMlSyP6fdiqFyPOpET1RPbuLkf7SKWaytU=";
-   };
- 
--  npmDepsHash = "sha256-CG0t8PTmXsl5H8LERspigr6QzxyUPqrYwlYqMCMCN40=";
-+  npmDepsHash = "sha256-cofR+a7hOZdWLtK1DimnKfNQ6qh7P6pH1RrVQAauOTw=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Also adds freedesktop's sound theme as a runtime dep, since it's needed at runtime but not at packaging time.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567586
+base-commit: 3965f24effe32a3ae2e498ec74b5c04c7704a14d
