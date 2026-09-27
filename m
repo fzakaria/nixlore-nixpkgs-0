@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ds4: init at 0-unstable-2026-09-16
-Date: Sun, 27 Sep 2026 14:05:37 +0000
-Message-ID: <565378.rc4115629861@nixpkgs.nixlore.dev>
-In-Reply-To: <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
-References: <565378@nixpkgs.nixlore.dev> <565378.patch.7aa8afa757ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {samply, jotdown, typical, skate, python-launcher}: adopt
+Date: Sun, 27 Sep 2026 14:06:07 +0000
+Message-ID: <565527.c5856558721@nixpkgs.nixlore.dev>
+In-Reply-To: <565527@nixpkgs.nixlore.dev>
+References: <565527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565378#discussion_r4115629861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527#issuecomment-5856558721
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ds4.nix b/nixos/modules/services/misc/ds4.nix
-> @@ -0,0 +1,320 @@
-> [...]
-> +    lib.concatStringsSep " " (
-> +      lib.filter (x: x != "") [
-> +        "-m ${lib.escapeShellArg model}"
-> +
-> +        "--host ${host}"
-> +        "--port ${toString port}"
-> +
-> +        (lib.optionalString (ctx != null) "--ctx ${toString ctx}")
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-When we just use lib.optional here
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7647
