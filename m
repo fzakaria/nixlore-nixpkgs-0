@@ -1,21 +1,29 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Sun, 27 Sep 2026 22:53:59 +0000
-Message-ID: <565635.r5332513018@nixpkgs.nixlore.dev>
-In-Reply-To: <565635@nixpkgs.nixlore.dev>
-References: <565635@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 23:13:46 +0000
+Message-ID: <565635.rc4117409181@nixpkgs.nixlore.dev>
+In-Reply-To: <565635.rc4117349567@nixpkgs.nixlore.dev>
+References: <565635@nixpkgs.nixlore.dev> <565635.rc4117349567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#pullrequestreview-5332513018
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#discussion_r4117409181
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i took some time to sit down and play with the binaries this produces, and what i've concluded is:
+> diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+> @@ -92,10 +86,9 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    // lib.optionalAttrs isCross {
+> -    # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+> -    # to be different from CC/CXX
+> -    CC_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}cc";
+> -    CXX_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}c++";
+> +    # {CC,CXX}_FOR_TARGET is the compiler for the OS/arch we're building for
+> +    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+> +    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
 
-as best as i can tell, this does not bring the go derivation to a completely correct state, but it seems to me to be a marked *improvement*, and as far as i can tell, it does not necessarily *regress* any use cases. i think it will take further work (that you've started!) to get it completely correct, but this is a solid first step to uncursing the *definitely* incorrect current state.
+I'll look into this, thanks for the thorough investigation. This makes me wonder if the intent of those variables is just for embedding the path at build-time, and they're not actually used during the build process? If so, I speculate that we may be able to just omit them and let it use the defaults within the build environment.
 
-the use case i think this brings closer to correctness: cross-compiling binaries using go for another platform. as best i can tell, these binaries (e.g. `pkgsCross.aarch64-multiplatform.caddy`) work completely fine on the platforms they're meant to run on. i *have* noticed that if one builds `pkgsCross.aarch64-multiplatform.goverview` before and after this pr, there are some differences in the output (viewed with `diffoscope`). i'm honesty not certain why this is, but the binaries appear to work fine nonetheless.
-
-this review is sort of "thinking out loud", but i hope it helps convey where my understanding of this is at. consider this a sort of +½. i don't feel confident enough in all of the mechanisms/toolchains here to give this a strong approval, but from what i do know, this seems fine.
+I am fine with merging in the interim if any interested committer comes along; I'll improve it in a follow-up.
