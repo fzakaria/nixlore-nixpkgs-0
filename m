@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxfetch: fix version; enable strictDeps, structuredAttrs
-Date: Sun, 27 Sep 2026 09:40:07 +0000
-Message-ID: <567258.r5329773144@nixpkgs.nixlore.dev>
-In-Reply-To: <567258@nixpkgs.nixlore.dev>
-References: <567258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapfast: init at 0.17.0
+Date: Sun, 27 Sep 2026 09:40:36 +0000
+Message-ID: <567391.c5854729438@nixpkgs.nixlore.dev>
+In-Reply-To: <567391@nixpkgs.nixlore.dev>
+References: <567391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567258#pullrequestreview-5329773144
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567391#issuecomment-5854729438
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+No worries. :)
