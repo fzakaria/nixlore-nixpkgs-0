@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 13.3.2 -> 13.3.5
-Date: Mon, 28 Sep 2026 05:32:13 +0000
-Message-ID: <567744.patch.b9ec68235ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <567744@nixpkgs.nixlore.dev>
-References: <567744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sleuthkit: 4.14.0 -> 4.15.0, autopsy: 4.22.1 -> 4.23.1
+Date: Mon, 28 Sep 2026 05:34:27 +0000
+Message-ID: <567571.c5864100902@nixpkgs.nixlore.dev>
+In-Reply-To: <567571@nixpkgs.nixlore.dev>
+References: <567571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567744/commits/b9ec68235ebc7c9c5eca0c0b519871daf285501d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567571#issuecomment-5864100902
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 863597cc9341..5e9177d0367d 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "13.3.2";
-+  version = "13.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-pqLjCE7tW7NOAzgFe5grPlRfXTrEXqx1OcFOBCJuO7M=";
-+    hash = "sha256-3tbre+82kk8ngpN4JfMEe36YQQZDtY6PgFBUECmUa8o=";
-   };
- 
--  vendorHash = "sha256-jxV72scmud977MHDItY7wSmZ5j9fUEafty4foSiGH4Y=";
-+  vendorHash = "sha256-Pv5O63wsTaQX5owW0XpyQbcSajaGmesorIatfrgZKJk=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567571`
+Commit: [`e48203435d726b97a7d834765eef008075ecc2bc`](https://github.com/NixOS/nixpkgs/commit/e48203435d726b97a7d834765eef008075ecc2bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e48203435d726b97a7d834765eef008075ecc2bc..pull/567571/head))
+Merge: [`af9d38fa3e61bc86f70f022a9e3a6586ddeb6793`](https://github.com/NixOS/nixpkgs/commit/af9d38fa3e61bc86f70f022a9e3a6586ddeb6793)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/36382005386/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- binwalk
+- sleuthkit
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- autopsy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- sleuthkit
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- sleuthkit
