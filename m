@@ -1,12 +1,12 @@
 From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuvio: init at 0.1.25-alpha
-Date: Mon, 28 Sep 2026 00:26:38 +0000
-Message-ID: <563138.rc4117614340@nixpkgs.nixlore.dev>
-In-Reply-To: <563138.rc4115706694@nixpkgs.nixlore.dev>
-References: <563138@nixpkgs.nixlore.dev> <563138.rc4115706694@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 00:37:05 +0000
+Message-ID: <563138.rc4117645433@nixpkgs.nixlore.dev>
+In-Reply-To: <563138.rc4115710186@nixpkgs.nixlore.dev>
+References: <563138@nixpkgs.nixlore.dev> <563138.rc4115710186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#discussion_r4117614340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#discussion_r4117645433
 X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/nu/nuvio/package.nix b/pkgs/by-name/nu/nuvio/package.nix
 > @@ -0,0 +1,189 @@
 > [...]
-> +    libxcomposite.dev
-> +    libxext.dev
-> +    file
-> +  ]
-> +  ++ runtimeLibs
-> +  ++ gstPlugins;
 > +
-> +  # Upstream tests need a display server / Android emulator; nothing runnable headless.
+> +    cp --recursive composeApp/build/compose/binaries/main-release/app/Nuvio $out
+> +
+> +    mkdir -p $out/share/icons/hicolor/512x512/apps
+> +    ln -s $out/bin/Nuvio $out/bin/nuvio
+> +    install -D --mode=0644 $out/lib/Nuvio.png $out/share/icons/hicolor/512x512/apps/nuvio.png
+> +    # The wrapper renames the launcher to .Nuvio-wrapped, and the jpackage
+> +    # launcher derives its .cfg name from its own file name — link it back.
 
-We can make it work, but it needs a fair bit of extra setup (Xvfb, a writable Skiko data dir, libs on the loader path, plus the test-only deps pinned in deps.json).
-The flag also defaults to false, and most similar packages leave it off — the closest Compose-desktop ones do.
-If you feel strongly about it, happy to add it. But it's a very active alpha, so every bump would mean re-resolving test deps and fixing whatever broke mid-release — I'd rather keep it off for now so I can maintain the package actively without having to worry about test fixes.
+Tried it — jpackage derives the cfg name from the launcher's own filename, not argv[0]. With .Nuvio-wrapped.cfg removed it fails with `Error opening ".../lib/app/.Nuvio-wrapped.cfg"` regardless of what argv[0] is, so --inherit-argv0 doesn't help here.
+The alternatives are keeping the one-line symlink (what I did) or not wrapping the launcher at all (dontWrapGApps + a manual makeWrapper), which means hand-rolling the GTK/WebKit env that the hook provides. So probably just better to keep this as is ?
