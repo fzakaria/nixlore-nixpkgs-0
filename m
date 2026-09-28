@@ -1,15 +1,27 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lorry: init at 3.1.1
-Date: Fri, 25 Sep 2026 17:13:12 +0000
-Message-ID: <528585.c5836430628@nixpkgs.nixlore.dev>
-In-Reply-To: <528585@nixpkgs.nixlore.dev>
-References: <528585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildgrid: init at 0.8.11
+Date: Mon, 28 Sep 2026 12:54:25 +0000
+Message-ID: <528618.rc4122365651@nixpkgs.nixlore.dev>
+In-Reply-To: <528618.patch.e6f5f8031650@nixpkgs.nixlore.dev>
+References: <528618@nixpkgs.nixlore.dev> <528618.patch.e6f5f8031650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528585#issuecomment-5836430628
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528618#discussion_r4122365651
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was flagged with `7.unmaintained`, but the package already declares `maintainers = with lib.maintainers; [ shymega ];` in its `meta` block, so the label no longer reflects the current state of the code (it looks like it was applied before that commit and never re-evaluated). Removed the stale label rather than pushing a no-op change.
+> diff --git a/pkgs/by-name/bu/buildgrid/package.nix b/pkgs/by-name/bu/buildgrid/package.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +      ];
+> +
+> +      # Optional import, but fixes some re known bugs & allows advanced regex features
+> +      dependencies = with python3Packages; [
+> +        regex
+> +      ];
+> +    }
+> +  );
+
+They should be added to `python3Packages` instead.
