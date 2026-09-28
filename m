@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 28 Sep 2026 18:08:10 +0000
-Message-ID: <567960.c5875765939@nixpkgs.nixlore.dev>
-In-Reply-To: <567960@nixpkgs.nixlore.dev>
-References: <567960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: modernize
+Date: Mon, 28 Sep 2026 18:08:19 +0000
+Message-ID: <567948.merged.1790618899@nixpkgs.nixlore.dev>
+In-Reply-To: <567948@nixpkgs.nixlore.dev>
+References: <567948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5875765939
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567948
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers in Nextcloud as far as I'm aware.
+Merged into master as 52c158712665942580a37e523943bf723d9a5287.
