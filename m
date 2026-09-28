@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Trusted Domain Project OpenDKIM DKIM Signature Header Selection dkim-canon.c dkim_canon_selecthdrs out-of-bounds write
-Date: Mon, 28 Sep 2026 10:42:44 +0000
-Message-ID: <567823@nixpkgs.nixlore.dev>
+Subject: Trusted Domain Project OpenDKIM Decoder util.c dkim_qp_decode off-by-one
+Date: Mon, 28 Sep 2026 10:42:46 +0000
+Message-ID: <567824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567824
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2788)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2789)
 
-## [CVE-2026-100888](https://nvd.nist.gov/vuln/detail/CVE-2026-100888)
+## [CVE-2026-100889](https://nvd.nist.gov/vuln/detail/CVE-2026-100889)
 
 **5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
@@ -49,16 +49,16 @@ Content-Transfer-Encoding: 8bit
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
 
-**Trusted Domain Project OpenDKIM DKIM Signature Header Selection dkim-canon.c dkim_canon_selecthdrs out-of-bounds write**
-A weakness has been identified in Trusted Domain Project OpenDKIM up to 2.11.0. This affects the function dkim_canon_selecthdrs of the file libopendkim/dkim-canon.c of the component DKIM Signature Header Selection. Executing a manipulation of the argument h can lead to out-of-bounds write. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.
+**Trusted Domain Project OpenDKIM Decoder util.c dkim_qp_decode off-by-one**
+A vulnerability was detected in Trusted Domain Project OpenDKIM up to 2.11.0. Affected is the function dkim_qp_decode of the file util.c of the component Decoder. The manipulation results in off-by-one. The attack may be performed from remote. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ### References
 
-- [VDB-410837 | Trusted Domain Project OpenDKIM DKIM Signature Header Selection dkim-canon.c dkim_canon_selecthdrs out-of-bounds write](https://vuldb.com/vuln/410837) (`technical-description`, `vdb-entry`)
-- [VDB-410837 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/410837/cti) (`signature`, `permissions-required`)
-- [CVE-2026-100888 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-100888) (`third-party-advisory`)
-- [Submit #917015 | The Trusted Domain Project OpenDKIM 2.11.0 Out-of-bounds Write](https://vuldb.com/submit/917015) (`third-party-advisory`)
-- https://weitongli.com/share/opendkim-h-tag-oob-write.html (`exploit`)
+- [VDB-410839 | Trusted Domain Project OpenDKIM Decoder util.c dkim_qp_decode off-by-one](https://vuldb.com/vuln/410839) (`technical-description`, `vdb-entry`)
+- [VDB-410839 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/410839/cti) (`signature`, `permissions-required`)
+- [CVE-2026-100889 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-100889) (`third-party-advisory`)
+- [Submit #917063 | The Trusted Domain Project OpenDKIM 2.11.0 Out-of-Bounds Read](https://vuldb.com/submit/917063) (`third-party-advisory`)
+- https://weitongli.com/share/opendkim-qp-off-by-one.html (`exploit`)
 
 ### Affected packages
 
@@ -71,4 +71,4 @@ Affected package maintainers: cc @maevii
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/567823
+GitHub: https://github.com/NixOS/nixpkgs/issues/567824
