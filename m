@@ -1,28 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-call: 0.26.0 -> 0.26.1
-Date: Mon, 28 Sep 2026 12:03:11 +0000
-Message-ID: <567845.c5869447246@nixpkgs.nixlore.dev>
-In-Reply-To: <567845@nixpkgs.nixlore.dev>
-References: <567845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enroll: init at 1.2.8
+Date: Mon, 28 Sep 2026 12:03:50 +0000
+Message-ID: <567818.merged.1790597030@nixpkgs.nixlore.dev>
+In-Reply-To: <567818@nixpkgs.nixlore.dev>
+References: <567818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567845#issuecomment-5869447246
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567818
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567845 --additional-package element-call.tests`
-Commit: `f7bf61fa5da708025c59986af28ea07eb4cfc296`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-call
-- element-call.tests.build
+Merged into master as ce6b7baa2401f5adea21c27526bd195518e0717c.
