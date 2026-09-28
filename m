@@ -1,27 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
-Date: Mon, 28 Sep 2026 13:02:09 +0000
-Message-ID: <505237.rc4122438541@nixpkgs.nixlore.dev>
-In-Reply-To: <505237.rc4119323503@nixpkgs.nixlore.dev>
-References: <505237@nixpkgs.nixlore.dev> <505237.rc4119323503@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 13:03:33 +0000
+Message-ID: <505237.rc4122451262@nixpkgs.nixlore.dev>
+In-Reply-To: <505237.patch.1d7cc45e9db4@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev> <505237.patch.1d7cc45e9db4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4122438541
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4122451262
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-fuel-tools/package.nix b/pkgs/by-name/gz/gz-fuel-tools/package.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/pkgs/by-name/gz/gz-transport/package.nix b/pkgs/by-name/gz/gz-transport/package.nix
+> @@ -0,0 +1,149 @@
 > [...]
-> +    };
-> +
-> +    meta = {
-> +      description = "Client library and command line tools for interacting with Gazebo Fuel servers";
-> +      homepage = "https://github.com/gazebosim/gz-fuel-tools";
-> +      changelog = "https://github.com/gazebosim/gz-fuel-tools/blob/${finalAttrs.src.tag}/Changelog.md";
-> +      license = lib.licenses.asl20;
-> +      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +    propagatedBuildInputs = [
+> +      gz-msgs
+> +      gz-utils
+> +      protobuf
+> +      zeromq
+> +      cppzmq
+> +      sqlite
+> +    ]
 
-Generally speaking, if there's nothing that it depends on that's specific to linux/darwin, it'll compile and probably work on any platform. I'd recommend assuming that it works until proven otherwise rather than the alternative in this case.
+Try adding them to either the `nativeBuildInputs` or the `buildInputs`. Dependency propagation means that the dependencies are dependent on each other throughout the build process.
