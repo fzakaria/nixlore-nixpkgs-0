@@ -1,40 +1,52 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.django-valkey: pin pytest-django
-Date: Mon, 28 Sep 2026 12:53:58 +0000
-Message-ID: <567863.patch.ead03a0e5147@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.django-vtasks: 3.1.0 -> 3.2.0
+Date: Mon, 28 Sep 2026 12:53:59 +0000
+Message-ID: <567863.patch.61ca019b988d@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/ead03a0e5147fc5a30c968ab435c6aeb54ae9a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/61ca019b988dfbd2fe84f2f5f2abf073961a4da8
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-valkey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://gitlab.com/glitchtip/django-vtasks/-/compare/v3.1.0...3.2.0
 
-diff --git a/pkgs/development/python-modules/django-valkey/default.nix b/pkgs/development/python-modules/django-valkey/default.nix
-index debe76ca11a5..b4b3c7fea2ca 100644
---- a/pkgs/development/python-modules/django-valkey/default.nix
-+++ b/pkgs/development/python-modules/django-valkey/default.nix
-@@ -17,7 +17,7 @@
+Changelog: https://gitlab.com/glitchtip/django-vtasks/-/releases/v3.2.0
+---
+ pkgs/development/python-modules/django-vtasks/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-vtasks/default.nix b/pkgs/development/python-modules/django-vtasks/default.nix
+index 8fd95cd6ffd8..56c1edffa678 100644
+--- a/pkgs/development/python-modules/django-vtasks/default.nix
++++ b/pkgs/development/python-modules/django-vtasks/default.nix
+@@ -23,14 +23,14 @@
  
-   # testing
-   anyio,
--  pytest-django,
-+  pytest-django_4_12,
-   pytest-mock,
-   pytestCheckHook,
-   redisTestHook,
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "django-vtasks";
+-  version = "3.1.0";
++  version = "3.2.0";
+   pyproject = true;
  
-   nativeCheckInputs = [
-     anyio
--    pytest-django
-+    pytest-django_4_12
-     pytest-mock
+   src = fetchFromGitLab {
+     owner = "glitchtip";
+     repo = "django-vtasks";
+     tag = "v${version}";
+-    hash = "sha256-Ny6dgW8XOpBsGi4wdxVGGFYH9ZQxtKKdRa0LHxlJMrU=";
++    hash = "sha256-nxQxInYp2GW3U3iY8sfUyLO2sK/hStKeMzyHhas8Euc=";
+   };
+ 
+   postPatch = ''
+@@ -74,7 +74,8 @@ buildPythonPackage rec {
+     pytest-django
      pytestCheckHook
      redisTestHook # contains valkey
+-  ];
++  ]
++  ++ psycopg.optional-dependencies.pool;
+ 
+   meta = {
+     description = "Very fast valkey/postgres django tasks backend";
