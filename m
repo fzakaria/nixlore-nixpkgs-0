@@ -1,35 +1,35 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] emacs: do not add /run/current-system/sw/bin to tramp-remote-path
-Date: Mon, 28 Sep 2026 02:03:09 +0000
-Message-ID: <567720.patch.3e486d119150@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] emacs: re-compute package-directory-list after extending load-path
+Date: Mon, 28 Sep 2026 02:03:10 +0000
+Message-ID: <567720.patch.049760681863@nixpkgs.nixlore.dev>
 In-Reply-To: <567720@nixpkgs.nixlore.dev>
 References: <567720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/3e486d119150f3e00d6c8a2bfb0c989a0d02882a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/049760681863a682da39236334e01b55d861a795
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default value of tramp-remote-path contains
-tramp-default-remote-path which contains /run/current-system/sw/bin.
+Otherwise, package-installed-p does not work for Emacs lisp packages
+in Nix profiles.  This is tested in the upcoming NixOS test.
 ---
- pkgs/applications/editors/emacs/site-start.el | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/editors/emacs/site-start.el | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/site-start.el b/pkgs/applications/editors/emacs/site-start.el
-index 4fcaf182cca5..ab193513d5d4 100644
+index ab193513d5d4..dea915528e6b 100644
 --- a/pkgs/applications/editors/emacs/site-start.el
 +++ b/pkgs/applications/editors/emacs/site-start.el
-@@ -54,9 +54,7 @@ least specific (the system profile)"
-   ;; TODO: We should also add the other `NIX_PROFILES' to this path.
-   ;; However, these are user-specific, so we would need to discover
-   ;; them dynamically after connecting via `tramp'
--  '(progn
--     (add-to-list 'tramp-remote-path "/run/current-system/sw/bin")
--     (add-to-list 'tramp-remote-path "/run/wrappers/bin")))
-+  '(add-to-list 'tramp-remote-path "/run/wrappers/bin"))
+@@ -16,6 +16,10 @@ least specific (the system profile)"
+     (when (file-exists-p default-directory)
+       (setq load-path (cons default-directory load-path))
+       (normal-top-level-add-subdirs-to-load-path))))
++;; The default/standard value of `package-directory-list' depends on `load-path'.
++;; So we re-compute `package-directory-list' after modifying `load-path'.
++;; See Emacs bug https://debbugs.gnu.org/cgi/bugreport.cgi?bug=81982.
++(custom-reevaluate-setting 'package-directory-list)
  
- ;;; C source directory
- ;;;
+ ;;; Set up native-comp load path.
+ (when (featurep 'native-compile)
