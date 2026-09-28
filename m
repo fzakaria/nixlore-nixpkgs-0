@@ -1,52 +1,62 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wootility: add update script
-Date: Mon, 28 Sep 2026 17:07:31 +0000
-Message-ID: <567947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wootility: add update script
+Date: Mon, 28 Sep 2026 17:07:32 +0000
+Message-ID: <567947.patch.bb182c282b0e@nixpkgs.nixlore.dev>
+In-Reply-To: <567947@nixpkgs.nixlore.dev>
+References: <567947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567947/commits/bb182c282b0e1a00e89d41c55c7d7bd48bd9631d
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The AppImage comes from a CDN with no feed r-ryantm can read.
-
-Wooting publishes an electron-updater manifest next to it, whose base64 `sha512` is already SRI, so switching to `hash = "sha512-..."` keeps the update script download-free. Modelled on `pkgs/by-name/ch/chrysalis/update.sh`.
-
-Also added myself as a maintainer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567947
-base-commit: f70e174e71cc422fe4aee224de3a6c408d1d1f16
+ pkgs/by-name/wo/wootility/package.nix |  4 +++-
+ pkgs/by-name/wo/wootility/update.sh   | 15 +++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+ create mode 100755 pkgs/by-name/wo/wootility/update.sh
+
+diff --git a/pkgs/by-name/wo/wootility/package.nix b/pkgs/by-name/wo/wootility/package.nix
+index eb14572ea3c8..8a97ea973d69 100644
+--- a/pkgs/by-name/wo/wootility/package.nix
++++ b/pkgs/by-name/wo/wootility/package.nix
+@@ -10,13 +10,15 @@ let
+   version = "5.4.2";
+   src = fetchurl {
+     url = "https://wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-linux/Wootility-${version}.AppImage";
+-    sha256 = "sha256-LgvJ8haE1BTqRPfo+5oVwcDUDVSv6Og+eQJxmDJNc2g=";
++    hash = "sha512-3n73cnXW81w+7ta6+nnPymEriU9CpfKwX8DFNuxuNMMEBCyL6YgpQmxa0qKY6hr9WiiHQyuqvrSe+bXURwv31w==";
+   };
+ in
+ 
+ appimageTools.wrapType2 {
+   inherit pname version src;
+ 
++  passthru.updateScript = ./update.sh;
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   extraInstallCommands =
+diff --git a/pkgs/by-name/wo/wootility/update.sh b/pkgs/by-name/wo/wootility/update.sh
+new file mode 100755
+index 000000000000..5606deedee89
+--- /dev/null
++++ b/pkgs/by-name/wo/wootility/update.sh
+@@ -0,0 +1,15 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash --pure -p curl cacert
++
++set -euo pipefail
++
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++# The electron-updater manifest is the only feed; its base64 sha512 is already SRI.
++feed=$(curl -sL 'https://wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-linux/latest-linux.yml')
++newver=$(echo "$feed" | grep -Po '^version: \K.*')
++newhash=$(echo "$feed" | grep -Po '^sha512: \K.*')
++
++sed -i package.nix \
++    -e "/^  version =/ s|\".*\"|\"$newver\"|" \
++    -e "/sha512-/ s|\".*\"|\"sha512-$newhash\"|"
