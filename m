@@ -1,32 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/33] openobserve-ee: make use of `lib.licenses.mkLicense`
-Date: Mon, 28 Sep 2026 21:05:13 +0000
-Message-ID: <568021.patch.e0b257e7cd05@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/33] pkcrack: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:05:14 +0000
+Message-ID: <568021.patch.2c8dcae4568f@nixpkgs.nixlore.dev>
 In-Reply-To: <568021@nixpkgs.nixlore.dev>
 References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/e0b257e7cd05365c2e646235a2e22a3dff6d544e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/2c8dcae4568fd80d08324eb9fb00ecb234c1bda5
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openobserve/package.nix | 3 ++-
+ pkgs/by-name/pk/pkcrack/package.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
-index 0d7bded03394..d241d279b529 100644
---- a/pkgs/by-name/op/openobserve/package.nix
-+++ b/pkgs/by-name/op/openobserve/package.nix
-@@ -72,7 +72,8 @@ if enableEnterprise then
-     meta = commonMeta // {
-       homepage = "https://openobserve.ai/";
-       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--      license = {
-+      license = lib.licenses.mkLicense {
-+        shortName = "openObserveEE";
-         fullName = "OpenObserve Enterprise Edition License Agreement";
-         url = "https://openobserve.ai/legal/enterprise-license/";
-         free = false;
+diff --git a/pkgs/by-name/pk/pkcrack/package.nix b/pkgs/by-name/pk/pkcrack/package.nix
+index aed35346da63..c6c6e93b3315 100644
+--- a/pkgs/by-name/pk/pkcrack/package.nix
++++ b/pkgs/by-name/pk/pkcrack/package.nix
+@@ -42,7 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Breaking PkZip-encryption";
+     homepage = "https://www.unix-ag.uni-kl.de/~conrad/krypto/pkcrack.html";
+-    license = {
++    license = lib.licenses.mkLicense {
++      shortName = "pkcrack";
+       fullName = "PkCrack Non Commercial License";
+       url = "https://www.unix-ag.uni-kl.de/~conrad/krypto/pkcrack/pkcrack-readme.html";
+       free = false;
