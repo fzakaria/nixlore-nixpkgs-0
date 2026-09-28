@@ -1,52 +1,48 @@
-From: "Marshall Bowers" <git@maxdeviant.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.283 -> 2.1.284
-Date: Mon, 28 Sep 2026 19:37:33 +0000
-Message-ID: <567989.patch.768b21a41c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <567989@nixpkgs.nixlore.dev>
-References: <567989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
+Date: Mon, 28 Sep 2026 19:39:51 +0000
+Message-ID: <567985.c5877135508@nixpkgs.nixlore.dev>
+In-Reply-To: <567985@nixpkgs.nixlore.dev>
+References: <567985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567989/commits/768b21a41c6a4365db071b0f2cb13f3f2ecf9b9e
-X-GitHub-Login: maxdeviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#issuecomment-5877135508
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anthropics/claude-code/blob/v2.1.284/CHANGELOG.md
+## :x: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567985`
+Commit: [`30000d18bd8c4ce65e4a877db12f339c6b2dff7b`](https://github.com/NixOS/nixpkgs/commit/30000d18bd8c4ce65e4a877db12f339c6b2dff7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30000d18bd8c4ce65e4a877db12f339c6b2dff7b..pull/567985/head))
+Merge: [`d4a361cae1b064b672d398632eb145fe2375404f`](https://github.com/NixOS/nixpkgs/commit/d4a361cae1b064b672d398632eb145fe2375404f)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/36472999574/attempts/1
+
 ---
- .../vscode/extensions/anthropic.claude-code/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 8b0326a3cb3f..e3dcfb8c44c0 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -21,22 +21,22 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-yUrFhJa/DkAQXH/0EZ3N0axloCNtrPvaFfmJ5/bnqRg=";
-+          hash = "sha256-5oWl1wBUugLNZqxp/PvCWyApF/PPHJ+Mr8Uyn//hkPs=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-2L5+MZNnBraXmX4npH1/aLlU+uBRsGEKdpAZ6kh7krc=";
-+          hash = "sha256-rXP5WbwVbAbUhs9D3fefxbNZa+QNVnLkPF2HLVvd3Q0=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-Ztzy6ZrqdhCy/bd+zAxGaq07KZBKHS4GMGTAe62Dxk8=";
-+          hash = "sha256-aKfIfcPVUB8UWnxfi6YS9gL1lV8n977TRiHnF8D+vxE=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.283";
-+      version = "2.1.284";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+  :white_check_mark: 1 package built:
+
+- sockseek
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sockseek
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- sockseek
