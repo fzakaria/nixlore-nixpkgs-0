@@ -1,56 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] jemalloc: 5.3.1 -> 5.4.0
-Date: Mon, 28 Sep 2026 12:54:20 +0000
-Message-ID: <567863.patch.dcccfa9039a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] libhwy: backport GCC 16/aarch64 build fix
+Date: Mon, 28 Sep 2026 12:54:21 +0000
+Message-ID: <567863.patch.ef3f747b9685@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/dcccfa9039a9581294134fba62c3645de7ed47e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/ef3f747b968593c28a0480cb2eee80c65522b839
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jemalloc/jemalloc/compare/5.3.1...5.4.0
 ---
- pkgs/by-name/je/jemalloc/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/li/libhwy/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-index 4c353c3617aa..56c26cc29d1b 100644
---- a/pkgs/by-name/je/jemalloc/package.nix
-+++ b/pkgs/by-name/je/jemalloc/package.nix
-@@ -39,13 +39,13 @@ assert lib.asserts.assertOneOf "pageSizeKiB" (toString pageSizeKiB) (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jemalloc";
--  version = "5.3.1";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jemalloc";
-     repo = "jemalloc";
-     tag = finalAttrs.version;
--    hash = "sha256-uGQppR2LS/Hhx4eWnavPDW3tzMyI1Df4XYrWEMQwBuw=";
-+    hash = "sha256-T3f+BWk+/LeB2Ul7If7TqtJH7qYLq53CcYaU82EMeSg=";
-   };
+diff --git a/pkgs/by-name/li/libhwy/package.nix b/pkgs/by-name/li/libhwy/package.nix
+index c458e1092ee8..3eb2fef6a695 100644
+--- a/pkgs/by-name/li/libhwy/package.nix
++++ b/pkgs/by-name/li/libhwy/package.nix
+@@ -5,6 +5,7 @@
+   ninja,
+   gtest,
+   fetchFromGitHub,
++  fetchpatch,
+   testers,
+   nix-update-script,
+ }:
+@@ -29,6 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
  
    patches = [
-@@ -61,16 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # A (longer) patch addressing the failure posted upstream at:
-     # https://github.com/jemalloc/jemalloc/pull/2954
-     ./skip-extent-test-with-prof-active.patch
--
--    # the nonstandard `std::__throw_bad_alloc` is no longer exposed in gcc 16.
--    # this makes it conditional on exceptions and defers to either
--    # `throw std::bad_alloc()` or `std::terminate` as appropriate.
--    # https://github.com/jemalloc/jemalloc/pull/2900
--    (fetchpatch {
--      name = "jemalloc-dont-use-nonstandard-throw-bad-alloc.patch";
--      url = "https://github.com/jemalloc/jemalloc/commit/1a15fe33a48c52bfe26ea83e49f0d317a47da3ea.patch";
--      hash = "sha256-pL9fo8UMSbFlHCo3LFFkw0qBsdrVHcEJIkLutZYa2Yg=";
--    })
+     ./move-contrib-to-its-own-output.patch
++  ] ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++    # backport GCC 16/aarch64 fix
++    (fetchpatch {
++      url = "https://github.com/google/highway/commit/8a0da774fe6b3f9ab02f5f33e763b8c2133f38fc.patch";
++      hash = "sha256-uAWBtQWE/iSFK0Ht3rWV+kpSH/UPQr8nlM9AWBFu0Vg=";
++    })
    ];
  
-   nativeBuildInputs = [
+   hardeningDisable = lib.optionals stdenv.hostPlatform.isAarch64 [
