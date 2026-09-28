@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastjet: 3.5.1.4 -> 3.5.2.0
-Date: Mon, 28 Sep 2026 09:39:33 +0000
-Message-ID: <567811.patch.4ec1839d4247@nixpkgs.nixlore.dev>
-In-Reply-To: <567811@nixpkgs.nixlore.dev>
-References: <567811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libucontext: build the hand-written asm files with -Wa,--noexecstack
+Date: Mon, 28 Sep 2026 09:40:05 +0000
+Message-ID: <567812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567811/commits/4ec1839d42471fe04134923643242cfde308e56c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567812
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastjet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+meson.build omits the flag the Makefile passes, giving every static consumer
+(e.g. pkgsStatic.lix via capnproto) an executable stack. :)
 
-diff --git a/pkgs/development/python-modules/fastjet/default.nix b/pkgs/development/python-modules/fastjet/default.nix
-index b74816bc1269..6fe940ed4b32 100644
---- a/pkgs/development/python-modules/fastjet/default.nix
-+++ b/pkgs/development/python-modules/fastjet/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastjet";
--  version = "3.5.1.4";
-+  version = "3.5.2.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "fastjet";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Q2ukR7aA12d0+mRm/y8hAMpOo3vRkFo3B/fx6XChARI=";
-+    hash = "sha256-uR7HK00s3uuojJ2x5LmNhvJHJ+umCOua4SUXafH0NEk=";
-   };
- 
-   build-system = [
+Fixes #567777.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567812
+base-commit: b5cbb4bc4f909db83cacaca7758a23f8ab3cf68a
