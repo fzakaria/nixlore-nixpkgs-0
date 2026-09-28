@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
-Date: Mon, 28 Sep 2026 12:45:25 +0000
-Message-ID: <562330.rc4122284075@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 13:05:27 +0000
+Message-ID: <562330.rc4122468767@nixpkgs.nixlore.dev>
 In-Reply-To: <562330.rc4121882845@nixpkgs.nixlore.dev>
 References: <562330@nixpkgs.nixlore.dev> <562330.rc4121882845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4122284075
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4122468767
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,4 @@ Content-Transfer-Encoding: 8bit
 > -  stdenv,
 > +  gcc15Stdenv,
 
-would need to be rocm only, like this it'll swap macos off clang / swap cuda torch too
-
-taking a look to see what's up with needing to pin
+If this context helps: at the moment 15 -> 16 is a staging/staging-next change. This holds back that change for torch rather than something worse like flipping it for users on unstable.
