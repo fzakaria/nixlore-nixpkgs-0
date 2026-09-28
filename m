@@ -1,15 +1,31 @@
-From: "AcEKaycgR" <AcEKaycgR@users.noreply.github.com>
+From: "r-xyz" <r-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_netbox=5F4=5F6:_SSO_login_returns_405_=E2=80=94_built_again?= =?utf-8?q?st_social-auth-app-django_6.x,_NetBox_4.6_expects_5.9?=
-Date: Mon, 28 Sep 2026 17:59:06 +0000
-Message-ID: <566146.c5875628006@nixpkgs.nixlore.dev>
-In-Reply-To: <566146@nixpkgs.nixlore.dev>
-References: <566146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genymotion: 3.8.0 -> 3.11.0; add update script; add ulysseszhan to maintainers
+Date: Mon, 28 Sep 2026 20:23:48 +0000
+Message-ID: <566080.rc4126677931@nixpkgs.nixlore.dev>
+In-Reply-To: <566080.patch.0f8428d8cb19@nixpkgs.nixlore.dev>
+References: <566080@nixpkgs.nixlore.dev> <566080.patch.0f8428d8cb19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566146#issuecomment-5875628006
-X-GitHub-Login: AcEKaycgR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566080#discussion_r4126677931
+X-GitHub-Login: r-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood, and I apologize. That was me testing an internal tool we are building for triaging issues like this. I will follow this feedback in future contributions .
+> diff --git a/pkgs/by-name/ge/genymotion/package.nix b/pkgs/by-name/ge/genymotion/package.nix
+> @@ -45,34 +52,43 @@ let
+> [...]
+>    ];
+>    libPath = lib.makeLibraryPath packages;
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "genymotion";
+> -  version = "3.8.0";
+> +  version = "3.10.0";
+
+```suggestion
+  version = "3.11.0";
+```
+
+3.10.0 is not available anymore for download, 3.11.0 required.
