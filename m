@@ -1,27 +1,17 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
-Date: Mon, 28 Sep 2026 20:48:15 +0000
-Message-ID: <567985.rc4126883585@nixpkgs.nixlore.dev>
-In-Reply-To: <567985.rc4126253809@nixpkgs.nixlore.dev>
-References: <567985@nixpkgs.nixlore.dev> <567985.rc4126253809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ingredient-parser-nlp: 2.7.0 -> 2.8.0
+Date: Mon, 28 Sep 2026 20:48:25 +0000
+Message-ID: <568001.r5344453310@nixpkgs.nixlore.dev>
+In-Reply-To: <568001@nixpkgs.nixlore.dev>
+References: <568001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#discussion_r4126883585
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568001#pullrequestreview-5344453310
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sockseek/package.nix b/pkgs/by-name/so/sockseek/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    icu
-> +    libgcc
-> +    openssl
-> +    gccNGPackages.libstdcxx
-> +    zlib
-> +  ];
-> +
-> +  selfContainedBuild = true;
+Approved.
 
-lets try disabling it (removing this line), and also `PublishTrimmed` and `PublishSingleFile`. I don't think anything upstream really requires this stuff, and making the definition closer to `buildDotnetModule` defaults is better for nixpkgs
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
