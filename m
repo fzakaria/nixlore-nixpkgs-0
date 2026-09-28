@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: 6.13.0 -> 6.13.3
-Date: Sun, 27 Sep 2026 12:03:14 +0000
-Message-ID: <519008.c5855649692@nixpkgs.nixlore.dev>
-In-Reply-To: <519008@nixpkgs.nixlore.dev>
-References: <519008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tex-gyre, tex-gyre-math: use installFonts hook
+Date: Mon, 28 Sep 2026 19:22:08 +0000
+Message-ID: <519004.r5343547227@nixpkgs.nixlore.dev>
+In-Reply-To: <519004@nixpkgs.nixlore.dev>
+References: <519004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519008#issuecomment-5855649692
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519004#pullrequestreview-5343547227
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567460
+Approved.
+
+Reviewed-by: langston-barrett <langston-barrett@users.noreply.github.com>
