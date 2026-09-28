@@ -1,16 +1,17 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailcat: 0.6.0 -> 0.7.0
-Date: Mon, 28 Sep 2026 20:30:06 +0000
-Message-ID: <567857.c5877928988@nixpkgs.nixlore.dev>
-In-Reply-To: <567857@nixpkgs.nixlore.dev>
-References: <567857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linode-metadata: 0.3.5 -> 0.4.0
+Date: Mon, 28 Sep 2026 20:30:23 +0000
+Message-ID: <567596.r5344256779@nixpkgs.nixlore.dev>
+In-Reply-To: <567596@nixpkgs.nixlore.dev>
+References: <567596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567857#issuecomment-5877928988
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567596#pullrequestreview-5344256779
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 merged patch upstream
-Should we wait for 0.8.0 or can we merge as is?
+Changes requested.
+
+Re-licensed to asl20.
