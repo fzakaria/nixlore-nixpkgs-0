@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jh2: 5.0.13 -> 5.0.15
-Date: Mon, 28 Sep 2026 20:05:32 +0000
-Message-ID: <559785.merged.1790625932@nixpkgs.nixlore.dev>
-In-Reply-To: <559785@nixpkgs.nixlore.dev>
-References: <559785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: 1.7.8 -> 1.7.9
+Date: Mon, 28 Sep 2026 20:23:01 +0000
+Message-ID: <559630.c5877808429@nixpkgs.nixlore.dev>
+In-Reply-To: <559630@nixpkgs.nixlore.dev>
+References: <559630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559785
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559630#issuecomment-5877808429
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e672874fb21fb6004084a4625ca6ea46e95a556b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7652
