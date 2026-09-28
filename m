@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.103.1 -> 2.103.3
-Date: Mon, 28 Sep 2026 20:39:34 +0000
-Message-ID: <567973.r5344355541@nixpkgs.nixlore.dev>
-In-Reply-To: <567973@nixpkgs.nixlore.dev>
-References: <567973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gelly: 1.13.0 -> 1.14.0
+Date: Mon, 28 Sep 2026 20:40:20 +0000
+Message-ID: <567726.merged.1790628020@nixpkgs.nixlore.dev>
+In-Reply-To: <567726@nixpkgs.nixlore.dev>
+References: <567726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567973#pullrequestreview-5344355541
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567726
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c7ed414332d5b315779f13d33db4f9ed12a79ba8.
