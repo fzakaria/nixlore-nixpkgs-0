@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joypixels: Fix license
-Date: Mon, 28 Sep 2026 18:12:51 +0000
-Message-ID: <567953.merged.1790619171@nixpkgs.nixlore.dev>
-In-Reply-To: <567953@nixpkgs.nixlore.dev>
-References: <567953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder-tools: 0-unstable-2026-09-12 -> 0-unstable-2026-09-21
+Date: Mon, 28 Sep 2026 18:16:08 +0000
+Message-ID: <567733.c5875885310@nixpkgs.nixlore.dev>
+In-Reply-To: <567733@nixpkgs.nixlore.dev>
+References: <567733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567953
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567733#issuecomment-5875885310
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99ce514ef8b49ab870f1ef5fb10e4467f3960be1.
+@NixOS/nixpkgs-merge-bot merge
