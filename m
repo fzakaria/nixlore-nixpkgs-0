@@ -1,19 +1,34 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_compat: fix meta.problems condition
-Date: Mon, 28 Sep 2026 09:22:45 +0000
-Message-ID: <567798.r5336461632@nixpkgs.nixlore.dev>
-In-Reply-To: <567798@nixpkgs.nixlore.dev>
-References: <567798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tincan-cli: init at 0.3.2
+Date: Mon, 28 Sep 2026 09:23:00 +0000
+Message-ID: <567779.c5867091184@nixpkgs.nixlore.dev>
+In-Reply-To: <567779@nixpkgs.nixlore.dev>
+References: <567779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567798#pullrequestreview-5336461632
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567779#issuecomment-5867091184
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I need more sleep
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Command: `nixpkgs-review pr 567779`
+Commit: `60fe2dd719f30ad2dfaeaedbe2f83e9b5a2f7769`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tincan-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tincan-cli
