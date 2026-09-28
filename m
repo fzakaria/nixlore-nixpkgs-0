@@ -1,10 +1,12 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libucontext: build the hand-written asm files with -Wa,--noexecstack
-Date: Mon, 28 Sep 2026 09:40:05 +0000
-Message-ID: <567812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libucontext: build the hand-written asm files with -Wa,--noexecstack
+Date: Mon, 28 Sep 2026 09:40:06 +0000
+Message-ID: <567812.patch.c76523c9bba1@nixpkgs.nixlore.dev>
+In-Reply-To: <567812@nixpkgs.nixlore.dev>
+References: <567812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567812/commits/c76523c9bba19fed65c04bc1d2e288f54fd64686
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,24 @@ Content-Transfer-Encoding: 8bit
 meson.build omits the flag the Makefile passes, giving every static consumer
 (e.g. pkgsStatic.lix via capnproto) an executable stack. :)
 
-Fixes #567777.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567812
-base-commit: b5cbb4bc4f909db83cacaca7758a23f8ab3cf68a
+ pkgs/by-name/li/libucontext/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/li/libucontext/package.nix b/pkgs/by-name/li/libucontext/package.nix
+index 36c010c7218b..1349bde56c0d 100644
+--- a/pkgs/by-name/li/libucontext/package.nix
++++ b/pkgs/by-name/li/libucontext/package.nix
+@@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+   ];
+ 
++  # Makefile builds the asm files with -Wa,--noexecstack, meson.build does not.
++  # If you do not pass it, you get PT_GNU_STACK=RWE on static consumers of the library.
++  # https://github.com/kaniini/libucontext/issues/83
++  env.NIX_CFLAGS_COMPILE = "-Wa,--noexecstack";
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
