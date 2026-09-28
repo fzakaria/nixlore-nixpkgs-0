@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.49.0 -> 1.50.0
-Date: Mon, 28 Sep 2026 08:45:21 +0000
-Message-ID: <567781.patch.02ebf54cdffc@nixpkgs.nixlore.dev>
-In-Reply-To: <567781@nixpkgs.nixlore.dev>
-References: <567781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script: convert more to TypeScript
+Date: Mon, 28 Sep 2026 08:47:39 +0000
+Message-ID: <567584.rc4120191284@nixpkgs.nixlore.dev>
+In-Reply-To: <567584.rc4120132851@nixpkgs.nixlore.dev>
+References: <567584@nixpkgs.nixlore.dev> <567584.rc4120132851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567781/commits/02ebf54cdffcc23704951fc02a65f025e202f0fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567584#discussion_r4120191284
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/ci/github-script/get-teams.ts b/ci/github-script/get-teams.ts
+> @@ -1,32 +1,62 @@
+> [...]
+> +  github,
+> +  context,
+> +  core,
+> +  outFile,
+> +}: {
+> +  github: GitHub
+> +  context: typeof import('@actions/github').context
+> +  core: typeof import('@actions/core')
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index d86b6763e5c0..3787237e4289 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.49.0";
-+  version = "1.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-1DTVDv87OBtOEU6U53IWrTw7i2JN8TZJYAQepwc2ek8=";
-+    hash = "sha256-Dk92uB9+y/E0l9Et2RbxH/u7rk5owyEYJbIFUWnko8I=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-yhMghVhY7TxFUYwbGVC5QwFyTAqakbYMq7jPSk88PIM=";
-+  cargoHash = "sha256-oIxNpmw3q1DvBlaURUl8+AKud+gbGk8jD9Vw8utVRO4=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
+E.g. in `lint-commits.ts` you had:
+```typescript
+type GitHub = InstanceType<typeof import('@actions/github/lib/utils').GitHub>
+type Context = typeof import('@actions/github').context
+type Core = typeof import('@actions/core')
+
+interface LintCommitsProps {
+  github: GitHub
+  context: Context
+  core: Core
+  repoPath?: string
+}
+
+export default async function lintCommits({
+  github,
+  context,
+  core,
+  repoPath,
+}: LintCommitsProps) {
+```
+, similar in `reviews.ts`, ...
+
+`SupportedSystemsProps` in `supportedSystems.ts` has inline imports, but I suppose in that instance the file is so tiny it doesn't matter.
