@@ -1,52 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.monai: 1.5.2 -> 1.6.1
-Date: Mon, 28 Sep 2026 21:09:55 +0000
-Message-ID: <568023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.monai: 1.5.2 -> 1.6.1
+Date: Mon, 28 Sep 2026 21:09:56 +0000
+Message-ID: <568023.patch.1b1c9bb121c4@nixpkgs.nixlore.dev>
+In-Reply-To: <568023@nixpkgs.nixlore.dev>
+References: <568023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568023/commits/1b1c9bb121c4d4c7094419863e433762dcd93367
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Project-MONAI/MONAI/releases/tag/1.6.1
-
-Fixes #567805
-Fixes #567804
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568023
-base-commit: 73de79daeba59a86dae48e1b5ff1b0b8b4099b61
+ pkgs/development/python-modules/monai/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
+index e13ec4ca0b37..11fb836a1a79 100644
+--- a/pkgs/development/python-modules/monai/default.nix
++++ b/pkgs/development/python-modules/monai/default.nix
+@@ -1,25 +1,28 @@
+ {
+   lib,
++  backports-tarfile,
+   buildPythonPackage,
+   fetchFromGitHub,
++  more-itertools,
+   ninja,
+   numpy,
+   packaging,
+   pybind11,
+   torch,
++  versioneer,
+   which,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "monai";
+-  version = "1.5.2";
++  version = "1.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Project-MONAI";
+     repo = "MONAI";
+     tag = version;
+-    hash = "sha256-tRHHldNQc8Rx/oXyAEMQwIYOVtzzNpwQo8V9TdWLtO8=";
++    hash = "sha256-htzrk6ernF5LI9c1qKb1qrsHyzOTVz6nZ+msfDCmqN4=";
+     # fix source non-reproducibility due to versioneer + git-archive, as with Numba, Pytensor etc. derivations:
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' $out/monai/_version.py
+@@ -31,7 +34,10 @@ buildPythonPackage rec {
+   '';
+ 
+   build-system = [
++    backports-tarfile
++    more-itertools
+     ninja
++    versioneer
+     which
+   ];
+ 
