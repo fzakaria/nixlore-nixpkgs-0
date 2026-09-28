@@ -1,15 +1,17 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repseek: mark as broken
-Date: Mon, 28 Sep 2026 18:02:21 +0000
-Message-ID: <567968.c5875676844@nixpkgs.nixlore.dev>
-In-Reply-To: <567968@nixpkgs.nixlore.dev>
-References: <567968@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 28 Sep 2026 18:03:22 +0000
+Message-ID: <567960.c5875692216@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567968#issuecomment-5875676844
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5875692216
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #565384
+Missed pings:
+
+- Nextcloud: @Ma27 @provokateurin @staticdev
