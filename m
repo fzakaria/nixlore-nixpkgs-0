@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga-cli: 0.8.0 -> 0.8.1
-Date: Mon, 28 Sep 2026 22:11:25 +0000
-Message-ID: <568039.patch.abc6e60348b8@nixpkgs.nixlore.dev>
-In-Reply-To: <568039@nixpkgs.nixlore.dev>
-References: <568039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] microsoft-edge, msedgedriver: refactor, add darwin support
+Date: Mon, 28 Sep 2026 22:13:25 +0000
+Message-ID: <568025.c5879700967@nixpkgs.nixlore.dev>
+In-Reply-To: <568025@nixpkgs.nixlore.dev>
+References: <568025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568039/commits/abc6e60348b8b810977b5fd01370ebb43179f5a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568025#issuecomment-5879700967
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
-index 56a58e10a7bd..f8ae86c2b88b 100644
---- a/pkgs/by-name/op/openfga-cli/package.nix
-+++ b/pkgs/by-name/op/openfga-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openfga-cli";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "openfga";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zpWA7+uveWQPWV7eCqqf5C1Juubpu11qm2svIHMt2N0=";
-+    hash = "sha256-/m0lWsws1LtutiTM+RSG30Yv3D60uFAy54mKXqcYFUU=";
-   };
- 
--  vendorHash = "sha256-wxQG7MzVzwY9PBZ3DJ8TiOW5xJsMXXU7MaxmBfNAm30=";
-+  vendorHash = "sha256-865bFtlvmEb2fvEpTfrVLXNLqxY/PtAN5c90eLwQx38=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 568025`
+Commit: [`9f09524e2c964ae1aadc35eb1685aa02d51cd681`](https://github.com/NixOS/nixpkgs/commit/9f09524e2c964ae1aadc35eb1685aa02d51cd681) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f09524e2c964ae1aadc35eb1685aa02d51cd681..pull/568025/head))
+Merge: [`ea8a4dd2fb87d54b378f42e7907df4b96b429e22`](https://github.com/NixOS/nixpkgs/commit/ea8a4dd2fb87d54b378f42e7907df4b96b429e22)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36490593931/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
