@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocmPackages.llvm.llvm (staging-next)
-Date: Mon, 28 Sep 2026 06:06:06 +0000
-Message-ID: <565696.c5864411722@nixpkgs.nixlore.dev>
-In-Reply-To: <565696@nixpkgs.nixlore.dev>
-References: <565696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.capnp-rpc{,-net,-unix}: init at 2.1.2
+Date: Mon, 28 Sep 2026 06:25:52 +0000
+Message-ID: <565838.r5334726740@nixpkgs.nixlore.dev>
+In-Reply-To: <565838@nixpkgs.nixlore.dev>
+References: <565838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565696#issuecomment-5864411722
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565838#pullrequestreview-5334726740
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also `rocmPackages.migraphx`: https://hydra.nixos.org/build/346880137/step/2/log
+Approved.
+
+thanks!
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
