@@ -1,15 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "y0usaf" <y0usaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: x86_64-linux packages that have never built successfully on Hydra
-Date: Mon, 28 Sep 2026 20:46:13 +0000
-Message-ID: <566956.c5878205559@nixpkgs.nixlore.dev>
-In-Reply-To: <566956@nixpkgs.nixlore.dev>
-References: <566956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.nixConf: deduplicate list values
+Date: Mon, 28 Sep 2026 23:16:00 +0000
+Message-ID: <566881.c5880446248@nixpkgs.nixlore.dev>
+In-Reply-To: <566881@nixpkgs.nixlore.dev>
+References: <566881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566956#issuecomment-5878205559
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566881#issuecomment-5880446248
+X-GitHub-Login: y0usaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If packages do contain maintainers, could they be pinged/listed per pkg?
+Thanks for the write-up. I checked your examples and yep, the path and nested list cases still come out duplicated, so this isn't the right place for it. Nix treats duplicates as no-ops anyway, so it's only cosmetic. Closing in favor of #568009.
