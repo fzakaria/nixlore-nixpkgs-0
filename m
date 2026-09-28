@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npc: 1.0.0 -> 1.0.1
-Date: Mon, 28 Sep 2026 20:33:53 +0000
-Message-ID: <568011.patch.be4468b0eec7@nixpkgs.nixlore.dev>
-In-Reply-To: <568011@nixpkgs.nixlore.dev>
-References: <568011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdk8s-cli: 2.207.58 -> 2.207.62
+Date: Mon, 28 Sep 2026 20:34:05 +0000
+Message-ID: <567776.merged.1790627645@nixpkgs.nixlore.dev>
+In-Reply-To: <567776@nixpkgs.nixlore.dev>
+References: <567776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568011/commits/be4468b0eec7f852cea8d7317d0a17cd0dca4a57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567776
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/np/npc/package.nix b/pkgs/by-name/np/npc/package.nix
-index 2db793cf7b82..dd2ac805a973 100644
---- a/pkgs/by-name/np/npc/package.nix
-+++ b/pkgs/by-name/np/npc/package.nix
-@@ -8,7 +8,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "npc";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "samestep";
-     repo = "npc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qgg1WwxcpqxmK+xchIWbGQ/EXUJdYje9++CziTFnmtA=";
-+    hash = "sha256-zimu94nLhfOa7kKBqpkOlGYvKN6NOIq4dr3qHQXHMG8=";
-   };
- 
--  cargoHash = "sha256-cxkVBKqFmlHjUrmx2jbGmGgrrZLpVmi/o6HzDKckudQ=";
-+  cargoHash = "sha256-HqQu/Gt5S9iBgHCFPLFlCOGzPM121Ai4HKhh/h49rZA=";
- 
-   env = {
-     GIT_BIN = lib.getExe git;
+Merged into master as b1d29107269f90adda1dedaed44fb63fca17500c.
