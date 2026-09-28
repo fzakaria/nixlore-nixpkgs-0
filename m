@@ -1,37 +1,44 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glitchtip: support django-async-backend>=6.1
-Date: Mon, 28 Sep 2026 12:19:31 +0000
-Message-ID: <567847.c5869701174@nixpkgs.nixlore.dev>
-In-Reply-To: <567847@nixpkgs.nixlore.dev>
-References: <567847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport release-26.05] Backport CI changes from #567371
+Date: Mon, 28 Sep 2026 12:20:38 +0000
+Message-ID: <567855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567847#issuecomment-5869701174
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567855
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+#567371 made a few styleguide changes, including renaming "styleguide" → "style guide". This change affects CI files, so needs backporting.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+The relevant commit is partially-cherry-picked, because the changes to conflicting files are not relevant to CI _or_ 26.05.
 
-Command: `nixpkgs-review pr 567847`
-Commit: [`c6181fc7774c5edb287b86f538f92158ec3eb78c`](https://github.com/NixOS/nixpkgs/commit/c6181fc7774c5edb287b86f538f92158ec3eb78c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6181fc7774c5edb287b86f538f92158ec3eb78c..pull/567847/head))
-Merge: [`eb9312b53964891c5c1ca313cae4cf2383da1e21`](https://github.com/NixOS/nixpkgs/commit/eb9312b53964891c5c1ca313cae4cf2383da1e21)
+Conflicts not backported:
+- `doc/README.md`
+- `doc/styleguide.md`
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/36420799861/attempts/1
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glitchtip
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- glitchtip
+GitHub: https://github.com/NixOS/nixpkgs/pull/567855
+base-commit: d9d3cfb8511b312de0c08d6f86564865a5117880
