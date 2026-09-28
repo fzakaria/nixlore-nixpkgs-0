@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-rebuild-ng: extract kernelVersion, nixosVersion and specialisation from nixos-version
-Date: Mon, 28 Sep 2026 11:49:44 +0000
-Message-ID: <567238.merged.1790596184@nixpkgs.nixlore.dev>
-In-Reply-To: <567238@nixpkgs.nixlore.dev>
-References: <567238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: skip flaky concealed lines test
+Date: Mon, 28 Sep 2026 11:56:12 +0000
+Message-ID: <567496.r5338213717@nixpkgs.nixlore.dev>
+In-Reply-To: <567496@nixpkgs.nixlore.dev>
+References: <567496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567238
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567496#pullrequestreview-5338213717
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79d26647971eb081c09434864adca3e9b9e0d774.
+Approved.
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
