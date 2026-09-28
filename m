@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
-Date: Mon, 28 Sep 2026 09:37:20 +0000
-Message-ID: <567810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
+Date: Mon, 28 Sep 2026 09:37:21 +0000
+Message-ID: <567810.patch.db280ba7ac0d@nixpkgs.nixlore.dev>
+In-Reply-To: <567810@nixpkgs.nixlore.dev>
+References: <567810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567810/commits/db280ba7ac0d0d0917da160eecdaebf38fbbd38d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532141.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6ac56136e5ca34117b18f98cae244b934182a0c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567810
-base-commit: e452157684b3f6e862a07e1fe5204b84bddc2848
+ nixos/modules/services/networking/adguardhome.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 5d6c4459aa8e..396046ad8140 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -238,6 +238,8 @@ in
+           "AF_INET"
+           "AF_INET6"
+         ]
++        # AF_UNIX to be able to connect to e.g. /dev/log
++        ++ lib.optionals (cfg.settings.log.file or "" == "syslog") [ "AF_UNIX" ]
+         ++ lib.optionals cfg.allowDHCP [ "AF_PACKET" ];
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
