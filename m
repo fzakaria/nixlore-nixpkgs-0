@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] libadwaita: 1.9.3 -> 1.9.4
-Date: Mon, 28 Sep 2026 16:45:46 +0000
-Message-ID: <567806.merged.1790613946@nixpkgs.nixlore.dev>
-In-Reply-To: <567806@nixpkgs.nixlore.dev>
-References: <567806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] librsvg: 2.62.3 -> 2.62.4
+Date: Mon, 28 Sep 2026 16:46:22 +0000
+Message-ID: <567813.merged.1790613982@nixpkgs.nixlore.dev>
+In-Reply-To: <567813@nixpkgs.nixlore.dev>
+References: <567813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567813
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as ab0fba3b2045b4024a730c15ee61e957142b693b.
+Merged into staging-26.05 as 1511d946ea101ced3dac03f4d0f7debca3df4ea7.
