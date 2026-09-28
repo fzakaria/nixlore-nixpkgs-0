@@ -1,42 +1,48 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 26.8.2 -> 26.9.2
-Date: Mon, 28 Sep 2026 19:31:06 +0000
-Message-ID: <567190.c5877003978@nixpkgs.nixlore.dev>
-In-Reply-To: <567190@nixpkgs.nixlore.dev>
-References: <567190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.1 -> 1.9.3
+Date: Mon, 28 Sep 2026 19:36:19 +0000
+Message-ID: <567195.c5877083336@nixpkgs.nixlore.dev>
+In-Reply-To: <567195@nixpkgs.nixlore.dev>
+References: <567195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567190#issuecomment-5877003978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567195#issuecomment-5877083336
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Command: `nixpkgs-review pr 567190`
-Commit: [`7e6cdfebf75b53c347313305112ddbab9fe7d7cc`](https://github.com/NixOS/nixpkgs/commit/7e6cdfebf75b53c347313305112ddbab9fe7d7cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e6cdfebf75b53c347313305112ddbab9fe7d7cc..pull/567190/head))
-Merge: [`c8198a1b6327359b10be43b72d94d8e26755a463`](https://github.com/NixOS/nixpkgs/commit/c8198a1b6327359b10be43b72d94d8e26755a463)
+Command: `nixpkgs-review pr 567195`
+Commit: [`a6b23c5f0ef1a6598b98af94ece9137e3203c22e`](https://github.com/NixOS/nixpkgs/commit/a6b23c5f0ef1a6598b98af94ece9137e3203c22e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6b23c5f0ef1a6598b98af94ece9137e3203c22e..pull/567195/head))
+Merge: [`46fddab3a57e73849e0cdc7a2e278f644b89863a`](https://github.com/NixOS/nixpkgs/commit/46fddab3a57e73849e0cdc7a2e278f644b89863a)
 
-Triggered by @dibenzepin (87488715)
-Logs: https://github.com/dibenzepin/nixpkgs-review-gha/actions/runs/36471742189/attempts/1
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/36467042652/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- mochi
+- matrix-tuwunel
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- mochi
+- matrix-tuwunel
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- matrix-tuwunel
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- mochi
+- matrix-tuwunel
