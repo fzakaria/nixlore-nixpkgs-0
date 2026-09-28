@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox-{devedition,beta}-unwrapped: 156.0b2 -> 156.0b4
-Date: Mon, 28 Sep 2026 12:25:27 +0000
-Message-ID: <561184.merged.1790598327@nixpkgs.nixlore.dev>
-In-Reply-To: <561184@nixpkgs.nixlore.dev>
-References: <561184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nginxModules.otel: init at 0.1.2
+Date: Mon, 28 Sep 2026 15:17:33 +0000
+Message-ID: <561242.r5340790349@nixpkgs.nixlore.dev>
+In-Reply-To: <561242@nixpkgs.nixlore.dev>
+References: <561242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561184
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561242#pullrequestreview-5340790349
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9b6baad2272b91eb377106ec54258f518f58f13e.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
