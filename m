@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyliebherrhomeapi: 0.5.1 -> 0.5.2
-Date: Mon, 28 Sep 2026 21:11:01 +0000
-Message-ID: <567977.merged.1790629861@nixpkgs.nixlore.dev>
-In-Reply-To: <567977@nixpkgs.nixlore.dev>
-References: <567977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] treewide: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:12:13 +0000
+Message-ID: <568021.closed.1790629933@nixpkgs.nixlore.dev>
+In-Reply-To: <568021@nixpkgs.nixlore.dev>
+References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567977
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a884d1993fced96363bf077292c93fbf129857ee.
+Closed without merging.
