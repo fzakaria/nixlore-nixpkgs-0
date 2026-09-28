@@ -1,47 +1,58 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "Nina Fromm" <nina.fromm@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dokuwiki: switch to finalAttrs, add CPE information
-Date: Mon, 28 Sep 2026 09:53:59 +0000
-Message-ID: <567819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dokuwiki: move from rec to finalAttrs
+Date: Mon, 28 Sep 2026 09:54:00 +0000
+Message-ID: <567819.patch.44037b25af32@nixpkgs.nixlore.dev>
+In-Reply-To: <567819@nixpkgs.nixlore.dev>
+References: <567819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567819/commits/44037b25af32fb565ab1cbde13b6a443037d4643
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567819
-base-commit: 5e0369da120514f9739779c3859c804859f61265
+ pkgs/by-name/do/dokuwiki/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/do/dokuwiki/package.nix b/pkgs/by-name/do/dokuwiki/package.nix
+index 3059ee06e05a..7b842d6306e3 100644
+--- a/pkgs/by-name/do/dokuwiki/package.nix
++++ b/pkgs/by-name/do/dokuwiki/package.nix
+@@ -7,14 +7,14 @@
+   dokuwiki,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "dokuwiki";
+   version = "2026-07-14c";
+ 
+   src = fetchFromGitHub {
+     owner = "dokuwiki";
+     repo = "dokuwiki";
+-    rev = "release-${version}";
++    rev = "release-${finalAttrs.version}";
+     sha256 = "sha256-84kMuFTWYo6Cjd6qpkZsLZoECIP9IzSrc9dX1uKMp0M=";
+   };
+ 
+@@ -49,9 +49,9 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p $out/share/dokuwiki
+     cp -r * $out/share/dokuwiki
+-    cp ${preload} $out/share/dokuwiki/inc/preload.php
+-    cp ${phpLocalConfig} $out/share/dokuwiki/conf/local.php
+-    cp ${phpPluginsLocalConfig} $out/share/dokuwiki/conf/plugins.local.php
++    cp ${finalAttrs.preload} $out/share/dokuwiki/inc/preload.php
++    cp ${finalAttrs.phpLocalConfig} $out/share/dokuwiki/conf/local.php
++    cp ${finalAttrs.phpPluginsLocalConfig} $out/share/dokuwiki/conf/plugins.local.php
+ 
+     runHook postInstall
+   '';
+@@ -115,4 +115,4 @@ stdenv.mkDerivation rec {
+       e1mo
+     ];
+   };
+-}
++})
