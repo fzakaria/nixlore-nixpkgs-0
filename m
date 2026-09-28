@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.169.0 -> 2.14.0
-Date: Mon, 28 Sep 2026 15:04:39 +0000
-Message-ID: <567903.patch.49957661a871@nixpkgs.nixlore.dev>
-In-Reply-To: <567903@nixpkgs.nixlore.dev>
-References: <567903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
+Date: Mon, 28 Sep 2026 15:06:27 +0000
+Message-ID: <567803.rc4123760325@nixpkgs.nixlore.dev>
+In-Reply-To: <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev> <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567903/commits/49957661a8710badf6b2d80ba8f8be455ee4d54c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4123760325
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -1,561 +1,45 @@
+>  # Contributing to the Nixpkgs manual
+>  
+> -This directory houses the source files for the Nixpkgs manual.
+> +This directory houses the source files for the Nixpkgs manual, including [Getting Started](https://github.com/NixOS/nixpkgs/tree/master/doc/getting-started) guides, [Onboarding guides](https://github.com/nixOS/nixpkgs/blob/master/doc/using-nixpkgs.md) for using Nixpkgs, and the [language frameworks](https://github.com/NixOS/nixpkgs/tree/master/doc/languages-frameworks) it ships.
+> +
+> +There are [Unstable (from master)](https://nixos.org/manual/nixpkgs/unstable/) and [Stable (from latest release)](https://nixos.org/manual/nixpkgs/stable/) renderings.
 
-diff --git a/pkgs/by-name/do/doctl/package.nix b/pkgs/by-name/do/doctl/package.nix
-index d122ceccd767..0a906bfcf85a 100644
---- a/pkgs/by-name/do/doctl/package.nix
-+++ b/pkgs/by-name/do/doctl/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "doctl";
--  version = "1.169.0";
-+  version = "2.14.0";
- 
-   vendorHash = null;
- 
-@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
-     owner = "digitalocean";
-     repo = "doctl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0LZ9ch58kEzc/uPK7zoKrkCgJKfpn+eDb+uB6pTMxjk=";
-+    hash = "sha256-0BFZf8GaJXKY9awX12UeF5vos7TwGObpHdTYxgQC32k=";
-   };
- 
-   meta = {
+This not exactly correct, and the use of terms has potential for creating confusion. Please check https://nix.dev/concepts/faq#which-channel-branch-should-i-use for terminology.
+
+Also the parentheses are distracting.
+
+
+What could work:
+
+```suggestion
+There are renderings for the [rolling release](https://nixos.org/manual/nixpkgs/unstable/) and [latest stable release](https://nixos.org/manual/nixpkgs/stable/).
+```
