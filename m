@@ -1,51 +1,87 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove bergey
-Date: Mon, 28 Sep 2026 17:49:14 +0000
-Message-ID: <567962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove bergey
+Date: Mon, 28 Sep 2026 17:49:15 +0000
+Message-ID: <567962.patch.f3ff0e928cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <567962@nixpkgs.nixlore.dev>
+References: <567962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567962/commits/f3ff0e928cfc75c8ca4c861d4a0f04073f3996ff
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No [comments](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Abergey) since February 2024 despite 7 [review requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr%20created%3A%3E%3D2024-03-01%20user-review-requested%3Abergey). Dropping per [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/33954594ec46166510795930ba8ebf0856249d4e/maintainers/README.md#losing-maintainer-status).
-
-@bergey if you object to being dropped please respond saying so within a week. Even if you don't make it, you are of course welcome back whenever you would like!
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567962
-base-commit: d3fba519f8047fb03c33bbb592bf684b709258f5
+ maintainers/maintainer-list.nix                     | 6 ------
+ pkgs/by-name/ar/arduino-core-unwrapped/package.nix  | 1 -
+ pkgs/by-name/gy/gyre-fonts/package.nix              | 2 +-
+ pkgs/by-name/le/league-of-moveable-type/package.nix | 1 -
+ pkgs/by-name/na/nafees/package.nix                  | 2 +-
+ 5 files changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 356b6ef2a6c7..52b79c9d1306 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3639,12 +3639,6 @@
+     githubId = 20448408;
+     keys = [ { fingerprint = "D446 E58D 87A0 31C7 EC15  88D7 B461 2924 45C6 E696"; } ];
+   };
+-  bergey = {
+-    email = "bergey@teallabs.org";
+-    github = "bergey";
+-    githubId = 251106;
+-    name = "Daniel Bergey";
+-  };
+   bergkvist = {
+     email = "tobias@bergkv.ist";
+     github = "bergkvist";
+diff --git a/pkgs/by-name/ar/arduino-core-unwrapped/package.nix b/pkgs/by-name/ar/arduino-core-unwrapped/package.nix
+index bf5592a1b77c..ffa2e6902cdc 100644
+--- a/pkgs/by-name/ar/arduino-core-unwrapped/package.nix
++++ b/pkgs/by-name/ar/arduino-core-unwrapped/package.nix
+@@ -301,7 +301,6 @@ stdenv.mkDerivation rec {
+       auntie
+       robberer
+       bjornfor
+-      bergey
+     ];
+   };
+ }
+diff --git a/pkgs/by-name/gy/gyre-fonts/package.nix b/pkgs/by-name/gy/gyre-fonts/package.nix
+index fad37668b565..7458b0c07486 100644
+--- a/pkgs/by-name/gy/gyre-fonts/package.nix
++++ b/pkgs/by-name/gy/gyre-fonts/package.nix
+@@ -35,6 +35,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://www.gust.org.pl/projects/e-foundry/tex-gyre/index_html#Readings";
+     license = lib.licenses.lppl13c;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ bergey ];
++    maintainers = [ ];
+   };
+ })
+diff --git a/pkgs/by-name/le/league-of-moveable-type/package.nix b/pkgs/by-name/le/league-of-moveable-type/package.nix
+index 9aad3daec041..7634feee2f99 100644
+--- a/pkgs/by-name/le/league-of-moveable-type/package.nix
++++ b/pkgs/by-name/le/league-of-moveable-type/package.nix
+@@ -60,7 +60,6 @@ symlinkJoin {
+ 
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+-      bergey
+       minijackson
+     ];
+   };
+diff --git a/pkgs/by-name/na/nafees/package.nix b/pkgs/by-name/na/nafees/package.nix
+index a2e8bb096ede..c58b6949c47c 100644
+--- a/pkgs/by-name/na/nafees/package.nix
++++ b/pkgs/by-name/na/nafees/package.nix
+@@ -66,6 +66,6 @@ stdenv.mkDerivation {
+       url = "https://www.cle.org.pk/software/license/Nafees_Pakistani_Naskh_License.html";
+     };
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ bergey ];
++    maintainers = [ ];
+   };
+ }
