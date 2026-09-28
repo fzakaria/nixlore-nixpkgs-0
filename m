@@ -1,40 +1,19 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.152.0 -> 1.153.0
-Date: Mon, 28 Sep 2026 15:35:53 +0000
-Message-ID: <567916.patch.7b95bdba7896@nixpkgs.nixlore.dev>
-In-Reply-To: <567916@nixpkgs.nixlore.dev>
-References: <567916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [26.05] matrix-continuwuity: mark as insecure, matrix-continuwuity_latest: init at 26.9.1
+Date: Mon, 28 Sep 2026 15:38:41 +0000
+Message-ID: <567772.c5873380308@nixpkgs.nixlore.dev>
+In-Reply-To: <567772@nixpkgs.nixlore.dev>
+References: <567772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567916/commits/7b95bdba78960f1abfc8e11f35fc0f4502f83e28
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567772#issuecomment-5873380308
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.153.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.152.0...v1.153.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@bartoostveen I think this is up to you
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 647399a8cad2..4bbb48639808 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.152.0";
-+  version = "1.153.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3PDFQbVJhwyMUvA/ToXJKBOIN9xKoBGp/YjHntjwKr4=";
-+    hash = "sha256-mp6BEoTsG0MJMOEUOVX0NcNlQRYNBKdGADTIlkWfexw=";
-   };
- 
-   vendorHash = null;
+While I do not hate reverting & dropping `_latest`, I have asked around at NixCon and the consensus seems like we shouldn't do the breaking change in this particular case and instead mark it as vulnerable (i.e., handle it like we did in this PR).
+
+Sorry for causing such a mess and merging so quickly (did not want to postpone critical security patches), and hopefully we can reach a decision for the next stable cycle :)
