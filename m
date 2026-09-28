@@ -1,36 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/33] ttf2pt1: make use of `lib.licenses.mkLicense`
-Date: Mon, 28 Sep 2026 21:05:24 +0000
-Message-ID: <568021.patch.7fdf545ae516@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/33] xv: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:05:25 +0000
+Message-ID: <568021.patch.856f22377a18@nixpkgs.nixlore.dev>
 In-Reply-To: <568021@nixpkgs.nixlore.dev>
 References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/7fdf545ae5167dd83ea04b2d0b43f9bb8f8a99b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/856f22377a18e8a067661619a71c07d2605e1fe0
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tt/ttf2pt1/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/xv/xv/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tt/ttf2pt1/package.nix b/pkgs/by-name/tt/ttf2pt1/package.nix
-index c04bd07949c1..efaf1d040f6e 100644
---- a/pkgs/by-name/tt/ttf2pt1/package.nix
-+++ b/pkgs/by-name/tt/ttf2pt1/package.nix
-@@ -49,10 +49,11 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://ttf2pt1.sourceforge.net/index.html";
-     license = with lib.licenses; [
-       gpl2Plus
--      {
-+      (lib.licenses.mkLicense {
-+        shortName = "ttf2pt1";
-         fullName = "ttf2pt1 License";
-         url = "https://git.altlinux.org/gears/t/ttf2pt1.git?p=ttf2pt1.git;a=blob;f=ttf2pt1/COPYRIGHT;h=75e8f38e5a7638ee7d23892c86442ddcc35f4761;hb=f3cdb9f16159edf8115dc81520be9af791e846b2";
--      }
-+      })
-     ];
-     platforms = lib.platforms.linux;
-   };
+diff --git a/pkgs/by-name/xv/xv/package.nix b/pkgs/by-name/xv/xv/package.nix
+index bf7257646780..c91c501d9a66 100644
+--- a/pkgs/by-name/xv/xv/package.nix
++++ b/pkgs/by-name/xv/xv/package.nix
+@@ -41,7 +41,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Classic image viewer and editor for X";
+     homepage = "http://www.trilon.com/xv/";
+-    license = {
++    license = lib.licenses.mkLicense {
++      shortName = "xv";
+       fullName = "XV License";
+       url = "https://github.com/jasper-software/xv/blob/main/src/README";
+       free = false;
