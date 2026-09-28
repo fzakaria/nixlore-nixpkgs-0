@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmonster: drop
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/tests/flaresolverr: fetch local webpage
 Date: Mon, 28 Sep 2026 17:07:35 +0000
-Message-ID: <567836.r5342115890@nixpkgs.nixlore.dev>
-In-Reply-To: <567836@nixpkgs.nixlore.dev>
-References: <567836@nixpkgs.nixlore.dev>
+Message-ID: <567938.merged.1790615255@nixpkgs.nixlore.dev>
+In-Reply-To: <567938@nixpkgs.nixlore.dev>
+References: <567938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567836#pullrequestreview-5342115890
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567938
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fine by me if fabaff is fine with dropping.
-
-- Diff LGTM
-- Verified that `dbmonster` throws as expected on `x86_64-linux`
-- Verified that `nix-env -qaP -f . --show-trace` still passes
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into release-26.05 as dc8993a5c130c05a8565579014968a112d416d76.
