@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_netbox=5F4=5F6:_SSO_login_returns_405_=E2=80=94_built_again?= =?utf-8?q?st_social-auth-app-django_6.x,_NetBox_4.6_expects_5.9?=
-Date: Mon, 28 Sep 2026 11:45:05 +0000
-Message-ID: <566146.c5869186063@nixpkgs.nixlore.dev>
-In-Reply-To: <566146@nixpkgs.nixlore.dev>
-References: <566146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsecretspec: rename from secretspec-ffi; update to 0.21.0
+Date: Mon, 28 Sep 2026 11:46:09 +0000
+Message-ID: <566390.c5869200841@nixpkgs.nixlore.dev>
+In-Reply-To: <566390@nixpkgs.nixlore.dev>
+References: <566390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566146#issuecomment-5869186063
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566390#issuecomment-5869200841
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetBox 4.7.1 was just merged, can you check again?
+https://github.com/NixOS/nixpkgs/pull/567302
