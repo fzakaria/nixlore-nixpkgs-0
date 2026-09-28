@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdePackages.ktextaddons: 2.1.2 -> 2.2.0
-Date: Mon, 28 Sep 2026 01:34:41 +0000
-Message-ID: <567715.patch.4b91c2e3335c@nixpkgs.nixlore.dev>
-In-Reply-To: <567715@nixpkgs.nixlore.dev>
-References: <567715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] rustormy: init at 0.5.2
+Date: Mon, 28 Sep 2026 01:42:23 +0000
+Message-ID: <567716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567715/commits/4b91c2e3335cd53f447ecc42e8f3f834995245e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/misc/ktextaddons/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #567704.
 
-diff --git a/pkgs/kde/misc/ktextaddons/default.nix b/pkgs/kde/misc/ktextaddons/default.nix
-index 649d204f6d60..074e223d9021 100644
---- a/pkgs/kde/misc/ktextaddons/default.nix
-+++ b/pkgs/kde/misc/ktextaddons/default.nix
-@@ -8,11 +8,11 @@
- }:
- mkKdeDerivation rec {
-   pname = "ktextaddons";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/ktextaddons/ktextaddons-${version}.tar.xz";
--    hash = "sha256-87REiQTxZW1tfNWlV9Iv4cUGJOsy7TafNHJr7/nOBYk=";
-+    hash = "sha256-JrePq4LOdvoZ2NKkd1djHSHcrdtoFEQrbdKFPmXNWoE=";
-   };
- 
-   extraBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567716
+base-commit: d47b7b2754c8ee6e048e513b6f45c906e683c253
