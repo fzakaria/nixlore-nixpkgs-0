@@ -1,77 +1,81 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] zathuraPkgs.zathura_ps: cleanup and modernize
-Date: Mon, 28 Sep 2026 22:58:39 +0000
-Message-ID: <568046.patch.226d5c711c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] zathuraPkgs.zathura_wrapper: cleanup and modernize
+Date: Mon, 28 Sep 2026 22:58:40 +0000
+Message-ID: <568046.patch.c27a6132dbb1@nixpkgs.nixlore.dev>
 In-Reply-To: <568046@nixpkgs.nixlore.dev>
 References: <568046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/226d5c711c44f26f545e3a4f43cc4f6033f8744b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/c27a6132dbb15fb2b7d3a5507083840b6c2435b3
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- synchronize dependencies to upstream specification
+- inherit meta from zathura_core
 - add strictDeps and __structuredAttrs
 ---
- pkgs/applications/misc/zathura/ps/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ .../misc/zathura/core/default.nix             |  6 +++++
+ pkgs/applications/misc/zathura/wrapper.nix    | 22 +++++++++----------
+ 2 files changed, 17 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/ps/default.nix b/pkgs/applications/misc/zathura/ps/default.nix
-index 65a6960c400a..a4ecdb1bc78b 100644
---- a/pkgs/applications/misc/zathura/ps/default.nix
-+++ b/pkgs/applications/misc/zathura/ps/default.nix
-@@ -1,17 +1,17 @@
- {
--  stdenv,
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   meson,
-   ninja,
-   pkg-config,
-+  desktop-file-utils,
-+  appstream,
-   zathura_core,
-   girara,
-+  glib,
-+  cairo,
-   libspectre,
--  gettext,
--  desktop-file-utils,
--  appstream,
--  appstream-glib,
-   gitUpdater,
- }:
- 
-@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "zathura-ps";
-   version = "2026.07.18";
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index d2e552ea3751..0fd25f1a9346 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -120,6 +120,12 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://pwmt.org/projects/zathura";
+     description = "Core component for zathura PDF viewer";
++    longDescription = ''
++      Zathura is a highly customizable and functional PDF viewer based on the
++      poppler rendering library and the GTK toolkit. The idea behind zathura
++      is an application that provides a minimalistic and space saving interface
++      as well as an easy usage that mainly focuses on keyboard interaction.
++    '';
+     license = lib.licenses.zlib;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ mithicspirit ];
+diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
+index 46c602e15563..e44dc375e8a4 100644
+--- a/pkgs/applications/misc/zathura/wrapper.nix
++++ b/pkgs/applications/misc/zathura/wrapper.nix
+@@ -22,6 +22,9 @@ symlinkJoin {
+   inherit (zathura_core) version;
+   pname = "zathura-with-plugins";
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   src = fetchFromGitHub {
-     owner = "pwmt";
-     repo = "zathura-ps";
-@@ -30,16 +33,16 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    gettext
-     desktop-file-utils
-     appstream
--    appstream-glib
-   ];
+   paths =
+     with zathura_core;
+     [
+@@ -56,20 +59,17 @@ symlinkJoin {
+     '';
  
-   buildInputs = [
--    libspectre
-     zathura_core
-     girara
-+    glib
-+    cairo
-+    libspectre
-   ];
- 
-   env.PKG_CONFIG_ZATHURA_PLUGINDIR = "lib/zathura";
+   meta = {
+-    homepage = "https://pwmt.org/projects/zathura";
+-    description = "Highly customizable and functional PDF viewer";
+-    longDescription = ''
+-      Zathura is a highly customizable and functional PDF viewer based on the
+-      poppler rendering library and the GTK toolkit. The idea behind zathura
+-      is an application that provides a minimalistic and space saving interface
+-      as well as an easy usage that mainly focuses on keyboard interaction.
+-    '';
+-    license = lib.licenses.zlib;
+-    platforms = lib.platforms.unix;
++    inherit (zathura_core.meta)
++      homepage
++      description
++      longDescription
++      license
++      platforms
++      mainProgram
++      ;
+     maintainers = with lib.maintainers; [
+       TethysSvensson
+       mithicspirit
+     ];
+-    mainProgram = "zathura";
+   };
+ }
