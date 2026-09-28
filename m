@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pure-magic-rs: 0.5.0 -> 0.5.1
-Date: Mon, 28 Sep 2026 20:15:02 +0000
-Message-ID: <568005.patch.34fd21402609@nixpkgs.nixlore.dev>
-In-Reply-To: <568005@nixpkgs.nixlore.dev>
-References: <568005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpxtool: 0.34.1 -> 0.34.6
+Date: Mon, 28 Sep 2026 20:15:12 +0000
+Message-ID: <567761.r5344097935@nixpkgs.nixlore.dev>
+In-Reply-To: <567761@nixpkgs.nixlore.dev>
+References: <567761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568005/commits/34fd21402609fe0a16a2d98b6eed82a1206fbe61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567761#pullrequestreview-5344097935
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pure-magic-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pure-magic-rs/default.nix b/pkgs/development/python-modules/pure-magic-rs/default.nix
-index 4d8f8903209c..eb25406305ad 100644
---- a/pkgs/development/python-modules/pure-magic-rs/default.nix
-+++ b/pkgs/development/python-modules/pure-magic-rs/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pure-magic-rs";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,12 +16,12 @@ buildPythonPackage (finalAttrs: {
-     owner = "qjerome";
-     repo = "magic-rs";
-     tag = "pure-magic-rs-v${finalAttrs.version}";
--    hash = "sha256-9YYspquAyBTxHmRUJ2qrmgpndtyTa4A7rwSA6HAqM5M=";
-+    hash = "sha256-NeFqBdxB4cYSrhA44dnr8n7kcrF/CdCcejO3im5RcpQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-sNQfWaWoN+VUSB9DVtt4MTwsxCEZQ3lzyIv9Fwi/Kfw=";
-+    hash = "sha256-HFpI7kNKH4ctDyJtB1Rvg/3act5vwWcxLd2DJ4W9JbY=";
-   };
- 
-   buildAndTestSubdir = "python";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
