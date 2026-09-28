@@ -1,27 +1,35 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
-Date: Mon, 28 Sep 2026 22:56:25 +0000
-Message-ID: <567985.rc4127811308@nixpkgs.nixlore.dev>
-In-Reply-To: <567985.patch.8d8f6400a4cf@nixpkgs.nixlore.dev>
-References: <567985@nixpkgs.nixlore.dev> <567985.patch.8d8f6400a4cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-bundle: 0.9.0 -> 0.12.0
+Date: Mon, 28 Sep 2026 22:58:14 +0000
+Message-ID: <567563.rc4127822540@nixpkgs.nixlore.dev>
+In-Reply-To: <567563.patch.ea2e2b146a72@nixpkgs.nixlore.dev>
+References: <567563@nixpkgs.nixlore.dev> <567563.patch.ea2e2b146a72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#discussion_r4127811308
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567563#discussion_r4127822540
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sockseek/package.nix b/pkgs/by-name/so/sockseek/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
+> @@ -53,12 +51,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
 > [...]
-> +    "Sockseek.Cli/Sockseek.Cli.csproj"
-> +  ];
-> +  nugetDeps = ./deps.json;
-> +  runtimeDeps = [
-> +    icu
-> +    libgcc
-> +    openssl
-> +    gccNGPackages.libstdcxx
+>    meta = {
+>      description = "Wrap rust executables in OS-specific app bundles";
+> -    mainProgram = "cargo-bundle";
+> +    longDescription = ''
+> +      cargo-bundle is a tool used to generate installers or app bundles for
+> +      executables built with cargo. It can create .app and .dmg bundles for
+> +      macOS, .deb packages and AppImage bundles for Linux, and .msi
+> +      installers for Windows (iOS and Windows support is experimental).
 
-Is this for libstdc++.so?  If so, I wonder if using `(lib.getLib stdenv.cc.cc)` would work, because it would probably be more portable.
+I would also suggest semantic line-splitting here, e.g. (but there may be better options):
+
+
+```suggestion
+      cargo-bundle is a tool used to generate installers
+      or app bundles for executables built with cargo.
+      It can create .app and .dmg bundles for macOS, .deb packages and AppImage bundles for Linux,
+      and .msi installers for Windows (iOS and Windows support is experimental).
+```
