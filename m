@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-go: 1.9.1 -> 1.9.2
-Date: Mon, 28 Sep 2026 02:06:38 +0000
-Message-ID: <567579.c5862018983@nixpkgs.nixlore.dev>
-In-Reply-To: <567579@nixpkgs.nixlore.dev>
-References: <567579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: 0.7.7 -> 0.7.9
+Date: Mon, 28 Sep 2026 02:06:39 +0000
+Message-ID: <567585.c5862019117@nixpkgs.nixlore.dev>
+In-Reply-To: <567585@nixpkgs.nixlore.dev>
+References: <567585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567579#issuecomment-5862018983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567585#issuecomment-5862019117
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paepckehh wants to merge this PR.
+@chillcicada wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
