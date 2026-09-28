@@ -1,41 +1,45 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] git: don't patch test script shebangs
-Date: Mon, 28 Sep 2026 17:43:31 +0000
-Message-ID: <567961.patch.27c3b80506b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] git: drop obsolete cross RUST_TARGET_DIR substitution
+Date: Mon, 28 Sep 2026 17:43:32 +0000
+Message-ID: <567961.patch.885841efdf49@nixpkgs.nixlore.dev>
 In-Reply-To: <567961@nixpkgs.nixlore.dev>
 References: <567961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961/commits/27c3b80506b52e8ef7c195c8b0082b2b6a88afc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961/commits/885841efdf491abdad7893f474676a85dc6a7a35
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As proven by the need for 945c71b6e5d3 (git: set SHELL_PATH to `sh`, not
-`bash`, 2026-09-28), the shebangs in the test scripts aren't actually
-used when executing the test scripts.  Instead, the shell that's used is
-governed by the options passed to the `make` commands that run the
-tests.
+Git 2.56.0 no longer has a `RUST_TARGET_DIR` variable in its Makefile,
+so the `--replace-fail` substitution broke every cross and static build
+with `rustSupport` enabled.  Upstream now derives the library path from
+`CARGO_BUILD_TARGET` itself:
 
-Save a few seconds during every git build by skipping the unnecessary
-step of patching the shebangs in the 1000+ test scripts.
+    RUST_LIB = target$(if $(CARGO_BUILD_TARGET),/$(CARGO_BUILD_TARGET))/...
+
+and we already export `CARGO_BUILD_TARGET` when cross-compiling, so the
+substitution can simply go.
+
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/gi/git/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/gi/git/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index feb898bd5068..56eaf458c8cb 100644
+index 56eaf458c8cb..68e7a6addcb7 100644
 --- a/pkgs/by-name/gi/git/package.nix
 +++ b/pkgs/by-name/gi/git/package.nix
-@@ -148,10 +148,6 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace contrib/credential/libsecret/Makefile \
-         --replace-fail 'pkg-config' "$PKG_CONFIG"
-   ''
--  + lib.optionalString finalAttrs.doInstallCheck ''
--    # ensure we are using the correct shell when executing the test scripts
--    patchShebangs t/*.sh
--  ''
-   + lib.optionalString withSsh ''
-     for x in connect.c git-gui/lib/remote_add.tcl ; do
+@@ -153,11 +153,6 @@ stdenv.mkDerivation (finalAttrs: {
        substituteInPlace "$x" \
+         --subst-var-by ssh "${openssh}/bin/ssh"
+     done
+-  ''
+-  + lib.optionalString (rustSupport && (stdenv.buildPlatform != stdenv.hostPlatform)) ''
+-    substituteInPlace Makefile \
+-      --replace-fail "RUST_TARGET_DIR = target/" \
+-                     "RUST_TARGET_DIR = target/${stdenv.hostPlatform.rust.cargoShortTarget}/"
+   '';
+ 
+   nativeBuildInputs = [
