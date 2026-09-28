@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazyworktree: 1.50.0 -> 1.50.1
-Date: Mon, 28 Sep 2026 07:59:56 +0000
-Message-ID: <567770.patch.b4ff75e5b1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <567770@nixpkgs.nixlore.dev>
-References: <567770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: add `withBreakingChanges` override parameter
+Date: Mon, 28 Sep 2026 08:02:42 +0000
+Message-ID: <567771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567770/commits/b4ff75e5b1ea1093ca63ca6415f8103065f06ef5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567771
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazyworktree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Git v3.0 is currently being planned upstream, and will include a variety
+of breaking changes.  To allow those changes to be tested, add a
+`withBreakingChanges` argument to the `git` package definition.
 
-diff --git a/pkgs/by-name/la/lazyworktree/package.nix b/pkgs/by-name/la/lazyworktree/package.nix
-index f2a902f82530..3374725ea89f 100644
---- a/pkgs/by-name/la/lazyworktree/package.nix
-+++ b/pkgs/by-name/la/lazyworktree/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lazyworktree";
--  version = "1.50.0";
-+  version = "1.50.1";
- 
-   src = fetchFromGitHub {
-     owner = "chmouel";
-     repo = "lazyworktree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UZ6sentKl0XkqdWOQhj/3sb6ArFfoboBD/vjGb9mVro=";
-+    hash = "sha256-JLATYk1lGmMljMdfHnL6HOByRpxsMtj/SiUN4y2mQJg=";
-   };
- 
--  vendorHash = "sha256-1k0BBXmWeP4trSKhSmz2m25H1qmYlusj1evrK+4qLrQ=";
-+  vendorHash = "sha256-Y46/ewBZqxLgxsFtAt2lh+jIwwLnNiso7tY4tj5nqec=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+This flag isn't used anywhere in Nixpkgs: it's purely a convenience flag
+for people like me who want to start testing the potentially breaking
+changes before they're finally released with downstream overrides or
+overlays.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567771
+base-commit: 4b539d5ab1ce7fc1cf1b027f3b4bd67d671d625a
