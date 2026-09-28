@@ -1,15 +1,41 @@
-From: "kalishxern" <kalishxern@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_swiftPackages.{llvmPackages.libclang,swift-foun?= =?utf-8?q?dation}:_fixes_for_sta=E2=80=A6?=
-Date: Mon, 28 Sep 2026 12:54:39 +0000
-Message-ID: <567863.patch.00f1966b1285@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] libfaketime: fix build on darwin
+Date: Mon, 28 Sep 2026 12:54:40 +0000
+Message-ID: <567863.patch.c468091956d9@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/00f1966b1285abf92bcf6d65d0b888c2f54d255d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/c468091956d9c4a3a380cdf0c658de78684c95d0
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00f1966b1285abf92bcf6d65d0b888c2f54d255d is a merge and has no patch of its own.]
+another patch which doesn't apply on the older version that darwin is
+on, compared to non-darwin platforms. these platform-specific versions
+are extremely cursed. hopefully we can upgrade and unify soon.
+---
+ pkgs/by-name/li/libfaketime/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+index 7bc9995e09d8..26b25f9f4ea2 100644
+--- a/pkgs/by-name/li/libfaketime/package.nix
++++ b/pkgs/by-name/li/libfaketime/package.nix
+@@ -34,13 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./nix-store-date.patch
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     # Fixes build w/ glibc-2.44
+     (fetchpatch {
+       url = "https://github.com/wolfcw/libfaketime/commit/dbe865dfdba0145d993d70b7fd4ec88b2f47554b.patch";
+       hash = "sha256-pn9MInefa4ZKuOorGEpi/sDQOQamCakjdYOkFSNA2VQ=";
+     })
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     # GCC 16's unused variable analysis is more advanced than previous
+     # versions, and detects that these variables are unused.
+     # https://github.com/wolfcw/libfaketime/pull/528
