@@ -1,12 +1,12 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fifechan: init at 0.1.5
-Date: Mon, 28 Sep 2026 12:54:55 +0000
-Message-ID: <567865.patch.7ab4a1b17b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.fifengine: init at 0.4.3
+Date: Mon, 28 Sep 2026 12:54:56 +0000
+Message-ID: <567865.patch.084bbe59054d@nixpkgs.nixlore.dev>
 In-Reply-To: <567865@nixpkgs.nixlore.dev>
 References: <567865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567865/commits/7ab4a1b17b7f7762d686297f14da58ab7d5da0f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567865/commits/084bbe59054da2b466d764c11c9b01551b2471b2
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,74 +14,158 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/fi/fifechan/package.nix | 61 ++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/fi/fifechan/package.nix
+ .../python-modules/fifengine/default.nix      | 131 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 133 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fifengine/default.nix
 
-diff --git a/pkgs/by-name/fi/fifechan/package.nix b/pkgs/by-name/fi/fifechan/package.nix
+diff --git a/pkgs/development/python-modules/fifengine/default.nix b/pkgs/development/python-modules/fifengine/default.nix
 new file mode 100644
-index 000000000000..4ac0bbba11bb
+index 000000000000..d8e34d97a2fe
 --- /dev/null
-+++ b/pkgs/by-name/fi/fifechan/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/fifengine/default.nix
+@@ -0,0 +1,131 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchpatch,
++  toPythonModule,
++  python,
++  pythonImportsCheckHook,
 +  cmake,
++  swig,
++  boost,
++  fifechan,
++  freealut,
++  glew,
 +  libGL,
++  libogg,
++  libpng,
++  libvorbis,
++  libxcursor,
++  openal,
 +  SDL2,
 +  SDL2_image,
-+  nix-update-script,
++  SDL2_ttf,
++  tinyxml,
++  zlib,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fifechan";
-+  # Do not bump on its own: 0.2.0+ renamed core widget classes and fifengine
-+  # 0.4.3 does not build against it. Both move together at fifengine 0.5.0.
-+  version = "0.1.5";
++let
++  # Debian maintains the only patch set for the 0.4.x line, pinned to the
++  # commit behind the fife 0.4.3-1 upload.
++  debianPatch =
++    { name, hash }:
++    fetchpatch {
++      inherit name hash;
++      url = "https://salsa.debian.org/games-team/fife/-/raw/913e09dd8ec30530fb08e1a3e12c885d228cb3fd/debian/patches/${name}";
++    };
++in
++toPythonModule (
++  stdenv.mkDerivation (finalAttrs: {
++    pname = "fifengine";
++    # Snapshot release preserving the 0.4.x line; master is being rewritten
++    # towards 0.5.0 and is not a drop-in successor.
++    version = "0.4.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "fifengine";
-+    repo = "fifechan";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jzmZYfB4B9CFWgZvIXsmWic8TgUW7toz2FDozNIio0E=";
-+  };
++    src = fetchFromGitHub {
++      owner = "fifengine";
++      repo = "fifengine";
++      tag = finalAttrs.version;
++      hash = "sha256-DQv4SZo3SqlkpY8K0w/AiJk9WXEeb2ubKGQHynX4M+k=";
++    };
 +
-+  postPatch = ''
-+    # CMake 4 dropped compatibility with < 3.5.
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.6.0)" "cmake_minimum_required(VERSION 3.10)"
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    libGL # builds libfifechan_opengl, which fifengine requires
-+    SDL2
-+    SDL2_image
-+  ];
-+
-+  __structuredAttrs = true;
-+
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "0\\.1\\..*"
++    patches = [
++      # Drop the python-future dependency.
++      (debianPatch {
++        name = "remove_future.patch";
++        hash = "sha256-XpvUxkFC2joaC3Or8Yq+nQjJWwXcQ4DpPYEDJjffIW0=";
++      })
++      # boost::filesystem::extension() was removed in Boost 1.85.
++      (debianPatch {
++        name = "Fix-build-against-boost-1.85.patch";
++        hash = "sha256-BxqT8Kmy+syncMOxVkirquKv+RtKTTSLqOuWM4EShUE=";
++      })
++      # SWIG 4 stopped generating classes for C++ typedefs; re-add
++      # fife.ModelCoordinate and friends, which consumers use.
++      (debianPatch {
++        name = "swig-typedef.patch";
++        hash = "sha256-DbY3Z1oNkLIBj0riJsVE0rZF6uI5idpEGGoFAdD0epU=";
++      })
++      # Let external CXXFLAGS override the hardcoded -O2.
++      (debianPatch {
++        name = "buildflags_order.patch";
++        hash = "sha256-EAa76VHZG7p5KHuYAphmSE3ZOcMfp0rcinNhXqt/EtU=";
++      })
++      # Boost.System was removed in 1.89.
++      (debianPatch {
++        name = "boost-1.89.patch";
++        hash = "sha256-+ak0dxthhPzQjtqaxNhqZAqh4MuPbkSN30K7DGMOOK4=";
++      })
++      # Corrects the version, and lowers cmake_minimum_required so that
++      # swig_add_library() keeps creating the `_fife` target the install
++      # rules reference (pre-CMP0078 behaviour).
++      (debianPatch {
++        name = "cmake_fix.patch";
++        hash = "sha256-ekz8evV36TulJ1MH55RtuQVVwqcIKl8jZ91O/V2Fw1s=";
++      })
 +    ];
-+  };
 +
-+  meta = {
-+    description = "C++ GUI library designed for games, used by the FIFE engine";
-+    homepage = "https://fifengine.github.io/fifechan/";
-+    license = with lib.licenses; [
-+      lgpl21Plus
-+      bsd3
++    nativeBuildInputs = [
++      cmake
++      swig
++      python
++      pythonImportsCheckHook
 +    ];
-+    maintainers = with lib.maintainers; [ FlorianFranzen ];
-+    # Upstream supports macOS, but only Linux is tested here.
-+    platforms = lib.platforms.linux;
-+  };
-+})
++
++    buildInputs = [
++      boost
++      fifechan
++      freealut
++      glew
++      libGL
++      libogg
++      libpng
++      libvorbis
++      libxcursor
++      openal
++      python
++      SDL2
++      SDL2_image
++      SDL2_ttf
++      tinyxml
++      zlib
++    ];
++
++    cmakeFlags = [
++      (lib.cmakeFeature "PYTHON_EXECUTABLE" "${python.interpreter}")
++      (lib.cmakeFeature "PYTHON_SITE_PACKAGES" "${placeholder "out"}/${python.sitePackages}")
++      (lib.cmakeFeature "OPENALSOFT_INCLUDE_DIR" "${openal}/include")
++      "-Wno-dev"
++    ];
++
++    pythonImportsCheck = [ "fife.fife" ];
++
++    meta = {
++      description = "Multi-platform isometric game engine with Python bindings";
++      homepage = "https://www.fifengine.net/";
++      license = lib.licenses.lgpl21Plus;
++      maintainers = with lib.maintainers; [ FlorianFranzen ];
++      platforms = lib.platforms.linux;
++    };
++  })
++)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 090abeec5b9d..39ef55fd814a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6075,6 +6075,8 @@ self: super: with self; {
+ 
+   fields = callPackage ../development/python-modules/fields { };
+ 
++  fifengine = callPackage ../development/python-modules/fifengine { };
++
+   file-read-backwards = callPackage ../development/python-modules/file-read-backwards { };
+ 
+   filebrowser-safe = callPackage ../development/python-modules/filebrowser-safe { };
