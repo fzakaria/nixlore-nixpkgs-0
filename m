@@ -1,48 +1,38 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wally-cli: use the 2.0.1-osx tag
-Date: Mon, 28 Sep 2026 17:21:33 +0000
-Message-ID: <567951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wally-cli: use the 2.0.1-osx tag
+Date: Mon, 28 Sep 2026 17:21:34 +0000
+Message-ID: <567951.patch.1803998d6a75@nixpkgs.nixlore.dev>
+In-Reply-To: <567951@nixpkgs.nixlore.dev>
+References: <567951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567951/commits/1803998d6a756bf15458dcfd026f328bbf7312ea
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream tags per platform, so `2.0.1` exists twice. `2.0.1-osx` is ten months newer than the `2.0.1-linux`, so we pin the newer version instead, which fixes flashing on darwin as a result.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567951
-base-commit: e38f76b59c8d2c5b128f579cd101799af47ee5c0
+ pkgs/by-name/wa/wally-cli/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wally-cli/package.nix b/pkgs/by-name/wa/wally-cli/package.nix
+index 2132ee899a57..e369856be642 100644
+--- a/pkgs/by-name/wa/wally-cli/package.nix
++++ b/pkgs/by-name/wa/wally-cli/package.nix
+@@ -19,11 +19,12 @@ buildGoModule (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "zsa";
+     repo = "wally-cli";
+-    rev = "${finalAttrs.version}-linux";
+-    sha256 = "NuyQHEygy4LNqLtrpdwfCR+fNy3ZUxOClVdRen6AXMc=";
++    # The newer of two 2.0.1 tags; fixes flashing on darwin.
++    tag = "${finalAttrs.version}-osx";
++    hash = "sha256-8CJreOB+I07oj9dnJIKNnyoekcBy9tmo5qBwYq3qY4E=";
+   };
+ 
+-  vendorHash = "sha256-HffgkuKmaOjTYi+jQ6vBlC50JqqbYiikURT6TCqL7e0=";
++  vendorHash = "sha256-m2QuNd0/cfAdFdVzctG+E7t/OsslcufXyh6HX2i1KKg=";
+ 
+   meta = {
+     description = "Tool to flash firmware to mechanical keyboards";
