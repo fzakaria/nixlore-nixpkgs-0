@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/tcl: document versioned package sets
-Date: Mon, 28 Sep 2026 09:06:22 +0000
-Message-ID: <567788.r5336293074@nixpkgs.nixlore.dev>
-In-Reply-To: <567788@nixpkgs.nixlore.dev>
-References: <567788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] nixos/nextcloud: revert warning about 33 and 34 being legacy versions
+Date: Mon, 28 Sep 2026 09:06:33 +0000
+Message-ID: <567789.r5336294959@nixpkgs.nixlore.dev>
+In-Reply-To: <567789@nixpkgs.nixlore.dev>
+References: <567789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567788#pullrequestreview-5336293074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567789#pullrequestreview-5336294959
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
