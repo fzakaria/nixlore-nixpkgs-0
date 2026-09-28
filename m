@@ -1,52 +1,60 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.authlib: 1.7.2 -> 1.8.0
-Date: Mon, 28 Sep 2026 22:07:20 +0000
-Message-ID: <568038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.authlib: 1.7.2 -> 1.8.0
+Date: Mon, 28 Sep 2026 22:07:21 +0000
+Message-ID: <568038.patch.1a9ba8d7e045@nixpkgs.nixlore.dev>
+In-Reply-To: <568038@nixpkgs.nixlore.dev>
+References: <568038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568038/commits/1a9ba8d7e0453bce35f153cbaa26120d79bdcb2e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/lepture/authlib/blob/v1.8.0/docs/upgrades/changelog.rst
-https://kb.cert.org/vuls/id/762428
 
 Fixes: CVE-2026-96760
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568038
-base-commit: 47d30a23c646bd36404d924efcec16e04d424018
+ pkgs/development/python-modules/authlib/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index ad43273b5d7a..45754efc55e7 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -6,7 +6,7 @@
+   fetchFromGitHub,
+   flask-sqlalchemy,
+   flask,
+-  httpx,
++  httpx2,
+   joserfc,
+   mock,
+   django,
+@@ -24,14 +24,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "authlib";
+-  version = "1.7.2";
++  version = "1.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "authlib";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FLSe9piZoFlOAutzoMcgygbsJsR8uSlZWqdNBU6D+aE=";
++    hash = "sha256-/RfE5RKzQnZRe+V3ZTBu+890tV1Ybcd8SnazKMG0jQc=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
+       cachelib
+       django
+       flask
+-      httpx
++      httpx2
+       requests
+       starlette
+     ]
