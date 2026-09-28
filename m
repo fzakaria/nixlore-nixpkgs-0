@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sas.sas-lsp: 1.20.0 -> 1.21.0
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.103.1 -> 2.103.3
 Date: Mon, 28 Sep 2026 20:57:22 +0000
-Message-ID: <567559.merged.1790629042@nixpkgs.nixlore.dev>
-In-Reply-To: <567559@nixpkgs.nixlore.dev>
-References: <567559@nixpkgs.nixlore.dev>
+Message-ID: <567973.merged.1790629042@nixpkgs.nixlore.dev>
+In-Reply-To: <567973@nixpkgs.nixlore.dev>
+References: <567973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567559
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b322d3203ed00d769a850fdeddf4b0518e66c1.
+Merged into master as a66736e695e8fbd9a7e20ea3e1e89c841c1ac511.
