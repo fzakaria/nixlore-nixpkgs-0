@@ -1,15 +1,16 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
-Date: Mon, 28 Sep 2026 11:41:04 +0000
-Message-ID: <566817.c5869130577@nixpkgs.nixlore.dev>
-In-Reply-To: <566817@nixpkgs.nixlore.dev>
-References: <566817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.9.0 -> 2026.9.2
+Date: Mon, 28 Sep 2026 12:17:40 +0000
+Message-ID: <566983.c5869673894@nixpkgs.nixlore.dev>
+In-Reply-To: <566983@nixpkgs.nixlore.dev>
+References: <566983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817#issuecomment-5869130577
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566983#issuecomment-5869673894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://groups.google.com/g/fcitx/c/5QQd7_q9AUc/m/RtSlAfYxBgAJ)
+Successfully created backport PR for `release-26.05`:
+- #567851
