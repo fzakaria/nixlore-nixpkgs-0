@@ -1,30 +1,30 @@
-From: "saylesss88" <saylesss87@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdbook-rss-feed: add the creator as co-maintainer
-Date: Mon, 28 Sep 2026 22:23:22 +0000
-Message-ID: <568042.patch.32490a192c62@nixpkgs.nixlore.dev>
-In-Reply-To: <568042@nixpkgs.nixlore.dev>
-References: <568042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-rss-feed: 1.10.2 -> 2.0.0
+Date: Mon, 28 Sep 2026 22:24:19 +0000
+Message-ID: <568012.c5879835568@nixpkgs.nixlore.dev>
+In-Reply-To: <568012@nixpkgs.nixlore.dev>
+References: <568012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568042/commits/32490a192c62d98cb71e138434f1f767b8327700
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568012#issuecomment-5879835568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook-rss-feed/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@pinage404 wants to merge this PR.
 
-diff --git a/pkgs/by-name/md/mdbook-rss-feed/package.nix b/pkgs/by-name/md/mdbook-rss-feed/package.nix
-index 3d7b85e20ea6..b6c89e011da6 100644
---- a/pkgs/by-name/md/mdbook-rss-feed/package.nix
-+++ b/pkgs/by-name/md/mdbook-rss-feed/package.nix
-@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       matthiasbeyer
-+      saylesss88
-       pinage404
-     ];
-     mainProgram = "mdbook-rss-feed";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pinage404 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pinage404 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
