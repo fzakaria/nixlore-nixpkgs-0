@@ -1,51 +1,26 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: revert warning about 33 and 34 being legacy versions
-Date: Mon, 28 Sep 2026 09:05:53 +0000
-Message-ID: <567789.patch.316bf9ad3867@nixpkgs.nixlore.dev>
-In-Reply-To: <567789@nixpkgs.nixlore.dev>
-References: <567789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/tcl: document versioned package sets
+Date: Mon, 28 Sep 2026 09:06:22 +0000
+Message-ID: <567788.r5336293074@nixpkgs.nixlore.dev>
+In-Reply-To: <567788@nixpkgs.nixlore.dev>
+References: <567788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567789/commits/316bf9ad3867075cde840697df2c960b81def85c
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567788#pullrequestreview-5336293074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: partially reverting backport
----
- nixos/modules/services/web-apps/nextcloud.md  | 5 +++--
- nixos/modules/services/web-apps/nextcloud.nix | 4 +---
- 2 files changed, 4 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
-index c4fb11759d26..061ee4e4a4c9 100644
---- a/nixos/modules/services/web-apps/nextcloud.md
-+++ b/nixos/modules/services/web-apps/nextcloud.md
-@@ -5,8 +5,9 @@ self-hostable cloud platform. The server setup can be automated using
- [services.nextcloud](#opt-services.nextcloud.enable). A
- desktop client is packaged at `pkgs.nextcloud-client`.
- 
--The current default by NixOS is `nextcloud35` which is also the latest
--major version available.
-+The current default by NixOS 26.05 is `nextcloud33` which was the latest
-+major version available at the time of release.
-+The latest major version is also available as `nextcloud35`, upon explicit upgrade.
- 
- ## Basic usage {#module-services-nextcloud-basic-usage}
- 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 7425fa116d31..627d9a3b2a0f 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1230,9 +1230,7 @@ in
-           ++ (lib.optional (lib.versionOlder cfg.package.version "30") (upgradeWarning 29 "24.11"))
-           ++ (lib.optional (lib.versionOlder cfg.package.version "31") (upgradeWarning 30 "25.05"))
-           ++ (lib.optional (lib.versionOlder cfg.package.version "32") (upgradeWarning 31 "25.11"))
--          ++ (lib.optional (lib.versionOlder cfg.package.version "33") (upgradeWarning 32 "26.05"))
--          ++ (lib.optional (lib.versionOlder cfg.package.version "34") (upgradeWarning 33 "26.05"))
--          ++ (lib.optional (lib.versionOlder cfg.package.version "35") (upgradeWarning 34 "26.05"));
-+          ++ (lib.optional (lib.versionOlder cfg.package.version "33") (upgradeWarning 32 "26.05"));
- 
-         services.nextcloud.package = lib.mkDefault (
-           if pkgs ? nextcloud then
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
