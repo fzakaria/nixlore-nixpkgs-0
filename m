@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "iErik" <iErik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gerrit: security issues < 3.14.3, < 3.13.9
-Date: Mon, 28 Sep 2026 01:03:24 +0000
-Message-ID: <566777.closed.1790557404@nixpkgs.nixlore.dev>
-In-Reply-To: <566777@nixpkgs.nixlore.dev>
-References: <566777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rift-wm: 0.5.5 -> 0.6.1
+Date: Mon, 28 Sep 2026 04:15:00 +0000
+Message-ID: <566698.c5863231666@nixpkgs.nixlore.dev>
+In-Reply-To: <566698@nixpkgs.nixlore.dev>
+References: <566698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566777
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566698#issuecomment-5863231666
+X-GitHub-Login: iErik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@eveeifyeve Fixed, sorry.
