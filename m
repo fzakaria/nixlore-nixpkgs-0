@@ -1,10 +1,12 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] gtk4: 4.22.4 -> 4.22.5
-Date: Mon, 28 Sep 2026 09:21:42 +0000
-Message-ID: <567799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: 4.22.4 -> 4.22.5
+Date: Mon, 28 Sep 2026 09:21:43 +0000
+Message-ID: <567799.patch.51e2aab1e1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <567799@nixpkgs.nixlore.dev>
+References: <567799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567799/commits/51e2aab1e1d985bf82aca1d85e383b5c9b35662a
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gtk/-/compare/4.22.4...4.22.5
 
-This is not going into unstable because unstable is soon going to be on GNOME 51 (https://github.com/NixOS/nixpkgs/pull/559510).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. — Only `gtk4-demo`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: GNOME 50.5 will only reach stable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567799
-base-commit: 3b220760d45059679e9ce7eebdea7a31e9e1117f
+ pkgs/by-name/gt/gtk4/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk4/package.nix b/pkgs/by-name/gt/gtk4/package.nix
+index 9b7807508a35..bf8eb18cc801 100644
+--- a/pkgs/by-name/gt/gtk4/package.nix
++++ b/pkgs/by-name/gt/gtk4/package.nix
+@@ -4,7 +4,6 @@
+   buildPackages,
+   replaceVars,
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   docutils,
+   gettext,
+@@ -76,7 +75,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.22.4";
++  version = "4.22.5";
+ 
+   outputs = [
+     "out"
+@@ -92,17 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor finalAttrs.version}/gtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Ub2fYMfSOmZaVWxzZMIfsuTiglZrPn4JJFXo+RAzCJM=";
++    hash = "sha256-f9cl3rLLP43CGK2GLFBW/4VI9J07DkCBeW5ETCLRloY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-32bit-VkImage-null.patch";
+-      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/10d43de8f4f942cb591ada3103474bd7213425f1.patch";
+-      hash = "sha256-DJIL6M3XcsjBoMO77OxNi84d1DxAphAfot3N7Nq1QqQ=";
+-    })
+-  ];
+-
+   depsBuildBuild = [
+     pkg-config
+   ];
