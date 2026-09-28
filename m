@@ -1,19 +1,19 @@
-From: "bbalp" <bbalp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatpak: 1.16.6 -> 1.16.7
-Date: Mon, 28 Sep 2026 17:42:51 +0000
-Message-ID: <552987.c5875382971@nixpkgs.nixlore.dev>
-In-Reply-To: <552987@nixpkgs.nixlore.dev>
-References: <552987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mail-parser: 4.5.0 -> 4.6.5
+Date: Mon, 28 Sep 2026 19:22:18 +0000
+Message-ID: <552887.r5343548704@nixpkgs.nixlore.dev>
+In-Reply-To: <552887@nixpkgs.nixlore.dev>
+References: <552887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552987#issuecomment-5875382971
-X-GitHub-Login: bbalp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552887#pullrequestreview-5343548704
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New security fixes backported on [1.16.x](https://github.com/flatpak/flatpak/commits/flatpak-1.16.x/), from <https://github.com/flatpak/flatpak/releases/tag/1.18.4>.
+Approved.
 
-This is not yet backported in Debian, but Simon McVittie (Debian maintainer) contributed to these backports in 1.16.x, and these vulnerabilities are flagged on trixie's flatpak. <https://tracker.debian.org/pkg/flatpak>
+Change looks good to me.
 
-Edit: Now accepted in Debian's stable-security
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
