@@ -1,19 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: auto migrate database
-Date: Mon, 28 Sep 2026 11:05:52 +0000
-Message-ID: <559092.r5337610227@nixpkgs.nixlore.dev>
-In-Reply-To: <559092@nixpkgs.nixlore.dev>
-References: <559092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlibm: 0.8.7 -> 0.8.8
+Date: Mon, 28 Sep 2026 23:44:22 +0000
+Message-ID: <559120.c5880837144@nixpkgs.nixlore.dev>
+In-Reply-To: <559120@nixpkgs.nixlore.dev>
+References: <559120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559092#pullrequestreview-5337610227
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559120#issuecomment-5880837144
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I forgot to review this, but since you requested my review explicitly: looks good (even though it's already merged) :)
-
-Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
+@ofborg build openlibm
