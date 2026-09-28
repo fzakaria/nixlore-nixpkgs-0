@@ -1,64 +1,44 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis-plus-plus: add patch for gcc 16
-Date: Mon, 28 Sep 2026 23:31:54 +0000
-Message-ID: <568054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis-plus-plus: add patch for gcc 16
+Date: Mon, 28 Sep 2026 23:31:55 +0000
+Message-ID: <568054.patch.2a8bf999b567@nixpkgs.nixlore.dev>
+In-Reply-To: <568054@nixpkgs.nixlore.dev>
+References: <568054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568054/commits/2a8bf999b567eafa451a63bef83db18b51272879
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-redis-plus-plus failed to build in nixpkgs master with GCC 16 due to several `-Werror=maybe-uninitialized`. Apply [upstream workaround](https://github.com/sewenew/redis-plus-plus/issues/678).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-## `nixpkgs-review` result
+ pkgs/by-name/re/redis-plus-plus/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `2a8bf999b567eafa451a63bef83db18b51272879`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- redis-plus-plus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/568054
-base-commit: bacda13ecd20297600fdf55241d5751c2ac9c5b9
+diff --git a/pkgs/by-name/re/redis-plus-plus/package.nix b/pkgs/by-name/re/redis-plus-plus/package.nix
+index 5188c3bcc6da..530f2d05ad9a 100644
+--- a/pkgs/by-name/re/redis-plus-plus/package.nix
++++ b/pkgs/by-name/re/redis-plus-plus/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   hiredis,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+@@ -24,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./0001-Fix-pkg-config-paths.patch
++
++    # https://github.com/sewenew/redis-plus-plus/issues/678
++    (fetchpatch2 {
++      name = "walk-around-gcc-16-bug.patch";
++      url = "https://github.com/sewenew/redis-plus-plus/commit/4b4cd0dc2931e96842ef05e165673b8679e32f48.patch?full_index=1";
++      hash = "sha256-neZj/J9nRg3Ft/+wQcRzvTjwm41odNnEfHnrs8/KiL4=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
