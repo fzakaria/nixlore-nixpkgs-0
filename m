@@ -1,39 +1,53 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/57] perlPackages.IOCompress: 2.220 -> 2.221
-Date: Mon, 28 Sep 2026 16:18:41 +0000
-Message-ID: <567931.patch.3cadb4dafa90@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/57] perlPackages.HTTPMessage: 6.45 -> 7.02
+Date: Mon, 28 Sep 2026 16:18:42 +0000
+Message-ID: <567931.patch.cb699ed77116@nixpkgs.nixlore.dev>
 In-Reply-To: <567931@nixpkgs.nixlore.dev>
 References: <567931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/3cadb4dafa9032d3e9251283a4e3550a5812e250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/cb699ed771166c9959ec00646784c5b2b30a9037
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Required by libwww-perl 6.83.
+
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit a06c0268f6fadd8d6a070df7f3bf30cec3ee0237)
+(cherry picked from commit d95a5e6344e6e7b308e6c6e35cadfd37da5229a9)
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bc3f97886d79..e247acf9f7f1 100644
+index e247acf9f7f1..69aa8fd91985 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17720,10 +17720,10 @@ with self;
+@@ -17042,10 +17042,10 @@ with self;
  
-   IOCompress = buildPerlPackage {
-     pname = "IO-Compress";
--    version = "2.220";
-+    version = "2.221";
+   HTTPMessage = buildPerlPackage {
+     pname = "HTTP-Message";
+-    version = "6.45";
++    version = "7.02";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.220.tar.gz";
--      hash = "sha256-nZbqKR8sVO82fHOWuFfZO6GsHEsvG84T7Yo+Xz7rtic=";
-+      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.221.tar.gz";
-+      hash = "sha256-r0LJyRBK3313LSVcDZpASjRi6kXnvELQbaCgtR3j0K4=";
+-      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Message-6.45.tar.gz";
+-      hash = "sha256-AcuEBmEqP3OIQtHpcxOuTYdIcNG41tZjMfFgAJQ9TL4=";
++      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTTP-Message-7.02.tar.gz";
++      hash = "sha256-eKvvHYMxRrSNF9shmxsD1Ty743oozNrQ79zFgzylxgw=";
      };
+     buildInputs = [
+       TestNeeds
+@@ -17053,8 +17053,11 @@ with self;
+     ];
      propagatedBuildInputs = [
-       CompressRawBzip2
+       Clone
++      CompressRawBzip2
++      CompressRawZlib
+       EncodeLocale
+       HTTPDate
++      IOCompress
+       IOHTML
+       LWPMediaTypes
+       URI
