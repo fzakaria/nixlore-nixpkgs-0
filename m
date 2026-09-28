@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetryPlugins.poetry-plugin-export: 1.10.0 -> 1.10.1
-Date: Mon, 28 Sep 2026 19:59:27 +0000
-Message-ID: <567479.merged.1790625567@nixpkgs.nixlore.dev>
-In-Reply-To: <567479@nixpkgs.nixlore.dev>
-References: <567479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.leanprover.lean4: 0.0.239 -> 0.0.240
+Date: Mon, 28 Sep 2026 19:59:40 +0000
+Message-ID: <567332.r5343926254@nixpkgs.nixlore.dev>
+In-Reply-To: <567332@nixpkgs.nixlore.dev>
+References: <567332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567332#pullrequestreview-5343926254
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e9b30261d345f81ded471767eae3b8f6063e834.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
