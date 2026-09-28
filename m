@@ -1,124 +1,48 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] libofx: fix build with gcc 16
-Date: Mon, 28 Sep 2026 12:53:34 +0000
-Message-ID: <567863.patch.0ceab93737f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] afflib: fix build with gcc 16
+Date: Mon, 28 Sep 2026 12:53:35 +0000
+Message-ID: <567863.patch.d9efac4aa626@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/0ceab93737f4cc02bf5f28fb3a7581012333454b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/d9efac4aa626f91470bf610bd168c3ec2c022149
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C++20 changes the signature of std::allocator::allocate. We vendor a
-patch from an approved PR to fix this.
+libafflib.so fails to link due to undefined references when using GCC 16.
 ---
- pkgs/by-name/li/libofx/c++20-allocate.patch | 79 +++++++++++++++++++++
- pkgs/by-name/li/libofx/package.nix          |  6 ++
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/li/libofx/c++20-allocate.patch
+ pkgs/by-name/af/afflib/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/li/libofx/c++20-allocate.patch b/pkgs/by-name/li/libofx/c++20-allocate.patch
-new file mode 100644
-index 000000000000..6be899da985e
---- /dev/null
-+++ b/pkgs/by-name/li/libofx/c++20-allocate.patch
-@@ -0,0 +1,79 @@
-+From e326ba971fd40687d5e66fb2949e0d2f53e6d8fd Mon Sep 17 00:00:00 2001
-+From: Ludovic Rousseau <ludovic.rousseau@free.fr>
-+Date: Sat, 22 Aug 2026 15:46:10 +0200
-+Subject: [PATCH] Use C++20 allocate()
-+
-+https://github.com/libofx/libofx/issues/105
-+---
-+ lib/tree.hh | 16 ++++++++--------
-+ 1 file changed, 8 insertions(+), 8 deletions(-)
-+
-+diff --git a/lib/tree.hh b/lib/tree.hh
-+index 3b42b28f..6bc62aa9 100644
-+--- a/lib/tree.hh
-++++ b/lib/tree.hh
-+@@ -467,8 +467,8 @@ tree<T, tree_node_allocator>::~tree()
-+ template <class T, class tree_node_allocator>
-+ void tree<T, tree_node_allocator>::head_initialise_()
-+ {
-+-  head = alloc_.allocate(1, 0); // MSVC does not have default second argument
-+-  feet = alloc_.allocate(1, 0);
-++  head = alloc_.allocate(1);
-++  feet = alloc_.allocate(1);
-+ 
-+   head->parent = 0;
-+   head->first_child = 0;
-+@@ -743,7 +743,7 @@ iter tree<T, tree_node_allocator>::append_child(iter position)
-+ {
-+   assert(position.node != head);
-+ 
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data);
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-+@@ -773,7 +773,7 @@ iter tree<T, tree_node_allocator>::append_child(iter position, const T& x)
-+   // the API change.
-+   assert(position.node != head);
-+ 
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data, x);
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-+@@ -833,7 +833,7 @@ iter tree<T, tree_node_allocator>::insert(iter position, const T& x)
-+     position.node = feet; // Backward compatibility: when calling insert on a null node,
-+     // insert before the feet.
-+   }
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data, x);
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-+@@ -856,7 +856,7 @@ iter tree<T, tree_node_allocator>::insert(iter position, const T& x)
-+ template <class T, class tree_node_allocator>
-+ typename tree<T, tree_node_allocator>::sibling_iterator tree<T, tree_node_allocator>::insert(sibling_iterator position, const T& x)
-+ {
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data, x);
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-+@@ -889,7 +889,7 @@ template <class T, class tree_node_allocator>
-+ template <class iter>
-+ iter tree<T, tree_node_allocator>::insert_after(iter position, const T& x)
-+ {
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data, x);
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-+@@ -951,7 +951,7 @@ iter tree<T, tree_node_allocator>::replace(iter position, const iterator_base& f
-+ 
-+   // replace the node at position with head of the replacement tree at from
-+   erase_children(position);
-+-  tree_node* tmp = alloc_.allocate(1, 0);
-++  tree_node* tmp = alloc_.allocate(1);
-+   kp::constructor(&tmp->data, (*from));
-+   tmp->first_child = 0;
-+   tmp->last_child = 0;
-diff --git a/pkgs/by-name/li/libofx/package.nix b/pkgs/by-name/li/libofx/package.nix
-index d74091756ecd..4774c6dafabf 100644
---- a/pkgs/by-name/li/libofx/package.nix
-+++ b/pkgs/by-name/li/libofx/package.nix
-@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-KOQrEAt1jHrOpPQ7QbGUADe0i7sQXNH2fblPRzT0EIg=";
+diff --git a/pkgs/by-name/af/afflib/package.nix b/pkgs/by-name/af/afflib/package.nix
+index 58944ead3050..e939092afa10 100644
+--- a/pkgs/by-name/af/afflib/package.nix
++++ b/pkgs/by-name/af/afflib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   zlib,
+   curl,
+   expat,
+@@ -22,6 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-pGInhJQBhFJhft/KfB3J3S9/BVp9D8TZ+uw2CUNVC+Q=";
    };
  
-+  # C++20 changes the signature of std::allocator::allocate. Vendored patch
-+  # from the approved PR to fix this.
-+  # https://github.com/libofx/libofx/issues/105
-+  # https://github.com/libofx/libofx/pull/106
-+  patches = [ ./c++20-allocate.patch ];
++  patches = [
++    # libafflib.so fails to link due to undefined references when using GCC 16.
++    # https://github.com/sshock/AFFLIBv3/issues/60
++    (fetchpatch {
++      name = "gcc16-missing-declarations.patch";
++      url = "https://github.com/sshock/AFFLIBv3/commit/f35df6c1d2610e3233c30d50054c00e29d7d5a23.patch";
++      hash = "sha256-D7/PnePwb7ikuHIo+3MBPp4PI8uN8vNJ1rZykeXDdxU=";
++    })
++  ];
 +
-   preConfigure = "./autogen.sh";
-   configureFlags = [ "--with-opensp-includes=${opensp}/include/OpenSP" ];
-   nativeBuildInputs = [
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [
+     zlib
