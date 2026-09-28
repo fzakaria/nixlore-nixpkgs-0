@@ -1,20 +1,18 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.datamodel-code-generator: 0.71.0 -> 0.108.0
-Date: Mon, 28 Sep 2026 12:28:15 +0000
-Message-ID: <567856.r5338599121@nixpkgs.nixlore.dev>
-In-Reply-To: <567856@nixpkgs.nixlore.dev>
-References: <567856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: add meta.identifier.cpeParts to a batch of packages
+Date: Mon, 28 Sep 2026 12:30:23 +0000
+Message-ID: <567827.r5338575071@nixpkgs.nixlore.dev>
+In-Reply-To: <567827@nixpkgs.nixlore.dev>
+References: <567827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567856#pullrequestreview-5338599121
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567827#pullrequestreview-5338575071
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-The PR's base branch is set to `master`, and this PR causes 675 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+the vendors you listed seem incorrect.
+E.g. for a2ps, [https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:gnu:a2ps:\*:\*:\*:\*:\*:\*:\*:\*](https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:gnu:a2ps:*:*:*:*:*:*:*:*) lists CVEs, but `a2ps:a2ps` (as you declared here) does not. Repology does also show vendor information.
