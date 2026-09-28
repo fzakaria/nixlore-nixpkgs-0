@@ -1,54 +1,47 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sublime4: Remove old code
-Date: Mon, 28 Sep 2026 12:53:31 +0000
-Message-ID: <567864@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] dftd4: fix build with gfortran 16
+Date: Mon, 28 Sep 2026 12:53:32 +0000
+Message-ID: <567863.patch.9dfa02e05539@nixpkgs.nixlore.dev>
+In-Reply-To: <567863@nixpkgs.nixlore.dev>
+References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567864
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/9dfa02e05539bdefd4fe1a4acc5e39b93ac6f818
+X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent bump of stable to 4213 fixed most of the issues we had:
-- Python 3.8 was migrated to Python 3.14, we have working plug-ins in stable again (on dev since 4205).
-- Python 3.3 is now disabled by default, no need to disable it ourselves (dev 4206)
-- pkexec is picked from PATH (dev 4205)
-
-This is not needed as of https://github.com/NixOS/nixpkgs/pull/567687#pullrequestreview-5337653641.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+get_numerical_hessian was not declared as part of the public API,
+leading to link errors with gfortran 16.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567864
-base-commit: d4515b58d7089b2e5d84adb424604a0f578dae16
+ pkgs/by-name/df/dftd4/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
+index b4bc8271cf33..26cd71b5ecc0 100644
+--- a/pkgs/by-name/df/dftd4/package.nix
++++ b/pkgs/by-name/df/dftd4/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   gfortran,
+   buildType ? "meson",
+   cmake,
+@@ -40,6 +41,14 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Fix pkg-config, meson and cmake paths for include and lib dirs
+     ./build-paths.patch
++
++    # This was not declared as part of the public API, which led to linking
++    # failures with gfortran 16.
++    (fetchpatch {
++      name = "add-get_numerical_hessian_api-to-public-api.patch";
++      url = "https://github.com/dftd4/dftd4/commit/f84dc4033d9ce036e74e709b9cf42c72249f4f52.patch";
++      hash = "sha256-mdKWIKz8A92lI0sMl5rXwhzKd2UDej0yPYiKllH1Asc=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
