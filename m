@@ -1,54 +1,60 @@
-From: "MeiNic" <MeiNic@users.noreply.github.com>
+From: "MeiNic" <nico.meissner2006@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: fix taskbar/launcher badge count on Linux
-Date: Mon, 28 Sep 2026 13:56:55 +0000
-Message-ID: <567882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: fix taskbar/launcher badge count on Linux
+Date: Mon, 28 Sep 2026 13:56:56 +0000
+Message-ID: <567882.patch.46b3127bf566@nixpkgs.nixlore.dev>
+In-Reply-To: <567882@nixpkgs.nixlore.dev>
+References: <567882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567882/commits/46b3127bf56677efb6d1ca7cf3d14a9b1ac09be6
 X-GitHub-Login: MeiNic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signal's unread-message badge doesn't show up on the taskbar/launcher icon on Linux. Electron implements this via a runtime dlopen() of libunity to emit the com.canonical.Unity.LauncherEntry D-Bus signal that shells like KDE Plasma and GNOME listen for, but signal-desktop doesn't provide libunity on LD_LIBRARY_PATH, so the dlopen silently fails and nothing is ever emitted.
+Electron implements Linux launcher badges by dlopen()-ing libunity at
+runtime to emit a com.canonical.Unity.LauncherEntry D-Bus signal, but
+signal-desktop doesn't put libunity on LD_LIBRARY_PATH, so the dlopen
+silently fails and no signal is ever emitted.
 
-Tested on KDE Plasma 6 with `dbus-monitor --session "interface='com.canonical.Unity.LauncherEntry'"`: no signal at all before this change, an Update signal with count/count-visible set (and the badge rendering) after.
+This dependency won't show up in `ldd` since it's loaded dynamically
+rather than linked at build time. The same blind spot previously led
+to libunity being removed from Discord's package in #423327 based on
+ldd output, which broke its badge and was reverted in #445254 once
+that was noticed on KDE.
 
-## Things done
+Tested on KDE Plasma 6: before this change, `dbus-monitor --session
+"interface='com.canonical.Unity.LauncherEntry'"` shows no signal at
+all, even with unread messages. After it, an Update signal fires with
+count/count-visible set and the badge renders.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Note upstream Electron removed this mechanism entirely in Electron 44
+(see #529862), so this fix is only effective while signal-desktop
+tracks electron_43.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-## AI disclosure
-I used Claude (Anthropic, Sonnet 5, via Claude Code) to help root-cause this (tracing the D-Bus signal, comparing ldd vs strings/dlopen behavior) and to draft this patch. I reviewed the diff, understand why it works, and verified the fix myself end-to-end on my own machine before opening this PR.
-
+Assisted-by: Claude Sonnet 5 (Anthropic; Claude Code, claude-sonnet-5)
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567882
-base-commit: 7fd6b3400f82e746525e9bbb81aab4706885fda8
+ pkgs/by-name/si/signal-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 32dbb5f4ae6a..f1920ce95598 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -12,6 +12,7 @@
+   electron_43,
+   python3,
+   makeWrapper,
++  libunity,
+   callPackage,
+   fetchFromGitHub,
+   fetchurl,
+@@ -310,6 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper '${lib.getExe electron}' "$out/bin/signal-desktop" \
+       --add-flags "$out/share/signal-desktop/app.asar" \
+       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libunity ]} \
+       --add-flags ${lib.escapeShellArg commandLineArgs}
+   ''
+   + ''
