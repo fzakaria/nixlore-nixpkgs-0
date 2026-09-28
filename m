@@ -1,51 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysigma-pipeline-windows: migrate to finalAttrs
-Date: Mon, 28 Sep 2026 09:44:51 +0000
-Message-ID: <567814.patch.aaa3d52bc921@nixpkgs.nixlore.dev>
-In-Reply-To: <567814@nixpkgs.nixlore.dev>
-References: <567814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha: 2.3.12 -> 2.3.14
+Date: Mon, 28 Sep 2026 09:45:03 +0000
+Message-ID: <567815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567814/commits/aaa3d52bc92192f0f48830ab70e2428849483340
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-pipeline-windows/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #567675.
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-index 1b13adaf81fd..a04918d94678 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-@@ -7,7 +7,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pysigma-pipeline-windows";
-   version = "2.0.1";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-pipeline-windows";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Hd4Gk8b5IAHaOdBVNLNYGXhuuT8oXVC/r/VyuH8vD2U=";
-   };
- 
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library to support Windows service pipeline for pySigma";
-     homepage = "https://github.com/SigmaHQ/pySigma-pipeline-windows";
--    changelog = "https://github.com/SigmaHQ/pySigma-pipeline-windows/releases/tag/${src.tag}";
-+    changelog = "https://github.com/SigmaHQ/pySigma-pipeline-windows/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.lgpl21Only;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567815
+base-commit: e452157684b3f6e862a07e1fe5204b84bddc2848
