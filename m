@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stump: 0.1.7 -> 0.1.10
-Date: Mon, 28 Sep 2026 18:37:45 +0000
-Message-ID: <567294.merged.1790620665@nixpkgs.nixlore.dev>
-In-Reply-To: <567294@nixpkgs.nixlore.dev>
-References: <567294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.1 -> 1.9.3
+Date: Mon, 28 Sep 2026 18:41:27 +0000
+Message-ID: <567195.r5343118770@nixpkgs.nixlore.dev>
+In-Reply-To: <567195@nixpkgs.nixlore.dev>
+References: <567195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567294
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567195#pullrequestreview-5343118770
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f17a8752d38b61aa35a8975866f9988d08dff78.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
