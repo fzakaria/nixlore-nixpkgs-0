@@ -1,123 +1,55 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] zathuraPkgs.zathura_core: 2026.05.20 -> 2026.07.18
-Date: Mon, 28 Sep 2026 21:17:32 +0000
-Message-ID: <568026.patch.371a9276524b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] zathuraPkgs.zathura_cb: 2026.05.10 -> 2026.07.18
+Date: Mon, 28 Sep 2026 21:17:33 +0000
+Message-ID: <568026.patch.0ae5216f01d4@nixpkgs.nixlore.dev>
 In-Reply-To: <568026@nixpkgs.nixlore.dev>
 References: <568026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568026/commits/371a9276524b60488092eed386fd6e1c7f1a39e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568026/commits/0ae5216f01d4456b3af72864a9ef56cee2dcc5ac
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- gtk3 -> gtk4
-- xxhash for hashing
-- meson option "tests" removed upstream
-- checks require xvfb-run and weston
+needs gtk4
 ---
- .../misc/zathura/core/default.nix             | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/zathura/cb/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 858ad36cee8c..6281768f7781 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -4,20 +4,21 @@
-   fetchFromGitHub,
-   meson,
-   ninja,
--  wrapGAppsHook3,
-+  wrapGAppsHook4,
+diff --git a/pkgs/applications/misc/zathura/cb/default.nix b/pkgs/applications/misc/zathura/cb/default.nix
+index ec3b8d21b835..79f122c6d1bf 100644
+--- a/pkgs/applications/misc/zathura/cb/default.nix
++++ b/pkgs/applications/misc/zathura/cb/default.nix
+@@ -7,6 +7,7 @@
    pkg-config,
-   gitUpdater,
-   appstream-glib,
-   json-glib,
-   desktop-file-utils,
-   python3,
--  gtk3,
-+  gtk4,
+   zathura_core,
    girara,
++  gtk4,
    gettext,
-   gnome,
-   libheif,
-   libjxl,
-   libxml2,
-+  xxhash,
-   check,
-   sqlite,
-   glib,
-@@ -28,12 +29,14 @@
-   librsvg,
-   gtk-mac-integration,
-   webp-pixbuf-loader,
-+  xvfb-run,
-+  weston,
-   versionCheckHook,
- }:
+   libarchive,
+   desktop-file-utils,
+@@ -17,13 +18,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "zathura";
--  version = "2026.05.20";
+   pname = "zathura-cb";
+-  version = "2026.05.10";
 +  version = "2026.07.18";
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -42,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "pwmt";
-     repo = "zathura";
+     repo = "zathura-cb";
      tag = finalAttrs.version;
--    hash = "sha256-ChrIJKPVukkW6d/grGcMJ6sZ9sctIOmyJv6TAehh1T8=";
-+    hash = "sha256-LngYOW1dNR+x/4Yh1W07dTxidqK0FOvJOl2RRecchvE=";
+-    hash = "sha256-rSRUNPmmAXmxarAE+y4cwfvAZ9AajeaWLWoRFo5DZ7M=";
++    hash = "sha256-zZ5iqSSzZqhMI1VfQI9ChV2b6cDMM2UnVXrvxjD55zg=";
    };
  
-   outputs = [
-@@ -58,11 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dmanpages=enabled"
-     "-Dconvert-icon=enabled"
-     "-Dsynctex=enabled"
--    "-Dtests=disabled"
-     # by default, zathura searches for zathurarc under $out/etc
-     "-Dsysconfdir=/etc"
--    # Make sure tests are enabled for doCheck
--    # (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-     (lib.mesonEnable "seccomp" stdenv.hostPlatform.isLinux)
-     (lib.mesonEnable "landlock" stdenv.hostPlatform.isLinux)
-   ];
-@@ -74,13 +74,13 @@ stdenv.mkDerivation (finalAttrs: {
-     desktop-file-utils
-     python3.pythonOnBuildForHost.pkgs.sphinx
-     gettext
--    wrapGAppsHook3
-+    wrapGAppsHook4
-     libxml2
-     appstream-glib
+   nativeBuildInputs = [
+@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    buildInputs = [
--    gtk3
 +    gtk4
+     libarchive
+     zathura_core
      girara
-     libintl
-     sqlite
-@@ -90,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
-     check
-     json-glib
-     texlive.bin.core
-+    xxhash
-   ]
-   ++ lib.optional stdenv.hostPlatform.isLinux libseccomp
-   ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration;
-@@ -106,6 +107,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-+  nativeCheckInputs = [
-+    xvfb-run
-+    weston
-+  ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
