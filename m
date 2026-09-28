@@ -1,13 +1,13 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 28 Sep 2026 12:48:23 +0000
-Message-ID: <544993.rc4122311492@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 13:13:46 +0000
+Message-ID: <544993.rc4122546845@nixpkgs.nixlore.dev>
 In-Reply-To: <544993.rc4119573127@nixpkgs.nixlore.dev>
 References: <544993@nixpkgs.nixlore.dev> <544993.rc4119573127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4122311492
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4122546845
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        src = (rocq-core.override { version = "master"; }).src;
 > +      }
 
-That's the expected behavior.
+Yes, but is it what we want here? Since `rocqide` and `rocqide-server` are both on the rocq-prover repo and is quite heavily entangled with the `rocq-core` ocaml libs.
+
+If that's fine, I guess I have no more things to change to do in this PR!
