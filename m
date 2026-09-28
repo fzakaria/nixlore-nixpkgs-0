@@ -1,29 +1,48 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
-Date: Mon, 28 Sep 2026 19:44:21 +0000
-Message-ID: <567985.rc4126343413@nixpkgs.nixlore.dev>
-In-Reply-To: <567985.rc4126233030@nixpkgs.nixlore.dev>
-References: <567985@nixpkgs.nixlore.dev> <567985.rc4126233030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-cli: remove giomf as maintainer
+Date: Mon, 28 Sep 2026 19:44:32 +0000
+Message-ID: <567992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#discussion_r4126343413
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567992
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sockseek/package.nix b/pkgs/by-name/so/sockseek/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  dotnetBuildFlags = [
-> +    "--property:PublishSingleFile=true"
-> +    "--property:PublishTrimmed=true"
-> +    "--property:OpenApiGenerateDocuments=false"
-> +  ];
-> +  executables = [ "sockseek" ];
-> +
-> +  # FIXME: Dotnet is turbobroken with IPv6 on networks without such connectivity
+## Things done
+Removed myself as maintainer of stalwart-cli
 
-Oops, this is a local override thingie which we did to get this to build. It's not really necessary on networks where IPv6 connectivity exists, but we had to include it for our local build of the package because our ISP doesn't provide IPv6, but we don't disable it in the kernel (and Nuget does a pretty weird thing of using IPv6 anyway, in such scenarios: https://github.com/NuGet/Home/issues/13838 ).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Will remove with the next force-push, it shouldn't be needed for Nixpkgs we think, as long as Hydra instances either have IPv6 uplink or disable IPv6 completely.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567992
+base-commit: cc8c4a16f5feb2b14f5af5998deb6a6a92423129
