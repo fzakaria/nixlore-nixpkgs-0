@@ -1,45 +1,46 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] lixPackageSets.lix_2_94.lix: backport patch to always include sys/syscall.h
-Date: Mon, 28 Sep 2026 12:54:25 +0000
-Message-ID: <567863.patch.b33695fa51a1@nixpkgs.nixlore.dev>
-In-Reply-To: <567863@nixpkgs.nixlore.dev>
-References: <567863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.49.0 -> 1.50.0
+Date: Mon, 28 Sep 2026 12:54:26 +0000
+Message-ID: <567781.c5870260774@nixpkgs.nixlore.dev>
+In-Reply-To: <567781@nixpkgs.nixlore.dev>
+References: <567781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/b33695fa51a160a2c3dbd3e9a156b582503043b6
-X-GitHub-Login: kalishxern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567781#issuecomment-5870260774
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failing build logs: https://hydra.nixos.org/build/346618614/log
----
- pkgs/tools/package-management/lix/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 6e3ea64c0b22..0b839fc542ac 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -48,6 +48,13 @@ let
-     url = "https://git.lix.systems/lix-project/lix/commit/c6d22874d6dffc9646279601ad546c1d78d9a409.patch";
-     hash = "sha256-V6Q9XFsdla/OPwGPvAkb8mBisdfQbkaNKqpCfL3Tk4U=";
-   };
-+
-+  lixSyscallhPatch = fetchpatch {
-+    name = "lix-libutil-always-include-sys-syscallh.patch";
-+    url = "https://git.lix.systems/lix-project/lix/commit/570f5b8d1f7ad4e3146dd307a223e8a6993ddcc5.patch";
-+    hash = "sha256-7fs1D50XhUIQj09VNPsWRLobSwWpr3s7u4qexQFK1lw=";
-+  };
-+
-   makeLixScope =
-     {
-       attrName,
-@@ -208,6 +215,7 @@ lib.makeExtensible (
- 
-         patches = [
-           lixMdbookPatch
-+          lixSyscallhPatch
-         ];
-       };
-     };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567781`
+Commit: [`02ebf54cdffcc23704951fc02a65f025e202f0fb`](https://github.com/NixOS/nixpkgs/commit/02ebf54cdffcc23704951fc02a65f025e202f0fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02ebf54cdffcc23704951fc02a65f025e202f0fb..pull/567781/head))
+Merge: [`2b36ab95664cce04dad9d8430706da75a4a69ae3`](https://github.com/NixOS/nixpkgs/commit/2b36ab95664cce04dad9d8430706da75a4a69ae3)
+
+Triggered by @patka-123 (69802930)
+Logs: https://github.com/patka-123/nixpkgs-review-gha/actions/runs/36421030569/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mago
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mago
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mago
