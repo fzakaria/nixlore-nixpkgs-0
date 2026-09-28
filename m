@@ -1,15 +1,27 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
-Date: Mon, 28 Sep 2026 15:16:16 +0000
-Message-ID: <565961.c5872938569@nixpkgs.nixlore.dev>
-In-Reply-To: <565961@nixpkgs.nixlore.dev>
-References: <565961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libselinux: 3.10 -> 3.11; restorecond: init at 3.11
+Date: Mon, 28 Sep 2026 16:36:10 +0000
+Message-ID: <565823.rc4124680809@nixpkgs.nixlore.dev>
+In-Reply-To: <565823.rc4117285761@nixpkgs.nixlore.dev>
+References: <565823@nixpkgs.nixlore.dev> <565823.rc4117285761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961#issuecomment-5872938569
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565823#discussion_r4124680809
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased against master and updated to the new release 2026.9.16
+> diff --git a/pkgs/by-name/re/restorecond/package.nix b/pkgs/by-name/re/restorecond/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  glib,
+> +  libselinux,
+> +  libsepol,
+> +  nix-update-script,
+> +  pkg-config,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "restorecond";
+
+Good idea, done!
