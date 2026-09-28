@@ -1,31 +1,27 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localsend: fix wm class
-Date: Mon, 28 Sep 2026 11:15:48 +0000
-Message-ID: <567834.patch.a8e048cfe8cc@nixpkgs.nixlore.dev>
-In-Reply-To: <567834@nixpkgs.nixlore.dev>
-References: <567834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.13.0 -> 1.13.1
+Date: Mon, 28 Sep 2026 11:15:56 +0000
+Message-ID: <567833.c5868771701@nixpkgs.nixlore.dev>
+In-Reply-To: <567833@nixpkgs.nixlore.dev>
+References: <567833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567834/commits/a8e048cfe8cc3d3d44de75bdb39eb786235dd04a
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567833#issuecomment-5868771701
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/localsend/linux.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/localsend/linux.nix b/pkgs/by-name/lo/localsend/linux.nix
-index 60aa62fd9aa5..82e96e534d25 100644
---- a/pkgs/by-name/lo/localsend/linux.nix
-+++ b/pkgs/by-name/lo/localsend/linux.nix
-@@ -93,7 +93,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
-       exec = "localsend_app %U";
-       icon = "localsend";
-       desktopName = "LocalSend";
--      startupWMClass = "localsend_app";
-+      startupWMClass = "org.localsend.localsend_app";
-       comment = meta.description;
-       genericName = "File Transfer";
-       categories = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567833`
+Commit: `f82741a210e3dd4fb951ac0ab9ca169abb6bdcc6`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pgschema
