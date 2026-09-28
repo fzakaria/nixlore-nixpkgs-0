@@ -1,49 +1,59 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-info: use runCommandLocal for diagnostic builds
-Date: Mon, 28 Sep 2026 09:37:17 +0000
-Message-ID: <567809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-info: use runCommandLocal for diagnostic builds
+Date: Mon, 28 Sep 2026 09:37:18 +0000
+Message-ID: <567809.patch.87284105795f@nixpkgs.nixlore.dev>
+In-Reply-To: <567809@nixpkgs.nixlore.dev>
+References: <567809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567809/commits/87284105795fe0aa9935ed8356e13d1ba48fdd1d
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by #567087.
-
-The diagnostic builds in `nix-info` currently use `runCommand`, which attempts to substitute the build result before building locally. These diagnostics are intended to inspect the local machine, so use `runCommandLocal` to avoid unnecessary substituter lookups.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567809
-base-commit: b5cbb4bc4f909db83cacaca7758a23f8ab3cf68a
+ pkgs/tools/nix/info/multiuser.nix      | 2 +-
+ pkgs/tools/nix/info/relaxedsandbox.nix | 2 +-
+ pkgs/tools/nix/info/sandbox.nix        | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/nix/info/multiuser.nix b/pkgs/tools/nix/info/multiuser.nix
+index bfb110c67557..ee9958081977 100644
+--- a/pkgs/tools/nix/info/multiuser.nix
++++ b/pkgs/tools/nix/info/multiuser.nix
+@@ -1,7 +1,7 @@
+ let
+   pkgs = import <nixpkgs> { };
+ in
+-pkgs.runCommand "diagnostics-multiuser" { } ''
++pkgs.runCommandLocal "diagnostics-multiuser" { } ''
+   set -x
+   # no cache: ${toString builtins.currentTime}
+   # For reproducibility, nix always uses nixbld group:
+diff --git a/pkgs/tools/nix/info/relaxedsandbox.nix b/pkgs/tools/nix/info/relaxedsandbox.nix
+index 9d5d1ce7d0fa..7b95f7ae2474 100644
+--- a/pkgs/tools/nix/info/relaxedsandbox.nix
++++ b/pkgs/tools/nix/info/relaxedsandbox.nix
+@@ -1,7 +1,7 @@
+ let
+   pkgs = import <nixpkgs> { };
+ in
+-pkgs.runCommand "diagnostics-sandbox"
++pkgs.runCommandLocal "diagnostics-sandbox"
+   {
+     __noChroot = true;
+   }
+diff --git a/pkgs/tools/nix/info/sandbox.nix b/pkgs/tools/nix/info/sandbox.nix
+index f7237f5ecc8f..73f1d8af61de 100644
+--- a/pkgs/tools/nix/info/sandbox.nix
++++ b/pkgs/tools/nix/info/sandbox.nix
+@@ -1,7 +1,7 @@
+ let
+   pkgs = import <nixpkgs> { };
+ in
+-pkgs.runCommand "diagnostics-sandbox" { } ''
++pkgs.runCommandLocal "diagnostics-sandbox" { } ''
+   set -x
+   # no cache: ${toString builtins.currentTime}
+   test -d "$(dirname "$out")/../var/nix"
