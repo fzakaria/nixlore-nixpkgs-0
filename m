@@ -1,42 +1,52 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecopcr: fix source URL to forge.metabarcoding.org
-Date: Mon, 28 Sep 2026 17:58:47 +0000
-Message-ID: <567966.patch.73e633c3eaa1@nixpkgs.nixlore.dev>
-In-Reply-To: <567966@nixpkgs.nixlore.dev>
-References: <567966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: modernize
+Date: Mon, 28 Sep 2026 17:58:58 +0000
+Message-ID: <567948.c5875626161@nixpkgs.nixlore.dev>
+In-Reply-To: <567948@nixpkgs.nixlore.dev>
+References: <567948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567966/commits/73e633c3eaa1aa5676462f88df6a57cdff7c837e
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567948#issuecomment-5875626161
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecopcr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ec/ecopcr/package.nix b/pkgs/by-name/ec/ecopcr/package.nix
-index a6f86ca72d6c..6ddb7ffa7768 100644
---- a/pkgs/by-name/ec/ecopcr/package.nix
-+++ b/pkgs/by-name/ec/ecopcr/package.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "1.0.1";
- 
-   src = fetchurl {
--    url = "https://git.metabarcoding.org/obitools/ecopcr/-/archive/ecopcr_v${finalAttrs.version}/ecopcr-ecopcr_v${finalAttrs.version}.tar.gz";
--    hash = "sha256-ssvWpi7HuuRRAkpqqrX3ijLuBqM3QsrmrG+t7/m6fZA=";
-+    url = "https://forge.metabarcoding.org/obitools/ecopcr/archive/ecopcr_v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-05jtOMt6Y7T1JUmImNFblkaZn2Ju7T1dioTeRMYfTrc=";
-   };
- 
-   patches = [
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       coverage and barcode specificity. New barcode primers can be
-       developed using the ecoPrimers software.
-     '';
--    homepage = "https://git.metabarcoding.org/obitools/ecopcr/wikis/home";
-+    homepage = "https://forge.metabarcoding.org/obitools/ecopcr";
-     license = lib.licenses.cecill20;
-     maintainers = [ ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 567948`
+Commit: [`fb2b9561baa40ec8696aec4abe66842116ebfc0a`](https://github.com/NixOS/nixpkgs/commit/fb2b9561baa40ec8696aec4abe66842116ebfc0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb2b9561baa40ec8696aec4abe66842116ebfc0a..pull/567948/head))
+Merge: [`c761f6fdfcc67d71392af7c8f9bfab72f5231b7a`](https://github.com/NixOS/nixpkgs/commit/c761f6fdfcc67d71392af7c8f9bfab72f5231b7a)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36459781887/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- clinfo
+- gpu-viewer
+- kdePackages.kinfocenter
+- lact
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- clinfo
+- gpu-viewer
+- kdePackages.kinfocenter
+- lact
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- clinfo
