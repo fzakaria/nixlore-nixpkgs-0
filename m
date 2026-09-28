@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fmsx: 0-unstable-2026-09-06 -> 0-unstable-2026-09-26
-Date: Sun, 27 Sep 2026 23:56:40 +0000
-Message-ID: <567702.patch.88c4c23f3d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <567702@nixpkgs.nixlore.dev>
-References: <567702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microcode-intel: 20260812 -> 20260925
+Date: Mon, 28 Sep 2026 00:00:40 +0000
+Message-ID: <567695.c5861033182@nixpkgs.nixlore.dev>
+In-Reply-To: <567695@nixpkgs.nixlore.dev>
+References: <567695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567702/commits/88c4c23f3d6e5a4116ee19e148df5a0f2004f861
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567695#issuecomment-5861033182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fmsx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fmsx.nix b/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-index 8c4ab1cd4aae..7cd930deb2a6 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fmsx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fmsx";
--  version = "0-unstable-2026-09-06";
-+  version = "0-unstable-2026-09-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fmsx-libretro";
--    rev = "ee14f0df43765e399ca018ad2c2b3eaaf96785e7";
--    hash = "sha256-EKGFUo+AmS2sho9FDWD5Pxa/SWeBVrAK/5jqWsMfSrk=";
-+    rev = "4de11755ce4f196ac1c8a7bb20bb4eccbc87a7d4";
-+    hash = "sha256-yv/NizFz6m7j6PVY+S6egN9837Dq8YGZ3AWk3sRdOmg=";
-   };
- 
-   makefile = "Makefile";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
