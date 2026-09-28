@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainfrog: 0.4.5 -> 0.4.6
-Date: Mon, 28 Sep 2026 01:51:11 +0000
-Message-ID: <567718.patch.675cc8a99c12@nixpkgs.nixlore.dev>
-In-Reply-To: <567718@nixpkgs.nixlore.dev>
-References: <567718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2026.8.0 -> 2026.9.0
+Date: Mon, 28 Sep 2026 01:51:54 +0000
+Message-ID: <567703.c5861900311@nixpkgs.nixlore.dev>
+In-Reply-To: <567703@nixpkgs.nixlore.dev>
+References: <567703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567718/commits/675cc8a99c120364e382ff63078bcbf35698674a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567703#issuecomment-5861900311
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rainfrog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-index ff3072485ad7..cfe6d02bea64 100644
---- a/pkgs/by-name/ra/rainfrog/package.nix
-+++ b/pkgs/by-name/ra/rainfrog/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rainfrog";
--  version = "0.4.5";
-+  version = "0.4.6";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "achristmascarl";
-     repo = "rainfrog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kA3rIGmSid3qbIasqoSnFv4w0P+RrAWoH8PszY9xSGs=";
-+    hash = "sha256-fcQFHUw1+h1PqmPlanvcFsudUb9nePZA0yJaFOwvx3U=";
-   };
- 
--  cargoHash = "sha256-A3gZF2oJVt5WR56JVwsPOVvgu/d9veD01+gQESNV0Qc=";
-+  cargoHash = "sha256-IXbPCxz+plIa6jYMTRcG44e7sHmwxzA+lbtWb/ukzcU=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567703`
+Commit: `0f6171af436bb758ee2754d2fe6223a4446021c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- discourse
+- discourseAllPlugins
