@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/github-script:_only_trigger_Maintainers_elig?= =?utf-8?q?ible_to_merge_message_=E2=80=A6?=
-Date: Mon, 28 Sep 2026 14:33:33 +0000
-Message-ID: <566539.rc4123398340@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 14:47:46 +0000
+Message-ID: <566539.rc4123556963@nixpkgs.nixlore.dev>
 In-Reply-To: <566539.rc4123361538@nixpkgs.nixlore.dev>
 References: <566539@nixpkgs.nixlore.dev> <566539.rc4123361538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539#discussion_r4123398340
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539#discussion_r4123556963
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    if (
 > +      mergeableByMaintainer &&
 
-Example where the tip provides that context, even though `mergeableByMaintainer` would be false: https://github.com/NixOS/nixpkgs/pull/553198#issuecomment-5458333903
+Fine by me. What context does it add for #553198, though? The PR had already been approved by a maintainer, more maintainer attention wouldn't have helped there...
