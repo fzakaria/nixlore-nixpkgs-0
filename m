@@ -1,18 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: add meta.identifier.cpeParts to a batch of packages
-Date: Mon, 28 Sep 2026 12:30:23 +0000
-Message-ID: <567827.r5338575071@nixpkgs.nixlore.dev>
-In-Reply-To: <567827@nixpkgs.nixlore.dev>
-References: <567827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [26.05] matrix-continuwuity: mark as insecure, matrix-continuwuity_latest: init at 26.9.1
+Date: Mon, 28 Sep 2026 12:30:35 +0000
+Message-ID: <567772.c5869862076@nixpkgs.nixlore.dev>
+In-Reply-To: <567772@nixpkgs.nixlore.dev>
+References: <567772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567827#pullrequestreview-5338575071
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567772#issuecomment-5869862076
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@SuperSandro2000 At the time, we were against backporting this because of LDAP removal: https://github.com/NixOS/nixpkgs/pull/540449#issuecomment-4947712101
 
-the vendors you listed seem incorrect.
-E.g. for a2ps, [https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:gnu:a2ps:\*:\*:\*:\*:\*:\*:\*:\*](https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:gnu:a2ps:*:*:*:*:*:*:*:*) lists CVEs, but `a2ps:a2ps` (as you declared here) does not. Repology does also show vendor information.
+We (mostly @bartoostveen) have been doing an amazing job at backporting the security fixes, but this one sadly seems too complex to backport.
+
+While I do agree things have changed due to the announced security vulnerabilities, I still feel like this should at least be an explicit upgrade.
+
+We can revisit this for the next stable cycle, perhaps we will want to always backport regardless of (breaking) changes, given there are regular security fixes upstream and backporting is not always easy.
