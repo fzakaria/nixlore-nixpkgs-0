@@ -1,15 +1,45 @@
-From: "kalishxern" <kalishxern@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] [staging-next] libctemplate: fix build with gcc 16 (#566394)
-Date: Mon, 28 Sep 2026 12:54:24 +0000
-Message-ID: <567863.patch.df86a64381c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] lixPackageSets.lix_2_94.lix: backport patch to always include sys/syscall.h
+Date: Mon, 28 Sep 2026 12:54:25 +0000
+Message-ID: <567863.patch.b33695fa51a1@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/df86a64381c35f30147a1995002f03cfe8b678e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/b33695fa51a160a2c3dbd3e9a156b582503043b6
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit df86a64381c35f30147a1995002f03cfe8b678e6 is a merge and has no patch of its own.]
+failing build logs: https://hydra.nixos.org/build/346618614/log
+---
+ pkgs/tools/package-management/lix/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 6e3ea64c0b22..0b839fc542ac 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -48,6 +48,13 @@ let
+     url = "https://git.lix.systems/lix-project/lix/commit/c6d22874d6dffc9646279601ad546c1d78d9a409.patch";
+     hash = "sha256-V6Q9XFsdla/OPwGPvAkb8mBisdfQbkaNKqpCfL3Tk4U=";
+   };
++
++  lixSyscallhPatch = fetchpatch {
++    name = "lix-libutil-always-include-sys-syscallh.patch";
++    url = "https://git.lix.systems/lix-project/lix/commit/570f5b8d1f7ad4e3146dd307a223e8a6993ddcc5.patch";
++    hash = "sha256-7fs1D50XhUIQj09VNPsWRLobSwWpr3s7u4qexQFK1lw=";
++  };
++
+   makeLixScope =
+     {
+       attrName,
+@@ -208,6 +215,7 @@ lib.makeExtensible (
+ 
+         patches = [
+           lixMdbookPatch
++          lixSyscallhPatch
+         ];
+       };
+     };
