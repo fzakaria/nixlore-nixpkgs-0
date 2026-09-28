@@ -1,64 +1,31 @@
 From: "jaiganesh6999" <jaiganesh6999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] seowebchecker: enable strictDeps, __structuredAttrs, and format with treefmt
-Date: Mon, 28 Sep 2026 15:14:00 +0000
-Message-ID: <567907.patch.da0ad901ef81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] seowebchecker: fix maintainers formatting for treefmt
+Date: Mon, 28 Sep 2026 15:14:01 +0000
+Message-ID: <567907.patch.4a57a95db62f@nixpkgs.nixlore.dev>
 In-Reply-To: <567907@nixpkgs.nixlore.dev>
 References: <567907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567907/commits/da0ad901ef81beff2673d75025c291352bf642de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567907/commits/4a57a95db62f9a422d96ffaf5a5b5ef5834cf4f7
 X-GitHub-Login: jaiganesh6999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/seowebchecker/package.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/se/seowebchecker/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/se/seowebchecker/package.nix b/pkgs/by-name/se/seowebchecker/package.nix
-index ea2472ed6345..84685c16ab1d 100644
+index 84685c16ab1d..fb0a02ce9e88 100644
 --- a/pkgs/by-name/se/seowebchecker/package.nix
 +++ b/pkgs/by-name/se/seowebchecker/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, stdenv
--, fetchurl
--, nodejs
--, makeWrapper
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  nodejs,
-+  makeWrapper,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,6 +18,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ nodejs ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -31,12 +35,12 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
      description = "Lightweight website SEO audit tool and CLI by SEOWebChecker";
      homepage = "https://seowebchecker.com/";
--    license = licenses.mit;
--    maintainers = [ ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = [ ];
      mainProgram = "seowebchecker";
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
+     platforms = lib.platforms.all;
    };
- }
