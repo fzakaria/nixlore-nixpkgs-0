@@ -1,35 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-sshclientconfig: 2026.8.27 -> 2026.9.24
-Date: Mon, 28 Sep 2026 10:27:32 +0000
-Message-ID: <560758.c5868113366@nixpkgs.nixlore.dev>
-In-Reply-To: <560758@nixpkgs.nixlore.dev>
-References: <560758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/8]_ceph:_20.2.3_->_20.2.4_(=E2=84=962)?=
+Date: Mon, 28 Sep 2026 11:00:34 +0000
+Message-ID: <560576.r5337559248@nixpkgs.nixlore.dev>
+In-Reply-To: <560576@nixpkgs.nixlore.dev>
+References: <560576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560758#issuecomment-5868113366
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560576#pullrequestreview-5337559248
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aciceri wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aciceri is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: aciceri is a maintainer of all touched packages on the master branch.
+I think this is better than my PR #554686, and it shows how to use the new key approach recommended upstream, so merging this.
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - amaanq
-> - uncenter
+@benaryorg  I have one request:
 
-:x: Pull Request could not be merged (#305350)
+* That we in the future re-add a test that does OSD creation via NOT `ceph-volume`.
+
+  Because my org's setup does not use `ceph-volume` as it was (still is?) not flexible enough to work on top of our own LUKS encryption.
+
+I added that request also to https://github.com/NixOS/nixpkgs/issues/420491#issue-3182265170
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
