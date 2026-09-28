@@ -1,15 +1,27 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Mon, 28 Sep 2026 10:32:14 +0000
-Message-ID: <557438.c5868177899@nixpkgs.nixlore.dev>
-In-Reply-To: <557438@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brokkr-flash: init at 2.5.0
+Date: Mon, 28 Sep 2026 10:41:18 +0000
+Message-ID: <557450.rc4121202559@nixpkgs.nixlore.dev>
+In-Reply-To: <557450.patch.420cc32e3a54@nixpkgs.nixlore.dev>
+References: <557450@nixpkgs.nixlore.dev> <557450.patch.420cc32e3a54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#issuecomment-5868177899
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557450#discussion_r4121202559
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 0.3.5.1
+> diff --git a/pkgs/by-name/br/brokkr-flash/package.nix b/pkgs/by-name/br/brokkr-flash/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    owner = "Gabriel2392";
+> +    repo = "brokkr-flash";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Tz/PFreOvxBSfTeMnVyK4dLKr9A7BcnddoBqlSSNwcY=";
+> +  };
+> +
+> +  patches = [
+> +    ./fix-cmake-install.patch
+
+Could you add a comment here explaining what this patch does and why we need it
