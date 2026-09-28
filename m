@@ -1,158 +1,39 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/31] emacs: factor out test lib mkEpkg into a separate file
-Date: Mon, 28 Sep 2026 02:03:04 +0000
-Message-ID: <567720.patch.2ce77ced1f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/31] emacs: test C source is available in withPackages test
+Date: Mon, 28 Sep 2026 02:03:05 +0000
+Message-ID: <567720.patch.4a183d7eb259@nixpkgs.nixlore.dev>
 In-Reply-To: <567720@nixpkgs.nixlore.dev>
 References: <567720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/2ce77ced1f4ec886cc4610d3ba7e16fa2558ce05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/4a183d7eb2598769b0fc4afe3c2b60b595d159ee
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mkEpkg will be reused in an upcoming NixOS test.
+This test will also be part of unwrapped Emacs test.
 ---
- .../build-support/wrapper-test/default.nix    | 59 +-----------------
- .../build-support/wrapper-test/mk-epkg.nix    | 61 +++++++++++++++++++
- 2 files changed, 62 insertions(+), 58 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/build-support/wrapper-test/mk-epkg.nix
+ .../emacs/build-support/wrapper-test/with-packages.el    | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-index f3eb9f558968..5125cce2e5b8 100644
---- a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-+++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-@@ -8,64 +8,7 @@
- }:
+diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
+index b9fd90fe2141..7b61d22692e2 100644
+--- a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
++++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
+@@ -161,6 +161,15 @@ Set this variable before running related tests.")
+             (with-packages-eval-in-sub-emacs '(concat invocation-directory invocation-name)
+                                              with-packages-unwrapped-emacs-program)))))
  
- let
--  mkEpkg =
--    {
--      pname,
--      version ? "0.1.0", # a dummy value
--      src ? lib.path.append ./. "${pname}.el",
--      doLint ? true,
--    }:
--
--    {
--      melpaBuild,
--      package-lint,
--    }:
--    melpaBuild {
--      inherit pname version src;
--      turnCompilationWarningToError = true;
--
--      packageRequires = lib.optional doLint package-lint;
--
--      doInstallCheck = doLint;
--      preInstallCheck = ''
--        lintEachFile() {
--          find $out/share/emacs \
--            -type f -name '*.el' \
--            -not -name "*-pkg.el" -not -name "*-autoloads.el" \
--            -print0 \
--          | xargs --verbose -0 -I {} -n 1 -P "$NIX_BUILD_CORES" "$@"
--        }
--
--        lintEachFile \
--          emacs --batch \
--            --funcall=package-activate-all \
--            --funcall=package-lint-batch-and-exit "{}"
--
--        lintEachFile \
--          emacs --batch \
--            "{}" \
--            --eval='(setopt checkdoc-arguments-in-order-flag t)' \
--            --funcall=checkdoc-batch
--
--        lintEachFile \
--          emacs --batch \
--            "{}" \
--            --eval='
--              (progn
--                ;; load indentation settings, if any, see (info "(emacs) Lisp Indent")
--                (eval-buffer)
--                (indent-region (point-min) (point-max))
--                (with-current-buffer
--                    (diff-no-select buffer-file-name (current-buffer) nil t)
--                  (goto-char (point-min))
--                  (condition-case nil
--                      (let ((case-fold-search nil))
--                        (search-forward "Diff finished (no differences)"))
--                    (search-failed
--                     (princ (buffer-string))
--                     (error "%s" "File indentation is wrong")))))'
--      '';
--    };
-+  mkEpkg = import ./mk-epkg.nix { inherit lib; };
++(ert-deftest with-packages-c-source-is-available ()
++  :tags '(:shared-with-unwrapped)
++  (let ((function-to-find 'eval))
++    (ert-info ("this function is written in C")
++      (should (subr-primitive-p (symbol-function function-to-find))))
++    (ert-info ("C source code of this function can be found")
++      (should find-function-C-source-directory)
++      (should (cdr (find-function-noselect function-to-find))))))
++
+ ;;;; Utils for non-batch tests
  
-   run-test = writeShellApplication {
-     name = "run-test";
-diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/mk-epkg.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/mk-epkg.nix
-new file mode 100644
-index 000000000000..f3e5615724b3
---- /dev/null
-+++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/mk-epkg.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+}:
-+
-+{
-+  pname,
-+  version ? "0.1.0", # a dummy value
-+  src ? lib.path.append ./. "${pname}.el",
-+  doLint ? true,
-+}:
-+
-+{
-+  melpaBuild,
-+  package-lint,
-+}:
-+melpaBuild {
-+  inherit pname version src;
-+  turnCompilationWarningToError = true;
-+
-+  packageRequires = lib.optional doLint package-lint;
-+
-+  doInstallCheck = doLint;
-+  preInstallCheck = ''
-+    lintEachFile() {
-+      find $out/share/emacs \
-+        -type f -name '*.el' \
-+        -not -name "*-pkg.el" -not -name "*-autoloads.el" \
-+        -print0 \
-+      | xargs --verbose -0 -I {} -n 1 -P "$NIX_BUILD_CORES" "$@"
-+    }
-+
-+    lintEachFile \
-+      emacs --batch \
-+        --funcall=package-activate-all \
-+        --funcall=package-lint-batch-and-exit "{}"
-+
-+    lintEachFile \
-+      emacs --batch \
-+        "{}" \
-+        --eval='(setopt checkdoc-arguments-in-order-flag t)' \
-+        --funcall=checkdoc-batch
-+
-+    lintEachFile \
-+      emacs --batch \
-+        "{}" \
-+        --eval='
-+          (progn
-+            ;; load indentation settings, if any, see (info "(emacs) Lisp Indent")
-+            (eval-buffer)
-+            (indent-region (point-min) (point-max))
-+            (with-current-buffer
-+                (diff-no-select buffer-file-name (current-buffer) nil t)
-+              (goto-char (point-min))
-+              (condition-case nil
-+                  (let ((case-fold-search nil))
-+                    (search-forward "Diff finished (no differences)"))
-+                (search-failed
-+                 (princ (buffer-string))
-+                 (error "%s" "File indentation is wrong")))))'
-+  '';
-+}
+ (defmacro define-with-packages-non-batch-test-via-bound-and-true-p (test-name)
