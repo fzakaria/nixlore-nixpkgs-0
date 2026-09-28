@@ -1,13 +1,13 @@
-From: "Shavyn" <Shavyn@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 6.3.1 -> 6.4.1
-Date: Mon, 28 Sep 2026 06:16:20 +0000
-Message-ID: <567669.c5864521835@nixpkgs.nixlore.dev>
-In-Reply-To: <567669@nixpkgs.nixlore.dev>
-References: <567669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.4.5 -> 0.4.6
+Date: Mon, 28 Sep 2026 06:16:36 +0000
+Message-ID: <567718.c5864524632@nixpkgs.nixlore.dev>
+In-Reply-To: <567718@nixpkgs.nixlore.dev>
+References: <567718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567669#issuecomment-5864521835
-X-GitHub-Login: Shavyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567718#issuecomment-5864524632
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
