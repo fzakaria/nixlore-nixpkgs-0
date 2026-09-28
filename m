@@ -1,23 +1,21 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.28.0 -> 1.29.0, opentelemetry-proto: 1.10.0 -> 1.11.0
-Date: Mon, 28 Sep 2026 16:58:34 +0000
-Message-ID: <564717.r5342008921@nixpkgs.nixlore.dev>
-In-Reply-To: <564717@nixpkgs.nixlore.dev>
-References: <564717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages_{8..11}: add support for cross compilation
+Date: Mon, 28 Sep 2026 17:47:44 +0000
+Message-ID: <564606.c5875456157@nixpkgs.nixlore.dev>
+In-Reply-To: <564606@nixpkgs.nixlore.dev>
+References: <564606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564717#pullrequestreview-5342008921
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564606#issuecomment-5875456157
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I still haven't been able to get v9 to build in cross (even for aarch64):
 
-All good. 
+```
+    /build/dotnet-9.0.121/src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.Runtime.linux-arm64 (= 9.0.20)' for 'net9.0'. PackageSourceMapping is enabled, the following source(s) were not considered: /build/dotnet-9.0.121/.dotnet/library-packs, prebuilt, previously-source-built, reference-packages, source-built-command-line-api, source-built-emsdk, source-built-source-build-externals, source-built-transport-arcade, source-built-transport-cecil, source-built-transport-emsdk. [/build/dotnet-9.0.121/src/runtime/Build.proj]
+```
 
-I just realized that we can remove `pkgs/by-name/op/opentelemetry-cpp/0001-Disable-tests-requiring-network-access.patch` if we set a mutex/lock on the tests using a specific port (they currently fail because we run them in parallel) using `RESOURCE_LOCK`.
-
-I can also do this on a follow up MR.
-
-Reviewed-by: jfroche <jfroche@users.noreply.github.com>
+@liberodark I tried your patch to disable AOT/singlefile/R2R in ILCompiler, and some of the stuff from https://github.com/liberodark/dotnet_riscv/blob/master/scripts/build-net9.sh, but it doesn't seem to be enough.
