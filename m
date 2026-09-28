@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.ebuild-mode: 1.85 -> 1.86
-Date: Mon, 28 Sep 2026 22:42:47 +0000
-Message-ID: <568045.patch.cd67cf162ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <568045@nixpkgs.nixlore.dev>
-References: <568045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] macaulay2: various cleanups
+Date: Mon, 28 Sep 2026 22:48:43 +0000
+Message-ID: <568020.c5880124396@nixpkgs.nixlore.dev>
+In-Reply-To: <568020@nixpkgs.nixlore.dev>
+References: <568020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568045/commits/cd67cf162ae41db2d0a218e34d1a3b80ed31f03b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#issuecomment-5880124396
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/ebuild-mode/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/package.nix
-index cd6450de564b..cff3f6205861 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ebuild-mode/package.nix
-@@ -6,11 +6,11 @@
- 
- melpaBuild (finalAttrs: {
-   pname = "ebuild-mode";
--  version = "1.85";
-+  version = "1.86";
- 
-   src = fetchzip {
-     url = "https://gitweb.gentoo.org/proj/ebuild-mode.git/snapshot/ebuild-mode-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-LSXDf4LHqk8+ga36BIQ+LHIaJQRpen293di1rNrMunE=";
-+    hash = "sha256-wuUZce+9VE5pthm6QPrPJFUGML6Tuv2mnY9cqkSFZo8=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 568020 -p macaulay2.tests.core -p macaulay2.tests.all-packages`
+Commit: [`63c2a1ee5a67c8ea461a24b70f781bcdce3d20d7`](https://github.com/NixOS/nixpkgs/commit/63c2a1ee5a67c8ea461a24b70f781bcdce3d20d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63c2a1ee5a67c8ea461a24b70f781bcdce3d20d7..pull/568020/head))
+Merge: [`728efbcbffc6a787c163dae594c683a8bd761fc8`](https://github.com/NixOS/nixpkgs/commit/728efbcbffc6a787c163dae594c683a8bd761fc8)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/36483656416/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- macaulay2.tests.all-packages
+- macaulay2.tests.core
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- macaulay2.tests.all-packages
+- macaulay2.tests.core
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- macaulay2.tests.all-packages
+- macaulay2.tests.core
