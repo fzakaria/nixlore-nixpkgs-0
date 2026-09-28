@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 4.132.0 -> 4.141.0
-Date: Mon, 28 Sep 2026 01:10:48 +0000
-Message-ID: <567335.merged.1790557848@nixpkgs.nixlore.dev>
-In-Reply-To: <567335@nixpkgs.nixlore.dev>
-References: <567335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.6.1 -> 1.6.2
+Date: Mon, 28 Sep 2026 01:13:48 +0000
+Message-ID: <567382.r5332990624@nixpkgs.nixlore.dev>
+In-Reply-To: <567382@nixpkgs.nixlore.dev>
+References: <567382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567382#pullrequestreview-5332990624
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7094920647cc52382c2bf21c631a565dd5cd884.
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
