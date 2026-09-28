@@ -1,24 +1,20 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: add meta.identifier.cpeParts to a batch of packages
-Date: Mon, 28 Sep 2026 12:27:42 +0000
-Message-ID: <567827.rc4122122484@nixpkgs.nixlore.dev>
-In-Reply-To: <567827.patch.46b4a7cffc79@nixpkgs.nixlore.dev>
-References: <567827@nixpkgs.nixlore.dev> <567827.patch.46b4a7cffc79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datamodel-code-generator: 0.71.0 -> 0.108.0
+Date: Mon, 28 Sep 2026 12:28:15 +0000
+Message-ID: <567856.r5338599121@nixpkgs.nixlore.dev>
+In-Reply-To: <567856@nixpkgs.nixlore.dev>
+References: <567856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567827#discussion_r4122122484
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567856#pullrequestreview-5338599121
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/a2/a2ps/package.nix b/pkgs/by-name/a2/a2ps/package.nix
-> @@ -55,5 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
->      license = lib.licenses.gpl3Plus;
->      maintainers = with lib.maintainers; [ bennofs ];
->      platforms = lib.platforms.unix;
-> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "a2ps" finalAttrs.version;
+Changes requested.
 
-```suggestion
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version;
-```
+The PR's base branch is set to `master`, and this PR causes 675 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
