@@ -1,53 +1,38 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] git: patch script shebangs with non-interactive bash
-Date: Mon, 28 Sep 2026 17:43:37 +0000
-Message-ID: <567961.patch.e16be867c8fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] git: only add a build compiler for cross builds with Rust
+Date: Mon, 28 Sep 2026 17:43:38 +0000
+Message-ID: <567961.patch.f6a576c3adae@nixpkgs.nixlore.dev>
 In-Reply-To: <567961@nixpkgs.nixlore.dev>
 References: <567961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961/commits/e16be867c8fc1ee42be821ab073aec632b34051b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961/commits/f6a576c3adae0f63e3f94a84da311d09672b904a
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bash` has been in buildInputs since e7dbe3bd2017 (git: fix build with
-strictDeps, 2021-10-23), so that patchShebangs has a host bash to point
-installed scripts at.  Since `bash` became bash-interactive by default,
-that has meant the contrib scripts under share/git (git-jump,
-rerere-train.sh, the git-shell-commands examples, and a few contrib
-test scripts) reference bash-interactive, pulling it, readline and
-ncurses into git's runtime closure alongside the non-interactive bash
-that SHELL_PATH already uses.
-
-None of these scripts need an interactive shell, so use
-runtimeShellPackage, the same bash as SHELL_PATH.
+bbe694f8ea6f (git: Fix cross compilation, 2026-06-05) added
+`buildPackages.stdenv.cc` to depsBuildBuild so that Cargo can link
+Git's build.rs, as diagnosed in #523378.  Nothing else in the build
+needs a build-platform compiler, so builds without Rust, such as
+gitMinimal, don't need it either.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/gi/git/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gi/git/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index 04e39d85fc93..ce3aa311effa 100644
+index ce3aa311effa..d175d671de79 100644
 --- a/pkgs/by-name/gi/git/package.nix
 +++ b/pkgs/by-name/gi/git/package.nix
-@@ -16,7 +16,6 @@
-   coreutils, # needed at runtime by git-filter-branch etc
-   openssh,
-   pcre2,
--  bash,
-   asciidoc,
-   texinfo,
-   xmlto,
-@@ -182,7 +181,8 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib-ng
-     expat
-     (if stdenv.hostPlatform.isFreeBSD then libiconvReal else libiconv)
--    bash
-+    # For patchShebangs on the installed scripts.
-+    runtimeShellPackage
-   ]
-   ++ lib.optionals perlSupport [ perlPackages.perl ]
-   ++ lib.optionals guiSupport [
+@@ -196,7 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   # This is required for building the rust build.rs script when cross compiling
+-  depsBuildBuild = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++  depsBuildBuild = lib.optionals (rustSupport && (stdenv.buildPlatform != stdenv.hostPlatform)) [
+     buildPackages.stdenv.cc
+   ];
+ 
