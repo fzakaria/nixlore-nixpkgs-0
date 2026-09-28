@@ -1,74 +1,50 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/31] emacs: run package-lint when building files of withPackages test
-Date: Mon, 28 Sep 2026 02:02:50 +0000
-Message-ID: <567720.patch.bc1fce3c72e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/31] emacs: apply custom unpackCmd of genericBuild only to *.el file
+Date: Mon, 28 Sep 2026 02:02:51 +0000
+Message-ID: <567720.patch.6bb86f699a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <567720@nixpkgs.nixlore.dev>
 References: <567720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/bc1fce3c72e950e4a1a1243a390f543d827fb899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/6bb86f699a1ef9cc82983347ac0b43af9f1b3847
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/wrapper-test/default.nix    | 30 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+This custom unpackCmd is only meant to be applied to files like
+  /nix/store/hash-foo.el
+but it was mistakenly also applied to dirs with similar names.
 
-diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-index a51a2ae23a31..df14c558557f 100644
---- a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-+++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-@@ -12,14 +12,34 @@ let
-       pname,
-       version ? "0.1.0", # a dummy value
-       src ? lib.path.append ./. "${pname}.el",
-+      doLint ? true,
-     }:
- 
-     {
-       melpaBuild,
-+      package-lint,
-     }:
-     melpaBuild {
-       inherit pname version src;
-       turnCompilationWarningToError = true;
-+
-+      packageRequires = lib.optional doLint package-lint;
-+
-+      doInstallCheck = doLint;
-+      preInstallCheck = ''
-+        lintEachFile() {
-+          find $out/share/emacs \
-+            -type f -name '*.el' \
-+            -not -name "*-pkg.el" -not -name "*-autoloads.el" \
-+            -print0 \
-+          | xargs --verbose -0 -I {} -n 1 -P "$NIX_BUILD_CORES" "$@"
-+        }
-+
-+        lintEachFile \
-+          emacs --batch \
-+            --funcall=package-activate-all \
-+            --funcall=package-lint-batch-and-exit "{}"
-+      '';
-     };
- in
- runCommand "test-emacs-withPackages-wrapper"
-@@ -32,8 +52,14 @@ runCommand "test-emacs-withPackages-wrapper"
-           pname = "with-packages";
-           src = replaceVars ./with-packages.el { inherit (builtins) storeDir; };
-         }) { })
--        (epkgs.callPackage (mkEpkg { pname = "early-default"; }) { })
--        (epkgs.callPackage (mkEpkg { pname = "default"; }) { })
-+        (epkgs.callPackage (mkEpkg {
-+          pname = "early-default";
-+          doLint = false; # no need to lint this simple file
-+        }) { })
-+        (epkgs.callPackage (mkEpkg {
-+          pname = "default";
-+          doLint = false; # no need to lint this simple file
-+        }) { })
-         hello
-         (epkgs.treesit-grammars.with-grammars (ps: [ ps.tree-sitter-nix ]))
-       ]))
+This patch fixes that.
+---
+ .../editors/emacs/build-support/generic.nix      | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
+index d0124876c6b2..b8f7314a516d 100644
+--- a/pkgs/applications/editors/emacs/build-support/generic.nix
++++ b/pkgs/applications/editors/emacs/build-support/generic.nix
+@@ -38,12 +38,16 @@ lib.extendMkDerivation {
+         args.unpackCmd or ''
+           case "$curSrc" in
+             *.el)
+-              # keep original source filename without the hash
+-              local filename=$(basename "$curSrc")
+-              filename="''${filename:33}"
+-              cp $curSrc $filename
+-              chmod +w $filename
+-              sourceRoot="."
++              if [ -f "$curSrc" ]; then
++                # keep original source filename without the hash
++                local filename=$(basename "$curSrc")
++                filename="''${filename:33}"
++                cp $curSrc $filename
++                chmod +w $filename
++                sourceRoot="."
++              else
++                _defaultUnpack "$curSrc"
++              fi
+               ;;
+             *)
+               _defaultUnpack "$curSrc"
