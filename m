@@ -1,102 +1,135 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] girara: cleanup and modernize
-Date: Mon, 28 Sep 2026 22:58:33 +0000
-Message-ID: <568046.patch.40d75222d10b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] zathuraPkgs.zathura_core: cleanup and modernize
+Date: Mon, 28 Sep 2026 22:58:34 +0000
+Message-ID: <568046.patch.c82fd2885c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <568046@nixpkgs.nixlore.dev>
 References: <568046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/40d75222d10b379af453dc1d9ee5ce1d298b7db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/c82fd2885c2a9721b6c39675cf31b3c6d6e28b8c
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix tests
-- removes several unnecessary dependencies
-- add strictDeps and __structuredAttrs
+fix tests and synchronize dependencies to upstream specification
 ---
- pkgs/by-name/gi/girara/package.nix | 37 ++++--------------------------
- 1 file changed, 5 insertions(+), 32 deletions(-)
+ .../misc/zathura/core/default.nix             | 66 +++++++++----------
+ 1 file changed, 33 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/by-name/gi/girara/package.nix b/pkgs/by-name/gi/girara/package.nix
-index 9763bfef51c5..c5f65ac0ccec 100644
---- a/pkgs/by-name/gi/girara/package.nix
-+++ b/pkgs/by-name/gi/girara/package.nix
-@@ -5,23 +5,18 @@
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index 07c8a6ce2bd8..d2e552ea3751 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -4,34 +4,31 @@
+   fetchFromGitHub,
    meson,
    ninja,
+-  wrapGAppsHook4,
++  gettext,
    pkg-config,
--  check,
--  dbus,
--  xvfb-run,
-   glib,
--  gtk3,
--  gettext,
--  libiconv,
+-  gitUpdater,
+-  appstream-glib,
 -  json-glib,
++  librsvg,
++  sphinx,
+   desktop-file-utils,
+-  python3,
++  appstream,
+   gtk4,
++  glib,
+   girara,
+-  gettext,
+-  gnome,
+-  libheif,
+-  libjxl,
+-  libxml2,
+-  xxhash,
+-  check,
++  file, # libmagic
++  json-glib,
+   sqlite,
+-  glib,
+-  texlive,
 -  libintl,
--  zathura,
-   gitUpdater,
++  xxhash,
++  texlive, # synctex
+   libseccomp,
+-  file,
+-  librsvg,
+-  gtk-mac-integration,
+-  webp-pixbuf-loader,
+   xvfb-run,
+   weston,
++  wrapGAppsHook4,
+   versionCheckHook,
++  gitUpdater,
 +  zathura,
++  gnome,
++  libheif,
++  libjxl,
++  webp-pixbuf-loader,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "girara";
-   version = "2026.07.18";
+@@ -65,35 +62,33 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dsysconfdir=/etc"
+     (lib.mesonEnable "seccomp" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "landlock" stdenv.hostPlatform.isLinux)
++    (lib.mesonEnable "tests-x11" finalAttrs.doCheck)
++    (lib.mesonEnable "tests-wayland" finalAttrs.doCheck)
+   ];
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   outputs = [
-     "out"
-     "dev"
-@@ -38,25 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
      meson
      ninja
++    gettext
      pkg-config
++    librsvg
++    sphinx
+     desktop-file-utils
+-    python3.pythonOnBuildForHost.pkgs.sphinx
 -    gettext
--    check
--    dbus
--    glib # for glib-compile-resources
++    appstream
+     wrapGAppsHook4
+-    libxml2
+-    appstream-glib
    ];
  
    buildInputs = [
+     gtk4
+-    girara
 -    libintl
--    libiconv
--    json-glib
--  ];
--
--  propagatedBuildInputs = [
+-    sqlite
      glib
--    gtk3
--  ];
--
--  nativeCheckInputs = [
--    xvfb-run
-   ];
+-    file
+-    librsvg
+-    check
++    girara
++    file # libmagic
+     json-glib
+-    texlive.bin.core
++    sqlite
+     xxhash
++    texlive.bin.core # synctex
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux libseccomp
+-  ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration;
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ libseccomp ];
  
-   doCheck = !stdenv.hostPlatform.isDarwin;
-@@ -65,13 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Ddocs=disabled" # docs do not seem to be installed
-   ];
+   # add support for more image formats
+   env.GDK_PIXBUF_MODULE_FILE = gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+@@ -115,7 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
  
--  checkPhase = ''
--    export NO_AT_BRIDGE=1
--    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
--      --config-file=${dbus}/share/dbus-1/session.conf \
--      meson test --print-errorlogs
--  '';
--
-   passthru = {
-     updateScript = gitUpdater { };
-     tests = {
-@@ -87,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-       that focuses on simplicity and minimalism.
-     '';
-     license = lib.licenses.zlib;
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ mithicspirit ];
-   };
- })
+-  passthru.updateScript = gitUpdater { };
++  passthru = {
++    updateScript = gitUpdater { };
++    tests = {
++      inherit zathura;
++    };
++  };
+ 
+   meta = {
+     homepage = "https://pwmt.org/projects/zathura";
