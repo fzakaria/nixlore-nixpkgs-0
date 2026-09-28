@@ -1,35 +1,27 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-bundle: 0.9.0 -> 0.12.0
-Date: Mon, 28 Sep 2026 22:55:41 +0000
-Message-ID: <567563.rc4127807104@nixpkgs.nixlore.dev>
-In-Reply-To: <567563.patch.ea2e2b146a72@nixpkgs.nixlore.dev>
-References: <567563@nixpkgs.nixlore.dev> <567563.patch.ea2e2b146a72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
+Date: Mon, 28 Sep 2026 22:56:25 +0000
+Message-ID: <567985.rc4127811308@nixpkgs.nixlore.dev>
+In-Reply-To: <567985.patch.8d8f6400a4cf@nixpkgs.nixlore.dev>
+References: <567985@nixpkgs.nixlore.dev> <567985.patch.8d8f6400a4cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567563#discussion_r4127807104
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#discussion_r4127811308
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
-> @@ -1,50 +1,48 @@
+> diff --git a/pkgs/by-name/so/sockseek/package.nix b/pkgs/by-name/so/sockseek/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +
-> +  # let the integration tests pick up the prebuilt release binary instead of
-> +  # assuming a cargo debug-build layout (target/debug/cargo-bundle)
-> +  patches = [ ./tests-env.patch ];
->  
-> -  nativeBuildInputs = [
-> +  # native-tls links openssl on Linux, found via pkg-config; on darwin it
-> +  # uses the Security/system-libs framework instead
+> +    "Sockseek.Cli/Sockseek.Cli.csproj"
+> +  ];
+> +  nugetDeps = ./deps.json;
+> +  runtimeDeps = [
+> +    icu
+> +    libgcc
+> +    openssl
+> +    gccNGPackages.libstdcxx
 
-Also sounds like a bit too excessive comment.
-
-If you insit on leeping it, then I would reformat it like the following:
-
-
-```suggestion
-  # native-tls links openssl on Linux, found via pkg-config;
-  # on darwin it uses the Security/system-libs framework instead
-```
+Is this for libstdc++.so?  If so, I wonder if using `(lib.getLib stdenv.cc.cc)` would work, because it would probably be more portable.
