@@ -1,15 +1,17 @@
-From: "kugland" <kugland@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] puredata: 0.55-2 -> 0.56-5
-Date: Mon, 28 Sep 2026 00:01:45 +0000
-Message-ID: <567538.c5861040715@nixpkgs.nixlore.dev>
-In-Reply-To: <567538@nixpkgs.nixlore.dev>
-References: <567538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codechecker: build with python313 to fix server startup
+Date: Mon, 28 Sep 2026 00:08:00 +0000
+Message-ID: <567463.c5861087116@nixpkgs.nixlore.dev>
+In-Reply-To: <567463@nixpkgs.nixlore.dev>
+References: <567463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567538#issuecomment-5861040715
-X-GitHub-Login: kugland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567463#issuecomment-5861087116
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon I have an update to `pd-else` too. Actually, it was because of the new version of `pd-else` that I needed the `puredata` update. How should we do it? Since with the updated `puredata`, old `pd-else` build will fail, and with the old `puredata`, updated `pd-else` will fail?
+> Whoops! I thought maintainers could merge changes to their packages... Sorry about that. :( @felixsinger, what is the right procedure to getting fixes like this merged?
+
+All good. Maintainers can only merge PRs if the requirements from above are met. So we need to wait until it is approved by a committer. Failed attempts are linked to 305350 and GitHub lists these at the bottom of that issue. My feeling is that committers look through them when they find time.
