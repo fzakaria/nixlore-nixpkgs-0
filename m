@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf_bitstream_vera: use `lib.licenses.bitstreamVera`
-Date: Mon, 28 Sep 2026 21:15:16 +0000
-Message-ID: <568013.merged.1790630116@nixpkgs.nixlore.dev>
-In-Reply-To: <568013@nixpkgs.nixlore.dev>
-References: <568013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox: 156.0.1 -> 157.0; 153.3.0esr -> 153.4.0esr; drop 140esr
+Date: Mon, 28 Sep 2026 21:17:00 +0000
+Message-ID: <567873.merged.1790630220@nixpkgs.nixlore.dev>
+In-Reply-To: <567873@nixpkgs.nixlore.dev>
+References: <567873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568013
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567873
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12e5c0fd4137e0784136a296e980f5b612bb8348.
+Merged into master as 2ce392d3427bd7ae6bbf74c082a5f08bad35b456.
