@@ -1,68 +1,116 @@
-From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
+From: =?utf-8?q?Richard_Tich=C3=BD?= <richard@tichy.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
-Date: Mon, 28 Sep 2026 02:40:44 +0000
-Message-ID: <567728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
+Date: Mon, 28 Sep 2026 02:40:45 +0000
+Message-ID: <567728.patch.e580573baa49@nixpkgs.nixlore.dev>
+In-Reply-To: <567728@nixpkgs.nixlore.dev>
+References: <567728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728/commits/e580573baa49e71b08982eb068c68ada6db0c48e
 X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These manpages packages have never built successfully because LLVM v23.1 introduced some internal `llvm_sphinx` Python module for docs in the project. This module is present in `utils/docs/` and this directory is required to be put into `PYTHONPATH` therefore. LLVM does put `utils/docs/` to the `PYTHONPATH`, but it needs to see that Python module.
-
-- https://github.com/NixOS/nixpkgs/issues/565344
-- https://github.com/NixOS/nixpkgs/issues/566956
-- https://github.com/NixOS/nixpkgs/issues/563742
-
-Hydra reports:
-
-- `llvmPackages_23.clang-manpages`
-  - aarch64-linux: https://hydra.nixos.org/build/345298012
-  - x86_64-linux: https://hydra.nixos.org/build/345298008
-  - aarch64-darwin: https://hydra.nixos.org/build/346521680
-- `llvmPackages_23.lldb-manpages`
-  - aarch64-linux: https://hydra.nixos.org/build/345890690
-  - x86_64-linux: https://hydra.nixos.org/build/345890691
-  - aarch64-darwin: https://hydra.nixos.org/build/346521704
-- `llvmPackages_23.llvm-manpages`
-  - aarch64-linux: https://hydra.nixos.org/build/345298101
-  - x86_64-linux: https://hydra.nixos.org/build/345298107
-  - aarch64-darwin: https://hydra.nixos.org/build/345298104
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These manpages packages have never built successfully because LLVM v23.1
+introduced some internal `llvm_sphinx` Python module for docs in the
+project. This module is present in `utils/docs/` and this directory is
+required to be put into `PYTHONPATH` therefore. LLVM does put
+`utils/docs/` to the `PYTHONPATH`, but it needs to see that Python
+module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567728
-base-commit: 1dd1cea4b0a2d9f3b01fd7c1f070f9e2c418464f
+ .../compilers/llvm/common/clang/default.nix   | 27 ++++++++++++++-----
+ .../compilers/llvm/common/lldb/default.nix    | 14 ++++++++++
+ .../compilers/llvm/common/llvm/default.nix    |  9 +++++++
+ 3 files changed, 44 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index dce11c11eb5a..9e8972cf083e 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -38,12 +38,27 @@ stdenv.mkDerivation (
+             strictDeps = true;
+             __structuredAttrs = true;
+           }
+-          ''
+-            mkdir -p "$out"
+-            cp -r ${monorepoSrc}/cmake "$out"
+-            cp -r ${monorepoSrc}/clang "$out"
+-            ${lib.optionalString enableClangToolsExtra "cp -r ${monorepoSrc}/clang-tools-extra \"$out\""}
+-          ''
++          (
++            ''
++              mkdir -p "$out"
++              cp -r ${monorepoSrc}/cmake "$out"
++              cp -r ${monorepoSrc}/clang "$out"
++              ${lib.optionalString enableClangToolsExtra "cp -r ${monorepoSrc}/clang-tools-extra \"$out\""}
++            ''
++            + lib.optionalString (lib.versionAtLeast release_version "23" && enableManpages) ''
++              # AddSphinxBuild.cmake sets PYTHONPATH to this roughly $out/clang/../llvm/../utils/docs
++              # The directory has to exist for PYTHONPATH's traversal
++              mkdir -p "$out/llvm"
++
++              # utils/docs contains an internal tooling Python module llvm_sphinx needed for building docs
++              mkdir -p "$out/utils"
++              cp -r ${monorepoSrc}/utils/docs "$out/utils/docs"
++
++              # The docs are referring to a file from mlir/utils/
++              mkdir -p "$out/mlir"
++              cp -r ${monorepoSrc}/mlir/utils "$out/mlir/utils"
++            ''
++          )
+       else
+         src;
+ 
+diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+index ec43ac177fce..38ddbae4c1c9 100644
+--- a/pkgs/development/compilers/llvm/common/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
+@@ -61,6 +61,15 @@ stdenv.mkDerivation (
+               mkdir -p "$out/llvm"
+               cp -r ${monorepoSrc}/llvm/docs "$out/llvm/docs"
+             ''
++            + lib.optionalString (lib.versionAtLeast release_version "23" && enableManpages) ''
++              # utils/docs contains an internal tooling Python module llvm_sphinx needed for building docs
++              mkdir -p "$out/utils"
++              cp -r ${monorepoSrc}/utils/docs "$out/utils/docs"
++
++              # The docs are referring to a file from mlir/utils/
++              mkdir -p "$out/mlir"
++              cp -r ${monorepoSrc}/mlir/utils "$out/mlir/utils"
++            ''
+           )
+       else
+         src;
+@@ -144,6 +153,11 @@ stdenv.mkDerivation (
+       # so, we just ignore the resulting errors
+       (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
+     ]
++    ++ lib.optionals (lib.versionAtLeast release_version "23" && enableManpages) [
++      # This could be done differently, but this is to keep some consistency with Clang and LLVM manpage packages
++      # Unlike Clang's CMakeLists.txt, LLDB's doesn't set LLVM_MAIN_SRC_DIR to ${CMAKE_CURRENT_SOURCE_DIR}/../llvm
++      (lib.cmakeOptionType "path" "LLVM_BUILD_MAIN_SRC_DIR" "${finalAttrs.finalPackage.src}/llvm")
++    ]
+     ++ lib.optionals finalAttrs.finalPackage.doCheck [
+       (lib.cmakeFeature "LLDB_TEST_C_COMPILER" "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc")
+       (lib.cmakeFeature "LLDB_TEST_CXX_COMPILER" "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++")
+diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+index 6bde3d2a6d9c..6ab7d1033005 100644
+--- a/pkgs/development/compilers/llvm/common/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
+@@ -107,6 +107,15 @@ stdenv.mkDerivation (
+             + lib.optionalString (lib.versionAtLeast release_version "21") ''
+               cp -r ${monorepoSrc}/libc "$out"
+             ''
++            + lib.optionalString (lib.versionAtLeast release_version "23" && enableManpages) ''
++              # utils/docs contains an internal tooling Python module llvm_sphinx needed for building docs
++              mkdir -p "$out/utils"
++              cp -r ${monorepoSrc}/utils/docs "$out/utils/docs"
++
++              # The docs are referring to a file from mlir/utils/
++              mkdir -p "$out/mlir"
++              cp -r ${monorepoSrc}/mlir/utils "$out/mlir/utils"
++            ''
+           )
+       else
+         src;
