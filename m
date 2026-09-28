@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] git: 2.55.0 -> 2.56.0
-Date: Mon, 28 Sep 2026 17:44:37 +0000
-Message-ID: <567961.closed.1790617477@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 17:44:38 +0000
+Message-ID: <567961.reopened.1790617478@nixpkgs.nixlore.dev>
 In-Reply-To: <567961@nixpkgs.nixlore.dev>
 References: <567961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
