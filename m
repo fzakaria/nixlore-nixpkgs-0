@@ -1,13 +1,13 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 28 Sep 2026 08:38:24 +0000
-Message-ID: <544993.rc4120119486@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 12:38:01 +0000
+Message-ID: <544993.rc4122214042@nixpkgs.nixlore.dev>
 In-Reply-To: <544993.rc4119573127@nixpkgs.nixlore.dev>
 References: <544993@nixpkgs.nixlore.dev> <544993.rc4119573127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4120119486
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4122214042
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        src = (rocq-core.override { version = "master"; }).src;
 > +      }
 
-Yes, something along those lines sound much more reasonable.
+This [commit](https://github.com/NixOS/nixpkgs/pull/544993/commits/941b4ab094f274a28ced3a3f4a48e0ebc127a0e5) implements this but then, the `master` CI are not run for `rocqide` nor `rocqide-server` now :(
+
+`nix-shell --arg do-nothing true --run "genNixActions"` on the `coq-nix-toolbox` did not add CIs for `master`.
