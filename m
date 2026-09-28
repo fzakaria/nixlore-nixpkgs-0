@@ -1,21 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages_{8..11}: add support for cross compilation
-Date: Mon, 28 Sep 2026 17:47:44 +0000
-Message-ID: <564606.c5875456157@nixpkgs.nixlore.dev>
-In-Reply-To: <564606@nixpkgs.nixlore.dev>
-References: <564606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyinstaller: 6.22.2 -> 6.22.3
+Date: Mon, 28 Sep 2026 19:52:48 +0000
+Message-ID: <565053.r5343849861@nixpkgs.nixlore.dev>
+In-Reply-To: <565053@nixpkgs.nixlore.dev>
+References: <565053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564606#issuecomment-5875456157
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565053#pullrequestreview-5343849861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still haven't been able to get v9 to build in cross (even for aarch64):
+Approved.
 
-```
-    /build/dotnet-9.0.121/src/runtime/src/coreclr/tools/aot/ILCompiler/ILCompiler.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.Runtime.linux-arm64 (= 9.0.20)' for 'net9.0'. PackageSourceMapping is enabled, the following source(s) were not considered: /build/dotnet-9.0.121/.dotnet/library-packs, prebuilt, previously-source-built, reference-packages, source-built-command-line-api, source-built-emsdk, source-built-source-build-externals, source-built-transport-arcade, source-built-transport-cecil, source-built-transport-emsdk. [/build/dotnet-9.0.121/src/runtime/Build.proj]
-```
+Change looks good to me.
 
-@liberodark I tried your patch to disable AOT/singlefile/R2R in ILCompiler, and some of the stuff from https://github.com/liberodark/dotnet_riscv/blob/master/scripts/build-net9.sh, but it doesn't seem to be enough.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
