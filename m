@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.165.0 -> 0.166.0
-Date: Mon, 28 Sep 2026 00:58:57 +0000
-Message-ID: <562382.c5861482885@nixpkgs.nixlore.dev>
-In-Reply-To: <562382@nixpkgs.nixlore.dev>
-References: <562382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-npu-driver: 1.35.0 -> 1.38.0
+Date: Mon, 28 Sep 2026 03:10:12 +0000
+Message-ID: <562304.c5862581725@nixpkgs.nixlore.dev>
+In-Reply-To: <562304@nixpkgs.nixlore.dev>
+References: <562304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562382#issuecomment-5861482885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562304#issuecomment-5862581725
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> It seems you're missing the `merge` part of the bot invocation
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-562382-to-release-26.05 origin/release-26.05
-cd .worktree/backport-562382-to-release-26.05
-git switch --create backport-562382-to-release-26.05
-git cherry-pick -x 2aaad40284de035b66973164ac212b8cfaeab9a6
-```
+Thanks, I'll pay attention to that next time.
