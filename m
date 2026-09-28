@@ -1,26 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltspice: 26.0.2 -> 26.1.1
-Date: Mon, 28 Sep 2026 13:33:38 +0000
-Message-ID: <567842.rc4122745560@nixpkgs.nixlore.dev>
-In-Reply-To: <567842.rc4122706280@nixpkgs.nixlore.dev>
-References: <567842@nixpkgs.nixlore.dev> <567842.rc4122706280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.3.12 -> 2.3.14
+Date: Mon, 28 Sep 2026 13:33:54 +0000
+Message-ID: <567815.merged.1790602434@nixpkgs.nixlore.dev>
+In-Reply-To: <567815@nixpkgs.nixlore.dev>
+References: <567815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567842#discussion_r4122745560
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567815
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-> @@ -11,7 +11,7 @@
->  }:
->  stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "ltspice";
-> -  version = "26.0.2";
-> +  version = "26.1.1";
->    src = fetchurl {
->      url = "https://ltspice.analog.com/download/${finalAttrs.version}/LTspice64.msi";
->      hash = "sha256-SF2r0tfYKT3nM6OZcZ9lOO/aSlS0ixgaFOBycRhphNM=";
-
-ah FOD poisoned myself again...
+Merged into release-26.05 as c208b64988843eb84873e05b27679ce1a35c48ad.
