@@ -1,47 +1,24 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] ytmdesktop: fix
+Subject: Re: [PATCH 000/100] sqlite-connector-odbc: fix install phase
 Date: Mon, 28 Sep 2026 12:53:29 +0000
-Message-ID: <567863.patch.683d24b5cfdc@nixpkgs.nixlore.dev>
+Message-ID: <567863.r5338895604@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/683d24b5cfdc830208f7d597eb614df5c9dac4c6
-X-GitHub-Login: kalishxern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863#pullrequestreview-5338895604
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytmdesktop/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/yt/ytmdesktop/package.nix b/pkgs/by-name/yt/ytmdesktop/package.nix
-index fc54444e2da3..f6cd1f87a431 100644
---- a/pkgs/by-name/yt/ytmdesktop/package.nix
-+++ b/pkgs/by-name/yt/ytmdesktop/package.nix
-@@ -57,10 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # instead of running git during the build process
-     # use the .COMMIT file generated in the fetcher FOD
-     ./git-rev-parse.patch
--
--    # Remove after upstream updates to Yarn 4.14
--    # https://github.com/ytmdesktop/ytmdesktop/blob/v2.0.11/package.json#L77
--    ./yarn-4.14-support.patch
-   ];
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -75,12 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes patches;
--    hash = "";
--    # <<<<<<< HEAD
--    #     hash = "sha256-oDouMkHjvENQrGBHfgGC/+ZBRJSAdXR+f2Fb0fkM9Sw=";
--    # =======
--    #     hash = "sha256-G/ASfWCR9euEs76TWV3DUbvwVjpb73gjdPngAiDHL+w=";
--    # >>>>>>> upstream/master
-+    hash = "sha256-18H8hlhMPwBptTd2oBY2pjLgAnxG9QNzcjmney4EaMc=";
-   };
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `master`, but 945 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 53d7456928419067dfc75e34f8b74e83d56598c4 fc9baeb069abb6475d0126ea5e39641fb598dd8c
+  git push --force-with-lease
+  ```
