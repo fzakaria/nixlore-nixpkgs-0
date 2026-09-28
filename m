@@ -1,27 +1,39 @@
-From: "Pheoxy" <Pheoxy@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
-Date: Mon, 28 Sep 2026 10:42:31 +0000
-Message-ID: <565236.rc4121211991@nixpkgs.nixlore.dev>
-In-Reply-To: <565236.rc4070222517@nixpkgs.nixlore.dev>
-References: <565236@nixpkgs.nixlore.dev> <565236.rc4070222517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: add kmscon support
+Date: Mon, 28 Sep 2026 11:34:50 +0000
+Message-ID: <565314.c5869043972@nixpkgs.nixlore.dev>
+In-Reply-To: <565314@nixpkgs.nixlore.dev>
+References: <565314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#discussion_r4121211991
-X-GitHub-Login: Pheoxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565314#issuecomment-5869043972
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-> @@ -60,6 +62,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->  
-> +  # With Xwayland, cosmic-comp calls out to `xrdb -merge` to set
-> +  # `Xcursor.size` and `Xcursor.theme` for X11 clients (src/xwayland.rs,
-> +  # upstream pop-os/cosmic-comp#1976). Without it on PATH it logs
-> +  # "`xrdb` not found, cannot update Xresources." and X11 clients fall back
-> +  # to libXcursor's screen-derived default cursor size.
-> +  preFixup = lib.optionalString withXWayland ''
-> +    libcosmicAppWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ xrdb ]})
+## :white_check_mark: `nixpkgs-review` result
 
-Good point, the flag only gates xrdb, not Xwayland itself. Would you be happy if I dropped withXWayland (and the module change) and just added xrdb to the wrapper unconditionally? The proper Xwayland flag discussion could then go in a follow-up. @thefossguy does that work for you too, since you suggested the flag?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565314`
+Commit: [`a8fbcbf47f91ad6e9494de9b1b3c4d26cc4b1759`](https://github.com/NixOS/nixpkgs/commit/a8fbcbf47f91ad6e9494de9b1b3c4d26cc4b1759) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8fbcbf47f91ad6e9494de9b1b3c4d26cc4b1759..pull/565314/head))
+Merge: [`efde5522d04ee668bce0b2624d8a39d6cef5468f`](https://github.com/NixOS/nixpkgs/commit/efde5522d04ee668bce0b2624d8a39d6cef5468f)
+
+Logs: https://github.com/Vonfry/nixpkgs-review-gha/actions/runs/36416237917/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
