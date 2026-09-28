@@ -1,30 +1,27 @@
-From: "Guillaume Fournier" <me@guif.dev>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-cli: remove giomf from maintainer
-Date: Mon, 28 Sep 2026 19:44:33 +0000
-Message-ID: <567992.patch.b18681f9e58b@nixpkgs.nixlore.dev>
-In-Reply-To: <567992@nixpkgs.nixlore.dev>
-References: <567992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sockseek: init at 3.0.5
+Date: Mon, 28 Sep 2026 19:45:48 +0000
+Message-ID: <567985.rc4126354350@nixpkgs.nixlore.dev>
+In-Reply-To: <567985.rc4126253809@nixpkgs.nixlore.dev>
+References: <567985@nixpkgs.nixlore.dev> <567985.rc4126253809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567992/commits/b18681f9e58bb7a3c906f5a5993e33f4f8621de4
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567985#discussion_r4126354350
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-cli/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/so/sockseek/package.nix b/pkgs/by-name/so/sockseek/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    icu
+> +    libgcc
+> +    openssl
+> +    gccNGPackages.libstdcxx
+> +    zlib
+> +  ];
+> +
+> +  selfContainedBuild = true;
 
-diff --git a/pkgs/by-name/st/stalwart-cli/package.nix b/pkgs/by-name/st/stalwart-cli/package.nix
-index b93e4c4d5d77..d264e3992346 100644
---- a/pkgs/by-name/st/stalwart-cli/package.nix
-+++ b/pkgs/by-name/st/stalwart-cli/package.nix
-@@ -40,7 +40,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ];
-     mainProgram = "stalwart-cli";
-     maintainers = with lib.maintainers; [
--      giomf
-       debtquity
-     ];
-   };
+It seems to be what the [Docker build does](https://github.com/fiso64/sockseek/blob/29ea7a09f76c9da731476b61c8f3574faa7109b8/Dockerfile#L15), but we aren't entirely familiar with the trade-offs and what Nixpkgs preference is, so can't provide a stronger argument than that.
