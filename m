@@ -1,44 +1,41 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport release-26.05] Backport CI changes from #567371
-Date: Mon, 28 Sep 2026 12:20:38 +0000
-Message-ID: <567855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/docs-styleguide: Use more common spelling of "style guide"
+Date: Mon, 28 Sep 2026 12:20:39 +0000
+Message-ID: <567855.patch.fbc042c0acaf@nixpkgs.nixlore.dev>
+In-Reply-To: <567855@nixpkgs.nixlore.dev>
+References: <567855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567855/commits/fbc042c0acaf9eb6829579fe11bf0dfb215cd735
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#567371 made a few styleguide changes, including renaming "styleguide" → "style guide". This change affects CI files, so needs backporting.
-
-The relevant commit is partially-cherry-picked, because the changes to conflicting files are not relevant to CI _or_ 26.05.
+See
+[trend](https://trends.google.com/explore?q=styleguide%2Cstyle%2520guide&date=all&geo=Worldwide)
+for one indication that the new spelling is much more common.
 
 Conflicts not backported:
-- `doc/README.md`
-- `doc/styleguide.md`
+  doc/README.md
+  doc/styleguide.md
 
-## Things done
+These files have diverged on master vs 26.05.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: only backporting CI changes from 795f334f0756efc2cc5d5da66edd20256291085b
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567855
-base-commit: d9d3cfb8511b312de0c08d6f86564865a5117880
+ ci/github-script/reminders/docs-styleguide.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/github-script/reminders/docs-styleguide.md b/ci/github-script/reminders/docs-styleguide.md
+index d42fc5265e11..7947d5fac888 100644
+--- a/ci/github-script/reminders/docs-styleguide.md
++++ b/ci/github-script/reminders/docs-styleguide.md
+@@ -1,6 +1,6 @@
+ Thanks for contributing to the documentation
+ 
+-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
++Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+ 
+ - Show, don't tell: lead with a minimal working example; explanation follows the code.
+ - No meta-commentary: don't write "This section explains how to…", just do it.
