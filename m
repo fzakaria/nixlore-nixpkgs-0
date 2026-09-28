@@ -1,17 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide: fix homepages [5/10]
-Date: Mon, 28 Sep 2026 06:44:52 +0000
-Message-ID: <566993.r5334862252@nixpkgs.nixlore.dev>
-In-Reply-To: <566993@nixpkgs.nixlore.dev>
-References: <566993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
+Date: Mon, 28 Sep 2026 07:21:10 +0000
+Message-ID: <566927.r5335158264@nixpkgs.nixlore.dev>
+In-Reply-To: <566927@nixpkgs.nixlore.dev>
+References: <566927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993#pullrequestreview-5334862252
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#pullrequestreview-5335158264
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Reviewed-by: DmitrySkibitsky <DmitrySkibitsky@users.noreply.github.com>
