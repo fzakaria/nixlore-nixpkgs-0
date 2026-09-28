@@ -1,48 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vllm: 0.24.0 -> 0.30.0
-Date: Mon, 28 Sep 2026 05:56:02 +0000
-Message-ID: <567745.patch.dcde5e40af69@nixpkgs.nixlore.dev>
-In-Reply-To: <567745@nixpkgs.nixlore.dev>
-References: <567745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.157.0 -> 0.158.0
+Date: Mon, 28 Sep 2026 05:56:07 +0000
+Message-ID: <567737.c5864307649@nixpkgs.nixlore.dev>
+In-Reply-To: <567737@nixpkgs.nixlore.dev>
+References: <567737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567745/commits/dcde5e40af698694191e25575aa9d7cb7fcc0f15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567737#issuecomment-5864307649
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vllm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 461506e33f1c..872d137825d7 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -370,14 +370,14 @@ in
- 
- buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-   pname = "vllm";
--  version = "0.24.0";
-+  version = "0.30.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vllm-project";
-     repo = "vllm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ArmNLA71YRNpBAMlWxwBzUroMFjhyZ2ZsjX8JNc4pH4=";
-+    hash = "sha256-VCyNfE6r+lP0Yn5qmOqOU5VI9VrGCBNldMne7Jq86xI=";
-   };
- 
-   cargoRoot = "rust";
-@@ -388,7 +388,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-Kdp0+NzDBs9S57XUVNmV7q1fxGog1rd3lh+J5F3vQqY=";
-+    hash = "sha256-SuXJzavdV0ZAD2X1kaJb0wjVkUTpKkEtQdePC1BKm+g=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567737`
+Commit: [`e419d15f6efcf76643bf9c028d49327c77feeffc`](https://github.com/NixOS/nixpkgs/commit/e419d15f6efcf76643bf9c028d49327c77feeffc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e419d15f6efcf76643bf9c028d49327c77feeffc..pull/567737/head))
+Merge: [`7f7750edb1d5737b31197c2ec2f386810f93e9f3`](https://github.com/NixOS/nixpkgs/commit/7f7750edb1d5737b31197c2ec2f386810f93e9f3)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/36377513035/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- codex
+- codex-acp
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- codex
+- codex-acp
+- t3code
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- codex
+- codex-acp
+- t3code
