@@ -1,135 +1,77 @@
 From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] zathuraPkgs.zathura_core: cleanup and modernize
-Date: Mon, 28 Sep 2026 22:58:34 +0000
-Message-ID: <568046.patch.c82fd2885c2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] zathuraPkgs.zathura_cb: cleanup and modernize
+Date: Mon, 28 Sep 2026 22:58:35 +0000
+Message-ID: <568046.patch.49017ca63464@nixpkgs.nixlore.dev>
 In-Reply-To: <568046@nixpkgs.nixlore.dev>
 References: <568046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/c82fd2885c2a9721b6c39675cf31b3c6d6e28b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568046/commits/49017ca63464ebcad835f498d514e5dc0fd2eac4
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix tests and synchronize dependencies to upstream specification
+- synchronize dependencies to upstream specification
+- add strictDeps and __structuredAttrs
 ---
- .../misc/zathura/core/default.nix             | 66 +++++++++----------
- 1 file changed, 33 insertions(+), 33 deletions(-)
+ pkgs/applications/misc/zathura/cb/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 07c8a6ce2bd8..d2e552ea3751 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -4,34 +4,31 @@
+diff --git a/pkgs/applications/misc/zathura/cb/default.nix b/pkgs/applications/misc/zathura/cb/default.nix
+index 79f122c6d1bf..4b68474b332c 100644
+--- a/pkgs/applications/misc/zathura/cb/default.nix
++++ b/pkgs/applications/misc/zathura/cb/default.nix
+@@ -1,18 +1,16 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
    fetchFromGitHub,
    meson,
    ninja,
--  wrapGAppsHook4,
-+  gettext,
    pkg-config,
--  gitUpdater,
--  appstream-glib,
--  json-glib,
-+  librsvg,
-+  sphinx,
-   desktop-file-utils,
--  python3,
++  desktop-file-utils,
 +  appstream,
-   gtk4,
-+  glib,
+   zathura_core,
++  libarchive,
    girara,
+   gtk4,
 -  gettext,
--  gnome,
--  libheif,
--  libjxl,
--  libxml2,
--  xxhash,
--  check,
-+  file, # libmagic
-+  json-glib,
-   sqlite,
--  glib,
--  texlive,
--  libintl,
-+  xxhash,
-+  texlive, # synctex
-   libseccomp,
--  file,
--  librsvg,
--  gtk-mac-integration,
--  webp-pixbuf-loader,
-   xvfb-run,
-   weston,
-+  wrapGAppsHook4,
-   versionCheckHook,
-+  gitUpdater,
-+  zathura,
-+  gnome,
-+  libheif,
-+  libjxl,
-+  webp-pixbuf-loader,
+-  libarchive,
+-  desktop-file-utils,
+-  appstream,
+-  appstream-glib,
+   gitUpdater,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -65,35 +62,33 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dsysconfdir=/etc"
-     (lib.mesonEnable "seccomp" stdenv.hostPlatform.isLinux)
-     (lib.mesonEnable "landlock" stdenv.hostPlatform.isLinux)
-+    (lib.mesonEnable "tests-x11" finalAttrs.doCheck)
-+    (lib.mesonEnable "tests-wayland" finalAttrs.doCheck)
-   ];
+@@ -20,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "zathura-cb";
+   version = "2026.07.18";
  
-   nativeBuildInputs = [
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "pwmt";
+     repo = "zathura-cb";
+@@ -31,17 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
      meson
      ninja
-+    gettext
      pkg-config
-+    librsvg
-+    sphinx
-     desktop-file-utils
--    python3.pythonOnBuildForHost.pkgs.sphinx
 -    gettext
-+    appstream
-     wrapGAppsHook4
--    libxml2
+     desktop-file-utils
+     appstream
 -    appstream-glib
    ];
  
    buildInputs = [
-     gtk4
--    girara
--    libintl
--    sqlite
-     glib
--    file
--    librsvg
--    check
-+    girara
-+    file # libmagic
-     json-glib
--    texlive.bin.core
-+    sqlite
-     xxhash
-+    texlive.bin.core # synctex
-   ]
--  ++ lib.optional stdenv.hostPlatform.isLinux libseccomp
--  ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration;
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libseccomp ];
+-    gtk4
+-    libarchive
+     zathura_core
++    libarchive
+     girara
++    gtk4
+   ];
  
-   # add support for more image formats
-   env.GDK_PIXBUF_MODULE_FILE = gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-@@ -115,7 +110,12 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru = {
-+    updateScript = gitUpdater { };
-+    tests = {
-+      inherit zathura;
-+    };
-+  };
- 
-   meta = {
-     homepage = "https://pwmt.org/projects/zathura";
+   env.PKG_CONFIG_ZATHURA_PLUGINDIR = "lib/zathura";
