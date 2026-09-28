@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.bsnes: 0-unstable-2026-09-04 -> 0-unstable-2026-09-19
-Date: Mon, 28 Sep 2026 19:11:37 +0000
-Message-ID: <567074.merged.1790622697@nixpkgs.nixlore.dev>
-In-Reply-To: <567074@nixpkgs.nixlore.dev>
-References: <567074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vencord: 1.15.6 -> 1.15.7
+Date: Mon, 28 Sep 2026 19:13:12 +0000
+Message-ID: <567091.merged.1790622792@nixpkgs.nixlore.dev>
+In-Reply-To: <567091@nixpkgs.nixlore.dev>
+References: <567091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567091
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aad1d85f7f42920e08fbdf4d268106d994ef7e28.
+Merged into release-26.05 as b1f80dc6d7e88cfb2e9f7cd10dcc98503ddff143.
