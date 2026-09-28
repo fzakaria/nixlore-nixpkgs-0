@@ -1,30 +1,31 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zsa-udev-rules: install legacy oryx rules
-Date: Mon, 28 Sep 2026 17:01:52 +0000
-Message-ID: <567944.patch.f5c43b0a55b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/zsa: mention keymapp in the option description
+Date: Mon, 28 Sep 2026 17:01:53 +0000
+Message-ID: <567944.patch.a766152a81ec@nixpkgs.nixlore.dev>
 In-Reply-To: <567944@nixpkgs.nixlore.dev>
 References: <567944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567944/commits/f5c43b0a55b155bf86f31643d3b271e2260cc17e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567944/commits/a766152a81ecc2a304bd1ee0c133e8fcc14e2a36
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zs/zsa-udev-rules/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/hardware/keyboard/zsa.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zs/zsa-udev-rules/package.nix b/pkgs/by-name/zs/zsa-udev-rules/package.nix
-index 45a1d7b88799..9928aac3ab0c 100644
---- a/pkgs/by-name/zs/zsa-udev-rules/package.nix
-+++ b/pkgs/by-name/zs/zsa-udev-rules/package.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p $out/lib/udev/rules.d
-     cp dist/linux64/50-oryx.rules $out/lib/udev/rules.d/
-+    cp dist/linux64/50-oryx-legacy.rules $out/lib/udev/rules.d/
-     cp dist/linux64/50-wally.rules $out/lib/udev/rules.d/
-   '';
+diff --git a/nixos/modules/hardware/keyboard/zsa.nix b/nixos/modules/hardware/keyboard/zsa.nix
+index 607d1a5dfec0..e605e8170228 100644
+--- a/nixos/modules/hardware/keyboard/zsa.nix
++++ b/nixos/modules/hardware/keyboard/zsa.nix
+@@ -16,7 +16,7 @@ in
+       udev rules for keyboards from ZSA like the ErgoDox EZ, Planck EZ and Moonlander Mark I.
+       You need it when you want to flash a new configuration on the keyboard
+       or use their live training in the browser.
+-      You may want to install the wally-cli package
++      You may want to install the keymapp or wally-cli package
+     '';
+   };
  
