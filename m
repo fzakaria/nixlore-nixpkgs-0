@@ -1,49 +1,39 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/57] perlPackages.DataEntropy: 0.008 -> 0.010
+Subject: [PATCH 1/1] iterm2: 3.6.10 -> 3.7.4
 Date: Mon, 28 Sep 2026 16:18:50 +0000
-Message-ID: <567931.patch.fd630b74c196@nixpkgs.nixlore.dev>
-In-Reply-To: <567931@nixpkgs.nixlore.dev>
-References: <567931@nixpkgs.nixlore.dev>
+Message-ID: <567932.patch.b3f90c49eb3a@nixpkgs.nixlore.dev>
+In-Reply-To: <567932@nixpkgs.nixlore.dev>
+References: <567932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/fd630b74c1969791fa32c6ba960e91a7e6d9a3e8
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567932/commits/b3f90c49eb3afd1d94d8672a1854eaa97d8daffe
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-18536. 0.010 removes the Random.org sources, which were
-the only consumers of HTTP::Lite, and requires Devel::Deprecate.
-
-Assisted-by: Claude Code (Claude Opus 5)
-Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit 26c50f57329a0da8224b771b36d1aa9f5ee1c015)
+https://iterm2.com/downloads.html
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/it/iterm2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1900d6c447ba..74ed3fcfeb35 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8232,16 +8232,16 @@ with self;
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index 346b13595625..3bfb6c38b830 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -15,13 +15,13 @@
  
-   DataEntropy = buildPerlPackage {
-     pname = "Data-Entropy";
--    version = "0.008";
-+    version = "0.010";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RR/RRWO/Data-Entropy-0.008.tar.gz";
--      hash = "sha256-GKUrE4boLGuM2zhKOYYdYCIKRCp5DgdwEL5y3YU7Z7M=";
-+      url = "mirror://cpan/authors/id/R/RR/RRWO/Data-Entropy-0.010.tar.gz";
-+      hash = "sha256-0M8s2wKCAuidw2K42Qtw00WFApOwGQDZoYgqDG8g+Dc=";
-     };
-     propagatedBuildInputs = [
-       CryptRijndael
-       CryptURandom
-       DataFloat
--      HTTPLite
-+      DevelDeprecate
-       ParamsClassify
-     ];
-     meta = {
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.6.10";
++  version = "3.7.4";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${
+       lib.replaceStrings [ "." ] [ "_" ] version
+     }.zip";
+-    hash = "sha256-igdExoh3d8EZBuKkqyNqF087jUISax07rSWG3eenUbw=";
++    hash = "sha256-H+6CTQZmQkuJRuk43DUlDxNox42j6Wj3YWOt28SAEyg=";
+   };
+ 
+   dontFixup = true;
