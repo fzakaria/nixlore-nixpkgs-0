@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre2: 10.48 -> 10.49
-Date: Mon, 28 Sep 2026 18:00:14 +0000
-Message-ID: <567967.patch.5df01aab7548@nixpkgs.nixlore.dev>
-In-Reply-To: <567967@nixpkgs.nixlore.dev>
-References: <567967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owocr: fix license
+Date: Mon, 28 Sep 2026 18:00:44 +0000
+Message-ID: <567963.c5875652131@nixpkgs.nixlore.dev>
+In-Reply-To: <567963@nixpkgs.nixlore.dev>
+References: <567963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567967/commits/5df01aab7548b01cea51855deff775ff5134da3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567963#issuecomment-5875652131
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcre2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pc/pcre2/package.nix b/pkgs/by-name/pc/pcre2/package.nix
-index b3b88dd7d659..084cf6589734 100644
---- a/pkgs/by-name/pc/pcre2/package.nix
-+++ b/pkgs/by-name/pc/pcre2/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pcre2";
--  version = "10.48";
-+  version = "10.49";
- 
-   src = fetchurl {
-     url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${finalAttrs.version}/pcre2-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-tsaP3286wxOItQqon/D8ScAMmHwW57UUZJHRIAPyyO0=";
-+    hash = "sha256-U8FW4bpBaiDajmU5XaoTLaDYDnaRBCTKyj/Nrngx04Q=";
-   };
- 
-   __structuredAttrs = true;
+Upstream hasn't specified anywhere whether it's GPLv3+ or GPLv3. I opened an issue https://github.com/AuroraWright/owocr/issues/89 , but since the repository looks a bit stale, I think it's safe enough to set it to GPLv3 to avoid leaving the PR hanging; if upstream decides it's the "+" version, I'll update it accordingly.
