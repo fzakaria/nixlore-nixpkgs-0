@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: fix wm class
-Date: Mon, 28 Sep 2026 14:03:14 +0000
-Message-ID: <567834.r5339779738@nixpkgs.nixlore.dev>
-In-Reply-To: <567834@nixpkgs.nixlore.dev>
-References: <567834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [26.05] matrix-continuwuity: mark as insecure, matrix-continuwuity_latest: init at 26.9.1
+Date: Mon, 28 Sep 2026 14:03:17 +0000
+Message-ID: <567772.c5871506416@nixpkgs.nixlore.dev>
+In-Reply-To: <567772@nixpkgs.nixlore.dev>
+References: <567772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567834#pullrequestreview-5339779738
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567772#issuecomment-5871506416
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I'd be in favor of reverting and dropping _latest, but up to you all.
