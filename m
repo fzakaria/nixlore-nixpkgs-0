@@ -1,53 +1,50 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hasql-transaction: 1.2.2 -> 1.2.3.1
-Date: Mon, 28 Sep 2026 14:08:32 +0000
-Message-ID: <567888.patch.22ad9fab4b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <567888@nixpkgs.nixlore.dev>
-References: <567888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reuse: use finalAttrs
+Date: Mon, 28 Sep 2026 14:09:18 +0000
+Message-ID: <567889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567888/commits/22ad9fab4b7d5c275039aa64719ca957db4b314f
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567889
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hasql-mapping 0.1.1.0 requires hasql-transaction >= 1.2.3, which Stackage
-Nightly does not pin yet, leaving ihp and ihp-ide DependencyFailed. 1.2.3.1
-still works with the pinned hasql 1.10.3.7 and every other reverse dependency.
+Converts the package from `rec` to the `finalAttrs` pattern, reusing `src.tag` for the changelog URL.
 
-Co-authored-by: Haskell Agent (gpt-6-sol, medium) <agent@digitallyinduced.com>
-Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
-Assisted-by: Haskell Agent (gpt-6-sol)
-Assisted-by: Claude Code (Claude Opus 5)
+The derivation is unchanged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- pkgs/development/haskell-modules/configuration-nix.nix    | 1 +
- 2 files changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 250ef3be7cc8..41bbd128dcca 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3003,6 +3003,9 @@ with haskellLib;
-   # 2025-04-09: jailbreak to allow base >= 4.17, hasql >= 1.6, hasql-transaction-io >= 0.2
-   hasql-streams-core = warnAfterVersion "0.1.0.0" (doJailbreak super.hasql-streams-core);
- 
-+  # 2026-09-28: hasql-mapping 0.1.1.0 needs hasql-transaction >= 1.2.3; remove at next Stackage bump.
-+  hasql-transaction = doDistribute super.hasql-transaction_1_2_3_1;
-+
-   # 2025-04-09: jailbreak to allow bytestring >= 0.12, text >= 2.1
-   pipes-text = warnAfterVersion "1.0.1" (doJailbreak super.pipes-text);
- 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index d013a0f461fa..2c0a6a4b66f2 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1569,6 +1569,7 @@ builtins.intersectAttrs super {
-   hasql-notifications_0_2_5_0 = dontCheck super.hasql-notifications_0_2_5_0;
-   hasql-pool_1_4_2 = dontCheck super.hasql-pool_1_4_2;
-   hasql-transaction_1_2_2 = dontCheck super.hasql-transaction_1_2_2;
-+  hasql-transaction_1_2_3_1 = dontCheck super.hasql-transaction_1_2_3_1;
-   postgresql-binary_0_15_0_1 = dontCheck super.postgresql-binary_0_15_0_1;
- 
-   users-postgresql-simple = lib.pipe super.users-postgresql-simple [
+GitHub: https://github.com/NixOS/nixpkgs/pull/567889
+base-commit: 80ddb50e86d1b5e2feff9d6b6f5f2ad54f69d160
