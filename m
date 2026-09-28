@@ -1,27 +1,31 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
-Date: Mon, 28 Sep 2026 06:49:51 +0000
-Message-ID: <505237.rc4119319743@nixpkgs.nixlore.dev>
-In-Reply-To: <505237.patch.0d31df23a3d4@nixpkgs.nixlore.dev>
-References: <505237@nixpkgs.nixlore.dev> <505237.patch.0d31df23a3d4@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 06:50:32 +0000
+Message-ID: <505237.rc4119323503@nixpkgs.nixlore.dev>
+In-Reply-To: <505237.patch.6fb39d7d0bba@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev> <505237.patch.6fb39d7d0bba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4119319743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4119323503
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-common/package.nix b/pkgs/by-name/gz/gz-common/package.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/by-name/gz/gz-fuel-tools/package.nix b/pkgs/by-name/gz/gz-fuel-tools/package.nix
+> @@ -0,0 +1,116 @@
 > [...]
-> +      # Timing-sensitive under Nix build load
-> +      "INTEGRATION_encoder_timing"
-> +      "UNIT_WorkerPool_TEST"
-> +      # Signal handling is unreliable in the Nix sandbox
-> +      "UNIT_SignalHandler_TEST"
-> +    ];
+> +    };
 > +
-> +    doCheck = true;
+> +    meta = {
+> +      description = "Client library and command line tools for interacting with Gazebo Fuel servers";
+> +      homepage = "https://github.com/gazebosim/gz-fuel-tools";
+> +      changelog = "https://github.com/gazebosim/gz-fuel-tools/blob/${finalAttrs.src.tag}/Changelog.md";
+> +      license = lib.licenses.asl20;
+> +      platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-I genuinely can't remember, but isn't `doCheck = true` the default? Applies to all packages.
+AFAICT there's no reason to exclude the BSDs here? Applies to all packages.
+
+```suggestion
+      platforms = lib.platforms.all;
+```
