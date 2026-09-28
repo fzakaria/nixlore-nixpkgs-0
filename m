@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fleet: security issues < 4.89.0
-Date: Mon, 28 Sep 2026 09:15:33 +0000
-Message-ID: <567793.closed.1790586933@nixpkgs.nixlore.dev>
-In-Reply-To: <567793@nixpkgs.nixlore.dev>
-References: <567793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2026.8.0 -> 2026.9.0
+Date: Mon, 28 Sep 2026 09:18:30 +0000
+Message-ID: <567703.r5336420463@nixpkgs.nixlore.dev>
+In-Reply-To: <567703@nixpkgs.nixlore.dev>
+References: <567703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567793
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567703#pullrequestreview-5336420463
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
