@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 9.4.6 -> 9.4.7
-Date: Mon, 28 Sep 2026 18:18:14 +0000
-Message-ID: <567914.r5342879600@nixpkgs.nixlore.dev>
-In-Reply-To: <567914@nixpkgs.nixlore.dev>
-References: <567914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollaya: init at 0.7.5
+Date: Mon, 28 Sep 2026 18:20:22 +0000
+Message-ID: <567898.c5875948436@nixpkgs.nixlore.dev>
+In-Reply-To: <567898@nixpkgs.nixlore.dev>
+References: <567898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567914#pullrequestreview-5342879600
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567898#issuecomment-5875948436
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Thank you for the quick review !
