@@ -1,38 +1,15 @@
-From: "Nivayu" <nivalux@web.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.32.0 -> 3.32.1
-Date: Mon, 28 Sep 2026 10:26:21 +0000
-Message-ID: <567822.patch.2cfe289ec4d4@nixpkgs.nixlore.dev>
-In-Reply-To: <567822@nixpkgs.nixlore.dev>
-References: <567822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pip: fix shell completions on cross
+Date: Mon, 28 Sep 2026 10:37:56 +0000
+Message-ID: <567774.merged.1790591876@nixpkgs.nixlore.dev>
+In-Reply-To: <567774@nixpkgs.nixlore.dev>
+References: <567774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567822/commits/2cfe289ec4d4cb3acfb370f5fca8b7ffc3b9fbac
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567774
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 6930a21fdb62..79f4b42941fe 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -72,13 +72,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.32.0";
-+  version = "3.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-7VA1ZQxqt/bIjGh5YGNHfuSXXcWZB7F9Iy1d/iAlRVA=";
-+    hash = "sha256-7Bk0Gh09/friNKqs9D7sNfVIZuYjXSs9fbnPD5MiLiE=";
-   };
- 
-   postPatch = ''
+Merged into staging as a74f280edf2a4ec5f358b327482a1ebe4539217b.
