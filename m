@@ -1,27 +1,30 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.blt: init at 2.5.3
-Date: Mon, 28 Sep 2026 09:38:18 +0000
-Message-ID: <567657.rc4120631861@nixpkgs.nixlore.dev>
-In-Reply-To: <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
-References: <567657@nixpkgs.nixlore.dev> <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.3.12 -> 2.3.14
+Date: Mon, 28 Sep 2026 09:38:33 +0000
+Message-ID: <567675.c5867352111@nixpkgs.nixlore.dev>
+In-Reply-To: <567675@nixpkgs.nixlore.dev>
+References: <567675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567657#discussion_r4120631861
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567675#issuecomment-5867352111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/bl/blt/package.nix b/pkgs/development/tcl-modules/by-name/bl/blt/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +      hash = "sha256-avJrs/uEvOp+Q1NNDYAQCACcoPKncXLeBil2K1/xAMo=";
-> +    })
-> +  ];
-> +
-> +  sourceRoot = "blt${majorMinor finalAttrs.version}";
-> +
-> +  patches = lib.lists.map (patch: "../debian/patches/${patch}") [
-> +    # taken verbatim from https://sources.debian.org/src/blt/2.5.3%2Bdfsg-8/debian/patches/series
+@Moraxyc wants to merge this PR.
 
-since it's verbatim, can we append the contents of `patches/series` file to the patches array in `prePatch` instead of listing them again here?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
