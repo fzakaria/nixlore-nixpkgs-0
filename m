@@ -1,49 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script: convert more to TypeScript
-Date: Mon, 28 Sep 2026 08:47:39 +0000
-Message-ID: <567584.rc4120191284@nixpkgs.nixlore.dev>
-In-Reply-To: <567584.rc4120132851@nixpkgs.nixlore.dev>
-References: <567584@nixpkgs.nixlore.dev> <567584.rc4120132851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202609271 -> 0.1.202609281
+Date: Mon, 28 Sep 2026 08:47:47 +0000
+Message-ID: <567750.c5866573580@nixpkgs.nixlore.dev>
+In-Reply-To: <567750@nixpkgs.nixlore.dev>
+References: <567750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567584#discussion_r4120191284
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567750#issuecomment-5866573580
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/get-teams.ts b/ci/github-script/get-teams.ts
-> @@ -1,32 +1,62 @@
-> [...]
-> +  github,
-> +  context,
-> +  core,
-> +  outFile,
-> +}: {
-> +  github: GitHub
-> +  context: typeof import('@actions/github').context
-> +  core: typeof import('@actions/core')
+## `nixpkgs-review` result
 
-E.g. in `lint-commits.ts` you had:
-```typescript
-type GitHub = InstanceType<typeof import('@actions/github/lib/utils').GitHub>
-type Context = typeof import('@actions/github').context
-type Core = typeof import('@actions/core')
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-interface LintCommitsProps {
-  github: GitHub
-  context: Context
-  core: Core
-  repoPath?: string
-}
+Command: `nixpkgs-review pr 567750`
+Commit: `c9151ff47e0537e1ec6e6037abf78077b4132d5e`
 
-export default async function lintCommits({
-  github,
-  context,
-  core,
-  repoPath,
-}: LintCommitsProps) {
-```
-, similar in `reviews.ts`, ...
+---
+### `x86_64-linux`
 
-`SupportedSystemsProps` in `supportedSystems.ts` has inline imports, but I suppose in that instance the file is so tiny it doesn't matter.
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
