@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexiv2: fix build
-Date: Mon, 28 Sep 2026 14:23:05 +0000
-Message-ID: <567539.merged.1790605385@nixpkgs.nixlore.dev>
-In-Reply-To: <567539@nixpkgs.nixlore.dev>
-References: <567539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix74: 7.4.14 -> 7.4.15
+Date: Mon, 28 Sep 2026 14:24:27 +0000
+Message-ID: <567517.merged.1790605467@nixpkgs.nixlore.dev>
+In-Reply-To: <567517@nixpkgs.nixlore.dev>
+References: <567517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567517
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 490e0cdf153fb32d6183f0ce3a1bfa9b8737aa06.
+Merged into master as 5751d31928afda71d64d37ec9dca9548b5c26a22.
