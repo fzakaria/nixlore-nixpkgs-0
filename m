@@ -1,38 +1,17 @@
-From: "Florian Franzen" <Florian.Franzen@gmail.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wally-cli: use the 2.0.1-osx tag
-Date: Mon, 28 Sep 2026 17:21:34 +0000
-Message-ID: <567951.patch.1803998d6a75@nixpkgs.nixlore.dev>
-In-Reply-To: <567951@nixpkgs.nixlore.dev>
-References: <567951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
+Date: Mon, 28 Sep 2026 17:24:53 +0000
+Message-ID: <567803.c5875100598@nixpkgs.nixlore.dev>
+In-Reply-To: <567803@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567951/commits/1803998d6a756bf15458dcfd026f328bbf7312ea
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#issuecomment-5875100598
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wally-cli/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Thanks for the quick feedback, @MattSturgeon and @fricklerhandwerk!
 
-diff --git a/pkgs/by-name/wa/wally-cli/package.nix b/pkgs/by-name/wa/wally-cli/package.nix
-index 2132ee899a57..e369856be642 100644
---- a/pkgs/by-name/wa/wally-cli/package.nix
-+++ b/pkgs/by-name/wa/wally-cli/package.nix
-@@ -19,11 +19,12 @@ buildGoModule (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "zsa";
-     repo = "wally-cli";
--    rev = "${finalAttrs.version}-linux";
--    sha256 = "NuyQHEygy4LNqLtrpdwfCR+fNy3ZUxOClVdRen6AXMc=";
-+    # The newer of two 2.0.1 tags; fixes flashing on darwin.
-+    tag = "${finalAttrs.version}-osx";
-+    hash = "sha256-8CJreOB+I07oj9dnJIKNnyoekcBy9tmo5qBwYq3qY4E=";
-   };
- 
--  vendorHash = "sha256-HffgkuKmaOjTYi+jQ6vBlC50JqqbYiikURT6TCqL7e0=";
-+  vendorHash = "sha256-m2QuNd0/cfAdFdVzctG+E7t/OsslcufXyh6HX2i1KKg=";
- 
-   meta = {
-     description = "Tool to flash firmware to mechanical keyboards";
+Some of this had been previously discussed with the documentation team at the workshop; I'll later reply to the individual comments and make the appropriate changes – but I'm taking the plane home soon! :)
