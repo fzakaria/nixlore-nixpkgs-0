@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.XMLTwig: 3.52 -> 3.54
-Date: Mon, 28 Sep 2026 15:50:09 +0000
-Message-ID: <524693.c5873586098@nixpkgs.nixlore.dev>
-In-Reply-To: <524693@nixpkgs.nixlore.dev>
-References: <524693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: 2.5.2 -> 2.5.3
+Date: Mon, 28 Sep 2026 20:59:15 +0000
+Message-ID: <525003.closed.1790629155@nixpkgs.nixlore.dev>
+In-Reply-To: <525003@nixpkgs.nixlore.dev>
+References: <525003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524693#issuecomment-5873586098
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525003
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #567922
+Closed without merging.
