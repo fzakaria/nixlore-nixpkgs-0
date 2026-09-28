@@ -1,21 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: 10.48 -> 10.49
-Date: Mon, 28 Sep 2026 18:28:34 +0000
-Message-ID: <567967.r5342984425@nixpkgs.nixlore.dev>
-In-Reply-To: <567967@nixpkgs.nixlore.dev>
-References: <567967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltspice: 26.0.2 -> 26.1.1
+Date: Mon, 28 Sep 2026 18:29:32 +0000
+Message-ID: <567842.c5876085033@nixpkgs.nixlore.dev>
+In-Reply-To: <567842@nixpkgs.nixlore.dev>
+References: <567842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567967#pullrequestreview-5342984425
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567842#issuecomment-5876085033
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-fixes GHSA-r9hj-j2rw-4q3m.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-the actual diff is utterly tiny and seems completely unobjectionable; i don't see a world in which this could cause breakage in downstream packages. built `pcre2` and `stdenv` on {x86_64,aarch64}-linux, and the first `pcre2` and `gnugrep` low within stdenv on aarch64-darwin.
+Command: `nixpkgs-review pr 567842`
+Commit: `51539257bde755a8bd027b2cbbd7f3b3cec70032`
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ltspice
