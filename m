@@ -1,37 +1,15 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.XMLTwig: 3.52 -> 3.54
-Date: Mon, 28 Sep 2026 15:50:07 +0000
-Message-ID: <567922.patch.42c8d144261f@nixpkgs.nixlore.dev>
-In-Reply-To: <567922@nixpkgs.nixlore.dev>
-References: <567922@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Git v3 breaking changes planning
+Date: Mon, 28 Sep 2026 15:52:09 +0000
+Message-ID: <567918.c5873620952@nixpkgs.nixlore.dev>
+In-Reply-To: <567918@nixpkgs.nixlore.dev>
+References: <567918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567922/commits/42c8d144261f3fe3dc76e901eacc7700e981c432
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567918#issuecomment-5873620952
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34edde092d44cde945ea0c860a581e7bda8af11c)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 47e3e1035ddc..39589412dbc2 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -39196,10 +39196,10 @@ with self;
- 
-   XMLTwig = buildPerlPackage {
-     pname = "XML-Twig";
--    version = "3.52";
-+    version = "3.54";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.52.tar.gz";
--      hash = "sha256-/vdYJsJPK4d9Cg0mRSEvxPuXVu1NJxFhSsFcSX6GgK0=";
-+      url = "mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.54.tar.gz";
-+      hash = "sha256-C3RKlzegcPlcMhVK/VJr9evnaln+uLwfXbxs2qXg5Sk=";
-     };
-     postInstall = ''
-       mkdir -p $out/bin
+@winterqt as well.
