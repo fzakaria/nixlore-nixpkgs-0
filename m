@@ -1,34 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] librist: fix darwin build
-Date: Mon, 28 Sep 2026 12:54:36 +0000
-Message-ID: <567863.patch.db264f2d396f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.psycopg: 3.3.5 -> 3.3.6
+Date: Mon, 28 Sep 2026 12:54:37 +0000
+Message-ID: <567863.patch.a3bd483c995b@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/db264f2d396f14d5ce31bd8e0e2aeb4d69251501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/a3bd483c995b5c40183d83aa68468dee172b2db8
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/346613734/step/6/log
+https://github.com/psycopg/psycopg/blob/3.3.6/docs/news.rst#current-release
 ---
- pkgs/by-name/li/librist/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/psycopg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
-index 21d163f974d5..918743e08e8f 100644
---- a/pkgs/by-name/li/librist/package.nix
-+++ b/pkgs/by-name/li/librist/package.nix
-@@ -35,7 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index 120fc3ea0b77..201f22feeb8b 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -34,14 +34,14 @@
  
-   # glibc 2.43 C23 const-preserving strchr/strstr macros
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+  env = lib.optionalAttrs stdenv.cc.isGNU {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+  };
+ let
+   pname = "psycopg";
+-  version = "3.3.5";
++  version = "3.3.6";
+   pyproject = true;
  
-   buildInputs = [
-     cjson
+   src = fetchFromGitHub {
+     owner = "psycopg";
+     repo = "psycopg";
+     tag = version;
+-    hash = "sha256-yjfLoichILaKocoAP3IUwkGGJPq910r8qvpdif/oONA=";
++    hash = "sha256-Pv13vV1x4wNQxm+KNdpCMaikCwGb/bAW3ZpT0xlD1uY=";
+   };
+ 
+   patches = [
