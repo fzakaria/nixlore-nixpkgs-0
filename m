@@ -1,61 +1,49 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {lomiri,lomiri-qt6}.lomiri-ui-extras: Fix CUPS test page finding
-Date: Mon, 28 Sep 2026 09:56:54 +0000
-Message-ID: <567821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cups: Add meta.pkgConfigModules, check it
+Date: Mon, 28 Sep 2026 09:56:55 +0000
+Message-ID: <567821.patch.13afc66133bf@nixpkgs.nixlore.dev>
+In-Reply-To: <567821@nixpkgs.nixlore.dev>
+References: <567821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567821/commits/13afc66133bf2abdfdd5d151bb64485572b6d286
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #563744
-
-Checked by
-
-1. interactively starting 'nixosTests.lomiri-system-settings'
-2. starting Lomiri System Settings
-3. navigating to the Printing tab
-4. clicking on the `pdf` printer
-5. clicking on the button to print the test page
-6. confirming on the terminal that the print job succeeded
-
-No automation of this yet, not sure if this is *really* worth testing. This should hopefully *just* work now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-        (interactively printing the test page in `nixosTests.lomiri-system-settings`)
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/567821
-base-commit: f23cbac9a1802dedcf374b48fae8b3c8062ccebe
+ pkgs/by-name/cu/cups/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index dd12a5dcef57..38316853bcef 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   pkg-config,
+   removeReferencesTo,
++  testers,
+   zlib,
+   libjpeg,
+   libpng,
+@@ -177,6 +178,11 @@ stdenv.mkDerivation (finalAttrs: {
+       printing-service-notcp
+       printing-socket-notcp
+       ;
++
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
+   };
+ 
+   meta = {
+@@ -185,5 +191,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "cups" ];
+   };
+ })
