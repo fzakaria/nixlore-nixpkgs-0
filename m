@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librice: 0.3.0 -> 0.4.3
-Date: Sun, 27 Sep 2026 20:50:39 +0000
-Message-ID: <507569.merged.1790542239@nixpkgs.nixlore.dev>
-In-Reply-To: <507569@nixpkgs.nixlore.dev>
-References: <507569@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel.agent: PrivateDevices interferes with GPU monitoring
+Date: Mon, 28 Sep 2026 13:58:33 +0000
+Message-ID: <507976.closed.1790603913@nixpkgs.nixlore.dev>
+In-Reply-To: <507976@nixpkgs.nixlore.dev>
+References: <507976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507569
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507976
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 348b38185c1b144a732f4b340259e1269f49868b.
+Closed.
