@@ -1,65 +1,55 @@
-From: "kilianar" <mail@kilianar.de>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wealthfolio: 3.8.0 -> 3.9.1
-Date: Mon, 28 Sep 2026 09:19:58 +0000
-Message-ID: <567796.patch.c58d70a9aff0@nixpkgs.nixlore.dev>
-In-Reply-To: <567796@nixpkgs.nixlore.dev>
-References: <567796@nixpkgs.nixlore.dev>
+Subject: Flatpak: flatpak: path traversal issue in oci archive extraction via hardlinks
+Date: Mon, 28 Sep 2026 09:20:44 +0000
+Message-ID: <567797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567796/commits/c58d70a9aff09fb82479cfb9d76a1c93dfd145b4
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567797
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wealthfolio/wealthfolio/releases/tag/v3.9.1
----
- pkgs/by-name/we/wealthfolio/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2784)
 
-diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
-index 49aacefcc789..eb15b3b476ec 100644
---- a/pkgs/by-name/we/wealthfolio/package.nix
-+++ b/pkgs/by-name/we/wealthfolio/package.nix
-@@ -19,20 +19,20 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wealthfolio";
--  version = "3.8.0";
-+  version = "3.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "wealthfolio";
-     repo = "wealthfolio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-5CqLHnwBzqA+yf/sQM2ie3xuO+5aM5EDA0bhZ6r1VIM=";
-+    hash = "sha256-ozdNgUytQMWzPf7N+8x2boNC/GgxMmzGzAnioGW20VA=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) src pname version;
-     pnpm = pnpm_10;
-     fetcherVersion = 4;
--    hash = "sha256-I9s1hFNb7oHYH5OhKmtMbMsmQZXE6ovpupusN6M1YKc=";
-+    hash = "sha256-j9rqB5RYpoyQP58erDE5r1Kx7Aq9vOQbiOTBzGVoe9k=";
-   };
- 
-   cargoRoot = ".";
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-PFMmpQhQubMzomvLWMJZrriH9emwEzO/rTFCovzFt6w=";
-+    hash = "sha256-skElXNXFcTwPv+rLKY90He8XLZfVrOJ8jYC4kL2vj9c=";
-   };
- 
-   nativeBuildInputs = [
-@@ -66,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-     webkitgtk_4_1
-   ];
- 
-+  env.OPENSSL_NO_VENDOR = "1";
-+
-   postPatch = ''
-     jq \
-       '.plugins.updater.endpoints = [ ]
+## [CVE-2026-96279](https://nvd.nist.gov/vuln/detail/CVE-2026-96279)
+
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**Flatpak: flatpak: path traversal issue in oci archive extraction via hardlinks**
+A malicious OCI registry can hardlink arbitrary host files into the extraction directory when a user installs or updates a Flatpak application from an OCI remote, allowing disclosure of arbitrary host file contents. For system-wide installs running as root, this includes sensitive files such as /etc/shadow.
+
+### References
+
+- https://access.redhat.com/security/cve/CVE-2026-96279 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2539417](https://bugzilla.redhat.com/show_bug.cgi?id=2539417) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/flatpak/flatpak/security/advisories/GHSA-9rww-v4mm-x4jg
+
+### Affected packages
+
+- `flatpak` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+flatpak+in%3Atitle+-%3E+in%3Atitle))
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/567797
