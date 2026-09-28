@@ -1,33 +1,54 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copybara: use jdk25_headless, add versionCheckHook
-Date: Mon, 28 Sep 2026 20:37:26 +0000
-Message-ID: <567325.c5878056428@nixpkgs.nixlore.dev>
-In-Reply-To: <567325@nixpkgs.nixlore.dev>
-References: <567325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git{Minimal,SVN,Full,-doc}: move to by-name
+Date: Mon, 28 Sep 2026 20:40:00 +0000
+Message-ID: <567404.rc4126811996@nixpkgs.nixlore.dev>
+In-Reply-To: <567404.patch.f69517f2e45a@nixpkgs.nixlore.dev>
+References: <567404@nixpkgs.nixlore.dev> <567404.patch.f69517f2e45a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567325#issuecomment-5878056428
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567404#discussion_r4126811996
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/gi/gitMinimal/package.nix b/pkgs/by-name/gi/gitMinimal/package.nix
+> @@ -0,0 +1,15 @@
+> +{
+> +  git,
+> +  stdenv,
+> +  curl,
+> +  curlMinimal,
+> +}:
+
+[commenting here for threading's sake, but this applies to all of the overrides here.]
+
+this breaks some overriding that you may want to do. for example, on current master, i can do `nix-build -E '(import ./. {}).gitMinimal.override { withSsh = true; }'` and get a working git. however, on this pr, that override gives
+```console
+$ nix-build -E '(import ./. {}).gitMinimal.override { withSsh = true; }'
+error:
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at «string»:1:1:
+            1| (import ./. {}).pkgs.gitMinimal.override { withSsh = true; }
+             | ^
+
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at /home/whispers/code/nixpkgs/primary/lib/customisation.nix:172:22:
+          171|             */
+          172|             newArgs: makeOverridable f (origArgs // (if isFunction newArgs then newArgs origArgs else newArgs))
+             |                      ^
+          173|           );
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: function 'anonymous lambda' called with unexpected argument 'withSsh'
+       at /home/whispers/code/nixpkgs/primary/pkgs/by-name/gi/gitMinimal/package.nix:1:1:
+            1| {
+             | ^
+            2|   git,
 ```
-         > Did not find version 20260921 in the output of the command /nix/store/90rn3kr101fbg73hk3a2d8padm2k5lwv-copybara-20260921/bin/copybara version
-         > Sept 28, 2026 8:16:04 PM com.google.copybara.Main handleUnexpectedError
-         > SEVERE: /var/empty/Library: Operation not permitted (command args: [version])
-         > java.nio.file.FileSystemException: /var/empty/Library: Operation not permitted
-         >   at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:100)
-         >    at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
-         >      at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
-         >      at java.base/sun.nio.fs.UnixFileSystemProvider.createDirectory(UnixFileSystemProvider.java:418)
-         >         at java.base/java.nio.file.Files.createDirectory(Files.java:647)
-         >        at java.base/java.nio.file.Files.createAndCheckIsDirectory(Files.java:734)
-         >      at java.base/java.nio.file.Files.createDirectories(Files.java:720)
-         >      at com.google.copybara.Main.configureLog(Main.java:525)
-         >         at com.google.copybara.Main.run(Main.java:134)
-         >  at com.google.copybara.Main.main(Main.java:123)
-         >
-         > 0928 20:16:04.665 ERROR: /var/empty/Library: Operation not permitted (java.nio.file.FileSystemException: /var/empty/Library: Operation not permitted)
-```
-Skip the version test on darwin I guess.
+something like this still works to get the same effect but is much more inconvenient and makes this wrapper less transparent: `nix-build -E 'let pkgs = import ./. {}; in pkgs.gitMinimal.override { git = pkgs.git.override { withSsh = true; }; }'`.
+
+this is an artifact of the second layer of `callPackage` introduced by this, where there was only one prior.
+
+this can still be worked around in by-name, but it has to look a little different. our understanding is that the current idiomatic pattern looks something like this: https://github.com/NixOS/nixpkgs/blob/f9fcddf314da8ce41fc91e2751ae8c9fec10b483/pkgs/by-name/gr/grub2_efi/package.nix.
