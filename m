@@ -1,38 +1,25 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ly: add default session_log setting back
-Date: Mon, 28 Sep 2026 12:37:46 +0000
-Message-ID: <567529.c5869968337@nixpkgs.nixlore.dev>
-In-Reply-To: <567529@nixpkgs.nixlore.dev>
-References: <567529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mygpoclient: fix tests on Python 3.14
+Date: Mon, 28 Sep 2026 14:09:57 +0000
+Message-ID: <567320.rc4123130277@nixpkgs.nixlore.dev>
+In-Reply-To: <567320.patch.4fff559589aa@nixpkgs.nixlore.dev>
+References: <567320@nixpkgs.nixlore.dev> <567320.patch.4fff559589aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567529#issuecomment-5869968337
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567320#discussion_r4123130277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Logs are printed to stdout and stderr by default which can be captured by systemd, which is better than a file managed by ly itself
+> diff --git a/pkgs/development/python-modules/mygpoclient/default.nix b/pkgs/development/python-modules/mygpoclient/default.nix
+> @@ -20,6 +20,13 @@ buildPythonPackage rec {
+>      hash = "sha256-g4iPw6i8Gy3kvIjHCyGLJNHNb+osaCmc46hIryrodi8=";
+>    };
+>  
+> +  # Use fork instead of forkserver to avoid server not being started yet
+> +  # before test
+> +  postPatch = ''
+> +    substituteInPlace mygpoclient/http_test.py \
 
-Not entirely true:
-- On bare metal no logs on stdout/stderr
-- Partial(?) logs in systemd
-- File handled in this PR will get created for some kind of logs. Its empty for me but it keeps getting created.
-
-```
-~ 
-> journalctl -eb0 --no-pager -u display-manager
-Sep 28 13:08:08 9l-zephyr systemd[1]: Started Display Manager.
-Sep 28 13:08:23 9l-zephyr ly[1974]: gkr-pam: unable to locate daemon control file
-Sep 28 13:08:23 9l-zephyr ly[1974]: gkr-pam: stashed password to try later in open session
-Sep 28 13:08:23 9l-zephyr ly[1974]: pam_unix(ly:session): session opened for user 9l(uid=1000) by (uid=0)
-Sep 28 13:08:24 9l-zephyr ly[1974]: gkr-pam: gnome-keyring-daemon started properly and unlocked keyring
-
-~ 
-> cat ~/ly-session.log 
-
-~ 
-> 
-```
-
-This PR is important to limit home directory littering
+Please try to upstream this
