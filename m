@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollaya: init at 0.7.5
-Date: Mon, 28 Sep 2026 17:14:15 +0000
-Message-ID: <567898.c5874938540@nixpkgs.nixlore.dev>
-In-Reply-To: <567898@nixpkgs.nixlore.dev>
-References: <567898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eudev: 3.2.14 -> 3.2.15
+Date: Mon, 28 Sep 2026 17:15:15 +0000
+Message-ID: <567644.c5874954163@nixpkgs.nixlore.dev>
+In-Reply-To: <567644@nixpkgs.nixlore.dev>
+References: <567644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567898#issuecomment-5874938540
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567644#issuecomment-5874954163
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :)
+[oops](https://github.com/NixOS/nixpkgs/pull/567775)
