@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jicofo: 1.0-1153 -> 1.0-1189
-Date: Sat, 29 Aug 2026 11:05:01 +0000
-Message-ID: <448775.closed.1788001501@nixpkgs.nixlore.dev>
-In-Reply-To: <448775@nixpkgs.nixlore.dev>
-References: <448775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naya-flow: init at 1.15.0
+Date: Mon, 28 Sep 2026 08:29:11 +0000
+Message-ID: <448642.closed.1790584151@nixpkgs.nixlore.dev>
+In-Reply-To: <448642@nixpkgs.nixlore.dev>
+References: <448642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448775
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
