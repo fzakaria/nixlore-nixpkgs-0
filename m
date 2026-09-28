@@ -1,32 +1,34 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/33] super: make use of `lib.licenses.mkLicense`
-Date: Mon, 28 Sep 2026 21:05:18 +0000
-Message-ID: <568021.patch.e1b1f2f952a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/33] sympow: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:05:19 +0000
+Message-ID: <568021.patch.0ab73e1b4cfb@nixpkgs.nixlore.dev>
 In-Reply-To: <568021@nixpkgs.nixlore.dev>
 References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/e1b1f2f952a35bd5488854d23c84a197bb296570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/0ab73e1b4cfb69414fdacc98bb4b499a6a591080
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/super/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/sy/sympow/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/super/package.nix b/pkgs/by-name/su/super/package.nix
-index a2b911e44652..3c312caeba31 100644
---- a/pkgs/by-name/su/super/package.nix
-+++ b/pkgs/by-name/su/super/package.nix
-@@ -39,7 +39,8 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/brimdata/super/releases/tag/v${finalAttrs.version}";
-     description = "Analytics database that puts JSON and relational tables on equal footing";
-     homepage = "https://superdb.org";
+diff --git a/pkgs/by-name/sy/sympow/package.nix b/pkgs/by-name/sy/sympow/package.nix
+index 862bdfd5a74a..89a4e0bc8456 100644
+--- a/pkgs/by-name/sy/sympow/package.nix
++++ b/pkgs/by-name/sy/sympow/package.nix
+@@ -74,10 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Compute special values of symmetric power elliptic curve L-functions";
+     homepage = "https://gitlab.com/rezozer/forks/sympow";
+     mainProgram = "sympow";
 -    license = {
 +    license = lib.licenses.mkLicense {
-+      shortName = "superDB10";
-       free = false;
-       fullName = "SuperDB Source Available License version 1.0";
-       redistributable = true;
+       shortName = "sympow";
+       fullName = "Custom, BSD-like. See COPYING file.";
+-      free = true;
+     };
+     teams = [ lib.teams.sage ];
+     platforms = lib.platforms.unix;
