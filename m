@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gambled23" <Gambled23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/librenms: use structuredAttrs instead of passAsFile
-Date: Mon, 28 Sep 2026 13:54:10 +0000
-Message-ID: <563190.merged.1790603650@nixpkgs.nixlore.dev>
-In-Reply-To: <563190@nixpkgs.nixlore.dev>
-References: <563190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuvio: init at 0.1.25-alpha
+Date: Mon, 28 Sep 2026 15:51:24 +0000
+Message-ID: <563138.c5873607615@nixpkgs.nixlore.dev>
+In-Reply-To: <563138@nixpkgs.nixlore.dev>
+References: <563138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563138#issuecomment-5873607615
+X-GitHub-Login: Gambled23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fd6b3400f82e746525e9bbb81aab4706885fda8.
+there's another PR for nuvio at #543092
