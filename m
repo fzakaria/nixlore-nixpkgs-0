@@ -1,43 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 3.2.2 -> 3.2.4
-Date: Mon, 28 Sep 2026 19:20:29 +0000
-Message-ID: <567983.patch.3e586911e305@nixpkgs.nixlore.dev>
-In-Reply-To: <567983@nixpkgs.nixlore.dev>
-References: <567983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] soundfont-arachno: fix darwin build
+Date: Mon, 28 Sep 2026 19:20:31 +0000
+Message-ID: <567984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567983/commits/3e586911e305c35f198ec72ca9a21d2baf6c5065
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567984
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/immich-app/immich/compare/v3.2.2...v3.2.4
+Many of the files in this archive have non-UTF-8 characters in their names, which causes it to fail to unpack correctly on e.g. macOS/APFS when using `fetchzip`. So instead, use `fetchurl` and extract the correct file directly.
 
-Changelog: https://github.com/immich-app/immich/releases/tag/v3.2.4
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+      - **Note**: only under `darwin.linux-builder` on an x86_64-darwin host
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/im/immich/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index 77680ff05cab..1ba6f6727185 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -110,7 +110,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "3.2.2";
-+  version = "3.2.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -119,7 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-napG+EMZbbbeq7R8FtnuDsDwdpxItkwTVWztnw07DfA=";
-+    hash = "sha256-/wWep6A/ryocuGMOElcD1lOEwT6tJDdwa5HAcCZUXSs=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/567984
+base-commit: b2871eccce1c1b5a83248827f0387fd69fa3c17c
