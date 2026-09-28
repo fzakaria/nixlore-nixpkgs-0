@@ -1,39 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.pytest-django: 4.12.0 -> 4.14.0
-Date: Mon, 28 Sep 2026 12:53:38 +0000
-Message-ID: <567863.patch.c91a3c98b313@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.tika-client: 0.11.0 -> 1.0.0
+Date: Mon, 28 Sep 2026 12:53:39 +0000
+Message-ID: <567863.patch.4b11cb97982a@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/c91a3c98b313334f0a8eedafde9f9bfc62e4e209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/4b11cb97982a83009bd20cf2dbfac005f32a5093
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pytest-dev/pytest-django/blob/v4.14.0/docs/changelog.rst
+Changelog: https://github.com/stumpylog/tika-client/releases/tag/1.0.0
+Diff: https://github.com/stumpylog/tika-client/compare/0.11.0...1.0.0
 ---
- pkgs/development/python-modules/pytest-django/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tika-client/default.nix           | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-django/default.nix b/pkgs/development/python-modules/pytest-django/default.nix
-index fc5cb01cf15d..e6efe6052994 100644
---- a/pkgs/development/python-modules/pytest-django/default.nix
-+++ b/pkgs/development/python-modules/pytest-django/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/tika-client/default.nix b/pkgs/development/python-modules/tika-client/default.nix
+index 704dddf4a74f..8734b178f890 100644
+--- a/pkgs/development/python-modules/tika-client/default.nix
++++ b/pkgs/development/python-modules/tika-client/default.nix
+@@ -5,18 +5,20 @@
+   anyio,
+   hatchling,
+   httpx,
++  niquests,
++  requests,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pytest-django";
--  version = "4.12.0";
-+  version = "4.14.0";
+ buildPythonPackage rec {
+   pname = "tika-client";
+-  version = "0.11.0";
++  version = "1.0.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "pytest_django";
-     inherit (finalAttrs) version;
--    hash = "sha256-35TsgZqDyJecj23hPZzfvnbowh05Rzz+K0DJ/Jvjx1g=";
-+    hash = "sha256-Jnh90/Qiz7q49VuAp3bi7ep6EQkst06WC+8TElFXCO8=";
+   src = fetchFromGitHub {
+     owner = "stumpylog";
+     repo = "tika-client";
+     tag = version;
+-    hash = "sha256-vVS+1RmJVURz25jlABsJBqL02GgAY18AeWag0GUmRWQ=";
++    hash = "sha256-ZXtNHjdbAzur6lRZIom+wDMhXgpqQxvHPQMxjXJDwlw=";
    };
  
-   build-system = [
+   build-system = [ hatchling ];
+@@ -26,6 +28,12 @@ buildPythonPackage rec {
+     httpx
+   ];
+ 
++  optional-dependencies = {
++    httpx = [ httpx ];
++    niquests = [ niquests ];
++    requests = [ requests ];
++  };
++
+   pythonImportsCheck = [ "tika_client" ];
+ 
+   # The tests expect the tika-server to run in a docker container
