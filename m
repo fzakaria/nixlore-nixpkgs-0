@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tincan-cli: init at 0.3.2
-Date: Mon, 28 Sep 2026 09:32:35 +0000
-Message-ID: <567779.c5867250097@nixpkgs.nixlore.dev>
-In-Reply-To: <567779@nixpkgs.nixlore.dev>
-References: <567779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_compat: fix meta.problems condition
+Date: Mon, 28 Sep 2026 09:33:32 +0000
+Message-ID: <567798.merged.1790588012@nixpkgs.nixlore.dev>
+In-Reply-To: <567798@nixpkgs.nixlore.dev>
+References: <567798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567779#issuecomment-5867250097
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567798
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to self-merge.
+Merged into master as a3a8810e739cd06fc576ace990d864ec6bfbffab.
