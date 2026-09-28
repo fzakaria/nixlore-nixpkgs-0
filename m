@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.80.3 -> 1.80.4
-Date: Mon, 28 Sep 2026 20:46:30 +0000
-Message-ID: <567732.merged.1790628390@nixpkgs.nixlore.dev>
-In-Reply-To: <567732@nixpkgs.nixlore.dev>
-References: <567732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: run the pytest suite as a NixOS VM test
+Date: Mon, 28 Sep 2026 20:46:39 +0000
+Message-ID: <567691.c5878213212@nixpkgs.nixlore.dev>
+In-Reply-To: <567691@nixpkgs.nixlore.dev>
+References: <567691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567732
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567691#issuecomment-5878213212
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7836f4a799f54250bbc88922457265a2695ab333.
+> Use container instead of vm if possible, see nixos/doc/manual/development/writing-nixos-tests.section.md
+
+@NickCao As is my understanding, containers would need to have the `--privileged` flag for the FUSE devnode. Is that OK from the Nixpkgs' team's perspective?
