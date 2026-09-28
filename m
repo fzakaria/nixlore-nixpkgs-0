@@ -1,42 +1,47 @@
-From: "Vladislav Grechannik" <vgrechannik@gmail.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] element-web: 1.12.28 -> 1.12.29
-Date: Mon, 28 Sep 2026 11:39:44 +0000
-Message-ID: <567841.patch.98bad87a363f@nixpkgs.nixlore.dev>
-In-Reply-To: <567841@nixpkgs.nixlore.dev>
-References: <567841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ltspice: 26.0.2 -> 26.1.1
+Date: Mon, 28 Sep 2026 11:40:26 +0000
+Message-ID: <567842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567841/commits/98bad87a363f389d55c2308063c72ae7a11eb671
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567842
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/element-web/compare/v1.12.28...v1.12.29
+## Things done
 
-Changelog: https://github.com/element-hq/element-web/blob/v1.12.29/CHANGELOG.md
-(cherry picked from commit 3bf5a0f631e40a6304d619a1083d44c929e823b0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/el/element-web-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/el/element-web-unwrapped/package.nix b/pkgs/by-name/el/element-web-unwrapped/package.nix
-index c87da65129f2..d3885675af67 100644
---- a/pkgs/by-name/el/element-web-unwrapped/package.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-web";
--  version = "1.12.28";
-+  version = "1.12.29";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-goP/f1Go7227R2euXu8aJrwHeUp84DQ+18ztyf4uXhM=";
-+    hash = "sha256-0LiasFrVMnMX1Z4TcP+Eti58X7+ICksqKnerQKj2ayI=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/567842
+base-commit: 65511402a9a046ec4cfe179f0e87640dcacbc0d4
