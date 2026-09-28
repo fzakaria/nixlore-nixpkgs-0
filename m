@@ -1,48 +1,42 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/57] perlPackages.MojoJWT: 0.09 -> 1.02
-Date: Mon, 28 Sep 2026 16:18:51 +0000
-Message-ID: <567931.patch.1fdb0b868b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/57] perlPackages.ack: 3.9.0 -> 3.10.0
+Date: Mon, 28 Sep 2026 16:18:52 +0000
+Message-ID: <567931.patch.8824ac460ee9@nixpkgs.nixlore.dev>
 In-Reply-To: <567931@nixpkgs.nixlore.dev>
 References: <567931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/1fdb0b868b9695181e36ac774542118b6dbdca8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/8824ac460ee9a21f630ef22daf85c651fe9fff8c
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-9537. 1.02 requires CryptX at runtime.
+Fixes CVE-2026-49146. CVE-2026-49145 and CVE-2026-49147 remain unfixed
+in 3.10.0.
 
 Assisted-by: Claude Code (Claude Opus 5)
 Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit b2a490b6534095408f0449fcc565f626df639935)
+(cherry picked from commit 2f2c8475756fe4a204a20a2d400a68a7d911bfb0)
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 74ed3fcfeb35..82d708c62443 100644
+index 82d708c62443..5a9b7cec28a2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23234,13 +23234,16 @@ with self;
+@@ -116,11 +116,11 @@ with self;
  
-   MojoJWT = buildPerlModule {
-     pname = "Mojo-JWT";
--    version = "0.09";
-+    version = "1.02";
+   ack = buildPerlPackage rec {
+     pname = "ack";
+-    version = "3.9.0";
++    version = "3.10.0";
+ 
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JB/JBERGER/Mojo-JWT-0.09.tar.gz";
--      hash = "sha256-wE4DmD4MbyvORdCOoucph5yWee+mNLDmjLa4t7SoWIY=";
-+      url = "mirror://cpan/authors/id/J/JB/JBERGER/Mojo-JWT-1.02.tar.gz";
-+      hash = "sha256-yBHXkoWMJBFQNyDxJDbjNDZ0k2dUO/vCqV1PgDzmCHQ=";
+       url = "mirror://cpan/authors/id/P/PE/PETDANCE/ack-v${version}.tar.gz";
+-      hash = "sha256-lO1Hfjs/lNEmzscynw6DmfHQzoLHxNiCqUrbFQ5//JA=";
++      hash = "sha256-Zeg8+zinH8pyXpoUqCAe6HHmKfxrECMeEwPdNQG6Vjo=";
      };
-     buildInputs = [ ModuleBuildTiny ];
--    propagatedBuildInputs = [ Mojolicious ];
-+    propagatedBuildInputs = [
-+      CryptX
-+      Mojolicious
-+    ];
-     meta = {
-       description = "JSON Web Token the Mojo way";
-       homepage = "https://github.com/jberger/Mojo-JWT";
+ 
+     outputs = [
