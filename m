@@ -1,118 +1,48 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.pdftotext: fix build
-Date: Mon, 28 Sep 2026 15:23:45 +0000
-Message-ID: <567910.patch.6bdd352fb828@nixpkgs.nixlore.dev>
-In-Reply-To: <567910@nixpkgs.nixlore.dev>
-References: <567910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernix: modernize
+Date: Mon, 28 Sep 2026 15:25:05 +0000
+Message-ID: <567911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567910/commits/6bdd352fb828757ff39a8c7ced7f38a9c3e26b86
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567911
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The override carried a third sourcehut patch whose only job was to widen
-stale dependency bounds. It has to be refreshed whenever one of the five
-capped dependencies moves, and it has gone stale again: it stops at
-ansi-wl-pprint < 1.1 while Stackage Nightly 2026-09-13 pins 1.1.1, so
-configure fails before anything is compiled.
 
-    Configuring pdftotext-0.1.0.1...
-    Error: [Cabal-8010]
-    Encountered missing or private dependencies:
-        ansi-wl-pprint >=0.6 && <1.1
+## Things done
 
-Drop that patch in favour of doJailbreak, which lifts every bound at once
-and needs no upkeep. pdftotext.cabal has no conditional branches, so
-jailbreak reaches all of them: bytestring == 0.10.* and text == 1.2.* in
-the library, aeson < 1.6, ansi-wl-pprint == 0.6.*, optparse-applicative
-== 0.15.* and range == 0.3.* in the executable. The two remaining patches
-carry code rather than bounds -- cxx sources and range 1.0's Ranges API --
-and stay.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-With configure fixed the test suite fails instead: poppler 26.06 no longer
-emits a newline before the form feed that terminates a page in raw layout
-mode, so the expectation recorded in test/simple_raw.txt is stale.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-    test/PdftotextSpec.hs:22:27:
-    1) Pdftotext, pdftotext with layout `Raw`, produces same output as
-       `pdftotext -raw simple.pdf`
-         expected: "Simple document for testing\n\fThey who can give up\n\f..."
-          but got: "Simple document for testing\fThey who can give up\f..."
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-The library still agrees with the pdftotext(1) of the poppler it is built
-against, which is what the suite sets out to assert, so disable the suite
-until upstream refreshes the recorded output.
-
-Wrap the whole override in warnAfterVersion so that it is revisited once
-upstream releases past 0.1.0.1.
-
-Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
-Co-authored-by: Haskell Agent (claude-opus-5, xhigh) <agent@digitallyinduced.com>
-Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../haskell-modules/configuration-common.nix  | 50 +++++++++----------
- 1 file changed, 25 insertions(+), 25 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 250ef3be7cc8..b427c8c939d5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2793,31 +2793,31 @@ with haskellLib;
-         "print decode_qp($_)"
-       ];
-     in
--    appendPatches [
--      # Fixes https://todo.sr.ht/~geyaeb/haskell-pdftotext/6
--      # Fix cabal ignoring cxx because the cabal format version is too old
--      # Fix wrong license name that breaks recent cabal version
--      (fetchpatch {
--        name = "pdftotext-use-cxx-sources-for-cxx-sources.patch";
--        url = "https://lists.sr.ht/~geyaeb/haskell-pdftotext/patches/69754/mbox";
--        decode = decodeSourceHutMboxPatch;
--        hash = "sha256-5DvNBFlbP0o5Hso+mzKweQAINUUTequPMoOJZfgeIzU=";
--      })
--      # Adapt the executable to range 1.0's Ranges API.
--      (fetchpatch {
--        name = "pdftotext-support-range-1.0-in-the-cli.patch";
--        url = "https://lists.sr.ht/~geyaeb/haskell-pdftotext/patches/69755/mbox";
--        decode = decodeSourceHutMboxPatch;
--        hash = "sha256-hZFMSI8Yyh5QIXMRs9VkBKPPP2IM+cbU2ILcqYc9oIw=";
--      })
--      # Relax stale dependency bounds, replacing jailbreak.
--      (fetchpatch {
--        name = "pdftotext-relax-dependency-bounds.patch";
--        url = "https://lists.sr.ht/~geyaeb/haskell-pdftotext/patches/69756/mbox";
--        decode = decodeSourceHutMboxPatch;
--        hash = "sha256-wYM0SsOk9eZXR+/g+VOkj7okhmy1sEONCLHcrHlV2EI=";
--      })
--    ] super.pdftotext;
-+    lib.pipe super.pdftotext [
-+      (warnAfterVersion "0.1.0.1")
-+      (appendPatches [
-+        # Fixes https://todo.sr.ht/~geyaeb/haskell-pdftotext/6
-+        # Fix cabal ignoring cxx because the cabal format version is too old
-+        # Fix wrong license name that breaks recent cabal version
-+        (fetchpatch {
-+          name = "pdftotext-use-cxx-sources-for-cxx-sources.patch";
-+          url = "https://lists.sr.ht/~geyaeb/haskell-pdftotext/patches/69754/mbox";
-+          decode = decodeSourceHutMboxPatch;
-+          hash = "sha256-5DvNBFlbP0o5Hso+mzKweQAINUUTequPMoOJZfgeIzU=";
-+        })
-+        # Adapt the executable to range 1.0's Ranges API.
-+        (fetchpatch {
-+          name = "pdftotext-support-range-1.0-in-the-cli.patch";
-+          url = "https://lists.sr.ht/~geyaeb/haskell-pdftotext/patches/69755/mbox";
-+          decode = decodeSourceHutMboxPatch;
-+          hash = "sha256-hZFMSI8Yyh5QIXMRs9VkBKPPP2IM+cbU2ILcqYc9oIw=";
-+        })
-+      ])
-+      # 2026-09-28: Stale bounds on bytestring, text, aeson, ansi-wl-pprint, optparse-applicative, range
-+      doJailbreak
-+      # 2026-09-28: Stale test expectation: poppler 26.06 dropped the newline before the page form feed
-+      dontCheck
-+    ];
- 
-   # Allow QuickCheck 2.16
-   # https://github.com/google/proto-lens/issues/403
+GitHub: https://github.com/NixOS/nixpkgs/pull/567911
+base-commit: e3cca68cc19f26210973e55dd1d22327b5f997dc
