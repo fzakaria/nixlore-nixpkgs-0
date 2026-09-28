@@ -1,17 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-oneapi-toolkit: fix C++ standard library headers in stdenv
-Date: Mon, 28 Sep 2026 01:32:39 +0000
-Message-ID: <567067.r5333072591@nixpkgs.nixlore.dev>
-In-Reply-To: <567067@nixpkgs.nixlore.dev>
-References: <567067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocmakelsp: 0.11.1 -> 0.11.2
+Date: Mon, 28 Sep 2026 01:34:58 +0000
+Message-ID: <567362.r5333086229@nixpkgs.nixlore.dev>
+In-Reply-To: <567362@nixpkgs.nixlore.dev>
+References: <567362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567067#pullrequestreview-5333072591
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567362#pullrequestreview-5333086229
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>
