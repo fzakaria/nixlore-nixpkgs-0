@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.70.0 -> 1.70.1
-Date: Mon, 28 Sep 2026 08:55:55 +0000
-Message-ID: <567782.c5866686878@nixpkgs.nixlore.dev>
-In-Reply-To: <567782@nixpkgs.nixlore.dev>
-References: <567782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer: update email for 365tuwe
+Date: Mon, 28 Sep 2026 08:56:30 +0000
+Message-ID: <567759.merged.1790585790@nixpkgs.nixlore.dev>
+In-Reply-To: <567759@nixpkgs.nixlore.dev>
+References: <567759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567782#issuecomment-5866686878
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567759
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567782`
-Commit: `f24bbb01a4677f150960675062a755c47a5c4793`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nerva
+Merged into master as c504b831323f40332bcb9b82b6d5396abfd26b69.
