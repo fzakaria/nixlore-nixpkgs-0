@@ -1,40 +1,19 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flaresolverr: 3.5.0 -> 3.5.2
-Date: Mon, 28 Sep 2026 16:51:41 +0000
-Message-ID: <567940.patch.245b442d8d3e@nixpkgs.nixlore.dev>
-In-Reply-To: <567940@nixpkgs.nixlore.dev>
-References: <567940@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: composefs
+Date: Mon, 28 Sep 2026 16:54:04 +0000
+Message-ID: <567933.c5874627495@nixpkgs.nixlore.dev>
+In-Reply-To: <567933@nixpkgs.nixlore.dev>
+References: <567933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567940/commits/245b442d8d3ebc19bf534dbd93f0eef5969b877e
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567933#issuecomment-5874627495
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release 3.5.1 was pulled
-https://github.com/FlareSolverr/FlareSolverr/releases/tag/v3.5.2
----
- pkgs/by-name/fl/flaresolverr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, the first test failure `test_objects` can probably be fixed by adding the `--skip-xattrs` argument to the `mkcomposefs` command.
 
-diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
-index a5ae56b3d9eb..b944a2d1f3e5 100644
---- a/pkgs/by-name/fl/flaresolverr/package.nix
-+++ b/pkgs/by-name/fl/flaresolverr/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flaresolverr";
--  version = "3.5.0";
-+  version = "3.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "FlareSolverr";
-     repo = "FlareSolverr";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gOrfxFGNlxZWScfYEw7zfy7oVWhYEygYgP7mkO4cs/w=";
-+    hash = "sha256-iTFoixNcEjhTCWpfDAJoLclspiyozZnQrRfkevLzd2o=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Honestly this should also be fixed upstream, because [the generator script](https://github.com/composefs/composefs/blob/main/tests/gendir#L108) does check for compatiblity, but [the dumping script](https://github.com/composefs/composefs/blob/main/tests/dumpdir#L56) does not.
+
+This worked before since it failed on the generator side, the list of attributes is always empty on the dumping side.
