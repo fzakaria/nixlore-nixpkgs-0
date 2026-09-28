@@ -1,38 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerva: 1.70.0 -> 1.70.1
-Date: Mon, 28 Sep 2026 02:03:02 +0000
-Message-ID: <567721.patch.d924c7eb84ff@nixpkgs.nixlore.dev>
-In-Reply-To: <567721@nixpkgs.nixlore.dev>
-References: <567721@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] emacs: move test-related bash code to writeShellApplication
+Date: Mon, 28 Sep 2026 02:03:03 +0000
+Message-ID: <567720.patch.1c3f929e2d01@nixpkgs.nixlore.dev>
+In-Reply-To: <567720@nixpkgs.nixlore.dev>
+References: <567720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567721/commits/d924c7eb84ff47419490b40d5a2d2658f260ab11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/1c3f929e2d0198e73d23386fdcbda77c9f9feca8
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- writeShellApplication lints bash code while runCommand does not.
+- It is easier to wrap the whole test.  For example, to test graphical
+  stuff, such as font, we may want to wrap the whole test with
+  xvfb-run.
 ---
- pkgs/by-name/ne/nerva/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../build-support/wrapper-test/default.nix    | 41 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
-index 2f1c0408e8e0..b91bc4300e2b 100644
---- a/pkgs/by-name/ne/nerva/package.nix
-+++ b/pkgs/by-name/ne/nerva/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
+index 19e64974c7a0..f3eb9f558968 100644
+--- a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
++++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
+@@ -4,6 +4,7 @@
+   hello,
+   replaceVarsWith,
+   lib,
++  writeShellApplication,
+ }:
  
- buildGo127Module (finalAttrs: {
-   pname = "nerva";
--  version = "1.70.0";
-+  version = "1.70.1";
+ let
+@@ -65,10 +66,10 @@ let
+                      (error "%s" "File indentation is wrong")))))'
+       '';
+     };
+-in
+-runCommand "test-emacs-withPackages-wrapper"
+-  {
+-    nativeBuildInputs = [
++
++  run-test = writeShellApplication {
++    name = "run-test";
++    runtimeInputs = [
+       (emacs.pkgs.withPackages (epkgs: [
+         epkgs.dash
+         epkgs.flx-ido
+@@ -97,23 +98,33 @@ runCommand "test-emacs-withPackages-wrapper"
+         (epkgs.treesit-grammars.with-grammars (ps: [ ps.tree-sitter-nix ]))
+       ]))
+     ];
+-    env = {
++    runtimeEnv = {
+       # emulate a default NixOS env where INFOPATH is set like this (not ending with a ":")
+       INFOPATH = "/fake-info-dir1:/fake-info-dir2";
+       EMACS_TEST_VERBOSE = 1; # make ERT output verbose
+     };
+-  }
+-  ''
+-    # Give Emacs a HOME to emulate a real user environment.
+-    HOME="$PWD"
++    text = ''
++      # Give Emacs a HOME to emulate a real user environment.
++      HOME="$PWD"
  
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "nerva";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WKGcn1F2uF5vUVVL8oBDmBG5434bLXzCyyFL95Y3t/Y=";
-+    hash = "sha256-8XEoNhczrDQ2vrgimfYxJ3jQFGsZmfM7vWTa6vfOmW0=";
-   };
+-    nonBatchEmacsSocket="$PWD/non-batch-emacs-socket"
+-    emacs --daemon="$nonBatchEmacsSocket"
++      nonBatchEmacsSocket="$PWD/non-batch-emacs-socket"
++      emacs --daemon="$nonBatchEmacsSocket"
  
-   vendorHash = "sha256-Fjxs+JKq9Lv9wBQEjvSlEw9cpgm/Ye1l4iqdjRa8+X8=";
+-    emacs --batch --load=with-packages \
+-      --eval="(setq with-packages-non-batch-emacs-socket \"$nonBatchEmacsSocket\")" \
+-      --eval='(setq with-packages-unwrapped-emacs-program "${lib.getExe emacs}")' \
+-      --funcall=ert-run-tests-batch-and-exit
++      emacs --batch --load=with-packages \
++        --eval="(setq with-packages-non-batch-emacs-socket \"$nonBatchEmacsSocket\")" \
++        --eval='(setq with-packages-unwrapped-emacs-program "${lib.getExe emacs}")' \
++        --funcall=ert-run-tests-batch-and-exit
++    '';
++  };
++in
++runCommand "test-emacs-withPackages-wrapper"
++  {
++    nativeBuildInputs = [
++      run-test
++    ];
++  }
++  ''
++    run-test
+ 
+     touch $out
+   ''
