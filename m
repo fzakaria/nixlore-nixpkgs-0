@@ -1,39 +1,37 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] exegol: make use of `lib.licenses.mkLicense`
-Date: Mon, 28 Sep 2026 21:05:02 +0000
-Message-ID: <568021.patch.78f59c8237cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] fleet-orbit: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:05:03 +0000
+Message-ID: <568021.patch.a3d2de05a948@nixpkgs.nixlore.dev>
 In-Reply-To: <568021@nixpkgs.nixlore.dev>
 References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/78f59c8237cf589b55c07b50a05cbfdfe1e49bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/a3d2de05a948675c092881e42d997254c6c6c51f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exegol/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/fleet-orbit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index 17957ffdf24a..7d26bd1e9d6b 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -67,13 +67,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${finalAttrs.src.tag}";
+diff --git a/pkgs/by-name/fl/fleet-orbit/package.nix b/pkgs/by-name/fl/fleet-orbit/package.nix
+index ac56a97c4d34..a655ea0a218c 100644
+--- a/pkgs/by-name/fl/fleet-orbit/package.nix
++++ b/pkgs/by-name/fl/fleet-orbit/package.nix
+@@ -55,12 +55,12 @@ buildGoModule (finalAttrs: {
+     changelog = "https://github.com/fleetdm/fleet/releases/tag/orbit-v${finalAttrs.version}";
      license = with lib.licenses; [
-       gpl3Only
+       mit
 -      {
-+      (mkLicense {
-+        shortName = "esl10";
-         fullName = "Exegol Software License (ESL) - Version 1.0";
-         url = "https://docs.exegol.com/legal/software-license";
-         # Please use exegol4 if you prefer to avoid the unfree version of Exegol.
++      (lib.licenses.mkLicense {
+         shortName = "fleet-ee";
+         fullName = "Fleet Enterprise Edition License";
+         url = "https://github.com/fleetdm/fleet/blob/orbit-v${finalAttrs.version}/ee/LICENSE";
          free = false;
-         redistributable = false;
 -      }
 +      })
      ];
-     mainProgram = "exegol";
+     mainProgram = "orbit";
      maintainers = with lib.maintainers; [
