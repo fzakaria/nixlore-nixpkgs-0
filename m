@@ -1,15 +1,15 @@
-From: "adrianopol" <adrianopol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_amnezia-vpn_5.0.0.5_=E2=86=92_5.0.1.5?=
-Date: Mon, 28 Sep 2026 11:32:53 +0000
-Message-ID: <561996.c5869016614@nixpkgs.nixlore.dev>
-In-Reply-To: <561996@nixpkgs.nixlore.dev>
-References: <561996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-guardian: 3.3.3 -> 3.4.1
+Date: Mon, 28 Sep 2026 11:56:40 +0000
+Message-ID: <561911.closed.1790596600@nixpkgs.nixlore.dev>
+In-Reply-To: <561911@nixpkgs.nixlore.dev>
+References: <561911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561996#issuecomment-5869016614
-X-GitHub-Login: adrianopol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561911
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello, a newer 5.0.3.0 version is already in master: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/am/amnezia-vpn/package.nix#L87
+Closed without merging.
