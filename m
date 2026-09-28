@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.tankerkoenig-card: 1.8.2 -> 1.9.0
-Date: Mon, 28 Sep 2026 11:30:59 +0000
-Message-ID: <567220.merged.1790595059@nixpkgs.nixlore.dev>
-In-Reply-To: <567220@nixpkgs.nixlore.dev>
-References: <567220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: add default session_log setting back
+Date: Mon, 28 Sep 2026 11:31:35 +0000
+Message-ID: <567529.r5337940021@nixpkgs.nixlore.dev>
+In-Reply-To: <567529@nixpkgs.nixlore.dev>
+References: <567529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567220
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567529#pullrequestreview-5337940021
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01578902bef53daa6f964378821810d920a7bf38.
+nixos tests passed locally. 
+But I don't like this pr. Logs are printed to stdout and stderr by default which can be captured by systemd, which is better than a file managed by ly itself, IMO.
