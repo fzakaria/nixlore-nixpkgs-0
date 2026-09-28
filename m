@@ -1,15 +1,32 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd-lsp: 2026.08.03 -> 0.2.1-2026.09.28
-Date: Mon, 28 Sep 2026 17:33:42 +0000
-Message-ID: <567956.c5875244385@nixpkgs.nixlore.dev>
-In-Reply-To: <567956@nixpkgs.nixlore.dev>
-References: <567956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joypixels: Fix license
+Date: Mon, 28 Sep 2026 17:33:46 +0000
+Message-ID: <567953.rc4125191340@nixpkgs.nixlore.dev>
+In-Reply-To: <567953.patch.26486f5e3200@nixpkgs.nixlore.dev>
+References: <567953@nixpkgs.nixlore.dev> <567953.patch.26486f5e3200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567956#issuecomment-5875244385
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567953#discussion_r4125191340
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage are all these changes needed? This differs greatly from the standard derivations that we use for packages. Would like your thoughts.
+> diff --git a/pkgs/by-name/jo/joypixels/package.nix b/pkgs/by-name/jo/joypixels/package.nix
+> @@ -23,18 +23,19 @@ let
+> [...]
+> -    fullName = "JoyPixels ${capitalized} License Appendix";
+> -    url = "https://cdn.joypixels.com/distributions/${systemTag}/appendix/joypixels-license-appendix.pdf";
+> +  joypixels-license-appendix = lib.licenses.mkLicense {
+> +    shortName = "JoyPixels-NixOS-Appendix";
+> +    fullName = "JoyPixels ${systemSpecific.capitalized} License Appendix";
+> +    url = "https://cdn.joypixels.com/distributions/${systemSpecific.systemTag}/appendix/joypixels-license-appendix.pdf";
+>      free = false;
+> +    redistributable = true;
+
+The exception does not appear to propagate redistributability:
+
+```
+nix-repl> lib.licenses.isRedistributable joypixels.meta.license
+false
+```
