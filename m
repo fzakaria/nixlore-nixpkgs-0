@@ -1,57 +1,41 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/57] perlPackages.Imager: 1.034 -> 1.035
-Date: Mon, 28 Sep 2026 16:19:10 +0000
-Message-ID: <567931.patch.80044e238072@nixpkgs.nixlore.dev>
-In-Reply-To: <567931@nixpkgs.nixlore.dev>
-References: <567931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-cli: 1.0.12 -> 1.0.13
+Date: Mon, 28 Sep 2026 16:19:54 +0000
+Message-ID: <567926.r5341565753@nixpkgs.nixlore.dev>
+In-Reply-To: <567926@nixpkgs.nixlore.dev>
+References: <567926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/80044e238072a0e70387d1c5b5be0504ca0d6ba2
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567926#pullrequestreview-5341565753
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-73639.
+Approved.
 
-Drops two CVE-2026-73638 patches included in 1.035.
+## :white_check_mark: `nixpkgs-review` result for [#567926](https://github.com/NixOS/nixpkgs/pull/567926)
 
-Assisted-by: Codex (GPT-6)
-(cherry picked from commit 3629b02a8aa90b24c7b918d6188ccaafb7ba8b21)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567926`
+Commit: [`78bde1d058a5c5470e660a5c8cd4431f5f4e9dd8`](https://github.com/NixOS/nixpkgs/commit/78bde1d058a5c5470e660a5c8cd4431f5f4e9dd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78bde1d058a5c5470e660a5c8cd4431f5f4e9dd8..pull/567926/head))
+Merge: [`4eacc7b91cb51853871ff51a78900ace1096b71d`](https://github.com/NixOS/nixpkgs/commit/4eacc7b91cb51853871ff51a78900ace1096b71d)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/36447714526/attempts/1
+
 ---
- pkgs/top-level/perl-packages.nix | 19 ++-----------------
- 1 file changed, 2 insertions(+), 17 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2a2e4fa3cb30..536ab009195e 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17387,26 +17387,11 @@ with self;
- 
-   Imager = buildPerlPackage rec {
-     pname = "Imager";
--    version = "1.034";
-+    version = "1.035";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-${version}.tar.gz";
--      hash = "sha256-hrWizXGna4QJJJFSGl1WI4Qo8sN1AYMsmVxaMxJg+AM=";
-+      hash = "sha256-W6BYrMmLtb+QK6/XTNKwepS7GVrmYWxEC1RwFIBv6xc=";
-     };
--    # Remove when updating to the first release containing both fixes.
--    patches = [
--      (fetchpatch2 {
--        name = "fix-32-bit-exif-ifd-offset-checks.patch";
--        url = "https://github.com/tonycoz/imager/commit/48ba8ac0749f89466b6e6681fb88cbdb51086ebd.patch?full_index=1";
--        includes = [ "imexif.c" ];
--        hash = "sha256-rpUeTsgSkCdzJsy3Ny0rU+KNL6xkSosfkDqzFb813Wo=";
--      })
--      (fetchpatch2 {
--        name = "fix-32-bit-exif-limit-checks.patch";
--        url = "https://github.com/tonycoz/imager/commit/6f1fd003a8e48c7e6e58b7019a04cc71bbfec2c3.patch?full_index=1";
--        includes = [ "imexif.c" ];
--        hash = "sha256-Ct7T/JHuxAIAjjuzoUhdAPlp0qPYKRQQqejsrcGXPko=";
--      })
--    ];
-     buildInputs = [
-       pkgs.freetype
-       pkgs.fontconfig
+  :white_check_mark: 1 package built:
+
+- stalwart-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- stalwart-cli
+
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
