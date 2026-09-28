@@ -1,71 +1,50 @@
 From: "iridiae" <264424593+iridiae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.cypari2: 2.2.4 -> 2.2.9
-Date: Mon, 28 Sep 2026 21:46:16 +0000
-Message-ID: <568034.patch.e07977565537@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] giac: adapt to pari 2.19
+Date: Mon, 28 Sep 2026 21:46:17 +0000
+Message-ID: <568034.patch.6a8269326321@nixpkgs.nixlore.dev>
 In-Reply-To: <568034@nixpkgs.nixlore.dev>
 References: <568034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568034/commits/e079775655378f6c146c837b1331532e88c2d2f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568034/commits/6a8269326321581578cef7ddeb3d277dc0ac73fd
 X-GitHub-Login: iridiae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cypari2/default.nix           | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/gi/giac/package.nix                 |  1 +
+ pkgs/by-name/gi/giac/patch_name_collisions.patch | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/by-name/gi/giac/patch_name_collisions.patch
 
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index 4df06cbcde6c..a377486ed9ff 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -9,6 +9,7 @@
-   meson-python,
-   cython,
-   cysignals,
-+  pytest,
+diff --git a/pkgs/by-name/gi/giac/package.nix b/pkgs/by-name/gi/giac/package.nix
+index 82a80810c255..537ccd9aba0c 100644
+--- a/pkgs/by-name/gi/giac/package.nix
++++ b/pkgs/by-name/gi/giac/package.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # Reverse dependency
-   sage,
-@@ -17,19 +18,14 @@
- buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping the sage team on upgrade
--  version = "2.2.4";
-+  version = "2.2.9";
-   pyproject = true;
+   patches = [
+     ./fix-fltk-guard.patch
++    ./patch_name_collisions.patch
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+fDplKmgsGRhkyBBHh2cMDFYhH4FW1gILv2t5ayX9hM=";
-+    hash = "sha256-kvWvcR/AcP7IT96KQlFnAFqD4OoHaGw2xNKsjK/gic8=";
-   };
- 
--  preConfigure = ''
--    substituteInPlace cypari2/meson.build \
--       --replace-fail "'cypari2.py'" "'cypari2.pc'"
--  '';
--
-   build-system = [
-     meson-python
-     cython
-@@ -41,6 +37,10 @@ buildPythonPackage rec {
-     pkg-config
-   ];
- 
-+  nativeCheckInputs = [
-+    pytest
-+  ];
+     (fetchpatch {
+       name = "pari_2_15.patch";
+diff --git a/pkgs/by-name/gi/giac/patch_name_collisions.patch b/pkgs/by-name/gi/giac/patch_name_collisions.patch
+new file mode 100644
+index 000000000000..c30fc56bbaa6
+--- /dev/null
++++ b/pkgs/by-name/gi/giac/patch_name_collisions.patch
+@@ -0,0 +1,12 @@
++--- a/src/optimization.cc
+++++ b/src/optimization.cc
++@@ -1271,7 +1271,7 @@
++     vector<ulong> sets(comb(n,m).val);
++     int i=0;
++     for (ulong k=1;k<N;++k) {
++-        bitset<32> b(k);
+++        std::bitset<32> b(k);
++         if (b.count()==(size_t)m)
++             sets[i++]=k;
++     }
 +
-   buildInputs = [
-     gmp
-     pari
-@@ -59,6 +59,6 @@ buildPythonPackage rec {
-     description = "Cython bindings for PARI";
-     license = lib.licenses.gpl2Plus;
-     teams = [ lib.teams.sage ];
--    homepage = "https://github.com/defeo/cypari2";
-+    homepage = "https://github.com/sagemath/cypari2";
-   };
- }
