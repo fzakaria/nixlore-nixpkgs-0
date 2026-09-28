@@ -1,19 +1,26 @@
-From: "Plopmenz" <Plopmenz@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd/tpm2/pcrextend: add pcrosseperator
-Date: Mon, 28 Sep 2026 10:05:04 +0000
-Message-ID: <542672.c5867784639@nixpkgs.nixlore.dev>
-In-Reply-To: <542672@nixpkgs.nixlore.dev>
-References: <542672@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 15:54:44 +0000
+Message-ID: <542672.rc4124272884@nixpkgs.nixlore.dev>
+In-Reply-To: <542672.patch.cd44b4f18828@nixpkgs.nixlore.dev>
+References: <542672@nixpkgs.nixlore.dev> <542672.patch.cd44b4f18828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542672#issuecomment-5867784639
-X-GitHub-Login: Plopmenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542672#discussion_r4124272884
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved under the separate boot.initrd.systemd.tpm2.pcrosseparator.enable option (default false). It also makes more sense to have it's own option than coupling to pcrphases, as it isn't a pcrphase (just performs a similar function). Thank you for the feedback.
+> diff --git a/nixos/modules/system/boot/systemd/tpm2.nix b/nixos/modules/system/boot/systemd/tpm2.nix
+> @@ -102,5 +104,17 @@
+>          boot.initrd.systemd.storePaths = [ "${cfg.package}/lib/systemd/systemd-pcrextend" ];
+>        }
+>      )
+> +    (
+> +      let
+> +        cfg = config.boot.initrd.systemd;
+> +      in
+> +      lib.mkIf (cfg.enable && cfg.tpm2.enable && cfg.tpm2.pcrosseparator.enable) {
 
-I'm not familiar enough with Lanzaboote to suggest a migration path, but I believe with the default disabled it shouldn't be a problem. E.g. Lanzaboote can implement a migration and enable the option when it is ready for it.
-
-Let me know if any further changes are required to merge this @nikstur @Skyb0rg007
+I believe that the separator can be used to setup a swtpm instance — I’m not sure how NixOS could handle that but it might mean the tpm2.enable check is wrong.
