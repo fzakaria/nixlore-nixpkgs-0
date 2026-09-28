@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylsl: 1.18.4.b1 -> 1.18.5
-Date: Mon, 28 Sep 2026 02:51:41 +0000
-Message-ID: <567729.patch.bbd41c656a24@nixpkgs.nixlore.dev>
-In-Reply-To: <567729@nixpkgs.nixlore.dev>
-References: <567729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
+Date: Mon, 28 Sep 2026 02:52:23 +0000
+Message-ID: <567728.c5862415555@nixpkgs.nixlore.dev>
+In-Reply-To: <567728@nixpkgs.nixlore.dev>
+References: <567728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567729/commits/bbd41c656a24e51bac227ab21fb5452b3401d896
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728#issuecomment-5862415555
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pylsl/default.nix b/pkgs/development/python-modules/pylsl/default.nix
-index 0a7c783fef9b..2b6304cb86af 100644
---- a/pkgs/development/python-modules/pylsl/default.nix
-+++ b/pkgs/development/python-modules/pylsl/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylsl";
--  version = "1.18.4.b1";
-+  version = "1.18.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "labstreaminglayer";
-     repo = "pylsl";
-     tag = "v${version}";
--    hash = "sha256-Glcx+G7CXMftAkyYqgTN8sK6M9u0ccZK9L7JID217Hk=";
-+    hash = "sha256-Mul6t1Bz3F1Efsu3wSXOQvFz9hPYQcXI3i9xd7GOGJk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567728`
+Commit: [`e580573baa49e71b08982eb068c68ada6db0c48e`](https://github.com/NixOS/nixpkgs/commit/e580573baa49e71b08982eb068c68ada6db0c48e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e580573baa49e71b08982eb068c68ada6db0c48e..pull/567728/head))
+Merge: [`864cb96b9232e395e98d749da03528780cc50fc2`](https://github.com/NixOS/nixpkgs/commit/864cb96b9232e395e98d749da03528780cc50fc2)
+
+Triggered by @ArtifyCZ (57506608)
+Logs: https://github.com/ArtifyCZ/nixpkgs-review-gha/actions/runs/36370811268/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- llvmPackages_23.llvm-manpages
+- llvmPackages_23.lldb-manpages
+- llvmPackages_23.clang-manpages
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- llvmPackages_23.llvm-manpages
+- llvmPackages_23.lldb-manpages
+- llvmPackages_23.clang-manpages
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- llvmPackages_23.clang-manpages
+- llvmPackages_23.lldb-manpages
+- llvmPackages_23.llvm-manpages
