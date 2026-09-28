@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack-autoconnect: fix version, modernize
-Date: Mon, 28 Sep 2026 07:28:37 +0000
-Message-ID: <567252.merged.1790580517@nixpkgs.nixlore.dev>
-In-Reply-To: <567252@nixpkgs.nixlore.dev>
-References: <567252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2026.9.0 -> 2026.9.1
+Date: Mon, 28 Sep 2026 08:12:01 +0000
+Message-ID: <567081.c5866042058@nixpkgs.nixlore.dev>
+In-Reply-To: <567081@nixpkgs.nixlore.dev>
+References: <567081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567252
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567081#issuecomment-5866042058
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3a6850b4100bc99904f9e50af15c379e2cd94e.
+@NixOS/nixpkgs-merge-bot merge
