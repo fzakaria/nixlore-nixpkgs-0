@@ -1,38 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/33] graphite: make use of `lib.licenses.mkLicense`
-Date: Mon, 28 Sep 2026 21:05:04 +0000
-Message-ID: <568021.patch.cd43c59335eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/33] harmonoid: make use of `lib.licenses.mkLicense`
+Date: Mon, 28 Sep 2026 21:05:05 +0000
+Message-ID: <568021.patch.305acfd7a78d@nixpkgs.nixlore.dev>
 In-Reply-To: <568021@nixpkgs.nixlore.dev>
 References: <568021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/cd43c59335eba8a98345568785ea7e625503520f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568021/commits/305acfd7a78d943a3617960bc243cd9b110ae881
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/graphite/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/harmonoid/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gr/graphite/package.nix b/pkgs/by-name/gr/graphite/package.nix
-index c478036a63cd..8fa593f36ef7 100644
---- a/pkgs/by-name/gr/graphite/package.nix
-+++ b/pkgs/by-name/gr/graphite/package.nix
-@@ -185,12 +185,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # which are licensed under the separate Graphite Branding License.
-     license = with lib.licenses; [
-       asl20
--      {
-+      (mkLicense {
-+        shortName = "graphite";
-         fullName = "Graphite Branding License";
-         url = "https://graphite.art/license/#branding";
-         free = false;
-         redistributable = true;
--      }
-+      })
+diff --git a/pkgs/by-name/ha/harmonoid/package.nix b/pkgs/by-name/ha/harmonoid/package.nix
+index 39de6c86ab09..5ee7b5220193 100644
+--- a/pkgs/by-name/ha/harmonoid/package.nix
++++ b/pkgs/by-name/ha/harmonoid/package.nix
+@@ -95,7 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "aarch64-linux"
+       "aarch64-darwin"
      ];
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ timon ];
+-    license = {
++    license = lib.licenses.mkLicense {
++      shortName = "polyFormStrict100";
+       fullName = "PolyForm Strict License 1.0.0";
+       url = "https://polyformproject.org/licenses/strict/1.0.0/";
+       free = false;
