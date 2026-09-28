@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hunspellDictsChromium.de-de: 145.0.7632.45 -> 155.0.8059.84
-Date: Mon, 28 Sep 2026 05:30:09 +0000
-Message-ID: <567743.patch.99e83439fa81@nixpkgs.nixlore.dev>
-In-Reply-To: <567743@nixpkgs.nixlore.dev>
-References: <567743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.ktextaddons: 2.1.2 -> 2.2.0
+Date: Mon, 28 Sep 2026 05:31:47 +0000
+Message-ID: <567715.merged.1790573507@nixpkgs.nixlore.dev>
+In-Reply-To: <567715@nixpkgs.nixlore.dev>
+References: <567715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567743/commits/99e83439fa81bf72d5880358a807cf21e8169ae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567715
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/hunspell/dictionaries-chromium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/hu/hunspell/dictionaries-chromium.nix b/pkgs/by-name/hu/hunspell/dictionaries-chromium.nix
-index d221c0a8d1bf..4094f08452c5 100644
---- a/pkgs/by-name/hu/hunspell/dictionaries-chromium.nix
-+++ b/pkgs/by-name/hu/hunspell/dictionaries-chromium.nix
-@@ -13,12 +13,12 @@ let
-     }:
-     stdenv.mkDerivation {
-       pname = "hunspell-dict-${shortName}-chromium";
--      version = "145.0.7632.45";
-+      version = "155.0.8059.84";
- 
-       src = fetchgit {
-         url = "https://chromium.googlesource.com/chromium/deps/hunspell_dictionaries";
--        rev = "cccf64a8acc951afe3f47fee023908e55699bc58";
--        hash = "sha256-mYDPXa64IOKLMNiBiMqDrQMR7gDPI+vdyVc+M7E+ddc=";
-+        rev = "cee14e319bb7603a1157bb4d1e216be64ee82b77";
-+        hash = "sha256-9ySOaTS70biP/2tnlby6+L755TRuPIM4lL64aE2E/l4=";
-       };
- 
-       dontBuild = true;
+Merged into master as 8eea81908475ca40954006e5778c933cca87f297.
