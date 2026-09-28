@@ -1,17 +1,26 @@
-From: "Llamato" <Llamato@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
-Date: Mon, 28 Sep 2026 22:54:48 +0000
-Message-ID: <541616.rc4127801626@nixpkgs.nixlore.dev>
-In-Reply-To: <541616.rc4115817544@nixpkgs.nixlore.dev>
-References: <541616@nixpkgs.nixlore.dev> <541616.rc4115817544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whisparr_3: init at 3.6.2-release.1727
+Date: Mon, 28 Sep 2026 23:05:32 +0000
+Message-ID: <541612.r5345659799@nixpkgs.nixlore.dev>
+In-Reply-To: <541612@nixpkgs.nixlore.dev>
+References: <541612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#discussion_r4127801626
-X-GitHub-Login: Llamato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541612#pullrequestreview-5345659799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llvm-mos/package.nix b/pkgs/by-name/ll/llvm-mos/package.nix
+Thanks for contributing to the documentation
 
-Done!
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
