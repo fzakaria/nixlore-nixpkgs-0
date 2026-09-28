@@ -1,43 +1,124 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] simple-dftd3: fix build with gfortran 16
-Date: Mon, 28 Sep 2026 12:53:33 +0000
-Message-ID: <567863.patch.d84fecd6221c@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] libofx: fix build with gcc 16
+Date: Mon, 28 Sep 2026 12:53:34 +0000
+Message-ID: <567863.patch.0ceab93737f4@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/d84fecd6221c1b8ac2f7e6d12a16b10f82b0f80b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/0ceab93737f4cc02bf5f28fb3a7581012333454b
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-set_model_ghost_index was not declared as part of the public api,
-leading to link errors with gfortran 16.
-
-we would submit this contribution upstream, but they disallow
-contributions under pseudonyms, which is a dealbreaker for us. if
-someone else wants to, they are welcome to.
+C++20 changes the signature of std::allocator::allocate. We vendor a
+patch from an approved PR to fix this.
 ---
- .../libraries/science/chemistry/simple-dftd3/default.nix  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libofx/c++20-allocate.patch | 79 +++++++++++++++++++++
+ pkgs/by-name/li/libofx/package.nix          |  6 ++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/li/libofx/c++20-allocate.patch
 
-diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
-index f65b73f790b1..6d1ca78d4a37 100644
---- a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
-@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-THl8sUY7pLxFz4mY7FMj/c1hwzqLaaNNMq0qkxWkUzw=";
+diff --git a/pkgs/by-name/li/libofx/c++20-allocate.patch b/pkgs/by-name/li/libofx/c++20-allocate.patch
+new file mode 100644
+index 000000000000..6be899da985e
+--- /dev/null
++++ b/pkgs/by-name/li/libofx/c++20-allocate.patch
+@@ -0,0 +1,79 @@
++From e326ba971fd40687d5e66fb2949e0d2f53e6d8fd Mon Sep 17 00:00:00 2001
++From: Ludovic Rousseau <ludovic.rousseau@free.fr>
++Date: Sat, 22 Aug 2026 15:46:10 +0200
++Subject: [PATCH] Use C++20 allocate()
++
++https://github.com/libofx/libofx/issues/105
++---
++ lib/tree.hh | 16 ++++++++--------
++ 1 file changed, 8 insertions(+), 8 deletions(-)
++
++diff --git a/lib/tree.hh b/lib/tree.hh
++index 3b42b28f..6bc62aa9 100644
++--- a/lib/tree.hh
+++++ b/lib/tree.hh
++@@ -467,8 +467,8 @@ tree<T, tree_node_allocator>::~tree()
++ template <class T, class tree_node_allocator>
++ void tree<T, tree_node_allocator>::head_initialise_()
++ {
++-  head = alloc_.allocate(1, 0); // MSVC does not have default second argument
++-  feet = alloc_.allocate(1, 0);
+++  head = alloc_.allocate(1);
+++  feet = alloc_.allocate(1);
++ 
++   head->parent = 0;
++   head->first_child = 0;
++@@ -743,7 +743,7 @@ iter tree<T, tree_node_allocator>::append_child(iter position)
++ {
++   assert(position.node != head);
++ 
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data);
++   tmp->first_child = 0;
++   tmp->last_child = 0;
++@@ -773,7 +773,7 @@ iter tree<T, tree_node_allocator>::append_child(iter position, const T& x)
++   // the API change.
++   assert(position.node != head);
++ 
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data, x);
++   tmp->first_child = 0;
++   tmp->last_child = 0;
++@@ -833,7 +833,7 @@ iter tree<T, tree_node_allocator>::insert(iter position, const T& x)
++     position.node = feet; // Backward compatibility: when calling insert on a null node,
++     // insert before the feet.
++   }
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data, x);
++   tmp->first_child = 0;
++   tmp->last_child = 0;
++@@ -856,7 +856,7 @@ iter tree<T, tree_node_allocator>::insert(iter position, const T& x)
++ template <class T, class tree_node_allocator>
++ typename tree<T, tree_node_allocator>::sibling_iterator tree<T, tree_node_allocator>::insert(sibling_iterator position, const T& x)
++ {
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data, x);
++   tmp->first_child = 0;
++   tmp->last_child = 0;
++@@ -889,7 +889,7 @@ template <class T, class tree_node_allocator>
++ template <class iter>
++ iter tree<T, tree_node_allocator>::insert_after(iter position, const T& x)
++ {
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data, x);
++   tmp->first_child = 0;
++   tmp->last_child = 0;
++@@ -951,7 +951,7 @@ iter tree<T, tree_node_allocator>::replace(iter position, const iterator_base& f
++ 
++   // replace the node at position with head of the replacement tree at from
++   erase_children(position);
++-  tree_node* tmp = alloc_.allocate(1, 0);
+++  tree_node* tmp = alloc_.allocate(1);
++   kp::constructor(&tmp->data, (*from));
++   tmp->first_child = 0;
++   tmp->last_child = 0;
+diff --git a/pkgs/by-name/li/libofx/package.nix b/pkgs/by-name/li/libofx/package.nix
+index d74091756ecd..4774c6dafabf 100644
+--- a/pkgs/by-name/li/libofx/package.nix
++++ b/pkgs/by-name/li/libofx/package.nix
+@@ -24,6 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-KOQrEAt1jHrOpPQ7QbGUADe0i7sQXNH2fblPRzT0EIg=";
    };
  
-+  # set_model_ghost_index was not declared as part of the public api, leading
-+  # to link errors with gfortran 16.
-+  postPatch = ''
-+    substituteInPlace src/dftd3/api.f90 --replace-fail \
-+      "public :: set_model_ewald, set_model_work_partition" \
-+      "public :: set_model_ewald, set_model_ghost_index, set_model_work_partition"
-+  '';
++  # C++20 changes the signature of std::allocator::allocate. Vendored patch
++  # from the approved PR to fix this.
++  # https://github.com/libofx/libofx/issues/105
++  # https://github.com/libofx/libofx/pull/106
++  patches = [ ./c++20-allocate.patch ];
 +
-   patches = [
-     ./cmake.patch
-   ];
+   preConfigure = "./autogen.sh";
+   configureFlags = [ "--with-opensp-includes=${opensp}/include/OpenSP" ];
+   nativeBuildInputs = [
