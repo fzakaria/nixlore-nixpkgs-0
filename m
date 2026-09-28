@@ -1,34 +1,30 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] emacs: fix cl-lib require in withPackages test
-Date: Mon, 28 Sep 2026 02:02:41 +0000
-Message-ID: <567720.patch.a57468557326@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/31] emacs: remove unused function parameter from withPackages test
+Date: Mon, 28 Sep 2026 02:02:42 +0000
+Message-ID: <567720.patch.8e11d4b0d1c4@nixpkgs.nixlore.dev>
 In-Reply-To: <567720@nixpkgs.nixlore.dev>
 References: <567720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/a574685573268e7fed9bb12a22fbf413554856fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567720/commits/8e11d4b0d1c4754ecafc40ce50cb683a7ba6bf86
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 88accc0c92639355ce8a1c62cfaac0e07bc09de9, besides cl-lib macros, we
-started to use cl-lib function cl-remove-duplicates.  So we should
-remove eval-when-compile from cl-lib require.
 ---
- .../editors/emacs/build-support/wrapper-test/with-packages.el   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../editors/emacs/build-support/wrapper-test/default.nix         | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
-index 30735966656d..ee6cdcf322b5 100644
---- a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
-+++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
-@@ -3,7 +3,7 @@
- ;;; Code:
- 
- (require 'ert)
--(eval-when-compile (require 'cl-lib))
-+(require 'cl-lib)
- (require 'server)
- (require 'info)
- 
+diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
+index 09ba02c3aefb..7d85d6e9ca10 100644
+--- a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
++++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
+@@ -1,7 +1,6 @@
+ {
+   runCommand,
+   emacs,
+-  writeText,
+   cowsay,
+   replaceVars,
+ }:
