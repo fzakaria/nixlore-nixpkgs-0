@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.34.3 -> 0.34.4
-Date: Mon, 28 Sep 2026 20:28:20 +0000
-Message-ID: <567980.merged.1790627300@nixpkgs.nixlore.dev>
-In-Reply-To: <567980@nixpkgs.nixlore.dev>
-References: <567980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-08-18 -> 2.0.0-unstable-2026-09-24
+Date: Mon, 28 Sep 2026 20:28:23 +0000
+Message-ID: <567688.r5344236039@nixpkgs.nixlore.dev>
+In-Reply-To: <567688@nixpkgs.nixlore.dev>
+References: <567688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567980
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567688#pullrequestreview-5344236039
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9fcddf314da8ce41fc91e2751ae8c9fec10b483.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
