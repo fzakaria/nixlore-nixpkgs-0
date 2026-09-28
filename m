@@ -1,13 +1,13 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "HugoMartel" <HugoMartel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Mon, 28 Sep 2026 07:27:46 +0000
-Message-ID: <544993.rc4119573127@nixpkgs.nixlore.dev>
-In-Reply-To: <544993.patch.78d12f54ec83@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev> <544993.patch.78d12f54ec83@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 08:11:44 +0000
+Message-ID: <544993.rc4119911551@nixpkgs.nixlore.dev>
+In-Reply-To: <544993.rc4119573127@nixpkgs.nixlore.dev>
+References: <544993@nixpkgs.nixlore.dev> <544993.rc4119573127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4119573127
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#discussion_r4119911551
+X-GitHub-Login: HugoMartel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        src = (rocq-core.override { version = "master"; }).src;
 > +      }
 
-That may work in coq-nix-toolbox CI that only test released versions and master but that's very wrong. Users of the toolbox may need to override version to any arbitrary git ref, not just master. It would also be good to avoid any kind of `rocq-core.override`, that's asking for troubles. Users know what they did if they overrided rocq-core to some non released ref and should also override rocqide-server accordingly.
+For the `rocq-core.override` bits, I didn't find an alternative way of reusing the `src` parameters of `rocq-core` (both in the `master`/`dev` condition, and in the other releases). I just may not know enough nix to think about a clean way of doing so.
+
+The alternative I envisioned was to redefine all release hashes and use a `lib.switch` like many other `nixpkgs` Rocq packages derivations. Maybe it's preferable here then? (if the alternative is a cumbersome and partially wrong as you mentioned)
