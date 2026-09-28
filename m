@@ -1,33 +1,48 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
-Date: Mon, 28 Sep 2026 06:43:11 +0000
-Message-ID: <450661.c5864846380@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 18:49:04 +0000
+Message-ID: <450661.c5876378435@nixpkgs.nixlore.dev>
 In-Reply-To: <450661@nixpkgs.nixlore.dev>
 References: <450661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450661#issuecomment-5864846380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450661#issuecomment-5876378435
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After doing some debugging on aarch64-darwin and aarch64-linux, I managed to get superfile building without skipping any tests. I just added the following to preCheck:
+## :white_check_mark: `nixpkgs-review` result
 
-```
-preCheck = ''
-    mkdir -p $HOME/.local/share/superfile
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-    # TestLayout expects at least one entry
-    touch "$HOME/test-file"
+Command: `nixpkgs-review pr 450661`
+Commit: [`15232e7ad0f79e85450558b7414dd61e5280af39`](https://github.com/NixOS/nixpkgs/commit/15232e7ad0f79e85450558b7414dd61e5280af39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15232e7ad0f79e85450558b7414dd61e5280af39..pull/450661/head))
+Merge: [`acd30af6f063227e4c454a0f621278903b9db1d1`](https://github.com/NixOS/nixpkgs/commit/acd30af6f063227e4c454a0f621278903b9db1d1)
 
-    # TestFileDelete/Move_to_trash needs .Trash available
-    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-      mkdir -p "$HOME/.Trash"
-    ''}
-  '';
-```
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36467016389/attempts/1
 
-Here is the complete package.nix I used: https://gist.github.com/iedame/d1a8a0a2b2b2f411fb7d95ef1b10aeee
+---
+### `x86_64-linux`
 
-I'd try that with nixpkgs-review-gha and then skip any remaining stubborn flaky tests. However I tested building multiple times and I didn't get any build errors on both systems...
+  :white_check_mark: 1 package built:
+
+- superfile
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- superfile
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- superfile
