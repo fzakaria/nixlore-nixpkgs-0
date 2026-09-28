@@ -1,16 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can isoImage use stable channel?
-Date: Mon, 28 Sep 2026 11:16:42 +0000
-Message-ID: <567835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable-unwrapped: 1.22.6 -> 1.22.9
+Date: Mon, 28 Sep 2026 11:17:01 +0000
+Message-ID: <567638.r5337750738@nixpkgs.nixlore.dev>
+In-Reply-To: <567638@nixpkgs.nixlore.dev>
+References: <567638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567835
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567638#pullrequestreview-5337750738
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-build can use `-A config.system.build.isoImage` to build iso, but nixpkgs uses unstable channel, can I specify stable channel for custom iso?
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/567835
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: fugidev <fugidev@users.noreply.github.com>
