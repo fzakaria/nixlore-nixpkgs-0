@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ingredient-parser-nlp: 2.7.0 -> 2.8.0
-Date: Mon, 28 Sep 2026 20:48:25 +0000
-Message-ID: <568001.r5344453310@nixpkgs.nixlore.dev>
-In-Reply-To: <568001@nixpkgs.nixlore.dev>
-References: <568001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-08-18 -> 2.0.0-unstable-2026-09-24
+Date: Mon, 28 Sep 2026 20:48:46 +0000
+Message-ID: <567688.merged.1790628526@nixpkgs.nixlore.dev>
+In-Reply-To: <567688@nixpkgs.nixlore.dev>
+References: <567688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568001#pullrequestreview-5344453310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567688
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 8e89a4533f3e2e487997ffd97a6f15699214ad5a.
