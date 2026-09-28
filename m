@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "kalishxern" <kalishxern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 26.9.0 -> 26.9.1
+Subject: [PATCH 054/100] [staging-next] onnxruntime: fix build with gcc 16 (#566340)
 Date: Mon, 28 Sep 2026 12:53:55 +0000
-Message-ID: <567722.c5870250874@nixpkgs.nixlore.dev>
-In-Reply-To: <567722@nixpkgs.nixlore.dev>
-References: <567722@nixpkgs.nixlore.dev>
+Message-ID: <567863.patch.d063a7a60064@nixpkgs.nixlore.dev>
+In-Reply-To: <567863@nixpkgs.nixlore.dev>
+References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567722#issuecomment-5870250874
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/d063a7a60064125da5ab854dfb4f0863f6d7a9a7
+X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, nevermind, I skipped out the part of your comment where you recommended setting as vulnerable, that makes sense to me.
+[nixlore: commit d063a7a60064125da5ab854dfb4f0863f6d7a9a7 is a merge and has no patch of its own.]
