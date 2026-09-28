@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Firefox: 156.0.1 -> 157.0; 153.3.0esr -> 153.4.0esr; drop 140esr
+Subject: [PATCH 3/6] zathuraPkgs.zathura_djvu: 2026.05.10 -> 2026.07.18
 Date: Mon, 28 Sep 2026 21:17:34 +0000
-Message-ID: <567873.c5878798735@nixpkgs.nixlore.dev>
-In-Reply-To: <567873@nixpkgs.nixlore.dev>
-References: <567873@nixpkgs.nixlore.dev>
+Message-ID: <568026.patch.a53f57ce210b@nixpkgs.nixlore.dev>
+In-Reply-To: <568026@nixpkgs.nixlore.dev>
+References: <568026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567873#issuecomment-5878798735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568026/commits/a53f57ce210b8a25521bd05259e616d5029563d5
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+---
+ pkgs/applications/misc/zathura/djvu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-567873-to-release-26.05 origin/release-26.05
-cd .worktree/backport-567873-to-release-26.05
-git switch --create backport-567873-to-release-26.05
-git cherry-pick -x 36f5f9b26ac4ceda4fc9ac534858ffa5680b82e9 a0a88763be81e0746fa39ab855354f28a4d6a509 b63cad0a552a452bb3384fbfc8a803420c15a86b 64ad630fb161c25f558d7cd3a806442360125b89 1500f776c874972f51f8cdf026020623671fb066
-```
+diff --git a/pkgs/applications/misc/zathura/djvu/default.nix b/pkgs/applications/misc/zathura/djvu/default.nix
+index 2f082c6a4081..0353ca3e5779 100644
+--- a/pkgs/applications/misc/zathura/djvu/default.nix
++++ b/pkgs/applications/misc/zathura/djvu/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zathura-djvu";
+-  version = "2026.05.10";
++  version = "2026.07.18";
+ 
+   src = fetchFromGitHub {
+     owner = "pwmt";
+     repo = "zathura-djvu";
+     tag = finalAttrs.version;
+-    hash = "sha256-LW5gQhqV4vwXj1BRlNK1ZfTdQcqt4rJtHckFLvUvPI8=";
++    hash = "sha256-NKINOR4lptZsXncvra7rGHd+825vLlxF/PEP+q48OH8=";
+   };
+ 
+   nativeBuildInputs = [
