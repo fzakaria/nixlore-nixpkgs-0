@@ -1,39 +1,61 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] onnxruntime: fix build with gcc 16
-Date: Mon, 28 Sep 2026 12:53:36 +0000
-Message-ID: <567863.patch.d4f771274308@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.gotenberg-client: 0.14.0 -> 1.0.0
+Date: Mon, 28 Sep 2026 12:53:37 +0000
+Message-ID: <567863.patch.b7dc0c64b31a@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/d4f771274308ecc95ecb437351e780c5e3573edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/b7dc0c64b31af113aa4eb75b6be2b10551c0c08a
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 16 implemented P0952R2, which changes the output of libstdc++'s
-std::generate_canonical. Some of onnxruntime('s tests) rely on this old
-behavior, so we restore the old behavior with the provided macro. Based
-on a fix suggested by upstream.
+Changelog: https://github.com/stumpylog/gotenberg-client/releases/tag/1.0.0
+Diff: https://github.com/stumpylog/gotenberg-client/compare/0.14.0...1.0.0
 ---
- pkgs/by-name/on/onnxruntime/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/gotenberg-client/default.nix    | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-index 5f50f16cd487..b026d8844e22 100644
---- a/pkgs/by-name/on/onnxruntime/package.nix
-+++ b/pkgs/by-name/on/onnxruntime/package.nix
-@@ -300,6 +300,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "onnxruntime_USE_MIGRAPHX" rocmSupport)
-     (lib.cmakeBool "onnxruntime_USE_COREML" coremlSupport)
-     (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
-+    # GCC 16 implemented P0952R2, which changes the output of libstdc++'s
-+    # std::generate_canonical. Some of onnxruntime('s tests) rely on this old
-+    # behavior, so we restore the old behavior with the provided macro. Based
-+    # on a fix suggested by upstream at
-+    # https://github.com/microsoft/onnxruntime/pull/31346#issuecomment-5688923246
-+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-D_GLIBCXX_USE_OLD_GENERATE_CANONICAL")
+diff --git a/pkgs/development/python-modules/gotenberg-client/default.nix b/pkgs/development/python-modules/gotenberg-client/default.nix
+index 36cc2a81e674..08acec742836 100644
+--- a/pkgs/development/python-modules/gotenberg-client/default.nix
++++ b/pkgs/development/python-modules/gotenberg-client/default.nix
+@@ -4,17 +4,20 @@
+   fetchFromGitHub,
+   hatchling,
+   httpx,
++  niquests,
++  python-magic,
++  requests,
+ }:
+ buildPythonPackage rec {
+   pname = "gotenberg-client";
+-  version = "0.14.0";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "stumpylog";
+     repo = "gotenberg-client";
+     tag = version;
+-    hash = "sha256-BS/QGapok9iaFNfI3G55F0H4CKHPHS85Qs4G6nt043s=";
++    hash = "sha256-NgfqUgtD70XvpFee8e32rTPe3TOS+JdmCnefzFY4gNY=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -24,6 +27,13 @@ buildPythonPackage rec {
    ]
-   ++ lib.optionals openvinoSupport [
-     (lib.cmakeBool "onnxruntime_USE_OPENVINO" true)
+   ++ httpx.optional-dependencies.http2;
+ 
++  optional-dependencies = {
++    httpx = [ httpx ] ++ httpx.optional-dependencies.http2;
++    magic = [ python-magic ];
++    niquests = [ niquests ];
++    requests = [ requests ];
++  };
++
+   # requires running gotenberg service
+   doCheck = false;
+ 
