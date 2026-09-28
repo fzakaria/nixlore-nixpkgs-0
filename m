@@ -1,40 +1,59 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-rss-feed: 1.10.2 -> 2.0.0
-Date: Mon, 28 Sep 2026 22:13:30 +0000
-Message-ID: <568012.r5345252039@nixpkgs.nixlore.dev>
-In-Reply-To: <568012@nixpkgs.nixlore.dev>
-References: <568012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] microsoft-edge,google-chrome,chromium: specify meta.cpeParts
+Date: Mon, 28 Sep 2026 22:13:31 +0000
+Message-ID: <568040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568012#pullrequestreview-5345252039
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568040
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Based on my querying of the NIST CPE and CVE databases, Chrome and Chromium appear to simply share a common CPE. I've tried to find out whether they ever used variants to distinguish between Chromium and Chrome, but that does not appear to be the case.
+Microsoft apparently uses `edge_chromium` because they historically had to distinguish between the new Chromium-based Edge and the older non-Chromium Edge.
 
-I downloaded the package
-```sh
-nix-store -r /nix/store/i92j5j42nf2apcnb7pq5sx9d5p75dgm8-mdbook-rss-feed-2.0.0 \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
-  --option trusted-public-keys '
-  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  '
+Example invocations:
+```shell
+$ nix-instantiate --eval -A google-chrome.meta.identifiers.cpe
+"cpe:2.3:a:google:chrome:154.0.8037.57:*:*:*:*:*:*:*"
+$ nix-instantiate --eval -A chromium.meta.identifiers.cpe
+"cpe:2.3:a:google:chrome:154.0.8037.57:*:*:*:*:*:*:*"
+$ nix-instantiate --eval -A microsoft-edge.meta.identifiers.cpe
+"cpe:2.3:a:microsoft:edge_chromium:154.0.4258.37:*:*:*:*:*:*:*"
 ```
-put it in my `$PATH`
-```sh
-ln -s /nix/store/i92j5j42nf2apcnb7pq5sx9d5p75dgm8-mdbook-rss-feed-2.0.0/bin/mdbook-rss-feed ./
-```
-rebuild my book
-```sh
-mdbook build
-```
-and i see the `<category>` as expected in the `rss.xml`
+## Things done
 
-LGTM, good bot !
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-@NixOS/nixpkgs-merge-bot merge
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Reviewed-by: pinage404 <pinage404@users.noreply.github.com>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568040
+base-commit: b9d401cc6e78ea34d7bdb83b65623b789bc0d382
