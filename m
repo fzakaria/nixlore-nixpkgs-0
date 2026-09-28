@@ -1,17 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audacity: sets `GDK_BACKEND=x11` by default
-Date: Mon, 28 Sep 2026 10:04:53 +0000
-Message-ID: <562979.c5867781713@nixpkgs.nixlore.dev>
-In-Reply-To: <562979@nixpkgs.nixlore.dev>
-References: <562979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: remove refs to LLVM static libs that bloated closure
+Date: Mon, 28 Sep 2026 12:23:14 +0000
+Message-ID: <562660.r5338541157@nixpkgs.nixlore.dev>
+In-Reply-To: <562660@nixpkgs.nixlore.dev>
+References: <562660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562979#issuecomment-5867781713
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562660#pullrequestreview-5338541157
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh actually, it can have comma separated values it seems! so we can set `GDK_BACKEND=x11,wayland`so that usually people get the backend upstream expects but it won't break on wayland-only.
+Approved.
 
-That's the idea at least, can you test if that works for you?
+Chatted a bunch in-person about this. I think this is a fine stopgap to avoid bloating closure size.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
