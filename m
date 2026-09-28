@@ -1,19 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enroll: init at 1.2.8
-Date: Mon, 28 Sep 2026 11:56:02 +0000
-Message-ID: <567818.r5338211925@nixpkgs.nixlore.dev>
-In-Reply-To: <567818@nixpkgs.nixlore.dev>
-References: <567818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.26.0 -> 0.26.1
+Date: Mon, 28 Sep 2026 11:57:07 +0000
+Message-ID: <567845.c5869363531@nixpkgs.nixlore.dev>
+In-Reply-To: <567845@nixpkgs.nixlore.dev>
+References: <567845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567818#pullrequestreview-5338211925
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567845#issuecomment-5869363531
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. I tested that it can register and verify a new fingerprint on my Framework Laptop.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Apparently, the hash was wrong. I have no clue how that happened.
