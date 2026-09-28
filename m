@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cog: 0.2.0 -> 0.2.1
-Date: Mon, 28 Sep 2026 15:12:25 +0000
-Message-ID: <567905.patch.0b1eea0f08e2@nixpkgs.nixlore.dev>
-In-Reply-To: <567905@nixpkgs.nixlore.dev>
-References: <567905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
+Date: Mon, 28 Sep 2026 15:12:30 +0000
+Message-ID: <567803.rc4123829618@nixpkgs.nixlore.dev>
+In-Reply-To: <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev> <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567905/commits/0b1eea0f08e25a5a2bfc8f643ef9260ada3af14b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4123829618
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -1,561 +1,45 @@
+> [...]
+> +### Live preview
+> 
+> -   ```ShellSession
+> -   $ cd doc
+> -   $ echo "use nix" > .envrc
+> -   $ direnv allow
+> -   ```
+> +Run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
 
-diff --git a/pkgs/by-name/co/cog/package.nix b/pkgs/by-name/co/cog/package.nix
-index b306516db78d..22f5711b58a5 100644
---- a/pkgs/by-name/co/cog/package.nix
-+++ b/pkgs/by-name/co/cog/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cog";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "cog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pmKJueAMGI4VYGSovf64IFNPClptCsQMJlXd9P4EkUE=";
-+    hash = "sha256-jQPPb1ueUAJRnNtl1H37fRlEBkvXXcWlUoAxZbzvzbo=";
-   };
- 
--  vendorHash = "sha256-1B6Vt9WIEGOM3wAj3YsWATiwkAmFa120y1pNFpNoTko=";
-+  vendorHash = "sha256-tNeZj28CxOnb6qVGtGLIw2m3AB9Tczq8xbuAwnvz+qU=";
- 
-   subPackages = [ "cmd/cli" ];
- 
+Here's a bit of a risk loosing the context that `devmode` only runs in that shell. Would be great to clarify it.
+
+(btw I agree with ditching the `direnv` instruction)
