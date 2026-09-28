@@ -1,54 +1,97 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] sudo: fix CVE-2026-96512
-Date: Mon, 28 Sep 2026 12:53:56 +0000
-Message-ID: <567863.patch.ce287a157dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.pytest-django_4_12: init at 4.12.0
+Date: Mon, 28 Sep 2026 12:53:57 +0000
+Message-ID: <567863.patch.cbe7aa8acab5@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/ce287a157dc15a3aae83c0012540efb5c45910c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/cbe7aa8acab5fe8b4307453432fc7f7981bde33e
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The 4.13.0/4.14.0 updates have breaking changes many applications need
+to adjust their test suite around.
 ---
- pkgs/by-name/su/sudo/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../pytest-django_4_12/default.nix            | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-django_4_12/default.nix
 
-diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-index 4bcce4ad2d05..c14504d91b2d 100644
---- a/pkgs/by-name/su/sudo/package.nix
-+++ b/pkgs/by-name/su/sudo/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch2,
-   fetchurl,
-   buildPackages,
-   coreutils,
-@@ -31,9 +32,22 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   prePatch = ''
-     # do not set sticky bit in nix store
--    substituteInPlace src/Makefile.in --replace 04755 0755
-+    substituteInPlace src/Makefile.in --replace-fail 04755 0755
-   '';
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "CVE-2026-96512_1.patch";
-+      url = "https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd.patch?full_index=1";
-+      hash = "sha256-VqfWo/z7CQCtgefzE8xAehjgKn2h1It6GkEt5BUn/OQ=";
-+    })
-+    (fetchpatch2 {
-+      name = "CVE-2026-96512_2.patch";
-+      url = "https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c.patch?full_index=1";
-+      hash = "sha256-guOdOaIqmXAftpj9gpsRFaAS5g2cS4j7o5DQFqyLZv8=";
-+    })
+diff --git a/pkgs/development/python-modules/pytest-django_4_12/default.nix b/pkgs/development/python-modules/pytest-django_4_12/default.nix
+new file mode 100644
+index 000000000000..fc5cb01cf15d
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-django_4_12/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  django,
++  setuptools,
++  setuptools-scm,
++  django-configurations,
++  pytest,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pytest-django";
++  version = "4.12.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "pytest_django";
++    inherit (finalAttrs) version;
++    hash = "sha256-35TsgZqDyJecj23hPZzfvnbowh05Rzz+K0DJ/Jvjx1g=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-   configureFlags = [
-     "--with-env-editor"
-     "--with-editor=/run/current-system/sw/bin/nano"
++  buildInputs = [ pytest ];
++
++  dependencies = [ django ];
++
++  nativeCheckInputs = [
++    django-configurations
++    # pytest-xidst causes random errors in the form of: django.db.utils.OperationalError: no such table: app_item
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    # bring pytest_django_test module into PYTHONPATH
++    export PYTHONPATH="$PWD:$PYTHONPATH"
++
++    # test the lightweight sqlite flavor
++    export DJANGO_SETTINGS_MODULE="pytest_django_test.settings_sqlite"
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    changelog = "https://github.com/pytest-dev/pytest-django/blob/v${finalAttrs.version}/docs/changelog.rst";
++    description = "Pytest plugin for testing of Django applications";
++    homepage = "https://pytest-django.readthedocs.org/en/latest/";
++    license = lib.licenses.bsd3;
++    maintainers = [ ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f292cc9afe5f..32a4f073a438 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16492,6 +16492,8 @@ self: super: with self; {
+ 
+   pytest-django = callPackage ../development/python-modules/pytest-django { };
+ 
++  pytest-django_4_12 = callPackage ../development/python-modules/pytest-django_4_12 { };
++
+   pytest-docker = callPackage ../development/python-modules/pytest-docker { };
+ 
+   pytest-docker-tools = callPackage ../development/python-modules/pytest-docker-tools { };
