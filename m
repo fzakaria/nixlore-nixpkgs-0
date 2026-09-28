@@ -1,51 +1,40 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/57] perlPackages.HTMLFormHandler: 0.40068 -> 0.410002
-Date: Mon, 28 Sep 2026 16:19:03 +0000
-Message-ID: <567931.patch.148318bfe61b@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/57] perlPackages.NetDNS: 1.56 -> 1.57
+Date: Mon, 28 Sep 2026 16:19:04 +0000
+Message-ID: <567931.patch.e4a1627c2a58@nixpkgs.nixlore.dev>
 In-Reply-To: <567931@nixpkgs.nixlore.dev>
 References: <567931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/148318bfe61b8a8aa3088394aa039eb0439dd529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/e4a1627c2a581b658e5379179e8ff801ea2e067c
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-4993, CVE-2026-19872, CVE-2026-85484,
-CVE-2026-85485 and CVE-2026-85630.
+Fixes CVE-2026-81928.
 
 Assisted-by: Codex (GPT-6)
-(cherry picked from commit 9ffd40254c14f0a08bf49eb4ff07527dfa948684)
+(cherry picked from commit c71af76b99b9063b6de90bbc33147ea9cb0afd38)
 ---
- pkgs/top-level/perl-packages.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 87fc7a42efe2..ddffe9c13a9a 100644
+index ddffe9c13a9a..af21c58b3ab4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16350,19 +16350,18 @@ with self;
+@@ -25683,10 +25683,10 @@ with self;
  
-   HTMLFormHandler = buildPerlPackage {
-     pname = "HTML-FormHandler";
--    version = "0.40068";
-+    version = "0.410002";
+   NetDNS = buildPerlPackage {
+     pname = "Net-DNS";
+-    version = "1.56";
++    version = "1.57";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GS/GSHANK/HTML-FormHandler-0.40068.tar.gz";
--      hash = "sha256-63t43aMSV1LMi8wDltOXf70o2jPS1ExQQq1tNdbN6Cc=";
-+      url = "mirror://cpan/authors/id/A/AB/ABRAXXA/HTML-FormHandler-0.410002.tar.gz";
-+      hash = "sha256-wT3n5PLDmV5QR1xilSm2VM+eLGJ73WLifqSMfG1jqeU=";
+-      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.56.tar.gz";
+-      hash = "sha256-WTDjn3aJWzgMfKEfwINS0VrXHEH+hMEt+2oyLRf2aUY=";
++      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.57.tar.gz";
++      hash = "sha256-fJjeMpy11qmau7A6qtKGbLBBCS7Zk2pyRpCOFwAFsFg=";
      };
--    # a single test is failing on perl 5.20
--    doCheck = false;
-     buildInputs = [
-       FileShareDirInstall
-       PadWalker
-       TestDifferences
-       TestException
-       TestMemoryCycle
-+      TestNeeds
-       TestWarn
-     ];
-     propagatedBuildInputs = [
+     propagatedBuildInputs = [ DigestHMAC ];
+     makeMakerFlags = [ "--noonline-tests" ];
