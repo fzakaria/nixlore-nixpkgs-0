@@ -1,19 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-beta: drop; firefox-devedition: remove me as maintainer
-Date: Mon, 28 Sep 2026 12:57:24 +0000
-Message-ID: <567849.c5870319414@nixpkgs.nixlore.dev>
-In-Reply-To: <567849@nixpkgs.nixlore.dev>
-References: <567849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: add meta.identifier.cpeParts to a batch of packages
+Date: Mon, 28 Sep 2026 12:58:11 +0000
+Message-ID: <567827.r5338948242@nixpkgs.nixlore.dev>
+In-Reply-To: <567827@nixpkgs.nixlore.dev>
+References: <567827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567849#issuecomment-5870319414
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567827#pullrequestreview-5338948242
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Drop beta if you want, but I'm [still actively maintaining devedition](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+firefox-devedition+in%3Atitle+%28commenter%3Arhendric+OR+author%3Arhendric%29)!
+Changes requested.
 
-I would not call it active enough for a browser if it's already hanging behind one major version and multiple minor version's, it pretty much needs updates multiple time's a week.
+wait, hold on - diff itself looks fine, but our commit conventions generally say not having broken commits in between. This PR should be 3 or 4 commits.
 
-I drop my maintainership for it feel free to maintain it, but I was not able to keep up with the amount of update's updates needed for this.
+- 3proxy cpe
+- a2ps cpe
+- (activemq finalAttrs)
+- activemq cpe
+
+You can fix this by `git rebase master -i` and reordering commits / doing fixups.
