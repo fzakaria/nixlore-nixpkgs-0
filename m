@@ -1,19 +1,20 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go_1_{26,27}: drop useless dependency for Windows; mark as supported
-Date: Mon, 28 Sep 2026 09:32:58 +0000
-Message-ID: <565671.r5336585700@nixpkgs.nixlore.dev>
-In-Reply-To: <565671@nixpkgs.nixlore.dev>
-References: <565671@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages.llvm.llvm (staging-next)
+Date: Mon, 28 Sep 2026 10:23:11 +0000
+Message-ID: <565696.c5868051378@nixpkgs.nixlore.dev>
+In-Reply-To: <565696@nixpkgs.nixlore.dev>
+References: <565696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565671#pullrequestreview-5336585700
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565696#issuecomment-5868051378
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm aware of both. Torch has broken in multiple ways both on master and on staging since the initial report.
+- https://github.com/NixOS/nixpkgs/issues/560210. 
 
-Tested using `nix build .#pkgsCross.mingw-msvcrt-x86_64.go` just need to migrate branches to staging.
+`migraphx` is new but higher in the tree of dependencies than torch.
 
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Current goal is to get torch stable on staging, then master, then look at migraphx. (other's are free to beat me to migraphx)
