@@ -1,72 +1,33 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vimPlugins.macaulay2: init at 1.26.06
-Date: Mon, 28 Sep 2026 21:04:21 +0000
-Message-ID: <568020.patch.9b23bda887f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] macaulay2: update postPatch
+Date: Mon, 28 Sep 2026 21:04:22 +0000
+Message-ID: <568020.patch.360e6637d522@nixpkgs.nixlore.dev>
 In-Reply-To: <568020@nixpkgs.nixlore.dev>
 References: <568020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020/commits/9b23bda887f011e52674fa305b2922f8891f01f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020/commits/360e6637d5223ad05b4043080eeb6c0670da898c
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../non-generated/macaulay2/default.nix       | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+ pkgs/by-name/ma/macaulay2/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
-new file mode 100644
-index 000000000000..ecf66cdd1c83
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  vimUtils,
-+  writableTmpDirAsHomeHook,
-+  macaulay2,
-+}:
-+vimUtils.buildVimPlugin {
-+  pname = "macaulay2";
-+  inherit (macaulay2) version;
-+
-+  # we don't need the whole (rather large) repo
-+  src = fetchFromGitHub {
-+    inherit (macaulay2.src) repo owner tag;
-+    rootDir = "M2/Macaulay2/editors/vim";
-+    hash = "sha256-F/Vo8tOA/ZRczZJiUHY0Sr3ibRXHBLtqqSYIamqjk18=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace "ftplugin/m2.vim" \
-+      --replace-fail "'M2'" "'${lib.getExe macaulay2}'"
-+  '';
-+
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  buildPhase = ''
-+    ${lib.getExe macaulay2} <<EOF
-+      needsPackage "Style"
-+      generateGrammar("dict/m2.vim.dict", demark_" ")
-+      generateGrammar("syntax/m2.vim", demark_" ")
-+    EOF
-+  '';
-+
-+  meta = {
-+    inherit (macaulay2.meta) maintainers platforms;
-+    description = "Syntax highlighting and key mappings to send code to a running Macaulay2 session.";
-+    homepage = "https://github.com/Macaulay2/M2/tree/stable/M2/Macaulay2/editors/vim";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        publicDomain
-+        gpl2Plus
-+      ];
-+  };
-+}
+diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
+index ec4e5dfa3c59..a02cfb198c21 100644
+--- a/pkgs/by-name/ma/macaulay2/package.nix
++++ b/pkgs/by-name/ma/macaulay2/package.nix
+@@ -152,10 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     sed -i 's/AC_SUBST(REL,.*uname -r.*)/AC_SUBST(REL,"")/' configure.ac
+-    substituteInPlace configure.ac \
+-      --replace-fail "[\$gfan_version], [ge], [0.8]" "[\$gfan_version], [ge], [0.6]"
+-    substituteInPlace Macaulay2/packages/gfanInterface.m2 \
+-      --replace-fail 'MinimumVersion => ("0.8"' 'MinimumVersion => ("0.6"'
+   '';
+ 
+   preConfigure = ''
