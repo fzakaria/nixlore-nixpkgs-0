@@ -1,96 +1,47 @@
-From: "zimward" <zimward@zimward.moe>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbmonster: drop
-Date: Mon, 28 Sep 2026 11:17:34 +0000
-Message-ID: <567836.patch.faa3df1894a6@nixpkgs.nixlore.dev>
-In-Reply-To: <567836@nixpkgs.nixlore.dev>
-References: <567836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscurl: init at 0.44
+Date: Mon, 28 Sep 2026 11:17:47 +0000
+Message-ID: <567837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567836/commits/faa3df1894a6aefc9f267afc0fb386ddae9e7a5a
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbmonster/package.nix | 58 ---------------------------
- pkgs/top-level/aliases.nix            |  1 +
- 2 files changed, 1 insertion(+), 58 deletions(-)
- delete mode 100644 pkgs/by-name/db/dbmonster/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/db/dbmonster/package.nix b/pkgs/by-name/db/dbmonster/package.nix
-deleted file mode 100644
-index c0c213a9f05a..000000000000
---- a/pkgs/by-name/db/dbmonster/package.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  aircrack-ng,
--  fetchFromGitHub,
--  iproute2,
--  networkmanager,
--  python3,
--  tshark,
--  wirelesstools,
--}:
--
--python3.pkgs.buildPythonApplication {
--  pname = "dbmonster";
--  version = "0-unstable-2022-09-17";
--  pyproject = false;
--
--  src = fetchFromGitHub {
--    owner = "90N45-d3v";
--    repo = "dBmonster";
--    rev = "4c79549079782a2991309120a55c8158701a9b70";
--    hash = "sha256-9RP3LmZF7P2c0+Jt/kMSVPb4cBtyH6P3FZ5UrQpBP0I=";
--  };
--
--  propagatedBuildInputs = [
--    aircrack-ng
--    iproute2
--    networkmanager
--    tshark
--    wirelesstools
--  ]
--  ++ (with python3.pkgs; [
--    matplotlib
--  ]);
--
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    install -vD dBmonster.py $out/bin/$pname.py
--
--    makeWrapper ${python3.interpreter} $out/bin/$pname \
--      --set PYTHONPATH "$PYTHONPATH:$out/bin/$pname" \
--      --add-flags "-O $out/bin/$pname.py"
--
--    runHook postInstall
--  '';
--
--  # Only script available
--  doCheck = false;
--
--  meta = {
--    description = "Tool to track WiFi devices by signal strength";
--    homepage = "https://github.com/90N45-d3v/dBmonster";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f5d1e3ca68b5..fbb7d34c27f6 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -679,6 +679,7 @@ mapAliases {
-   darkly-qt5 = throw "'darkly-qt' has been removed due to outdated KF5 dependencies"; # Added 2026-05-01
-   daytona-bin = throw "'daytona-bin' has been removed, as it was unmaintained in nixpkgs"; # Added 2025-07-21
-   dbench = throw "'dbench' has been removed as it is unmaintained for 14 years and broken"; # Added 2025-05-17
-+  dbmonster = throw "'dbmonster' has been removed as it was unmaintained for 4 years"; # Added 2026-09-28
-   dbus-sharp-1_0 = throw "'dbus-sharp-1_0' has been removed as it was unmaintained and had no dependents"; # Added 2025-08-25
-   dbus-sharp-2_0 = throw "'dbus-sharp-2_0' has been removed as it was unmaintained and had no dependents"; # Added 2025-08-25
-   dbus-sharp-glib-1_0 = throw "'dbus-sharp-glib-1_0' has been removed as it was unmaintained and had no dependents"; # Added 2025-08-25
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567837
+base-commit: ac00cc14d4e173167362765c99c25b1a7d6eef8b
