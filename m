@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] vimPlugins.codecompanion-nvim: 19.25.0 -> 19.26.0
-Date: Mon, 28 Sep 2026 17:12:10 +0000
-Message-ID: <567950.patch.9aa5a21389cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] vimPlugins.flutter-tools-nvim: 3.0.1 -> 3.1.0
+Date: Mon, 28 Sep 2026 17:12:11 +0000
+Message-ID: <567950.patch.503ca4243859@nixpkgs.nixlore.dev>
 In-Reply-To: <567950@nixpkgs.nixlore.dev>
 References: <567950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567950/commits/9aa5a21389cc65586a433e94d4b48c3473f26bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567950/commits/503ca42438598a08cbd269c13c308ca49d298ca9
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 2596eaca75d8..caedfcda543a 100644
+index caedfcda543a..1a36989680c2 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3611,12 +3611,12 @@ final: prev: {
+@@ -6220,12 +6220,12 @@ final: prev: {
  
-   codecompanion-nvim = buildVimPlugin {
-     pname = "codecompanion.nvim";
--    version = "19.25.0";
-+    version = "19.26.0";
+   flutter-tools-nvim = buildVimPlugin {
+     pname = "flutter-tools.nvim";
+-    version = "3.0.1";
++    version = "3.1.0";
      src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "codecompanion.nvim";
--      tag = "v19.25.0";
--      hash = "sha256-PTvllgZji45JdW1NW9YmRDJqiEvdmbpeB2QGvu10jbM=";
-+      tag = "v19.26.0";
-+      hash = "sha256-KS3F/h1UCYSsztWKy2RouS89I46+y7uB/qykHJ4lIf0=";
+       owner = "nvim-flutter";
+       repo = "flutter-tools.nvim";
+-      tag = "v3.0.1";
+-      hash = "sha256-rdwusVC1/1FTY3dTLkjZ6d1pjubt+fBgRZexih7ClsM=";
++      tag = "v3.1.0";
++      hash = "sha256-eJPZSO7ioKULD66n5A7Yb6lpKQft+p3R4h4AriybA0s=";
      };
-     meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
+     meta.homepage = "https://github.com/nvim-flutter/flutter-tools.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
