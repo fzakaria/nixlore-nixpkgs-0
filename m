@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] poco: 1.15.3 -> 1.15.4
-Date: Mon, 28 Sep 2026 20:09:20 +0000
-Message-ID: <568003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poco: 1.15.3 -> 1.15.4
+Date: Mon, 28 Sep 2026 20:09:21 +0000
+Message-ID: <568003.patch.55ca808a8945@nixpkgs.nixlore.dev>
+In-Reply-To: <568003@nixpkgs.nixlore.dev>
+References: <568003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568003/commits/55ca808a8945cd9a3a736dffb8d3460e5d496055
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #567435.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7bb21b40702b7db637776242aaccce21f0ffedce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568003
-base-commit: 1a9f2474ed9907b7b6bccbf98c8593b9cd34a589
+ pkgs/by-name/po/poco/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/poco/package.nix b/pkgs/by-name/po/poco/package.nix
+index bbcb46c704ed..f3af2b0bee0e 100644
+--- a/pkgs/by-name/po/poco/package.nix
++++ b/pkgs/by-name/po/poco/package.nix
+@@ -20,12 +20,12 @@
+ stdenv.mkDerivation rec {
+   pname = "poco";
+ 
+-  version = "1.15.3";
++  version = "1.15.4";
+ 
+   src = fetchFromGitHub {
+     owner = "pocoproject";
+     repo = "poco";
+-    hash = "sha256-mUONqjbKHvdsTM6zk9/QLEr1lVV6f9I/shLW2B8iqMk=";
++    hash = "sha256-IpBwGwPY873EqWXOYFOBiuNrJBu1r+dBTOByHZ9Lnhg=";
+     tag = "poco-${version}-release";
+   };
+ 
