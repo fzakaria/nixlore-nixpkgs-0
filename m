@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cwl-utils: 0.44 -> 0.45
-Date: Mon, 28 Sep 2026 08:51:37 +0000
-Message-ID: <567666.r5336131972@nixpkgs.nixlore.dev>
-In-Reply-To: <567666@nixpkgs.nixlore.dev>
-References: <567666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 5.14.0 -> 5.14.2
+Date: Mon, 28 Sep 2026 08:51:56 +0000
+Message-ID: <567766.r5336134950@nixpkgs.nixlore.dev>
+In-Reply-To: <567766@nixpkgs.nixlore.dev>
+References: <567766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567666#pullrequestreview-5336131972
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567766#pullrequestreview-5336134950
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: kragniz <kragniz@users.noreply.github.com>
