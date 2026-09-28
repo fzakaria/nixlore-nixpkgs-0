@@ -1,27 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "cakeforcat" <cakeforcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libselinux: 3.10 -> 3.11; restorecond: init at 3.11
-Date: Mon, 28 Sep 2026 16:39:17 +0000
-Message-ID: <565823.rc4124708361@nixpkgs.nixlore.dev>
-In-Reply-To: <565823.rc4117285761@nixpkgs.nixlore.dev>
-References: <565823@nixpkgs.nixlore.dev> <565823.rc4117285761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plenty: init at 0.1.0
+Date: Mon, 28 Sep 2026 19:41:24 +0000
+Message-ID: <566012.rc4126321515@nixpkgs.nixlore.dev>
+In-Reply-To: <566012.rc4086814800@nixpkgs.nixlore.dev>
+References: <566012@nixpkgs.nixlore.dev> <566012.rc4086814800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565823#discussion_r4124708361
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566012#discussion_r4126321515
+X-GitHub-Login: cakeforcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/restorecond/package.nix b/pkgs/by-name/re/restorecond/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/pl/plenty/package.nix b/pkgs/by-name/pl/plenty/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  glib,
-> +  libselinux,
-> +  libsepol,
-> +  nix-update-script,
 > +  pkg-config,
+> +  nix-update-script,
 > +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "restorecond";
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "plenty";
+> +  version = "0.1.0-unstable-2025-10-30";
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
 
-Awesome, thank you for this :)
+hmm, the linter does not recognize this and requires both to be present for new packages
