@@ -1,41 +1,34 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] dtc: unbreak on Darwin
-Date: Mon, 28 Sep 2026 12:54:35 +0000
-Message-ID: <567863.patch.4f9739eee32b@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] librist: fix darwin build
+Date: Mon, 28 Sep 2026 12:54:36 +0000
+Message-ID: <567863.patch.db264f2d396f@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/4f9739eee32bec2b61bd2c20bcf70864b202d584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/db264f2d396f14d5ce31bd8e0e2aeb4d69251501
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/346613734/step/6/log
 ---
- pkgs/by-name/dt/dtc/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/librist/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dt/dtc/package.nix b/pkgs/by-name/dt/dtc/package.nix
-index c6b4cf138b00..ac0bfd8a6eb0 100644
---- a/pkgs/by-name/dt/dtc/package.nix
-+++ b/pkgs/by-name/dt/dtc/package.nix
-@@ -71,10 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace pyproject.toml --replace-fail "name = 'libfdt'" "name = 'pylibfdt'"
-   '';
+diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
+index 21d163f974d5..918743e08e8f 100644
+--- a/pkgs/by-name/li/librist/package.nix
++++ b/pkgs/by-name/li/librist/package.nix
+@@ -35,7 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--  # Required for installation of Python library and is innocuous otherwise.
--  env.DESTDIR = "/";
--  # glibc 2.43 C23 const-preserving strchr/strstr macros
+   # glibc 2.43 C23 const-preserving strchr/strstr macros
 -  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+  env = {
-+    # Required for installation of Python library and is innocuous otherwise.
-+    DESTDIR = "/";
-+  }
-+  // lib.optionalAttrs stdenv.cc.isGNU {
-+    # glibc 2.43 C23 const-preserving strchr/strstr macros
++  env = lib.optionalAttrs stdenv.cc.isGNU {
 +    NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
 +  };
  
-   mesonAutoFeatures = "auto";
-   mesonFlags = [
+   buildInputs = [
+     cjson
