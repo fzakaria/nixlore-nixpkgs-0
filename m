@@ -1,17 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer: update email for 365tuwe
-Date: Mon, 28 Sep 2026 08:50:26 +0000
-Message-ID: <567759.r5336120793@nixpkgs.nixlore.dev>
-In-Reply-To: <567759@nixpkgs.nixlore.dev>
-References: <567759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 2.1.6 -> 2.1.7
+Date: Mon, 28 Sep 2026 08:50:43 +0000
+Message-ID: <567763.r5336123450@nixpkgs.nixlore.dev>
+In-Reply-To: <567763@nixpkgs.nixlore.dev>
+References: <567763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567759#pullrequestreview-5336120793
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567763#pullrequestreview-5336123450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
