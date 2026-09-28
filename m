@@ -1,35 +1,31 @@
 From: "Akira Komamura" <akira.komamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add akirak
-Date: Mon, 28 Sep 2026 08:52:44 +0000
-Message-ID: <567784.patch.9e71b1726648@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.capnp-rpc: add akirak as a maintainer
+Date: Mon, 28 Sep 2026 08:52:45 +0000
+Message-ID: <567784.patch.41dce2482427@nixpkgs.nixlore.dev>
 In-Reply-To: <567784@nixpkgs.nixlore.dev>
 References: <567784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567784/commits/9e71b1726648ab7df714ff81ba4e5903f85c37c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567784/commits/41dce24824279dc5a6701bfc3dd926e7f985c19d
 X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/ocaml-modules/capnp-rpc/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 30655ea3a425..d5d4eba741d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1117,6 +1117,12 @@
-     github = "akho";
-     githubId = 104951;
+diff --git a/pkgs/development/ocaml-modules/capnp-rpc/default.nix b/pkgs/development/ocaml-modules/capnp-rpc/default.nix
+index 88a8653ce46a..025a7e8bd237 100644
+--- a/pkgs/development/ocaml-modules/capnp-rpc/default.nix
++++ b/pkgs/development/ocaml-modules/capnp-rpc/default.nix
+@@ -52,5 +52,8 @@ buildDunePackage (finalAttrs: {
+     homepage = "https://github.com/mirage/capnp-rpc";
+     changelog = "https://github.com/mirage/capnp-rpc/blob/v${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      akirak
++    ];
    };
-+  akirak = {
-+    name = "Akira Komamura";
-+    email = "akira.komamura@gmail.com";
-+    github = "akirak";
-+    githubId = 6270544;
-+  };
-   akkesm = {
-     name = "Alessandro Barenghi";
-     email = "alessandro.barenghi@tuta.io";
+ })
