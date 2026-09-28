@@ -1,27 +1,29 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Mon, 28 Sep 2026 11:27:56 +0000
-Message-ID: <543092.c5868943691@nixpkgs.nixlore.dev>
-In-Reply-To: <543092@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/flaresolverr: fetch local webpage
+Date: Mon, 28 Sep 2026 16:33:48 +0000
+Message-ID: <543242.r5341726756@nixpkgs.nixlore.dev>
+In-Reply-To: <543242@nixpkgs.nixlore.dev>
+References: <543242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5868943691
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543242#pullrequestreview-5341726756
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Self merging since this has been sitting here for ~2 months with no reviews, it's just a test change, and causes no rebuilds
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 543092`
-Commit: `60f80a7524c448cf628344aeb13c274b51d0f94d`
+Command: `nixpkgs-review pr 543242 --package flaresolverr.tests`
+Commit: `bd3f7f442916a6d61fe13cea0fb85946f60e1a2d`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 1 test built:
 
-- nuvio-desktop
+- flaresolverr.tests.smoke-test
