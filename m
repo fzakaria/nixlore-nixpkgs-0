@@ -1,59 +1,42 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] macaulay2: remove submodules and editor files
-Date: Mon, 28 Sep 2026 21:04:25 +0000
-Message-ID: <568020.patch.ff1bb8b978b0@nixpkgs.nixlore.dev>
-In-Reply-To: <568020@nixpkgs.nixlore.dev>
-References: <568020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egctl: 1.9.1 -> 1.9.2
+Date: Mon, 28 Sep 2026 21:04:28 +0000
+Message-ID: <567996.c5878536776@nixpkgs.nixlore.dev>
+In-Reply-To: <567996@nixpkgs.nixlore.dev>
+References: <567996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020/commits/ff1bb8b978b006178a233470cc9d9729dddcea1f
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567996#issuecomment-5878536776
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/macaulay2/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/macaulay2/package.nix b/pkgs/by-name/ma/macaulay2/package.nix
-index 6bf21b6077a5..425886aaf2cf 100644
---- a/pkgs/by-name/ma/macaulay2/package.nix
-+++ b/pkgs/by-name/ma/macaulay2/package.nix
-@@ -17,7 +17,6 @@
-   cohomcalg,
-   csdp,
-   eigen,
--  emacs-nox,
-   fflas-ffpack,
-   flex,
-   flint,
-@@ -70,8 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Macaulay2";
-     repo = "M2";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-2e39qzBO63Ft+yw+tJChLsupeinalTkDwXp3WBF2wms=";
--    fetchSubmodules = true;
-+    hash = "sha256-kYxqbMKW+7r6nI4i3o7vvJVf0TGRVLaDviZTFx3PTBI=";
-   };
- 
-   docs = fetchurl {
-@@ -122,7 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     autoreconfHook
-     bison
--    emacs-nox
-     flex
-     flint
-     gdbm
-@@ -154,6 +151,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     sed -i 's/AC_SUBST(REL,.*uname -r.*)/AC_SUBST(REL,"")/' configure.ac
-+    # remove editor stuff from Makefiles
-+    substituteInPlace Macaulay2/Makefile.in \
-+      --replace-fail "all-in-editors" "" \
-+      --replace-fail "editors" ""
-   '';
- 
-   preConfigure = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 567996`
+Commit: [`85972f1ca4d91a28fa92730ebfaf11cf2440286b`](https://github.com/NixOS/nixpkgs/commit/85972f1ca4d91a28fa92730ebfaf11cf2440286b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85972f1ca4d91a28fa92730ebfaf11cf2440286b..pull/567996/head))
+Merge: [`73ba2a0ce31bd50fb89729f83b9579d75041c4be`](https://github.com/NixOS/nixpkgs/commit/73ba2a0ce31bd50fb89729f83b9579d75041c4be)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/36481797373/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- egctl
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- egctl
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- egctl
