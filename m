@@ -1,27 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xr-hardware: 1.1.1 -> 1.1.2
-Date: Mon, 28 Sep 2026 18:06:37 +0000
-Message-ID: <567964.c5875741566@nixpkgs.nixlore.dev>
-In-Reply-To: <567964@nixpkgs.nixlore.dev>
-References: <567964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 28 Sep 2026 18:08:10 +0000
+Message-ID: <567960.c5875765939@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567964#issuecomment-5875741566
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5875765939
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 567964`
-Commit: `c9e07f8084a1ab88f6be5284cf0fb29b9960c551`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- xr-hardware
+No blockers in Nextcloud as far as I'm aware.
