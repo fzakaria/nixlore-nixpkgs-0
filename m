@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-26.05] libgcrypt: 1.12.2 -> 1.12.4
-Date: Mon, 28 Sep 2026 03:58:54 +0000
-Message-ID: <563633.merged.1790567934@nixpkgs.nixlore.dev>
-In-Reply-To: <563633@nixpkgs.nixlore.dev>
-References: <563633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] rke2: update all packages
+Date: Mon, 28 Sep 2026 08:00:37 +0000
+Message-ID: <563729.merged.1790582437@nixpkgs.nixlore.dev>
+In-Reply-To: <563729@nixpkgs.nixlore.dev>
+References: <563729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563633
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563729
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 394fa82372d338e4fa5b62c8553d7c9f1fc9b97c.
+Merged into release-26.05 as e452157684b3f6e862a07e1fe5204b84bddc2848.
