@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.16.8 -> 0.16.9
-Date: Mon, 28 Sep 2026 07:56:21 +0000
-Message-ID: <566710.merged.1790582181@nixpkgs.nixlore.dev>
-In-Reply-To: <566710@nixpkgs.nixlore.dev>
-References: <566710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.9.0 -> 2026.9.2
+Date: Mon, 28 Sep 2026 08:12:16 +0000
+Message-ID: <566983.c5866046629@nixpkgs.nixlore.dev>
+In-Reply-To: <566983@nixpkgs.nixlore.dev>
+References: <566983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566710
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566983#issuecomment-5866046629
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 10eda595636c550636fd37d110f222a4ebab9e2a.
+@NixOS/nixpkgs-merge-bot merge
