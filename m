@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supervisord: init at 0.7.6
-Date: Sun, 27 Sep 2026 09:22:16 +0000
-Message-ID: <562073.r5329715963@nixpkgs.nixlore.dev>
-In-Reply-To: <562073@nixpkgs.nixlore.dev>
-References: <562073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gitpython: 3.1.58 -> 3.1.62
+Date: Mon, 28 Sep 2026 21:25:49 +0000
+Message-ID: <562268.merged.1790630749@nixpkgs.nixlore.dev>
+In-Reply-To: <562268@nixpkgs.nixlore.dev>
+References: <562268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562073#pullrequestreview-5329715963
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562268
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Merged into staging as f4f672dc5d05a2a0ead0af2ec59aea3efd885b6f.
