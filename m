@@ -1,32 +1,24 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wootility: add update script
-Date: Mon, 28 Sep 2026 21:24:57 +0000
-Message-ID: <567947.r5344834173@nixpkgs.nixlore.dev>
-In-Reply-To: <567947@nixpkgs.nixlore.dev>
-References: <567947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.gitpython: 3.1.58 -> 3.1.62
+Date: Mon, 28 Sep 2026 21:26:16 +0000
+Message-ID: <568030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567947#pullrequestreview-5344834173
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-26.05`, triggered by a label in #562268.
 
-Verified the update script does update to the current version.
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 567947`
-Commit: `e47f79574925df9550110abafab8ebec1cddafbe`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- wootility
-
-Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/568030
+base-commit: 45ec6831c42215dd995fe0699aad28dec86809b4
