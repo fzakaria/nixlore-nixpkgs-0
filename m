@@ -1,58 +1,19 @@
-From: "kalishxern" <yasirfiksi@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update install phase for SQLite ODBC drivers
-Date: Mon, 28 Sep 2026 12:04:56 +0000
-Message-ID: <567848.patch.c778089231cc@nixpkgs.nixlore.dev>
-In-Reply-To: <567848@nixpkgs.nixlore.dev>
-References: <567848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script: convert more to TypeScript
+Date: Mon, 28 Sep 2026 12:05:25 +0000
+Message-ID: <567584.r5336018156@nixpkgs.nixlore.dev>
+In-Reply-To: <567584@nixpkgs.nixlore.dev>
+References: <567584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567848/commits/c778089231ccfe1f892e83c6fdb8d6283de5e469
-X-GitHub-Login: kalishxern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567584#pullrequestreview-5336018156
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor install phase to directly install ODBC libraries and documentation.
----
- .../libraries/unixODBCDrivers/default.nix     | 28 +++++++++++++++----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+I looked over the diff, and looked through the resulting files locally with a LSP.
 
-diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-index 5b1c363f26ea..f153ed8cf8cc 100644
---- a/pkgs/development/libraries/unixODBCDrivers/default.nix
-+++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
-@@ -144,12 +144,28 @@
-       "--with-sqlite3=${sqlite.dev}"
-     ];
- 
--    installTargets = [ "install-3" ];
--
--    # move libraries to $out/lib where they're expected to be
--    postInstall = ''
--      mkdir -p "$out/lib"
--      mv "$out"/*.* "$out/lib"
-+    installPhase = ''
-+      install -Dm755 .libs/libsqlite3odbc-*.so $out/lib/libsqlite3odbc.so
-+      install -Dm644 libsqlite3odbc.la $out/lib/libsqlite3odbc.la
-+      mkdir -p $out/lib/odbc $out/bin
-+      ln -sf ../libsqlite3odbc.so $out/lib/odbc/libsqlite3odbc.so
-+
-+      for m in blobtoxy impexp csvtable zipfile; do
-+        if [ -f .libs/libsqlite3_mod_$m-*.so ]; then
-+          install -Dm755 .libs/libsqlite3_mod_$m-*.so $out/lib/odbc/libsqlite3_mod_$m.so
-+          [ -f libsqlite3_mod_$m.la ] && install -Dm644 libsqlite3_mod_$m.la $out/lib/odbc/libsqlite3_mod_$m.la
-+        fi
-+      done
-+
-+      [ -f sqlite3odbc.h ] && install -Dm644 sqlite3odbc.h $out/include/sqlite3odbc.h
-+
-+      for d in README ChangeLog license.txt; do
-+        [ -f $d ] && install -Dm644 $d $out/share/doc/sqliteodbc/$d
-+      done
-+
-+      echo '#!/bin/sh' > $out/bin/setup.sh
-+      echo 'echo SQLite ODBC ready' >> $out/bin/setup.sh
-+      chmod +x $out/bin/setup.sh
-     '';
- 
-     # see the top of the file for an explanation
+Thanks for continuing to work on this migration!
+
+I didn't see any issues, although I wonder if it'd be generally better to avoid importing types "inline" rather than creating type-aliases or top-level imports. Do you have a strong opinion?
