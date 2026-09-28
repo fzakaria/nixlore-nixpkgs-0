@@ -1,27 +1,17 @@
 From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] whisparr_3: init at 3.6.2-release.1727
-Date: Mon, 28 Sep 2026 23:20:46 +0000
-Message-ID: <541612.rc4127976954@nixpkgs.nixlore.dev>
-In-Reply-To: <541612.rc4060546885@nixpkgs.nixlore.dev>
-References: <541612@nixpkgs.nixlore.dev> <541612.rc4060546885@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 23:43:13 +0000
+Message-ID: <541612.c5880821555@nixpkgs.nixlore.dev>
+In-Reply-To: <541612@nixpkgs.nixlore.dev>
+References: <541612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541612#discussion_r4127976954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541612#issuecomment-5880821555
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisparr_3/package.nix b/pkgs/by-name/wh/whisparr_3/package.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    package_info = writeText "${finalAttrs.pname}-package_info" (
-> +      lib.generators.toKeyValue { } {
-> +        PackageAuthor = "[NixOS](https://nixos.org)";
-> +        PackageVersion = finalAttrs.version;
-> +        UpdateMethod = "External";
-> +        UpdateMethodMessage = "Whisparr is managed by Nix. Update it through your system configuration.";
-> +      }
-> +    );
+@corngood, thanks for the excellent suggestion. I've restructured the PR to move `whisparr` -> `whisparr_2` and to create a new `whisparr_3` package.
 
-I would argue that, even though it could be inlined, it belongs in passthru for the same reason as the frontend: using `writeText` makes it a separate, requisite derivation, and placing it in passthru allows for overrides. Inlining the text directly in bash also seems a bit brittle to me, because then you have to worry about escaping things. Not a strongly held opinion though if you or others disagree.
+The only thing I wasn't sure about was whether to leave an unversioned `whisparr` around and pointing at v2. Right now the PR removes `whisparr` entirely and throws if it's accessed, but I'm happy to point it at either v2 or v3 if preferred.
