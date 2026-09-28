@@ -2,26 +2,16 @@ From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] process-compose: 1.120.0 -> 1.122.0
 Date: Mon, 28 Sep 2026 04:45:11 +0000
-Message-ID: <553782.c5863611534@nixpkgs.nixlore.dev>
+Message-ID: <553782.r5334064139@nixpkgs.nixlore.dev>
 In-Reply-To: <553782@nixpkgs.nixlore.dev>
 References: <553782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553782#issuecomment-5863611534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553782#pullrequestreview-5334064139
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553782`
-Commit: `6c020e42a43258063260a689b33393bd961ba0b6`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- process-compose
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
