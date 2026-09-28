@@ -1,47 +1,48 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/57] perlPackages.StringUtil: 1.34 -> 1.36
-Date: Mon, 28 Sep 2026 16:18:47 +0000
-Message-ID: <567931.patch.378f4a92b30d@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/57] perlPackages.CryptDSA: 1.21 -> 1.24
+Date: Mon, 28 Sep 2026 16:18:48 +0000
+Message-ID: <567931.patch.364774f0c37c@nixpkgs.nixlore.dev>
 In-Reply-To: <567931@nixpkgs.nixlore.dev>
 References: <567931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/378f4a92b30d857eaa52668b2c0c95ca70154377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567931/commits/364774f0c37c16d0bb97d0a0b3b26b1ab701a358
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-14895. Upstream switched from Module::Build to
-ExtUtils::MakeMaker in 1.35.
+Fixes CVE-2026-14570. 1.24 uses Crypt::SysRandom and no longer requires
+Crypt::URandom.
 
 Assisted-by: Claude Code (Claude Opus 5)
 Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit 11acdf3f307c8aa708e62655b7eab4832ac732eb)
+(cherry picked from commit 079bcf2560f70325dfcf937984fd4ac85f3f7e80)
 ---
- pkgs/top-level/perl-packages.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3f482acfcb11..0270b649ae85 100644
+index 0270b649ae85..2aaf4d4dd15b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -32180,14 +32180,13 @@ with self;
-     };
-   };
+@@ -7124,16 +7124,15 @@ with self;
  
--  StringUtil = buildPerlModule {
-+  StringUtil = buildPerlPackage {
-     pname = "String-Util";
--    version = "1.34";
-+    version = "1.36";
+   CryptDSA = buildPerlPackage {
+     pname = "Crypt-DSA";
+-    version = "1.21";
++    version = "1.24";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BA/BAKERSCOT/String-Util-1.34.tar.gz";
--      hash = "sha256-MZzozWZTQeVlIfoVXZYqGTKOkNn3A2dlklzN4mclxGk=";
-+      url = "mirror://cpan/authors/id/B/BA/BAKERSCOT/String-Util-1.36.tar.gz";
-+      hash = "sha256-UXsasyVm/U1ei+I9mTOc47/+4pEsX/KfXclYcP9Pyw4=";
+-      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-DSA-1.21.tar.gz";
+-      hash = "sha256-pGIB6DkOi6O75RER12SJ8x2v2g9qYLCrkxndUr0rMrA=";
++      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-DSA-1.24.tar.gz";
++      hash = "sha256-ChY4tvK07+ktbuL0kBzKAtenBWf2uw9Iapu19pvnZ2Y=";
      };
--    buildInputs = [ ModuleBuildTiny ];
-     meta = {
-       description = "String processing utility functions";
-       homepage = "https://github.com/scottchiefbaker/String-Util";
+     propagatedBuildInputs = [
+       ConvertASN1
+       ConvertPEM
+       CryptSysRandom
+-      CryptURandom
+       DataBuffer
+       FileWhich
+     ];
