@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/avahi: migrate settings to rfc42
-Date: Mon, 28 Sep 2026 13:36:19 +0000
-Message-ID: <521552.c5870970575@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 15:43:21 +0000
+Message-ID: <521552.r5341122710@nixpkgs.nixlore.dev>
 In-Reply-To: <521552@nixpkgs.nixlore.dev>
 References: <521552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521552#issuecomment-5870970575
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521552#pullrequestreview-5341122710
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while I would like this to land for 26.11, I doubt I will have the motivation & time to finish it so anyone feel free to pick it up. I can merge a working PR.
+Approved.
+
+More RFC42 is always good. As far as I can tell from going over it, all settings ahve been properly renamed.
+ 
+Thank you!
+
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>
