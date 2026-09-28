@@ -1,43 +1,38 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.60.6 -> 2.60.7
-Date: Mon, 28 Sep 2026 09:11:08 +0000
-Message-ID: <567792.patch.039795cedd40@nixpkgs.nixlore.dev>
-In-Reply-To: <567792@nixpkgs.nixlore.dev>
-References: <567792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.52.6 -> 2.54.0
+Date: Mon, 28 Sep 2026 09:11:14 +0000
+Message-ID: <567572.r5336343483@nixpkgs.nixlore.dev>
+In-Reply-To: <567572@nixpkgs.nixlore.dev>
+References: <567572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567792/commits/039795cedd40f9e10abfc65282ccd25c5215590d
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567572#pullrequestreview-5336343483
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.6...2.60.7
+Approved.
 
-Not-cherry-picked-because: GNOME 50.5 will only reach stable
----
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Skimmed through cmake changes in the upstream diff, looks okay.
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index ed43f5c35993..2aaac993d15a 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.60.6";
-+  version = "2.60.7";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qJtkqLIXqAQr3w41y/q2Kc7uNWQNunXfV4r96ap4nVc=";
-+    hash = "sha256-kok8gYg1UmS6Y5yj0nlDQ3sm7waZceqfqksg3kBZW5o=";
-   };
- 
-   nativeBuildInputs = [
+Interesting lines from upstream changelogs:
+
+- https://webkitgtk.org/2026/04/17/webkitgtk2.53.1-released.html
+  - cairo support removal
+  - PGO support – me and @thunze decided to skip it for now
+- https://webkitgtk.org/2026/05/06/webkitgtk2.53.2-released.html
+- https://webkitgtk.org/2026/05/28/webkitgtk2.53.3-released.html
+  - Support time zone change notifications on linux. – Appears to be done using D-Bus
+- https://webkitgtk.org/2026/06/23/webkitgtk2.53.4-released.html
+- https://webkitgtk.org/2026/08/07/webkitgtk2.53.90-released.html
+- https://webkitgtk.org/2026/08/21/webkitgtk2.53.91-released.html
+- https://webkitgtk.org/2026/09/02/webkitgtk2.53.92-released.html
+  - Fix the build with USE_SPIEL=ON. – we do not currently use that 
+- https://webkitgtk.org/2026/09/16/webkitgtk2.54.0-released.html
+- https://webkitgtk.org/2026/09/16/webkitgtk-2.54-highlights.html
+
+
+I wonder if we can drop cairo now. Would be interesting to try to build `webkitgtk_6_0` with `cairo` removed, and compare it to `HEAD^` . IIRC it would fail during `configurePhase` without `cairo` but not sure.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
