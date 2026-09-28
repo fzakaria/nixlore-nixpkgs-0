@@ -1,27 +1,24 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream-plugins: run the test suite as a NixOS VM test
-Date: Mon, 28 Sep 2026 15:46:01 +0000
-Message-ID: <567698.rc4124180777@nixpkgs.nixlore.dev>
-In-Reply-To: <567698.rc4117482305@nixpkgs.nixlore.dev>
-References: <567698@nixpkgs.nixlore.dev> <567698.rc4117482305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] masterpdfeditor: use archive.org as a fallback
+Date: Mon, 28 Sep 2026 15:48:50 +0000
+Message-ID: <567921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567698#discussion_r4124180777
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/buildstream-plugins.nix b/nixos/tests/buildstream-plugins.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    {
-> +      # buildbox-casd finds `buildbox-fuse` on PATH and defaults to real
-> +      # FUSE-based staging, which needs `/dev/fuse` and a working mount
-> +      # path (via setuid `fusermount3`) that the Nix build sandbox can't
-> +      # provide; that's why the plain derivation check has to force the
-> +      # hardlink/copy stager instead. Running here as a VM test instead
+Bot-based backport to `release-26.05`, triggered by a label in #564139.
 
-Fair point — removed the setuid fusermount3 mention in e90082bbb2ae. Applied the same fix to the equivalent comments in the sibling buildstream/buildstream-plugins-community NixOS VM tests too, since they carried the same stale claim (branches shymega/buildstream-nixos-test @ 9ab16c362df8 and shymega/add-bst-plugins-community @ 22cf636be635).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/567921
+base-commit: c619be20e3508300c88af8aeafeaa7017559313f
