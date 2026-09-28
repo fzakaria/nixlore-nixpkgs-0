@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] aws-c-io: 0.27.2 -> 1.0.0
-Date: Mon, 28 Sep 2026 12:54:10 +0000
-Message-ID: <567863.patch.37bb5cc2c528@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] aws-c-http: 0.11.0 -> 1.0.0
+Date: Mon, 28 Sep 2026 12:54:11 +0000
+Message-ID: <567863.patch.24bf22840706@nixpkgs.nixlore.dev>
 In-Reply-To: <567863@nixpkgs.nixlore.dev>
 References: <567863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/37bb5cc2c528d475fd3c0fbb54818ac46ca5ac64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567863/commits/24bf22840706a1d5e963704a7d1395f8155ef2a3
 X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/aws-c-io/package.nix | 4 ++--
+ pkgs/by-name/aw/aws-c-http/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-io/package.nix b/pkgs/by-name/aw/aws-c-io/package.nix
-index 960d79c9a43d..d32850e017fd 100644
---- a/pkgs/by-name/aw/aws-c-io/package.nix
-+++ b/pkgs/by-name/aw/aws-c-io/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/aw/aws-c-http/package.nix b/pkgs/by-name/aw/aws-c-http/package.nix
+index 9f0fd8c16f04..f79dbcbf3211 100644
+--- a/pkgs/by-name/aw/aws-c-http/package.nix
++++ b/pkgs/by-name/aw/aws-c-http/package.nix
+@@ -14,13 +14,13 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-io";
+   pname = "aws-c-http";
    # nixpkgs-update: no auto update
--  version = "0.27.2";
+-  version = "0.11.0";
 +  version = "1.0.0";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-io";
+     repo = "aws-c-http";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-0vzuSvJ/4you0YYnizjctKP5AcLm5sJieDOSCHwm1HM=";
-+    hash = "sha256-gdu1v6ui9y5Y+tp0K0fpbE2e2O4Ky/WPEekphWbhUDQ=";
+-    hash = "sha256-SCdZfGIIHU6f0OArygZm0yY0wE6Hdx/JWvHZcK1DQOw=";
++    hash = "sha256-P2/YahGYuX8TiY4sJYU+QSlDroAUyFTFLGeZIqEYGi4=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
