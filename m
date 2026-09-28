@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Footur" <Footur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: stackage LTS 24.38 -> Nightly 2026-09-13; ghc: 9.10.3 -> 9.12.5-rc3
-Date: Sun, 27 Sep 2026 15:36:49 +0000
-Message-ID: <521260.c5857291351@nixpkgs.nixlore.dev>
-In-Reply-To: <521260@nixpkgs.nixlore.dev>
-References: <521260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-pomodoro: 0.28.1 -> 1.1.1
+Date: Mon, 28 Sep 2026 05:12:54 +0000
+Message-ID: <521258.c5863893089@nixpkgs.nixlore.dev>
+In-Reply-To: <521258@nixpkgs.nixlore.dev>
+References: <521258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521260#issuecomment-5857291351
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521258#issuecomment-5863893089
+X-GitHub-Login: Footur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked into bumping Stackage again, but would advise against it. The bump would include an update of QuickCheck which usually causes a lot of regressions, so it's probably best to stabilize the state of this branch as is.
+Is this package now replaced by [gnomeExtensions.focus-timer](https://search.nixos.org/packages?channel=unstable&query=focus-timer#show=gnomeExtensions.focus-timer)?
