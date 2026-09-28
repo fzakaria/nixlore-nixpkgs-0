@@ -1,38 +1,37 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libucontext: build the hand-written asm files with -Wa,--noexecstack
-Date: Mon, 28 Sep 2026 09:40:06 +0000
-Message-ID: <567812.patch.c76523c9bba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lix: link with -z,noexecstack
+Date: Mon, 28 Sep 2026 09:40:07 +0000
+Message-ID: <567812.patch.97bf56b78d97@nixpkgs.nixlore.dev>
 In-Reply-To: <567812@nixpkgs.nixlore.dev>
 References: <567812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567812/commits/c76523c9bba19fed65c04bc1d2e288f54fd64686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567812/commits/97bf56b78d978b6735d5fb4bc8a72e2e18261bb1
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meson.build omits the flag the Makefile passes, giving every static consumer
-(e.g. pkgsStatic.lix via capnproto) an executable stack. :)
+Defense-in-depth so a dependency cannot give lix an executable stack,
+like libucontext did.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/by-name/li/libucontext/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/package-management/lix/common-lix.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/li/libucontext/package.nix b/pkgs/by-name/li/libucontext/package.nix
-index 36c010c7218b..1349bde56c0d 100644
---- a/pkgs/by-name/li/libucontext/package.nix
-+++ b/pkgs/by-name/li/libucontext/package.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ];
- 
-+  # Makefile builds the asm files with -Wa,--noexecstack, meson.build does not.
-+  # If you do not pass it, you get PT_GNU_STACK=RWE on static consumers of the library.
-+  # https://github.com/kaniini/libucontext/issues/83
-+  env.NIX_CFLAGS_COMPILE = "-Wa,--noexecstack";
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index 0247befc396c..a785d8cf2abc 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -287,6 +287,10 @@ stdenv.mkDerivation (finalAttrs: {
+         "${finalAttrs.cargoDeps}/source-registry-0"
+       else
+         "lix: no `MESON_PACKAGE_CACHE_DIR`, set `cargoDeps`";
 +
-   passthru.updateScript = nix-update-script { };
++    # Defense-in-depth: never inherit an executable stack from a dependency.
++    # It does happen: https://github.com/NixOS/nixpkgs/issues/567777.
++    NIX_LDFLAGS = "-z,noexecstack";
+   };
  
-   meta = {
+   propagatedBuildInputs = [
