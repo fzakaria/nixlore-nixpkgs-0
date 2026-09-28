@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: add meta.identifier.cpeParts to a batch of packages
-Date: Mon, 28 Sep 2026 14:08:07 +0000
-Message-ID: <567827.merged.1790604487@nixpkgs.nixlore.dev>
-In-Reply-To: <567827@nixpkgs.nixlore.dev>
-References: <567827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4: Remove old code
+Date: Mon, 28 Sep 2026 14:08:25 +0000
+Message-ID: <567864.r5339847563@nixpkgs.nixlore.dev>
+In-Reply-To: <567864@nixpkgs.nixlore.dev>
+References: <567864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567827
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567864#pullrequestreview-5339847563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a29052ad171d8086caa11620858bd8d1aea31891.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
