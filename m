@@ -1,32 +1,58 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbsd.make: fix broken build for linux
-Date: Tue, 29 Sep 2026 21:55:18 +0000
-Message-ID: <565687.c5899757182@nixpkgs.nixlore.dev>
-In-Reply-To: <565687@nixpkgs.nixlore.dev>
-References: <565687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stratisd: 3.8.6 -> 3.9.3
+Date: Tue, 29 Sep 2026 23:28:53 +0000
+Message-ID: <566045.c5901028023@nixpkgs.nixlore.dev>
+In-Reply-To: <566045@nixpkgs.nixlore.dev>
+References: <566045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565687#issuecomment-5899757182
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566045#issuecomment-5901028023
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, I do question its usefulness because it has never built correctly and no one has complained so far.
+## :white_check_mark: `nixpkgs-review` result
 
-There is a PR from 2019 fixing the darwin build, but I assume that was for x86_64-darwin: #59278
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-I'm not familiar with the *BSD ecosystems, so as long as it's building correctly or the platforms are properly restricted, I'd say it's reasonable. Is anyone more familiar with these packages who could give some input?
+Command: `nixpkgs-review pr 566045`
+Commit: [`a840a13a18496748bfafaa7f92cb057b1ed40992`](https://github.com/NixOS/nixpkgs/commit/a840a13a18496748bfafaa7f92cb057b1ed40992) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a840a13a18496748bfafaa7f92cb057b1ed40992..pull/566045/head))
+Merge: [`1a5662754b959cc416318f3f520a9ccc8ab8fd11`](https://github.com/NixOS/nixpkgs/commit/1a5662754b959cc416318f3f520a9ccc8ab8fd11)
 
-We have hundreds of packages that have been failing continuously for years on darwin, which is more expensive to build:
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/36643850194/attempts/1
 
-- https://github.com/NixOS/nixpkgs/pull/566570
-- https://github.com/NixOS/nixpkgs/pull/566517
-- https://github.com/NixOS/nixpkgs/pull/563737
-- https://github.com/NixOS/nixpkgs/pull/563346
-- https://github.com/NixOS/nixpkgs/pull/458861
-- https://github.com/NixOS/nixpkgs/pull/563314
-- https://github.com/NixOS/nixpkgs/pull/458798
-- https://github.com/NixOS/nixpkgs/pull/563295
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
 
-So all things considered, if there is a use case for this, why not?
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 5 packages built:
+
+- blivet-gui
+- python313Packages.blivet
+- python314Packages.blivet
+- stratis-cli
+- stratisd
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- stratis-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- stratis-cli
