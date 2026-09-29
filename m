@@ -1,46 +1,55 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.24 -> 1.19.28
-Date: Tue, 29 Sep 2026 16:22:35 +0000
-Message-ID: <568190.rc4135805094@nixpkgs.nixlore.dev>
-In-Reply-To: <568190.rc4132409076@nixpkgs.nixlore.dev>
-References: <568190@nixpkgs.nixlore.dev> <568190.rc4132409076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosh: init at 0.4.0
+Date: Tue, 29 Sep 2026 16:22:40 +0000
+Message-ID: <568314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568190#discussion_r4135805094
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568314
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wesnoth/package.nix b/pkgs/by-name/we/wesnoth/package.nix
-> @@ -38,31 +59,32 @@ in
-> [...]
->          "sha256-Tgp3y120j5nqoBrDo7D9C0FcVO3TH5lf+/SoCjR+ikc=";
->    };
->  
-> +  strictDeps = true;
-> +  doInstallCheck = true;
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgram = "${placeholder "out"}/bin/wesnothd${suffix}";
+~~There is a v0.3.0, but it was 2 years ago & a lot of new commits/features are in without cutting a new release. I will subscribe to the project & stabilize once contacting upstream.~~ The maker cut us a new release!
 
-Okay, I did some more testing on aarch64-darwin by removing versionCheckProgram, and as before, the build failed for the devel version during versionCheckPhase:
+Checks can’t reasonably run in the sandbox at the cosh VM level.
 
-```
-Running phase: fixupPhase
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-checking for references to /nix/var/nix/builds/nix-1433-236629710/ in /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28...
-gzipping man pages under /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/share/man/
-patching script interpreter paths in /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28
-stripping (with command strip and flags -S) in /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/bin /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/Applications
-making symlink relative: /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/bin/wesnothd-devel
-fixupPhase completed in 1 minutes 25 seconds
-Running phase: installCheckPhase
-@nix { "action": "setPhase", "phase": "installCheckPhase" }
-Executing versionCheckPhase
-Did not find version 1.19.28 in the output of the command /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/bin/wesnoth-devel --version
+## Things done
 
-Did not find version 1.19.28 in the output of the command /nix/store/f8mny284isn0355iiw2a8i123b95ah2b-wesnoth-devel-1.19.28/bin/wesnoth-devel --help
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-During versionCheckPhase using mainProgram, I briefly see a "Verifying [Application]" message from macOS before the build fails. Any ideas? I think using the server binary is a good compromise for now, but I'd prefer to use mainProgram if we can figure out what's happening.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568314
+base-commit: 3d2b4f39406e5b9377cf6fdf9095f627ea8ddca5
