@@ -1,81 +1,30 @@
-From: "kpbaks" <kristoffer.pbs@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitst: init at 0.1.16
-Date: Tue, 29 Sep 2026 09:07:36 +0000
-Message-ID: <568187.patch.5ed8ee0371c5@nixpkgs.nixlore.dev>
-In-Reply-To: <568187@nixpkgs.nixlore.dev>
-References: <568187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tail-tray: 0.2.34 -> 0.2.35
+Date: Tue, 29 Sep 2026 09:08:36 +0000
+Message-ID: <568114.c5887146042@nixpkgs.nixlore.dev>
+In-Reply-To: <568114@nixpkgs.nixlore.dev>
+References: <568114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568187/commits/5ed8ee0371c55422c16466d087166827eeacb8ae
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568114#issuecomment-5887146042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dfallman/gitst
+@Svenum wants to merge this PR.
 
-Assisted-by: nix-init
----
- pkgs/by-name/gi/gitst/package.nix | 53 +++++++++++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/gi/gitst/package.nix
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Svenum is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Svenum is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/gi/gitst/package.nix b/pkgs/by-name/gi/gitst/package.nix
-new file mode 100644
-index 000000000000..6087e5256cfe
---- /dev/null
-+++ b/pkgs/by-name/gi/gitst/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  writableTmpDirAsHomeHook,
-+  git,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "gitst";
-+  version = "0.1.16";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dfallman";
-+    repo = "gitst";
-+    tag = finalAttrs.version;
-+    hash = "sha256-UaDbD6wD1iZDcq5MW2E8TfFcAsssliETv7d1qPCB25k=";
-+  };
-+
-+  cargoHash = "sha256-5Q+mSwTwlw8thVVwNGCKIpS/j3eA33/MY2sJyl7TbOI=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  nativeCheckInputs = [
-+    writableTmpDirAsHomeHook
-+    git
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/gitst \
-+      --prefix PATH : ${lib.makeBinPath [ git ]}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Real-time, glanceable interactive git status for the terminal";
-+    homepage = "https://github.com/dfallman/gitst";
-+    changelog = "https://github.com/dfallman/gitst/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "gitst";
-+  };
-+})
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
