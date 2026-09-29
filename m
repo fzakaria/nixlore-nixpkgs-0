@@ -1,44 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.portion: 2.6.2 -> 2.6.3
-Date: Tue, 29 Sep 2026 23:14:57 +0000
-Message-ID: <568422.c5900871962@nixpkgs.nixlore.dev>
-In-Reply-To: <568422@nixpkgs.nixlore.dev>
-References: <568422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: fix building with gcc16
+Date: Tue, 29 Sep 2026 23:15:38 +0000
+Message-ID: <568412.r5359657039@nixpkgs.nixlore.dev>
+In-Reply-To: <568412@nixpkgs.nixlore.dev>
+References: <568412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568422#issuecomment-5900871962
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568412#pullrequestreview-5359657039
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+doesn't build before, builds fine now. patch looks good, and since it's upstream, seems unobjectionable to just pull it.
 
-Command: `nixpkgs-review pr 568422`
-Commit: `80291a117324b985e34c325cab572df377166f28`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.portion
-- python313Packages.portion
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.portion
-- python314Packages.portion
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python313Packages.portion
-- python314Packages.portion
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
