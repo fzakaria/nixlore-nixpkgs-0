@@ -1,22 +1,19 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.283 -> 2.1.284
-Date: Tue, 29 Sep 2026 05:46:01 +0000
-Message-ID: <567989.c5884448240@nixpkgs.nixlore.dev>
-In-Reply-To: <567989@nixpkgs.nixlore.dev>
-References: <567989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 29 Sep 2026 05:52:02 +0000
+Message-ID: <567960.c5884510609@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567989#issuecomment-5884448240
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5884510609
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the bump! 🙌
+@reckenrode 
 
-Could you please also update the vscode plugin in lockstep (see previous prs, e.g. #566354)? 2.1.284 is already on the marketplace. That makes backports easier as well ;)
+> It’s not on the language ecosystem list, [...]
 
-The updater handles both in one go:
-
-    nix-shell maintainers/scripts/update.nix --arg predicate \
-      '(path: pkg: builtins.elem path [["claude-code"] ["vscode-extensions" "anthropic" "claude-code"]])'
+Feel free to enable the feature freeze ping in `maintainers/team-list.nix`. For now I have added it manually in the issue body above.
