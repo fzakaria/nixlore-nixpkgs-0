@@ -1,73 +1,49 @@
-From: "fl42v" <139992621+fl42v@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parla: 0.8.4 -> 0.9.8
-Date: Tue, 29 Sep 2026 23:24:00 +0000
-Message-ID: <568428.patch.a2df7f100b00@nixpkgs.nixlore.dev>
-In-Reply-To: <568428@nixpkgs.nixlore.dev>
-References: <568428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cliproxyapi: 7.3.10 -> 8.0.4
+Date: Tue, 29 Sep 2026 23:27:59 +0000
+Message-ID: <568429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568428/commits/a2df7f100b00619b2331a3e3ce9633edaa1aac6f
-X-GitHub-Login: fl42v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568429
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to latest tag (webkitgtk necessary for webxdc mini-apps)
-- wrapGAppsHook4, "link" with gstreamer (fixes crashes on activating emoji picker and playing voice messages on non-gnome DEs)
----
- pkgs/by-name/pa/parla/package.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Changelog: https://github.com/router-for-me/CLIProxyAPI/compare/v7.3.10...v8.0.4
 
-diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
-index a21d31f32ba5..cbbf2efeb413 100644
---- a/pkgs/by-name/pa/parla/package.nix
-+++ b/pkgs/by-name/pa/parla/package.nix
-@@ -12,11 +12,14 @@
-   pkg-config,
-   stdenv,
-   vala,
-+  gst_all_1,
-+  webkitgtk_6_0,
-+  wrapGAppsHook4,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parla";
--  version = "0.8.2";
-+  version = "0.9.8";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -24,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "trufae";
-     repo = "parla";
-     tag = finalAttrs.version;
--    hash = "sha256-BdmIbqYG5Ht4gH300j/BVPx+TKCxce/DippezOVa0m0=";
-+    hash = "sha256-7A77iywQfi+C1s6gZhrYPyHykUSOEd/bDGHjDT+vEvA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     vala
-+    wrapGAppsHook4
-   ];
- 
-   mesonFlags = [
-@@ -43,7 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
-     gtk4
-     json-glib
-     libadwaita
--  ];
-+    webkitgtk_6_0
-+  ]
-+  ++ (with gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-bad
-+  ]);
- 
-   passthru.updateScript = nix-update-script { };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568429
+base-commit: 6adce641b596aac2c69f7217d061019642834c4d
