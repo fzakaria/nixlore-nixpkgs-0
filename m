@@ -1,27 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] macaulay2: various cleanups
-Date: Tue, 29 Sep 2026 01:07:09 +0000
-Message-ID: <568020.rc4128583484@nixpkgs.nixlore.dev>
-In-Reply-To: <568020.r5346341588@nixpkgs.nixlore.dev>
-References: <568020@nixpkgs.nixlore.dev> <568020.r5346341588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-websearch: 2.1.9 -> 2.2.0
+Date: Tue, 29 Sep 2026 01:07:26 +0000
+Message-ID: <567971.r5346500958@nixpkgs.nixlore.dev>
+In-Reply-To: <567971@nixpkgs.nixlore.dev>
+References: <567971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4128583484
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567971#pullrequestreview-5346500958
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/macaulay2/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/macaulay2/default.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +  lib,
-> +  melpaBuild,
-> +  fetchFromGitHub,
-> +  macaulay2,
-> +}:
-> +melpaBuild (finalAttrs: {
+Approved.
 
-```suggestion
-melpaBuild ({
-```
+Reviewed-by: ReStranger <ReStranger@users.noreply.github.com>
