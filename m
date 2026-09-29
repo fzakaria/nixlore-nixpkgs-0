@@ -1,15 +1,15 @@
-From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
-Date: Tue, 29 Sep 2026 18:33:19 +0000
-Message-ID: <567728.c5896272523@nixpkgs.nixlore.dev>
-In-Reply-To: <567728@nixpkgs.nixlore.dev>
-References: <567728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: 0.7.0 -> 0.8.1
+Date: Tue, 29 Sep 2026 18:35:00 +0000
+Message-ID: <567868.merged.1790706900@nixpkgs.nixlore.dev>
+In-Reply-To: <567868@nixpkgs.nixlore.dev>
+References: <567868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728#issuecomment-5896272523
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567868
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 If you wouldn't mind, may I ask you to review this PR as well, please? 🙏😅
+Merged into master as d2a9d49fb71d058331c0fd89abd48682e1085aea.
