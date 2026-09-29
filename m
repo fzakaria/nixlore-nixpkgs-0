@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: 0.54.0 -> 0.55.0
-Date: Tue, 29 Sep 2026 21:26:57 +0000
-Message-ID: <568199.r5358694686@nixpkgs.nixlore.dev>
-In-Reply-To: <568199@nixpkgs.nixlore.dev>
-References: <568199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 154.0.8037.57 -> 154.0.8037.92
+Date: Tue, 29 Sep 2026 21:26:58 +0000
+Message-ID: <568387.c5899267452@nixpkgs.nixlore.dev>
+In-Reply-To: <568387@nixpkgs.nixlore.dev>
+References: <568387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568199#pullrequestreview-5358694686
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568387#issuecomment-5899267452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #568391
