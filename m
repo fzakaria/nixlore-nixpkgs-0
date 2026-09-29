@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mithril: 0.1.3 -> 0.2.1
-Date: Tue, 29 Sep 2026 18:36:23 +0000
-Message-ID: <568166.r5356828449@nixpkgs.nixlore.dev>
-In-Reply-To: <568166@nixpkgs.nixlore.dev>
-References: <568166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: 2.36.1 -> 2.37.0
+Date: Tue, 29 Sep 2026 18:37:22 +0000
+Message-ID: <568338.rc4137012241@nixpkgs.nixlore.dev>
+In-Reply-To: <568338.rc4136874103@nixpkgs.nixlore.dev>
+References: <568338@nixpkgs.nixlore.dev> <568338.rc4136874103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568166#pullrequestreview-5356828449
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568338#discussion_r4137012241
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  inherit version nodejs;
+> +
+> +  src = "${src}/client";
+> +
+> +  npmDepsHash = "sha256-l7vdcggcVs9LYQ7DLumUUh67lxZ5giVMrtwUU6prfwI=";
+> +
+> +  # don't download the Cypress binary
+> +  CYPRESS_INSTALL_BINARY = 0;
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Good call. Done.
