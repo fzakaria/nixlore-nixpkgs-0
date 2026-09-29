@@ -1,51 +1,102 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kitty: 0.48.2 -> 0.49.0
-Date: Tue, 29 Sep 2026 18:25:19 +0000
-Message-ID: <567503.c5896143894@nixpkgs.nixlore.dev>
-In-Reply-To: <567503@nixpkgs.nixlore.dev>
-References: <567503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opentyrian: 2.1.20221123 -> 2.1.20260913, adopt
+Date: Tue, 29 Sep 2026 20:59:47 +0000
+Message-ID: <567536.r5358397519@nixpkgs.nixlore.dev>
+In-Reply-To: <567536@nixpkgs.nixlore.dev>
+References: <567536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567503#issuecomment-5896143894
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567536#pullrequestreview-5358397519
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Here's a diff of modernization/formatting changes. Also fixes the version being "2.1.???" in the bottom left corner of the main menu.
 
-Command: `nixpkgs-review pr 567503`
-Commit: [`7762109ce3d4e1055dff3d18d1a9d71b6ba7106b`](https://github.com/NixOS/nixpkgs/commit/7762109ce3d4e1055dff3d18d1a9d71b6ba7106b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7762109ce3d4e1055dff3d18d1a9d71b6ba7106b..pull/567503/head))
-Merge: [`910b0ac7b8f6787dd9142d8c12160444f89f3a82`](https://github.com/NixOS/nixpkgs/commit/910b0ac7b8f6787dd9142d8c12160444f89f3a82)
+``` diff
+diff --git a/pkgs/by-name/op/opentyrian/package.nix b/pkgs/by-name/op/opentyrian/package.nix
+index 71eb0cea2..c3fdcac8a 100644
+--- a/pkgs/by-name/op/opentyrian/package.nix
++++ b/pkgs/by-name/op/opentyrian/package.nix
+@@ -2,17 +2,22 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchzip,
+   SDL2,
+   SDL2_net,
+-  pkg-config,
++  fetchzip,
+   nix-update-script,
++  pkg-config,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opentyrian";
+   version = "2.1.20260913";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "opentyrian";
+     repo = "opentyrian";
+@@ -26,26 +31,38 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [
+     SDL2
+     SDL2_net
+   ];
+ 
+-  enableParallelBuilding = true;
+-
+-  makeFlags = [ "prefix=${placeholder "out"}" ];
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "OPENTYRIAN_VERSION=${finalAttrs.src.tag}"
++  ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/games/tyrian
+-    cp -r $data/* $out/share/games/tyrian/
++    cp -r ${finalAttrs.data}/* $out/share/games/tyrian/
+   '';
+ 
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  enableParallelBuilding = true;
++  versionCheckKeepEnvironment = [ "HOME" ];
++  versionCheckProgramArg = "--help";
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = ''Open source port of the game "Tyrian"'';
+-    mainProgram = "opentyrian";
+     homepage = "https://github.com/opentyrian/opentyrian";
++    changelog = "https://github.com/opentyrian/opentyrian/releases/tag/${finalAttrs.src.tag}";
+     license =
+       with lib.licenses;
+       AND [
+@@ -56,5 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+       iedame
+       keenanweaver
+     ];
++    platforms = lib.platforms.unix;
++    mainProgram = "opentyrian";
+   };
+ })
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36609831647/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- kitty
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- kitty
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- kitty
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- kitty
+```
