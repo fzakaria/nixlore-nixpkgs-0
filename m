@@ -1,17 +1,17 @@
-From: "abus-sh" <abus-sh@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: 6.1.0 -> 7.0.0
-Date: Tue, 29 Sep 2026 19:12:19 +0000
-Message-ID: <564448.r5357184691@nixpkgs.nixlore.dev>
-In-Reply-To: <564448@nixpkgs.nixlore.dev>
-References: <564448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] python3Packages.openai: 2.53.0 -> 3.14.1
+Date: Tue, 29 Sep 2026 23:10:34 +0000
+Message-ID: <564353.c5900821735@nixpkgs.nixlore.dev>
+In-Reply-To: <564353@nixpkgs.nixlore.dev>
+References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564448#pullrequestreview-5357184691
-X-GitHub-Login: abus-sh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353#issuecomment-5900821735
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Heads-up in case you missed the status note: I'm out sick dealing with COVID and mostly stuck in bed. I hope to be back soon.
 
-Other than the four failing tests, looks good to me! Tested on x86_64-linux (NixOS 26.05), aarch64-linux (NixOS 26.05 VM), and aarch64-darwin. Everything works without issue.
+UPDATE: I'm baaaaack...
