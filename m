@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyairtable: 3.4.2 -> 3.5.1
-Date: Tue, 29 Sep 2026 20:08:43 +0000
-Message-ID: <568369.patch.bcebab7892e0@nixpkgs.nixlore.dev>
-In-Reply-To: <568369@nixpkgs.nixlore.dev>
-References: <568369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-searxng: 2.4.0 -> 2.5.0
+Date: Tue, 29 Sep 2026 20:09:00 +0000
+Message-ID: <568311.r5357802968@nixpkgs.nixlore.dev>
+In-Reply-To: <568311@nixpkgs.nixlore.dev>
+References: <568311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568369/commits/bcebab7892e0a39a5e7be12a5e5f3f1cdd69035d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568311#pullrequestreview-5357802968
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyairtable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyairtable/default.nix b/pkgs/development/python-modules/pyairtable/default.nix
-index c36060632216..91497e02b1cf 100644
---- a/pkgs/development/python-modules/pyairtable/default.nix
-+++ b/pkgs/development/python-modules/pyairtable/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyairtable";
--  version = "3.4.2";
-+  version = "3.5.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-apF01DgAlmZgVH4H0Ac2s6D973W1CHt27oug6AnAQu4=";
-+    hash = "sha256-o44DKV3dotSuxskdw1yoQgtuNk5sFMhU3pzwH3imqIo=";
-   };
- 
-   build-system = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
