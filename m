@@ -1,39 +1,59 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] go_1_26: 1.26.7 -> 1.26.8
-Date: Tue, 29 Sep 2026 13:30:11 +0000
-Message-ID: <568258.patch.94c6bc4eacb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] libgcrypt: 1.12.2 -> 1.12.4
+Date: Tue, 29 Sep 2026 13:30:12 +0000
+Message-ID: <568258.patch.19e70d495b58@nixpkgs.nixlore.dev>
 In-Reply-To: <568258@nixpkgs.nixlore.dev>
 References: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/94c6bc4eacb9b6813681c8b2136cf07d74c9cfcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/19e70d495b5848d3a578f694c910372204eba3fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://go.dev/doc/devel/release#go1.26.minor
-diff: https://github.com/golang/go/compare/go1.26.7...go1.26.8
-(cherry picked from commit 54c6f0648c477d595312ad315cb99eb331aa343a)
+https://lists.gnu.org/archive/html/info-gnu/2026-08/msg00007.html
+https://lists.gnu.org/archive/html/info-gnu/2026-09/msg00002.html
+(cherry picked from commit ae02526138c4334d86b87255fc20b722708ec341)
 ---
- pkgs/development/compilers/go/1.26.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgcrypt/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
-index ccb5b67f17af..0a2708bba8da 100644
---- a/pkgs/development/compilers/go/1.26.nix
-+++ b/pkgs/development/compilers/go/1.26.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.26.7";
-+  version = "1.26.8";
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 20f8cad0a141..dbbe1f4d0686 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   gettext,
+   libgpg-error,
+   enableCapabilities ? false,
+@@ -18,23 +17,13 @@ assert enableCapabilities -> stdenv.hostPlatform.isLinux;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgcrypt";
+-  version = "1.12.2";
++  version = "1.12.4";
  
    src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-DtJOrHVRBQhbif6cq8J0K5GgrXuUtZ0602SRjryJVq0=";
-+    hash = "sha256-Tjm5jkL5RvoFrIvFtxh335fb23y7Gnd7VBZnrXEX/S4=";
+     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
+-    hash = "sha256-fOM8JJIiGgQ2+WqFACFenz49y1/SanV81BXnqEO6vV4=";
++    hash = "sha256-139o9Ih5UQ55ovZZd8zGiYF4HqCSPlvf+sKhk+o9Zg4=";
    };
  
-   strictDeps = true;
+-  patches = lib.optionals stdenv.hostPlatform.isRiscV64 [
+-    # Remove in next release
+-    # https://github.com/gpg/libgcrypt/commit/3f684fc6ab3ac98320e245a06b3563ad37ec56f5
+-    # zvkned AES corrupts CBC/CFB/CTR/OCB/XTS output on VLEN>128 hardware
+-    (fetchpatch {
+-      url = "https://github.com/gpg/libgcrypt/commit/3f684fc6ab3ac98320e245a06b3563ad37ec56f5.patch";
+-      hash = "sha256-1LSrIwsN0n5IBRDZ+9MJTEjzY+/T6LQO6hX1ke8hSuc=";
+-    })
+-  ];
+-
+   outputs = [
+     "bin"
+     "lib"
