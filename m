@@ -1,87 +1,47 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf: 2.14.3 -> 3.1.0
-Date: Tue, 29 Sep 2026 07:36:51 +0000
-Message-ID: <568090.r5349202597@nixpkgs.nixlore.dev>
-In-Reply-To: <568090@nixpkgs.nixlore.dev>
-References: <568090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.flare-capa: rename
+Date: Tue, 29 Sep 2026 07:37:49 +0000
+Message-ID: <568169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568090#pullrequestreview-5349202597
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-@IanHollow thanks a lot for the update. I am having trooble with nixpkgs-review for aarch64-linux though:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-```
-  error:
-         … in the condition of the assert statement
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/lib/customisation.nix:417:13:
-            416|           drvPath =
-            417|             assert condition;
-               |             ^
-            418|             drv.drvPath;
-  
-         … while evaluating the attribute 'handled'
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/stdenv/generic/check-meta.nix:683:9:
-            682|         valid = "no";
-            683|         handled = handle {
-               |         ^
-            684|           inherit attrs meta;
-  
-         … from call site
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/stdenv/generic/check-meta.nix:683:19:
-            682|         valid = "no";
-            683|         handled = handle {
-               |                   ^
-            684|           inherit attrs meta;
-  
-         … while calling 'handle'
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/stdenv/generic/check-meta.nix:620:5:
-            619|   handle =
-            620|     {
-               |     ^
-            621|       attrs,
-  
-         … while calling the 'seq' builtin
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/stdenv/generic/check-meta.nix:654:5:
-            653|     # Give all warnings first, then error if any
-            654|     seq (foldl' giveWarning null warnings) withError;
-               |     ^
-            655|
-  
-         … while calling the 'throw' builtin
-           at /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/stdenv/generic/check-meta.nix:642:13:
-            641|           else
-            642|             throw msg;
-               |             ^
-            643|
-  
-         error: Refusing to evaluate package 'stirling-pdf-3.0.1' in /home/runner/work/nixpkgs-review-gha/nixpkgs-review-gha/nixpkgs/pkgs/by-name/st/stirling-pdf/package.nix:201 because it has an unfree license (‘mit unfree’)
-         a) To temporarily allow unfree packages, you can use an environment variable
-            for a single invocation of the nix tools.
-  
-              $ export NIXPKGS_ALLOW_UNFREE=1
-  
-            Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                  then pass `--impure` in order to allow use of environment variables.
-  
-         b) For `nixos-rebuild` you can set
-           { nixpkgs.config.allowUnfree = true; }
-         in configuration.nix to override this.
-  
-         Alternatively you can configure a predicate to allow specific packages:
-           { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-               "stirling-pdf"
-             ];
-           }
-  
-         c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-           { allowUnfree = true; }
-         to ~/.config/nixpkgs/config.nix.
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Could you please take a look?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568169
+base-commit: 63e1af0a91258b05babd3c3645cba48173eb7a3b
