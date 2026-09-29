@@ -1,30 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfswitch: 1.19.0 -> 1.20.0
-Date: Tue, 29 Sep 2026 05:25:59 +0000
-Message-ID: <568113.c5884229661@nixpkgs.nixlore.dev>
-In-Reply-To: <568113@nixpkgs.nixlore.dev>
-References: <568113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorent: 5.2.3 -> 5.2.4
+Date: Tue, 29 Sep 2026 05:28:17 +0000
+Message-ID: <568112.c5884256281@nixpkgs.nixlore.dev>
+In-Reply-To: <568112@nixpkgs.nixlore.dev>
+References: <568112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568113#issuecomment-5884229661
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568112#issuecomment-5884256281
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@psibi wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: psibi is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 568112`
+Commit: [`9629bc4c7854b785989fa2c88d32081726818890`](https://github.com/NixOS/nixpkgs/commit/9629bc4c7854b785989fa2c88d32081726818890) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9629bc4c7854b785989fa2c88d32081726818890..pull/568112/head))
+Merge: [`29905bb048d781aa43ba3ce978749ad24500d56e`](https://github.com/NixOS/nixpkgs/commit/29905bb048d781aa43ba3ce978749ad24500d56e)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/36524945325/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- qbittorrent
+- qbittorrent-nox
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- qbittorrent
+- qbittorrent-nox
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- qbittorrent
+- qbittorrent-nox
