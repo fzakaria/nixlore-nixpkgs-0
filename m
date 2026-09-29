@@ -1,120 +1,50 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libX11: security issues < 1.8.14
-Date: Tue, 29 Sep 2026 06:04:33 +0000
-Message-ID: <568124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uboot*: fix build
+Date: Tue, 29 Sep 2026 06:04:54 +0000
+Message-ID: <568125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568124
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568125
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2796)
+https://hydra.nixos.org/build/347450920/step/2/log/tail
+Thanks to r-burns who investigated the issue and found this solution.
 
-## [CVE-2026-94284](https://nvd.nist.gov/vuln/detail/CVE-2026-94284)
+## Things done
 
-**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Built on platform:
+  - [ ] N/A x86_64-linux
+  - [x] aarch64-linux
+  - [ ] N/A? aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-**Out-of-bounds read vulnerability in libX11's XIM trigger-keyregistration parser.registration parser**
-An out-of-bounds read vulnerability in libX11's XIM trigger-key registration parser in libX11 before 1.8.14 could be used by malicious X servers to crash attached X clients.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### References
-
-- https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/310/diffs?commit_id=1b7904002d212eed40949ccf4e8e7156f9fec0e2 (`patch`)
-
-### Affected packages
-
-- `libX11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libX11+in%3Atitle+-%3E+in%3Atitle))
-- `libx11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libx11+in%3Atitle+-%3E+in%3Atitle))
-
-## [CVE-2026-94283](https://nvd.nist.gov/vuln/detail/CVE-2026-94283)
-
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
-
-**Out-of-bounds read vulnerability in libX11's XIM (X Input Method) attribute parser**
-An out-of-bounds read vulnerability in libX11's XIM (X Input Method) attribute parser in libX11 before 1.8.14 could be used by malicious X servers to crash attached X clients.
-
-### References
-
-- https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/310/diffs?commit_id=42d0303f243002a9856c76060569a61893c670dd (`patch`)
-
-### Affected packages
-
-- `libX11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libX11+in%3Atitle+-%3E+in%3Atitle))
-- `libx11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libx11+in%3Atitle+-%3E+in%3Atitle))
-
-## [CVE-2026-94285](https://nvd.nist.gov/vuln/detail/CVE-2026-94285)
-
-**5.1 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
-
-**Out-of-bounds read in libX11's byte-oriented codeset parser**
-An out-of-bounds read in libX11's byte-oriented codeset parser in libX11 before 1.8.14 could be used by malicious X servers to crash attached X clients.
-
-### References
-
-- https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/310/diffs?commit_id=980868483446f24f9658d26aa5bfa42f3da6dd3a (`patch`)
-
-### Affected packages
-
-- `libX11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libX11+in%3Atitle+-%3E+in%3Atitle))
-- `libx11` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libx11+in%3Atitle+-%3E+in%3Atitle))
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568124
+GitHub: https://github.com/NixOS/nixpkgs/pull/568125
+base-commit: a85faf45dfe5a8ea34b6979d8348743d52a96fa8
