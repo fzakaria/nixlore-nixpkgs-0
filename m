@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cytoscape: 3.10.4 -> 3.10.5
-Date: Tue, 29 Sep 2026 06:53:36 +0000
-Message-ID: <568160.patch.d8973b37c1ad@nixpkgs.nixlore.dev>
-In-Reply-To: <568160@nixpkgs.nixlore.dev>
-References: <568160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
+Date: Tue, 29 Sep 2026 06:58:36 +0000
+Message-ID: <568158.c5885297091@nixpkgs.nixlore.dev>
+In-Reply-To: <568158@nixpkgs.nixlore.dev>
+References: <568158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568160/commits/d8973b37c1ad738c52c39141d20eac67fb660df5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568158#issuecomment-5885297091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cytoscape/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cy/cytoscape/package.nix b/pkgs/by-name/cy/cytoscape/package.nix
-index 7670861aefda..a2d323e4e5eb 100644
---- a/pkgs/by-name/cy/cytoscape/package.nix
-+++ b/pkgs/by-name/cy/cytoscape/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cytoscape";
--  version = "3.10.4";
-+  version = "3.10.5";
- 
-   src = fetchurl {
-     url = "https://github.com/cytoscape/cytoscape/releases/download/${finalAttrs.version}/cytoscape-unix-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-gHCU97AfBzo4r+F+Fc5lHd+kQtj/NsoCNipAhv5O7sE=";
-+    sha256 = "sha256-g5ViPcLhbyGQB1SIJZRwsniKO7+I3ieiYK00O44eo5s=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568158`
+Commit: `b2ed47c8f3ea3f640d7087a6e78aa74dd8ef7c51`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-eks
+- python313Packages.mypy-boto3-fsx
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-guardduty
+- python313Packages.mypy-boto3-ssm
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-eks
+- python314Packages.mypy-boto3-fsx
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-guardduty
+- python314Packages.mypy-boto3-ssm
