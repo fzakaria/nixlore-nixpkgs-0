@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis-ltr: 3.44.14 -> 3.44.15
-Date: Tue, 29 Sep 2026 15:40:12 +0000
-Message-ID: <568302.patch.fd412ff64ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <568302@nixpkgs.nixlore.dev>
-References: <568302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripwire: 0.6.1 -> 0.6.5
+Date: Tue, 29 Sep 2026 15:40:56 +0000
+Message-ID: <568262.c5893548428@nixpkgs.nixlore.dev>
+In-Reply-To: <568262@nixpkgs.nixlore.dev>
+References: <568262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568302/commits/fd412ff64ab2a280c57e330d6abe933f3be5d8a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568262#issuecomment-5893548428
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index 2b0cd5915e58..de1b9da37113 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -85,7 +85,7 @@ let
-   ];
- in
- mkDerivation rec {
--  version = "3.44.14";
-+  version = "3.44.15";
-   pname = "qgis-ltr-unwrapped";
-   outputs = [ "out" ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) "man";
- 
-@@ -93,7 +93,7 @@ mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-v2BmgSgBgzoeJgypnJ47bTxZzt7kbBc/QmJrmWxZCYI=";
-+    hash = "sha256-HX9U1lAV2B0F6GsoiNcOhiTGRKhrTaLlbxBXflv8oI0=";
-   };
- 
-   passthru = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 568262`
+Commit: [`63d2c77f2c588221fcb6e3b56c18c94600f15e90`](https://github.com/NixOS/nixpkgs/commit/63d2c77f2c588221fcb6e3b56c18c94600f15e90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63d2c77f2c588221fcb6e3b56c18c94600f15e90..pull/568262/head))
+Merge: [`6d4262b80d9eba0e833170cdb98c1f49c5764549`](https://github.com/NixOS/nixpkgs/commit/6d4262b80d9eba0e833170cdb98c1f49c5764549)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/36590660938/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ripwire
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ripwire
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ripwire
