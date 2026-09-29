@@ -1,49 +1,88 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "shard7" <sh7user@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iceoryx2-cli: init at 0.10.0
-Date: Tue, 29 Sep 2026 21:09:21 +0000
-Message-ID: <568388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iceoryx2-cli: init at 0.10.0
+Date: Tue, 29 Sep 2026 21:09:22 +0000
+Message-ID: <568388.patch.805cf81e8214@nixpkgs.nixlore.dev>
+In-Reply-To: <568388@nixpkgs.nixlore.dev>
+References: <568388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568388/commits/805cf81e82141bf281e73e2a8ead30b01ff7dd9f
 X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the iceoryx2 command-line tool for interacting with systems built on [iceoryx2](https://iceoryx.io), a zero-copy and lock-free inter-process communication middleware.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568388
-base-commit: a74b21b455b19523623502b8a5d7d531aa0c4b1f
+ pkgs/by-name/ic/iceoryx2-cli/package.nix | 63 ++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ic/iceoryx2-cli/package.nix
+
+diff --git a/pkgs/by-name/ic/iceoryx2-cli/package.nix b/pkgs/by-name/ic/iceoryx2-cli/package.nix
+new file mode 100644
+index 000000000000..fceb8a9df606
+--- /dev/null
++++ b/pkgs/by-name/ic/iceoryx2-cli/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "iceoryx2-cli";
++  version = "0.10.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "eclipse-iceoryx";
++    repo = "iceoryx2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BTLt6HEQbiOC3NdYKqnlg1XOYFZrH/WZtTDAiM+9uuo=";
++  };
++
++  buildAndTestSubdir = "iceoryx2-cli";
++  cargoHash = "sha256-2CoBxHqefPIalvS9hpny11JbaqMBkOAYMMM/kxhcIlo=";
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  # Tests mutate PATH and fail when run in parallel
++  dontUseCargoParallelTests = true;
++
++  # `iox2 <command>` only looks for `iox2-<command>` in PATH. Keep the commands of this package in
++  # libexec and put that on PATH, so they are found without being installed into a profile and
++  # are not listed twice when they are
++  postInstall = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
++    mkdir -p $out/libexec/iceoryx2-cli
++    mv $out/bin/iox2-* $out/libexec/iceoryx2-cli/
++    wrapProgram $out/bin/iox2 \
++      --prefix PATH : $out/libexec/iceoryx2-cli
++  '';
++
++  meta = {
++    description = "CLI tooling for interacting with iceoryx2 systems";
++    longDescription = ''
++      Command-line tools for interacting with systems built on
++      [iceoryx2](https://iceoryx.io), a zero-copy and lock-free inter-process
++      communication middleware.
++    '';
++    homepage = "https://iceoryx.io";
++    maintainers = with lib.maintainers; [ shard7 ];
++    license =
++      with lib.licenses;
++      OR [
++        mit
++        asl20
++      ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "i686-linux"
++    ]
++    ++ lib.platforms.darwin
++    ++ lib.platforms.windows;
++    mainProgram = "iox2";
++  };
++})
