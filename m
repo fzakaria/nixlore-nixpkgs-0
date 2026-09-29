@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-conduit: 0.10.13 -> 0.10.14
-Date: Tue, 29 Sep 2026 15:30:44 +0000
-Message-ID: <568290.c5893375937@nixpkgs.nixlore.dev>
-In-Reply-To: <568290@nixpkgs.nixlore.dev>
-References: <568290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Tue, 29 Sep 2026 15:31:10 +0000
+Message-ID: <568263.c5893383324@nixpkgs.nixlore.dev>
+In-Reply-To: <568263@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568290#issuecomment-5893375937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#issuecomment-5893383324
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kladki wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Kladki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Kladki is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 568263 --tests`
+Commit: `ecd4081cef0a4a102650dce3d43014fb2f882f85`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- zammad.tests.zammad
+- gitlab.tests.nixos-test-passes.gitlab (gitlab-ee.tests.nixos-test-passes.gitlab)
+
+  ✅ 5 packages built:
+
+- gitlab
+- gitlab-ee
+- jekyll
+- jsonnet
+- zammad
