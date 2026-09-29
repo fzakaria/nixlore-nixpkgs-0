@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keychain: 3.0.4 -> 3.0.10
-Date: Tue, 29 Sep 2026 12:17:13 +0000
-Message-ID: <568236.patch.2efaa38a8c21@nixpkgs.nixlore.dev>
-In-Reply-To: <568236@nixpkgs.nixlore.dev>
-References: <568236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.13 -> 0.10.14
+Date: Tue, 29 Sep 2026 12:19:32 +0000
+Message-ID: <568070.r5352460262@nixpkgs.nixlore.dev>
+In-Reply-To: <568070@nixpkgs.nixlore.dev>
+References: <568070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568236/commits/2efaa38a8c2117893c316b32ea8caf8609555238
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568070#pullrequestreview-5352460262
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keychain/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ke/keychain/package.nix b/pkgs/by-name/ke/keychain/package.nix
-index 1e31e7f9ba4e..b8ccdceb7190 100644
---- a/pkgs/by-name/ke/keychain/package.nix
-+++ b/pkgs/by-name/ke/keychain/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "keychain";
--  version = "3.0.4";
-+  version = "3.0.10";
- 
-   pyproject = true;
- 
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "danielrobbins";
-     repo = "keychain";
-     tag = finalAttrs.version;
--    hash = "sha256-1cIrbMj+Y94PuDapZVk2buVolAKisaQghWdyPD5xCMQ=";
-+    hash = "sha256-MK3TkVfu+1Le/pRUXhSuTcuz8WDxhkGbtANH5Dl+T2U=";
-   };
- 
-   build-system = with python3Packages; [
+Fixes a vulnerability.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
