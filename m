@@ -1,38 +1,53 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot*: fix build
-Date: Tue, 29 Sep 2026 06:04:55 +0000
-Message-ID: <568125.patch.3ee1ab335ce4@nixpkgs.nixlore.dev>
-In-Reply-To: <568125@nixpkgs.nixlore.dev>
-References: <568125@nixpkgs.nixlore.dev>
+Subject: Session Not Revoked Server-Side on Logout in Rancher
+Date: Tue, 29 Sep 2026 06:06:14 +0000
+Message-ID: <568126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568125/commits/3ee1ab335ce44a7e9569971d50eb39710f501eb2
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568126
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/347450920/step/2/log/tail
-Thanks to r-burns who investigated the issue and found this solution.
----
- pkgs/misc/uboot/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2797)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 95d589220a20..ae9dcb727dd4 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -82,6 +82,13 @@ let
-           '') (builtins.attrNames pythonScriptsToInstall)}
-           patchShebangs tools
-           patchShebangs scripts
-+        ''
-+        # This warning got removed in
-+        # https://git.kernel.org/pub/scm/utils/dtc/dtc.git/commit/?id=cba90ce82064ad1e6d25f20d8eaa940bd2fc97ed
-+        + ''
-+          for f in scripts/Makefile.lib dts/upstream/Makefile; do
-+            substituteInPlace "$f" --replace-fail -Wno-graph_child_address ""
-+          done
-         '';
- 
-         nativeBuildInputs = [
+## [CVE-2026-88805](https://nvd.nist.gov/vuln/detail/CVE-2026-88805)
+
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
+
+**Session Not Revoked Server-Side on Logout in Rancher**
+Incorrect credential cleaning on logout could be used by remote attackers to keep access credentials even after the account was logged out. Affected is SUSE Rancher 2.15 before 2.15.2.
+
+### References
+
+- https://github.com/rancher/rancher/security/advisories/GHSA-6vpq-mf48-9794 (`vendor-advisory`)
+
+### Affected packages
+
+- `rancher` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rancher+in%3Atitle+-%3E+in%3Atitle))
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568126
