@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextvi: 7.6 -> 7.8
-Date: Tue, 29 Sep 2026 16:03:36 +0000
-Message-ID: <568310.patch.f22e9476a552@nixpkgs.nixlore.dev>
-In-Reply-To: <568310@nixpkgs.nixlore.dev>
-References: <568310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: 2.0.3 -> 2.0.4
+Date: Tue, 29 Sep 2026 16:07:38 +0000
+Message-ID: <568306.c5893998533@nixpkgs.nixlore.dev>
+In-Reply-To: <568306@nixpkgs.nixlore.dev>
+References: <568306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568310/commits/f22e9476a552568c583ad914087bbcd84fd8bc32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568306#issuecomment-5893998533
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextvi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextvi/package.nix b/pkgs/by-name/ne/nextvi/package.nix
-index 7133e49b6532..6bf93eb8f063 100644
---- a/pkgs/by-name/ne/nextvi/package.nix
-+++ b/pkgs/by-name/ne/nextvi/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nextvi";
--  version = "7.6";
-+  version = "7.8";
- 
-   src = fetchFromGitHub {
-     owner = "kyx0r";
-     repo = "nextvi";
-     tag = finalAttrs.version;
--    hash = "sha256-Qzd+zOv0lFWZU6M91XR38JXUu6q+m9fbDtx98V2TIOs=";
-+    hash = "sha256-heIsBDxCx+DKft6slKDw2YG8AdK887e27WlqrUV87bM=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568306`
+Commit: `0c6fcccb3efeb05df6b4c68cd82c39e889b43ca6`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.stable.nix-fast-build)
+- lixPackageSets.lix_2_94.nix-fast-build
+- lixPackageSets.git.nix-fast-build
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
+- lixPackageSets.lix_2_94.nix-fast-build
+
+---
+### `aarch64-darwin`
+
+  ❌ 3 packages failed to build:
+
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
+- lixPackageSets.lix_2_94.nix-fast-build
+- lixPackageSets.git.nix-fast-build
+
+  ✅ 1 package built:
+
+- nix-fast-build
