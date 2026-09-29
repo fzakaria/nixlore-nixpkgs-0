@@ -1,34 +1,44 @@
-From: "eveeifyeve" <kbkk7250@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustcast: mark as vulnerable Rust cast is unmaintained upstream, For more info see: https://github.com/MystikoLab/rustcast/commit/5934e47366a4b9d63d0291fd36ab7cb023564801
-Date: Tue, 29 Sep 2026 11:24:17 +0000
-Message-ID: <568225.patch.2f8a053ab773@nixpkgs.nixlore.dev>
-In-Reply-To: <568225@nixpkgs.nixlore.dev>
-References: <568225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-book: 2.1.6 -> 2.1.7
+Date: Tue, 29 Sep 2026 11:26:22 +0000
+Message-ID: <568188.c5889301009@nixpkgs.nixlore.dev>
+In-Reply-To: <568188@nixpkgs.nixlore.dev>
+References: <568188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568225/commits/2f8a053ab773d7be7f83e0c857d7dcda3ec66881
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568188#issuecomment-5889301009
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustcast/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustcast/package.nix b/pkgs/by-name/ru/rustcast/package.nix
-index eb58cd847704..e5b1369b9c2e 100644
---- a/pkgs/by-name/ru/rustcast/package.nix
-+++ b/pkgs/by-name/ru/rustcast/package.nix
-@@ -31,5 +31,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ eveeifyeve ];
-+    knownVulnerabilities = [
-+      ''
-+        'rustcast' is unmaintained upstream, Migrate to 'vicinae', if possible
-+        For more info see https://github.com/MystikoLab/rustcast/commit/5934e47366a4b9d63d0291fd36ab7cb023564801
-+      ''
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568188`
+Commit: `fde1df4615175b4b066e5a7100a9e726c48c3119`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.jupyter-book
+- python313Packages.jupyter-book
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.jupyter-book
+- python314Packages.jupyter-book
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.jupyter-book
+- python313Packages.jupyter-book
