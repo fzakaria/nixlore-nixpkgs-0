@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] changedetection-io: 0.53.6 -> 0.60.10
-Date: Sat, 19 Sep 2026 23:05:49 +0000
-Message-ID: <500317.c5745989576@nixpkgs.nixlore.dev>
+Date: Tue, 29 Sep 2026 22:46:36 +0000
+Message-ID: <500317.c5900523227@nixpkgs.nixlore.dev>
 In-Reply-To: <500317@nixpkgs.nixlore.dev>
 References: <500317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500317#issuecomment-5745989576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500317#issuecomment-5900523227
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for changedetection-io is: Self-hosted free open source website
 
 meta.homepage for changedetection-io is: https://github.com/dgtlmoon/changedetection.io
 
-meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.60.7
+meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.60.8
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,14 +33,14 @@ meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedete
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.60.7 with grep in /nix/store/a2k7x034acgl6zphrk01qhb6220s9yhc-changedetection-io-0.60.7
-- found 0.60.7 in filename of file in /nix/store/a2k7x034acgl6zphrk01qhb6220s9yhc-changedetection-io-0.60.7
+- found 0.60.8 with grep in /nix/store/4nri6bhrpxhm4r8xy7d4rq5dnq6l5akn-changedetection-io-0.60.8
+- found 0.60.8 in filename of file in /nix/store/4nri6bhrpxhm4r8xy7d4rq5dnq6l5akn-changedetection-io-0.60.8
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-8 total rebuild path(s)
+6 total rebuild path(s)
 
 2 package rebuild(s)
 
@@ -53,7 +53,7 @@ changedetection-io
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/a2k7x034acgl6zphrk01qhb6220s9yhc-changedetection-io-0.60.7 \
+nix-store -r /nix/store/4nri6bhrpxhm4r8xy7d4rq5dnq6l5akn-changedetection-io-0.60.8 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A changedetection-io https://github.com/r-ryantm/nixpkgs/archive/dd29f4ce8b69943d7722eb298e6f8f8743b5c0c2.tar.gz
+nix-build -A changedetection-io https://github.com/r-ryantm/nixpkgs/archive/5a332a50bbe0ff06c94f89e69a3d01ee1f2a097e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/dd29f4ce8b69943d7722eb298e6f8f8743b5c0c2#changedetection-io
+nix build github:r-ryantm/nixpkgs/5a332a50bbe0ff06c94f89e69a3d01ee1f2a097e#changedetection-io
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/a2k7x034acgl6zphrk01qhb6220s9yhc-changedetection-io-0.60.7
-ls -la /nix/store/a2k7x034acgl6zphrk01qhb6220s9yhc-changedetection-io-0.60.7/bin
+ls -la /nix/store/4nri6bhrpxhm4r8xy7d4rq5dnq6l5akn-changedetection-io-0.60.8
+ls -la /nix/store/4nri6bhrpxhm4r8xy7d4rq5dnq6l5akn-changedetection-io-0.60.8/bin
 ```
 ---
 
@@ -92,12 +92,12 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `dd29f4ce8b69943d7722eb298e6f8f8743b5c0c2`
+Commit: `5a332a50bbe0ff06c94f89e69a3d01ee1f2a097e`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
 - changedetection-io
 
