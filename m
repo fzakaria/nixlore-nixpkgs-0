@@ -1,63 +1,117 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixosTests.syncthing*: miscellaneous tidying
-Date: Tue, 29 Sep 2026 12:45:04 +0000
-Message-ID: <568245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixosTests.syncthing*: use containers
+Date: Tue, 29 Sep 2026 12:45:05 +0000
+Message-ID: <568245.patch.e1c51867b439@nixpkgs.nixlore.dev>
+In-Reply-To: <568245@nixpkgs.nixlore.dev>
+References: <568245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568245/commits/e1c51867b439298bc9f3e536e6efc42df7c50101
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR covers a variety of minor changes to the NixOS Syncthing tests, split into several commits for ease of reviewing and bisecting.
-
-The most significant change is switching to using containers rather than VMs where possible, which means the tests now need to be built on a system with the [uid-range feature](https://nix.dev/manual/nix/2.35/command-ref/conf-file.html#conf-system-features), but without needing kvm and significantly faster.
-
-Other changes in this PR:
-
-- Use `lib` rather than `pkgs.lib`.
-- When building VMs/containers, use `pkgs` from the guest Nixpkgs, not from the host that's running the test.
-- Remove some pointless config from syncthing-no-settings, while also adding an extra check to avoid the test being able to pass by not having Syncthing running at all.
-- Remove unused module arguments.
-- Add myself as a maintainer for all these tests.
-- **Late addition**: add missing Syncthing NixOS tests to `syncthing.passthru.tests`.
-- **Late addition**: avoid use of `rec` per @tfc at <https://github.com/NixOS/nixpkgs/pull/568245#discussion_r4135415391>.
-
-With significant thanks to @tfc for the excellent session at NixCon on best practices for NixOS tests.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran ~`nixpkgs-review`~ [npb](https://github.com/samestep/npb) on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Reduce test overheads and closure sizes by running the NixOS syncthing
+tests using containers where possible, rather than fully-fledged VMs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568245
-base-commit: 8b25d3076d5b89dbabfedd6075542988a2709146
+ nixos/tests/syncthing/defaults.nix     | 2 +-
+ nixos/tests/syncthing/folders.nix      | 2 +-
+ nixos/tests/syncthing/init.nix         | 2 +-
+ nixos/tests/syncthing/main.nix         | 2 +-
+ nixos/tests/syncthing/many-devices.nix | 2 +-
+ nixos/tests/syncthing/no-settings.nix  | 2 +-
+ nixos/tests/syncthing/relay.nix        | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/syncthing/defaults.nix b/nixos/tests/syncthing/defaults.nix
+index cd90d40770e5..4e214651fbc6 100644
+--- a/nixos/tests/syncthing/defaults.nix
++++ b/nixos/tests/syncthing/defaults.nix
+@@ -6,7 +6,7 @@ in
+   name = "syncthing-defaults";
+   meta.maintainers = with pkgs.lib.maintainers; [ seudonym ];
+ 
+-  nodes.machine =
++  containers.machine =
+     { pkgs, ... }:
+     {
+       environment.systemPackages = [
+diff --git a/nixos/tests/syncthing/folders.nix b/nixos/tests/syncthing/folders.nix
+index 06ee16e1c3a6..dd802ccde283 100644
+--- a/nixos/tests/syncthing/folders.nix
++++ b/nixos/tests/syncthing/folders.nix
+@@ -184,7 +184,7 @@ in
+     '';
+   };
+ 
+-  nodes = lib.genAttrs nodeNames (n: {
++  containers = lib.genAttrs nodeNames (n: {
+     imports = [
+       commonNodeConfigModule
+       nodeConfigModules."${n}"
+diff --git a/nixos/tests/syncthing/init.nix b/nixos/tests/syncthing/init.nix
+index 8424b052f6fc..a8707cf547c9 100644
+--- a/nixos/tests/syncthing/init.nix
++++ b/nixos/tests/syncthing/init.nix
+@@ -8,7 +8,7 @@ in
+   name = "syncthing-init";
+   meta.maintainers = with pkgs.lib.maintainers; [ lassulus ];
+ 
+-  nodes.machine = {
++  containers.machine = {
+     services.syncthing = {
+       enable = true;
+       settings.devices.testDevice = {
+diff --git a/nixos/tests/syncthing/main.nix b/nixos/tests/syncthing/main.nix
+index a16d77aebce4..401e92805aa9 100644
+--- a/nixos/tests/syncthing/main.nix
++++ b/nixos/tests/syncthing/main.nix
+@@ -3,7 +3,7 @@
+   name = "syncthing";
+   meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
+ 
+-  nodes = rec {
++  containers = rec {
+     a = {
+       environment.systemPackages = with pkgs; [
+         curl
+diff --git a/nixos/tests/syncthing/many-devices.nix b/nixos/tests/syncthing/many-devices.nix
+index 9faaf58a090e..0825fabdc78f 100644
+--- a/nixos/tests/syncthing/many-devices.nix
++++ b/nixos/tests/syncthing/many-devices.nix
+@@ -178,7 +178,7 @@ in
+   name = "syncthing-many-devices";
+   meta.maintainers = with lib.maintainers; [ doronbehar ];
+ 
+-  nodes.machine = {
++  containers.machine = {
+     services.syncthing = {
+       enable = true;
+       overrideDevices = true;
+diff --git a/nixos/tests/syncthing/no-settings.nix b/nixos/tests/syncthing/no-settings.nix
+index c389d95ac7fa..05e287a5ac1d 100644
+--- a/nixos/tests/syncthing/no-settings.nix
++++ b/nixos/tests/syncthing/no-settings.nix
+@@ -3,7 +3,7 @@
+   name = "syncthing-no-settings";
+   meta.maintainers = with pkgs.lib.maintainers; [ chkno ];
+ 
+-  nodes = {
++  containers = {
+     a = {
+       environment.systemPackages = with pkgs; [
+         curl
+diff --git a/nixos/tests/syncthing/relay.nix b/nixos/tests/syncthing/relay.nix
+index e43f2e58f5ef..43bf93a44743 100644
+--- a/nixos/tests/syncthing/relay.nix
++++ b/nixos/tests/syncthing/relay.nix
+@@ -3,7 +3,7 @@
+   name = "syncthing-relay";
+   meta.maintainers = [ ];
+ 
+-  nodes.machine = {
++  containers.machine = {
+     environment.systemPackages = [ pkgs.jq ];
+     services.syncthing.relay = {
+       enable = true;
