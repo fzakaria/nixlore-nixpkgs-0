@@ -1,24 +1,27 @@
-From: "paotsaq" <paotsaq@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Tue, 29 Sep 2026 19:02:22 +0000
-Message-ID: <567803.rc4137236135@nixpkgs.nixlore.dev>
-In-Reply-To: <567803.rc4123760325@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev> <567803.rc4123760325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] macaulay2: various cleanups
+Date: Tue, 29 Sep 2026 19:06:46 +0000
+Message-ID: <568020.rc4137279408@nixpkgs.nixlore.dev>
+In-Reply-To: <568020.patch.9b23bda887f0@nixpkgs.nixlore.dev>
+References: <568020@nixpkgs.nixlore.dev> <568020.patch.9b23bda887f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4137236135
-X-GitHub-Login: paotsaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4137279408
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -1,561 +1,45 @@
->  # Contributing to the Nixpkgs manual
->  
-> -This directory houses the source files for the Nixpkgs manual.
-> +This directory houses the source files for the Nixpkgs manual, including [Getting Started](https://github.com/NixOS/nixpkgs/tree/master/doc/getting-started) guides, [Onboarding guides](https://github.com/nixOS/nixpkgs/blob/master/doc/using-nixpkgs.md) for using Nixpkgs, and the [language frameworks](https://github.com/NixOS/nixpkgs/tree/master/doc/languages-frameworks) it ships.
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +vimUtils.buildVimPlugin {
+> +  pname = "macaulay2";
+> +  inherit (macaulay2) version;
 > +
-> +There are [Unstable (from master)](https://nixos.org/manual/nixpkgs/unstable/) and [Stable (from latest release)](https://nixos.org/manual/nixpkgs/stable/) renderings.
+> +  src = fetchFromGitHub {
+> +    inherit (macaulay2.src) repo owner tag;
+> +    rootDir = "M2/Macaulay2/editors/vim";
 
-That was very much the case. Thanks for not letting it slip by! 🙌
+Can't we just inherit the entire `macaulay2.src` and then set `sourceRoot`? In the theoretical future, this would also inherit `fetchSubmodules`
