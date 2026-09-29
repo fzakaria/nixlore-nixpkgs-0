@@ -1,17 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: 1.91.0 -> 1.93.0
-Date: Tue, 29 Sep 2026 14:50:09 +0000
-Message-ID: <554508.r5354306107@nixpkgs.nixlore.dev>
-In-Reply-To: <554508@nixpkgs.nixlore.dev>
-References: <554508@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_7_2.nvidia_x11
+Date: Tue, 29 Sep 2026 14:57:56 +0000
+Message-ID: <554125.c5892811154@nixpkgs.nixlore.dev>
+In-Reply-To: <554125@nixpkgs.nixlore.dev>
+References: <554125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554508#pullrequestreview-5354306107
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554125#issuecomment-5892811154
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> would be very useful on e.g. the kernel itself as well. Just as a user of nixos.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+The kernel itself is safe to change without restarting, because it doesn't change and userspace shouldnt depend on an exact version.
+
+The nvidia driver has explicit checks that the `/run/opengl-driver/lib/libnvidia-graphics.so` matches the `/sys/module/nvidia/version`
