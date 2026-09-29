@@ -1,47 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invoiceplane: 1.7.2 -> 1.7.2.1
-Date: Tue, 29 Sep 2026 22:44:15 +0000
-Message-ID: <568413.patch.f2762a77f1b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoiceplane: 1.7.2 -> 1.7.2.1
+Date: Tue, 29 Sep 2026 22:46:35 +0000
+Message-ID: <568413.c5900522882@nixpkgs.nixlore.dev>
 In-Reply-To: <568413@nixpkgs.nixlore.dev>
 References: <568413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568413/commits/f2762a77f1b722282cb5e33e8de26e26a1571242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568413#issuecomment-5900522882
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/invoiceplane/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/invoiceplane/package.nix b/pkgs/by-name/in/invoiceplane/package.nix
-index b50aa14138a6..7b815c457931 100644
---- a/pkgs/by-name/in/invoiceplane/package.nix
-+++ b/pkgs/by-name/in/invoiceplane/package.nix
-@@ -21,19 +21,20 @@ let
- in
- php.buildComposerProject2 (finalAttrs: {
-   pname = "invoiceplane";
--  inherit version;
-+  # unstable-2026-09-28 version syntax not supported here
-+  version = "1.7.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "InvoicePlane";
-     repo = "InvoicePlane";
--    tag = "v${version}";
--    hash = "sha256-LC/c1wdVNguv8BrrY7ysVwomgG8uTPoY1Fw8/EPFk2I=";
-+    rev = "a934e27e6c0961ac96d4b8c19baf6e17c03beb1f";
-+    hash = "sha256-Nh0F0IGiY25g2MvuEdLs/p2oIAJuni116KKwzyVSa9c=";
-   };
- 
-   # Composer.lock validation currently fails for unknown reason
-   composerStrictValidation = true;
- 
--  vendorHash = "sha256-BRNglvJMREFD9iHPqXycw1WYlxuV9fL8/Zoba2Z3p8w=";
-+  vendorHash = "sha256-bkPoUd+u1wKM+CpbrbmD8lT6zyMKf/vx6km5kzo9s5Q=";
- 
-   nativeBuildInputs = [
-     yarnConfigHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568413 --package nixosTests.invoiceplane`
+Commit: `f2762a77f1b722282cb5e33e8de26e26a1571242`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.invoiceplane
