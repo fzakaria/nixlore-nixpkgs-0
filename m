@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-node-client: fix build on exotic platforms
-Date: Tue, 29 Sep 2026 08:32:14 +0000
-Message-ID: <568053.merged.1790670734@nixpkgs.nixlore.dev>
-In-Reply-To: <568053@nixpkgs.nixlore.dev>
-References: <568053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 29 Sep 2026 08:39:11 +0000
+Message-ID: <567960.c5886703243@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568053
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5886703243
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfdb0ce626b2871bfe8c4deec38a8f315b19bb02.
+For Qt/KDE, Qt 6.12.0 should be in the next staging cycle if the schedule doesn't slip again, and Plasma 6.8 is in two weeks but you can test the beta now in #561955.
+
+Update: Plasma 6.8 merged, Qt 6.12 in staging-next, but there's still no stable qtwebengine release for 6.12, so it's currently on an -rc version.
