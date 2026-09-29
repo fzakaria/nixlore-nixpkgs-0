@@ -1,17 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.135.1 -> 1.135.3
-Date: Tue, 29 Sep 2026 14:15:42 +0000
-Message-ID: <566700.r5353869791@nixpkgs.nixlore.dev>
-In-Reply-To: <566700@nixpkgs.nixlore.dev>
-References: <566700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 26.06 -> 26.09
+Date: Tue, 29 Sep 2026 14:28:41 +0000
+Message-ID: <566767.rc4134639608@nixpkgs.nixlore.dev>
+In-Reply-To: <566767.patch.1dae665d2407@nixpkgs.nixlore.dev>
+References: <566767@nixpkgs.nixlore.dev> <566767.patch.1dae665d2407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566700#pullrequestreview-5353869791
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#discussion_r4134639608
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
 
-Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
+might as well bump to 15 at this point. This was pinned to 14 because 15 had caused issues when it was released.
