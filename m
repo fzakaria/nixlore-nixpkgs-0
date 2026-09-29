@@ -1,27 +1,23 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] macaulay2: various cleanups
-Date: Tue, 29 Sep 2026 12:33:37 +0000
-Message-ID: <568020.rc4133484595@nixpkgs.nixlore.dev>
-In-Reply-To: <568020.rc4128576292@nixpkgs.nixlore.dev>
-References: <568020@nixpkgs.nixlore.dev> <568020.rc4128576292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
+Date: Tue, 29 Sep 2026 12:34:47 +0000
+Message-ID: <567803.c5890411522@nixpkgs.nixlore.dev>
+In-Reply-To: <567803@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4133484595
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#issuecomment-5890411522
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    # since the M2-emacs repo doesn't keep tags, we use the submodule in in the
-> +    # Macaulay2 repo, which has the correct revision pinned for the current version
-> +    inherit (macaulay2.src) owner repo tag;
-> +    rootDir = "M2/Macaulay2/editors/emacs";
-> +    fetchSubmodules = true;
-> +    hash = "sha256-8qnPzLR616Oypb6YGUm1cVj8jd1QDdeajHkVaTaEnX4=";
-> +  };
-> +
+I have tightened the PR to a few small changes in the presentation of the `doc/README.md` file. 
 
-Both of these files are accessible through Macaulay2 as `help "editing Macaulay2 code with Emacs"` and `help "running Macaulay2 in Emacs"`, respectively, so I don't think it's important to keep them in this package as well.
+Apart from other small adjustments that can be done, I feel like the bulk of the work is in the `## Style` subheader. 
+
+I would argue that most of that pertains to _documentation structure_, and some is overlapping with `styleguide.md`. I think I can present a more concise and accessible version of these two (possibly three?) fundamental documents — which sort of represent the natural entry point for someone wanting to contribute to the documentation efforts.
+
+I think I can go further and handle some clear cases of repetition. Maybe I'll also try to draft a `reference.md` that would inform structural guidelines (and other instructions) for writing documentation.
+
+Thanks for the thorough and helpful feedback so far! I appreciate it.
