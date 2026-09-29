@@ -1,56 +1,66 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.36.0 -> 0.37.0
-Date: Tue, 29 Sep 2026 12:40:08 +0000
-Message-ID: <568094.r5352709326@nixpkgs.nixlore.dev>
-In-Reply-To: <568094@nixpkgs.nixlore.dev>
-References: <568094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lebiniou: init at 3.67.0
+Date: Tue, 29 Sep 2026 12:40:37 +0000
+Message-ID: <568240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568094#pullrequestreview-5352709326
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568240
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adds [Le Biniou](https://biniou.lenain.info/) 3.67.0, a music visualization / VJing tool, split into `lebiniou` and `lebiniou-data` as Debian and Flathub do. Sources come from GitLab; the old `biniou.net` homepage is dead, so `meta.homepage` points at `biniou.lenain.info` like Debian's packaging.
 
-I downloaded the built package :
+All library dependencies were already in Nixpkgs, including `ulfius`, `yder` and `orcania` at exactly the versions the Flatpak manifest pins.
 
-```sh
-nix-store -r /nix/store/m1hpcnzba07w91a4kvaki3jkqh9m5na1-cook-cli-0.37.0 \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
-  --option trusted-public-keys '
-  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  '
-```
+One thing needed handling:
 
-I generated static web site with the new `--feed` option
+* **Data paths are compile-time.** `-d/--datadir` exists, but the web interface path (`DEFAULT_VUEDIR`) is baked in with no runtime override, so `postInstall` uses `lndir` to merge `lebiniou-data` into `$out/share/lebiniou`, alongside the few files `lebiniou` installs there itself. This also makes the data a proper runtime dependency.
 
-```sh
-readonly RECIPES_PATH="./Recettes"
-OUTPUT_BASE_PATH="$(realpath ./public)"
-readonly OUTPUT_BASE_PATH
-readonly OUTPUT_BASE_URL="https://recettes.pinage404.is-a.dev"
-readonly LANG="fr-FR"
+`xdg-utils` is wrapped onto `PATH` because the web interface — the main way to drive Le Biniou — is opened with `system("xdg-open ...")`. It is suffixed rather than prefixed so a desktop session's own, better integrated `xdg-open` keeps precedence.
 
-/nix/store/m1hpcnzba07w91a4kvaki3jkqh9m5na1-cook-cli-0.37.0/bin/cook build web \
-    --base-path="$RECIPES_PATH" \
-    --base-url="$OUTPUT_BASE_URL" \
-    --lang="$LANG" \
-    --sitemap="$OUTPUT_BASE_URL" \
-    --feed \
-    --repo-url="https://gitlab.com/pinage404/moku" \
-    --compress \
-    "$OUTPUT_BASE_PATH"
-```
+### Usage statistics are opted out of by default
 
-I see `atom.xml` and `rss.xml`
+On exit Le Biniou POSTs to `https://stats.biniou.net/red/stats`. Besides counters, the payload carries full `uname(2)` output — including **`nodename`, the machine's hostname** — plus the OS and kernel release. The wrapper therefore passes `--no-statistics` by default, following the precedent of `aws-sam-cli` and `dioxus-cli`; `lebiniou.override { enableTelemetry = true; }` restores the behaviour Debian and Flathub ship. Happy to drop this if reviewers would rather match them.
 
-So LGTM
+## Things done
 
-Good bot
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-@NixOS/nixpkgs-merge-bot merge
+Ran upstream's own autopkgtest scenario headlessly (`-o mp4` over the bundled FLAC): encodes a valid 138s H.264 + MP3 file, so plugins `dlopen` and images, colormaps and sequences all resolve. `ldd` is clean on the binary and plugins.
 
-Reviewed-by: pinage404 <pinage404@users.noreply.github.com>
+Also run non-headless in a real graphical session, where the SDL2 output and the web interface work as intended. The webcam plugins are the one part still untested.
+
+Assisted-by: Claude Code (Claude Opus 5)
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568240
+base-commit: a23feeb6ccf4267e0d7ea8295529b22431ce63a0
