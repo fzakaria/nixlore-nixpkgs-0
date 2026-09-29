@@ -1,17 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: 1.17.0 -> 1.18.0
-Date: Tue, 29 Sep 2026 19:35:22 +0000
-Message-ID: <568312.r5357444946@nixpkgs.nixlore.dev>
-In-Reply-To: <568312@nixpkgs.nixlore.dev>
-References: <568312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: allow overriding host and module sources
+Date: Tue, 29 Sep 2026 19:37:41 +0000
+Message-ID: <568238.c5897301720@nixpkgs.nixlore.dev>
+In-Reply-To: <568238@nixpkgs.nixlore.dev>
+References: <568238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568312#pullrequestreview-5357444946
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568238#issuecomment-5897301720
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568238`
+Commit: `4d47e6b4d0354d9f116a14e631eca616194edc57`
+
+---
+### `x86_64-linux`
