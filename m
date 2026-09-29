@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avahi: add some additional build flags, and a little housecleaning
-Date: Tue, 29 Sep 2026 03:15:18 +0000
-Message-ID: <568093.closed.1790651718@nixpkgs.nixlore.dev>
+Date: Tue, 29 Sep 2026 03:15:20 +0000
+Message-ID: <568093.reopened.1790651720@nixpkgs.nixlore.dev>
 In-Reply-To: <568093@nixpkgs.nixlore.dev>
 References: <568093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
