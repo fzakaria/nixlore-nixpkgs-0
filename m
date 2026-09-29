@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-macos: 2.0.14-1 -> 2.1.5-1
-Date: Tue, 29 Sep 2026 18:29:22 +0000
-Message-ID: <568108.r5356750254@nixpkgs.nixlore.dev>
-In-Reply-To: <568108@nixpkgs.nixlore.dev>
-References: <568108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.duckdb: 1.5.5.0 -> 1.5.6.0
+Date: Tue, 29 Sep 2026 18:31:19 +0000
+Message-ID: <568111.r5356770462@nixpkgs.nixlore.dev>
+In-Reply-To: <568111@nixpkgs.nixlore.dev>
+References: <568111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568108#pullrequestreview-5356750254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568111#pullrequestreview-5356770462
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
