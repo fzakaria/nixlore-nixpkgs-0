@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-java: 1.37.2 -> 1.37.3
-Date: Tue, 29 Sep 2026 23:00:57 +0000
-Message-ID: <568417.patch.9f1125343aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <568417@nixpkgs.nixlore.dev>
-References: <568417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 15.0.23 -> 15.0.24
+Date: Tue, 29 Sep 2026 23:01:38 +0000
+Message-ID: <568414.c5900718696@nixpkgs.nixlore.dev>
+In-Reply-To: <568414@nixpkgs.nixlore.dev>
+References: <568414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568417/commits/9f1125343aaa187fc2adee7d0d68cf83940c5625
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568414#issuecomment-5900718696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@panicgh wants to merge this PR.
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-index 2a6ac1eeb83c..10ff61abc48a 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-java/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "pulumi-java";
--  version = "1.37.2";
-+  version = "1.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumi-java";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tOon5LXGx6rr8epJ1PY7slAllG2jv84i8OrvaA4fcmE=";
-+    hash = "sha256-yg/tiu2HzYMDexCgyBTLeAvfc5H9xpcDailiiypNuDw=";
-     fetchSubmodules = true;
-   };
- 
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   sourceRoot = "source";
--  vendorHash = "sha256-Gr1gO7t5Pv1hb9uifAWEmxtVycjyEg2aFysDEBuSx0w=";
-+  vendorHash = "sha256-806DuDvHx6R6fOpv/CPwd27q+RndsqdLVsLbhCPQpNY=";
- 
-   subPackages = [ "pkg/cmd/pulumi-language-java" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: panicgh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: panicgh is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
