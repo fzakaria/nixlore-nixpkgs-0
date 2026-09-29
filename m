@@ -1,71 +1,117 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numix-solarized-gtk-theme: reinit at 20230408
-Date: Tue, 29 Sep 2026 22:20:57 +0000
-Message-ID: <568405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numix-solarized-gtk-theme: reinit at 20230408
+Date: Tue, 29 Sep 2026 22:20:58 +0000
+Message-ID: <568405.patch.a4bd8c6adc69@nixpkgs.nixlore.dev>
+In-Reply-To: <568405@nixpkgs.nixlore.dev>
+References: <568405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568405/commits/a4bd8c6adc692fd56c4095a084faf47f27e22516
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinit `numix-solarized-gtk-theme`, dropped in #544598 along with `gtk-engine-murrine`.
-
-As with the other themes reinstated after that PR (#553074, #549215, #547790),
-`gtk-engine-murrine` was only ever in `propagatedUserEnvPkgs`. It is a GTK2 renderer, so
-only the GTK2 theme depended on it; the GTK3/3.20 themes are sassc-built CSS plus a
-gresource bundle and need no engine.
-
-Changes from the removed expression:
-
-- `gtk-engine-murrine` dropped.
-- `scripts/utils.sh` no longer copies `gtk-2.0` into the installed themes.
-- `HOME` is set during install, since inkscape writes to its profile directory while
-  rendering assets.
-- `__structuredAttrs`, `strictDeps`, `tag` instead of `rev`, and `--replace-fail`.
-- The `preInstall` block that set a writable `HOME` is gone. Its comment claimed inkscape
-  needs a writable profile directory while rendering assets; that is not the case here -
-  the build succeeds with no writable `HOME` at all and still renders all 76 PNGs per
-  theme.
-- Added myself as maintainer. The previous maintainer `offline` is no longer in
-  `maintainers/maintainer-list.nix`, so that entry is not carried over.
-
-Dependencies are otherwise unchanged: `inkscape` here really is used, by
-`scripts/render-assets.sh`, which the Makefile calls for every theme.
-
-**Disclosure:** upstream is explicitly unmaintained. The tagged `20230408` commit is also
-current `HEAD`, and is the commit that added the maintenance notice to the README, so
-there is no newer revision to bump to. The theme itself is static CSS and assets, and it
-builds and works fine; I use it and am signing up to maintain it here. Flagging it up
-front in case that changes the calculus for reviewers.
-
-Output contains all 18 variants under `share/themes/NumixSolarized*` plus
-`NumixStandard`, each with `gtk-3.0` and `gtk-3.20`, and no `gtk-2.0`. I checked that the
-inkscape-rendered PNG assets are actually present (76 per theme), because
-`render-assets.sh` redirects inkscape's stderr and always exits 0, so a rendering failure
-would otherwise pass silently.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (Claude Opus 5)
 ---
+ .../nu/numix-solarized-gtk-theme/package.nix  | 78 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 -
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/nu/numix-solarized-gtk-theme/package.nix
 
-Written with assistance from Claude Code (Claude Opus 5); reviewed and built locally by me.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/568405
-base-commit: c7d46bae585bf47b6b4d693a68eeea2acf254687
+diff --git a/pkgs/by-name/nu/numix-solarized-gtk-theme/package.nix b/pkgs/by-name/nu/numix-solarized-gtk-theme/package.nix
+new file mode 100644
+index 000000000000..51a233161e33
+--- /dev/null
++++ b/pkgs/by-name/nu/numix-solarized-gtk-theme/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gdk-pixbuf,
++  glib,
++  inkscape,
++  nix-update-script,
++  python3,
++  sassc,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "numix-solarized-gtk-theme";
++  version = "20230408";
++
++  src = fetchFromGitHub {
++    owner = "Ferdi265";
++    repo = "numix-solarized-gtk-theme";
++    tag = finalAttrs.version;
++    hash = "sha256-r5xCe8Ew+/SuCUaZ0yjlumORTy/y1VwbQQjQ6uEyGsY=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gdk-pixbuf
++    glib
++    inkscape
++    python3
++    sassc
++  ];
++
++  postPatch = ''
++    patchShebangs scripts
++
++    substituteInPlace Makefile \
++      --replace-fail '$(DESTDIR)'/usr $out
++
++    # The GTK2 theme needs gtk-engine-murrine, which is no longer packaged.
++    # Removing the sources also keeps the preprocess step from generating its
++    # gtkrc once per colour variant.
++    rm -r src/gtk-2.0
++    substituteInPlace scripts/utils.sh \
++      --replace-fail 'assets gtk-2.0 metacity-1' 'assets metacity-1'
++  '';
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    for theme in colors/*.colors; do
++      theme="''${theme##*/}"
++      make THEME="''${theme/.colors/}" install
++    done
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Solarized versions of the Numix GTK theme";
++    longDescription = ''
++      This is a fork of the Numix GTK theme that replaces the colors of the theme
++      and icons to use the solarized theme with a solarized green accent color.
++      This theme supports both the dark and light theme, just as Numix proper.
++    '';
++    homepage = "https://github.com/Ferdi265/numix-solarized-gtk-theme";
++    downloadPage = "https://github.com/Ferdi265/numix-solarized-gtk-theme/releases";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ FlorianFranzen ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4d37d58656ef..d37975784c28 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1919,7 +1919,6 @@ mapAliases {
+   nufraw-thumbnailer = throw "'nufraw-thumbnailer' has been removed as the UI depended on the deprecated GTK2 engine."; # Added 2026-08-03
+   nuget-to-nix = throw "nuget-to-nix has been removed as it was deprecated in favor of nuget-to-json. Please use nuget-to-json instead"; # Added 2025-08-28
+   numix-gtk-theme = throw "'numix-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+-  numix-solarized-gtk-theme = throw "'numix-solarized-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
+   nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
