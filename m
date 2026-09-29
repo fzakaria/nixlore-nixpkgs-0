@@ -1,53 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: 2.0.3 -> 2.0.4
+Subject: [PATCH 0/1] mcp-searxng: 2.4.0 -> 2.5.0
 Date: Tue, 29 Sep 2026 16:07:38 +0000
-Message-ID: <568306.c5893998533@nixpkgs.nixlore.dev>
-In-Reply-To: <568306@nixpkgs.nixlore.dev>
-References: <568306@nixpkgs.nixlore.dev>
+Message-ID: <568311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568306#issuecomment-5893998533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/ihor-sokoliuk/mcp-searxng/compare/v2.4.0...v2.5.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/ihor-sokoliuk/mcp-searxng/releases/tag/v2.5.0
 
-Command: `nixpkgs-review pr 568306`
-Commit: `0c6fcccb3efeb05df6b4c68cd82c39e889b43ca6`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.stable.nix-fast-build)
-- lixPackageSets.lix_2_94.nix-fast-build
-- lixPackageSets.git.nix-fast-build
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
-- lixPackageSets.lix_2_94.nix-fast-build
-
----
-### `aarch64-darwin`
-
-  ❌ 3 packages failed to build:
-
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
-- lixPackageSets.lix_2_94.nix-fast-build
-- lixPackageSets.git.nix-fast-build
-
-  ✅ 1 package built:
-
-- nix-fast-build
+GitHub: https://github.com/NixOS/nixpkgs/pull/568311
+base-commit: d983ba25d9afa5a6510483794189d1f8ab04fb52
