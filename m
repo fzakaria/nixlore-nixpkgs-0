@@ -1,48 +1,43 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] budgie-desktop-view: 10.10.2 -> 10.10.3
-Date: Tue, 29 Sep 2026 12:41:15 +0000
-Message-ID: <568241.patch.23375065c1ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/budgie: Fix flaky test
+Date: Tue, 29 Sep 2026 12:41:16 +0000
+Message-ID: <568241.patch.d0adc54e3cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <568241@nixpkgs.nixlore.dev>
 References: <568241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568241/commits/23375065c1ac25a417fecdcaaeb35b1d286a8c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568241/commits/d0adc54e3cc547c0b13f06977475fd270086596a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BuddiesOfBudgie/budgie-desktop-view/compare/v10.10.2...v10.10.3
+* Only send key after CurrentLayout is published.
+* BCC's default panel changed from Network to Introduction.
 ---
- pkgs/by-name/bu/budgie-desktop-view/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/tests/budgie.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bu/budgie-desktop-view/package.nix b/pkgs/by-name/bu/budgie-desktop-view/package.nix
-index 4b37d35ef2a2..0c69ac9253a8 100644
---- a/pkgs/by-name/bu/budgie-desktop-view/package.nix
-+++ b/pkgs/by-name/bu/budgie-desktop-view/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
+index b1aa2798e8b0..433c567711da 100644
+--- a/nixos/tests/budgie.nix
++++ b/nixos/tests/budgie.nix
+@@ -67,6 +67,9 @@
+           machine.succeed(f"{cmd} | grep 'SSH_AUTH_SOCK' | grep 'gcr'")
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "budgie-desktop-view";
--  version = "10.10.2";
-+  version = "10.10.3";
+       with subtest("Open run dialog"):
++          machine.wait_for_console_text("Monitoring /home/${user.name}/.config/budgie-desktop/labwc/environment for keyboard layout changes")
++          machine.wait_for_console_text("Published CurrentLayout=us")
++          machine.sleep(2)
+           machine.send_key("alt-f2")
+           machine.wait_until_succeeds("pgrep -xf budgie-run-dialog")
+           machine.sleep(2)
+@@ -76,7 +79,7 @@
+       with subtest("Open Budgie Control Center"):
+           machine.succeed("su - ${user.name} -c '${env} budgie-control-center >&2 &'")
+           machine.wait_until_succeeds("su - ${user.name} -c '${env} wlrctl toplevel list | grep org.buddiesofbudgie.ControlCenter'")
+-          machine.wait_for_text("Network|Ethernet|Control|Connected")
++          machine.wait_for_text(r"(Network|Introduction|Privacy)")
  
-   src = fetchFromGitHub {
-     owner = "BuddiesOfBudgie";
-     repo = "budgie-desktop-view";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XwfNbrK9+FCYtO2tiz5TfHsJmctFbcEaUORiVs/aynE=";
-+    hash = "sha256-DRN2a20EdfCFeSLE7tMfXH7mgwY5FayhkLWSxThPSFY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,8 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxfce4windowing
-   ];
- 
--  mesonFlags = [ (lib.mesonBool "werror" false) ];
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+       with subtest("Open GNOME terminal"):
+           machine.succeed("su - ${user.name} -c '${env} gnome-terminal >&2 &'")
