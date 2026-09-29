@@ -1,51 +1,32 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-interactive-rebase-tool: fix license
-Date: Tue, 29 Sep 2026 13:57:24 +0000
-Message-ID: <568274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-interactive-rebase-tool: fix license
+Date: Tue, 29 Sep 2026 13:57:25 +0000
+Message-ID: <568274.patch.219f903643b8@nixpkgs.nixlore.dev>
+In-Reply-To: <568274@nixpkgs.nixlore.dev>
+References: <568274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568274/commits/219f903643b82d909e625ab257fd9f5a746f983e
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. https://github.com/MitMaro/git-interactive-rebase-tool/tree/2.4.1#license
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568274
-base-commit: b4fd65b198c599cbe814fcb9f42d25d021595ec9
+ pkgs/by-name/gi/git-interactive-rebase-tool/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/git-interactive-rebase-tool/package.nix b/pkgs/by-name/gi/git-interactive-rebase-tool/package.nix
+index 2e6aa0342f1b..d4cac8660998 100644
+--- a/pkgs/by-name/gi/git-interactive-rebase-tool/package.nix
++++ b/pkgs/by-name/gi/git-interactive-rebase-tool/package.nix
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/MitMaro/git-interactive-rebase-tool";
+     description = "Native cross platform full feature terminal based sequence editor for git interactive rebase";
+     changelog = "https://github.com/MitMaro/git-interactive-rebase-tool/releases/tag/${finalAttrs.version}";
+-    license = lib.licenses.mit;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       SuperSandro2000
+       zowoq
