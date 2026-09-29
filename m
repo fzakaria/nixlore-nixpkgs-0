@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.geoarrow-c: 0.3.1 -> 0.4.0
-Date: Tue, 29 Sep 2026 13:28:34 +0000
-Message-ID: <568257.patch.cb264cd9c004@nixpkgs.nixlore.dev>
-In-Reply-To: <568257@nixpkgs.nixlore.dev>
-References: <568257@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.05 iteration 8 - 2026-09-29
+Date: Tue, 29 Sep 2026 13:29:56 +0000
+Message-ID: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568257/commits/cb264cd9c004b4409669d807d6d649670a02c3a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geoarrow-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/development/python-modules/geoarrow-c/default.nix b/pkgs/development/python-modules/geoarrow-c/default.nix
-index 98d374798857..f2cc0c383cb5 100644
---- a/pkgs/development/python-modules/geoarrow-c/default.nix
-+++ b/pkgs/development/python-modules/geoarrow-c/default.nix
-@@ -11,14 +11,14 @@
- }:
- buildPythonPackage rec {
-   pname = "geoarrow-c";
--  version = "0.3.1";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     repo = "geoarrow-c";
-     owner = "geoarrow";
-     tag = "geoarrow-c-python-${version}";
--    hash = "sha256-cSvFCIMHuwDh83DT3R3V86S+RjPzhqcnTaFXqKL43Ns=";
-+    hash = "sha256-hPVtrhzxhImn5rw2TU5149UctKKSF/qva4gtvKvbzbw=";
-   };
- 
-   sourceRoot = "${src.name}/python/geoarrow-c";
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/563094
+
+##### Important breakages
+- [ ] `python3Packages.social-auth-core`; see below [here](#issuecomment-5991198778) and [here](#issuecomment-6031216280)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568258
+base-commit: 02888832ed4b0d047728e8b310ca94bf47a603a0
