@@ -1,39 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] spirv-headers: 1.4.357.0 -> 1.4.363.0
-Date: Tue, 29 Sep 2026 07:24:55 +0000
-Message-ID: <568165.patch.e9f28bf90ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] spirv-cross: 1.4.357.0 -> 1.4.363.0
+Date: Tue, 29 Sep 2026 07:24:56 +0000
+Message-ID: <568165.patch.47c56fe0ca4e@nixpkgs.nixlore.dev>
 In-Reply-To: <568165@nixpkgs.nixlore.dev>
 References: <568165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568165/commits/e9f28bf90ddf98e742d4f49143c90c6fdf0b634b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568165/commits/47c56fe0ca4ee7910cfc27517f2ed64434e30fed
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Headers/compare/vulkan-sdk-1.4.357.0...vulkan-sdk-1.4.363.0
+Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/vulkan-sdk-1.4.357.0...vulkan-sdk-1.4.363.0
+
+Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/vulkan-sdk-1.4.363.0
 ---
- pkgs/by-name/sp/spirv-headers/package.nix | 4 ++--
+ pkgs/by-name/sp/spirv-cross/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-headers/package.nix b/pkgs/by-name/sp/spirv-headers/package.nix
-index 49436e90d8e9..7945f48ef49c 100644
---- a/pkgs/by-name/sp/spirv-headers/package.nix
-+++ b/pkgs/by-name/sp/spirv-headers/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
+index 0ecc74bb557c..8e2e91c3d527 100644
+--- a/pkgs/by-name/sp/spirv-cross/package.nix
++++ b/pkgs/by-name/sp/spirv-cross/package.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-headers";
+   pname = "spirv-cross";
 -  version = "1.4.357.0";
 +  version = "1.4.363.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
+     repo = "SPIRV-Cross";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-tGY4H3+5p9M5LBK/xxRdMT9CX+qq3e7fPkaftnpjU9I=";
-+    hash = "sha256-PTD3GxQnENDngl6bf9YCmCVmvRgdBZczBosFCOCYEXU=";
+-    hash = "sha256-HjAVP+yMeybM8VQQO3aKmuxpvjA03EGjKUPWVQKoRuc=";
++    hash = "sha256-9ET3qtdCeCUC069lAtEhDCUi85qedllOncwn7Hx6zJk=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [
