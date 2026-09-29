@@ -1,23 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide: fix homepages [5/10]
-Date: Tue, 29 Sep 2026 11:01:56 +0000
-Message-ID: <566993.rc4132649640@nixpkgs.nixlore.dev>
-In-Reply-To: <566993.rc4114732397@nixpkgs.nixlore.dev>
-References: <566993@nixpkgs.nixlore.dev> <566993.rc4114732397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: fix update script
+Date: Tue, 29 Sep 2026 11:05:43 +0000
+Message-ID: <566914.c5888973147@nixpkgs.nixlore.dev>
+In-Reply-To: <566914@nixpkgs.nixlore.dev>
+References: <566914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993#discussion_r4132649640
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566914#issuecomment-5888973147
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quattrocento/package.nix b/pkgs/by-name/qu/quattrocento/package.nix
-> @@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation rec {
->    '';
->  
->    meta = {
-> -    homepage = "http://www.impallari.com/quattrocento/";
-> +    homepage = "https://fonts.google.com/specimen/Quattrocento";
-
-I've removed the homepage field
+is this better?
