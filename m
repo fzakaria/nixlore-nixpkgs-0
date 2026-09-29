@@ -1,49 +1,57 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] drawio: 31.4.5 -> 31.7.0
-Date: Tue, 29 Sep 2026 20:12:10 +0000
-Message-ID: <568372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] drawio: 31.4.5 -> 31.5.3
+Date: Tue, 29 Sep 2026 20:12:11 +0000
+Message-ID: <568372.patch.d676b42e7a36@nixpkgs.nixlore.dev>
+In-Reply-To: <568372@nixpkgs.nixlore.dev>
+References: <568372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568372/commits/d676b42e7a362911ec1f9c6fdf8aaf376c63abfb
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update drawio to the [latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v31.7.0) and update licence to GPL-3.0 only.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568372
-base-commit: bcd51ffe7c0b1b919c1472e383c379899ce51e96
+ pkgs/by-name/dr/drawio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
+index 979bb68c1184..fc2fe30901af 100644
+--- a/pkgs/by-name/dr/drawio/package.nix
++++ b/pkgs/by-name/dr/drawio/package.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drawio";
+-  version = "31.4.5";
++  version = "31.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jgraph";
+     repo = "drawio-desktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+AP9+kZCVIkg7WdokuMKbg8kOm4A4x3wruVi3nOxhh0=";
++    hash = "sha256-rE4gRW8+Dl9AnLjvD9FObOzQvpQU5WZgKDQFx9CFa4U=";
+   };
+ 
+   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchNpmDeps {
+     src = finalAttrs.src;
+-    hash = "sha256-Qgzrh7CAPq5irrVUxAJ9635cajHS8Wr8rzWZGwy4wUw=";
++    hash = "sha256-W3BWVti85LYX1RqzfNRgEQbD25a0EqXwG8hs39xc5Xs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -129,7 +129,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Desktop version of draw.io for creating diagrams";
+     homepage = "https://about.draw.io/";
+-    license = lib.licenses.asl20;
++    license = lib.licenses.gpl3Only;
+     changelog = "https://github.com/jgraph/drawio-desktop/releases/tag/v${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ darkonion0 ];
+     platforms = lib.platforms.darwin ++ lib.platforms.linux;
