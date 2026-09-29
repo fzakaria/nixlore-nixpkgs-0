@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.17.0 -> 2.18.0
-Date: Tue, 29 Sep 2026 10:23:33 +0000
-Message-ID: <568015.merged.1790677413@nixpkgs.nixlore.dev>
-In-Reply-To: <568015@nixpkgs.nixlore.dev>
-References: <568015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.vts: build dynamic
+Date: Tue, 29 Sep 2026 10:23:58 +0000
+Message-ID: <567665.c5888310808@nixpkgs.nixlore.dev>
+In-Reply-To: <567665@nixpkgs.nixlore.dev>
+References: <567665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568015
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567665#issuecomment-5888310808
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85d28fe2bfc50c35a754c4fbe38680b0f6ec2333.
+Out of curiosity, what's the motivation for this change?
