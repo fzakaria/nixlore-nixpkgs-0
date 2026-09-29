@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 3.2.2 -> 3.2.4
-Date: Tue, 29 Sep 2026 15:04:51 +0000
-Message-ID: <567983.r5354480302@nixpkgs.nixlore.dev>
-In-Reply-To: <567983@nixpkgs.nixlore.dev>
-References: <567983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [26.05] matrix-continuwuity: mark as insecure, matrix-continuwuity_latest: init at 26.9.1
+Date: Tue, 29 Sep 2026 15:26:58 +0000
+Message-ID: <567772.c5893312511@nixpkgs.nixlore.dev>
+In-Reply-To: <567772@nixpkgs.nixlore.dev>
+References: <567772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567983#pullrequestreview-5354480302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567772#issuecomment-5893312511
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+In that case, isn't it better to just keep it like it is right now, and stop doing this `_latest` "dance" when 26.05 becomes EOL?
