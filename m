@@ -1,23 +1,26 @@
-From: "tbracquart" <tbracquart@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
-Date: Sun, 13 Sep 2026 16:53:09 +0000
-Message-ID: <543442.c5654667753@nixpkgs.nixlore.dev>
-In-Reply-To: <543442@nixpkgs.nixlore.dev>
-References: <543442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openlist: init
+Date: Tue, 29 Sep 2026 00:27:45 +0000
+Message-ID: <543514.r5346270689@nixpkgs.nixlore.dev>
+In-Reply-To: <543514@nixpkgs.nixlore.dev>
+References: <543514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442#issuecomment-5654667753
-X-GitHub-Login: tbracquart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#pullrequestreview-5346270689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SuperSandro2000! 👋
+Thanks for contributing to the documentation.
 
-Just following up on this PR. I addressed the last requested change on July 21, after your “Otherwise LGTM” comment.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Could you please let me know if there's anything else I need to do?
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-If the change is no longer considered desirable, that's completely fine too — I'd just like to know whether there's anything else needed from my side or whether the PR should be closed.
-
-Thanks!
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
