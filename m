@@ -1,43 +1,33 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/budgie: Fix flaky test
-Date: Tue, 29 Sep 2026 12:41:16 +0000
-Message-ID: <568241.patch.d0adc54e3cc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] budgie-gsettings-overrides: Temporarily enable builtin-theme
+Date: Tue, 29 Sep 2026 12:41:17 +0000
+Message-ID: <568241.patch.4e67c7d75543@nixpkgs.nixlore.dev>
 In-Reply-To: <568241@nixpkgs.nixlore.dev>
 References: <568241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568241/commits/d0adc54e3cc547c0b13f06977475fd270086596a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568241/commits/4e67c7d7554308429ed6e62370f79bebb2c3eb41
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Only send key after CurrentLayout is published.
-* BCC's default panel changed from Network to Introduction.
+Can be reverted when Qogir supports new Budgie menu.
 ---
- nixos/tests/budgie.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/bu/budgie-gsettings-overrides/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
-index b1aa2798e8b0..433c567711da 100644
---- a/nixos/tests/budgie.nix
-+++ b/nixos/tests/budgie.nix
-@@ -67,6 +67,9 @@
-           machine.succeed(f"{cmd} | grep 'SSH_AUTH_SOCK' | grep 'gcr'")
+diff --git a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
+index f45fc84c8341..146b88f4c44a 100644
+--- a/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
++++ b/pkgs/by-name/bu/budgie-gsettings-overrides/package.nix
+@@ -40,7 +40,8 @@ let
  
-       with subtest("Open run dialog"):
-+          machine.wait_for_console_text("Monitoring /home/${user.name}/.config/budgie-desktop/labwc/environment for keyboard layout changes")
-+          machine.wait_for_console_text("Published CurrentLayout=us")
-+          machine.sleep(2)
-           machine.send_key("alt-f2")
-           machine.wait_until_succeeds("pgrep -xf budgie-run-dialog")
-           machine.sleep(2)
-@@ -76,7 +79,7 @@
-       with subtest("Open Budgie Control Center"):
-           machine.succeed("su - ${user.name} -c '${env} budgie-control-center >&2 &'")
-           machine.wait_until_succeeds("su - ${user.name} -c '${env} wlrctl toplevel list | grep org.buddiesofbudgie.ControlCenter'")
--          machine.wait_for_text("Network|Ethernet|Control|Connected")
-+          machine.wait_for_text(r"(Network|Introduction|Privacy)")
+     [com.solus-project.budgie-panel:Budgie]
+     dark-theme=false
+-    builtin-theme=false
++    # See https://github.com/vinceliuice/Qogir-theme/issues/364.
++    builtin-theme=true
  
-       with subtest("Open GNOME terminal"):
-           machine.succeed("su - ${user.name} -c '${env} gnome-terminal >&2 &'")
+     [com.solus-project.icon-tasklist:Budgie]
+     pinned-launchers=["nemo.desktop", "firefox.desktop", "vlc.desktop"]
