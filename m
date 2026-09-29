@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] python3Packages.gitpython: 3.1.58 -> 3.1.62
-Date: Tue, 29 Sep 2026 10:29:59 +0000
-Message-ID: <568030.merged.1790677799@nixpkgs.nixlore.dev>
-In-Reply-To: <568030@nixpkgs.nixlore.dev>
-References: <568030@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xpra - forced push tag
+Date: Tue, 29 Sep 2026 10:33:18 +0000
+Message-ID: <567883.c5888448976@nixpkgs.nixlore.dev>
+In-Reply-To: <567883@nixpkgs.nixlore.dev>
+References: <567883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568030
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567883#issuecomment-5888448976
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as b90158061065fd11b7d71f4b971bec33b545f21c.
+It looks like they have xpra.org archives which is another option. I don't know if there's any real workaround from us other than that (and hope they don't FP).
+
+FWIW this seems like an anomaly and I don't think we need to jump on them for this. First bump this has ever happened to in my experience.
