@@ -1,60 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidwar: drop `-Werror` (gcc-16 fix)
-Date: Tue, 29 Sep 2026 21:07:16 +0000
-Message-ID: <568386.patch.47342693cedb@nixpkgs.nixlore.dev>
-In-Reply-To: <568386@nixpkgs.nixlore.dev>
-References: <568386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 154.0.8037.57 -> 154.0.8037.92
+Date: Tue, 29 Sep 2026 21:08:44 +0000
+Message-ID: <568387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568386/commits/47342693cedbc04330d2b75fa1a4b251f225776c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568387
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `liquidwar` build fails on `master` as
-https://hydra.nixos.org/build/347153247:
+Release note: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01807488085.html
 
-```
-p2p-node.c:912:7: error: variable 'send_i' set but not used [-Werror=unused-but-set-variable=]
-  912 |   int send_i = 0;
-      |       ^~~~~~
-cc1: all warnings being treated as errors
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/li/liquidwar/package.nix | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/by-name/li/liquidwar/package.nix b/pkgs/by-name/li/liquidwar/package.nix
-index 35761a6e8d8d..51fe6b6de60a 100644
---- a/pkgs/by-name/li/liquidwar/package.nix
-+++ b/pkgs/by-name/li/liquidwar/package.nix
-@@ -90,21 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   hardeningDisable = [ "format" ];
- 
--  env.NIX_CFLAGS_COMPILE = toString (
--    lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
--      # Needed with GCC 12 but problematic with some old GCCs
--      "-Wno-error=address"
--      "-Wno-error=use-after-free"
--      "-std=gnu17"
--      # Fix build w/ glibc-2.44
--      "-Wno-error=discarded-qualifiers"
--    ]
--    ++ [
--      "-Wno-error=deprecated-declarations"
--      # Avoid GL_GLEXT_VERSION double definition
--      " -DNO_SDL_GLEXT"
--    ]
--  );
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    # gcc-12 and above generate many benign warnings
-+    "-Wno-error"
-+    "-std=gnu17"
-+    # Avoid GL_GLEXT_VERSION double definition
-+    "-DNO_SDL_GLEXT"
-+  ];
- 
-   # To avoid problems finding SDL_types.h.
-   configureFlags = [ "CFLAGS=-I${lib.getDev SDL}/include/SDL" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/568387
+base-commit: 1d956745c545ab31f8547c2fa9a5d686cfd00aa9
