@@ -1,19 +1,19 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 5.16 -> 5.17, modernize
-Date: Tue, 29 Sep 2026 17:39:56 +0000
-Message-ID: <568016.r5356250683@nixpkgs.nixlore.dev>
-In-Reply-To: <568016@nixpkgs.nixlore.dev>
-References: <568016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luajit_openresty: add riscv64 support
+Date: Tue, 29 Sep 2026 17:44:55 +0000
+Message-ID: <567986.r5356299698@nixpkgs.nixlore.dev>
+In-Reply-To: <567986@nixpkgs.nixlore.dev>
+References: <567986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568016#pullrequestreview-5356250683
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567986#pullrequestreview-5356299698
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested working
+My bad, looks like I was on an outdated `master` and forgot to fetch from upstream.
 
-Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
