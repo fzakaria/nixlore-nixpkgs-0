@@ -1,46 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-websearch: 2.1.9 -> 2.2.0
-Date: Tue, 29 Sep 2026 00:35:12 +0000
-Message-ID: <567971.c5881362092@nixpkgs.nixlore.dev>
-In-Reply-To: <567971@nixpkgs.nixlore.dev>
-References: <567971@nixpkgs.nixlore.dev>
+Subject: Re: ld64: static initializers run out of order in binaries with more than 128 initializers
+Date: Tue, 29 Sep 2026 00:43:36 +0000
+Message-ID: <567844.c5881444966@nixpkgs.nixlore.dev>
+In-Reply-To: <567844@nixpkgs.nixlore.dev>
+References: <567844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567971#issuecomment-5881362092
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567844#issuecomment-5881444966
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+If the problem can be worked around using LLD, I’d recommend switching the package to link with LLD. The plan is eventually to switch to LLD on Darwin anyway. I was hoping to do this for 26.11, but Swift has consumed most of my time. Maybe for 27.05.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+> I built and tested two candidate fixes against cctools-port 956.6, the same source nixpkgs uses.
 
-Command: `nixpkgs-review pr 567971`
-Commit: [`77e1ef76aa9a985c8f9395197c20da4acaf0ed45`](https://github.com/NixOS/nixpkgs/commit/77e1ef76aa9a985c8f9395197c20da4acaf0ed45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77e1ef76aa9a985c8f9395197c20da4acaf0ed45..pull/567971/head))
-Merge: [`230776872dba4541763ed1d948b476eb3f3d5db3`](https://github.com/NixOS/nixpkgs/commit/230776872dba4541763ed1d948b476eb3f3d5db3)
-
-Triggered by @ReStranger (69393944)
-Logs: https://github.com/ReStranger/nixpkgs-review-gha/actions/runs/36503472012/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- open-websearch
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- open-websearch
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- open-websearch
+Nixpkgs uses Apple’s upstream sources with select patches.
