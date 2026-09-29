@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unsloth Zoo Code Injection via model_type in config.json
-Date: Tue, 29 Sep 2026 06:17:40 +0000
-Message-ID: <568150@nixpkgs.nixlore.dev>
+Subject: dbgate Create Connection Endpoint zipJsonLinesData.js zipJsonLinesData path traversal
+Date: Tue, 29 Sep 2026 06:17:42 +0000
+Message-ID: <568151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568151
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2819)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2820)
 
-## [CVE-2026-93348](https://nvd.nist.gov/vuln/detail/CVE-2026-93348)
+## [CVE-2026-101068](https://nvd.nist.gov/vuln/detail/CVE-2026-101068)
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,27 +48,22 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Unsloth Zoo Code Injection via model_type in config.json**
-Unsloth Zoo versions 2025.9.9 before 2026.8.14, as implemented in Unsloth 2025.9.9 through 2026.8.19, contains a code injection vulnerability in the model-loading compile path where the get_transformers_model_type() function in hf_utils.py collects model_type values from nested model configurations without enforcing a character allowlist, allowing newlines and arbitrary Python source to survive normalization. Attackers can embed a newline in a nested model_type value within a malicious model's config.json to terminate the generated import statement and execute arbitrary Python code via exec() in unsloth_compile_transformers(), achieving remote code execution as the loading user when the model is loaded for training or inference.
+**dbgate Create Connection Endpoint zipJsonLinesData.js zipJsonLinesData path traversal**
+A security flaw has been discovered in dbgate up to 7.3.1. This impacts the function zipJsonLinesData of the file packages/api/src/utility/zipJsonLinesData.js of the component Create Connection Endpoint. Performing a manipulation of the argument filePath results in path traversal. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks. PR #1530 / commit 5f99b4d82 (7.2.5) hardened other export endpoints with checkSecureExportFilePath but omitted this endpoint. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ### References
 
-- [Pull Request (1)](https://github.com/unslothai/unsloth-zoo/pull/1083) (`issue-tracking`, `patch`)
-- [Pull Request (2)](https://github.com/unslothai/unsloth-zoo/pull/1108) (`issue-tracking`, `patch`)
-- [Unsloth Zoo Dependency Bump](https://github.com/unslothai/unsloth/commit/92ee0207a38ebc8af1a0e678aa92d7e7d901ea0d) (`patch`)
-- https://www.vulncheck.com/advisories/unsloth-zoo-code-injection-via-model-type-in-config-json (`third-party-advisory`)
+- [VDB-410926 | dbgate Create Connection Endpoint zipJsonLinesData.js zipJsonLinesData path traversal](https://vuldb.com/vuln/410926) (`technical-description`, `vdb-entry`)
+- [VDB-410926 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/410926/cti) (`signature`, `permissions-required`)
+- [CVE-2026-101068 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-101068) (`third-party-advisory`)
+- [Submit #929031 | dbgate <= 7.2.5 Path Traversal](https://vuldb.com/submit/929031) (`third-party-advisory`)
+- https://github.com/0xGenesi/CVE/blob/main/dbgate_config_zip_arbitrary_write.md (`exploit`)
 
 ### Affected packages
 
-- `python313Packages.unsloth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.unsloth+in%3Atitle+-%3E+in%3Atitle))
-- `python314Packages.unsloth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.unsloth+in%3Atitle+-%3E+in%3Atitle))
-- `python313Packages.unsloth-zoo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.unsloth-zoo+in%3Atitle+-%3E+in%3Atitle))
-- `python314Packages.unsloth-zoo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.unsloth-zoo+in%3Atitle+-%3E+in%3Atitle))
-- `pkgsRocm.python3Packages.unsloth` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.unsloth+in%3Atitle+-%3E+in%3Atitle))
-- `pkgsRocm.python3Packages.unsloth-zoo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.unsloth-zoo+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @hoh
+- `dbgate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dbgate+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @luftmensch-luftmensch
 
 # Next steps
 
@@ -75,4 +71,4 @@ Affected package maintainers: cc @hoh
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568150
+GitHub: https://github.com/NixOS/nixpkgs/issues/568151
