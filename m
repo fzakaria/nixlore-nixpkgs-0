@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] go_1_25: 1.25.13 -> 1.25.14
-Date: Tue, 29 Sep 2026 15:14:19 +0000
-Message-ID: <557440.merged.1790694859@nixpkgs.nixlore.dev>
-In-Reply-To: <557440@nixpkgs.nixlore.dev>
-References: <557440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: drop gfl in favor of `lppl13c`
+Date: Tue, 29 Sep 2026 15:20:52 +0000
+Message-ID: <557118.c5893206460@nixpkgs.nixlore.dev>
+In-Reply-To: <557118@nixpkgs.nixlore.dev>
+References: <557118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557440
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557118#issuecomment-5893206460
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6b986c886acce3d2f5edf0dd14da3caab805d30a.
+Stumbled upon this because you merge-conflicted my #560067. Are we generally not concerned about out-of-tree users of licenses or is this one just rare enough you didn't think it mattered?
