@@ -1,45 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release 26.05] peertube: 8.2.4 -> 8.3.1;
-Date: Tue, 29 Sep 2026 11:05:58 +0000
-Message-ID: <568218.c5888976624@nixpkgs.nixlore.dev>
-In-Reply-To: <568218@nixpkgs.nixlore.dev>
-References: <568218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-book: 2.1.6 -> 2.1.7
+Date: Tue, 29 Sep 2026 11:10:35 +0000
+Message-ID: <568188.c5889042910@nixpkgs.nixlore.dev>
+In-Reply-To: <568188@nixpkgs.nixlore.dev>
+References: <568188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568218#issuecomment-5888976624
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568188#issuecomment-5889042910
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#568218](https://github.com/NixOS/nixpkgs/pull/568218)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 568218`
-Commit: [`a6dca910fead9a9bda32f8b063586ee1f447a6dd`](https://github.com/NixOS/nixpkgs/commit/a6dca910fead9a9bda32f8b063586ee1f447a6dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6dca910fead9a9bda32f8b063586ee1f447a6dd..pull/568218/head))
-Merge: [`ad7d83781f5b893db0585f0217ede251892e53df`](https://github.com/NixOS/nixpkgs/commit/ad7d83781f5b893db0585f0217ede251892e53df)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/36558173384
+Command: `nixpkgs-review pr 568188`
+Commit: `8ee2f905f3c563a99a693bbf896f14935aea4895`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  ✅ 2 packages built:
 
-- peertube
-- peertube.cli
-- peertube.runner
+- python314Packages.jupyter-book
+- python313Packages.jupyter-book
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  ✅ 2 packages built:
 
-- peertube
-- peertube.cli
-- peertube.runner
+- python313Packages.jupyter-book
+- python314Packages.jupyter-book
 
 ---
 ### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+  ✅ 2 packages built:
+
+- python313Packages.jupyter-book
+- python314Packages.jupyter-book
