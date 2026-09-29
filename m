@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "levihuayuzhang" <levihuayuzhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cv2-enumerate-cameras: 1.3.3 -> 1.4.0
-Date: Tue, 29 Sep 2026 11:12:05 +0000
-Message-ID: <568221.patch.c7b54df3b26b@nixpkgs.nixlore.dev>
-In-Reply-To: <568221@nixpkgs.nixlore.dev>
-References: <568221@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_firefox-devedition_156.0b4_=E2=86=92_158.0beta?=
+Date: Tue, 29 Sep 2026 11:18:38 +0000
+Message-ID: <568222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568221/commits/c7b54df3b26bf8975a941ad145aba6abb8741297
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568222
+X-GitHub-Login: levihuayuzhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cv2-enumerate-cameras/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix b/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-index e64310f29f0d..929a0fb2ce88 100644
---- a/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-+++ b/pkgs/development/python-modules/cv2-enumerate-cameras/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "cv2_enumerate_cameras";
--  version = "1.3.3";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "lukehugh";
-     repo = "cv2_enumerate_cameras";
-     tag = "v${version}";
--    hash = "sha256-4QB/yWpurH/ai49PBRECdCfRRQ0tAvzGnpXj+DeP1pE=";
-+    hash = "sha256-49/Zhfam/wrEwkEJ63PEcjA0eERL5OwsDTVgyvzCx5Q=";
-   };
- 
-   pyproject = true;
+- Unstable (26.11)
+
+### Package name
+
+firefox-devedition
+
+### Upstream version
+
+158.0beta
+
+### Nixpkgs version
+
+156.0b4
+
+### Changelog
+
+https://www.firefox.com/en-US/firefox/158.0beta/releasenotes/
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@jopejoe1 @rhendric
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568222
