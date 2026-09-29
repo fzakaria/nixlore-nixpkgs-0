@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb-apache: 2.30.1 -> 2.30.2
-Date: Tue, 29 Sep 2026 20:30:12 +0000
-Message-ID: <568325.r5358052493@nixpkgs.nixlore.dev>
-In-Reply-To: <568325@nixpkgs.nixlore.dev>
-References: <568325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cht-sh: 0-unstable-2025-12-23 -> 0-unstable-2026-09-22
+Date: Tue, 29 Sep 2026 20:31:03 +0000
+Message-ID: <568266.merged.1790713863@nixpkgs.nixlore.dev>
+In-Reply-To: <568266@nixpkgs.nixlore.dev>
+References: <568266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568325#pullrequestreview-5358052493
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568266
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as e03274a359dc3ad8e579701b61d727d4ffb4f92e.
