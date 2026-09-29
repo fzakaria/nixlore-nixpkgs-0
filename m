@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: fix missing `cudaPackages.cuda_crt` dependency
-Date: Tue, 29 Sep 2026 11:36:47 +0000
-Message-ID: <566305.c5889454773@nixpkgs.nixlore.dev>
-In-Reply-To: <566305@nixpkgs.nixlore.dev>
-References: <566305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.32.10 -> 1.32.13
+Date: Tue, 29 Sep 2026 11:50:18 +0000
+Message-ID: <566140.c5889675442@nixpkgs.nixlore.dev>
+In-Reply-To: <566140@nixpkgs.nixlore.dev>
+References: <566140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566305#issuecomment-5889454773
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566140#issuecomment-5889675442
+X-GitHub-Login: MoltenMonster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566305 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `dcb69bb2cf84b00ab67de3bfd7868d0ee420826d`
-
----
-### `x86_64-linux`
+1.32.14 has came out since, I opened an update request: https://github.com/NixOS/nixpkgs/issues/568232
