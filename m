@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] linuxPackages.evdi: 1.14.15 -> 1.15.1
-Date: Tue, 29 Sep 2026 12:11:48 +0000
-Message-ID: <565617.merged.1790683908@nixpkgs.nixlore.dev>
-In-Reply-To: <565617@nixpkgs.nixlore.dev>
-References: <565617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libx11: add patch for CVE-2026-88806
+Date: Tue, 29 Sep 2026 12:21:16 +0000
+Message-ID: <565975.r5352484201@nixpkgs.nixlore.dev>
+In-Reply-To: <565975@nixpkgs.nixlore.dev>
+References: <565975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565617
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565975#pullrequestreview-5352484201
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7090899f6b98785a63a98c1ff61aa2c3e16fc3d2.
+Changes requested.
+
+My problem is that noone seems to have reviewed this upstream,
+
+i.e. I fail to see evidence that someone with good knowledge of libx11 code has approved this patch.
