@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.ntlk: fix build in Darwin sandbox
-Date: Mon, 28 Sep 2026 20:18:35 +0000
-Message-ID: <555884.merged.1790626715@nixpkgs.nixlore.dev>
-In-Reply-To: <555884@nixpkgs.nixlore.dev>
-References: <555884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openterface-qt: 0.5.28 -> 0.5.31, change udev rules
+Date: Tue, 29 Sep 2026 07:01:56 +0000
+Message-ID: <555857.c5885338841@nixpkgs.nixlore.dev>
+In-Reply-To: <555857@nixpkgs.nixlore.dev>
+References: <555857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555884
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555857#issuecomment-5885338841
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ed109108a3fa856151fdec735a00b9a3d0779807.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3356
