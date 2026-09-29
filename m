@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.182 -> 3.1.183
+Subject: Re: [PATCH 0/1] fluere: init at 0.8.1
 Date: Tue, 29 Sep 2026 07:45:14 +0000
-Message-ID: <568155.merged.1790667914@nixpkgs.nixlore.dev>
-In-Reply-To: <568155@nixpkgs.nixlore.dev>
-References: <568155@nixpkgs.nixlore.dev>
+Message-ID: <568156.merged.1790667914@nixpkgs.nixlore.dev>
+In-Reply-To: <568156@nixpkgs.nixlore.dev>
+References: <568156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568156
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86352949090c00dab3a6243bf7dd373ef5942d80.
+Merged into master as 5be0ccc4bcb8cdaefc8bf6f1dc6c4b33868236c3.
