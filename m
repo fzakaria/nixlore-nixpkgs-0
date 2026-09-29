@@ -1,56 +1,69 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lkrg-logger: init at 1.0.1
-Date: Tue, 29 Sep 2026 20:40:46 +0000
-Message-ID: <568377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lkrg-logger: init at 1.0.1
+Date: Tue, 29 Sep 2026 20:40:47 +0000
+Message-ID: <568377.patch.844f780ac8e6@nixpkgs.nixlore.dev>
+In-Reply-To: <568377@nixpkgs.nixlore.dev>
+References: <568377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568377/commits/844f780ac8e6ec5cf7dcc42e2f149b8cb136b4e3
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the userspace side of the remote logging of the [Linux Kernel Runtime Guard](https://lkrg.org), described in [LOGGING](https://github.com/lkrg-org/lkrg/blob/main/LOGGING):
-
-- `lkrg-logger`, the daemon receiving the kernel messages sent by LKRG
-- `lkrg-keygen`, which generates its key pair
-- `lkrg-logctl`, which reads the logs it writes
-
-It is built from the source of `linuxPackages.lkrg`, so sender and receiver stay at the same version. A NixOS module will follow separately.
-
-The package needs lkrg-org/lkrg@5689a8e949d9460a167419087c2ba629cae49b29 to build with the current GCC, which can be dropped with the next release.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-This change was written with the assistance of Claude Code; I reviewed and tested it myself.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (claude-fable-5-1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568377
-base-commit: f11be3deb379e135ad009ced489b82a2527c2fec
+ pkgs/by-name/lk/lkrg-logger/package.nix | 43 +++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/lk/lkrg-logger/package.nix
+
+diff --git a/pkgs/by-name/lk/lkrg-logger/package.nix b/pkgs/by-name/lk/lkrg-logger/package.nix
+new file mode 100644
+index 000000000000..7a848b55e2cd
+--- /dev/null
++++ b/pkgs/by-name/lk/lkrg-logger/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchpatch2,
++  linuxPackages,
++}:
++
++stdenv.mkDerivation {
++  pname = "lkrg-logger";
++  inherit (linuxPackages.lkrg) version src;
++
++  sourceRoot = "source/logger";
++
++  patches = [
++    # Fix build with GCC 15
++    (fetchpatch2 {
++      name = "fix-build-with-gcc-15.patch";
++      url = "https://github.com/lkrg-org/lkrg/commit/5689a8e949d9460a167419087c2ba629cae49b29.patch?full_index=1";
++      relative = "logger";
++      hash = "sha256-cthJEDmV9bIYIGEXrJR5J4gUxJRwJSYAVDwmVQFqtfE=";
++    })
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "PREFIX=${placeholder "out"}"
++    "SBINDIR=${placeholder "out"}/bin"
++  ];
++
++  meta = {
++    description = "Receiver and tools for the remote logging of the Linux Kernel Runtime Guard";
++    homepage = "https://lkrg.org/";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ FlorianFranzen ];
++    platforms = lib.platforms.linux;
++    mainProgram = "lkrg-logger";
++  };
++}
