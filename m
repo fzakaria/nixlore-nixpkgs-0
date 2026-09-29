@@ -1,58 +1,60 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 154.0.8037.57 -> 154.0.8037.92
-Date: Tue, 29 Sep 2026 21:08:45 +0000
-Message-ID: <568387.patch.db4bc3a63686@nixpkgs.nixlore.dev>
-In-Reply-To: <568387@nixpkgs.nixlore.dev>
-References: <568387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.lkrg: fix build with linux 7.2
+Date: Tue, 29 Sep 2026 21:09:20 +0000
+Message-ID: <568376.c5898944149@nixpkgs.nixlore.dev>
+In-Reply-To: <568376@nixpkgs.nixlore.dev>
+References: <568376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568387/commits/db4bc3a63686e879c23c27c955d724f8181d50d3
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568376#issuecomment-5898944149
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01807488085.html
----
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index d2f3785d8caa..92a6810e5fdd 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -180,7 +180,7 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.8037.57";
-+    version = "154.0.8037.92";
- 
-     src =
-       let
-@@ -195,8 +195,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-ZsBkX2oZhxurKES4U3wRoNsufTvqjvhaHHy1KlTmWj4=";
--            arm64 = "sha256-dBi2+a2THLdOsNydZrXsf06fhoctNAOUVFtRUICCduc=";
-+            amd64 = "sha256-aeP2rApIEfRonKI/H9XMWywBVQiBkos+GWqXExFlxKI=";
-+            arm64 = "sha256-mGYQvLwfWO7t6UkhCGrbs8HfLm08tNo5WxoY5xt963c=";
-           }
-           .${debArch};
-       };
-@@ -306,11 +306,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.8037.58";
-+    version = "154.0.8037.93";
- 
-     src = fetchurl {
--      url = "https://dl.google.com/release2/chrome/esexjcwror2yyct27xsikjz3bq_154.0.8037.58/GoogleChrome-154.0.8037.58.dmg";
--      hash = "sha256-LfRnubv1+pPio7WbeZBqjr2eNnfRthhX9snZnmLqy0M=";
-+      url = "https://dl.google.com/release2/chrome/adufpe5jsoouz6tduwoz7auvmjhq_154.0.8037.93/GoogleChrome-154.0.8037.93.dmg";
-+      hash = "sha256-qTZ7anig56Qt8DLyQRJ029rKsbQVol/oaLvDMa7Jm7w=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 568376`
+Commit: [`7b0613b3eb0798c866db5c37ebc84b193ac5353e`](https://github.com/NixOS/nixpkgs/commit/7b0613b3eb0798c866db5c37ebc84b193ac5353e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b0613b3eb0798c866db5c37ebc84b193ac5353e..pull/568376/head))
+Merge: [`58db7d1ef09343ca6caa5c4381f857f5482e84a3`](https://github.com/NixOS/nixpkgs/commit/58db7d1ef09343ca6caa5c4381f857f5482e84a3)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36630491493/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- linuxKernel.packages.linux_6_1.lkrg
+- linuxKernel.packages.linux_5_10.lkrg
+- linuxKernel.packages.linux_5_15.lkrg
+- linuxKernel.packages.linux_6_6.lkrg
+- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_2.lkrg)
+- linuxKernel.packages.linux_6_12.lkrg
+- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
+- linuxPackages_xanmod.lkrg (linuxKernel.packages.linux_xanmod.lkrg)
+- linuxPackages_xanmod_latest.lkrg (linuxKernel.packages.linux_xanmod_latest.lkrg, linuxPackages_xanmod_stable.lkrg)
+- linuxPackages_zen.lkrg (linuxKernel.packages.linux_zen.lkrg)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_15.lkrg
+- linuxKernel.packages.linux_6_1.lkrg
+- linuxKernel.packages.linux_5_10.lkrg
+- linuxKernel.packages.linux_6_6.lkrg
+- linuxPackages_latest.lkrg (linuxKernel.packages.linux_7_2.lkrg)
+- linuxKernel.packages.linux_6_12.lkrg
+- linuxPackages.lkrg (linuxKernel.packages.linux_6_18.lkrg)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
