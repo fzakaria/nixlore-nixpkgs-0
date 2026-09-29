@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-node-client: 5.4.0 -> 5.5.0
-Date: Mon, 28 Sep 2026 23:32:50 +0000
-Message-ID: <564056.c5880680449@nixpkgs.nixlore.dev>
-In-Reply-To: <564056@nixpkgs.nixlore.dev>
-References: <564056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_3: remove as end of life
+Date: Tue, 29 Sep 2026 17:37:31 +0000
+Message-ID: <564269.c5895416932@nixpkgs.nixlore.dev>
+In-Reply-To: <564269@nixpkgs.nixlore.dev>
+References: <564269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564056#issuecomment-5880680449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564269#issuecomment-5895416932
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks `neovim-node-client` on loongarch64-linux; see #568053 for a fix.
+For 26.05, especially with the fresh publication of CVEs today, should we mark vulnerable, or backport the same logical change?
+
+Marking vulnerable would be better suited for the “stability” guarantees of the Stable branch, as in an attribute path can be expected to continue existing. It would, at the cost of opting into the vulnerability. External consumers would less inconvenienced that way.
+
+A middle-ground may be to mark vulnerable, but apply the equivalent changes for the consumers.
+
+Any thoughts?
