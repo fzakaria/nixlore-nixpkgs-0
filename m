@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-rescript: 6.0.0-unstable-2026-07-13 -> 6.0.0-unstable-2026-09-25
-Date: Tue, 29 Sep 2026 19:53:23 +0000
-Message-ID: <568017.r5357621253@nixpkgs.nixlore.dev>
-In-Reply-To: <568017@nixpkgs.nixlore.dev>
-References: <568017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taze: 21.1.0 -> 21.2.0
+Date: Tue, 29 Sep 2026 19:54:43 +0000
+Message-ID: <568019.r5357636539@nixpkgs.nixlore.dev>
+In-Reply-To: <568019@nixpkgs.nixlore.dev>
+References: <568019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568017#pullrequestreview-5357621253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568019#pullrequestreview-5357636539
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
