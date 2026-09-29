@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
-Date: Tue, 29 Sep 2026 06:58:36 +0000
-Message-ID: <568158.c5885297091@nixpkgs.nixlore.dev>
-In-Reply-To: <568158@nixpkgs.nixlore.dev>
-References: <568158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.182 -> 3.1.183
+Date: Tue, 29 Sep 2026 06:58:39 +0000
+Message-ID: <568155.c5885297718@nixpkgs.nixlore.dev>
+In-Reply-To: <568155@nixpkgs.nixlore.dev>
+References: <568155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568158#issuecomment-5885297091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568155#issuecomment-5885297718
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 568158`
-Commit: `b2ed47c8f3ea3f640d7087a6e78aa74dd8ef7c51`
+Command: `nixpkgs-review pr 568155`
+Commit: `e8a3ab709fd135cd45c9e1cd36b3b5997f2c11c8`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 2 packages built:
 
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-eks
-- python313Packages.mypy-boto3-fsx
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-guardduty
-- python313Packages.mypy-boto3-ssm
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-eks
-- python314Packages.mypy-boto3-fsx
-- python314Packages.mypy-boto3-glue
-- python314Packages.mypy-boto3-guardduty
-- python314Packages.mypy-boto3-ssm
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
