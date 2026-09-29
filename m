@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fstrim: disable by default in containers
-Date: Tue, 29 Sep 2026 06:19:09 +0000
-Message-ID: <556531.closed.1790662749@nixpkgs.nixlore.dev>
+Date: Tue, 29 Sep 2026 06:19:10 +0000
+Message-ID: <556531.reopened.1790662750@nixpkgs.nixlore.dev>
 In-Reply-To: <556531@nixpkgs.nixlore.dev>
 References: <556531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
