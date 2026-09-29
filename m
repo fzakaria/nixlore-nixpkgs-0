@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.geventhttpclient: 2.3.7 -> 2.5.1
-Date: Tue, 29 Sep 2026 14:43:46 +0000
-Message-ID: <568293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.geventhttpclient: 2.3.7 -> 2.5.1
+Date: Tue, 29 Sep 2026 14:43:47 +0000
+Message-ID: <568293.patch.e987188da869@nixpkgs.nixlore.dev>
+In-Reply-To: <568293@nixpkgs.nixlore.dev>
+References: <568293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568293/commits/e987188da8695ab08470bb33197dfbd41214868b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/geventhttpclient/geventhttpclient/compare/2.3.7...2.5.0
 
+Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.3.8
+Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.3.9
+Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.4.0
 Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.5.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568293
-base-commit: 8f82e7486c44d25420a6bedb0faeabf3d5ad6a54
+ pkgs/development/python-modules/geventhttpclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
+index 0311dd10d9bb..8f42f83ef6f4 100644
+--- a/pkgs/development/python-modules/geventhttpclient/default.nix
++++ b/pkgs/development/python-modules/geventhttpclient/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "geventhttpclient";
+-  version = "2.3.7";
++  version = "2.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     tag = version;
+     # TODO: unvendor llhttp
+     fetchSubmodules = true;
+-    hash = "sha256-vca2uCQ1S21xQmAXdpLhI0DFZYUSyKhSkvETa2VqbkA=";
++    hash = "sha256-qLWvw7C9TNdaUSLIiDEapBFi7MkJGsCrWsjoJZuX8Pk=";
+   };
+ 
+   build-system = [ setuptools ];
