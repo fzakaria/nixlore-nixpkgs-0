@@ -1,27 +1,26 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] macaulay2: various cleanups
-Date: Tue, 29 Sep 2026 21:57:00 +0000
-Message-ID: <568020.rc4138754446@nixpkgs.nixlore.dev>
-In-Reply-To: <568020.rc4138547310@nixpkgs.nixlore.dev>
-References: <568020@nixpkgs.nixlore.dev> <568020.rc4138547310@nixpkgs.nixlore.dev>
+Date: Tue, 29 Sep 2026 21:58:38 +0000
+Message-ID: <568020.r5359043566@nixpkgs.nixlore.dev>
+In-Reply-To: <568020@nixpkgs.nixlore.dev>
+References: <568020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4138754446
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#pullrequestreview-5359043566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  version = "1.26.06-unstable-2026-06-09";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Macaulay2";
-> +    repo = "M2-emacs";
-> +    rev = "ae882ab04da19f62c62462ef9604251a0b30a9f5";
-> +    hash = "sha256-8qnPzLR616Oypb6YGUm1cVj8jd1QDdeajHkVaTaEnX4=";
-> +  };
+Thanks for contributing to the documentation
 
-No, I'd prefer it as a regular version (because it *is*).  As I said before, this will be fixed at some point in the (near?) future.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
