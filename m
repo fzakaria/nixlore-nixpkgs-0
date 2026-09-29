@@ -1,84 +1,74 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wifi-qr: Fails to do anything
-Date: Tue, 29 Sep 2026 06:02:36 +0000
-Message-ID: <568121@nixpkgs.nixlore.dev>
+Subject: perlPackages.DBI: security issues < 1.654
+Date: Tue, 29 Sep 2026 06:02:51 +0000
+Message-ID: <568122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568121
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568122
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2794)
 
-Please select a version.
+## [CVE-2026-88816](https://nvd.nist.gov/vuln/detail/CVE-2026-88816)
 
-### Describe the bug
+**DBI versions before 1.654 for Perl incorrectly treat numeric values as strings in FetchHashKeyName**
+DBI versions before 1.654 for Perl incorrectly treat numeric values as strings in FetchHashKeyName.
 
-The `wifi-qr` tool dies with:
+fetchrow_hashref uses the string pointer of the FetchHashKeyName attribute as the key name without stringifying it first. When FetchHashKeyName has been set to an integer (IV) or floating-point (NV) value, that pointer is invalid, so reading the key name triggers a segmentation fault.
 
-```
-ERROR: zbar processor in zbar_processor_init():
-    system error: spawning input thread
-```
+This can be triggered with the following code:
 
-for me and I am not sure whether this is a packaging issue or a downstream issue.
-I am currently on a very slow wifi (😆, that's why I am trying to get the password to another one...), so it makes no sense for me to check whether the package just needs an upgrade and build it myself, so I am here to report it.
+   my $dbh = DBI->connect( "dbi:ExampleP:", "", "",
+       { RaiseError => 0, PrintError => 0 } );
+   $dbh->{FetchHashKeyName} = 42;
 
-### Steps to reproduce
+   my $sth = $dbh->prepare("select mode, size, name from .");
+   $sth->execute;
+   $sth->fetchrow_hashref;
 
-```
-wifi-qr -s
-```
+### References
 
-### Expected behaviour
+- https://github.com/perl5-dbi/dbi/security/advisories/GHSA-f4qx-mr9m-q2hq (`vendor-advisory`)
+- https://github.com/perl5-dbi/dbi/commit/70962570212dc60a5428098cf2a0462ad5945851.patch (`patch`)
+- https://metacpan.org/release/HMBRAND/DBI-1.654/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/09/28/13
 
-It does its job and does not crash.
+### Affected packages
 
-### Screenshots
+- `perlPackages.DBI` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.DBI+in%3Atitle+-%3E+in%3Atitle))
+- `perl5Packages.DBI` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.DBI+in%3Atitle+-%3E+in%3Atitle))
 
-_No response_
+## [CVE-2026-88815](https://nvd.nist.gov/vuln/detail/CVE-2026-88815)
 
-### Relevant log output
+**DBI versions before 1.654 for Perl incorrectly treat numeric values as strings in sql_type_cast_svpv**
+DBI versions before 1.654 for Perl incorrectly treat numeric values as strings in sql_type_cast_svpv.
 
-```console
-ERROR: zbar processor in zbar_processor_init():
-    system error: spawning input thread
-```
+When casting to SQL_NUMERIC, sql_type_cast_svpv passes the string pointer and length of the SV to grok_number without stringifying it first. An integer (IV) or floating-point (NV) value has no valid string pointer, so grok_number reads from an invalid address, triggering a segmentation fault.
 
-### Additional context
+This is reachable in Perl using the sql_type_cast function:
 
-_No response_
+  my $num = 42;
+  DBI::sql_type_cast( $num, DBI::SQL_NUMERIC, 0 );
 
-### System metadata
+### References
 
-My wifi is too slow to execute the command needed here.
+- https://github.com/perl5-dbi/dbi/security/advisories/GHSA-c8vq-w3wr-6979 (`vendor-advisory`)
+- https://github.com/perl5-dbi/dbi/commit/e5ad87e5602da995d28b4d65df222368b58d6702.patch (`patch`)
+- https://metacpan.org/release/HMBRAND/DBI-1.654/changes (`release-notes`)
+- http://www.openwall.com/lists/oss-security/2026/09/28/12
 
-I am on stable nixos with multi-user installation. Not sure whether that matters at all for the package.
+### Affected packages
 
-### Notify maintainers
+- `perlPackages.DBI` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.DBI+in%3Atitle+-%3E+in%3Atitle))
+- `perl5Packages.DBI` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.DBI+in%3Atitle+-%3E+in%3Atitle))
 
-@ambroisie 
+# Next steps
 
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568121
+GitHub: https://github.com/NixOS/nixpkgs/issues/568122
