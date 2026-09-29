@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: 26.2.0 -> 26.2.1
-Date: Tue, 29 Sep 2026 09:34:36 +0000
-Message-ID: <568191.patch.423d232d6132@nixpkgs.nixlore.dev>
-In-Reply-To: <568191@nixpkgs.nixlore.dev>
-References: <568191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] ttf_bitstream_vera: rename to ttf-bitstream-vera, set more `meta` attributes, modernize
+Date: Tue, 29 Sep 2026 09:36:21 +0000
+Message-ID: <568192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568191/commits/423d232d61320dba9db8a272ca7d1fde854e6edc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568192
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+No build output differences for `ttf_bitstream_vera` / `ttf-bitstream-vera` on `x86_64-linux`.
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index cb6091c0a997..83c161878825 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -19,7 +19,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "dbeaver-bin";
--  version = "26.2.0";
-+  version = "26.2.1";
- 
-   src =
-     let
-@@ -31,9 +31,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         aarch64-darwin = "macos-aarch64.dmg";
-       };
-       hash = selectSystem {
--        x86_64-linux = "sha256-9QTnCnR2OqAuC2PWhCuFymRSb2gr5Fez8w4zDMEHSO0=";
--        aarch64-linux = "sha256-atqAOjnAcvyPHHdwZpKY6So1AXRKbh/5GXlKDe35WWM=";
--        aarch64-darwin = "sha256-YqA6qIQp1O7zV2VQOXquddJXagEt7aDIPUtE9fvNSj8=";
-+        x86_64-linux = "sha256-Fte9AehPjNj0bWl2rBJ/olZ47AEJU8m03OQZM68gZ+g=";
-+        aarch64-linux = "sha256-dvrR2QZNDtra33rIEbM7Z17KeXoQjcRqjjgtoiOZzI4=";
-+        aarch64-darwin = "sha256-K/9ehDV8pe4mY/SEI9o52zg9EZbAhvl6oiYYj0qiwKA=";
-       };
-     in
-     fetchurl {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `ttf-bitstream-vera`, `setbfree`
+  - [x] aarch64-linux — `ttf-bitstream-vera`
+  - [x] aarch64-darwin — `ttf-bitstream-vera`, `xquartz`
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568192
+base-commit: 4675ab74284288c236f506856205af578e563450
