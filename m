@@ -1,44 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-book: 2.1.6 -> 2.1.7
-Date: Tue, 29 Sep 2026 11:26:22 +0000
-Message-ID: <568188.c5889301009@nixpkgs.nixlore.dev>
-In-Reply-To: <568188@nixpkgs.nixlore.dev>
-References: <568188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mergiraf: build with -fno-strict-aliasing
+Date: Tue, 29 Sep 2026 11:27:10 +0000
+Message-ID: <568226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568188#issuecomment-5889301009
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568226
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The gcc 16 bump in staging-next (#566094) broke the build (https://hydra.nixos.org/build/346873260). mergiraf's tests abort with glibc's `corrupted size vs. prev_size`. This is already reported upstream (https://codeberg.org/mergiraf/mergiraf/issues/761). Building with `-fno-strict-aliasing` fixes it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 568188`
-Commit: `fde1df4615175b4b066e5a7100a9e726c48c3119`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.jupyter-book
-- python313Packages.jupyter-book
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.jupyter-book
-- python314Packages.jupyter-book
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.jupyter-book
-- python313Packages.jupyter-book
+GitHub: https://github.com/NixOS/nixpkgs/pull/568226
+base-commit: a846805dadad8875979b5537d92674de01c73d67
