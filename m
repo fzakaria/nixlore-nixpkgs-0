@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth-devel: 1.19.24 -> 1.19.28
-Date: Tue, 29 Sep 2026 17:21:35 +0000
-Message-ID: <568190.c5895172274@nixpkgs.nixlore.dev>
-In-Reply-To: <568190@nixpkgs.nixlore.dev>
-References: <568190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Tue, 29 Sep 2026 17:23:51 +0000
+Message-ID: <568263.rc4136368511@nixpkgs.nixlore.dev>
+In-Reply-To: <568263.rc4134622040@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev> <568263.rc4134622040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568190#issuecomment-5895172274
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#discussion_r4136368511
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+> diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Thanks again! Seams reasonable. I just pushed [96d5b86](https://github.com/NixOS/nixpkgs/pull/568263/commits/96d5b867b4a7d878f23ec35d4869a871fc4d1159).
