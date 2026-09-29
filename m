@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] groff: 1.24.1 -> 1.24.2
-Date: Tue, 29 Sep 2026 12:35:52 +0000
-Message-ID: <568239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: 1.24.1 -> 1.24.2
+Date: Tue, 29 Sep 2026 12:35:53 +0000
+Message-ID: <568239.patch.3d8fc7e7e759@nixpkgs.nixlore.dev>
+In-Reply-To: <568239@nixpkgs.nixlore.dev>
+References: <568239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568239/commits/3d8fc7e7e759e7fb52a632591ac985a7ed694fe2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #568196.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c88b1a65180fec77da4bbcd3067a3cbf9a53aca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568239
-base-commit: 7d990c52b0e50ad96757b6dd4804a4f393b18f9e
+ pkgs/by-name/gr/groff/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
+index 083b1493dcf6..5f9658967baf 100644
+--- a/pkgs/by-name/gr/groff/package.nix
++++ b/pkgs/by-name/gr/groff/package.nix
+@@ -41,11 +41,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "groff";
+-  version = "1.24.1";
++  version = "1.24.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/groff/groff-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-dOKBl5W2r/QxrqyYPWOpyJaO6roqLrp9+LpMe0Hnz9g=";
++    hash = "sha256-+cHv1b6743/G4QY9t0c86N8ePgvk/w9DzgT85X6cXdk=";
+   };
+ 
+   patches = [
