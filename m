@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ejabberd:_26.07_=E2=86=92_26.09?=
-Date: Tue, 29 Sep 2026 13:54:24 +0000
-Message-ID: <568271.c5891730101@nixpkgs.nixlore.dev>
-In-Reply-To: <568271@nixpkgs.nixlore.dev>
-References: <568271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Tue, 29 Sep 2026 13:55:35 +0000
+Message-ID: <568263.c5891750685@nixpkgs.nixlore.dev>
+In-Reply-To: <568263@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568271#issuecomment-5891730101
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#issuecomment-5891750685
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test movim.ejabberd-h2o
+I think this is still blocked by https://github.com/NixOS/nixpkgs/pull/525946 because Zammad 7.2.0 drops support for Elasticsearch 7.
