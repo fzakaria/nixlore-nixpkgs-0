@@ -1,19 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fmd-server: init module
-Date: Mon, 28 Sep 2026 17:48:17 +0000
-Message-ID: <553969.r5342513299@nixpkgs.nixlore.dev>
-In-Reply-To: <553969@nixpkgs.nixlore.dev>
-References: <553969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.32.0 -> 0.32.1
+Date: Tue, 29 Sep 2026 01:50:49 +0000
+Message-ID: <553803.c5882111333@nixpkgs.nixlore.dev>
+In-Reply-To: <553803@nixpkgs.nixlore.dev>
+References: <553803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553969#pullrequestreview-5342513299
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553803#issuecomment-5882111333
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, I've been quite busy and didn't have time to come back to this
-
-I tested this with my phone and it seems to work fine, including the web UI.
-
-I don't love using an environment file to pass secrets, since that forces all secrets to be in the same file, but this is my opinion. I left an alternative suggestion that I have seen in the while, what are your thoughts?
+Superseded by https://github.com/NixOS/nixpkgs/pull/568074
