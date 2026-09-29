@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_netbox=5F4=5F6:_SSO_login_returns_405_=E2=80=94_built_again?= =?utf-8?q?st_social-auth-app-django_6.x,_NetBox_4.6_expects_5.9?=
-Date: Tue, 29 Sep 2026 06:46:26 +0000
-Message-ID: <566146.c5885135237@nixpkgs.nixlore.dev>
-In-Reply-To: <566146@nixpkgs.nixlore.dev>
-References: <566146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zennotes-desktop: 2.57.0 -> 2.60.0, change app state to managed
+Date: Tue, 29 Sep 2026 07:01:55 +0000
+Message-ID: <566322.c5885338537@nixpkgs.nixlore.dev>
+In-Reply-To: <566322@nixpkgs.nixlore.dev>
+References: <566322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566146#issuecomment-5885135237
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566322#issuecomment-5885338537
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AcEKaycgR please don't test internal tools on humans without their consent *beforehand*. That should be a given.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3356
