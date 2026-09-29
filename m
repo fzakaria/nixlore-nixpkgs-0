@@ -1,51 +1,98 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvino: forbid compiler references
-Date: Tue, 29 Sep 2026 10:34:48 +0000
-Message-ID: <568213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvino: forbid compiler references
+Date: Tue, 29 Sep 2026 10:34:49 +0000
+Message-ID: <568213.patch.5d4ec2e8e261@nixpkgs.nixlore.dev>
+In-Reply-To: <568213@nixpkgs.nixlore.dev>
+References: <568213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568213/commits/5d4ec2e8e2611f861f2e49d1d9d2a9c2f01d8ffe
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a dependency of firefox, which forbids compiler references, so we hoist the same disallowedRequisites requirement here to catch regressions earlier.
+This is a dependency of firefox, which forbids compiler references, so
+we hoist the same disallowedRequisites requirement here to catch
+regressions earlier.
 
-Thanks to K900 for the CMake option that avoids embedding build options, as was happening in the previous SCons build. Now that SCons is no longer needed, we can remove it entirely from the build.
+Thanks to K900 for the CMake option that avoids embedding build options,
+as was happening in the previous SCons build. Now that SCons is no
+longer needed, we can remove it entirely from the build.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: K900 <me@0upti.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568213
-base-commit: 69b2fc8ce043627a044b24aa3df5255cd60a53a3
+ pkgs/by-name/op/openvino/package.nix | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
+index 5b97a543359d..7cbea42f8597 100644
+--- a/pkgs/by-name/op/openvino/package.nix
++++ b/pkgs/by-name/op/openvino/package.nix
+@@ -5,7 +5,6 @@
+   cudaSupport ? opencv.cudaSupport or false,
+ 
+   # build
+-  scons,
+   addDriverRunpath,
+   autoPatchelfHook,
+   cmake,
+@@ -37,9 +36,6 @@ let
+     getLib
+     ;
+ 
+-  # prevent scons from leaking in the default python version
+-  scons' = scons.override { inherit python3Packages; };
+-
+   python = python3Packages.python.withPackages (
+     ps: with ps; [
+       cython
+@@ -83,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
+     patchelf
+     pkg-config
+     python
+-    scons'
+   ]
+   ++ lib.optionals cudaSupport [
+     cudaPackages.cuda_nvcc
+@@ -98,21 +93,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./gcc-16-fix.patch
+   ];
+ 
+-  # Fix arm computelib ar/ranlib toolchain paths for LTO awareness
+-  postPatch = ''
+-    substituteInPlace src/plugins/intel_cpu/thirdparty/ComputeLibrary/SConstruct \
+-      --replace-fail \
+-        "env['AR'] = toolchain_prefix + \"ar\"" \
+-        "env['AR'] = \"${lib.getExe' stdenv.cc.cc "gcc-ar"}\"" \
+-      --replace-fail \
+-        "env['RANLIB'] = toolchain_prefix + \"ranlib\"" \
+-        "env['RANLIB'] = \"${lib.getExe' stdenv.cc.cc "gcc-ranlib"}\""
+-  '';
+-
+-  dontUseSconsCheck = true;
+-  dontUseSconsBuild = true;
+-  dontUseSconsInstall = true;
+-
+   cmakeFlags = [
+     "-Wno-dev"
+     "-DCMAKE_MODULE_PATH:PATH=${placeholder "out"}/lib/cmake"
+@@ -159,6 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "ENABLE_SYSTEM_PUGIXML" true)
+     (cmakeBool "ENABLE_SYSTEM_SNAPPY" true)
+     (cmakeBool "ENABLE_SYSTEM_TBB" true)
++    (cmakeBool "ENABLE_ARM_COMPUTE_CMAKE" true)
+   ];
+ 
+   # src/graph/src/plugins/intel_gpu/src/graph/include/reorder_inst.h:24:8: error: type 'struct typed_program_node' violates the C++ One Definition Rule [-Werror=odr]
+@@ -193,6 +174,10 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "exec_prefix=\''${prefix}/" "exec_prefix="
+   '';
+ 
++  disallowedRequisites = [
++    stdenv.cc.cc
++  ];
++
+   meta = {
+     changelog = "https://github.com/openvinotoolkit/openvino/releases/tag/${finalAttrs.src.tag}";
+     description = "Open-source toolkit for optimizing and deploying AI inference";
