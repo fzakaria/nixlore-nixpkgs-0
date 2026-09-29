@@ -1,30 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-pptx: 1.3.1 -> 1.3.3
-Date: Tue, 29 Sep 2026 11:05:26 +0000
-Message-ID: <568073.c5888969191@nixpkgs.nixlore.dev>
-In-Reply-To: <568073@nixpkgs.nixlore.dev>
-References: <568073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 26.05] peertube: 8.2.4 -> 8.3.1;
+Date: Tue, 29 Sep 2026 11:05:58 +0000
+Message-ID: <568218.c5888976624@nixpkgs.nixlore.dev>
+In-Reply-To: <568218@nixpkgs.nixlore.dev>
+References: <568218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568073#issuecomment-5888969191
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568218#issuecomment-5888976624
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@artur-sannikov wants to merge this PR.
+## `nixpkgs-review` result for [#568218](https://github.com/NixOS/nixpkgs/pull/568218)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: artur-sannikov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: artur-sannikov is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 568218`
+Commit: [`a6dca910fead9a9bda32f8b063586ee1f447a6dd`](https://github.com/NixOS/nixpkgs/commit/a6dca910fead9a9bda32f8b063586ee1f447a6dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a6dca910fead9a9bda32f8b063586ee1f447a6dd..pull/568218/head))
+Merge: [`ad7d83781f5b893db0585f0217ede251892e53df`](https://github.com/NixOS/nixpkgs/commit/ad7d83781f5b893db0585f0217ede251892e53df)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/36558173384
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- peertube
+- peertube.cli
+- peertube.runner
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- peertube
+- peertube.cli
+- peertube.runner
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
