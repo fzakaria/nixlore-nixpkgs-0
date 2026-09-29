@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis-plus-plus: add patch for gcc 16
-Date: Tue, 29 Sep 2026 05:29:21 +0000
-Message-ID: <568054.merged.1790659761@nixpkgs.nixlore.dev>
-In-Reply-To: <568054@nixpkgs.nixlore.dev>
-References: <568054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.otcextensions: 0.34.7 -> 0.34.8
+Date: Tue, 29 Sep 2026 05:40:31 +0000
+Message-ID: <567943.c5884389984@nixpkgs.nixlore.dev>
+In-Reply-To: <567943@nixpkgs.nixlore.dev>
+References: <567943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568054
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567943#issuecomment-5884389984
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 871d659063df96ede166c50015fe3017caab8c7e.
+https://github.com/opentelekomcloud/python-otcextensions/compare/0.34.7...0.34.8 ✔️
