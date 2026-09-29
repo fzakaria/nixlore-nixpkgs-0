@@ -1,50 +1,36 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: fix riscv64-linux build
-Date: Tue, 29 Sep 2026 01:55:23 +0000
-Message-ID: <568076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: fix riscv64-linux build
+Date: Tue, 29 Sep 2026 01:55:24 +0000
+Message-ID: <568076.patch.d12e75647404@nixpkgs.nixlore.dev>
+In-Reply-To: <568076@nixpkgs.nixlore.dev>
+References: <568076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568076/commits/d12e75647404fb53470beaabcad0c647d02506e2
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also unlock neovim
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568076
-base-commit: 5dedf7c7c92ec926d334b92032cb70fb85d8c363
+ pkgs/by-name/tr/tree-sitter/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+index f16b467c5821..ebd2c362f222 100644
+--- a/pkgs/by-name/tr/tree-sitter/package.nix
++++ b/pkgs/by-name/tr/tree-sitter/package.nix
+@@ -193,6 +193,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       substituteInPlace ./Makefile \
+           --replace-fail 'all: libtree-sitter.a libtree-sitter.$(SOEXT) tree-sitter.pc' 'all: libtree-sitter.a tree-sitter.pc'
+       sed -i '/^install:/,/^[^[:space:]]/ { /$(SOEXT/d; }' ./Makefile
++    ''
++    # rquickjs-sys passes the raw rust target to clang, which does not know riscv64gc
++    + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
++      substituteInPlace $cargoDepsCopy/source-*/rquickjs-sys-*/build.rs \
++        --replace-fail \
++          'let mut cflags = vec![format!("--target={}", target)];' \
++          'let mut cflags = vec![format!("--target={}", target.replace("riscv64gc", "riscv64"))];'
+     '';
+ 
+   # The Makefile install can't enable the wasm feature.
