@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-cccl: 1.2.0 -> 1.2.1
-Date: Tue, 29 Sep 2026 23:04:09 +0000
-Message-ID: <568418.patch.dd79ab9bf2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <568418@nixpkgs.nixlore.dev>
-References: <568418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 154.0.8037.57 -> 154.0.8037.92
+Date: Tue, 29 Sep 2026 23:04:28 +0000
+Message-ID: <568419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568418/commits/dd79ab9bf2f8ecc90a973555de1382013ead1064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/cccl/compare/python-1.2.0...python-1.2.1
+Bot-based backport to `release-26.05`, triggered by a label in #568373.
 
-Changelog: https://github.com/NVIDIA/cccl/releases/tag/python-1.2.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/cuda-cccl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cuda-cccl/default.nix b/pkgs/development/python-modules/cuda-cccl/default.nix
-index 92785a0ea478..fc6d067b7a45 100644
---- a/pkgs/development/python-modules/cuda-cccl/default.nix
-+++ b/pkgs/development/python-modules/cuda-cccl/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
-   pname = "cuda-cccl";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -38,7 +38,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-     owner = "NVIDIA";
-     repo = "cccl";
-     tag = "python-${finalAttrs.version}";
--    hash = "sha256-0Qsf3l9VvSxYVVWQG0ST7S33s7LdsNyWoV6Q2f0Ru6o=";
-+    hash = "sha256-GyZD6YGqZNS3HDuhv0Y286LtisqqxHLr8SlGee5rXlw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python/cuda_cccl";
+GitHub: https://github.com/NixOS/nixpkgs/pull/568419
+base-commit: 51711926633f5b83d2912c66175a3105d48582ac
