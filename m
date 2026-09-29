@@ -1,15 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qmk_hid, qmk-udev-rules: update versions, add telometto as maintainer
-Date: Sun, 27 Sep 2026 18:01:43 +0000
-Message-ID: <517243.c5858365827@nixpkgs.nixlore.dev>
-In-Reply-To: <517243@nixpkgs.nixlore.dev>
-References: <517243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] octodns-providers.porkbun: init at 0.1.0
+Date: Tue, 29 Sep 2026 11:14:12 +0000
+Message-ID: <517510.c5889101012@nixpkgs.nixlore.dev>
+In-Reply-To: <517510@nixpkgs.nixlore.dev>
+References: <517510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517243#issuecomment-5858365827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517510#issuecomment-5889101012
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 517510`
+Commit: [`35362b969e2dae5aa9fcdfc3f0f38cbbde005dfa`](https://github.com/NixOS/nixpkgs/commit/35362b969e2dae5aa9fcdfc3f0f38cbbde005dfa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35362b969e2dae5aa9fcdfc3f0f38cbbde005dfa..pull/517510/head))
+Merge: [`b289a77d9c2e66af622028b44be53b5057595e90`](https://github.com/NixOS/nixpkgs/commit/b289a77d9c2e66af622028b44be53b5057595e90)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/36560018414/attempts/1
+
+---
+### `x86_64-linux`
+:x: 3 packages failed to build:
+
+- python313Packages.oinker
+- python314Packages.oinker
+- octodns-providers.porkbun
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- python313Packages.oinker
+- python314Packages.oinker
+- octodns-providers.porkbun
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- octodns-providers.porkbun
+- python313Packages.oinker
+- python314Packages.oinker
