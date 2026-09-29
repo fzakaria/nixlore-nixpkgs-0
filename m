@@ -1,40 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsecretspec-resolver: 0.21.0 -> 0.21.1
-Date: Tue, 29 Sep 2026 02:37:38 +0000
-Message-ID: <568085.patch.e7da0713cd97@nixpkgs.nixlore.dev>
-In-Reply-To: <568085@nixpkgs.nixlore.dev>
-References: <568085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mlx: 0.32.0 -> 0.32.1
+Date: Tue, 29 Sep 2026 02:44:46 +0000
+Message-ID: <568074.c5882649539@nixpkgs.nixlore.dev>
+In-Reply-To: <568074@nixpkgs.nixlore.dev>
+References: <568074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568085/commits/e7da0713cd97ec7f64cc47db793188339941f0eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568074#issuecomment-5882649539
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsecretspec-resolver/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libsecretspec-resolver/package.nix b/pkgs/by-name/li/libsecretspec-resolver/package.nix
-index 58096b372347..17526ed556c1 100644
---- a/pkgs/by-name/li/libsecretspec-resolver/package.nix
-+++ b/pkgs/by-name/li/libsecretspec-resolver/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsecretspec-resolver";
--  version = "0.21.0";
-+  version = "0.21.1";
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cachix";
-     repo = "secretspec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-12jIhLZhtyQwkt2vKHqjGOuKSwwevcxzp8Ii02RTMLY=";
-+    hash = "sha256-8OC1WS8VWTSwUJlT/qWx9CCPmO90G2OWJxEKZGUgXqM=";
-   };
- 
-   cmakeDir = "../libsecretspec-resolver";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568074 --tests`
+Commit: `9e36a8e423914c7dfd5abe48971d305e19263a4b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- python313Packages.mlx.tests.mlxTest
+- python314Packages.mlx.tests.mlxTest
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.mflux
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python314Packages.mflux
+- python314Packages.mlx
+- python314Packages.mlx-lm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- python313Packages.mlx.tests.mlxTest
+- python314Packages.mlx.tests.mlxTest
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.mflux
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python314Packages.mflux
+- python314Packages.mlx
+- python314Packages.mlx-lm
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- ramalama.tests.podman
+
+  :white_check_mark: 5 tests built:
+
+- python313Packages.mlx.tests.mlxTest
+- python314Packages.mlx.tests.mlxTest
+- ramalama.tests.mlx
+- ramalama.tests.nocontainer
+- ramalama.tests.withoutPodman
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.mflux
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python314Packages.mflux
+- python314Packages.mlx
+- python314Packages.mlx-lm
+- ramalama
