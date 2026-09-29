@@ -1,19 +1,19 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grayjay: unvendor CEF and fix aarch64-linux
-Date: Mon, 28 Sep 2026 23:17:29 +0000
-Message-ID: <566601.c5880466699@nixpkgs.nixlore.dev>
-In-Reply-To: <566601@nixpkgs.nixlore.dev>
-References: <566601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpio: pin GNU info page 'updated' time to SDE
+Date: Tue, 29 Sep 2026 01:22:32 +0000
+Message-ID: <566569.r5346587907@nixpkgs.nixlore.dev>
+In-Reply-To: <566569@nixpkgs.nixlore.dev>
+References: <566569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566601#issuecomment-5880466699
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566569#pullrequestreview-5346587907
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think something in this might be causing videos to fail to load in the new grayjay build.
+Approved.
 
-I ran a patched version of grayjay with this merged for a bit of today and my videos frequently stopped loading.
+diff/solution seems very reasonable to me. built several times on an x86_64-linux machine with no deviations, as well as on two very different aarch64-linux machines with bit-for-bit identical results.
 
-Reverting back to the nixpkgs-unstable version of grayjay resolved the loading stops almost immediately.
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
