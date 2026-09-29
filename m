@@ -1,15 +1,23 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 2.1.14 -> 2.1.15
-Date: Tue, 29 Sep 2026 20:09:45 +0000
-Message-ID: <568337.merged.1790712585@nixpkgs.nixlore.dev>
-In-Reply-To: <568337@nixpkgs.nixlore.dev>
-References: <568337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plantuml-markdown: 3.11.2 -> 3.11.6
+Date: Tue, 29 Sep 2026 20:10:18 +0000
+Message-ID: <568320.r5357819831@nixpkgs.nixlore.dev>
+In-Reply-To: <568320@nixpkgs.nixlore.dev>
+References: <568320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568320#pullrequestreview-5357819831
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18efc9b8f6b39da5d6ff76a8a8e8e91e477d4e7e.
+Changes requested.
+
+Deps need an update:
+```
+Markdown
+requests
+six
+urllib3
+```
