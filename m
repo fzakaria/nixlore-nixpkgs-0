@@ -1,27 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] macaulay2: various cleanups
-Date: Tue, 29 Sep 2026 01:06:50 +0000
-Message-ID: <568020.rc4128581006@nixpkgs.nixlore.dev>
-In-Reply-To: <568020.r5346341588@nixpkgs.nixlore.dev>
-References: <568020@nixpkgs.nixlore.dev> <568020.r5346341588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-oneapi-toolkit: use ocl-icd as the OpenCL loader
+Date: Tue, 29 Sep 2026 01:06:55 +0000
+Message-ID: <567831.c5881673750@nixpkgs.nixlore.dev>
+In-Reply-To: <567831@nixpkgs.nixlore.dev>
+References: <567831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4128581006
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567831#issuecomment-5881673750
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/macaulay2/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/macaulay2/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  macaulay2,
-> +}:
-> +melpaBuild (finalAttrs: {
-> +  pname = "macaulay2";
-> +  ename = "M2";
-> +
-> +  # the version can't contain numbers that start with 0 (e.g. 06)
-> +  version = "1.26.6";
+## `nixpkgs-review` result
 
-This is very likely to become out-of-sync.  In other words, when people bump `macaulay2`, they are likely to not update the version here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567831`
+Commit: `93ccc9466dafa4ec36160821a6c0b927815df689`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- intel-oneapi-toolkit
