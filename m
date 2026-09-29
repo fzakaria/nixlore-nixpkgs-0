@@ -1,39 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] thrift: 0.22.0 -> 0.24.0
-Date: Tue, 29 Sep 2026 13:30:39 +0000
-Message-ID: <568258.patch.494eebc257e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] xdg-dbus-proxy: 0.1.7 -> 0.1.8
+Date: Tue, 29 Sep 2026 13:30:40 +0000
+Message-ID: <568258.patch.88b19765b384@nixpkgs.nixlore.dev>
 In-Reply-To: <568258@nixpkgs.nixlore.dev>
 References: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/494eebc257e7ae02684dc4cc721df77c2b43ba49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/88b19765b384b1cd02192f7c9199dae30c104c11
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77e36bcb9d326eb05c9d25a2d8cdd9580450c5f9)
+(cherry picked from commit e59c1c0c42bd6f25c2b25e7c7430fba9f8883a32)
 ---
- pkgs/by-name/th/thrift/package.nix | 4 ++--
+ pkgs/by-name/xd/xdg-dbus-proxy/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
-index 319c2413d96a..187720580203 100644
---- a/pkgs/by-name/th/thrift/package.nix
-+++ b/pkgs/by-name/th/thrift/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/xd/xdg-dbus-proxy/package.nix b/pkgs/by-name/xd/xdg-dbus-proxy/package.nix
+index 098785d5556c..e580314238f5 100644
+--- a/pkgs/by-name/xd/xdg-dbus-proxy/package.nix
++++ b/pkgs/by-name/xd/xdg-dbus-proxy/package.nix
+@@ -14,11 +14,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "thrift";
--  version = "0.22.0";
-+  version = "0.24.0";
+   pname = "xdg-dbus-proxy";
+-  version = "0.1.7";
++  version = "0.1.8";
  
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "thrift";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gGAO+D0A/hEoHMm6OvRBc1Mks9y52kfd0q/Sg96pdW4=";
-+    hash = "sha256-+o/2exHsunjQBGjXrNQ1pQ5TKV53++qCxIMeVyOh5QY=";
+   src = fetchurl {
+     url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/${finalAttrs.version}/xdg-dbus-proxy-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-OtPSe6V04XisteTUOLo2rOJeNWT4mcNvMcVvgsetu+c=";
++    hash = "sha256-tmML0k+BYbDiVG0qy7AUo7Mkn1wNdfKoY63omLkDTT0=";
    };
  
-   # Workaround to make the Python wrapper not drop this package:
+   nativeBuildInputs = [
