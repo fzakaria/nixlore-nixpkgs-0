@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tail-tray: 0.2.34 -> 0.2.35
-Date: Tue, 29 Sep 2026 09:28:34 +0000
-Message-ID: <568189.merged.1790674114@nixpkgs.nixlore.dev>
-In-Reply-To: <568189@nixpkgs.nixlore.dev>
-References: <568189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.11.1 -> 9.11.2
+Date: Tue, 29 Sep 2026 09:29:09 +0000
+Message-ID: <568178.merged.1790674149@nixpkgs.nixlore.dev>
+In-Reply-To: <568178@nixpkgs.nixlore.dev>
+References: <568178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568178
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as df3269aecfa729dde616d415b07ace1f4435add5.
+Merged into master as bc3b430145462f7147d9847c8c1c112a10e31e08.
