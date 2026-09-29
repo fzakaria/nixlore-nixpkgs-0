@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cv2-enumerate-cameras: 1.3.3 -> 1.4.0
-Date: Tue, 29 Sep 2026 21:38:39 +0000
-Message-ID: <568221.merged.1790717919@nixpkgs.nixlore.dev>
-In-Reply-To: <568221@nixpkgs.nixlore.dev>
-References: <568221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 154.0.8037.57 -> 154.0.8037.92
+Date: Tue, 29 Sep 2026 21:38:54 +0000
+Message-ID: <568391.r5358822967@nixpkgs.nixlore.dev>
+In-Reply-To: <568391@nixpkgs.nixlore.dev>
+References: <568391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568221
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568391#pullrequestreview-5358822967
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1b87a8b3fdb58e55dc5befcfdc6d4390b96cffa.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
