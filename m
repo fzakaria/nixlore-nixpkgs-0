@@ -1,27 +1,27 @@
-From: "paotsaq" <paotsaq@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Tue, 29 Sep 2026 12:00:40 +0000
-Message-ID: <567803.rc4133156996@nixpkgs.nixlore.dev>
-In-Reply-To: <567803.rc4123829618@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev> <567803.rc4123829618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] macaulay2: various cleanups
+Date: Tue, 29 Sep 2026 12:26:06 +0000
+Message-ID: <568020.rc4133416891@nixpkgs.nixlore.dev>
+In-Reply-To: <568020.rc4128570267@nixpkgs.nixlore.dev>
+References: <568020@nixpkgs.nixlore.dev> <568020.rc4128570267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4133156996
-X-GitHub-Login: paotsaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568020#discussion_r4133416891
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -1,561 +1,45 @@
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/m2/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +### Live preview
-> 
-> -   ```ShellSession
-> -   $ cd doc
-> -   $ echo "use nix" > .envrc
-> -   $ direnv allow
-> -   ```
-> +Run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
+> +  src = fetchFromGitHub {
+> +    # since the M2-emacs repo doesn't keep tags, we use the submodule in in the
+> +    # Macaulay2 repo, which has the correct revision pinned for the current version
+> +    inherit (macaulay2.src) owner repo tag;
+> +    rootDir = "M2/Macaulay2/editors/emacs";
+> +    fetchSubmodules = true;
+> +    hash = "sha256-8qnPzLR616Oypb6YGUm1cVj8jd1QDdeajHkVaTaEnX4=";
+> +  };
 
-Added `Within the developer environment...` to the beginning of the sentence.  I think your sugggestion makes it more clear! 🙂
+I'm going to leave out the `unstableGitUpdater` because the package isn't modified very often and when it is, it should be kept in sync with the current packaged version of Macaulay2.
