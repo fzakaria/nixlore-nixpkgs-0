@@ -1,100 +1,100 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nitrokey: 0.4.2 -> 0.5.0
-Date: Tue, 29 Sep 2026 21:55:10 +0000
-Message-ID: <568396.patch.48928c46d819@nixpkgs.nixlore.dev>
-In-Reply-To: <568396@nixpkgs.nixlore.dev>
-References: <568396@nixpkgs.nixlore.dev>
+Subject: Build failure: joplin-desktop
+Date: Tue, 29 Sep 2026 22:01:05 +0000
+Message-ID: <568397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568396/commits/48928c46d819dacd2af1fa728d020e010535167c
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568397
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nitrokey/default.nix       | 40 ++++++++++++++-----
- 1 file changed, 30 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
-index 1b09ee0f9a31..18a3bee01658 100644
---- a/pkgs/development/python-modules/nitrokey/default.nix
-+++ b/pkgs/development/python-modules/nitrokey/default.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  fetchpatch2,
-   poetry-core,
-+  pytestCheckHook,
-   cryptography,
-   fido2,
-   requests,
-@@ -12,18 +14,29 @@
-   semver,
-   crcmod,
-   hidapi,
-+  pyscard,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "nitrokey";
--  version = "0.4.2";
-+  version = "0.5.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ZyB5gNZc5HxohZypc/198PPBxqG9URscQfXYAWzs7n8=";
-+  src = fetchFromGitHub {
-+    owner = "Nitrokey";
-+    repo = "nitrokey-sdk-py";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ACKszYvOD0kt+ws+upxanvv11lKOix59dg25Fzs6Q80=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "compatibility-with-pytest.patch";
-+      url = "https://github.com/Nitrokey/nitrokey-sdk-py/commit/c9b2516aa10027d238665ab7718fb474d80a2753.patch?full_index=1";
-+      hash = "sha256-3qYlV0RFLM2aJKfnO9WoQkXZuMisdaGuutmkRp33bWc=";
-+    })
-+  ];
-+
-   pythonRelaxDeps = [
-     "protobuf"
-     "hidapi"
-@@ -43,19 +56,26 @@ buildPythonPackage rec {
-     pyserial
-   ];
- 
--  # no tests
--  doCheck = false;
-+  optional-dependencies = {
-+    ccid = [
-+      pyscard
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "nitrokey" ];
- 
-   meta = {
-     description = "Python SDK for Nitrokey devices";
-     homepage = "https://github.com/Nitrokey/nitrokey-sdk-py";
--    changelog = "https://github.com/Nitrokey/nitrokey-sdk-py/releases/tag/v${version}";
-+    changelog = "https://github.com/Nitrokey/nitrokey-sdk-py/releases/tag/v${finalAttrs.version}";
-     license = with lib.licenses; [
-       asl20
-       mit
-     ];
-     maintainers = with lib.maintainers; [ panicgh ];
-   };
--}
-+})
+- Unstable (26.11)
+
+### Steps to reproduce
+
+nix-build -A joplin-desktop
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/job/nixpkgs/unstable/joplin-desktop.x86_64-linux
+
+### Relevant log output
+
+```console
+Running phase: unpackPhase
+unpacking source archive /nix/store/yw0kf0kr06h7cpx8fwzg8d20pp7xwalf-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Error: fetching all sources
+
+Caused by:
+    0: unable to find missing hash for @esbuild/aix-ppc64@npm:0.27.2
+    1: 
+       Error fetching berry dependencies:
+       
+       The missingHashes passed to fetchYarnBerryDeps was either missing or outdated
+       and did not match the provided yarn.lock file.  Refer to the manual for more
+       information:
+       
+       https://nixos.org/manual/nixpkgs/unstable/#javascript-yarnBerry-missing-hashes
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.52, NixOS, 26.11 (Zokor), 26.11.20260915.d0a9573`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.96.0-dev-pre20260913-dev_f04a78f
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: signed-caches, gc
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/hexa/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/hexa/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/hexa/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/hexa/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/43zg6v1b1pjjb0d3bv78hfkypbr9wls8-lix-2.96.0-dev-pre20260913-dev_f04a78f/share`
+ - channels(root): `"nixos, nixos-unstable"`
+ - nixpkgs: `/nix/store/02bkx5bdp0yi2yfmspay3121jk2a67k9-source`
+
+### Notify maintainers
+
+@fugidev 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568397
