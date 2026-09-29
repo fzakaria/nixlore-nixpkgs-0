@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotmatch: init at 0.2.2
-Date: Mon, 28 Sep 2026 15:36:35 +0000
-Message-ID: <555413.r5341032730@nixpkgs.nixlore.dev>
-In-Reply-To: <555413@nixpkgs.nixlore.dev>
-References: <555413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sigima: 1.1.6 -> 1.2.0
+Date: Tue, 29 Sep 2026 10:28:38 +0000
+Message-ID: <555290.closed.1790677718@nixpkgs.nixlore.dev>
+In-Reply-To: <555290@nixpkgs.nixlore.dev>
+References: <555290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555413#pullrequestreview-5341032730
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555290
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Closed without merging.
