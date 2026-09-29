@@ -1,31 +1,19 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "alikhamze" <alikhamze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 26.07 -> 26.09.1
-Date: Tue, 29 Sep 2026 18:15:55 +0000
-Message-ID: <566738.r5356611244@nixpkgs.nixlore.dev>
-In-Reply-To: <566738@nixpkgs.nixlore.dev>
-References: <566738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] immich_3: init at 3.2.4
+Date: Tue, 29 Sep 2026 18:45:02 +0000
+Message-ID: <566831.c5896465522@nixpkgs.nixlore.dev>
+In-Reply-To: <566831@nixpkgs.nixlore.dev>
+References: <566831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566738#pullrequestreview-5356611244
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566831#issuecomment-5896465522
+X-GitHub-Login: alikhamze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> IMO we should just merge #539560
 
-## `nixpkgs-review` result
+~~Might as well bring stable up to the latest version instead of just partway when backporting, no?~~
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566738 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `0cd79d4a1e2488c38fa8187961605e2bbe147fe1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mautrix-slack
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+Nevermind, I actually hate that this adds a separate package, https://github.com/NixOS/nixpkgs/pull/539560 makes more sense to me as well (but I would like if that PR could be updated).
