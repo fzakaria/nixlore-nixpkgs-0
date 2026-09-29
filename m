@@ -1,102 +1,62 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentyrian: 2.1.20221123 -> 2.1.20260913, adopt
-Date: Tue, 29 Sep 2026 20:59:47 +0000
-Message-ID: <567536.r5358397519@nixpkgs.nixlore.dev>
-In-Reply-To: <567536@nixpkgs.nixlore.dev>
-References: <567536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kitty: 0.48.2 -> 0.49.0
+Date: Tue, 29 Sep 2026 21:30:34 +0000
+Message-ID: <567503.c5899334057@nixpkgs.nixlore.dev>
+In-Reply-To: <567503@nixpkgs.nixlore.dev>
+References: <567503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567536#pullrequestreview-5358397519
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567503#issuecomment-5899334057
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I was able to build this by pulling in newer shader-slang only for kitty. I can apply and push here if this works for others.
 
-Here's a diff of modernization/formatting changes. Also fixes the version being "2.1.???" in the bottom left corner of the main menu.
-
-``` diff
-diff --git a/pkgs/by-name/op/opentyrian/package.nix b/pkgs/by-name/op/opentyrian/package.nix
-index 71eb0cea2..c3fdcac8a 100644
---- a/pkgs/by-name/op/opentyrian/package.nix
-+++ b/pkgs/by-name/op/opentyrian/package.nix
-@@ -2,17 +2,22 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchzip,
-   SDL2,
-   SDL2_net,
--  pkg-config,
-+  fetchzip,
-   nix-update-script,
-+  pkg-config,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
+```diff
+diff --git i/pkgs/by-name/ki/kitty/package.nix w/pkgs/by-name/ki/kitty/package.nix
+index bbcf968e2eaf..a4af233acb2a 100644
+--- i/pkgs/by-name/ki/kitty/package.nix
++++ w/pkgs/by-name/ki/kitty/package.nix
+@@ -49,6 +49,21 @@
+   shader-slang,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opentyrian";
-   version = "2.1.20260913";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "opentyrian";
-     repo = "opentyrian";
-@@ -26,26 +31,38 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [
-     SDL2
-     SDL2_net
-   ];
- 
--  enableParallelBuilding = true;
--
--  makeFlags = [ "prefix=${placeholder "out"}" ];
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "OPENTYRIAN_VERSION=${finalAttrs.src.tag}"
-+  ];
- 
-   postInstall = ''
-     mkdir -p $out/share/games/tyrian
--    cp -r $data/* $out/share/games/tyrian/
-+    cp -r ${finalAttrs.data}/* $out/share/games/tyrian/
-   '';
- 
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  enableParallelBuilding = true;
-+  versionCheckKeepEnvironment = [ "HOME" ];
-+  versionCheckProgramArg = "--help";
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = ''Open source port of the game "Tyrian"'';
--    mainProgram = "opentyrian";
-     homepage = "https://github.com/opentyrian/opentyrian";
-+    changelog = "https://github.com/opentyrian/opentyrian/releases/tag/${finalAttrs.src.tag}";
-     license =
-       with lib.licenses;
-       AND [
-@@ -56,5 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-       iedame
-       keenanweaver
-     ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "opentyrian";
-   };
- })
++let
++  shader-slang' = shader-slang.overrideAttrs (
++    finalAttrs: previousAttrs: {
++      version = "2026.18";
++      src = fetchFromGitHub {
++        owner = "shader-slang";
++        repo = "slang";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-GlXTDfC6BLENmrzBceJGZIP4FU5ItqtyoxmbnFZ5fdQ=";
++        fetchSubmodules = true;
++      };
++      cmakeFlags = previousAttrs.cmakeFlags ++ [ (lib.cmakeBool "SLANG_ENABLE_DXIL" false) ];
++    }
++  );
++in
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+@@ -115,7 +130,7 @@ buildPythonApplication rec {
+     go_1_26
+     fontconfig
+     makeBinaryWrapper
+-    shader-slang
++    shader-slang'
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     imagemagick
+@@ -297,7 +312,7 @@ buildPythonApplication rec {
+       lib.makeBinPath [
+         imagemagick
+         ncurses.dev
+-        shader-slang
++        shader-slang'
+       ]
+     }"
 
 ```
