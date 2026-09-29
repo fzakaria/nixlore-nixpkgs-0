@@ -1,24 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.18.1 -> 6.19.0
-Date: Tue, 29 Sep 2026 19:58:24 +0000
-Message-ID: <564066.c5897634753@nixpkgs.nixlore.dev>
-In-Reply-To: <564066@nixpkgs.nixlore.dev>
-References: <564066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs.autoScrub: disable "E501 line too long" python lint
+Date: Tue, 29 Sep 2026 21:20:46 +0000
+Message-ID: <564119.c5899156096@nixpkgs.nixlore.dev>
+In-Reply-To: <564119@nixpkgs.nixlore.dev>
+References: <564119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564066#issuecomment-5897634753
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564119#issuecomment-5899156096
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-564066-to-release-26.05 origin/release-26.05
-cd .worktree/backport-564066-to-release-26.05
-git switch --create backport-564066-to-release-26.05
-git cherry-pick -x 1ec1f11a5e131f9693bd6b057551fe15a465ff3b
-```
+Since this is a relatively simple bugfix and there are already two approvals I think this pull request can be merged.
+It should be merged before the 26.11 branch-off.
