@@ -1,48 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshuttle: 1.3.2 -> 2.0.0
-Date: Tue, 29 Sep 2026 11:51:40 +0000
-Message-ID: <568233.patch.523ad2056ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <568233@nixpkgs.nixlore.dev>
-References: <568233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.35.19 -> 1.35.20
+Date: Tue, 29 Sep 2026 11:53:52 +0000
+Message-ID: <568101.c5889729789@nixpkgs.nixlore.dev>
+In-Reply-To: <568101@nixpkgs.nixlore.dev>
+References: <568101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568233/commits/523ad2056ca7bf93bbfcb927ae73bb3428667211
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568101#issuecomment-5889729789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshuttle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@rissson wants to merge this PR.
 
-diff --git a/pkgs/by-name/ss/sshuttle/package.nix b/pkgs/by-name/ss/sshuttle/package.nix
-index e30011d6803f..15fff98be47b 100644
---- a/pkgs/by-name/ss/sshuttle/package.nix
-+++ b/pkgs/by-name/ss/sshuttle/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sshuttle";
--  version = "1.3.2";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sshuttle";
-     repo = "sshuttle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Rvhh99DO/4J1p0JZJauOnvQZKtZBvxu+7hNnNgsXn2w=";
-+    hash = "sha256-0hrk1te20OcCvAFRkkBPTpv2A5w9EpF5ETIcheofG8o=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
-@@ -70,7 +70,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       Works with Linux and Mac OS and supports DNS tunneling.
-     '';
-     homepage = "https://github.com/sshuttle/sshuttle";
--    changelog = "https://github.com/sshuttle/sshuttle/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/sshuttle/sshuttle/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [
-       carlosdagos
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
