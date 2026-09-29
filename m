@@ -1,48 +1,46 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: build with -fno-strict-aliasing
-Date: Tue, 29 Sep 2026 15:14:50 +0000
-Message-ID: <568226.c5893101479@nixpkgs.nixlore.dev>
-In-Reply-To: <568226@nixpkgs.nixlore.dev>
-References: <568226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.2.0 -> 26.2.1
+Date: Tue, 29 Sep 2026 15:14:56 +0000
+Message-ID: <568191.c5893103516@nixpkgs.nixlore.dev>
+In-Reply-To: <568191@nixpkgs.nixlore.dev>
+References: <568191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568226#issuecomment-5893101479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568191#issuecomment-5893103516
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`139e4f4`](https://github.com/Defelo/nixpkgs-review-gha/commit/139e4f486626410a9651e9ad8cff877f4b5515b8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-Command: `nixpkgs-review pr 568226 --tests`
-Commit: [`df0892c4461e094320f4423f0706bf1701960177`](https://github.com/NixOS/nixpkgs/commit/df0892c4461e094320f4423f0706bf1701960177) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df0892c4461e094320f4423f0706bf1701960177..pull/568226/head))
-Merge: [`b92a3ee0ef8c8ac1496494de631d025604a9e212`](https://github.com/NixOS/nixpkgs/commit/b92a3ee0ef8c8ac1496494de631d025604a9e212)
+Command: `nixpkgs-review pr 568191`
+Commit: [`423d232d61320dba9db8a272ca7d1fde854e6edc`](https://github.com/NixOS/nixpkgs/commit/423d232d61320dba9db8a272ca7d1fde854e6edc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/423d232d61320dba9db8a272ca7d1fde854e6edc..pull/568191/head))
+Merge: [`e2499823cf869ae83f9b2ae38675075352b43695`](https://github.com/NixOS/nixpkgs/commit/e2499823cf869ae83f9b2ae38675075352b43695)
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/36587629487/attempts/1
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/36588144326/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/pdxa7j0jmyjbkxgxvav9jzmk2j9a21jz-mergiraf-0.19.1
-```
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- mergiraf
+- dbeaver-bin
 
 ---
 ### `aarch64-linux`
-:x: 1 package still failing to build (also failed on master):
+:white_check_mark: 1 package built:
 
-- mergiraf
+- dbeaver-bin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dbeaver-bin
