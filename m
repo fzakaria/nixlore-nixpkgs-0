@@ -1,37 +1,43 @@
-From: "codgician" <15964984+codgician@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] perlPackages.XMLTwig: 3.52 -> 3.54
-Date: Tue, 29 Sep 2026 13:31:27 +0000
-Message-ID: <568258.patch.42c8d144261f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] at-spi2-core: 2.60.6 -> 2.60.7
+Date: Tue, 29 Sep 2026 13:31:28 +0000
+Message-ID: <568258.patch.039795cedd40@nixpkgs.nixlore.dev>
 In-Reply-To: <568258@nixpkgs.nixlore.dev>
 References: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/42c8d144261f3fe3dc76e901eacc7700e981c432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/039795cedd40f9e10abfc65282ccd25c5215590d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 34edde092d44cde945ea0c860a581e7bda8af11c)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.6...2.60.7
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 47e3e1035ddc..39589412dbc2 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -39196,10 +39196,10 @@ with self;
+Not-cherry-picked-because: GNOME 50.5 will only reach stable
+---
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index ed43f5c35993..2aaac993d15a 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -29,7 +29,7 @@
  
-   XMLTwig = buildPerlPackage {
-     pname = "XML-Twig";
--    version = "3.52";
-+    version = "3.54";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.52.tar.gz";
--      hash = "sha256-/vdYJsJPK4d9Cg0mRSEvxPuXVu1NJxFhSsFcSX6GgK0=";
-+      url = "mirror://cpan/authors/id/M/MI/MIROD/XML-Twig-3.54.tar.gz";
-+      hash = "sha256-C3RKlzegcPlcMhVK/VJr9evnaln+uLwfXbxs2qXg5Sk=";
-     };
-     postInstall = ''
-       mkdir -p $out/bin
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "at-spi2-core";
+-  version = "2.60.6";
++  version = "2.60.7";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-qJtkqLIXqAQr3w41y/q2Kc7uNWQNunXfV4r96ap4nVc=";
++    hash = "sha256-kok8gYg1UmS6Y5yj0nlDQ3sm7waZceqfqksg3kBZW5o=";
+   };
+ 
+   nativeBuildInputs = [
