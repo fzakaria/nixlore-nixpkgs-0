@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak: 1.18.1 -> 1.18.4
-Date: Tue, 29 Sep 2026 03:08:26 +0000
-Message-ID: <564674.c5882872183@nixpkgs.nixlore.dev>
-In-Reply-To: <564674@nixpkgs.nixlore.dev>
-References: <564674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages_{8..11}: add support for cross compilation
+Date: Tue, 29 Sep 2026 06:50:52 +0000
+Message-ID: <564606.c5885191495@nixpkgs.nixlore.dev>
+In-Reply-To: <564606@nixpkgs.nixlore.dev>
+References: <564606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564674#issuecomment-5882872183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564606#issuecomment-5885191495
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-564674-to-release-26.05 origin/release-26.05
-cd .worktree/backport-564674-to-release-26.05
-git switch --create backport-564674-to-release-26.05
-git cherry-pick -x c886cadaa42f4d8a04442748d4ac88d475230c20
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564606`
+Commit: `6bc29de8c38a403002458a3cb67df17e2a0f41c4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dotnetCorePackages.multi-cc-wrapper
+- dotnetCorePackages.sigtool
