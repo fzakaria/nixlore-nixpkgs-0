@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: 1.85 -> 1.86
-Date: Tue, 29 Sep 2026 02:29:08 +0000
-Message-ID: <568045.merged.1790648948@nixpkgs.nixlore.dev>
-In-Reply-To: <568045@nixpkgs.nixlore.dev>
-References: <568045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dcgm: 4.3.1 -> 4.6.1; prometheus-dcgm-exporter: 4.3.1-4.4.0 -> 4.8.4; nixos/prometheus-exporters: add dcgm
+Date: Tue, 29 Sep 2026 03:27:01 +0000
+Message-ID: <567739.c5883047020@nixpkgs.nixlore.dev>
+In-Reply-To: <567739@nixpkgs.nixlore.dev>
+References: <567739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568045
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567739#issuecomment-5883047020
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2667da911ab06ee1e50464522ed4fc62b52408c5.
+@DESPsyched - Thanks for the feedback. Comments updated.
