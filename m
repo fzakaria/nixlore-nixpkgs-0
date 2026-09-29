@@ -1,46 +1,42 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
-Date: Tue, 29 Sep 2026 09:54:34 +0000
-Message-ID: <564296.c5887859223@nixpkgs.nixlore.dev>
-In-Reply-To: <564296@nixpkgs.nixlore.dev>
-References: <564296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 6.1.0 -> 7.0.0
+Date: Tue, 29 Sep 2026 19:10:14 +0000
+Message-ID: <564448.rc4137309165@nixpkgs.nixlore.dev>
+In-Reply-To: <564448.patch.04c6d45ed927@nixpkgs.nixlore.dev>
+References: <564448@nixpkgs.nixlore.dev> <564448.patch.04c6d45ed927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#issuecomment-5887859223
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564448#discussion_r4137309165
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I have it working on my machine.
-I thought this looks like an upstream problem but there is nothing related in the Infinidream issues or PRs.
-So I tried the same on my machine and I get:
+> diff --git a/pkgs/by-name/ta/tailspin/package.nix b/pkgs/by-name/ta/tailspin/package.nix
+> @@ -2,28 +2,25 @@
+> [...]
+> -  cargoHash = "sha256-C3OORW5aeDrRDTlfvRNW3RLE0p8wFs1qbIKl/XpzThs=";
+> +  cargoHash = "sha256-kcd6rBoonoCKuybVIVtZqt+njHFhVDTjTyF2UURuOSI=";
+>  
+> -  postPatch = ''
+> -    substituteInPlace tests/utils.rs --replace-fail \
+> -      'target/debug' "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
+> -  '';
+> +  nativeCheckInputs = [ procps ];
 
-Welcome to infinidream!
-Enter your invited email address to get started.
-It will be saved to ~/.config/infinidream/settings.json for future runs.
-Email: test
-(Email saved to settings.json)
+Four of the new e2e tests fail on macOS because pgrep isn't provided by procps on that OS. I think the easiest thing to do is skip just those tests on macOS. The program itself works just fine. Ex:
+```
+checkFlags = if stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isCygwin then [] else [
+    # Requires pgrep, which is not provided by procps on non-Linux systems
+    "--skip=failing_pager_spawn_kills_the_exec_child"
 
-[2026-Sep-29 10:36:26.098120 - info]: Email saved to settings
-No sealed session token found. Would you like us to send a login code to test? (y/N): n
+    # Requires pgrep, which is not provided by procps on non-Linux systems
+    "--skip=pager_killed_by_ctrl_c_is_a_quiet_quit"
 
-No sealed session or API key found.
-Options:
-  1. Run interactively to be prompted for your email and log in
-  2. Set INFINIDREAM_API_KEY environment variable
-  3. Run with --cached to play locally cached videos
-CElectricSheep_Linux::Shutdown()
-CElectricSheep::Shutdown()
-[2026-Sep-29 10:36:44.610837 - info]: Player offline mode set to: true
-[2026-Sep-29 10:36:44.611229 - info]: Terminating download thread.
-[2026-Sep-29 10:36:44.611392 - info]: Starting Authentication...
-[2026-Sep-29 10:36:44.611429 - info]: CPlayer::Shutdown()
-[2026-Sep-29 10:36:44.611629 - warning]: No sealed session found
-No sealed session token found. Would you like us to send a login code to test? (y/N): [2026-Sep-29 10:36:44.686593 - info]: Shutdown()...
-[2026-Sep-29 10:36:44.686747 - info]: WebSocket not connected, skipping goodbye message
-Force exiting after shutdown timeout
-infinidream > 
+    # Requires pgrep, which is not provided by procps on non-Linux systems
+    "--skip=quitting_the_pager_kills_the_exec_child"
 
-As you have not entered a valid email and obtained a key to run this app I don't think this is a 'real' problem.
-Just not very good programming by the creator. The creator declares some of the code was created by Claude.
+    # Requires pgrep, which is not provided by procps on non-Linux systems
+    "--skip=stream_error_while_paging_kills_the_pager"
+  ];
+```
