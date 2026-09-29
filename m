@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.gitlab.gitlab-workflow: 6.90.3 -> 6.92.0
-Date: Tue, 29 Sep 2026 14:10:01 +0000
-Message-ID: <568279.patch.38017bab902a@nixpkgs.nixlore.dev>
-In-Reply-To: <568279@nixpkgs.nixlore.dev>
-References: <568279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-music: init at 0.29.1
+Date: Tue, 29 Sep 2026 14:10:24 +0000
+Message-ID: <568278.r5353804106@nixpkgs.nixlore.dev>
+In-Reply-To: <568278@nixpkgs.nixlore.dev>
+References: <568278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568279/commits/38017bab902a50b67e50d72e499fef4153a044c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568278#pullrequestreview-5353804106
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e9923dcadbcf..4a848131ec57 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2047,8 +2047,8 @@ let
-         mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "6.90.3";
--          hash = "sha256-/6R/3FUXuvy836YeZSbw6HMrrIXdPbKqdNFBl4z36Y0=";
-+          version = "6.92.0";
-+          hash = "sha256-DR0g4aHAWePu46IHNPvxrFDBHoYmHMmiEm4z4AvB4mQ=";
-         };
-         meta = {
-           description = "GitLab extension for Visual Studio Code";
+lgtm
+
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>
