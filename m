@@ -1,40 +1,49 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dbus: add capabilitySupport
-Date: Tue, 29 Sep 2026 03:40:56 +0000
-Message-ID: <568103.patch.c1969cba2f29@nixpkgs.nixlore.dev>
-In-Reply-To: <568103@nixpkgs.nixlore.dev>
-References: <568103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: skip libc-ldflags-before if it doesn't exist
+Date: Tue, 29 Sep 2026 03:44:15 +0000
+Message-ID: <568104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568103/commits/c1969cba2f29fcc6c3197255aa81bae73b8f5293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568104
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1079af9538286c4622e873a4b4f5a47ab95b49e)
----
- pkgs/by-name/db/dbus/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Not all bintools (e.g. busybox) have `nix-support/libc-ldflags-before`. This fixes an error that shows up when that is the case (benign because of the `|| true` but unnecessary noise and the existing approach is less readable).
 
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index bd85379665e3..c739d36bb4ae 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -23,6 +23,7 @@
-   libice,
-   apparmorSupport ? stdenv.hostPlatform.isLinux,
-   libauditSupport ? stdenv.hostPlatform.isLinux,
-+  capabilitySupport ? stdenv.hostPlatform.isLinux,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -88,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libsm
-   ]
-   ++ lib.optional enableSystemd systemdMinimal
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+  ++ lib.optionals capabilitySupport [
-     libcap_ng
-   ]
-   ++ lib.optionals apparmorSupport [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568104
+base-commit: c83ea88f6b7437cb285ce77d1f1d1ea06aab4837
