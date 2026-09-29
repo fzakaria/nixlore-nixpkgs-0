@@ -1,40 +1,15 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] ghostscript: 10.07.1 -> 10.08.0
-Date: Tue, 29 Sep 2026 13:30:54 +0000
-Message-ID: <568258.patch.748dc3144004@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] [Backport staging-26.05] ghostscript: 10.07.1 -> 10.08.0 (#566751)
+Date: Tue, 29 Sep 2026 13:30:55 +0000
+Message-ID: <568258.patch.b974f71187d8@nixpkgs.nixlore.dev>
 In-Reply-To: <568258@nixpkgs.nixlore.dev>
 References: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/748dc3144004b6da51bd1dcccc432c48fecb875f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/b974f71187d8e0030c16a66fe751a62e78a8fabd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ghostscript.readthedocs.io/en/gs10.08.0/News.html
-(cherry picked from commit e909f2a01d67cdeeed13d9ae470934ce48c1dae2)
----
- pkgs/by-name/gh/ghostscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-index 6cd7c4b18ed1..f879a04b18ef 100644
---- a/pkgs/by-name/gh/ghostscript/package.nix
-+++ b/pkgs/by-name/gh/ghostscript/package.nix
-@@ -67,13 +67,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.07.1";
-+  version = "10.08.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
-       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
-     }/ghostscript-${finalAttrs.version}.tar.xz";
--    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
-+    hash = "sha256-wgSSvI67lsh/ouUqCSbhzajN6V1mFF4BiscT/tXaOM8=";
-   };
- 
-   patches = [
+[nixlore: commit b974f71187d8e0030c16a66fe751a62e78a8fabd is a merge and has no patch of its own.]
