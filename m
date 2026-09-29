@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plink2: 2.0.0-a.7.7 -> 2.0.0-a.7.9
-Date: Tue, 29 Sep 2026 19:18:47 +0000
-Message-ID: <568037.r5357277115@nixpkgs.nixlore.dev>
-In-Reply-To: <568037@nixpkgs.nixlore.dev>
-References: <568037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga-cli: 0.8.0 -> 0.8.1
+Date: Tue, 29 Sep 2026 19:20:29 +0000
+Message-ID: <568039.r5357295709@nixpkgs.nixlore.dev>
+In-Reply-To: <568039@nixpkgs.nixlore.dev>
+References: <568039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568037#pullrequestreview-5357277115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568039#pullrequestreview-5357295709
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
