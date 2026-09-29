@@ -1,51 +1,42 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] butterfly: fix license
-Date: Tue, 29 Sep 2026 13:34:14 +0000
-Message-ID: <568260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] butterfly: fix license
+Date: Tue, 29 Sep 2026 13:34:15 +0000
+Message-ID: <568260.patch.a7dc7a83e6cb@nixpkgs.nixlore.dev>
+In-Reply-To: <568260@nixpkgs.nixlore.dev>
+References: <568260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568260/commits/a7dc7a83e6cbe2f2c1ebb1d03caae5c579c86a94
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. https://github.com/LinwoodDev/Butterfly/tree/v2.5.5#license
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568260
-base-commit: 99358e9409a4d8ed0a08328b22316a3681814906
+ pkgs/by-name/bu/butterfly/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bu/butterfly/package.nix b/pkgs/by-name/bu/butterfly/package.nix
+index 466de674e3d6..4ad3e4a05c1d 100644
+--- a/pkgs/by-name/bu/butterfly/package.nix
++++ b/pkgs/by-name/bu/butterfly/package.nix
+@@ -76,11 +76,13 @@ flutter344.buildFlutterApplication {
+     description = "Note taking app where your ideas come first";
+     homepage = "https://github.com/LinwoodDev/Butterfly";
+     mainProgram = "butterfly";
+-    license = with lib.licenses; [
+-      agpl3Plus
+-      cc-by-sa-40
+-      asl20
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        agpl3Only
++        cc-by-sa-40
++        asl20
++      ];
+     maintainers = [ ];
+     platforms = [
+       "aarch64-linux"
