@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.21.1 -> 5.23.0
-Date: Tue, 29 Sep 2026 22:49:40 +0000
-Message-ID: <568403.merged.1790722180@nixpkgs.nixlore.dev>
-In-Reply-To: <568403@nixpkgs.nixlore.dev>
-References: <568403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 15.0.23 -> 15.0.24
+Date: Tue, 29 Sep 2026 22:50:12 +0000
+Message-ID: <568414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568403
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7843a5ea64ae4414b443971da80d76424286d934.
+Bot-based backport to `release-26.05`, triggered by a label in #568277.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568414
+base-commit: 51711926633f5b83d2912c66175a3105d48582ac
