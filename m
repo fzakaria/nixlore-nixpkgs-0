@@ -1,19 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.colcon-notification: 0.3.1 -> 0.3.3
-Date: Tue, 29 Sep 2026 08:12:50 +0000
-Message-ID: <568075.r5349578923@nixpkgs.nixlore.dev>
-In-Reply-To: <568075@nixpkgs.nixlore.dev>
-References: <568075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 4.0.14 -> 4.0.15
+Date: Tue, 29 Sep 2026 08:17:21 +0000
+Message-ID: <568171.merged.1790669841@nixpkgs.nixlore.dev>
+In-Reply-To: <568171@nixpkgs.nixlore.dev>
+References: <568171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568075#pullrequestreview-5349578923
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>
+Merged into master as 9bc989b5f46e6c74ce860cf784c765724424f41d.
