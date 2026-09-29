@@ -1,53 +1,42 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] pulseaudio: switch to finalAttrs
-Date: Tue, 29 Sep 2026 02:58:09 +0000
-Message-ID: <568091.patch.4edc5d745d97@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] pulseaudio: replace preCheck with writableTmpDirAsHomeHook
+Date: Tue, 29 Sep 2026 02:58:10 +0000
+Message-ID: <568091.patch.3251407df1a6@nixpkgs.nixlore.dev>
 In-Reply-To: <568091@nixpkgs.nixlore.dev>
 References: <568091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568091/commits/4edc5d745d9722a7fb5ad3a46c0fc3832987a699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568091/commits/3251407df1a6bf10970f9d2f24710989e2dfc15e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db9f6cece1e1778f70b1cbd928474e2c13cca503)
+(cherry picked from commit 0d42d6f4117d286332336e6b89a8a44c50a9822a)
 ---
- pkgs/by-name/pu/pulseaudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/pu/pulseaudio/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pu/pulseaudio/package.nix b/pkgs/by-name/pu/pulseaudio/package.nix
-index 6aeb32f26f49..8525548c415a 100644
+index 8525548c415a..22a10dbc0ba8 100644
 --- a/pkgs/by-name/pu/pulseaudio/package.nix
 +++ b/pkgs/by-name/pu/pulseaudio/package.nix
-@@ -75,12 +75,12 @@
+@@ -38,6 +38,7 @@
+   ninja,
+   m4,
+   wrapGAppsHook3,
++  writableTmpDirAsHomeHook,
+   fetchpatch2,
+   nixosTests,
  
- }:
+@@ -241,9 +242,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "${lib.optionalString libOnly "lib"}pulseaudio";
-   version = "17.0";
+   doInstallCheck = true;
  
-   src = fetchurl {
--    url = "https://freedesktop.org/software/pulseaudio/releases/pulseaudio-${version}.tar.xz";
-+    url = "https://freedesktop.org/software/pulseaudio/releases/pulseaudio-${finalAttrs.version}.tar.xz";
-     hash = "sha256-BTeU1mcaPjl9hJ5HioC4KmPLnYyilr01tzMXu1zrh7U=";
-   };
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
  
-@@ -261,7 +261,7 @@ stdenv.mkDerivation rec {
-   preFixup =
-     lib.optionalString gsettingsSupport ''
-       wrapProgram $out/libexec/pulse/gsettings-helper \
--       --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${pname}-${version}" \
-+       --prefix XDG_DATA_DIRS : "$out/share/gsettings-schemas/${finalAttrs.pname}-${finalAttrs.version}" \
-        --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"
-     ''
-     # add .so symlinks for modules to be found under macOS
-@@ -310,4 +310,4 @@ stdenv.mkDerivation rec {
-       one are easily achieved using a sound server.
-     '';
-   };
--}
-+})
+   postInstall =
+     lib.optionalString libOnly ''
