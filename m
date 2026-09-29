@@ -1,33 +1,27 @@
-From: "heki" <186204649+ferris-qq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] winetricks: add ferris-qq to maintainers
-Date: Tue, 29 Sep 2026 23:41:36 +0000
-Message-ID: <568434.patch.22dab8054ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <568434@nixpkgs.nixlore.dev>
-References: <568434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nitrokey: 0.4.2 -> 0.5.0
+Date: Tue, 29 Sep 2026 23:41:43 +0000
+Message-ID: <568396.rc4139421654@nixpkgs.nixlore.dev>
+In-Reply-To: <568396.rc4139211411@nixpkgs.nixlore.dev>
+References: <568396@nixpkgs.nixlore.dev> <568396.rc4139211411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568434/commits/22dab8054ea7c17cf7c93c291f4abe0217026077
-X-GitHub-Login: ferris-qq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568396#discussion_r4139421654
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-winetricks has no maintainers.
+> diff --git a/pkgs/development/python-modules/nitrokey/default.nix b/pkgs/development/python-modules/nitrokey/default.nix
+> @@ -43,6 +44,12 @@ buildPythonPackage rec {
+> [...]
+> +  optional-dependencies = {
+> +    ccid = [
+> +      pyscard
+> +    ];
+> +  };
+> +
+>    # no tests
+>    doCheck = false;
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/applications/emulators/wine/winetricks.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/emulators/wine/winetricks.nix b/pkgs/applications/emulators/wine/winetricks.nix
-index 346b14c453f3..621f9c858c5e 100644
---- a/pkgs/applications/emulators/wine/winetricks.nix
-+++ b/pkgs/applications/emulators/wine/winetricks.nix
-@@ -82,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "winetricks";
-     license = lib.licenses.lgpl21;
-     homepage = "https://github.com/Winetricks/winetricks";
-+    maintainers = with lib.maintainers; [ ferris-qq ];
-     platforms = with lib.platforms; linux ++ darwin;
-   };
- })
+Yes, that is preferable.
