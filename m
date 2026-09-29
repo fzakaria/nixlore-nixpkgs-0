@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.vts: build dynamic
-Date: Tue, 29 Sep 2026 10:23:58 +0000
-Message-ID: <567665.c5888310808@nixpkgs.nixlore.dev>
-In-Reply-To: <567665@nixpkgs.nixlore.dev>
-References: <567665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] python3Packages.gitpython: 3.1.58 -> 3.1.62
+Date: Tue, 29 Sep 2026 10:24:04 +0000
+Message-ID: <568030.c5888312085@nixpkgs.nixlore.dev>
+In-Reply-To: <568030@nixpkgs.nixlore.dev>
+References: <568030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567665#issuecomment-5888310808
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568030#issuecomment-5888312085
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, what's the motivation for this change?
+Looks like security only.  I'll keep my fingers crossed, as python packages are generally happy to regress tests on any kind of change.
