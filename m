@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: 1.24.1 -> 1.24.2
-Date: Tue, 29 Sep 2026 12:35:16 +0000
-Message-ID: <568196.merged.1790685316@nixpkgs.nixlore.dev>
-In-Reply-To: <568196@nixpkgs.nixlore.dev>
-References: <568196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] groff: 1.24.1 -> 1.24.2
+Date: Tue, 29 Sep 2026 12:35:52 +0000
+Message-ID: <568239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568196
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f3bcff6682c7a7d1b7c968cd9b5686a84e43f4f.
+Bot-based backport to `staging-26.05`, triggered by a label in #568196.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568239
+base-commit: 7d990c52b0e50ad96757b6dd4804a4f393b18f9e
