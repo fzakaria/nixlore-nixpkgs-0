@@ -1,72 +1,132 @@
 From: "silentpager-rocks" <259809885+silentpager-rocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] autobrr: 1.84.0 -> 1.87.0
-Date: Tue, 29 Sep 2026 13:44:26 +0000
-Message-ID: <568265.patch.2e995dc90d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/autobrr: remove secretFile
+Date: Tue, 29 Sep 2026 13:44:27 +0000
+Message-ID: <568265.patch.64eb5ef748c9@nixpkgs.nixlore.dev>
 In-Reply-To: <568265@nixpkgs.nixlore.dev>
 References: <568265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568265/commits/2e995dc90d67d23c432eeacb67dd8320e6f49db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568265/commits/64eb5ef748c91b21a6f808bbfbdaee48aaf2589e
 X-GitHub-Login: silentpager-rocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+autobrr no longer uses a session secret since version 1.82.0.
 ---
- pkgs/by-name/au/autobrr/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/services/misc/autobrr.nix       | 26 ++++++-------------
+ nixos/tests/autobrr.nix                       | 25 +++++-------------
+ 3 files changed, 17 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index 408fc6f02273..d0539329fe7c 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   stdenvNoCC,
-   nix-update-script,
-@@ -15,12 +15,12 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 26a2ab83da50..177f8bba68cc 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -148,6 +148,8 @@
  
- let
-   pname = "autobrr";
--  version = "1.84.0";
-+  version = "1.87.0";
-   src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
-     tag = "v${version}";
--    hash = "sha256-LogNcJO4Zasi0tareJzlNv/xPgN65e8HkdUZOC279PE=";
-+    hash = "sha256-u0gcSgexI8Rw9Fsh6xcb0dDmCxbghAyXVIyUG6jtq9g=";
-   };
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   autobrr-web = stdenvNoCC.mkDerivation {
-@@ -44,7 +44,7 @@ let
-         ;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-wTbdQ3Stp4Wp0a89Bb+2uwCo78xuAi8JMpjPk501wXw=";
-+      hash = "sha256-GBe6c0sjj/gaLOrtGVmcjaQ5c7E9mhYvbLhRSViv7s8=";
-     };
- 
-     postBuild = ''
-@@ -56,14 +56,14 @@ let
-     '';
-   };
++- `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
++
+ - Artalk has been updated to 2.10.0. Its default configuration and data
+   directory discovery changed; see the [upstream migration
+   guide](https://artalk.js.org/en/guide/releases/v2.10.0.html) when invoking
+diff --git a/nixos/modules/services/misc/autobrr.nix b/nixos/modules/services/misc/autobrr.nix
+index 47ada630cd82..250808da210f 100644
+--- a/nixos/modules/services/misc/autobrr.nix
++++ b/nixos/modules/services/misc/autobrr.nix
+@@ -11,6 +11,14 @@ let
+   configFile = configFormat.generate "autobrr.toml" cfg.settings;
  in
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   inherit
-     pname
-     version
-     src
-     ;
+ {
++  imports = [
++    (lib.mkRemovedOptionModule [
++      "services"
++      "autobrr"
++      "secretFile"
++    ] "autobrr no longer uses a session secret since version 1.82.0.")
++  ];
++
+   options = {
+     services.autobrr = {
+       enable = lib.mkEnableOption "Autobrr";
+@@ -21,11 +29,6 @@ in
+         description = "Open ports in the firewall for the Autobrr web interface.";
+       };
  
--  vendorHash = "sha256-mf6luYjIelHYf0TtidY/S5wplIIUqUpadt8DvPq9154=";
-+  vendorHash = "sha256-Mo+XAYe1bNVO89dDBoMsBnxcxhEgu/EdwqrA5RUjSrw=";
+-      secretFile = lib.mkOption {
+-        type = lib.types.path;
+-        description = "File containing the session secret for the Autobrr web interface.";
+-      };
+-
+       settings = lib.mkOption {
+         type = lib.types.submodule {
+           freeformType = configFormat.type;
+@@ -67,17 +70,6 @@ in
+   };
  
-   preBuild = ''
-     cp -r ${finalAttrs.passthru.autobrr-web}/* web/dist
+   config = lib.mkIf cfg.enable {
+-    assertions = [
+-      {
+-        assertion = !(cfg.settings ? sessionSecret);
+-        message = ''
+-          Session secrets should not be passed via settings, as
+-          these are stored in the world-readable nix store.
+-
+-          Use the secretFile option instead.'';
+-      }
+-    ];
+-
+     systemd = {
+       tmpfiles.settings = {
+         "10-autobrr" = {
+@@ -101,8 +93,6 @@ in
+         serviceConfig = {
+           Type = "simple";
+           DynamicUser = true;
+-          LoadCredential = "sessionSecret:${cfg.secretFile}";
+-          Environment = [ "AUTOBRR__SESSION_SECRET_FILE=%d/sessionSecret" ];
+           StateDirectory = "autobrr";
+           ExecStart = "${lib.getExe cfg.package} --config %S/autobrr";
+           Restart = "on-failure";
+diff --git a/nixos/tests/autobrr.nix b/nixos/tests/autobrr.nix
+index 96f62b892dbd..326be69da816 100644
+--- a/nixos/tests/autobrr.nix
++++ b/nixos/tests/autobrr.nix
+@@ -4,28 +4,17 @@
+   name = "autobrr";
+   meta.maintainers = with lib.maintainers; [ av-gal ];
+ 
+-  nodes.machine =
+-    { pkgs, ... }:
+-    let
+-      # We create this secret in the Nix store (making it readable by everyone).
+-      # DO NOT DO THIS OUTSIDE OF TESTS!!
+-      testSecretFile = pkgs.writeText "session_secret" "not-secret";
+-    in
+-    {
++  nodes.machine = {
++    services.autobrr.enable = true;
++
++    # Use port other than default to test if settings options work.
++    specialisation.settingsPort.configuration = {
+       services.autobrr = {
+         enable = true;
+-        secretFile = testSecretFile;
+-      };
+-
+-      # Use port other than default to test if settings options work.
+-      specialisation.settingsPort.configuration = {
+-        services.autobrr = {
+-          enable = true;
+-          secretFile = testSecretFile;
+-          settings.port = 7777;
+-        };
++        settings.port = 7777;
+       };
+     };
++  };
+ 
+   testScript =
+     { nodes, ... }:
