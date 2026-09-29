@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "de-odex" <de-odex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-guardian: 3.3.3 -> 3.4.1
-Date: Mon, 28 Sep 2026 11:56:40 +0000
-Message-ID: <561911.closed.1790596600@nixpkgs.nixlore.dev>
-In-Reply-To: <561911@nixpkgs.nixlore.dev>
-References: <561911@nixpkgs.nixlore.dev>
+Subject: Re: plasma-workspace: fontconfig patch prevents saving font settings outside of Nix
+Date: Tue, 29 Sep 2026 17:07:53 +0000
+Message-ID: <561864.c5894961634@nixpkgs.nixlore.dev>
+In-Reply-To: <561864@nixpkgs.nixlore.dev>
+References: <561864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561864#issuecomment-5894961634
+X-GitHub-Login: de-odex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I ended up not having time, sorry, reopening
