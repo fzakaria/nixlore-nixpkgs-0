@@ -1,221 +1,86 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] audiobookshelf: refactor to finalAttrs and separate client package file
-Date: Tue, 29 Sep 2026 17:58:58 +0000
-Message-ID: <568338.patch.6c8f7315285a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] audiobookshelf: 2.36.1 -> 2.37.0
+Date: Tue, 29 Sep 2026 17:58:59 +0000
+Message-ID: <568338.patch.a5ef935896e3@nixpkgs.nixlore.dev>
 In-Reply-To: <568338@nixpkgs.nixlore.dev>
 References: <568338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568338/commits/6c8f7315285a2244683665e09c3766ee90e9a4c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568338/commits/a5ef935896e3959fae2ef05f171be30fc2526cc5
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/advplyr/audiobookshelf/releases/tag/v2.37.0
 ---
- pkgs/by-name/au/audiobookshelf/client.nix  | 23 +++++++++
- pkgs/by-name/au/audiobookshelf/package.nix | 60 +++++++---------------
- pkgs/by-name/au/audiobookshelf/update.sh   | 42 ---------------
- 3 files changed, 42 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/au/audiobookshelf/client.nix
- delete mode 100755 pkgs/by-name/au/audiobookshelf/update.sh
+ pkgs/by-name/au/audiobookshelf/client.nix  |  2 +-
+ pkgs/by-name/au/audiobookshelf/package.nix | 13 +++++++------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/au/audiobookshelf/client.nix b/pkgs/by-name/au/audiobookshelf/client.nix
-new file mode 100644
-index 000000000000..0db3ae465087
---- /dev/null
+index 0db3ae465087..92d4469d7231 100644
+--- a/pkgs/by-name/au/audiobookshelf/client.nix
 +++ b/pkgs/by-name/au/audiobookshelf/client.nix
-@@ -0,0 +1,23 @@
-+{
-+  src,
-+  version,
-+
-+  buildNpmPackage,
-+  nodejs,
-+}:
-+buildNpmPackage {
-+  pname = "audiobookshelf-client";
-+  inherit version nodejs;
-+
-+  src = "${src}/client";
-+
-+  npmDepsHash = "sha256-g3Y/4UU2YH/CeU8Z/NNkLP0OTeBM+4/rQfL406uVdio=";
-+
-+  env = {
-+    # don't download the Cypress binary
-+    CYPRESS_INSTALL_BINARY = 0;
-+    NODE_OPTIONS = "--openssl-legacy-provider";
-+  };
-+
-+  npmBuildScript = "generate";
-+}
+@@ -11,7 +11,7 @@ buildNpmPackage {
+ 
+   src = "${src}/client";
+ 
+-  npmDepsHash = "sha256-g3Y/4UU2YH/CeU8Z/NNkLP0OTeBM+4/rQfL406uVdio=";
++  npmDepsHash = "sha256-l7vdcggcVs9LYQ7DLumUUh67lxZ5giVMrtwUU6prfwI=";
+ 
+   env = {
+     # don't download the Cypress binary
 diff --git a/pkgs/by-name/au/audiobookshelf/package.nix b/pkgs/by-name/au/audiobookshelf/package.nix
-index 6126e97ee04d..2fbfa7eace11 100644
+index 2fbfa7eace11..541bc7c82941 100644
 --- a/pkgs/by-name/au/audiobookshelf/package.nix
 +++ b/pkgs/by-name/au/audiobookshelf/package.nix
-@@ -2,8 +2,8 @@
-   lib,
-   stdenv,
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
--  runCommand,
    buildNpmPackage,
-+  callPackage,
-   nodejs_22,
+   callPackage,
+-  nodejs_22,
++  nodejs_24,
    ffmpeg_8-full,
    nunicode,
-@@ -11,43 +11,12 @@
-   python3,
-   getopt,
-   nixosTests,
-+  nix-update-script,
- }:
+   util-linux,
+@@ -16,6 +16,7 @@
  
  let
    ffmpeg-full = ffmpeg_8-full;
++  nodejs = nodejs_24;
  
--  source = {
--    version = "2.36.1";
--    hash = "sha256-HBaTTfZEbhR2n/XafScZB/gX29erTQHZ+IdErwhA11A=";
--    npmDepsHash = "sha256-kp0LbSKaHTBppeyfLAFrGYnSWS3V2trO5yaZWoxVPo8=";
--    clientNpmDepsHash = "sha256-g3Y/4UU2YH/CeU8Z/NNkLP0OTeBM+4/rQfL406uVdio=";
--  };
--
--  src = fetchFromGitHub {
--    owner = "advplyr";
--    repo = "audiobookshelf";
--    tag = "v${source.version}";
--    inherit (source) hash;
--  };
--
--  client = buildNpmPackage {
--    pname = "audiobookshelf-client";
--    inherit (source) version;
--
--    nodejs = nodejs_22;
--
--    src = runCommand "cp-source" { } ''
--      cp -r ${src}/client $out
--    '';
--
--    # don't download the Cypress binary
--    CYPRESS_INSTALL_BINARY = 0;
--    NODE_OPTIONS = "--openssl-legacy-provider";
--
--    npmBuildScript = "generate";
--    npmDepsHash = source.clientNpmDepsHash;
--  };
--
    wrapper = import ./wrapper.nix {
      inherit
-       stdenv
-@@ -56,13 +25,20 @@ let
-       getopt
-       ;
-   };
--
+@@ -28,18 +29,18 @@ let
  in
--buildNpmPackage {
-+buildNpmPackage (finalAttrs: {
+ buildNpmPackage (finalAttrs: {
    pname = "audiobookshelf";
-+  version = "2.36.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "advplyr";
-+    repo = "audiobookshelf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HBaTTfZEbhR2n/XafScZB/gX29erTQHZ+IdErwhA11A=";
-+  };
-+
-+  npmDepsHash = "sha256-kp0LbSKaHTBppeyfLAFrGYnSWS3V2trO5yaZWoxVPo8=";
+-  version = "2.36.1";
++  version = "2.37.0";
  
--  inherit src;
--  inherit (source) npmDepsHash version;
-   nodejs = nodejs_22;
+   src = fetchFromGitHub {
+     owner = "advplyr";
+     repo = "audiobookshelf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HBaTTfZEbhR2n/XafScZB/gX29erTQHZ+IdErwhA11A=";
++    hash = "sha256-zo9xByg1QMdqfy161rnmfJ0Mt5CJvKbZIMijj2kQpQM=";
+   };
+ 
+-  npmDepsHash = "sha256-kp0LbSKaHTBppeyfLAFrGYnSWS3V2trO5yaZWoxVPo8=";
++  npmDepsHash = "sha256-S9RGAc5ge+ULtRMbiY1ZOaxY5Ra2ltZdCHcGbkhUxzs=";
+ 
+-  nodejs = nodejs_22;
++  inherit nodejs;
  
    buildInputs = [ util-linux ];
-@@ -71,12 +47,14 @@ buildNpmPackage {
-   dontNpmBuild = true;
-   npmInstallFlags = [ "--only-production" ];
- 
-+  client = callPackage ./client.nix { inherit (finalAttrs) src version nodejs; };
-+
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir -p $out/opt/client
-     cp -r index.js server package* node_modules $out/opt/
--    cp -r ${client}/lib/node_modules/audiobookshelf-client/dist $out/opt/client/dist
-+    cp -r ${finalAttrs.client}/lib/node_modules/audiobookshelf-client/dist $out/opt/client/dist
+   nativeBuildInputs = [ python3 ];
+@@ -58,7 +59,7 @@ buildNpmPackage (finalAttrs: {
      mkdir $out/bin
  
      echo '${wrapper}' > $out/bin/audiobookshelf
-@@ -89,13 +67,13 @@ buildNpmPackage {
+-    echo "  exec ${nodejs_22}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
++    echo "  exec ${finalAttrs.nodejs}/bin/node $out/opt/index.js" >> $out/bin/audiobookshelf
  
-   passthru = {
-     tests.basic = nixosTests.audiobookshelf;
--    updateScript = ./update.sh;
-+    updateScript = nix-update-script { extraArgs = [ "--subpackage=client" ]; };
-   };
+     chmod +x $out/bin/audiobookshelf
  
-   meta = {
-     homepage = "https://www.audiobookshelf.org/";
-     description = "Self-hosted audiobook and podcast server";
--    changelog = "https://github.com/advplyr/audiobookshelf/releases/tag/v${source.version}";
-+    changelog = "https://github.com/advplyr/audiobookshelf/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [
-       jvanbruegge
-@@ -105,4 +83,4 @@ buildNpmPackage {
-     platforms = lib.platforms.linux;
-     mainProgram = "audiobookshelf";
-   };
--}
-+})
-diff --git a/pkgs/by-name/au/audiobookshelf/update.sh b/pkgs/by-name/au/audiobookshelf/update.sh
-deleted file mode 100755
-index b59b186f9c65..000000000000
---- a/pkgs/by-name/au/audiobookshelf/update.sh
-+++ /dev/null
-@@ -1,42 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl gnused nix-prefetch-git common-updater-scripts jq prefetch-npm-deps ripgrep
--
--set -euo pipefail
--
--ROOT="$(dirname "$(readlink -f "$0")")"
--NIX_DRV="$ROOT/package.nix"
--if [ ! -f "$NIX_DRV" ]; then
--  echo "ERROR: cannot find package.nix in $ROOT"
--  exit 1
--fi
--
--REPO="advplyr/audiobookshelf"
--
--NEW_VER=$(list-git-tags --url=https://github.com/$REPO | rg 'v[0-9\.]*$' | sed -e 's/^v//' | sort -V | tail -n 1)
--OLD_VER=$(nix-instantiate --eval --raw -A audiobookshelf.version)
--
--if [ "$NEW_VER" == "$OLD_VER" ]; then
--  echo "No update needed."
--  exit 0
--fi
--
--replace_hash() {
--  sed -i "s#$1 = \"sha256-.\{44\}\"#$1 = \"$2\"#" "$NIX_DRV"
--}
--
--get_npm_hash() {
--  pushd "$(mktemp -d)" >/dev/null
--  curl -s "https://raw.githubusercontent.com/$REPO/v$NEW_VER/$1" -o package-lock.json
--  prefetch-npm-deps package-lock.json
--  rm -f package-lock.json
--  popd >/dev/null
--}
--
--src_hash() {
--  nix-prefetch-git --url https://github.com/$REPO --rev "refs/tags/v${NEW_VER}" | jq --exit-status --raw-output .hash
--}
--
--sed -i "s/version = \".*\"/version = \"$NEW_VER\"/" "$NIX_DRV"
--replace_hash "hash" "$(src_hash)"
--replace_hash "npmDepsHash" "$(get_npm_hash "package-lock.json")"
--replace_hash "clientNpmDepsHash" "$(get_npm_hash "client/package-lock.json")"
