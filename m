@@ -1,45 +1,51 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenv: add support for static output for any libc
-Date: Tue, 29 Sep 2026 03:23:15 +0000
-Message-ID: <568099.patch.df249fb09ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] musl: split libc.a into separate static output
+Date: Tue, 29 Sep 2026 03:23:16 +0000
+Message-ID: <568099.patch.6dbf885085e9@nixpkgs.nixlore.dev>
 In-Reply-To: <568099@nixpkgs.nixlore.dev>
 References: <568099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568099/commits/df249fb09ee1c95f3c6956204bdc753b8edf1d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568099/commits/6dbf885085e964f0af3b7a176b2df912cda62efc
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81280016f837ee2959fea85dbf7255f5d41b62ee)
----
- pkgs/stdenv/adapters.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+musl's libc.a is ~3MB and is never used in dynamically-linked pkgsMusl. Splitting this
+into a seperate output allows for this to only be fetched when actually needed.
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index fb15a93de819..f5833ec85eeb 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -121,11 +121,16 @@ rec {
-             )
-         );
-       }
--      // lib.optionalAttrs (stdenv0.hostPlatform.libc == "glibc") {
--        extraBuildInputs = (old.extraBuildInputs or [ ]) ++ [
--          pkgs.glibc.static
--        ];
--      }
-+      // (
-+        let
-+          libc = stdenv0.cc.libc or null;
-+        in
-+        lib.optionalAttrs (libc != null && libc ? static) {
-+          extraBuildInputs = (old.extraBuildInputs or [ ]) ++ [
-+            libc.static
-+          ];
-+        }
-+      )
-     );
+Context: I have a ~31MB image using dynamically linked musl, meaning that libc.a here
+is actually ~10% of the entire image.
+
+(cherry picked from commit 1bb94dd13ad388c6b279a046afaa292e56312491)
+---
+ pkgs/by-name/mu/musl/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
+index d58e1892367c..0c98a01d8215 100644
+--- a/pkgs/by-name/mu/musl/package.nix
++++ b/pkgs/by-name/mu/musl/package.nix
+@@ -121,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "bin"
+     "dev"
++    "static"
+   ];
  
-   # Return a modified stdenv that builds static libraries instead of
+   dontDisableStatic = true;
+@@ -172,6 +173,13 @@ stdenv.mkDerivation (finalAttrs: {
+     install -D ${queue_h} $dev/include/sys/queue.h
+     install -D ${cdefs_h} $dev/include/sys/cdefs.h
+     install -D ${tree_h} $dev/include/sys/tree.h
++  ''
++  + ''
++    mkdir -p $static/lib
++    mv $out/lib/*.a $static/lib
++    for a in $static/lib/lib*_nonshared.a; do
++      if [ -e "$a" ]; then mv "$a" $out/lib; fi
++    done
+   '';
+ 
+   passthru = {
