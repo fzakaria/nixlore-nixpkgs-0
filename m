@@ -1,49 +1,35 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: skip libc-ldflags-before if it doesn't exist
-Date: Tue, 29 Sep 2026 03:44:15 +0000
-Message-ID: <568104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: skip libc-ldflags-before if it doesn't exist
+Date: Tue, 29 Sep 2026 03:44:16 +0000
+Message-ID: <568104.patch.325485ffb645@nixpkgs.nixlore.dev>
+In-Reply-To: <568104@nixpkgs.nixlore.dev>
+References: <568104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568104/commits/325485ffb64547066f15a64928167fc2fe250b69
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not all bintools (e.g. busybox) have `nix-support/libc-ldflags-before`. This fixes an error that shows up when that is the case (benign because of the `|| true` but unnecessary noise and the existing approach is less readable).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9716f93230eefbceb2512cd6a2f435bde28e1efe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568104
-base-commit: c83ea88f6b7437cb285ce77d1f1d1ea06aab4837
+ pkgs/development/compilers/gcc/common/builder.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index e1e8a96ea8a3..2960b340140a 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -57,7 +57,10 @@ originalAttrs:
+               if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
+                   # Figure out what extra flags when linking to pass to the gcc
+                   # compilers being generated to make sure that they use our libc.
+-                  extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
++                  extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags"))
++                  if [[ -e "''${!curBintools}/nix-support/libc-ldflags-before" ]]; then
++                      extraLDFlags+=($(< "''${!curBintools}/nix-support/libc-ldflags-before"))
++                  fi
+                   if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
+                       extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
+                   fi
