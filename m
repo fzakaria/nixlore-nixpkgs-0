@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honggfuzz: 2.6-unstable-2026-06-19 -> 2.6-unstable-2026-09-25
-Date: Tue, 29 Sep 2026 14:24:56 +0000
-Message-ID: <568285.patch.952bc1be1eae@nixpkgs.nixlore.dev>
-In-Reply-To: <568285@nixpkgs.nixlore.dev>
-References: <568285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.13 -> 0.10.14
+Date: Tue, 29 Sep 2026 14:26:14 +0000
+Message-ID: <568070.c5892274990@nixpkgs.nixlore.dev>
+In-Reply-To: <568070@nixpkgs.nixlore.dev>
+References: <568070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568285/commits/952bc1be1eaedec8527ba28aa826f945b42ffa91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568070#issuecomment-5892274990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/honggfuzz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Kladki wants to merge this PR.
 
-diff --git a/pkgs/by-name/ho/honggfuzz/package.nix b/pkgs/by-name/ho/honggfuzz/package.nix
-index 7de83d8baf72..d4b41dd7ccab 100644
---- a/pkgs/by-name/ho/honggfuzz/package.nix
-+++ b/pkgs/by-name/ho/honggfuzz/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "honggfuzz";
--  version = "2.6-unstable-2026-06-19";
-+  version = "2.6-unstable-2026-09-25";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "honggfuzz";
--    rev = "cf8b66a4d09f4d4d786d96e3c46d9141fb4e98e2";
--    hash = "sha256-cu7VLQvdmgYIbWhAiZjG5wkO/b5+FoBmXp/SlYmykF0=";
-+    rev = "940b958dfeb6f9131fd846cae31fcc0fe996ae98";
-+    hash = "sha256-cfCG1rGfiAs7Oq+dJ904kaW6NmvOPG3cfmSgQFW42FU=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Kladki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Kladki is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
