@@ -1,49 +1,59 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cliproxyapi: 7.3.10 -> 8.0.4
-Date: Tue, 29 Sep 2026 23:27:59 +0000
-Message-ID: <568429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cliproxyapi: 7.3.10 -> 8.0.4
+Date: Tue, 29 Sep 2026 23:28:00 +0000
+Message-ID: <568429.patch.82966f901836@nixpkgs.nixlore.dev>
+In-Reply-To: <568429@nixpkgs.nixlore.dev>
+References: <568429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568429/commits/82966f901836ebb2ad71b739d785befd5532aff1
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/router-for-me/CLIProxyAPI/compare/v7.3.10...v8.0.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568429
-base-commit: 6adce641b596aac2c69f7217d061019642834c4d
+ pkgs/by-name/cl/cliproxyapi/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 790762b44404..9f77e1d22ca6 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
++  nixosTests,
+   versionCheckHook,
+ }:
+ 
+@@ -10,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "7.3.10";
++  version = "8.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pKguqvvQA1IVIE4f3qQbZ8VOWEcY4evkyacyYt36+T8=";
++    hash = "sha256-CQ4kjO8XaGdVGFkO9MvbPMO9PrO3sTKCN706mbzOj9g=";
+   };
+ 
+   vendorHash = "sha256-r3yWkdMcM40G9jV7MxW/qNv3E9WrHavFilW24quEf+8=";
+@@ -39,7 +40,10 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests = { inherit (nixosTests) cliproxyapi; };
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "Proxy that provides OpenAI/Gemini/Claude/Codex/Grok compatible API interfaces";
