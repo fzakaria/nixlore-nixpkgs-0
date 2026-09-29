@@ -1,75 +1,38 @@
 From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nordvpn: expand checkPhase test coverage
-Date: Tue, 29 Sep 2026 14:42:20 +0000
-Message-ID: <568291.patch.4a156cc7b4e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/nordvpn: load tun/wireguard kernel modules explicitly
+Date: Tue, 29 Sep 2026 14:42:21 +0000
+Message-ID: <568291.patch.4c0bed7dabbc@nixpkgs.nixlore.dev>
 In-Reply-To: <568291@nixpkgs.nixlore.dev>
 References: <568291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568291/commits/4a156cc7b4e499c3f3a8888c78d58ed6ab3e41b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568291/commits/4c0bed7dabbc1a2c4d5658ac095e42f87e4d26af
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run cli/fileshare/norduser tests recursively, and run the daemon test
-suite with an explicit skip list for tests requiring network access,
-root/CAP_NET_ADMIN, or network state the sandbox does not provide.
-
-Join the skip patterns into one quoted regex. Splitting shell string
-fragments across indented lines left a trailing empty alternative in
-the first argument, unintentionally skipping all daemon tests.
+Previously relied on them being loaded some other way.
 
 Co-authored-by: different-error <tundra.louse2584@eagereverest.com>
 Assisted-by: Claude Code (Sonnet 5, claude-sonnet-5)
-Assisted-by: OpenCode (GPT-6.1 Sol, openai/gpt-6.1-sol)
 ---
- pkgs/by-name/no/nordvpn/cli.nix | 35 ++++++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/nordvpn.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/no/nordvpn/cli.nix b/pkgs/by-name/no/nordvpn/cli.nix
-index 13078bf4bc64..9d7a01df5085 100644
---- a/pkgs/by-name/no/nordvpn/cli.nix
-+++ b/pkgs/by-name/no/nordvpn/cli.nix
-@@ -85,11 +85,36 @@ buildGoModule (finalAttrs: {
-   checkPhase = ''
-     runHook preCheck
+diff --git a/nixos/modules/services/networking/nordvpn.nix b/nixos/modules/services/networking/nordvpn.nix
+index 02c3379c89c1..13ddb51452ea 100644
+--- a/nixos/modules/services/networking/nordvpn.nix
++++ b/nixos/modules/services/networking/nordvpn.nix
+@@ -99,6 +99,11 @@ in
+       nordvpn
+     ];
  
--    go test ./cli
--    # skip tests that require network access
--    go test ./daemon -skip \
--        'TestTransports|TestH1Transport_RoundTrip|Test.*FileList_RealURL'
--    go test ./norduser
-+    go test ./cli/...
-+    go test ./fileshare/...
-+    go test ./norduser/...
++    boot.kernelModules = [
++      "tun" # needed by openvpn
++      "wireguard" # needed by nordlynx
++    ];
 +
-+    # skip tests requiring network access, root/CAP_NET_ADMIN,
-+    # or network state the sandbox doesn't provide
-+    # skip libtelio tests as the package lacks meshnet support
-+    go test $(go list ./daemon/... | grep -v /daemon/vpn/nordlynx/libtelio) -skip ${
-+      lib.escapeShellArg (
-+        lib.concatStringsSep "|" [
-+          "Test.*FileList_RealURL"
-+          "TestAddAllowlistRules"
-+          "TestAddDevice"
-+          "TestConnectionInfo_TransferRatesShallBeProvidedOnlyForConnectedState"
-+          "TestCustomTable"
-+          "TestDiscoverNameserverIp"
-+          "TestFwmarkRule"
-+          "TestH1Transport_RoundTrip"
-+          "TestMeshnetRuleset"
-+          "TestMultiFwmarkRule"
-+          "TestNetlinkManager_SetUnset"
-+          "TestRouter_Add"
-+          "TestSetMTU"
-+          "TestSuppressRule"
-+          "TestTransports"
-+          "TestUpWGInterface"
-+          "TestVPNRuleset"
-+        ]
-+      )
-+    }
- 
-     runHook postCheck
-   '';
+     systemd.services.nordvpnd = {
+       after = [ "network-online.target" ];
+       description = "NordVPN daemon.";
