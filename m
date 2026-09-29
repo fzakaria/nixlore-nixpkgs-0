@@ -1,41 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] glslang: 16.4.0 -> 16.6.0
-Date: Tue, 29 Sep 2026 07:24:46 +0000
-Message-ID: <568165.patch.da762d865648@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] vulkan-headers: 1.4.357.0 -> 1.4.363.0
+Date: Tue, 29 Sep 2026 07:24:47 +0000
+Message-ID: <568165.patch.0215b39c68be@nixpkgs.nixlore.dev>
 In-Reply-To: <568165@nixpkgs.nixlore.dev>
 References: <568165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568165/commits/da762d865648cbad48a27413489555a132483cfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568165/commits/0215b39c68becf0556d761669d443b802e176cbb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/glslang/compare/16.4.0...16.6.0
-
-Changelog: https://github.com/KhronosGroup/glslang/blob/16.6.0/CHANGES.md
+Diff: https://github.com/KhronosGroup/Vulkan-Headers/compare/vulkan-sdk-1.4.357.0...vulkan-sdk-1.4.363.0
 ---
- pkgs/by-name/gl/glslang/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-headers/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glslang/package.nix b/pkgs/by-name/gl/glslang/package.nix
-index 9e731fb4f47b..7d9f91dba15c 100644
---- a/pkgs/by-name/gl/glslang/package.nix
-+++ b/pkgs/by-name/gl/glslang/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/vu/vulkan-headers/package.nix b/pkgs/by-name/vu/vulkan-headers/package.nix
+index 7b1b5e59ebe7..31db11f04ffa 100644
+--- a/pkgs/by-name/vu/vulkan-headers/package.nix
++++ b/pkgs/by-name/vu/vulkan-headers/package.nix
+@@ -7,7 +7,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glslang";
--  version = "16.4.0";
-+  version = "16.6.0";
+   pname = "vulkan-headers";
+-  version = "1.4.357.0";
++  version = "1.4.363.0";
  
-   src = fetchFromGitHub {
+   # Adding `ninja` here to enable Ninja backend. Otherwise on gcc-14 or
+   # later the build fails as:
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "KhronosGroup";
-     repo = "glslang";
-     tag = finalAttrs.version;
--    hash = "sha256-nPXwBROAj/zYccM5Lydwws13e/nW96gm+f4218sQhE8=";
-+    hash = "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8=";
+     repo = "Vulkan-Headers";
+     rev = "vulkan-sdk-${finalAttrs.version}";
+-    hash = "sha256-tAYvYx/Mqvf/I177xmx7oLZVc7S7GK3MArY3i+FCYuw=";
++    hash = "sha256-E/SBlMW1oUeUT0MtWzQp0k+OSZLc9ho7g+1oTd7z7+Y=";
    };
  
-   outputs = [
+   passthru.updateScript = ./update.sh;
