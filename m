@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "agowa" <agowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwts: 26.07.00 -> 26.09.00
-Date: Tue, 29 Sep 2026 18:25:18 +0000
-Message-ID: <568342.patch.ae080cd75b14@nixpkgs.nixlore.dev>
-In-Reply-To: <568342@nixpkgs.nixlore.dev>
-References: <568342@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_makemkv_1.18.4_=E2=86=92_2.0.0?=
+Date: Tue, 29 Sep 2026 18:27:05 +0000
+Message-ID: <568343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568342/commits/ae080cd75b1469ce205d6b5585e553908945abed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568343
+X-GitHub-Login: agowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fwts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-index c1a893b72b24..f703268fed1a 100644
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ b/pkgs/os-specific/linux/fwts/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwts";
--  version = "26.07.00";
-+  version = "26.09.00";
- 
-   src = fetchFromGitHub {
-     owner = "fwts";
-     repo = "fwts";
-     rev = "V${finalAttrs.version}";
--    hash = "sha256-82rk3yOvQCBfq833xiD82QParDJi8voszMGp47UR0qk=";
-+    hash = "sha256-TD4MygsyS0GJcsl1+nrLaSKSqMGm8YfbT83INfUdGYM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (26.11)
+
+### Package name
+
+makemkv
+
+### Upstream version
+
+2.0.0
+
+### Nixpkgs version
+
+1.18.4
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+https://forum.makemkv.com/forum/viewtopic.php?f=3&t=224
+
+### Notify maintainers
+
+@jchv 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568343
