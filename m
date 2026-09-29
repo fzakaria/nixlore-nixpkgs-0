@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dbgate Files Endpoint runners.js files path traversal
-Date: Tue, 29 Sep 2026 06:16:46 +0000
-Message-ID: <568139@nixpkgs.nixlore.dev>
+Subject: SiYuan before v3.8.4 Information Disclosure via getCurrentAttrViewImages
+Date: Tue, 29 Sep 2026 06:16:51 +0000
+Message-ID: <568140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568140
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2808)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2809)
 
-## [CVE-2026-101070](https://nvd.nist.gov/vuln/detail/CVE-2026-101070)
+## [CVE-2026-101092](https://nvd.nist.gov/vuln/detail/CVE-2026-101092)
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -27,7 +27,6 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
@@ -48,22 +47,21 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**dbgate Files Endpoint runners.js files path traversal**
-A security vulnerability has been detected in dbgate up to 7.3.1. Affected by this vulnerability is the function files of the file packages/api/src/controllers/runners.js of the component Files Endpoint. The manipulation of the argument runid leads to path traversal. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
+**SiYuan before v3.8.4 Information Disclosure via getCurrentAttrViewImages**
+SiYuan before v3.8.4 fails to enforce publish-access checks in the getCurrentAttrViewImages endpoint, allowing publish readers to retrieve image asset paths from unauthorized databases. Attackers can call the endpoint with an unrendered database identifier obtained through related endpoints to leak detached-row image asset paths and filenames that the rendering endpoint would deny.
 
 ### References
 
-- [VDB-410928 | dbgate Files Endpoint runners.js files path traversal](https://vuldb.com/vuln/410928) (`technical-description`, `vdb-entry`)
-- [VDB-410928 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/410928/cti) (`signature`, `permissions-required`)
-- [CVE-2026-101070 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-101070) (`third-party-advisory`)
-- [Submit #929035 | dbgate <= 7.2.5 Path Traversal](https://vuldb.com/submit/929035) (`third-party-advisory`)
-- https://github.com/0xGenesi/CVE/blob/main/dbgate_runners_files_path_traversal.md (`exploit`)
+- [GitHub Security Advisory (GHSA-j9p6-5639-gf4f)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-j9p6-5639-gf4f) (`vendor-advisory`)
+- https://github.com/siyuan-note/siyuan/commit/48229dc76ce4212fe42295393af617947b157c15 (`patch`)
+- [VulnCheck Advisory: SiYuan before v3.8.4 Information Disclosure via getCurrentAttrViewImages](https://www.vulncheck.com/advisories/siyuan-before-3.8.4-information-disclosure-via-getcurrentattrviewimages) (`third-party-advisory`)
 
 ### Affected packages
 
-- `dbgate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dbgate+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @luftmensch-luftmensch
+- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @L-Trump, @mtul0729, @TomaSajt
 
 # Next steps
 
@@ -71,4 +69,4 @@ Affected package maintainers: cc @luftmensch-luftmensch
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568139
+GitHub: https://github.com/NixOS/nixpkgs/issues/568140
