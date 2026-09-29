@@ -1,26 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Fri, 25 Sep 2026 22:28:14 +0000
-Message-ID: <456521.r5323290119@nixpkgs.nixlore.dev>
-In-Reply-To: <456521@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythia: init at 0-oct31-2024
+Date: Tue, 29 Sep 2026 16:43:03 +0000
+Message-ID: <456538.c5894575958@nixpkgs.nixlore.dev>
+In-Reply-To: <456538@nixpkgs.nixlore.dev>
+References: <456538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#pullrequestreview-5323290119
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456538#issuecomment-5894575958
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+> @Nxllpointer I'd love if you checked #562711 out and poked around it a bit :3
+> 
+> @ungeskriptet let me know if I should put this package into my PR, or if you want to continue this, either way I think the best thing to do to avoid the naming conflict is to rename this package to `rhythia-legacy`
 
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Sorry for the late reply, feel free to put this into your PR.
