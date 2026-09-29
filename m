@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httplib: 0.56.0 -> 0.58.0
-Date: Tue, 29 Sep 2026 19:39:26 +0000
-Message-ID: <568064.r5357485170@nixpkgs.nixlore.dev>
-In-Reply-To: <568064@nixpkgs.nixlore.dev>
-References: <568064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
+Date: Tue, 29 Sep 2026 19:41:37 +0000
+Message-ID: <568349.c5897361764@nixpkgs.nixlore.dev>
+In-Reply-To: <568349@nixpkgs.nixlore.dev>
+References: <568349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568064#pullrequestreview-5357485170
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-5897361764
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568349`
+Commit: `404618c3bd48dd01ceb60a2067765b8c14908be1`
+
+---
+### `x86_64-linux`
