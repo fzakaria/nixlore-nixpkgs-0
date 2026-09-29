@@ -1,41 +1,41 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] perlPackages.HTMLParser: 3.81 -> 3.85
-Date: Tue, 29 Sep 2026 13:31:34 +0000
-Message-ID: <568258.patch.09bbf90e12da@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] perlPackages.NetStatsd: 0.12 -> 0.13
+Date: Tue, 29 Sep 2026 13:31:35 +0000
+Message-ID: <568258.patch.5be34527fc67@nixpkgs.nixlore.dev>
 In-Reply-To: <568258@nixpkgs.nixlore.dev>
 References: <568258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/09bbf90e12da63cc2eae23b4a1b71f3910a29e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258/commits/5be34527fc67abdd8b142b3878ee24ef851d739a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-8829.
+Fixes CVE-2026-46739.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit 7a4c9efd01e0980532edff7245f49768ad1deb01)
+(cherry picked from commit 9020587aa04036671788a5745f2ea63df581b064)
 ---
  pkgs/top-level/perl-packages.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a112470336b0..dd180aaf582f 100644
+index dd180aaf582f..0fb71ea2d892 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16302,10 +16302,10 @@ with self;
+@@ -26403,10 +26403,10 @@ with self;
  
-   HTMLParser = buildPerlPackage {
-     pname = "HTML-Parser";
--    version = "3.81";
-+    version = "3.85";
+   NetStatsd = buildPerlPackage {
+     pname = "Net-Statsd";
+-    version = "0.12";
++    version = "0.13";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTML-Parser-3.81.tar.gz";
--      hash = "sha256-wJEKXI+S+IF+3QbM/SJLocLr6MEPVR8DJYeh/IPWL/I=";
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTML-Parser-3.85.tar.gz";
-+      hash = "sha256-/UK6ar4HJBzwrVe+JGw5gAZfaD5EZeWbRq+e/ryODHE=";
+-      url = "mirror://cpan/authors/id/C/CO/COSIMO/Net-Statsd-0.12.tar.gz";
+-      hash = "sha256-Y+RTYD2hZbxtHEygtV7aPSIE8EDFkwSkd4LFqniGVlw=";
++      url = "mirror://cpan/authors/id/C/CO/COSIMO/Net-Statsd-0.13.tar.gz";
++      hash = "sha256-xKYP9dP002ompqR3YxGI7HnNzp4wUMZ6NOm1rikgoQA=";
      };
-     propagatedBuildInputs = [
-       HTMLTagset
+     meta = {
+       description = "Perl client for Etsy's statsd daemon";
