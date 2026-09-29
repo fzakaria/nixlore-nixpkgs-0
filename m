@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.161.0 -> 1.162.0
-Date: Tue, 29 Sep 2026 23:20:54 +0000
-Message-ID: <568329.r5359689795@nixpkgs.nixlore.dev>
-In-Reply-To: <568329@nixpkgs.nixlore.dev>
-References: <568329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shipwright: fix building with gcc16
+Date: Tue, 29 Sep 2026 23:22:11 +0000
+Message-ID: <568412.merged.1790724131@nixpkgs.nixlore.dev>
+In-Reply-To: <568412@nixpkgs.nixlore.dev>
+References: <568412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568329#pullrequestreview-5359689795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568412
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 6adce641b596aac2c69f7217d061019642834c4d.
