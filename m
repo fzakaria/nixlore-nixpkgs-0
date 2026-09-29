@@ -1,145 +1,123 @@
 From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nekobox: init at 5.11.28.3
-Date: Tue, 29 Sep 2026 14:17:18 +0000
-Message-ID: <568280.patch.15101c408833@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nekobox: add module
+Date: Tue, 29 Sep 2026 14:17:19 +0000
+Message-ID: <568280.patch.45b3f7146202@nixpkgs.nixlore.dev>
 In-Reply-To: <568280@nixpkgs.nixlore.dev>
 References: <568280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568280/commits/15101c40883324069ae9eea890325f6af747eab3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568280/commits/45b3f71462023aa99f21900d51e017fc2a617589
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nekobox/package.nix | 120 ++++++++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/ne/nekobox/package.nix
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/nekobox.nix | 85 ++++++++++++++++++++++++++++++
+ 2 files changed, 86 insertions(+)
+ create mode 100644 nixos/modules/programs/nekobox.nix
 
-diff --git a/pkgs/by-name/ne/nekobox/package.nix b/pkgs/by-name/ne/nekobox/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 141722e2e2d7..6beea7ed3fb0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -283,6 +283,7 @@
+   ./programs/nano.nix
+   ./programs/nautilus-open-any-terminal.nix
+   ./programs/nbd.nix
++  ./programs/nekobox.nix
+   ./programs/neovim.nix
+   ./programs/nethoscope.nix
+   ./programs/nexttrace.nix
+diff --git a/nixos/modules/programs/nekobox.nix b/nixos/modules/programs/nekobox.nix
 new file mode 100644
-index 000000000000..2da2ce3f1222
+index 000000000000..560f72975d1d
 --- /dev/null
-+++ b/pkgs/by-name/ne/nekobox/package.nix
-@@ -0,0 +1,120 @@
++++ b/nixos/modules/programs/nekobox.nix
+@@ -0,0 +1,85 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  qt6,
-+  thrift,
-+  boost,
-+  curl,
-+  openssl,
-+  leveldb,
-+  libpsl,
-+  acl,
-+  yaml-cpp,
-+  lmdb,
-+  snappy,
-+  nekobox-core,
++  ...
 +}:
 +
 +let
-+  srslist = fetchurl {
-+    url = "https://github.com/qr243vbi/ruleset/raw/refs/heads/rule-set/srslist.json";
-+    hash = "sha256-25RmGHFSKwdFGFJQZmD4mxYkp7IP8Ko7a8CzIGZf5oM=";
-+  };
++  cfg = config.programs.nekobox;
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nekobox";
-+  version = "5.11.28.3";
++{
++  options.programs.nekobox = {
++    enable = lib.mkEnableOption "NekoBox proxy client";
 +
-+  src = fetchFromGitHub {
-+    owner = "qr243vbi";
-+    repo = "nekobox";
-+    rev = finalAttrs.version;
-+    hash = "sha256-M8gFf7s9/8IFZRDbuQNAZSoQwgEgvzdOeEkjn/7gXGY=";
-+    fetchSubmodules = true;
++    package = lib.mkPackageOption pkgs "nekobox" { };
++
++    tunMode = {
++      enable = lib.mkEnableOption "TUN mode support for NekoBox";
++
++      setuid = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Whether to set the SUID bit on the nekobox-core wrapper instead of capabilities.
++          Useful if capability elevation fails on custom kernels.
++        '';
++      };
++    };
 +  };
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  postPatch = ''
-+    # Prevent upstream CMake from stripping Nix store RPATHs
-+    substituteInPlace cmake/nkr.cmake \
-+      --replace-fail 'COMMAND "''${PATCHELF_EXECUTABLE}" --remove-rpath' 'COMMAND true' \
-+      --replace-fail 'COMMAND "''${CHRPATH_EXECUTABLE}" -d' 'COMMAND true'
++    # Elevated wrappers for TUN interface creation and routing manipulation
++    security.wrappers = lib.mkIf cfg.tunMode.enable {
++      nekobox-core = {
++        source = "${cfg.package.core or cfg.package}/bin/nekobox_core";
++        owner = "root";
++        group = "root";
++        setuid = cfg.tunMode.setuid;
++        capabilities = lib.mkIf (
++          !cfg.tunMode.setuid
++        ) "cap_net_admin,cap_net_raw,cap_net_bind_service,cap_sys_ptrace,cap_dac_read_search+ep";
++      };
 +
-+    # Set proper default program name instead of internal codename "Iblis"
-+    substituteInPlace src/gharqad/ui/mainwindow.cpp \
-+      --replace-fail '"Iblis"' '"NekoBox"'
++      nekobox_core = {
++        source = "${cfg.package.core or cfg.package}/bin/nekobox_core";
++        owner = "root";
++        group = "root";
++        setuid = cfg.tunMode.setuid;
++        capabilities = lib.mkIf (
++          !cfg.tunMode.setuid
++        ) "cap_net_admin,cap_net_raw,cap_net_bind_service,cap_sys_ptrace,cap_dac_read_search+ep";
++      };
++    };
 +
-+    # Blank out compile-time timestamp to avoid displaying 1980-01-01 in window title
-+    substituteInPlace cmake/nkr.cmake \
-+      --replace-fail 'nkr_add_compile_definitions(NKR_TIMESTAMP=\"''${CURRENT_DATE_TIME}\")' \
-+                     'nkr_add_compile_definitions(NKR_TIMESTAMP=\"\")'
-+  '';
++    # Avoid multiple authentication prompts when interacting with systemd-resolved
++    security.polkit.extraConfig =
++      lib.mkIf (cfg.tunMode.enable && !cfg.tunMode.setuid && config.services.resolved.enable)
++        ''
++          polkit.addRule(function(action, subject) {
++            var allowedActionIds = [
++              "org.freedesktop.resolve1.set-domains",
++              "org.freedesktop.resolve1.set-default-route",
++              "org.freedesktop.resolve1.set-dns-servers"
++            ];
 +
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+    qt6.qttools
-+    thrift
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtsvg
-+    qt6.qtdeclarative
-+    qt6.qttools
-+    thrift
-+    boost
-+    curl
-+    openssl
-+    leveldb
-+    libpsl
-+    acl
-+    yaml-cpp
-+    lmdb
-+    snappy
-+  ];
-+
-+  cmakeFlags = [
-+    "-DNKR_DEFAULT_VERSION=${finalAttrs.version}"
-+    # Upstream typo in CMakeLists.txt (EMBEEDING with double 'E')
-+    "-DENABLE_EMOJI_EMBEEDING=ON"
-+  ];
-+
-+  preConfigure = ''
-+    # Provide the default routing ruleset so CMake doesn't attempt internet access
-+    cp ${srslist} srslist.json
-+  '';
-+
-+  postInstall = ''
-+    # Symlink core into $out/bin
-+    ln -s ${nekobox-core}/bin/nekobox_core $out/bin/nekobox_core
-+    ln -s ${nekobox-core}/bin/nekobox_core $out/bin/nekobox-core
-+
-+    # Symlink core into libexec/Iblis where internal assets reside
-+    mkdir -p $out/libexec/Iblis
-+    ln -s ${nekobox-core}/bin/nekobox_core $out/libexec/Iblis/nekobox_core
-+    ln -s ${nekobox-core}/bin/nekobox_core $out/libexec/Iblis/nekobox-core
-+  '';
-+
-+  passthru = {
-+    core = nekobox-core;
++            if (allowedActionIds.indexOf(action.id) !== -1) {
++              try {
++                var parentPid = polkit.spawn(["${lib.getExe' pkgs.procps "ps"}", "-o", "ppid=", subject.pid]).trim();
++                var parentCap = polkit.spawn(["${lib.getExe' pkgs.libcap "getpcaps"}", parentPid]).trim();
++                if (parentCap.includes("cap_net_admin") && parentCap.includes("cap_net_raw")) {
++                  return polkit.Result.YES;
++                }
++              } catch (e) {
++                return polkit.Result.NOT_HANDLED;
++              }
++            }
++            return polkit.Result.NOT_HANDLED;
++          });
++        '';
 +  };
 +
-+  meta = {
-+    description = "NyameBox, The Original NekoBox Rebranded, the cross-platform Qt proxy utility powered by sing-box and Thrift";
-+    homepage = "https://github.com/qr243vbi/nekobox";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ aliheidary1381 ];
-+    mainProgram = "nekobox";
-+    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-+  };
-+})
++  meta.maintainers = with lib.maintainers; [ aliheidary1381 ];
++}
