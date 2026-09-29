@@ -1,42 +1,47 @@
-From: "alex" <alexandermathe1992@gmail.com>
+From: "psmedianator" <psmedianator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliamp: 2.0.1 -> 2.3.0
-Date: Tue, 29 Sep 2026 19:41:43 +0000
-Message-ID: <568358.patch.9807eba4dcbe@nixpkgs.nixlore.dev>
-In-Reply-To: <568358@nixpkgs.nixlore.dev>
-References: <568358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add psmedianator
+Date: Tue, 29 Sep 2026 19:42:34 +0000
+Message-ID: <568359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568358/commits/9807eba4dcbe885c4bccfdffed85d93db1d79c04
-X-GitHub-Login: Mrx436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568359
+X-GitHub-Login: psmedianator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cliamp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/cl/cliamp/package.nix b/pkgs/by-name/cl/cliamp/package.nix
-index 55bd2fa4dc1c..492c63a5f832 100644
---- a/pkgs/by-name/cl/cliamp/package.nix
-+++ b/pkgs/by-name/cl/cliamp/package.nix
-@@ -18,16 +18,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cliamp";
--  version = "2.0.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "bjarneo";
-     repo = "cliamp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r7MrrcVt+/f+iPozn9jaczJmpPv431wAoW8LvHKBtB8=";
-+    hash = "sha256-+q3/AfxHtEYH/gzaiimn0gDx98vlytVsJFfYnq04U9Y=";
-   };
- 
--  vendorHash = "sha256-rtwUWbft5XGEbuBCn0OMCn4TS5Ul+UXJNIqNOzXfU+M=";
-+  vendorHash = "sha256-cythuV9J/Iu+ibRVza8dQ6RHjYKa0hVllc2t6dh3hhs=";
- 
-   ldflags = [
-     "-s"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568359
+base-commit: a038657a4417d4588bb1114f7a7a51ff23ff11d6
