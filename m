@@ -1,43 +1,45 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ttf-bitstream-vera: use finalAttrs
-Date: Tue, 29 Sep 2026 09:36:23 +0000
-Message-ID: <568192.patch.b0f7af74c235@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ttf-bitstream-vera: use `installFonts` hook
+Date: Tue, 29 Sep 2026 09:36:24 +0000
+Message-ID: <568192.patch.4c8834cff85d@nixpkgs.nixlore.dev>
 In-Reply-To: <568192@nixpkgs.nixlore.dev>
 References: <568192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568192/commits/b0f7af74c235126f87cfa87fd90a9738af24af09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568192/commits/4c8834cff85dd9b92bdb732ac2c68a1529a70411
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tt/ttf-bitstream-vera/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tt/ttf-bitstream-vera/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/tt/ttf-bitstream-vera/package.nix b/pkgs/by-name/tt/ttf-bitstream-vera/package.nix
-index 081251d26201..ae237c0f8e54 100644
+index ae237c0f8e54..36e438572359 100644
 --- a/pkgs/by-name/tt/ttf-bitstream-vera/package.nix
 +++ b/pkgs/by-name/tt/ttf-bitstream-vera/package.nix
-@@ -4,12 +4,12 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
    fetchurl,
++  installFonts,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "ttf-bitstream-vera";
-   version = "1.10";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/ttf-bitstream-vera/${lib.versions.majorMinor version}/ttf-bitstream-vera-${version}.tar.bz2";
-+    url = "mirror://gnome/sources/ttf-bitstream-vera/${lib.versions.majorMinor finalAttrs.version}/ttf-bitstream-vera-${finalAttrs.version}.tar.bz2";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -13,13 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
      hash = "sha256-21sn33u7MYA269t1rNPpjxvW62YI+3CmfUeM0kPReNw=";
    };
  
-@@ -22,4 +22,4 @@ stdenvNoCC.mkDerivation rec {
-   '';
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -m444 -Dt $out/share/fonts/truetype *.ttf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
  
    meta.license = lib.licenses.bitstreamVera;
--}
-+})
+ })
