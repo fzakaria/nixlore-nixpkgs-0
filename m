@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fleet: 4.90.1 -> 4.92.1
-Date: Tue, 29 Sep 2026 14:05:09 +0000
-Message-ID: <568275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fleet: 4.90.1 -> 4.92.1
+Date: Tue, 29 Sep 2026 14:05:10 +0000
+Message-ID: <568275.patch.1a709adce3ef@nixpkgs.nixlore.dev>
+In-Reply-To: <568275@nixpkgs.nixlore.dev>
+References: <568275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568275/commits/1a709adce3ef685ba103bc8eab661e8d8ce179aa
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,54 +20,44 @@ https://github.com/fleetdm/fleet/releases/tag/fleet-v4.92.1
 https://github.com/fleetdm/fleet/releases/tag/fleet-v4.92.0
 https://github.com/fleetdm/fleet/releases/tag/fleet-v4.91.1
 https://github.com/fleetdm/fleet/releases/tag/fleet-v4.91.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 568275 --tests`
-Commit: `1a709adce3ef685ba103bc8eab661e8d8ce179aa`
-
 ---
-### `aarch64-linux`
+ pkgs/by-name/fl/fleet/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  ✅ 2 packages built:
-
-- fleet
-- fleetctl
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/568275
-base-commit: b4fd65b198c599cbe814fcb9f42d25d021595ec9
+diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+index e9eb12a5d4e3..3e94178e94c8 100644
+--- a/pkgs/by-name/fl/fleet/package.nix
++++ b/pkgs/by-name/fl/fleet/package.nix
+@@ -12,12 +12,12 @@
+ }:
+ let
+   pname = "fleet";
+-  version = "4.90.1";
++  version = "4.92.1";
+   src = fetchFromGitHub {
+     owner = "fleetdm";
+     repo = "fleet";
+     tag = "fleet-v${version}";
+-    hash = "sha256-yD1snjDI5AAnHmnbpAUhtRx7ayPyqn9Tqv84p5W3SV4=";
++    hash = "sha256-O6BXxILefLY8zAUGsiAGixcD35+mpm/631s6711A5RE=";
+   };
+ 
+   frontend = stdenvNoCC.mkDerivation {
+@@ -32,7 +32,7 @@ let
+ 
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = src + "/yarn.lock";
+-      hash = "sha256-OVXnPUQOr8KQYNthE8RzPV9IoQH8pxXHqjgTy7ymW/k=";
++      hash = "sha256-ZhkCkaX6mzavOAfSyK81s6wVN59VvBkRVBfgIfw17vE=";
+     };
+ 
+     NODE_ENV = "production";
+@@ -54,7 +54,7 @@ in
+ buildGoModule (finalAttrs: {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-1IGhOxzrQAyZu9a4HUvdN0MV5x8WnWMcFQejwy5WF1c=";
++  vendorHash = "sha256-PdJ6oCLC5CNLAXCS5KSrCTxUNcSxYLrx4myZ1e1TR58=";
+ 
+   subPackages = [
+     "cmd/fleet"
