@@ -1,31 +1,33 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "Daste745" <Daste745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys-ghdl: license isc -> gpl3Plus
-Date: Wed, 30 Sep 2026 09:08:33 +0000
-Message-ID: <568544.patch.38358d0dffac@nixpkgs.nixlore.dev>
-In-Reply-To: <568544@nixpkgs.nixlore.dev>
-References: <568544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinless: init at 0-unstable-2026-08-06
+Date: Wed, 30 Sep 2026 09:10:19 +0000
+Message-ID: <568520.r5364086031@nixpkgs.nixlore.dev>
+In-Reply-To: <568520@nixpkgs.nixlore.dev>
+References: <568520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568544/commits/38358d0dffac9b4a49248caf8eb33287436ccf59
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568520#pullrequestreview-5364086031
+X-GitHub-Login: Daste745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/yosys/plugins/ghdl.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/yosys/plugins/ghdl.nix b/pkgs/development/compilers/yosys/plugins/ghdl.nix
-index abd396b8d02c..a36bddb5ffa7 100644
---- a/pkgs/development/compilers/yosys/plugins/ghdl.nix
-+++ b/pkgs/development/compilers/yosys/plugins/ghdl.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "GHDL plugin for Yosys";
-     homepage = "https://github.com/ghdl/ghdl-yosys-plugin";
--    license = lib.licenses.isc;
-+    license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ thoughtpolice ];
-   };
+Builds, runs and works
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568520`
+Commit: `00d69ba2b4c9f68508498e7ce6bc97f07ede46d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pinless
+
+Reviewed-by: Daste745 <Daste745@users.noreply.github.com>
