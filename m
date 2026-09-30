@@ -1,49 +1,34 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] servo: 0.5.0 -> 0.6.0, add maintainer niklaskorz
-Date: Wed, 30 Sep 2026 14:50:53 +0000
-Message-ID: <568688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enroot: fix build
+Date: Wed, 30 Sep 2026 14:50:54 +0000
+Message-ID: <568677.c5913727691@nixpkgs.nixlore.dev>
+In-Reply-To: <568677@nixpkgs.nixlore.dev>
+References: <568677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568688
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568677#issuecomment-5913727691
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/servo/servo/releases/tag/v0.6.0
+## `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Command: `nixpkgs-review pr 568677`
+Commit: `138fbf47184267d5d5d81778d73b1c97315337cc`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568688
-base-commit: 110f120ea5ad63d7b71ad3c56b2283efa1c4d010
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- enroot
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- enroot
