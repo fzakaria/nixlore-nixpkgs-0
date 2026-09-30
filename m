@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.14.1 -> 1.14.2
-Date: Wed, 30 Sep 2026 00:48:49 +0000
-Message-ID: <568445.patch.cf3d345daa64@nixpkgs.nixlore.dev>
-In-Reply-To: <568445@nixpkgs.nixlore.dev>
-References: <568445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] grist-core: fix file imports (plugins/ dir, gVisor uid)
+Date: Wed, 30 Sep 2026 01:04:37 +0000
+Message-ID: <568446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568445/commits/cf3d345daa6444ceed471add1fe8a954b198c978
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568446
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 1ace390f4943..da4d022288ad 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talosctl";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-55BnNQAUxzUbtYjvMAM6ExnDPNyl7XN7pASYBeMWt3Y=";
-+    hash = "sha256-mINL4C+w/9pqTo7oi64VG7TEMwo1rg+ajYNtJQ8+8Bc=";
-   };
- 
--  vendorHash = "sha256-2mhMSfw3YMO5Tg3b14DIFtJiGFdXaDSaJ4XoR6PXdHA=";
-+  vendorHash = "sha256-dHhHOorsWXYJpGcSob2b3IWy4yz2o7vqma9JsK3WThc=";
- 
-   postPatch = lib.optionalString withQemu ''
-     substituteInPlace pkg/provision/providers/qemu/arch.go \
+Fixes file imports (xlsx/csv/json) with `services.grist`, see #568407.
+
+- `grist-core: install plugins directory`: `plugins/core/manifest.yml` registers the built-in parsers; without it every import fails with "File format is not supported.". Upstream's Dockerfile copies it too.
+- `grist-core: run gVisor sandbox as container uid 0`: the module runs `runsc -rootless`, where only container uid 0 maps to the service user. With `os.getuid()` the sandboxed parser can't read the upload (`PermissionError: [Errno 13]`). Container uid 0 is the service user on the host, so no extra privileges.
+- `nixosTests.grist: test file import`: new subtest importing a CSV via `POST /api/docs` and reading the rows back.
+
+Tested: built `grist-core` with these changes and ran it unprivileged with `GRIST_SANDBOX_FLAVOR=gvisor`, `GVISOR_FLAGS="-rootless -platform=ptrace"`; the CSV import from the new subtest succeeds and runs inside `runsc`. I couldn't run the VM test locally (no KVM).
+
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tested basic functionality of all binary files
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+cc @sinavir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568446
+base-commit: a11fc849ac1c10eb124b2c85a370055cb218112d
