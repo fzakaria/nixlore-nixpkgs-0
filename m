@@ -1,149 +1,52 @@
-From: "j3ssie" <j3ssiejjj@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vigolium-bin: init at 0.5.2
-Date: Wed, 30 Sep 2026 14:59:38 +0000
-Message-ID: <568691.patch.75248ad5c486@nixpkgs.nixlore.dev>
-In-Reply-To: <568691@nixpkgs.nixlore.dev>
-References: <568691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13: 13.3.1 -> 13.4.2
+Date: Wed, 30 Sep 2026 15:00:29 +0000
+Message-ID: <568658.c5913900786@nixpkgs.nixlore.dev>
+In-Reply-To: <568658@nixpkgs.nixlore.dev>
+References: <568658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568691/commits/75248ad5c48632e7d706335d84e6d0fd0549110c
-X-GitHub-Login: j3ssie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568658#issuecomment-5913900786
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package upstream release binaries with their embedded Bun helpers. Use an FHS wrapper on Linux because helper executables are extracted at runtime.
+```
+10: fatal error: triton/Dialect/TritonGPU/IR/OpInterfaces.h.inc: No such file or directory
+```
+```
+-- Generating done (2.7s)
+CMake Warning (unused-cli):
+  Manually-specified variables were not used by the project:
 
-Assisted-by: OpenAI Codex (GPT-6)
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/vi/vigolium-bin/package.nix | 120 +++++++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/vi/vigolium-bin/package.nix
+    LLVM_ENABLE_WERROR
 
-diff --git a/pkgs/by-name/vi/vigolium-bin/package.nix b/pkgs/by-name/vi/vigolium-bin/package.nix
-new file mode 100644
-index 000000000000..87909f3ec285
---- /dev/null
-+++ b/pkgs/by-name/vi/vigolium-bin/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  buildFHSEnv,
-+  writeShellScript,
-+}:
-+
-+let
-+  pname = "vigolium-bin";
-+  version = "0.5.2";
-+  targets = {
-+    x86_64-linux = {
-+      suffix = "linux_amd64";
-+      hash = "sha256-YE2QIQ8AGTDztBnji9u748aI7TSIteM0tf80AwRHXUU=";
-+    };
-+    aarch64-linux = {
-+      suffix = "linux_arm64";
-+      hash = "sha256-j3h7LaBejgmtaR/Cw42sJj50huaurGJZ/Tq2PAFBqnA=";
-+    };
-+    aarch64-darwin = {
-+      suffix = "darwin_arm64";
-+      hash = "sha256-n52BuchZ0J2rWM4sef8emHBHFT/pSHugmNFs/AXbLDY=";
-+    };
-+  };
-+  target = targets.${stdenvNoCC.hostPlatform.system};
-+  licenseFile = fetchurl {
-+    url = "https://raw.githubusercontent.com/vigolium/vigolium/v${version}/LICENSE";
-+    hash = "sha256-5ltwW9fJEtk1ntxSxmIMXpf3wYe9RNapJsTiWNYy0vw=";
-+  };
-+  notices = fetchurl {
-+    url = "https://raw.githubusercontent.com/vigolium/vigolium/v${version}/THIRD_PARTY_NOTICES.md";
-+    hash = "sha256-JNrbtGC/dD4WpJUUSC5aB3VA5TabyD3g8f4QgKmSFjo=";
-+  };
-+  unwrapped = stdenvNoCC.mkDerivation {
-+    pname = "${pname}-unwrapped";
-+    inherit version;
-+    src = fetchurl {
-+      url = "https://github.com/vigolium/vigolium/releases/download/v${version}/vigolium_${version}_${target.suffix}.tar.gz";
-+      inherit (target) hash;
-+    };
-+    sourceRoot = ".";
-+    dontConfigure = true;
-+    dontBuild = true;
-+    # The Go binary embeds Bun executables which are extracted at runtime.
-+    # Preserve their bytes; the Linux wrapper supplies their FHS interpreter paths.
-+    dontFixup = true;
-+    installPhase = ''
-+      runHook preInstall
-+
-+      install -Dm755 vigolium $out/bin/vigolium
-+      echo nix > $out/bin/.vigolium-package-manager
-+      install -Dm644 ${licenseFile} $out/share/licenses/vigolium/LICENSE
-+      install -Dm644 ${notices} $out/share/doc/vigolium/THIRD_PARTY_NOTICES.md
-+
-+      runHook postInstall
-+    '';
-+  };
-+  passthru = { inherit unwrapped; };
-+  meta = {
-+    description = "Web vulnerability scanner and traffic analysis CLI";
-+    homepage = "https://vigolium.com";
-+    changelog = "https://github.com/vigolium/vigolium/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = builtins.attrNames targets;
-+    maintainers = with lib.maintainers; [ j3ssie ];
-+    mainProgram = "vigolium";
-+  };
-+in
-+if stdenvNoCC.hostPlatform.isLinux then
-+  buildFHSEnv {
-+    inherit
-+      pname
-+      version
-+      passthru
-+      meta
-+      ;
-+    executableName = "vigolium";
-+    targetPkgs =
-+      pkgs: with pkgs; [
-+        glibc
-+        stdenv.cc.cc.lib
-+        zlib
-+        cacert
-+        bash
-+        coreutils
-+        git
-+      ];
-+    runScript = writeShellScript "vigolium-launch" ''
-+      export VIGOLIUM_PACKAGE_MANAGER=nix
-+      export VIGOLIUM_DISABLE_UPDATE_CHECK=1
-+      exec ${lib.getExe' unwrapped "vigolium"} "$@"
-+    '';
-+    extraInstallCommands = ''
-+      ln -s ${unwrapped}/share $out/share
-+    '';
-+  }
-+else
-+  stdenvNoCC.mkDerivation {
-+    inherit
-+      pname
-+      version
-+      passthru
-+      meta
-+      ;
-+    dontUnpack = true;
-+    nativeBuildInputs = [ makeWrapper ];
-+    installPhase = ''
-+      runHook preInstall
-+
-+      makeWrapper ${lib.getExe' unwrapped "vigolium"} $out/bin/vigolium \
-+        --set VIGOLIUM_PACKAGE_MANAGER nix \
-+        --set VIGOLIUM_DISABLE_UPDATE_CHECK 1
-+      ln -s ${unwrapped}/share $out/share
-+
-+      runHook postInstall
-+    '';
-+  }
+
+-- Build files have been written to: /build/source/build/cmake.linux-x86_64-cpython-3.14
+creating symlink: /build/source/compile_commands.json -> /build/source/build/cmake.linux-x86_64-cpython-3.14/compile_commands.json
+^M[0/442] Building Dialect.cpp.inc...^M[0/442] Building Dialect.h.inc...^M[0/442] Building Ops.cpp.inc...^M[0/442] Building Ops.h.inc...^M[0/442] >
+FAILED: [code=1] third_party/nvidia/lib/NVGPUToLLVM/CMakeFiles/NVGPUToLLVM.dir/NVGPUToLLVMPass.cpp.o
+/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0/bin/g++  -I/build/source/build/cmake.linux-x86_64-cpython-3.14/third_party/nvidia/l>
+In file included from /build/source/include/triton/Dialect/TritonGPU/IR/Attributes.h:6,
+                 from /build/source/include/triton/Dialect/TritonGPU/IR/Dialect.h:11,
+                 from /build/source/include/triton/Conversion/MLIRTypes.h:5,
+                 from /build/source/include/triton/Conversion/TritonGPUToLLVM/TargetInfoBase.h:4,
+                 from /build/source/include/triton/Conversion/TritonGPUToLLVM/Utility.h:7,
+                 from /build/source/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/Utility.h:8,
+                 from /build/source/third_party/nvidia/lib/NVGPUToLLVM/NVGPUToLLVMPass.cpp:11:
+/build/source/include/triton/Dialect/TritonGPU/IR/TritonGPUInterfaces.h:10:10: fatal error: triton/Dialect/TritonGPU/IR/OpInterfaces.h.inc: No suc>
+   10 | #include "triton/Dialect/TritonGPU/IR/OpInterfaces.h.inc"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+^M[149/442] Building CXX object lib/Dialect/Triton/IR/CMakeFiles/TritonIR.dir/Traits.cpp.o
+FAILED: [code=1] lib/Dialect/Triton/IR/CMakeFiles/TritonIR.dir/Traits.cpp.o
+/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0/bin/g++  -I/build/source/build/cmake.linux-x86_64-cpython-3.14/lib/Dialect/Triton/I>
+In file included from /build/source/include/triton/Dialect/TritonGPU/IR/Attributes.h:6,
+                 from /build/source/include/triton/Dialect/TritonGPU/IR/Types.h:7,
+                 from /build/source/lib/Dialect/Triton/IR/Traits.cpp:9:
+/build/source/include/triton/Dialect/TritonGPU/IR/TritonGPUInterfaces.h:10:10: fatal error: triton/Dialect/TritonGPU/IR/OpInterfaces.h.inc: No suc>
+   10 | #include "triton/Dialect/TritonGPU/IR/OpInterfaces.h.inc"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
