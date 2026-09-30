@@ -1,31 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] trailbase: 0.32.2 -> 0.35.7; fix version & build lib from src
-Date: Wed, 30 Sep 2026 13:46:27 +0000
-Message-ID: <568299.rc4145278420@nixpkgs.nixlore.dev>
-In-Reply-To: <568299.rc4145241358@nixpkgs.nixlore.dev>
-References: <568299@nixpkgs.nixlore.dev> <568299.rc4145241358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.2.9 -> 8.3.0
+Date: Wed, 30 Sep 2026 13:47:26 +0000
+Message-ID: <568402.c5912600258@nixpkgs.nixlore.dev>
+In-Reply-To: <568402@nixpkgs.nixlore.dev>
+References: <568402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568299#discussion_r4145278420
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568402#issuecomment-5912600258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trailbase/default.nix b/pkgs/development/python-modules/trailbase/default.nix
-> @@ -69,17 +56,24 @@ buildPythonPackage (finalAttrs: {
->  
->    pythonImportsCheck = [ "trailbase" ];
->  
-> -  passthru.updateScript = nix-update-script { };
-> +  # nixpkgs-update: no auto update
-> +  #  (automatically sycned with trailbase package)
+@Gliczy wants to merge this PR.
 
-The `trailbase` package defines an update script and the python module inherits the former's source, so it's automatically updated. Now, here I disable auto-update because python modules implicitly have an update script, which I don't want to be triggered (because it's redundant).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
 
-You can see this in the REPL:
-
-```
-nix-repl> python3Packages.trailbase.passthru.updateScript
-[ "/nix/store/5iaf8jhfy3p2snck3b321pjhgfk6n8z7-nix-update-1.16.0/bin/nix-update" ]
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
