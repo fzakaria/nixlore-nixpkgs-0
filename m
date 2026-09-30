@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: 1.26.8 -> 1.27.0
-Date: Wed, 30 Sep 2026 20:23:22 +0000
-Message-ID: <568699.r5371574186@nixpkgs.nixlore.dev>
-In-Reply-To: <568699@nixpkgs.nixlore.dev>
-References: <568699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuls: 0.40.1 -> 0.41.0
+Date: Wed, 30 Sep 2026 20:24:09 +0000
+Message-ID: <568599.r5371583100@nixpkgs.nixlore.dev>
+In-Reply-To: <568599@nixpkgs.nixlore.dev>
+References: <568599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568699#pullrequestreview-5371574186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568599#pullrequestreview-5371583100
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
