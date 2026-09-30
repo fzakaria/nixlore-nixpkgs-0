@@ -1,30 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] servo: 0.5.0 -> 0.6.0, add maintainer niklaskorz
-Date: Wed, 30 Sep 2026 17:42:57 +0000
-Message-ID: <568688.c5916547528@nixpkgs.nixlore.dev>
-In-Reply-To: <568688@nixpkgs.nixlore.dev>
-References: <568688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uboot*: fix build with dtc 1.8
+Date: Wed, 30 Sep 2026 17:43:16 +0000
+Message-ID: <568745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568688#issuecomment-5916547528
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568745
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: I didn't see the `broken` attribute for darwin.
+dtc 1.8 removed the `graph_child_address` check and added the `node_name_not_empty` error. This now rejects binman's "@<name>-SEQ" template nodes. Upstream has yet to update binman, so we use this workaround for now.
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 568688`
-Commit: [`891f33aa3d05b97a88ecb68811a7bb132ebdbc26`](https://github.com/NixOS/nixpkgs/commit/891f33aa3d05b97a88ecb68811a7bb132ebdbc26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/891f33aa3d05b97a88ecb68811a7bb132ebdbc26..pull/568688/head))
-Merge: [`81ecb5fe4e4b7ee46f4f482b0366d95e45c7ecdd`](https://github.com/NixOS/nixpkgs/commit/81ecb5fe4e4b7ee46f4f482b0366d95e45c7ecdd)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36752852053/attempts/1
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/568745
+base-commit: e38863e35dd6558bf6d050f87d90ad8700c6d85e
