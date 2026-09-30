@@ -1,31 +1,27 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] servo: remove maintainer hexa
-Date: Wed, 30 Sep 2026 14:50:56 +0000
-Message-ID: <568688.patch.59ae40c57adc@nixpkgs.nixlore.dev>
-In-Reply-To: <568688@nixpkgs.nixlore.dev>
-References: <568688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] comrade: init at 0.2.2
+Date: Wed, 30 Sep 2026 14:51:20 +0000
+Message-ID: <568656.rc4145973254@nixpkgs.nixlore.dev>
+In-Reply-To: <568656.rc4145935518@nixpkgs.nixlore.dev>
+References: <568656@nixpkgs.nixlore.dev> <568656.rc4145935518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568688/commits/59ae40c57adc513441106013b4329424f1dc4749
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568656#discussion_r4145973254
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- pkgs/by-name/se/servo/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/co/comrade/package.nix b/pkgs/by-name/co/comrade/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  libssh,
+> +  openssl,
+> +  libjuice,
+> +  kcp,
+> +  libdht,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "comrade";
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 53714ecea8fe..1f2b79ea74b1 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -187,7 +187,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://servo.org";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
--      hexa
-       niklaskorz
-     ];
-     teams = with lib.teams; [ ngi ];
+blocking, please fix this! We should let `mkDerivation` set this instead of overriding it.
