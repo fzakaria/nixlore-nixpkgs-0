@@ -1,37 +1,51 @@
-From: "K900" <me@0upti.me>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyside6: 6.11.1 -> 6.12.0
-Date: Wed, 30 Sep 2026 18:08:40 +0000
-Message-ID: <568749.patch.3162d8024757@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] yacreader: remove the PipeWire library path workaround
+Date: Wed, 30 Sep 2026 18:08:41 +0000
+Message-ID: <568749.patch.84a2fd2e5607@nixpkgs.nixlore.dev>
 In-Reply-To: <568749@nixpkgs.nixlore.dev>
 References: <568749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568749/commits/3162d80247571c2d1dd94e5ff1df48664ca966c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568749/commits/84a2fd2e56075818bbd61803360c7bb657f8689f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+QtMultimedia now resolves its PipeWire library directly. Remove the duplicate application wrapper provision while retaining unrelated runtime paths.
 ---
- .../python-modules/shiboken6-generator/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yacreader/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
-index b1aa8bea4d78..220e1eee47f0 100644
---- a/pkgs/development/python-modules/shiboken6-generator/default.nix
-+++ b/pkgs/development/python-modules/shiboken6-generator/default.nix
-@@ -13,12 +13,12 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "shiboken6-generator";
--  version = "6.11.1";
-+  version = "6.12.0";
+diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
+index 60f758f726c2..e78519677e1e 100644
+--- a/pkgs/by-name/ya/yacreader/package.nix
++++ b/pkgs/by-name/ya/yacreader/package.nix
+@@ -13,7 +13,6 @@
+   xz,
+   libwebp,
+   qtwebapp,
+-  pipewire,
+   qt6Packages,
+   onlyServer ? false,
+ }:
+@@ -41,15 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+     rm -rf third_party/QtWebApp
+   '';
  
-   src = fetchgit {
-     url = "https://code.qt.io/pyside/pyside-setup.git";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m1vBGIUOgjx+0/MkiCASP6HaX5YM2B/txnbww7dKjCk=";
-+    hash = "sha256-RZUcY1Os6xlFWQ54XJw0BMUGOw8Pe9uevHAqA34PZZQ=";
-   };
+-  # Pipewire is dlopen'd, so we must tell it where to look
+-  # So is qtwebapp on macOS
+-  preConfigure =
+-    lib.optionalString stdenv.hostPlatform.isLinux ''
+-      qtWrapperArgs+=("--prefix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ pipewire ]}")
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      qtWrapperArgs+=("--prefix" "DYLD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ qtwebapp ]}")
+-    '';
++  # qtwebapp is dlopen'd on macOS.
++  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    qtWrapperArgs+=("--prefix" "DYLD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ qtwebapp ]}")
++  '';
  
-   patches = [
+   strictDeps = true;
+   __structuredAttrs = true;
