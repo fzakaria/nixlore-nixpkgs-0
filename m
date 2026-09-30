@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.banks: 2.4.5 -> 2.5.1
-Date: Wed, 30 Sep 2026 12:42:24 +0000
-Message-ID: <555886.merged.1790772144@nixpkgs.nixlore.dev>
-In-Reply-To: <555886@nixpkgs.nixlore.dev>
-References: <555886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {python3Packages.,}oidc-provider-mock: init at 0.4.8
+Date: Wed, 30 Sep 2026 20:25:22 +0000
+Message-ID: <555638.c5919096217@nixpkgs.nixlore.dev>
+In-Reply-To: <555638@nixpkgs.nixlore.dev>
+References: <555638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555886
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555638#issuecomment-5919096217
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4962f2d6d50981700777af1527e5082448ac2284.
+Rebased on master and fixed the merge conflict
