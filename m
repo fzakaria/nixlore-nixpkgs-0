@@ -1,19 +1,17 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-material-gtk-theme: reinit at 0-unstable-2024-08-09
-Date: Wed, 30 Sep 2026 23:04:30 +0000
-Message-ID: <568425.r5372934340@nixpkgs.nixlore.dev>
-In-Reply-To: <568425@nixpkgs.nixlore.dev>
-References: <568425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-gtk-theme: reinit at unstable-2021-06-08
+Date: Wed, 30 Sep 2026 23:05:34 +0000
+Message-ID: <568424.r5372940628@nixpkgs.nixlore.dev>
+In-Reply-To: <568424@nixpkgs.nixlore.dev>
+References: <568424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568425#pullrequestreview-5372934340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568424#pullrequestreview-5372940628
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-Might be worth suggesting to upstream that they should add an actual build system
 
 Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
