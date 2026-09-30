@@ -1,35 +1,35 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/28] nvidia_x11: specify meta.identifiers.cpeParts
-Date: Wed, 30 Sep 2026 15:15:44 +0000
-Message-ID: <568700.patch.4560fe3e847e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/28] boost: specify meta.identifiers.cpeParts
+Date: Wed, 30 Sep 2026 15:15:45 +0000
+Message-ID: <568700.patch.96ef5ff54514@nixpkgs.nixlore.dev>
 In-Reply-To: <568700@nixpkgs.nixlore.dev>
 References: <568700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/4560fe3e847e91da84a3caa25de083f1614a2952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/96ef5ff545140c6fcfdbd5536e1697affd3f287b
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/boost/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index e6c1595ae572..06e9214a892f 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -333,5 +333,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     priority = 4; # resolves collision with xorg-server's "lib/xorg/modules/extensions/libglx.so"
-     broken = broken && brokenOpen;
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 2c43d778f60f..0d98ca85c596 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -320,6 +320,12 @@ stdenv.mkDerivation {
+     badPlatforms = [ lib.systems.inspect.patterns.isMips64n32 ];
+     broken =
+       enableNumpy && lib.versionOlder version "1.86" && lib.versionAtLeast python.pkgs.numpy.version "2";
 +    identifiers.cpeParts = {
-+      vendor = "nvidia";
-+      product = "gpu_display_driver";
++      vendor = "boost";
++      product = "boost";
 +      inherit version;
-+      target_sw = "linux";
 +      update = "*";
 +    };
    };
- })
+ 
+   passthru = {
