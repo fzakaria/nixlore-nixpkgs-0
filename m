@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 1.17.0 -> 1.18.0
-Date: Wed, 30 Sep 2026 06:15:50 +0000
-Message-ID: <568495.merged.1790748950@nixpkgs.nixlore.dev>
-In-Reply-To: <568495@nixpkgs.nixlore.dev>
-References: <568495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.notmuch-nvim: keep generated meta
+Date: Wed, 30 Sep 2026 06:18:44 +0000
+Message-ID: <568473.r5362186185@nixpkgs.nixlore.dev>
+In-Reply-To: <568473@nixpkgs.nixlore.dev>
+References: <568473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568495
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568473#pullrequestreview-5362186185
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5368937fa890390c4db533b8af5e48583cab0c43.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
