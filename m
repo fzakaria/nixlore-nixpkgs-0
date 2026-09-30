@@ -1,49 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ocamlPackages: disable a few libraries for legacy versions of OCaml
-Date: Wed, 30 Sep 2026 07:51:27 +0000
-Message-ID: <568522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ocamlPackages.ppx_lun: disable for OCaml < 5.3
+Date: Wed, 30 Sep 2026 07:51:28 +0000
+Message-ID: <568522.patch.588f426e76d3@nixpkgs.nixlore.dev>
+In-Reply-To: <568522@nixpkgs.nixlore.dev>
+References: <568522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568522/commits/588f426e76d36574fce69df10c00d23127889f7e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libraries are broken and (IMHO) do not deserve to be fixed. This PR “documents” existing build failures.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568522
-base-commit: 5021b90ced798d037e37087fa0f8baf3a8e9afed
+ pkgs/development/ocaml-modules/lun/ppx.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/lun/ppx.nix b/pkgs/development/ocaml-modules/lun/ppx.nix
+index 8c701e7042b9..c3c13af1efd9 100644
+--- a/pkgs/development/ocaml-modules/lun/ppx.nix
++++ b/pkgs/development/ocaml-modules/lun/ppx.nix
+@@ -10,6 +10,8 @@ buildDunePackage {
+   pname = "ppx_lun";
+   inherit (lun) version src;
+ 
++  minimalOCamlVersion = "5.3";
++
+   propagatedBuildInputs = [
+     lun
+     ppxlib
