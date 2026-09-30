@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "levihuayuzhang" <levihuayuzhang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-devedition: 156.0b4 -> 158.0b1
-Date: Wed, 30 Sep 2026 04:12:07 +0000
-Message-ID: <568484.rc4140731782@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 04:14:34 +0000
+Message-ID: <568484.rc4140744009@nixpkgs.nixlore.dev>
 In-Reply-To: <568484.rc4140667864@nixpkgs.nixlore.dev>
 References: <568484@nixpkgs.nixlore.dev> <568484.rc4140667864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568484#discussion_r4140731782
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568484#discussion_r4140744009
+X-GitHub-Login: levihuayuzhang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    sha512 = "5ebdcd33004516625f90f1862b66198e80b906074371cfa2be22e44666fecbe5f93301290427f2860b45a94918d645ae0a26eed32c78b46136c745b1dcf89a1b";
 > +    sha512 = "B4Dj9Y2N0/UYY6pbOr/+1ZqFrWk/mhXlneDXy5Jvaa7vo11ovdz+uI0UgojnrFzwPds7M7JU2w54HK0HY0ysFg==";
 
-That's a reasonable approach for getting a hash when writing your own packages. For packages in Nixpkgs, we'd do `nix-shell maintainers/scripts/update.nix --argstr package firefox-devedition-unwrapped` instead. The end result shouldn't be that different, but sometimes the update script is more opinionated.
+> That's a reasonable approach for getting a hash when writing your own packages. For packages in Nixpkgs, we'd do `nix-shell maintainers/scripts/update.nix --argstr package firefox-devedition-unwrapped` instead. The end result shouldn't be that different, but sometimes the update script is more opinionated.
+
+I see. Thanks a lot.
