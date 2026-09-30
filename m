@@ -1,38 +1,39 @@
 From: "Lyn" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] joplin-desktop: 3.7.18 -> 3.7.21
-Date: Wed, 30 Sep 2026 10:42:53 +0000
-Message-ID: <568575.patch.1cf2145e5431@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] joplin-desktop: change desktop item to match upstream, fix icons
+Date: Wed, 30 Sep 2026 10:42:54 +0000
+Message-ID: <568575.patch.2b560e764a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <568575@nixpkgs.nixlore.dev>
 References: <568575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568575/commits/1cf2145e5431c2d8e7b6156ae67710f5847ec09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568575/commits/2b560e764a1e0f716a80c1ec078e82beae74fc63
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Panzhunter <76540501+Panzhunter@users.noreply.github.com>
 ---
- pkgs/by-name/jo/joplin-desktop/release-data.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/jo/joplin-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index ac469f854ccf..29b5a746cfd9 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,6 +1,6 @@
- {
--  "version": "3.7.18",
--  "hash": "sha256-12ZRoEutQsNJlrPypNrsffeIj+2ekqB/s6HN9ks/+rU=",
-+  "version": "3.7.21",
-+  "hash": "sha256-PmDLG4ic7eMzlPu5eO0aGhT1bR7aAZn+o+vStNOSzxE=",
-   "plugins": {
-     "io.github.jackgruber.backup": {
-       "name": "joplin-plugin-backup",
-@@ -9,5 +9,5 @@
-       "npmDepsHash": "sha256-xZJ0Oir1A6sLe0ztIyBu39Yy3D6sNrVaciOYG0k85l0="
-     }
-   },
--  "deps_hash": "sha256-W5hXh1i1rTe4OkhTvHPpDQgPSvRqTZ/GsJnHXE2D/2Y="
-+  "deps_hash": "sha256-YTZ7aRlnKfL9s7ZI1FjK7v8b5eqTIDj7g4Esgmugngg="
- }
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index 86c3c59344d5..2cffd4c71970 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -228,13 +228,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = "joplin";
++      name = "appimagekit-joplin";
+       desktopName = "Joplin";
+       exec = "joplin-desktop %U";
+       icon = "joplin";
+       comment = "Joplin for Desktop";
+       categories = [ "Office" ];
+-      startupWMClass = "joplin-app-desktop";
++      startupWMClass = "appimagekit-joplin";
+       mimeTypes = [ "x-scheme-handler/joplin" ];
+     })
+   ];
