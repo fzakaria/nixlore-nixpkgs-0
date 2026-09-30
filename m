@@ -1,27 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chainctl: init at 0.2.416
-Date: Wed, 30 Sep 2026 09:50:18 +0000
-Message-ID: <519985.rc4143256276@nixpkgs.nixlore.dev>
-In-Reply-To: <519985.patch.ed87ed140692@nixpkgs.nixlore.dev>
-References: <519985@nixpkgs.nixlore.dev> <519985.patch.ed87ed140692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/merge: indicate how to join nixos/nixpkgs-maintainers
+Date: Wed, 30 Sep 2026 22:21:48 +0000
+Message-ID: <519945.rc4149898976@nixpkgs.nixlore.dev>
+In-Reply-To: <519945.patch.470629541d71@nixpkgs.nixlore.dev>
+References: <519945@nixpkgs.nixlore.dev> <519945.patch.470629541d71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519985#discussion_r4143256276
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519945#discussion_r4149898976
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chainctl/package.nix b/pkgs/by-name/ch/chainctl/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +    updateScript = ./update.sh;
-> +  };
-> +
-> +  meta = {
-> +    description = "Command-line interface for the Chainguard platform";
-> +    homepage = "https://edu.chainguard.dev/chainguard/chainctl/";
-> +    downloadPage = "https://dl.enforce.dev/chainctl/";
+> diff --git a/ci/github-script/merge.js b/ci/github-script/merge.js
+> @@ -61,7 +61,7 @@ function runChecklist({
+>  
+>    if (user) {
+>      checklist[
+> -      `${user.login} is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).`
+> +      `${user.login} is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [how to join](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).`
 
-This page doesnt load properly
+Should the link text reflect the linked heading:
+
+```suggestion
+      `${user.login} is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).`
+```
+
+?
