@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.numba: 0.67.0 -> 0.68.1
-Date: Wed, 30 Sep 2026 16:53:16 +0000
-Message-ID: <568729.r5369350705@nixpkgs.nixlore.dev>
-In-Reply-To: <568729@nixpkgs.nixlore.dev>
-References: <568729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfetto: build with '-std=c++20'
+Date: Wed, 30 Sep 2026 16:54:04 +0000
+Message-ID: <568675.merged.1790787244@nixpkgs.nixlore.dev>
+In-Reply-To: <568675@nixpkgs.nixlore.dev>
+References: <568675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568729#pullrequestreview-5369350705
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 621 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as ab461358c67a43725fd6feabc5515adf1be38d81.
