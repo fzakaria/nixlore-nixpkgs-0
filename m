@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-look: 1.1.1 -> 1.1.2
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-tasks: 2.24.0 -> 2.25.0
 Date: Wed, 30 Sep 2026 20:13:29 +0000
-Message-ID: <568467.merged.1790799209@nixpkgs.nixlore.dev>
-In-Reply-To: <568467@nixpkgs.nixlore.dev>
-References: <568467@nixpkgs.nixlore.dev>
+Message-ID: <568475.merged.1790799209@nixpkgs.nixlore.dev>
+In-Reply-To: <568475@nixpkgs.nixlore.dev>
+References: <568475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568475
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 432507c69b936848d3bd14df1d74331d01ea8089.
+Merged into master as f4c012c7b94e5a9bcdb469a624ddcd79275a71ab.
