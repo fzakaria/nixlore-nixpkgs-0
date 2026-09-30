@@ -1,50 +1,49 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: fix build warnings
-Date: Wed, 30 Sep 2026 20:07:02 +0000
-Message-ID: <568773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: fix build warnings
+Date: Wed, 30 Sep 2026 20:07:03 +0000
+Message-ID: <568773.patch.f6d284448c90@nixpkgs.nixlore.dev>
+In-Reply-To: <568773@nixpkgs.nixlore.dev>
+References: <568773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568773/commits/f6d284448c9029c0197e79cdf65f31398a0d7995
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Add missing `libxslt` to native build inputs to provide `xsltproc`
-- Set CMake flags to prevent `-march=native` warnings due to `NIX_ENFORCE_NO_NATIVE`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568773
-base-commit: 2589e49d139c81672092f8e33bd718d3123f79e4
+ pkgs/by-name/da/darktable/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index 844ba190a7da..0faad4e767d0 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -54,6 +54,7 @@
+   libtiff,
+   libwebp,
+   libxml2,
++  libxslt,
+   lua5_4,
+   onnxruntime,
+   util-linux,
+@@ -97,6 +98,7 @@ stdenv.mkDerivation rec {
+     cmake
+     desktop-file-utils
+     intltool
++    libxslt # xsltproc, used by tools/generate_styles_string.sh
+     llvmPackages.llvm
+     ninja
+     perl
+@@ -173,7 +175,10 @@ stdenv.mkDerivation rec {
+   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+ 
+   cmakeFlags = [
++    # Prevents -march=native.
++    "-DBINARY_PACKAGE_BUILD=1"
+     "-DBUILD_USERMANUAL=False"
++    "-DRAWSPEED_MARCH=-mtune=generic"
+   ]
+   ++ lib.optionals withAi [
+     (lib.cmakeBool "USE_AI" true)
