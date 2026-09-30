@@ -1,17 +1,19 @@
-From: "avlnoir" <avlnoir@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Take music-assistant maintainership
-Date: Wed, 30 Sep 2026 11:38:17 +0000
-Message-ID: <568603.r5365649187@nixpkgs.nixlore.dev>
-In-Reply-To: <568603@nixpkgs.nixlore.dev>
-References: <568603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.4.3 -> 2.4.4
+Date: Wed, 30 Sep 2026 11:41:38 +0000
+Message-ID: <568582.rc4144171526@nixpkgs.nixlore.dev>
+In-Reply-To: <568582.patch.0cbcfd46e62a@nixpkgs.nixlore.dev>
+References: <568582@nixpkgs.nixlore.dev> <568582.patch.0cbcfd46e62a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568603#pullrequestreview-5365649187
-X-GitHub-Login: avlnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568582#discussion_r4144171526
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
 
-Reviewed-by: avlnoir <avlnoir@users.noreply.github.com>
+```suggestion
+  __darwinAllowLocalNetworking = true;
+```
