@@ -1,105 +1,65 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eduvpn-common: 4.0.0 -> 5.0.3
-Date: Wed, 30 Sep 2026 10:27:37 +0000
-Message-ID: <568572.patch.0a64a69ff297@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] eduvpn-client: 4.6.0 -> 4.7.2
+Date: Wed, 30 Sep 2026 10:27:38 +0000
+Message-ID: <568572.patch.9f91ae17eebc@nixpkgs.nixlore.dev>
 In-Reply-To: <568572@nixpkgs.nixlore.dev>
 References: <568572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568572/commits/0a64a69ff2974a8ee40a5c423747eb693dce4951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568572/commits/9f91ae17eebcf1a141544e22022decb0c5dc4146
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/eduVPN/eduvpn-common/releases/tag/5.0.3
+https://codeberg.org/eduVPN/linux-app/releases/tag/4.7.2
 ---
- pkgs/by-name/li/libeduvpn-common/package.nix  | 22 +++++++++++++------
- .../python-modules/eduvpn-common/default.nix  | 13 ++++-------
- 2 files changed, 19 insertions(+), 16 deletions(-)
+ pkgs/by-name/ed/eduvpn-client/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/li/libeduvpn-common/package.nix b/pkgs/by-name/li/libeduvpn-common/package.nix
-index c3620c01b38d..7446a029f15f 100644
---- a/pkgs/by-name/li/libeduvpn-common/package.nix
-+++ b/pkgs/by-name/li/libeduvpn-common/package.nix
-@@ -1,26 +1,34 @@
- {
-   lib,
-   buildGoModule,
--  fetchurl,
-+  fetchFromCodeberg,
- }:
+diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
+index 9b88183a60b4..e3cd672383fe 100644
+--- a/pkgs/by-name/ed/eduvpn-client/package.nix
++++ b/pkgs/by-name/ed/eduvpn-client/package.nix
+@@ -13,14 +13,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "libeduvpn-common";
--  version = "4.0.0";
-+  version = "5.0.3";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "eduvpn-client";
+-  version = "4.6.0";
++  version = "4.7.2";
+   pyproject = true;
  
--  src = fetchurl {
--    url = "https://codeberg.org/eduVPN/eduvpn-common/releases/download/${finalAttrs.version}/eduvpn-common-${finalAttrs.version}.tar.xz";
--    hash = "sha256-pMxcHiX6Ct6QpU13JnoEyqt7bd58dmOxoncIp6PDvgo=";
-+  src = fetchFromCodeberg {
-+    owner = "eduVPN";
-+    repo = "eduvpn-common";
+   src = fetchFromCodeberg {
+     owner = "eduVPN";
+     repo = "linux-app";
+-    rev = finalAttrs.version;
+-    hash = "sha256-oI/hc1XAddXGtwaLY6+zFoshs82lDTRESF4+xUmi+jc=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-tJT0+ZCtiHOcWFBsIFuVocwGTDaj7fCK8B5eu+J1Y50=";
++    hash = "sha256-vJZ2C4z5qB5wWwl9LPyaDj60Lne1jcbLml/4Q5tTC/o=";
    };
  
--  vendorHash = null;
-+  vendorHash = "sha256-FoYK6f7AvkYf8PjI2JK0Jld/nFQ4Q5fulepqEhw3B4g=";
+   nativeBuildInputs = [
+@@ -36,19 +36,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     networkmanager
+   ];
  
-   buildPhase = ''
-     runHook preBuild
--    go build -o libeduvpn-common-${finalAttrs.version}.so -buildmode=c-shared -tags=release ./exports
-+    go build -o libeduvpn-common-${finalAttrs.version}.so -buildmode=c-shared ./exports
-     runHook postBuild
-   '';
- 
-+  checkPhase = ''
-+    runHook preCheck
-+    go test ./...
-+    runHook postCheck
-+  '';
+-  propagatedBuildInputs = with python3Packages; [
++  build-system = [ python3Packages.setuptools ];
 +
-   installPhase = ''
-     runHook preInstall
-     install -Dt $out/lib libeduvpn-common-${finalAttrs.version}.so
-diff --git a/pkgs/development/python-modules/eduvpn-common/default.nix b/pkgs/development/python-modules/eduvpn-common/default.nix
-index 17de202e067e..8423cb66ceec 100644
---- a/pkgs/development/python-modules/eduvpn-common/default.nix
-+++ b/pkgs/development/python-modules/eduvpn-common/default.nix
-@@ -1,15 +1,15 @@
- {
-   buildPythonPackage,
-   libeduvpn-common,
--  selenium,
-   setuptools,
- }:
++  dependencies = with python3Packages; [
+     eduvpn-common
+     pygobject3
+-    setuptools
+   ];
  
- buildPythonPackage rec {
-   inherit (libeduvpn-common) version src;
-   pname = "eduvpn-common";
-+  pyproject = true;
- 
--  sourceRoot = "${pname}-${version}/wrappers/python";
-+  sourceRoot = "${src.name}/wrappers/python";
- 
-   patches = [ ./use-nix-lib.patch ];
- 
-@@ -18,14 +18,9 @@ buildPythonPackage rec {
-                       --subst-var-by libeduvpn-common ${libeduvpn-common.out}/lib/lib${pname}-${version}.so
+   postInstall = ''
+     ln -s $out/${python3Packages.python.sitePackages}/eduvpn/data/share/ $out/share
    '';
  
--  pyproject = true;
--
--  propagatedBuildInputs = [
--    libeduvpn-common
--    setuptools
+-  checkInputs = with python3Packages; [
+-    pytestCheckHook
 -  ];
-+  build-system = [ setuptools ];
++  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
  
--  nativeCheckInputs = [ selenium ];
-+  dependencies = [ libeduvpn-common ];
- 
-   pythonImportsCheck = [ "eduvpn_common" ];
- 
+   meta = {
+     changelog = "https://codeberg.org/eduVPN/linux-app/raw/tag/${finalAttrs.version}/CHANGES.md";
