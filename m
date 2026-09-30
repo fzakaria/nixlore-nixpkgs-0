@@ -1,17 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecrawl-cli: 1.23.3 -> 1.24.6
-Date: Wed, 30 Sep 2026 11:07:43 +0000
-Message-ID: <568534.r5365342033@nixpkgs.nixlore.dev>
-In-Reply-To: <568534@nixpkgs.nixlore.dev>
-References: <568534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pynitrokey: fix PIV applet
+Date: Wed, 30 Sep 2026 11:07:44 +0000
+Message-ID: <568555.rc4143884449@nixpkgs.nixlore.dev>
+In-Reply-To: <568555@nixpkgs.nixlore.dev>
+References: <568555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568534#pullrequestreview-5365342033
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568555#discussion_r4143884449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+> @@ -59,12 +60,6 @@ buildPythonPackage {
+>      nethsm
+>    ];
+>  
+> -  optional-dependencies = {
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+This is correct https://github.com/Nitrokey/pynitrokey/blob/main/pyproject.toml#L44
