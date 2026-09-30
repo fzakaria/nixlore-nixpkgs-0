@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.decompress: 1.6.0 -> 1.6.1
-Date: Wed, 30 Sep 2026 09:45:26 +0000
-Message-ID: <568552.patch.0dc72b55a229@nixpkgs.nixlore.dev>
-In-Reply-To: <568552@nixpkgs.nixlore.dev>
-References: <568552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccmhunter: add python313 support; license mit -> gpl3Plus
+Date: Wed, 30 Sep 2026 09:46:24 +0000
+Message-ID: <568542.c5908642956@nixpkgs.nixlore.dev>
+In-Reply-To: <568542@nixpkgs.nixlore.dev>
+References: <568542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568552/commits/0dc72b55a2297828fc5b6e9c260fb3194190caa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568542#issuecomment-5908642956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/decompress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
-index 68f928527371..8c1ef17833c5 100644
---- a/pkgs/development/ocaml-modules/decompress/default.nix
-+++ b/pkgs/development/ocaml-modules/decompress/default.nix
-@@ -16,11 +16,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "decompress";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/decompress/releases/download/v${finalAttrs.version}/decompress-${finalAttrs.version}.tbz";
--    hash = "sha256-qi6ELcAJvN3LtcB5H12+7ivaWhBOzHaBqjesQlN+MSE=";
-+    hash = "sha256-yYmMvJhTXV3R1NdUkuwnwRBbj2zOX3naXTQFP9pAxYU=";
-   };
- 
-   buildInputs = [ cmdliner ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568542`
+Commit: `ed5a4e0323d9f9a52b1c2983659e230836f671be`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sccmhunter
