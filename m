@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix update script in by-name
-Date: Wed, 30 Sep 2026 00:37:47 +0000
-Message-ID: <565163.merged.1790728667@nixpkgs.nixlore.dev>
-In-Reply-To: <565163@nixpkgs.nixlore.dev>
-References: <565163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam-art-manager: 3.18.0 -> 3.19.2
+Date: Wed, 30 Sep 2026 10:06:48 +0000
+Message-ID: <565193.merged.1790762808@nixpkgs.nixlore.dev>
+In-Reply-To: <565193@nixpkgs.nixlore.dev>
+References: <565193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565163
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565193
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8325bda475e709b157aa7a5c63cebb9a4e4fce04.
+Merged into master as 7647f5dc8d80b141baebf905fbb89a51e3241dc6.
