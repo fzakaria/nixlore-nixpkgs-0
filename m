@@ -1,30 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance-agent: init at 0.1.0
-Date: Wed, 30 Sep 2026 08:31:33 +0000
-Message-ID: <568524.rc4142512447@nixpkgs.nixlore.dev>
-In-Reply-To: <568524.patch.c1008018a988@nixpkgs.nixlore.dev>
-References: <568524@nixpkgs.nixlore.dev> <568524.patch.c1008018a988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: parley: init at 0.5.0
+Date: Wed, 30 Sep 2026 08:32:07 +0000
+Message-ID: <568531.c5907353511@nixpkgs.nixlore.dev>
+In-Reply-To: <568531@nixpkgs.nixlore.dev>
+References: <568531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568524#discussion_r4142512447
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568531#issuecomment-5907353511
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glance-agent/package.nix b/pkgs/by-name/gl/glance-agent/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    hash = "sha256-eNhOelHR3EB3RWWMe7fG6vklgADX7XFy6QMI4Lfr8oM=";
-> +  };
-> +
-> +  vendorHash = "sha256-vjcyZctfgnAhzFEF0c+GhtWQqa4gVvLLj0E3sCLS0RE=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-nit: `-s` implies `-w`
+Command: `nixpkgs-review pr 568531`
+Commit: `30be27d633c7c1fd9da0d5a815b6d484a80d58e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- parley
