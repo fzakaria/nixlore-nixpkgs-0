@@ -1,12 +1,12 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] everforest-gtk-theme: stop shipping the GTK2 theme
-Date: Wed, 30 Sep 2026 03:20:37 +0000
-Message-ID: <568480.patch.8825028fe4bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] yaru: 25.10.3 -> 26.10.3
+Date: Wed, 30 Sep 2026 03:20:38 +0000
+Message-ID: <568480.patch.5ea8965a207c@nixpkgs.nixlore.dev>
 In-Reply-To: <568480@nixpkgs.nixlore.dev>
 References: <568480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480/commits/8825028fe4bc6e550a4316b0bb810e6e88e7797f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480/commits/5ea8965a207c7c772e4cf1a930cb0d985393ef56
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,93 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../ev/everforest-gtk-theme/package.nix       | 18 +++++++++-----
- .../ev/everforest-gtk-theme/remove-gtk2.patch | 24 +++++++++++++++++++
- 2 files changed, 36 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ev/everforest-gtk-theme/remove-gtk2.patch
+ pkgs/by-name/ya/yaru-theme/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ev/everforest-gtk-theme/package.nix b/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-index 6873efcb1b45..62b4062e4b16 100644
---- a/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-+++ b/pkgs/by-name/ev/everforest-gtk-theme/package.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/by-name/ya/yaru-theme/package.nix b/pkgs/by-name/ya/yaru-theme/package.nix
+index a3427391d77f..9942d479a118 100644
+--- a/pkgs/by-name/ya/yaru-theme/package.nix
++++ b/pkgs/by-name/ya/yaru-theme/package.nix
+@@ -1,6 +1,6 @@
+ {
    lib,
-   stdenvNoCC,
+-  stdenv,
++  stdenvNoCC,
    fetchFromGitHub,
--  gnome-themes-extra,
-   gtk3,
-+  nix-update-script,
+   meson,
    sassc,
+@@ -9,22 +9,25 @@
+   ninja,
+   python3,
+   gtk3,
+-  gnome-themes-extra,
++  nix-update-script,
+   humanity-icon-theme,
+   hicolor-icon-theme,
  }:
  
-@@ -25,10 +25,10 @@ stdenvNoCC.mkDerivation {
-     # remove when merged
-     # https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme/pull/35
-     ./gtk3-remove-border-spacing.patch
--  ];
--
--  buildInputs = [
--    gnome-themes-extra
-+    # The GTK2 themes need an engine that is no longer packaged.
-+    # Replace with --no-gtk2 once merged:
-+    # https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme/pull/36
-+    ./remove-gtk2.patch
-   ];
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "yaru";
+-  version = "25.10.3";
++  version = "26.10.3";
  
-   nativeBuildInputs = [
-@@ -36,6 +36,10 @@ stdenvNoCC.mkDerivation {
-     sassc
-   ];
+   src = fetchFromGitHub {
+     owner = "ubuntu";
+     repo = "yaru";
+-    rev = finalAttrs.version;
+-    hash = "sha256-3cSVPObfmr62S6yTD2c8AO3s7lxb9KFVuYSydTIJ1jE=";
++    tag = finalAttrs.version;
++    hash = "sha256-E8CYl0i9/UzlwhnmBl8IDDeAoB9AxOWAbOnPm2HOcz0=";
+   };
  
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  dontConfigure = true;
-   dontBuild = true;
-   dontFixup = true;
-   dontDropIconThemeCache = true;
-@@ -62,11 +66,13 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
+   nativeBuildInputs = [
+     meson
+     sassc
+@@ -32,10 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     ninja
+     python3
+-  ];
+-  buildInputs = [
+-    gtk3
+-    gnome-themes-extra
++    gtk3 # for gtk-update-icon-cache
++    hicolor-icon-theme # its setup hook symlinks inherited parent icon themes
+   ];
+   propagatedBuildInputs = [
+     humanity-icon-theme
+@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+   postPatch = "patchShebangs .";
+ 
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Everforest colour palette for GTK";
-     homepage = "https://github.com/Fausto-Korpsvart/Everforest-GTK-Theme";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ poz ];
--    platforms = lib.platforms.unix;
+     description = "Ubuntu community theme 'yaru' - default Ubuntu theme since 18.10";
+     homepage = "https://github.com/ubuntu/yaru";
+@@ -55,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl21Only
+       lgpl3Only
+     ];
+-    platforms = lib.platforms.linux;
 +    platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/by-name/ev/everforest-gtk-theme/remove-gtk2.patch b/pkgs/by-name/ev/everforest-gtk-theme/remove-gtk2.patch
-new file mode 100644
-index 000000000000..3ebec8706397
---- /dev/null
-+++ b/pkgs/by-name/ev/everforest-gtk-theme/remove-gtk2.patch
-@@ -0,0 +1,24 @@
-+--- a/themes/install.sh
-++++ b/themes/install.sh
-+@@ -132,13 +132,6 @@
-+ 	ln -s assets/no-notifications.svg no-notifications.svg
-+ 	cd - > /dev/null
-+ 
-+-	# GTK2 Themes
-+-	mkdir -p                                                                      		 "${THEME_DIR}/gtk-2.0"
-+-	# cp -r "${SRC_DIR}/main/gtk-2.0/gtkrc${theme}${ELSE_DARK:-}${ctype}" 				 "${THEME_DIR}/gtk-2.0/gtkrc"
-+-	cp -r "${SRC_DIR}/main/gtk-2.0/common/"*'.rc'                                 		 "${THEME_DIR}/gtk-2.0"
-+-	cp -r "${SRC_DIR}/assets/gtk-2.0/assets-common${ELSE_DARK:-}"                 		 "${THEME_DIR}/gtk-2.0/assets"
-+-	cp -r "${SRC_DIR}/assets/gtk-2.0/assets${theme}${ELSE_DARK:-}${ctype}/"*"png" 		 "${THEME_DIR}/gtk-2.0/assets"
-+-
-+ 	# GTK3 Themes
-+ 	mkdir -p                                                                             "${THEME_DIR}/gtk-3.0"
-+     cp -r "${SRC_DIR}/assets/gtk/assets${theme}${ctype}"                                 "${THEME_DIR}/gtk-3.0/assets"
-+@@ -576,7 +569,6 @@
-+ 		for color in "${colors[@]}"; do
-+ 			for size in "${sizes[@]}"; do
-+ 				install "${dest:-$DEST_DIR}" "${name:-$THEME_NAME}" "$theme" "$color" "$size" "$ctype" "$window"
-+-				make_gtkrc "${dest:-$DEST_DIR}" "${name:-$THEME_NAME}" "$theme" "$color" "$size" "$ctype" "$window"
-+ 			done
-+ 		done
-+ 	done
+     maintainers = with lib.maintainers; [
+       mershl
+       moni
