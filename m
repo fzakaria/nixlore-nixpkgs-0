@@ -1,40 +1,79 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "aaxper" <aaxper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper-desktop: 2.9.1 -> 2.11.0
-Date: Wed, 30 Sep 2026 01:32:22 +0000
-Message-ID: <568451.patch.03438f666c7c@nixpkgs.nixlore.dev>
-In-Reply-To: <568451@nixpkgs.nixlore.dev>
-References: <568451@nixpkgs.nixlore.dev>
+Subject: prismlauncher: missing libxkbcommon, causes minecraft 23.x to crash on wayland without xwayland
+Date: Wed, 30 Sep 2026 01:35:17 +0000
+Message-ID: <568452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568451/commits/03438f666c7c79e228edf43b05bd96890232a170
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568452
+X-GitHub-Login: aaxper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v2.11.0
----
- pkgs/by-name/ha/harper-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ha/harper-desktop/package.nix b/pkgs/by-name/ha/harper-desktop/package.nix
-index 34441fe5f25e..a8531bc7f3a0 100644
---- a/pkgs/by-name/ha/harper-desktop/package.nix
-+++ b/pkgs/by-name/ha/harper-desktop/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "harper-desktop";
--  version = "2.9.1";
-+  version = "2.11.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/Automattic/harper/releases/download/v${finalAttrs.version}/Harper_${finalAttrs.version}_universal.dmg";
--    hash = "sha256-4A5QGuCEC7oBW9TkkbqKKoQ8MjbrlFWFCNxn1o2KFDs=";
-+    hash = "sha256-eNrAsEW98pCMx+UoHQA+InSKp/b54FVE0KXf8VHNfok=";
-   };
- 
-   sourceRoot = ".";
+- Unstable (26.11)
+
+### Describe the bug
+
+Minecraft 23.x crashes on Wayland without XWayland present. This issue goes away if I use `(prismlauncher.override {additionalLibs = [libxkbcommon];})` instead of just `prismlauncher`, which indicates that prismlauncher is missing a library it needs
+
+### Steps to reproduce
+
+1. Run a Wayland session with no XWayland
+2. Add `pkgs.prismlauncher` to `environment.systemPackages` and rebuild
+3. Create a Minecraft 23.x instance
+4. Attempt to launch Minecraft
+
+### Expected behaviour
+
+Minecraft should launch normally
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.3, NixOS, 26.11 (Zokor), 26.11.20260907.dc5d91f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/byjzdjpvrh042l85fmnvrd3c9hlqaygf-source`
+
+### Notify maintainers
+
+@Minion3665 @Scrumplex @getchoo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568452
