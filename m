@@ -1,49 +1,43 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fyne: 1.7.2 -> 1.7.3; add self as maintainer
-Date: Wed, 30 Sep 2026 16:57:34 +0000
-Message-ID: <568733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fyne: 1.7.2 -> 1.7.3
+Date: Wed, 30 Sep 2026 16:57:35 +0000
+Message-ID: <568733.patch.23fb0cf31f39@nixpkgs.nixlore.dev>
+In-Reply-To: <568733@nixpkgs.nixlore.dev>
+References: <568733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568733/commits/23fb0cf31f395ec23e112b3ac7073f97cc62c39a
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried building my Fyne app for Windows and all seemed fine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568733
-base-commit: a9d714f3f0a2dc288164f186856713ae03104862
+ pkgs/by-name/fy/fyne/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
+index 973634e06fa6..23b194db93b1 100644
+--- a/pkgs/by-name/fy/fyne/package.nix
++++ b/pkgs/by-name/fy/fyne/package.nix
+@@ -15,16 +15,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "fyne";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "fyne-io";
+     repo = "tools";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-kLhh44zRYEPD6kwh+DHaRYidbV+YWq9Tc0yB3f290Z4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-2N59UDuXDIIfxMX3m+MYCmBC/Zr5UmqvZkUAwe7oapU=";
+   };
+ 
+-  vendorHash = "sha256-EzwSZDq3s74ohGk0s9NV5RwSFqlUA5AFM8DvKSZeXnM=";
++  vendorHash = "sha256-brLtfcKdsUg/X39ARPwbk/5QJQyOBUL2a7W2mvD9dtw=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
