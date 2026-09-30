@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liteparse: 2.14.6 -> 2.15.0
-Date: Wed, 30 Sep 2026 15:57:39 +0000
-Message-ID: <568719.patch.093b91703845@nixpkgs.nixlore.dev>
-In-Reply-To: <568719@nixpkgs.nixlore.dev>
-References: <568719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13: 13.3.1 -> 13.4.2
+Date: Wed, 30 Sep 2026 15:57:50 +0000
+Message-ID: <568658.c5914898364@nixpkgs.nixlore.dev>
+In-Reply-To: <568658@nixpkgs.nixlore.dev>
+References: <568658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568719/commits/093b917038456c80877ea5c3e35dddb69ac3e329
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568658#issuecomment-5914898364
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liteparse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liteparse/package.nix b/pkgs/by-name/li/liteparse/package.nix
-index 498ea53d0bd4..a6d09b803839 100644
---- a/pkgs/by-name/li/liteparse/package.nix
-+++ b/pkgs/by-name/li/liteparse/package.nix
-@@ -64,14 +64,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "liteparse";
--  version = "2.14.6";
-+  version = "2.15.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "liteparse";
-     tag = "crates-v${finalAttrs.version}";
--    hash = "sha256-sEZYU41C3AzVJBtDlJFhtU+L1zhx25y1UAF3e5b4kXg=";
-+    hash = "sha256-9TWMqE6DtRet9VzfURbsacgxmsMsKolYcb6NyS5sLF4=";
-   };
- 
-   postPatch = ''
-@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     tesseract
-   ];
- 
--  cargoHash = "sha256-LUiE4bAEhsP98LuCp7qhJS+ybg5qSQVdIfF6lDruO+U=";
-+  cargoHash = "sha256-mQ8OaYM36B5HpWCCJsO8CqeOO+pJyMMf0DlJl7EdlOw=";
-   cargoBuildFlags = [
-     "--package"
-     "liteparse"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568658 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package pkgsCuda.cudaPackages_13.pkgs.python314Packages.triton`
+Commit: `f40cd099743b3a45cf62de73a43e105f972c160c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pkgsCuda.cudaPackages_13.pkgs.python314Packages.triton
