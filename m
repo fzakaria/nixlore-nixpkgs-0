@@ -1,12 +1,12 @@
 From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coreboot-toolchain: 26.06 -> 26.09
-Date: Wed, 30 Sep 2026 06:57:13 +0000
-Message-ID: <566767.rc4141683191@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 07:20:46 +0000
+Message-ID: <566767.rc4141880129@nixpkgs.nixlore.dev>
 In-Reply-To: <566767.rc4134639608@nixpkgs.nixlore.dev>
 References: <566767@nixpkgs.nixlore.dev> <566767.rc4134639608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#discussion_r4141683191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#discussion_r4141880129
 X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
 
-yeah, it looks like upstream uses 15.2.0
-
-https://github.com/coreboot/coreboot/blob/26.09/util/crossgcc/buildgcc#L43
+done
