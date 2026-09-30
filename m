@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5: 5.1.22 -> 5.1.23, use finalAttrs, enable structuredAttrs
-Date: Wed, 30 Sep 2026 11:47:53 +0000
-Message-ID: <566817.merged.1790768873@nixpkgs.nixlore.dev>
-In-Reply-To: <566817@nixpkgs.nixlore.dev>
-References: <566817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] treewide: fix homepages [5/10]
+Date: Wed, 30 Sep 2026 12:53:23 +0000
+Message-ID: <566993.rc4144768807@nixpkgs.nixlore.dev>
+In-Reply-To: <566993.patch.50286b3d5617@nixpkgs.nixlore.dev>
+References: <566993@nixpkgs.nixlore.dev> <566993.patch.50286b3d5617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566817
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993#discussion_r4144768807
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a527b013345fec018c979f3bb01969717bff6398.
+> diff --git a/pkgs/by-name/wi/windows10-icons/package.nix b/pkgs/by-name/wi/windows10-icons/package.nix
+
+LGTM w.r.t. windows10-icons! Seems the previous homepage is down now, so thanks! <3
