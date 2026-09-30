@@ -1,27 +1,58 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjuice: init at 1.7.3
-Date: Wed, 30 Sep 2026 09:02:24 +0000
-Message-ID: <568371.rc4142803272@nixpkgs.nixlore.dev>
-In-Reply-To: <568371.rc4138504627@nixpkgs.nixlore.dev>
-References: <568371@nixpkgs.nixlore.dev> <568371.rc4138504627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adw-bluetooth: 1.1.2 -> 1.2.0
+Date: Wed, 30 Sep 2026 09:09:34 +0000
+Message-ID: <568433.c5907970662@nixpkgs.nixlore.dev>
+In-Reply-To: <568433@nixpkgs.nixlore.dev>
+References: <568433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568371#discussion_r4142803272
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568433#issuecomment-5907970662
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjuice/package.nix b/pkgs/by-name/li/libjuice/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  pname = "libjuice";
-> +  version = "1.7.3";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "paullouisageneau";
-> +    repo = "libjuice";
-> +    tag = "v" + finalAttrs.version;
+## :white_check_mark: `nixpkgs-review` result
 
-I was trying out that way. I've updated it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 568433`
+Commit: [`225aa7f39aec3e929340e66c702dafb26d0bd107`](https://github.com/NixOS/nixpkgs/commit/225aa7f39aec3e929340e66c702dafb26d0bd107) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/225aa7f39aec3e929340e66c702dafb26d0bd107..pull/568433/head))
+Merge: [`774c40dfe829db8b961c428888fe2a071810615c`](https://github.com/NixOS/nixpkgs/commit/774c40dfe829db8b961c428888fe2a071810615c)
+
+Triggered by @wegank (9713184)
+Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/36694040011/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/8cwblj4vy8jfsgvwza0lbb7y09bf9gcf-adw-bluetooth-1.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/iy2zm9wly57h8j112pk0zqxh4hanpvzv-adw-bluetooth-1.2.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- adw-bluetooth
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- adw-bluetooth
