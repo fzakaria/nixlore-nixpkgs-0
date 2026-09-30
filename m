@@ -1,72 +1,48 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: herdr
-Date: Wed, 30 Sep 2026 11:28:50 +0000
-Message-ID: <568606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuls: 0.40.1 -> 0.41.0
+Date: Wed, 30 Sep 2026 11:31:03 +0000
+Message-ID: <568586.c5910278154@nixpkgs.nixlore.dev>
+In-Reply-To: <568586@nixpkgs.nixlore.dev>
+References: <568586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568606
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568586#issuecomment-5910278154
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 568586`
+Commit: [`dbe2add365f7a1533bf3ac69754460be5c197db7`](https://github.com/NixOS/nixpkgs/commit/dbe2add365f7a1533bf3ac69754460be5c197db7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dbe2add365f7a1533bf3ac69754460be5c197db7..pull/568586/head))
+Merge: [`3b89e658595ed0e125d43068dfe204a592fe8c09`](https://github.com/NixOS/nixpkgs/commit/3b89e658595ed0e125d43068dfe204a592fe8c09)
 
-`curl https://hydra.nixos.org/build/347137433/reproduce | bash`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/347137433
-
-### Relevant log output
-
-```console
-error: linking with `/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0/bin/cc` failed: exit status: 1
-  |
-  ...
-  = note: /nix/store/y5sgl0vvrpbcwgjwpjs60r1hg0gi7i0n-binutils-2.46/bin/ld.bfd: .eh_frame_hdr refers to overlapping FDEs
-          /nix/store/y5sgl0vvrpbcwgjwpjs60r1hg0gi7i0n-binutils-2.46/bin/ld.bfd: final link failed: bad value
-          collect2: error: ld returned 1 exit status
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-N/A
-
-### Notify maintainers
-
-@agilesteel @faukah @kevinpita 
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36706383378/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- vuls
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568606
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vuls
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vuls
