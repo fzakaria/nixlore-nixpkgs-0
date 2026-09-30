@@ -1,17 +1,24 @@
-From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augeas: 1.14.1 -> 1.15.0
-Date: Wed, 30 Sep 2026 13:39:29 +0000
-Message-ID: <568442.r5366970122@nixpkgs.nixlore.dev>
-In-Reply-To: <568442@nixpkgs.nixlore.dev>
-References: <568442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trailbase: 0.32.2 -> 0.35.7; fix version & build lib from src
+Date: Wed, 30 Sep 2026 13:42:34 +0000
+Message-ID: <568299.rc4145241358@nixpkgs.nixlore.dev>
+In-Reply-To: <568299.patch.74cbbd0d6f36@nixpkgs.nixlore.dev>
+References: <568299@nixpkgs.nixlore.dev> <568299.patch.74cbbd0d6f36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568442#pullrequestreview-5366970122
-X-GitHub-Login: skyethepinkcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568299#discussion_r4145241358
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/trailbase/default.nix b/pkgs/development/python-modules/trailbase/default.nix
+> @@ -69,17 +56,24 @@ buildPythonPackage (finalAttrs: {
+>  
+>    pythonImportsCheck = [ "trailbase" ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +  # nixpkgs-update: no auto update
+> +  #  (automatically sycned with trailbase package)
 
-Reviewed-by: skyethepinkcat <skyethepinkcat@users.noreply.github.com>
+I see no update script, how does `version = "0.7.4";` get updated?
