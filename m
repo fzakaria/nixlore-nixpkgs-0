@@ -1,44 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.31 -> 1.18.33
-Date: Wed, 30 Sep 2026 11:52:49 +0000
-Message-ID: <568264.c5910660938@nixpkgs.nixlore.dev>
-In-Reply-To: <568264@nixpkgs.nixlore.dev>
-References: <568264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-gtk-theme: reinit at 5.5.1
+Date: Wed, 30 Sep 2026 11:52:57 +0000
+Message-ID: <568404.r5365793381@nixpkgs.nixlore.dev>
+In-Reply-To: <568404@nixpkgs.nixlore.dev>
+References: <568404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568264#issuecomment-5910660938
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568404#pullrequestreview-5365793381
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 568264`
-Commit: `1d997172b3de038ec687faba3d37353c9b632a37`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- opencode
-- opencode-desktop
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
