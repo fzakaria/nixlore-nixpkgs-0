@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Wed, 30 Sep 2026 17:55:52 +0000
-Message-ID: <567803.r5369934561@nixpkgs.nixlore.dev>
-In-Reply-To: <567803@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-oneapi-toolkit: patch vtune separately
+Date: Wed, 30 Sep 2026 17:57:56 +0000
+Message-ID: <567830.merged.1790791076@nixpkgs.nixlore.dev>
+In-Reply-To: <567830@nixpkgs.nixlore.dev>
+References: <567830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#pullrequestreview-5369934561
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567830
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Some minor feedback still, but looks to be in a much better shape. Thanks!
+Merged into master as 9d8d4869e52c88635816db8f1fabeccb84dcf560.
