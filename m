@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenClaw before 2026.9.5 Sandbox Isolation Bypass via Media Pipelines
-Date: Wed, 30 Sep 2026 12:23:28 +0000
-Message-ID: <568629@nixpkgs.nixlore.dev>
+Subject: Fider before 0.38.0 SSRF via DNS rebinding in webhook validation
+Date: Wed, 30 Sep 2026 12:23:31 +0000
+Message-ID: <568630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568630
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2838)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2839)
 
-## [CVE-2026-102806](https://tracker.security.nixos.org/suggestions/by-id/46137) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102806))
+## [CVE-2026-102877](https://tracker.security.nixos.org/suggestions/by-id/46169) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102877))
 
-**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
+- Attack Complexity (AC): High (H)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,26 +49,26 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**OpenClaw before 2026.9.5 Sandbox Isolation Bypass via Media Pipelines**
-OpenClaw before 2026.9.5 contains an incorrect authorization vulnerability in the Gateway's local media root allowlist that breaks filesystem isolation between sandboxed sessions. Sandboxed sessions or untrusted content can cause the Gateway to read files from sibling session sandboxes or shared workspace directories through media pipeline functions that fail to restrict reads to the active session.
+**Fider before 0.38.0 SSRF via DNS rebinding in webhook validation**
+Fider before 0.38.0 contains a server-side request forgery vulnerability due to a time-of-check time-of-use gap in URL validation for webhooks and custom OAuth provider endpoints. Administrators controlling DNS can perform DNS rebinding attacks to make the Fider server send requests to internal services or cloud metadata endpoints.
 
 ### References
 
-- [Pull Request #144347](https://github.com/openclaw/openclaw/pull/144347) (`issue-tracking`, `patch`)
-- [Patch Commit](https://github.com/openclaw/openclaw/commit/fca04893b5b337d2eb70a6ba41f03fc8e33eff83) (`patch`)
-- https://github.com/openclaw/openclaw/blob/3a9d69db306cd7f081e06254cb89c4bcc14a7107/src/media/local-roots.ts#L33-L60 (`technical-description`)
-- https://github.com/openclaw/openclaw/blob/3a9d69db306cd7f081e06254cb89c4bcc14a7107/src/media-understanding/runner.attachments.ts#L40-L50 (`technical-description`)
-- https://docs.openclaw.ai/releases/2026.9.5 (`release-notes`)
-- https://github.com/openclaw/openclaw (`product`)
-- [VulnCheck Advisory: OpenClaw before 2026.9.5 Sandbox Isolation Bypass via Media Pipelines](https://www.vulncheck.com/advisories/openclaw-before-2026.9.5-sandbox-isolation-bypass-via-media-pipelines) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-whx4-hxwq-qgjh)](https://github.com/getfider/fider/security/advisories/GHSA-whx4-hxwq-qgjh) (`vendor-advisory`)
+- https://github.com/getfider/fider/commit/45f5627b9fd15b912fb9092635c863fb4c91dd69 (`patch`)
+- https://github.com/getfider/fider/blob/v0.37.0/app/pkg/validate/general.go (`technical-description`)
+- https://github.com/getfider/fider/blob/v0.37.0/app/services/httpclient/httpclient.go (`technical-description`)
+- [fider v0.38.0 Release Notes](https://github.com/getfider/fider/releases/tag/v0.38.0) (`release-notes`)
+- https://github.com/getfider/fider (`product`)
+- [VulnCheck Advisory: Fider before 0.38.0 SSRF via DNS rebinding in webhook validation](https://www.vulncheck.com/advisories/fider-before-0.38.0-ssrf-via-dns-rebinding-in-webhook-validation) (`third-party-advisory`)
 
 ## Affected packages
 
-- `openclaw` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openclaw+in%3Atitle+-%3E+in%3Atitle))
+- `fider` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fider+in%3Atitle+-%3E+in%3Atitle))
 
 ## Affected package maintainers
 
-@chrisportela, @nikhilmaddirala, @mkg20001
+@niklaskorz
 
 # Next steps
 
@@ -76,4 +76,4 @@ OpenClaw before 2026.9.5 contains an incorrect authorization vulnerability in th
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568629
+GitHub: https://github.com/NixOS/nixpkgs/issues/568630
