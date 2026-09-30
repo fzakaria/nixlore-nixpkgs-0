@@ -1,39 +1,17 @@
-From: "Kamil Monicz" <kamil@monicz.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] melonds: remove the PipeWire library path workaround
-Date: Wed, 30 Sep 2026 18:08:43 +0000
-Message-ID: <568749.patch.54594d9d4316@nixpkgs.nixlore.dev>
-In-Reply-To: <568749@nixpkgs.nixlore.dev>
-References: <568749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_dprint-plugins.dprint-plugin-markdown_0.20.?= =?utf-8?q?0_=E2=86=92_0.25.0?=
+Date: Wed, 30 Sep 2026 18:11:35 +0000
+Message-ID: <568748.c5917002750@nixpkgs.nixlore.dev>
+In-Reply-To: <568748@nixpkgs.nixlore.dev>
+References: <568748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568749/commits/54594d9d4316ccd1b549b851c2537c97d0e14fe7
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568748#issuecomment-5917002750
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QtMultimedia now resolves its PipeWire library directly. Remove the duplicate application wrapper provision while retaining unrelated runtime paths.
----
- pkgs/by-name/me/melonds/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Thanks for noticing this. I was thinking it's been a while since I last bumped dprint plugin updates but I didn't go to nixpkgs update bot's logs.
 
-diff --git a/pkgs/by-name/me/melonds/package.nix b/pkgs/by-name/me/melonds/package.nix
-index 366ebf469b10..279301bd0720 100644
---- a/pkgs/by-name/me/melonds/package.nix
-+++ b/pkgs/by-name/me/melonds/package.nix
-@@ -10,7 +10,6 @@
-   libarchive,
-   libpcap,
-   libslirp,
--  pipewire,
-   pkg-config,
-   qt6,
-   stdenv,
-@@ -71,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "--prefix LD_LIBRARY_PATH : ${
-         lib.makeLibraryPath [
-           libpcap
--          pipewire
-           wayland
-         ]
-       }"
+Feel free to open a pr if you have a good fix locally. Or I can open one when I find some time.
