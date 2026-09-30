@@ -1,15 +1,17 @@
-From: "ferris-qq" <ferris-qq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxPackages.nvidiaPackages: fetch open kernel module sources from NVIDIA, move nvidia-modprobe into nvidiaPackages
-Date: Wed, 30 Sep 2026 13:57:38 +0000
-Message-ID: <566223.c5912770492@nixpkgs.nixlore.dev>
-In-Reply-To: <566223@nixpkgs.nixlore.dev>
-References: <566223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mc-monitor: init at 0.18.1
+Date: Wed, 30 Sep 2026 15:14:44 +0000
+Message-ID: <566525.c5914156565@nixpkgs.nixlore.dev>
+In-Reply-To: <566525@nixpkgs.nixlore.dev>
+References: <566525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-5912770492
-X-GitHub-Login: ferris-qq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566525#issuecomment-5914156565
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, nice idea, it's basically the same thing I did manually with a unique name. But the derivation has two URLs, and only the first one that works (GitHub) is fetched. NVIDIA's archive is only checked when the GitHub download fails (e.g. with a 404). So to check both you need one variant per URL, with `urls` overridden to a single element, as I did in my review.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7660
