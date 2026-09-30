@@ -1,40 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pretix.plugins.sepadebit: 2.7.0 -> 2.7.1
-Date: Wed, 30 Sep 2026 16:57:26 +0000
-Message-ID: <568732.patch.9305c8dddea2@nixpkgs.nixlore.dev>
-In-Reply-To: <568732@nixpkgs.nixlore.dev>
-References: <568732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fyne: 1.7.2 -> 1.7.3; add self as maintainer
+Date: Wed, 30 Sep 2026 16:57:34 +0000
+Message-ID: <568733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568732/commits/9305c8dddea2bf2f79bb0e0c62ae98dd8867795f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568733
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-sepadebit/compare/v2.7.0...v2.7.1
----
- pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tried building my Fyne app for Windows and all seemed fine.
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix b/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
-index d144f137a7d3..59b91a075a91 100644
---- a/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/sepadebit/package.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pretix-sepadebit";
--  version = "2.7.0";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix-sepadebit";
-     tag = "v${version}";
--    hash = "sha256-Xnp7aic+Xf4wJzJbWqhsfMajT4AOQGQMIGIewJ5B37o=";
-+    hash = "sha256-CHhen9rtg3tu0UtlbXzee714fVc5tU4Y1rDqdMlzPYY=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568733
+base-commit: a9d714f3f0a2dc288164f186856713ae03104862
