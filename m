@@ -1,15 +1,15 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanagawa-gtk-theme: reinit at 0-unstable-2023-07-03
-Date: Wed, 30 Sep 2026 17:42:04 +0000
-Message-ID: <568459.c5916534113@nixpkgs.nixlore.dev>
-In-Reply-To: <568459@nixpkgs.nixlore.dev>
-References: <568459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stilo-themes: reinit at 4.0
+Date: Wed, 30 Sep 2026 17:42:05 +0000
+Message-ID: <568462.c5916534400@nixpkgs.nixlore.dev>
+In-Reply-To: <568462@nixpkgs.nixlore.dev>
+References: <568462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568459#issuecomment-5916534113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568462#issuecomment-5916534400
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `dontBuild` and `dontConfigure`; both phases only printed a message. Output is unchanged.
+Added a link to lassekongo83/stilo-themes#16, which adds a `gtk2` meson option upstream.
