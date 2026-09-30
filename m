@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gtk4_4.22.4_=E2=86=92_4.24.0?=
-Date: Wed, 30 Sep 2026 20:46:21 +0000
-Message-ID: <568775.c5919437188@nixpkgs.nixlore.dev>
-In-Reply-To: <568775@nixpkgs.nixlore.dev>
-References: <568775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.26.8 -> 1.27.0
+Date: Wed, 30 Sep 2026 20:48:26 +0000
+Message-ID: <568699.merged.1790801306@nixpkgs.nixlore.dev>
+In-Reply-To: <568699@nixpkgs.nixlore.dev>
+References: <568699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568775#issuecomment-5919437188
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/pull/559510
+Merged into master as 4bab8c18a819e1549ae603592ba5595b0f9d0ff2.
