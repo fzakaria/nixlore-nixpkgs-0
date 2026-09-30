@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libvlc: 3.0.23-2 -> 3.0.24
-Date: Wed, 30 Sep 2026 15:43:05 +0000
-Message-ID: <568709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvlc: 3.0.23-2 -> 3.0.24
+Date: Wed, 30 Sep 2026 15:43:06 +0000
+Message-ID: <568709.patch.2247e182249c@nixpkgs.nixlore.dev>
+In-Reply-To: <568709@nixpkgs.nixlore.dev>
+References: <568709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568709/commits/2247e182249c727c9ac69bb3ef03922c48a11c88
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566126.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 601187e09c29e16d0de5c197e2ed24224d41f12c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568709
-base-commit: 77f391603c7ef9448f3b3cb5d9aa3b01783836d6
+ pkgs/by-name/vl/vlc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index fc7e472cfe99..73c9f69bda33 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -101,14 +101,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "${optionalString onlyLibVLC "lib"}vlc";
+-  version = "3.0.23-2";
++  version = "3.0.24";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = "vlc";
+     rev = finalAttrs.version;
+-    hash = "sha256-vg/kKNrIpGF7Olz8EiA1ZsW5SB4iHlvFbREDp4JokB0=";
++    hash = "sha256-WzgWspA1Jpc6FZ3kaEsxNEOI3Xj37Zp43NNbn6LamXg=";
+   };
+ 
+   depsBuildBuild = optionals waylandSupport [ pkg-config ];
