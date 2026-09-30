@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gixy: 0.1.21 -> 0.2.54, switch upstream to maintained gixy-ng fork
-Date: Mon, 28 Sep 2026 22:20:25 +0000
-Message-ID: <527083.c5879787874@nixpkgs.nixlore.dev>
-In-Reply-To: <527083@nixpkgs.nixlore.dev>
-References: <527083@nixpkgs.nixlore.dev>
+Subject: Re: Open Seachest/Seachest NVMe show Format Descriptors Vulnerability
+Date: Wed, 30 Sep 2026 15:04:05 +0000
+Message-ID: <527441.closed.1790780645@nixpkgs.nixlore.dev>
+In-Reply-To: <527441@nixpkgs.nixlore.dev>
+References: <527441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527083#issuecomment-5879787874
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527441
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did anyone in this thread even bother testing this change? Or idk... talk to the people maintaining nginx?This thing literally broke nixosTests.nginx. Reverting.
+Closed.
