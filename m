@@ -1,21 +1,15 @@
-From: "bbalp" <bbalp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatpak: 1.16.6 -> 1.16.7
-Date: Tue, 29 Sep 2026 08:14:52 +0000
-Message-ID: <552987.c5886341227@nixpkgs.nixlore.dev>
-In-Reply-To: <552987@nixpkgs.nixlore.dev>
-References: <552987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgbrd-grabber: 7.13.0 -> 7.14.0
+Date: Wed, 30 Sep 2026 09:25:51 +0000
+Message-ID: <552807.merged.1790760351@nixpkgs.nixlore.dev>
+In-Reply-To: <552807@nixpkgs.nixlore.dev>
+References: <552807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552987#issuecomment-5886341227
-X-GitHub-Login: bbalp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552807
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does 1.18 have breaking changes? otherwise, can we just update to 1.18?
-
-I have no idea, but I think it's rather risky to assume it doesn't. Just taking what's in 1.16.x seems very reasonable in comparison.
-
-> what ci is yelling about: the commit message should be flatpak: 1.16.6 -> 1.16.6-unstable-2026-09-25 (or whatever the final version ends up being called).
-
-Should I squash everything into 1 commit with this message and of course your suggested change?
+Merged into master as ac10c9e55c304dd18ef4a8723e3c48a3eb0b71b2.
