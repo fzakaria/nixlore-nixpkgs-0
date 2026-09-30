@@ -1,26 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos.ollaya: init service
-Date: Wed, 30 Sep 2026 13:25:25 +0000
-Message-ID: <568048.r5366803792@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 13:31:13 +0000
+Message-ID: <568048.c5912326619@nixpkgs.nixlore.dev>
 In-Reply-To: <568048@nixpkgs.nixlore.dev>
 References: <568048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568048#pullrequestreview-5366803792
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568048#issuecomment-5912326619
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 568048 --additional-package nixosTests.ollaya`
+Commit: `92d499a9a89207dd127356545561f81cfe748707`
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixosTests.ollaya
