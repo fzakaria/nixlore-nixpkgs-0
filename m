@@ -1,28 +1,53 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "findus" <findus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbuculum: fix build with gcc-16
-Date: Wed, 30 Sep 2026 17:04:32 +0000
-Message-ID: <568724.rc4147220604@nixpkgs.nixlore.dev>
-In-Reply-To: <568724.patch.b1e0f329ecd9@nixpkgs.nixlore.dev>
-References: <568724@nixpkgs.nixlore.dev> <568724.patch.b1e0f329ecd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs: oven-media-engine 0.20.5 -> 0.21.0
+Date: Wed, 30 Sep 2026 17:04:53 +0000
+Message-ID: <568734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568724#discussion_r4147220604
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568734
+X-GitHub-Login: findus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/orbuculum/package.nix b/pkgs/by-name/or/orbuculum/package.nix
-> @@ -39,8 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
->      popd
->    '';
->  
-> -  # fix build w/ glibc-2.44
-> -  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-> +  # fix build w/ glibc-2.44, gcc-14
+Update from OvenMediaEngine from 0.20.5 to 0.21.0. 
+Removed custom ffmpeg as ovenmediaengine now uses a recent ffmpeg (7) by default.
+Applied some patches to make it compile and link properly on nixos.
 
-```suggestion
-  # fix build w/ glibc-2.44, gcc-16
-  # unused variables: https://github.com/orbcode/orbuculum/issues/171
-```
-this is a gcc 16 change, not a gcc 14 one. also, can we link to the upstream issue just so that someone knows when they can remove this flag?
+I used an llm to port the build script over to cmake.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568734
+base-commit: aaa6377143632b2c9ed7b8f91958144106f2d5c4
