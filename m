@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Soliprem" <Soliprem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] daed: 1.0.0 -> 1.27.0, add nixos module and test
-Date: Thu, 24 Sep 2026 12:47:47 +0000
-Message-ID: <510895.closed.1790254067@nixpkgs.nixlore.dev>
-In-Reply-To: <510895@nixpkgs.nixlore.dev>
-References: <510895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-telegram: migrate to Go-based bridgev2 bridge
+Date: Wed, 30 Sep 2026 15:47:18 +0000
+Message-ID: <510662.c5914721116@nixpkgs.nixlore.dev>
+In-Reply-To: <510662@nixpkgs.nixlore.dev>
+References: <510662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510895
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510662#issuecomment-5914721116
+X-GitHub-Login: Soliprem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bartoostveen are you still working / intereste in working on this?
