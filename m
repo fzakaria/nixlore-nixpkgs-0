@@ -1,31 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pylamarzocco: enable darwin support
-Date: Wed, 30 Sep 2026 10:48:31 +0000
-Message-ID: <568582.patch.0cbcfd46e62a@nixpkgs.nixlore.dev>
-In-Reply-To: <568582@nixpkgs.nixlore.dev>
-References: <568582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pykmtronic: 0.3.0 -> 0.4.0
+Date: Wed, 30 Sep 2026 10:48:45 +0000
+Message-ID: <568583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568582/commits/0cbcfd46e62a750bcdb05b1665cee871da8f57f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568583
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylamarzocco/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index 03f0ccfce033..8d938b10064f 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -47,6 +47,8 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "pylamarzocco" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Library to interface with La Marzocco's cloud";
-     homepage = "https://github.com/zweckj/pylamarzocco";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568583
+base-commit: 6cb205c37b7c0c39b643163d1b7721b5f9bc0913
