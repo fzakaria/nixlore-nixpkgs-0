@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lycheeslicer: add argument passthrough to desktop item
-Date: Wed, 30 Sep 2026 19:54:58 +0000
-Message-ID: <568516.r5371282778@nixpkgs.nixlore.dev>
-In-Reply-To: <568516@nixpkgs.nixlore.dev>
-References: <568516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.77 -> 1.0.78
+Date: Wed, 30 Sep 2026 19:56:40 +0000
+Message-ID: <568525.r5371301813@nixpkgs.nixlore.dev>
+In-Reply-To: <568525@nixpkgs.nixlore.dev>
+References: <568525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568516#pullrequestreview-5371282778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568525#pullrequestreview-5371301813
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
