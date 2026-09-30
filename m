@@ -1,80 +1,90 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 154.0.4258.37 -> 154.0.4258.48
-Date: Wed, 30 Sep 2026 11:35:34 +0000
-Message-ID: <568608.patch.6f4832a39366@nixpkgs.nixlore.dev>
-In-Reply-To: <568608@nixpkgs.nixlore.dev>
-References: <568608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rns: 1.5.4 -> 1.5.5
+Date: Wed, 30 Sep 2026 11:37:59 +0000
+Message-ID: <568578.c5910398027@nixpkgs.nixlore.dev>
+In-Reply-To: <568578@nixpkgs.nixlore.dev>
+References: <568578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568608/commits/6f4832a39366b9b4b72bc5118467c28f559b0564
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568578#issuecomment-5910398027
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74e924e99b30d0317a720382948d5a42902fd6ce)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
- pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index b9023e0be7b7..9d43d7799571 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -186,11 +186,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.4258.37";
-+    version = "154.0.4258.48";
- 
-     src = fetchurl {
-       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-xvopdHM5kTIbRsQGS3hc3sWhTYzd0YK8X9oFfjfnYD0=";
-+      hash = "sha256-uaC6R/AjO04yZuYWMLJRFAZ/olNh32MYLIiqqKQiuY4=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -296,12 +296,12 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.4258.37";
--    uuid = "f7dec597-801d-4c4b-ae51-c8a53c78925c";
-+    version = "154.0.4258.48";
-+    uuid = "1522ce6b-7a1f-4297-b0c5-b4b4da1e237e";
- 
-     src = fetchurl {
-       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
--      hash = "sha256-R385aGFby0WK64wxHGCbKnDymsUIG+lzTpQfVO2NBgA=";
-+      hash = "sha256-ByDzUQVSqmPp+Nc3bp1KV+P0IUOESs+Be/fymxR1o4E=";
-     };
- 
-     dontPatch = true;
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index cd1fadbe6dd9..520a2251b950 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "154.0.4258.37";
-+  version = "154.0.4258.48";
- 
-   src =
-     let
-@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
-       hash =
-         {
--          mac64_m1 = "sha256-6nwe/vRPh5MkQLTiZNXepfFsLtILwoK925mgLCUUVNg=";
--          mac64 = "sha256-p/cnNKQub6sSEWPz2fJ+FoU7rgzeoZQMkv3PphvvHLw=";
--          linux64 = "sha256-XbOQl9FyckF3Qybb+40474ImJDKahBkekPoydf/TxV0=";
-+          mac64_m1 = "sha256-qY3DxrmrM1QlOJC+PLX8jDO6Y2OOGoKxtKHOFygQop0=";
-+          mac64 = "sha256-Gwj0C+SLXnHFamG9iKYmBFgUtxzUmomcxuAW5G+O92Y=";
-+          linux64 = "sha256-anRg15o6RDWikhxIZtHGP08qyqsXeBln9SHkdj10ARg=";
-         }
-         .${driverArch};
-       stripRoot = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 568578`
+Commit: [`953ebb0f4584f2ff756c096112df31874e36d992`](https://github.com/NixOS/nixpkgs/commit/953ebb0f4584f2ff756c096112df31874e36d992) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/953ebb0f4584f2ff756c096112df31874e36d992..pull/568578/head))
+Merge: [`dbd87a4fd2749d91f0de318c14a74e0cd74fdeb9`](https://github.com/NixOS/nixpkgs/commit/dbd87a4fd2749d91f0de318c14a74e0cd74fdeb9)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36706310655/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- nomadnet
+- lxmf
+- python313Packages.lxmf
+- python313Packages.rns
+- python313Packages.nomadnet
+- python314Packages.lxmf
+- python314Packages.nomadnet
+- python314Packages.rns
+- python314Packages.lxst
+- rnmon
+- python313Packages.lxst
+- rnsapi
+- reticulated
+- rns
+- sideband
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- nomadnet
+- lxmf
+- python313Packages.lxst
+- python313Packages.rns
+- python314Packages.lxmf
+- python313Packages.lxmf
+- python314Packages.lxst
+- python314Packages.rns
+- python314Packages.nomadnet
+- rnmon
+- python313Packages.nomadnet
+- rnsapi
+- reticulated
+- rns
+- sideband
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 15 packages built:
+
+- lxmf
+- nomadnet
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.nomadnet
+- python313Packages.rns
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.nomadnet
+- python314Packages.rns
+- reticulated
+- rnmon
+- rns
+- rnsapi
+- sideband
