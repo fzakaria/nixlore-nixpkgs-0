@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] openssl_4_0: 4.0.2 -> 4.0.3
-Date: Wed, 30 Sep 2026 13:33:31 +0000
-Message-ID: <568663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_4_0: 4.0.2 -> 4.0.3
+Date: Wed, 30 Sep 2026 13:33:32 +0000
+Message-ID: <568663.patch.500c6951e198@nixpkgs.nixlore.dev>
+In-Reply-To: <568663@nixpkgs.nixlore.dev>
+References: <568663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568663/commits/500c6951e19800fe33e6fa2375b8e42a888e39a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #568281.
+https://github.com/openssl/openssl/releases/tag/openssl-4.0.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes: CVE-2026-35189, CVE-2026-35191, CVE-2026-42772, CVE-2026-54872,
+CVE-2026-54873, CVE-2026-54875, CVE-2026-72897, CVE-2026-75804,
+CVE-2026-75805, CVE-2026-75806, CVE-2026-77696, CVE-2026-84782,
+CVE-2026-84783, CVE-2026-84784
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5ed3d50c670897ca7533d6e15f5089aa8587b459)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568663
-base-commit: 4d2957a913e15ad151c427ffd9116cbb3ef91c5c
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 1ecf92644d38..567d4692f309 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -535,8 +535,8 @@ in
+   };
+ 
+   openssl_4_0 = common {
+-    version = "4.0.2";
+-    hash = "sha256-c2tGdTD5FnN7cDExDMsh2CGMYinmHo4WDNHTRYzVQ6g=";
++    version = "4.0.3";
++    hash = "sha256-MltcgGFnwTtAsf/q3+AkgZfADszEzxI+weKNLS/SFtk=";
+ 
+     patches = [
+       # Support for NIX_SSL_CERT_FILE, motivation:
