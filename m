@@ -1,48 +1,51 @@
-From: "Jonas Rembser" <jonas.rembser@cern.ch>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libcst: 1.8.6 -> 1.9.0
-Date: Wed, 30 Sep 2026 21:57:10 +0000
-Message-ID: <568792.patch.2cf1ddaeb1ca@nixpkgs.nixlore.dev>
-In-Reply-To: <568792@nixpkgs.nixlore.dev>
-References: <568792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.orjson: 3.11.9 -> 3.13.0
+Date: Wed, 30 Sep 2026 21:57:14 +0000
+Message-ID: <568793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568792/commits/2cf1ddaeb1caf7ada1af06bec32ae355a06d4aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568793
 X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libcst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Package update to the latest release:
+https://github.com/ijl/orjson/blob/3.13.0/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index de50526c0ae0..09d38f8071e2 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "libcst";
--  version = "1.8.6";
-+  version = "1.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Instagram";
-     repo = "LibCST";
-     tag = "v${version}";
--    hash = "sha256-AJm3grS+I/NXZ8ame4rmHPOxRHGO0Ofo35RtSDO2tyI=";
-+    hash = "sha256-f3PtOTxf8AN55OF/M8QGv+ld0s+myOcLKQLVzl+6ONI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-7/Yf2yn7wjW0CDG1Ha3SsvOIytbU1bJCpR9WFAFiPEA=";
-+    hash = "sha256-juw/HILGZcGoicqzPXxliMGSGno5iBnYf5/9lgnc4rQ=";
-   };
- 
-   cargoRoot = "native";
+Highlights: serialization implementation substantially rewritten; PyPI wheels
+now published for Python 3.15. Note: 3.11.9 already raised the build
+requirement to Rust 1.95, and current `rustc` in nixpkgs (1.99) satisfies
+this.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests]. *(none exist for this package)*
+  - [x] [Package tests] at `passthru.tests`. *(`mashumaro` and `ufolib2`
+built and pass against orjson 3.12.0; `falcon`/`fastapi`/`gradio` left to
+ofborg due to closure size. The package's own pytest suite also passes — it
+runs as part of the build.)*
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
+functionality.
+- [ ] Ran `nixpkgs-review` on this PR. *(not run: 5,144 rebuilds — see
+labels)*
+- [x] Tested basic functionality of all binary files, usually in
+`./result/bin/`. *(pure library, no binaries; verified `orjson.dumps`/`loads`
+round-trip incl. numpy (`OPT_SERIALIZE_NUMPY`) and datetime serialization)*
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking. *(minor version
+bump; serialization rewrite is behavior-compatible per upstream changelog)*
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
+other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568793
+base-commit: 832d830576571e1235d0641bdb32ff879c365faa
