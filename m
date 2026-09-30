@@ -1,17 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "hey2022" <hey2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
-Date: Tue, 29 Sep 2026 15:00:14 +0000
-Message-ID: <563993.c5892849522@nixpkgs.nixlore.dev>
-In-Reply-To: <563993@nixpkgs.nixlore.dev>
-References: <563993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Wed, 30 Sep 2026 05:47:06 +0000
+Message-ID: <563922.r5361963909@nixpkgs.nixlore.dev>
+In-Reply-To: <563922@nixpkgs.nixlore.dev>
+References: <563922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5892849522
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#pullrequestreview-5361963909
+X-GitHub-Login: hey2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I'd rather not backport this if the only reason is to make `linux_latest` and other bleeding edge kernels compile. Because it is rather disruptive for people doing regular updates and if someone really want to do this they can use the `mkDriver` helper and the hashes you've just updated.
+Approved.
 
-But I'm not a committer so I don't have a final say here anyway.
+lgtm
+
+Reviewed-by: hey2022 <hey2022@users.noreply.github.com>
