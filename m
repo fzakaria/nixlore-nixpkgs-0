@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.261.0 -> 3.265.0
-Date: Wed, 30 Sep 2026 12:44:46 +0000
-Message-ID: <568294.merged.1790772286@nixpkgs.nixlore.dev>
-In-Reply-To: <568294@nixpkgs.nixlore.dev>
-References: <568294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cow: init at 0.3
+Date: Wed, 30 Sep 2026 12:49:45 +0000
+Message-ID: <568352.merged.1790772585@nixpkgs.nixlore.dev>
+In-Reply-To: <568352@nixpkgs.nixlore.dev>
+References: <568352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568294
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568352
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a46a18816e5460dbb966f0a4b6105d7427cd1329.
+Merged into master as d6f1e2c9d0a238d81385f3d909f5ca71c3ef5a82.
