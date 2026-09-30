@@ -1,45 +1,52 @@
 From: "Sulroy" <kimiio@kimiio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ddccontrol-dbgen: init at ${ddccontrol.version}
-Date: Wed, 30 Sep 2026 07:30:02 +0000
-Message-ID: <568517.patch.af309d9c1ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ddccontrol-db: 20260922 -> 20260928
+Date: Wed, 30 Sep 2026 07:30:03 +0000
+Message-ID: <568517.patch.417e5eda47ea@nixpkgs.nixlore.dev>
 In-Reply-To: <568517@nixpkgs.nixlore.dev>
 References: <568517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568517/commits/af309d9c1ede302f6f58899f9fa0345d84e180e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568517/commits/417e5eda47eaa9d555a3415a9030b557ec8210a6
 X-GitHub-Login: Sulroy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dd/ddccontrol-dbgen/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/dd/ddccontrol-dbgen/package.nix
+ pkgs/by-name/dd/ddccontrol-db/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dd/ddccontrol-dbgen/package.nix b/pkgs/by-name/dd/ddccontrol-dbgen/package.nix
-new file mode 100644
-index 000000000000..2e880fa083f5
---- /dev/null
-+++ b/pkgs/by-name/dd/ddccontrol-dbgen/package.nix
-@@ -0,0 +1,20 @@
-+{
-+  rustPlatform,
-+  ddccontrol,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "ddccontrol-dbgen";
-+  inherit (ddccontrol)
-+    version
-+    src
-+    cargoDeps
-+    meta
-+    ;
-+  __structuredAttrs = true;
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "ddccontrol-dbgen"
-+  ];
-+})
+diff --git a/pkgs/by-name/dd/ddccontrol-db/package.nix b/pkgs/by-name/dd/ddccontrol-db/package.nix
+index d6b4734c432e..0c215989b5f2 100644
+--- a/pkgs/by-name/dd/ddccontrol-db/package.nix
++++ b/pkgs/by-name/dd/ddccontrol-db/package.nix
+@@ -5,18 +5,19 @@
+   automake,
+   libtool,
+   intltool,
++  ddccontrol-dbgen,
+   fetchFromGitHub,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ddccontrol-db";
+-  version = "20260922";
++  version = "20260928";
+ 
+   src = fetchFromGitHub {
+     owner = "ddccontrol";
+     repo = "ddccontrol-db";
+     tag = finalAttrs.version;
+-    sha256 = "sha256-i5d/zvJVZpQ9EUXPbiT398hdfjC6jbES0UIM0Un3BQY=";
++    sha256 = "sha256-JpHarxvL147ATcvYLR1nxfMY24Pp2TYJlEXG9L1vqSo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     automake
+     intltool
+     libtool
++    ddccontrol-dbgen
+   ];
+ 
+   preConfigure = ''
