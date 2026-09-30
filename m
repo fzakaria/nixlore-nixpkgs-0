@@ -1,47 +1,68 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] etlegacy-unwrapped: 2.85.0 -> 2.86.0
-Date: Wed, 30 Sep 2026 08:34:38 +0000
-Message-ID: <568532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] etlegacy-unwrapped: 2.85.0 -> 2.86.0
+Date: Wed, 30 Sep 2026 08:34:39 +0000
+Message-ID: <568532.patch.c155d2b03339@nixpkgs.nixlore.dev>
+In-Reply-To: <568532@nixpkgs.nixlore.dev>
+References: <568532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568532/commits/c155d2b0333933639156132eaef6a0a3c99095ba
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568532
-base-commit: c9373352f94dda65f17aa8a24892fe70adc85dc6
+ pkgs/by-name/et/etlegacy-assets/package.nix    | 2 +-
+ pkgs/by-name/et/etlegacy-unwrapped/package.nix | 4 ++--
+ pkgs/by-name/et/etlegacy/package.nix           | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/et/etlegacy-assets/package.nix b/pkgs/by-name/et/etlegacy-assets/package.nix
+index 67b16e00ca79..8fa8f074cbfd 100644
+--- a/pkgs/by-name/et/etlegacy-assets/package.nix
++++ b/pkgs/by-name/et/etlegacy-assets/package.nix
+@@ -6,7 +6,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "etlegacy-assets";
+-  version = "2.85.0";
++  version = "2.86.0";
+ 
+   srcs =
+     let
+diff --git a/pkgs/by-name/et/etlegacy-unwrapped/package.nix b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
+index 1b6077333c25..32815dc7c458 100644
+--- a/pkgs/by-name/et/etlegacy-unwrapped/package.nix
++++ b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
+@@ -22,7 +22,7 @@
+   versionCheckHook,
+ }:
+ let
+-  version = "2.85.0";
++  version = "2.86.0";
+   fakeGit = writeScriptBin "git" ''
+     if [ "$1" = "describe" ]; then
+       echo "${version}"
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+     owner = "etlegacy";
+     repo = "etlegacy";
+     tag = "v${version}";
+-    hash = "sha256-oOgoM5BLBnmrmbdXFGYkVcQLYq8tVpLgnzJXax7g3vI=";
++    hash = "sha256-3m6LJtZ0AbTYPXVnX80wdW7Wchd4mp5v5QAWKPjwctA=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/et/etlegacy/package.nix b/pkgs/by-name/et/etlegacy/package.nix
+index e4f3daf27a00..eb425258a4e7 100644
+--- a/pkgs/by-name/et/etlegacy/package.nix
++++ b/pkgs/by-name/et/etlegacy/package.nix
+@@ -20,7 +20,7 @@ let
+ in
+ symlinkJoin {
+   pname = "etlegacy";
+-  version = "2.85.0";
++  version = "2.86.0";
+ 
+   paths = [
+     etlegacy-assets
