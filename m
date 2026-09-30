@@ -1,15 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: 1.14.0 -> 1.15.0
-Date: Wed, 30 Sep 2026 16:25:18 +0000
-Message-ID: <568499.c5915346579@nixpkgs.nixlore.dev>
-In-Reply-To: <568499@nixpkgs.nixlore.dev>
-References: <568499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etlegacy-unwrapped: 2.85.0 -> 2.86.0
+Date: Wed, 30 Sep 2026 16:27:39 +0000
+Message-ID: <568532.merged.1790785659@nixpkgs.nixlore.dev>
+In-Reply-To: <568532@nixpkgs.nixlore.dev>
+References: <568532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568499#issuecomment-5915346579
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as affbc06c2369117946e092794a3d49d168cf9330.
