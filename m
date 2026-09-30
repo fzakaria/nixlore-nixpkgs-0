@@ -1,33 +1,30 @@
-From: "ToBinio" <ToBinio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.16.0 -> 0.18.0
-Date: Wed, 30 Sep 2026 10:41:31 +0000
-Message-ID: <568512.rc4143676596@nixpkgs.nixlore.dev>
-In-Reply-To: <568512.rc4143257413@nixpkgs.nixlore.dev>
-References: <568512@nixpkgs.nixlore.dev> <568512.rc4143257413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerobyte: 0.42.0 -> 0.43.1
+Date: Wed, 30 Sep 2026 10:41:39 +0000
+Message-ID: <568550.c5909569120@nixpkgs.nixlore.dev>
+In-Reply-To: <568550@nixpkgs.nixlore.dev>
+References: <568550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568512#discussion_r4143676596
-X-GitHub-Login: ToBinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568550#issuecomment-5909569120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
-> @@ -10,20 +10,30 @@
-> [...]
-> +    NEWT_VERSION=$(go list -m -f '{{.Version}}' github.com/fosrl/newt | sed 's/^v//')
-> +    if [ -z "$NEWT_VERSION" ]; then
-> +      echo "Failed to extract github.com/fosrl/newt version via go list" >&2
-> +      exit 1
-> +    fi
-> +    ldflags+=" -X github.com/fosrl/cli/internal/version.NewtVersionOverride=$NEWT_VERSION"
-> +  '';
-> +
+@pbek wants to merge this PR.
 
-> why do we actually need NEWT_VERSION? the CLI doesn't depend on, or use newt, does it?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
 
-it kinda does since https://github.com/fosrl/cli/releases#release-0.17.0 
-Since as far as i see it now includes a newt instance which one can just start
-
-i dont know how much sense this feature makes with nixos...
-so if you want i can just remove it
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
