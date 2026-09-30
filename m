@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] treewide: fix homepages [5/10]
-Date: Wed, 30 Sep 2026 04:48:09 +0000
-Message-ID: <566993.r5361607984@nixpkgs.nixlore.dev>
-In-Reply-To: <566993@nixpkgs.nixlore.dev>
-References: <566993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 26.06 -> 26.09
+Date: Wed, 30 Sep 2026 06:57:13 +0000
+Message-ID: <566767.rc4141683191@nixpkgs.nixlore.dev>
+In-Reply-To: <566767.rc4134639608@nixpkgs.nixlore.dev>
+References: <566767@nixpkgs.nixlore.dev> <566767.rc4134639608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566993#pullrequestreview-5361607984
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#discussion_r4141683191
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+yeah, it looks like upstream uses 15.2.0
+
+https://github.com/coreboot/coreboot/blob/26.09/util/crossgcc/buildgcc#L43
