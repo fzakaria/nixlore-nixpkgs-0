@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jay: disable failing io_uring tests
-Date: Wed, 30 Sep 2026 18:56:45 +0000
-Message-ID: <568760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jay: disable failing io_uring tests
+Date: Wed, 30 Sep 2026 18:56:46 +0000
+Message-ID: <568760.patch.3cffcf6ec1e9@nixpkgs.nixlore.dev>
+In-Reply-To: <568760@nixpkgs.nixlore.dev>
+References: <568760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568760/commits/3cffcf6ec1e9558ce88598b130840d24b311453f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #568746.
+once again these tests depend on interacting with io_uring, which is
+unavailable in the lix sandbox
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0656a3c4ac0c9779563c9027a3a6fb1b8b41432a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568760
-base-commit: b0da977033b91949852c9e834434f6b95e50abc1
+ pkgs/by-name/ja/jay/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+index e30691a57fbb..41a6b3365afc 100644
+--- a/pkgs/by-name/ja/jay/package.nix
++++ b/pkgs/by-name/ja/jay/package.nix
+@@ -53,12 +53,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   checkFlags = [
+-    # these 5 tests fail in the lix sandbox because they rely on io_uring
++    # these tests fail in the lix sandbox because they rely on io_uring
+     "--skip=cpu_worker::tests::cancel"
+     "--skip=cpu_worker::tests::complete"
+     "--skip=eventfd_cache::tests::test"
+-    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_kernel"
+-    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_userspace"
++    "--skip=io_uring::"
++    "--skip=utils::client_trace::"
++    "--skip=utils::cross_process_ring_buffer::"
+   ];
+ 
+   postInstall = ''
