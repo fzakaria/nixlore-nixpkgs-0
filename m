@@ -1,27 +1,15 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plano-theme: reinit at 4.0
-Date: Wed, 30 Sep 2026 12:07:53 +0000
-Message-ID: <568465.rc4144387021@nixpkgs.nixlore.dev>
-In-Reply-To: <568465.patch.f1f1a4da6676@nixpkgs.nixlore.dev>
-References: <568465@nixpkgs.nixlore.dev> <568465.patch.f1f1a4da6676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
+Date: Wed, 30 Sep 2026 12:08:16 +0000
+Message-ID: <568463.r5365927215@nixpkgs.nixlore.dev>
+In-Reply-To: <568463@nixpkgs.nixlore.dev>
+References: <568463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568465#discussion_r4144387021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463#pullrequestreview-5365927215
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plano-theme/package.nix b/pkgs/by-name/pl/plano-theme/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  meson,
-> +  ninja,
-> +  gdk-pixbuf,
-> +  librsvg,
-> +  sassc,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-Suggestion for follow-up: is there any reason not to use `stdenvNoCC` instead?
+Changes requested.
