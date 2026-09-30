@@ -1,12 +1,12 @@
 From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
-Date: Wed, 30 Sep 2026 16:09:49 +0000
-Message-ID: <567242.c5915094100@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 16:39:02 +0000
+Message-ID: <567242.c5915564697@nixpkgs.nixlore.dev>
 In-Reply-To: <567242@nixpkgs.nixlore.dev>
 References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5915094100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5915564697
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 567242 --additional-package nixosTests.paperclip`
-Commit: [`8465d62d2f9c7e3381ed6e5e69032d382ce9cb67`](https://github.com/NixOS/nixpkgs/commit/8465d62d2f9c7e3381ed6e5e69032d382ce9cb67) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8465d62d2f9c7e3381ed6e5e69032d382ce9cb67..pull/567242/head))
-Merge: [`4cdd51c4f601893ed2c3c2b225508ee2b0464ea2`](https://github.com/NixOS/nixpkgs/commit/4cdd51c4f601893ed2c3c2b225508ee2b0464ea2)
+Commit: [`51e448fc7e4b10f5f0aff4fe639fdbab51a71dbc`](https://github.com/NixOS/nixpkgs/commit/51e448fc7e4b10f5f0aff4fe639fdbab51a71dbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51e448fc7e4b10f5f0aff4fe639fdbab51a71dbc..pull/567242/head))
+Merge: [`8a89f0fc4ab538a2eea2486d9a067e67f96b6660`](https://github.com/NixOS/nixpkgs/commit/8a89f0fc4ab538a2eea2486d9a067e67f96b6660)
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36738582836
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36743124882
 
 Download packages from cache:
 
@@ -55,23 +55,23 @@ nix-store -r --add-root nixpkgs-pr-567242-x86_64-linux \
 Error logs: `x86_64-linux`
 
 nixosTests.paperclip
-<pre>controller # [  118.065169] paperclip-deployment[1696]: {&quot;level&quot;:30,&quot;time&quot;:1790784409573,&quot;pid&quot;:1696,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:7,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/heartbeat-runs/51c9626d-dcf1-4370-b061-7f9b209f6e61&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;localhost:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;,&quot;cookie&quot;:&quot;[Redacted]&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:60032},&quot;res&quot;:{&quot;statusCode&quot;:200,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;3400&quot;,&quot;etag&quot;:&quot;W/\&quot;d48-PJH7yl+392aBIKN21AKziL09Nks\&quot;&quot;}},&quot;responseTime&quot;:50,&quot;msg&quot;:&quot;GET /heartbeat-runs/51c9626d-dcf1-4370-b061-7f9b209f6e61 200&quot;}
-controller: output: false
-
+<pre>controller: must succeed: curl -fsS -X PATCH -b /run/board-cookies -H &#x27;Content-Type: application/json&#x27; -H &#x27;Origin: http://localhost:3115&#x27; --data &#x27;{&quot;runtimeConfig&quot;:{&quot;heartbeat&quot;:{&quot;wakeOnDemand&quot;:true,&quot;maxConcurrentRuns&quot;:1}}&#x27; http://localhost:3115/api/agents/48b33946-5f94-4054-9189-859e22661b3e &gt; /run/serial-agent.json
+controller # curl: (22) The requested URL returned error: 400
+controller: output:
 !!! Traceback (most recent call last):
-!!!   File &quot;&lt;string&gt;&quot;, line 68, in &lt;module&gt;
-!!!     controller.succeed(f&quot;curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{successor_id} | jq -e &#x27;.status == \&quot;queued\&quot;&#x27;&quot;)
+!!!   File &quot;&lt;string&gt;&quot;, line 64, in &lt;module&gt;
+!!!     controller.succeed(f&quot;curl -fsS -X PATCH -b /run/board-cookies -H &#x27;Content-Type: application/json&#x27; -H &#x27;Origin: {board_url}&#x27; --data &#x27;{{\&quot;runtimeConfig\&quot;:{{\&quot;heartbeat\&quot;:{{\&quot;wakeOnDemand\&quot;:true,\&quot;maxConcurrentRuns\&quot;:1}}}}&#x27; {board_url}/api/agents/{agent_id} &gt; /run/serial-agent.json&quot;)
 !!!
-!!! RequestedAssertionFailed: command `curl -fsS -b /run/board-cookies http://localhost:3115/api/heartbeat-runs/51c9626d-dcf1-4370-b061-7f9b209f6e61 | jq -e &#x27;.status == &quot;queued&quot;&#x27;` failed (exit code 1)
+!!! RequestedAssertionFailed: command `curl -fsS -X PATCH -b /run/board-cookies -H &#x27;Content-Type: application/json&#x27; -H &#x27;Origin: http://localhost:3115&#x27; --data &#x27;{&quot;runtimeConfig&quot;:{&quot;heartbeat&quot;:{&quot;wakeOnDemand&quot;:true,&quot;maxConcurrentRuns&quot;:1}}&#x27; http://localhost:3115/api/agents/48b33946-5f94-4054-9189-859e22661b3e &gt; /run/serial-agent.json` failed (exit code 22)
 cleanup
-kill QemuMachine (pid 87)
+kill QemuMachine (pid 86)
 controller # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/lb41b0anx1f98y9y5s9mdv97gjgsq740-python3-3.14.7/bin/python3.14)
-controller # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
-controller # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
-controller # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
 kill QemuMachine (pid 45)
 worker # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/lb41b0anx1f98y9y5s9mdv97gjgsq740-python3-3.14.7/bin/python3.14)
-worker # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
-worker # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
-worker # [2026-09-30T16:06:50Z INFO  virtiofsd] Client disconnected, shutting down
-(finished: cleanup, in 0.51 seconds)</pre>
+worker # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-09-30T16:38:28Z INFO  virtiofsd] Client disconnected, shutting down
+(finished: cleanup, in 0.49 seconds)</pre>
