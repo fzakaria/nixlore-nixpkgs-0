@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-09-18 -> 0-unstable-2026-09-25
-Date: Wed, 30 Sep 2026 20:21:20 +0000
-Message-ID: <568717.r5371550546@nixpkgs.nixlore.dev>
-In-Reply-To: <568717@nixpkgs.nixlore.dev>
-References: <568717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.26.8 -> 1.27.0
+Date: Wed, 30 Sep 2026 20:23:22 +0000
+Message-ID: <568699.r5371574186@nixpkgs.nixlore.dev>
+In-Reply-To: <568699@nixpkgs.nixlore.dev>
+References: <568699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568717#pullrequestreview-5371550546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568699#pullrequestreview-5371574186
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
