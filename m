@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.31 -> 1.18.33
-Date: Wed, 30 Sep 2026 05:24:12 +0000
-Message-ID: <568264.c5904670730@nixpkgs.nixlore.dev>
-In-Reply-To: <568264@nixpkgs.nixlore.dev>
-References: <568264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 4.90.1 -> 4.92.1
+Date: Wed, 30 Sep 2026 05:56:01 +0000
+Message-ID: <568275.merged.1790747761@nixpkgs.nixlore.dev>
+In-Reply-To: <568275@nixpkgs.nixlore.dev>
+References: <568275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568264#issuecomment-5904670730
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568275
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7658
+Merged into master as 19e8113ff7bf7d0f0bddcc852101c9ff8d42ceaa.
