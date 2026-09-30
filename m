@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.3.3 -> 3.3.4
-Date: Wed, 30 Sep 2026 09:54:27 +0000
-Message-ID: <568536.merged.1790762067@nixpkgs.nixlore.dev>
-In-Reply-To: <568536@nixpkgs.nixlore.dev>
-References: <568536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2026-07-17 -> 0-unstable-2026-09-29
+Date: Wed, 30 Sep 2026 09:59:13 +0000
+Message-ID: <568489.r5364663700@nixpkgs.nixlore.dev>
+In-Reply-To: <568489@nixpkgs.nixlore.dev>
+References: <568489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568489#pullrequestreview-5364663700
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f23a7fe43c52e2ea0c377f3e1f10c5d112c1d43a.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
