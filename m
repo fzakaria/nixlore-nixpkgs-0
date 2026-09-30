@@ -1,52 +1,50 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sccmhunter: add python313 support; license mit -> gpl3Plus
-Date: Wed, 30 Sep 2026 08:56:05 +0000
-Message-ID: <568542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sccmhunter: add python313 support
+Date: Wed, 30 Sep 2026 08:56:06 +0000
+Message-ID: <568542.patch.d4bee51816c1@nixpkgs.nixlore.dev>
+In-Reply-To: <568542@nixpkgs.nixlore.dev>
+References: <568542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568542/commits/d4bee51816c11db1370a1d04fb3ade42b88a59b0
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking https://github.com/NixOS/nixpkgs/issues/564638
-Changes `sccmhunter` license from `mit` to `gpl3Plus`
-
-Also seems that Python 3.13 support was added at some point
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568542
-base-commit: df1fd00ea1492a5f733e2742d8e17646292625a9
+ pkgs/by-name/sc/sccmhunter/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
+index fca62c6e2832..c51e800443aa 100644
+--- a/pkgs/by-name/sc/sccmhunter/package.nix
++++ b/pkgs/by-name/sc/sccmhunter/package.nix
+@@ -1,11 +1,9 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  # Pinned to Python 3.12 because future-1.0.0 is not supported for Python 3.13:
+-  # error: future-1.0.0 not supported for interpreter python3.13
+-  python312Packages,
++  python3Packages,
+ }:
+-python312Packages.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "sccmhunter";
+   version = "2.0.0";
+   pyproject = true;
+@@ -17,11 +15,11 @@ python312Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-aWZx5KfsuhyT08OmYFHKVO8Sr9g5WHXpKLpijo2TAPI=";
+   };
+ 
+-  build-system = with python312Packages; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = with python312Packages; [
++  dependencies = with python3Packages; [
+     cmd2
+     cryptography
+     impacket
