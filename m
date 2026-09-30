@@ -1,41 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.5.9 -> 0.5.10
-Date: Wed, 30 Sep 2026 11:07:06 +0000
-Message-ID: <568594.patch.cf46d0f3bece@nixpkgs.nixlore.dev>
-In-Reply-To: <568594@nixpkgs.nixlore.dev>
-References: <568594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vunnel: 0.63.1 -> 0.64.0
+Date: Wed, 30 Sep 2026 11:08:29 +0000
+Message-ID: <568576.c5909949160@nixpkgs.nixlore.dev>
+In-Reply-To: <568576@nixpkgs.nixlore.dev>
+References: <568576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568594/commits/cf46d0f3bece036115e0a26c3e434b1b3bd99022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568576#issuecomment-5909949160
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wallarm/gotestwaf/compare/v0.5.9...v0.5.10
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.5.10
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 568576`
+Commit: [`052b70d4c00bd141c6db1be8375e0c758139dffc`](https://github.com/NixOS/nixpkgs/commit/052b70d4c00bd141c6db1be8375e0c758139dffc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/052b70d4c00bd141c6db1be8375e0c758139dffc..pull/568576/head))
+Merge: [`e26d8f901bd307bb327958ceb988dd0d55b21d3c`](https://github.com/NixOS/nixpkgs/commit/e26d8f901bd307bb327958ceb988dd0d55b21d3c)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36706292408/attempts/1
+
 ---
- pkgs/by-name/go/gotestwaf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/go/gotestwaf/package.nix b/pkgs/by-name/go/gotestwaf/package.nix
-index 0e583c1c3718..b0494ed810d6 100644
---- a/pkgs/by-name/go/gotestwaf/package.nix
-+++ b/pkgs/by-name/go/gotestwaf/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gotestwaf";
--  version = "0.5.9";
-+  version = "0.5.10";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = "gotestwaf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KQG47T1wd6uaJgm15vRqx1HB1jVNVIEZI90eHMlXMlg=";
-+    hash = "sha256-KF9fg60iPkIIrk6WI1jdxcebUc0SO2vBWkAY8nGX6rs=";
-   };
- 
-   vendorHash = "sha256-tGpgQ1c5mdstq5LX5egmm/ntmjuq2R6eWphsxV5q2b8=";
+  :white_check_mark: 1 package built:
+
+- vunnel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vunnel
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vunnel
