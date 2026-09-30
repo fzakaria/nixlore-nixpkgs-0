@@ -1,34 +1,28 @@
-From: "Huayu Zhang" <zhanghuayu.dev@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zashboard: add levihuayuzhang as maintainer
-Date: Wed, 30 Sep 2026 12:45:53 +0000
-Message-ID: <568650.patch.5baaf4a956f3@nixpkgs.nixlore.dev>
-In-Reply-To: <568650@nixpkgs.nixlore.dev>
-References: <568650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiobroadlink: 0.1.3 -> 0.1.4
+Date: Wed, 30 Sep 2026 12:46:33 +0000
+Message-ID: <568592.c5911586665@nixpkgs.nixlore.dev>
+In-Reply-To: <568592@nixpkgs.nixlore.dev>
+References: <568592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568650/commits/5baaf4a956f3f90bf28c720858b2235a0fa9f07a
-X-GitHub-Login: levihuayuzhang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568592#issuecomment-5911586665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Huayu Zhang <zhanghuayu.dev@gmail.com>
----
- pkgs/by-name/za/zashboard/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
-index ed8550592dac..3dcc291110a9 100644
---- a/pkgs/by-name/za/zashboard/package.nix
-+++ b/pkgs/by-name/za/zashboard/package.nix
-@@ -54,6 +54,9 @@ buildNpmPackage (finalAttrs: {
-     homepage = "https://github.com/Zephyruso/zashboard";
-     changelog = "https://github.com/Zephyruso/zashboard/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ chillcicada ];
-+    maintainers = with lib.maintainers; [
-+      chillcicada
-+      levihuayuzhang
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568592`
+Commit: `388535e059178f6bd5363d70243a0ff396bcf052`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.aiobroadlink
+- python314Packages.aiobroadlink
