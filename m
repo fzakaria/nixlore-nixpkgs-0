@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] weblate: patch CVE-2026-86035
-Date: Wed, 30 Sep 2026 17:49:52 +0000
-Message-ID: <568728.merged.1790790592@nixpkgs.nixlore.dev>
-In-Reply-To: <568728@nixpkgs.nixlore.dev>
-References: <568728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.45 -> 0.3.46
+Date: Wed, 30 Sep 2026 17:51:38 +0000
+Message-ID: <568585.merged.1790790698@nixpkgs.nixlore.dev>
+In-Reply-To: <568585@nixpkgs.nixlore.dev>
+References: <568585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568728
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b0da977033b91949852c9e834434f6b95e50abc1.
+Merged into master as c49deb638d5226d86cbf7553d7bc8dd999621758.
