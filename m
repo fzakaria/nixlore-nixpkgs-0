@@ -1,35 +1,17 @@
-From: "whoomee" <git@miglix.eu>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] qt5: specify meta.identifiers.cpeParts
-Date: Wed, 30 Sep 2026 15:15:46 +0000
-Message-ID: <568700.patch.db9c65dcc751@nixpkgs.nixlore.dev>
-In-Reply-To: <568700@nixpkgs.nixlore.dev>
-References: <568700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] comrade: init at 0.2.2
+Date: Wed, 30 Sep 2026 15:15:53 +0000
+Message-ID: <568656.c5914176723@nixpkgs.nixlore.dev>
+In-Reply-To: <568656@nixpkgs.nixlore.dev>
+References: <568656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/db9c65dcc7512a223604b342006689783da27a1a
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568656#issuecomment-5914176723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/qtModule.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> Also, I would recommend adding `versionCheckHook` as well.
 
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index db3519cdda51..4d996ff0246b 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -119,6 +119,12 @@ mkDerivation (
-         bkchr
-       ];
-       platforms = platforms.unix;
-+      identifiers.cpeParts = {
-+        vendor = "qt";
-+        product = "qt";
-+        inherit version;
-+        update = "*";
-+      };
-     }
-     // (args.meta or { });
-   }
+I agree.
