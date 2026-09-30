@@ -1,32 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.ollaya: init service
-Date: Wed, 30 Sep 2026 13:31:13 +0000
-Message-ID: <568048.c5912326619@nixpkgs.nixlore.dev>
-In-Reply-To: <568048@nixpkgs.nixlore.dev>
-References: <568048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: 1.4.9 -> 1.5.0
+Date: Wed, 30 Sep 2026 13:42:24 +0000
+Message-ID: <567710.r5367008754@nixpkgs.nixlore.dev>
+In-Reply-To: <567710@nixpkgs.nixlore.dev>
+References: <567710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568048#issuecomment-5912326619
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567710#pullrequestreview-5367008754
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 568048 --additional-package nixosTests.ollaya`
-Commit: `92d499a9a89207dd127356545561f81cfe748707`
-
----
-### `x86_64-linux`
-
-  ⏩ 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 test built:
-
-- nixosTests.ollaya
+Reviewed-by: Leixb <Leixb@users.noreply.github.com>
