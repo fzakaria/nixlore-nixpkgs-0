@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: include zerocode terminal interface
-Date: Wed, 30 Sep 2026 14:37:17 +0000
-Message-ID: <563820.c5913485513@nixpkgs.nixlore.dev>
-In-Reply-To: <563820@nixpkgs.nixlore.dev>
-References: <563820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Wed, 30 Sep 2026 16:07:39 +0000
+Message-ID: <563922.r5368865852@nixpkgs.nixlore.dev>
+In-Reply-To: <563922@nixpkgs.nixlore.dev>
+References: <563922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563820#issuecomment-5913485513
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#pullrequestreview-5368865852
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs a rebase.
+Approved.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
