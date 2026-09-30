@@ -1,43 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davis: 5.4.4 -> 5.5.0
-Date: Wed, 30 Sep 2026 12:10:09 +0000
-Message-ID: <568615.patch.cc6818e24890@nixpkgs.nixlore.dev>
-In-Reply-To: <568615@nixpkgs.nixlore.dev>
-References: <568615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparse: 0.6.4-unstable-2024-02-03 -> 0.6.5-rc1-unstable-2025-12-18
+Date: Wed, 30 Sep 2026 12:11:53 +0000
+Message-ID: <568612.c5911053550@nixpkgs.nixlore.dev>
+In-Reply-To: <568612@nixpkgs.nixlore.dev>
+References: <568612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568615/commits/cc6818e248902926982d2a55c5e5f9e267eda92b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568612#issuecomment-5911053550
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/davis/package.nix b/pkgs/by-name/da/davis/package.nix
-index 5828d01a1ae0..1c8d4536df37 100644
---- a/pkgs/by-name/da/davis/package.nix
-+++ b/pkgs/by-name/da/davis/package.nix
-@@ -7,17 +7,17 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "davis";
--  version = "5.4.4";
-+  version = "5.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "tchapi";
-     repo = "davis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XGnBXJhAX1hsLOO/dujdf/EUBmaPmW7Kt5e23pabVdU=";
-+    hash = "sha256-WCAh4oa8pf37U+GNyxkkYDhg3e9qrFaEdvMjootH5es=";
-   };
- 
-   composerNoPlugins = false;
--  vendorHash = "sha256-hGLGnF0670jDtZ5m5TH+4ewXMByvt8eL+WoCeATIvDU=";
-+  vendorHash = "sha256-bGptcLN1z0tWbCKh6G5vh67FHAowz3AmEHnZ6WY1EQc=";
- 
-   postInstall = ''
-     chmod -R u+w $out/share
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 568612`
+Commit: [`60f013c94ba22ced1f6c7222451805dde80732c6`](https://github.com/NixOS/nixpkgs/commit/60f013c94ba22ced1f6c7222451805dde80732c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60f013c94ba22ced1f6c7222451805dde80732c6..pull/568612/head))
+Merge: [`1bd7872e3ad4e846a7e4ee4a718b071bca76a62d`](https://github.com/NixOS/nixpkgs/commit/1bd7872e3ad4e846a7e4ee4a718b071bca76a62d)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/36712903023/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- sparse
+- mmc-utils
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- sparse
+- mmc-utils
