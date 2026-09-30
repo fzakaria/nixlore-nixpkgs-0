@@ -1,55 +1,53 @@
-From: "hugoarnal" <hugoarnal@users.noreply.github.com>
+From: "findus" <findus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_zizmor_1.25.2_=E2=86=92_1.30.1?=
-Date: Wed, 30 Sep 2026 18:45:20 +0000
-Message-ID: <568754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oven-media-engine: 0.20.5 -> 0.21.0
+Date: Wed, 30 Sep 2026 18:48:24 +0000
+Message-ID: <568755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568754
-X-GitHub-Login: hugoarnal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568755
+X-GitHub-Login: findus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+Update from OvenMediaEngine from 0.20.5 to 0.21.0. 
+Removed custom ffmpeg as ovenmediaengine now uses a recent ffmpeg (7) by default.
+Applied some patches to make it compile and link properly on nixos.
 
-zizmor
+I used an llm to port the build script over to cmake.
 
-### Version in unstable
+## Things done
 
-1.30.1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Version in stable
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-1.25.2
-
-### Reasoning for backport
-
-GitHub Actions are in constant evolution. My CI (not running on Nix) is saying that I should use the `self-repository` new syntax which is not available on this version of zizmor.
-
-Looking at [releases](https://github.com/zizmorcore/zizmor/releases), features & fixes have been added since then with only one breaking change which has a replacement (https://docs.zizmor.sh/release-notes/#removals)
-
-### Notify maintainers
-
-@LeSuisse 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568754
+GitHub: https://github.com/NixOS/nixpkgs/pull/568755
+base-commit: 8dd63f29a8c05d502d7aa6352a431d01870b3777
