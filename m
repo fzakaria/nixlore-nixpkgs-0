@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-haskell: 0.23.1 -> 0.24.1
-Date: Wed, 30 Sep 2026 19:07:54 +0000
-Message-ID: <568752.merged.1790795274@nixpkgs.nixlore.dev>
-In-Reply-To: <568752@nixpkgs.nixlore.dev>
-References: <568752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pretix: 2026.7.2 -> 2026.8.0
+Date: Wed, 30 Sep 2026 19:09:33 +0000
+Message-ID: <568732.merged.1790795373@nixpkgs.nixlore.dev>
+In-Reply-To: <568732@nixpkgs.nixlore.dev>
+References: <568732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568752
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568732
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f5a5ad514b706264552f0e5cc9bb9c07c0f0c82.
+Merged into master as 38d8fa8c208e569ad36f2f9a4fc7fc9dff062219.
