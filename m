@@ -1,31 +1,17 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Wed, 30 Sep 2026 17:54:12 +0000
-Message-ID: <567803.rc4147672186@nixpkgs.nixlore.dev>
-In-Reply-To: <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev> <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 17:55:52 +0000
+Message-ID: <567803.r5369934561@nixpkgs.nixlore.dev>
+In-Reply-To: <567803@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4147672186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#pullrequestreview-5369934561
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -30,55 +33,38 @@ nix-repl> :doc lib.mapAttrsToList
-> [...]
-> +Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
->  
-> -   ```ShellSession
-> -   $ cd doc
-> -   $ echo "use nix" > .envrc
-> -   $ direnv allow
-> -   ```
-> +Changes to the renderer `pkgs/by-name/ni/nixos-render-docs` need a manual restart: run `devmode` again.
+Changes requested.
 
-How about:
-```suggestion
-Changes to nixos-render-docs itself require a manual restart: run `devmode` again.
-```
-?
+Some minor feedback still, but looks to be in a much better shape. Thanks!
