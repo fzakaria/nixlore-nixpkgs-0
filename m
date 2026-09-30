@@ -1,48 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vunnel: 0.63.1 -> 0.64.0
-Date: Wed, 30 Sep 2026 11:08:29 +0000
-Message-ID: <568576.c5909949160@nixpkgs.nixlore.dev>
-In-Reply-To: <568576@nixpkgs.nixlore.dev>
-References: <568576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librewolf-unwrapped: 156.0.1-1 -> 157.0-1
+Date: Wed, 30 Sep 2026 11:08:59 +0000
+Message-ID: <568595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568576#issuecomment-5909949160
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568595
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
+Update to Librewolf 157.0-1
+[Diff](https://librewolf.dev/librewolf/source/compare/156.0.1-1...157.0-1)
+[Security advisory](https://www.mozilla.org/en-US/security/advisories/mfsa2026-97/)
+[Changes in scripts/librewolf-patches.py](https://librewolf.dev/librewolf/source/compare/156.0.1-1...157.0-1#diff-60f04e0f11e8fb17492bcd046f26cbf47058adcf)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 568576`
-Commit: [`052b70d4c00bd141c6db1be8375e0c758139dffc`](https://github.com/NixOS/nixpkgs/commit/052b70d4c00bd141c6db1be8375e0c758139dffc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/052b70d4c00bd141c6db1be8375e0c758139dffc..pull/568576/head))
-Merge: [`e26d8f901bd307bb327958ceb988dd0d55b21d3c`](https://github.com/NixOS/nixpkgs/commit/e26d8f901bd307bb327958ceb988dd0d55b21d3c)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36706292408/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vunnel
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vunnel
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vunnel
+GitHub: https://github.com/NixOS/nixpkgs/pull/568595
+base-commit: 6cb205c37b7c0c39b643163d1b7721b5f9bc0913
