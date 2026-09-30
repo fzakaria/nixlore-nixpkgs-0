@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saucectl: 0.215.0 -> 0.216.0
-Date: Wed, 30 Sep 2026 13:49:25 +0000
-Message-ID: <568669.patch.7cd70359fcaf@nixpkgs.nixlore.dev>
-In-Reply-To: <568669@nixpkgs.nixlore.dev>
-References: <568669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: fix build for linux
+Date: Wed, 30 Sep 2026 13:49:42 +0000
+Message-ID: <568618.c5912638970@nixpkgs.nixlore.dev>
+In-Reply-To: <568618@nixpkgs.nixlore.dev>
+References: <568618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568669/commits/7cd70359fcafb91da7b9dca75e49720f8740bfe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568618#issuecomment-5912638970
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saucectl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/saucectl/package.nix b/pkgs/by-name/sa/saucectl/package.nix
-index 241cb9857dcc..e6e46a97a431 100644
---- a/pkgs/by-name/sa/saucectl/package.nix
-+++ b/pkgs/by-name/sa/saucectl/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "saucectl";
--  version = "0.215.0";
-+  version = "0.216.0";
- 
-   __darwinAllowLocalNetworking = true;
-   __structuredAttrs = true;
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "saucelabs";
-     repo = "saucectl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7FM4qzzp98XJ9xeeIbdZ+GsU225YECb5erg0P6ezdiA=";
-+    hash = "sha256-QQM/Gd2ySpgSSdPjPDDew0eeBYyTiEcicAbOK0rkuUk=";
-   };
- 
-   ldflags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 568618`
+Commit: [`277383a8335767cb1a59bf5ef2cc511b955f0a6b`](https://github.com/NixOS/nixpkgs/commit/277383a8335767cb1a59bf5ef2cc511b955f0a6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/277383a8335767cb1a59bf5ef2cc511b955f0a6b..pull/568618/head))
+Merge: [`2dd8f80b3123e8e1c0f29734b92c806e788a5671`](https://github.com/NixOS/nixpkgs/commit/2dd8f80b3123e8e1c0f29734b92c806e788a5671)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/36722884480/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- herdr
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- herdr
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- herdr
