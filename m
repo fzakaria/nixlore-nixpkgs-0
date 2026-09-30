@@ -1,49 +1,54 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acpica-tools: 20260408 -> 20260930
-Date: Wed, 30 Sep 2026 19:46:16 +0000
-Message-ID: <568772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acpica-tools: 20260408 -> 20260930
+Date: Wed, 30 Sep 2026 19:46:17 +0000
+Message-ID: <568772.patch.81b45544703c@nixpkgs.nixlore.dev>
+In-Reply-To: <568772@nixpkgs.nixlore.dev>
+References: <568772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568772/commits/81b45544703c411a2cb2a911b31bdd9b0c38122b
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open-acpica/acpica/releases/tag/20260930
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568772
-base-commit: 4e11f08da45320ce1356d15c02fc46f944e3ce6d
+ pkgs/by-name/ac/acpica-tools/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
+index 1140af6d2328..4271e2057e39 100644
+--- a/pkgs/by-name/ac/acpica-tools/package.nix
++++ b/pkgs/by-name/ac/acpica-tools/package.nix
+@@ -9,16 +9,16 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "acpica-tools";
+-  version = "20260408";
++  version = "20260930";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "acpica";
++    owner = "open-acpica";
+     repo = "acpica";
+     tag = finalAttrs.version;
+-    hash = "sha256-m6xugPmjwa/67IB8GiOd0Rasfry/vMbX0lC6OIEbyvU=";
++    hash = "sha256-sUSikZrofGXMjiYG/5/bQCbtT9uSvM/0eeawZrLrm5M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -68,9 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://www.acpica.org/";
+     description = "ACPICA Tools";
+-    changelog = "https://github.com/acpica/acpica/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/open-acpica/acpica/releases/tag/${finalAttrs.version}";
+     license = with lib.licenses; [
+-      iasl
+       gpl2Only
+       bsd3
+     ];
