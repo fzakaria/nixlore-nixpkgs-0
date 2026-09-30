@@ -1,35 +1,35 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] R: specify meta.identifiers.cpeParts
-Date: Wed, 30 Sep 2026 15:15:22 +0000
-Message-ID: <568700.patch.9a8a3e5dd3f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] opensmtpd: specify meta.identifiers.cpeParts
+Date: Wed, 30 Sep 2026 15:15:23 +0000
+Message-ID: <568700.patch.f70171ecce7e@nixpkgs.nixlore.dev>
 In-Reply-To: <568700@nixpkgs.nixlore.dev>
 References: <568700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/9a8a3e5dd3f147109720cc99f5eb836a94017794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/f70171ecce7e63974852954b69e26a1280882e1b
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/r/R/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/op/opensmtpd/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
-index bf4ae229af48..33845d371f7a 100644
---- a/pkgs/by-name/r/R/package.nix
-+++ b/pkgs/by-name/r/R/package.nix
-@@ -245,5 +245,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     maintainers = with lib.maintainers; [ jbedo ];
-     teams = [ lib.teams.sage ];
-+
+diff --git a/pkgs/by-name/op/opensmtpd/package.nix b/pkgs/by-name/op/opensmtpd/package.nix
+index 6bb0ea028df0..400d7f4d9e49 100644
+--- a/pkgs/by-name/op/opensmtpd/package.nix
++++ b/pkgs/by-name/op/opensmtpd/package.nix
+@@ -93,6 +93,12 @@ stdenv.mkDerivation (finalAttrs: {
+       obadz
+       vifino
+     ];
 +    identifiers.cpeParts = {
-+      vendor = "r_project";
-+      product = "r";
-+      version = finalAttrs.version;
++      vendor = "openbsd";
++      product = "opensmtpd";
++      inherit (finalAttrs) version;
 +      update = "*";
 +    };
    };
- })
+   passthru.tests = {
+     basic-functionality-and-dovecot-interaction = nixosTests.opensmtpd;
