@@ -1,41 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jalaziz" <jalaziz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnx: 1.22.0 -> 1.23.2
-Date: Tue, 29 Sep 2026 22:32:30 +0000
-Message-ID: <564853.c5900357274@nixpkgs.nixlore.dev>
-In-Reply-To: <564853@nixpkgs.nixlore.dev>
-References: <564853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
+Date: Wed, 30 Sep 2026 03:14:19 +0000
+Message-ID: <565040.rc4140473080@nixpkgs.nixlore.dev>
+In-Reply-To: <565040.rc4103336573@nixpkgs.nixlore.dev>
+References: <565040@nixpkgs.nixlore.dev> <565040.rc4103336573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564853#issuecomment-5900357274
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#discussion_r4140473080
+X-GitHub-Login: jalaziz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/go-mockery_2/package.nix b/pkgs/by-name/go/go-mockery_2/package.nix
+> @@ -1,14 +1,17 @@
+> [...]
+>    gotestsum,
+> -  getent,
+> +  lib,
+> +  versionCheckHook,
+>  }:
+>  
+> -buildGoModule (finalAttrs: {
+> +buildGo127Module (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564853 --package onnx`
-Commit: `bbff100025a8213be02a74c3893abf4d85b61151`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- onnx
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- onnx
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- onnx
+@06kellyjac please let me know if my explanation makes sense or if you have any more questions.
