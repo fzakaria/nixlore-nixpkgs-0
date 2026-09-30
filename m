@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: 1.0.77 -> 1.0.78
-Date: Wed, 30 Sep 2026 07:56:07 +0000
-Message-ID: <568525.patch.2cbca4a6516b@nixpkgs.nixlore.dev>
-In-Reply-To: <568525@nixpkgs.nixlore.dev>
-References: <568525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glance-agent: init at 0.1.0
+Date: Wed, 30 Sep 2026 08:01:32 +0000
+Message-ID: <568524.c5906856200@nixpkgs.nixlore.dev>
+In-Reply-To: <568524@nixpkgs.nixlore.dev>
+References: <568524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568525/commits/2cbca4a6516bf8ecaae1d6f521edd720aadf018f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568524#issuecomment-5906856200
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tally/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-tally/package.nix b/pkgs/by-name/ca/cargo-tally/package.nix
-index d02786237009..8da0d9960d99 100644
---- a/pkgs/by-name/ca/cargo-tally/package.nix
-+++ b/pkgs/by-name/ca/cargo-tally/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-tally";
--  version = "1.0.77";
-+  version = "1.0.78";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-bkikJU5qyq+6+PYCJrEmdZHIsPGz4prOt6g69hOIZ8o=";
-+    hash = "sha256-+zAi4Cgfi7rO0OcWv50Y7q3NiebLrdaPUR/SFKerrRA=";
-   };
- 
--  cargoHash = "sha256-hVkQdWOhM/R0hcrtzvlSFtw51jSRKNPmhDCNUbiK3rI=";
-+  cargoHash = "sha256-iYb2K70+jVJTdS65bZmcxE4eJstcqtx10NisU7NaW/Q=";
- 
-   meta = {
-     description = "Graph the number of crates that depend on your crate over time";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568524`
+Commit: `06405175f8f2c3b7c8dbc93bb4307ae90b752a50`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- glance-agent
