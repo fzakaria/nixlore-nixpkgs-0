@@ -1,41 +1,56 @@
 From: "Oliver Schmidt" <os@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] maintainers/scripts/get-maintainer: allow querying for affiliation
-Date: Wed, 30 Sep 2026 16:57:12 +0000
-Message-ID: <568731.patch.5e4cb4f51268@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lib/tests: adjust maintainer-module options to make maintainers test pass
+Date: Wed, 30 Sep 2026 16:57:13 +0000
+Message-ID: <568731.patch.df7bfe4c775f@nixpkgs.nixlore.dev>
 In-Reply-To: <568731@nixpkgs.nixlore.dev>
 References: <568731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568731/commits/5e4cb4f5126857cfc44e435edb93eb30ff7c78e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568731/commits/df7bfe4c775fb2d428950b28309bf5612508c660
 X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/get-maintainer.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ lib/tests/maintainer-module.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/scripts/get-maintainer.sh b/maintainers/scripts/get-maintainer.sh
-index ae21641b4fc5..2733c27246ec 100755
---- a/maintainers/scripts/get-maintainer.sh
-+++ b/maintainers/scripts/get-maintainer.sh
-@@ -7,7 +7,7 @@
- 
- set -euo pipefail
- 
--declare -A SELECTORS=( [handle]= [email]= [github]= [githubId]= [matrix]= [name]= )
-+declare -A SELECTORS=( [handle]= [email]= [github]= [githubId]= [matrix]= [name]= [affiliation]= )
- HELP_MESSAGE="usage: '$0' [selector] value
- examples:
-   get-maintainer.sh nicoo
-@@ -62,6 +62,9 @@ query() {
-     githubId)
-       select="select(.${selector} == $value)"
-       ;;
-+    affiliation)
-+      select="select(.${selector} | has(\"$value\"))"
-+      ;;
-     *)
-       select="select(.${selector} == \"$value\")"
-   esac
+diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
+index b4d01b837dc3..f8feebb10ca2 100644
+--- a/lib/tests/maintainer-module.nix
++++ b/lib/tests/maintainer-module.nix
+@@ -1,9 +1,7 @@
+ { lib, ... }:
+ let
+   inherit (lib) types;
+-in
+-{
+-  options = {
++  baseDataOptions = {
+     name = lib.mkOption {
+       type = types.str;
+     };
+@@ -30,4 +28,22 @@ in
+       default = [ ];
+     };
+   };
++  affiliationOptions = baseDataOptions // {
++    fallbackMaintainers = lib.mkOption {
++      type = types.listOf (types.submodule { options = baseDataOptions; });
++      default = [ ];
++    };
++    contactUnresponsive = lib.mkOption {
++      type = types.nullOr types.str;
++      default = null;
++    };
++  };
++in
++{
++  options = baseDataOptions // {
++    affiliation = lib.mkOption {
++      type = types.attrsOf (types.submodule { options = affiliationOptions; });
++      default = { };
++    };
++  };
+ }
