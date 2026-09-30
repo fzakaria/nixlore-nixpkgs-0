@@ -1,55 +1,82 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
-Date: Wed, 30 Sep 2026 02:03:16 +0000
-Message-ID: <568463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
+Date: Wed, 30 Sep 2026 02:03:17 +0000
+Message-ID: <568463.patch.84a2840a9bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <568463@nixpkgs.nixlore.dev>
+References: <568463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463/commits/84a2840a9bd0d6dfbd9c17217dd114e3e83a2df2
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinit `zuki-themes`, dropped in #544598 along with `gtk-engine-murrine`.
-
-`gtk-engine-murrine` was only ever listed in `propagatedUserEnvPkgs`, never a build input.
-It is a GTK2 renderer, so only the GTK2 sub-theme needed it. Same approach as #553074
-(arc-theme), #549215 (orchis-theme) and #547790 (colloid-gtk-theme).
-
-It also depended on `gtk_engines`, which is itself already removed from nixpkgs ("archived
-upstream and depends on the deprecated GTK2 engine"), so dropping murrine alone would not
-have been enough.
-
-Changes from the removed expression:
-
-- `gtk-engine-murrine` and `gtk_engines` dropped.
-- The GTK2 themes are no longer built: `subdir('gtk-2.0')` is patched out of each per-theme
-  `gtk/src/*/meson.build`. `meson_options.txt` is empty upstream, so there is no option to
-  toggle.
-
-Installs 5 `Zuki*` variants with `gtk-3.0` and `gtk-4.0`. No `gtk-2.0`, and `gtk+-2` is gone
-from the closure.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (Claude Opus 5)
 ---
+ pkgs/by-name/zu/zuki-themes/package.nix | 43 +++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix              |  1 -
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/zu/zuki-themes/package.nix
 
-Written with assistance from Claude Code (Claude Opus 5); reviewed and built locally by me.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/568463
-base-commit: 8a3dee0d08f2bf1c89a1ea271b2b0657f1f4a0e2
+diff --git a/pkgs/by-name/zu/zuki-themes/package.nix b/pkgs/by-name/zu/zuki-themes/package.nix
+new file mode 100644
+index 000000000000..c3bbb92fc7bf
+--- /dev/null
++++ b/pkgs/by-name/zu/zuki-themes/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  sassc,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "zuki-themes";
++  version = "4.0-unstable-2026-10-01";
++
++  src = fetchFromGitHub {
++    owner = "lassekongo83";
++    repo = "zuki-themes";
++    rev = "3345081724d2513c9517e5947d86f7c49737fddc";
++    hash = "sha256-kUVNvMdeTKpBKPkYAsRuQH3qff5qedr8XdRlhvv7wtg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    sassc
++  ];
++
++  # The GTK2 themes need gtk-engine-murrine, which is no longer packaged.
++  mesonFlags = [ (lib.mesonBool "gtk2" false) ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Themes for GTK and Xfce";
++    homepage = "https://github.com/lassekongo83/zuki-themes";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ FlorianFranzen ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 06f81ac58066..86867d099384 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -3222,7 +3222,6 @@ mapAliases {
+   zscroll = throw "zscroll has been removed due to lack of maintenance."; # Added 2026-05-29
+   zsh-git-prompt = throw "zsh-git-prompt was removed as it is unmaintained upstream"; # Added 2025-08-28
+   zsh-powerlevel9k = throw "'zsh-powerlevel9k' has been removed because Powerlevel9k is archived and unmaintained; use 'zsh-powerlevel10k' instead."; # Added 2026-09-02
+-  zuki-themes = throw "'zuki-themes' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   zulu23 = throw "Zulu OpenJDK 23 was removed as it has reached its end of life"; # Added 2025-11-14
+   zulu24 = throw "Zulu OpenJDK 24 was removed as it has reached its end of life"; # Added 2025-11-14
+   zyn-fusion = throw "'zyn-fusion' has been renamed to/replaced by 'zynaddsubfx'"; # Converted to throw 2025-10-27
