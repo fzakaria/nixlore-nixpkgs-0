@@ -1,70 +1,43 @@
-From: "DenzoNL" <DenzoNL@users.noreply.github.com>
+From: "Dennis Bogers" <dennis@bogers.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] romm: 5.2.0 -> 5.3.1
-Date: Wed, 30 Sep 2026 16:10:01 +0000
-Message-ID: <568721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rq: 2.10 -> 2.12
+Date: Wed, 30 Sep 2026 16:10:02 +0000
+Message-ID: <568721.patch.3bb076329046@nixpkgs.nixlore.dev>
+In-Reply-To: <568721@nixpkgs.nixlore.dev>
+References: <568721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568721/commits/3bb0763290465cea5d57d737eb8718dd815425a4
 X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rommapp/romm/releases/tag/5.3.0
-https://github.com/rommapp/romm/releases/tag/5.3.1
+Changelog: https://github.com/rq/rq/releases/tag/v2.12
 
-Supersedes #568673. Includes the rq bump from #554928, which 5.3 needs (rq 2.10's `cron.register` has no `name` argument).
-
-5.3 drops rq-scheduler for `rq cron`, moves scans to their own `scans` queue and lets the workers release delayed jobs. A plain version bump leaves the scheduler crashing and scans never running, so the module changes are in the same commit:
-
-- new `romm-scan-worker` unit
-- both workers run with `--with-scheduler` (the watcher's rescans are delayed jobs)
-- `romm-scheduler` now runs `rq cron`
-- nginx COEP/COOP maps cover js-dos, `gzip_static` for the precompressed frontend
-- gunicorn defaults follow upstream (4 workers, 65s keep-alive)
-
-The VM test now also checks that a filesystem change ends up as a job on the scan worker.
-
-The 5.3 `filesystem.structure` breaking change only affects `{platform}/roms` libraries and the removed `roms_folder`/`firmware_folder` keys. The module is new in 26.11, so there's no release note for that.
-
-Known gap: PICO-8 (fake-08) has no CDN fallback, so it doesn't work until the runtime is packaged. js-dos falls back to jsDelivr like EmulatorJS does.
-
-starlette is pinned `~= 1.6` upstream, but that was a lockfile-only bump. It runs fine on 1.3.1.
-
-Changes were prepared with Claude Code and reviewed by me.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568721
-base-commit: d29a8de3c3646de4927514ec23f31a000818c5d2
+ pkgs/development/python-modules/rq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
+index 40457b6271dc..009862f74a88 100644
+--- a/pkgs/development/python-modules/rq/default.nix
++++ b/pkgs/development/python-modules/rq/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rq";
+-  version = "2.10";
++  version = "2.12";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "rq";
+     repo = "rq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-D5K9N5egGdysskfyjriANgytHWK0E+JMvyEpJt9QJyo=";
++    hash = "sha256-EGgOeATfuRONPxfbgBqrgK8tk4Ehg9El7bTGOVX4cLY=";
+   };
+ 
+   build-system = [ hatchling ];
