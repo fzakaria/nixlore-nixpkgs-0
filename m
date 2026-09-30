@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-theme: reinit at 3.38-1-unstable-2026-10-01
-Date: Wed, 30 Sep 2026 23:00:24 +0000
-Message-ID: <568464.r5372904704@nixpkgs.nixlore.dev>
-In-Reply-To: <568464@nixpkgs.nixlore.dev>
-References: <568464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stilo-themes: reinit at 4.0
+Date: Wed, 30 Sep 2026 23:04:59 +0000
+Message-ID: <568462.r5372937205@nixpkgs.nixlore.dev>
+In-Reply-To: <568462@nixpkgs.nixlore.dev>
+References: <568462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568464#pullrequestreview-5372904704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568462#pullrequestreview-5372937205
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
