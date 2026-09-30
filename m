@@ -1,49 +1,31 @@
-From: "fred21O4" <fred21O4@users.noreply.github.com>
+From: "fred21O4" <67189813+fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/image: replace use of pkgs.targetPlatform
-Date: Wed, 30 Sep 2026 23:13:39 +0000
-Message-ID: <568809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/images: replace use of pkgs.targetPlatform fixes eval warning when building sd-card image
+Date: Wed, 30 Sep 2026 23:13:40 +0000
+Message-ID: <568809.patch.184662a5afd8@nixpkgs.nixlore.dev>
+In-Reply-To: <568809@nixpkgs.nixlore.dev>
+References: <568809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568809/commits/184662a5afd84fd848af61052d716e9687d2c84f
 X-GitHub-Login: fred21O4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the following warning when building an sd-card image with image.modules.sd-card
-```warning: 'targetPlatform' has been renamed to/replaced by 'stdenv.targetPlatform'```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568809
-base-commit: 135cc0efcec11e0d70a326e18e4da7fe295d8686
+ nixos/modules/image/images.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
+index b8729e6e3e6a..6b38eb700607 100644
+--- a/nixos/modules/image/images.nix
++++ b/nixos/modules/image/images.nix
+@@ -46,7 +46,7 @@ let
+     sd-card = {
+       imports =
+         let
+-          module = ../. + "/installer/sd-card/sd-image-${pkgs.targetPlatform.qemuArch}.nix";
++          module = ../. + "/installer/sd-card/sd-image-${pkgs.stdenv.targetPlatform.qemuArch}.nix";
+         in
+         if builtins.pathExists module then
+           [ module ]
