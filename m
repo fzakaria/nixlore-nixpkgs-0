@@ -1,50 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] trailbase: 0.32.2 -> 0.35.7; fix version & build lib from src
-Date: Wed, 30 Sep 2026 14:25:54 +0000
-Message-ID: <568299.c5913282449@nixpkgs.nixlore.dev>
-In-Reply-To: <568299@nixpkgs.nixlore.dev>
-References: <568299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] augeas: 1.14.1 -> 1.15.0
+Date: Wed, 30 Sep 2026 14:27:44 +0000
+Message-ID: <568442.c5913316210@nixpkgs.nixlore.dev>
+In-Reply-To: <568442@nixpkgs.nixlore.dev>
+References: <568442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568299#issuecomment-5913282449
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568442#issuecomment-5913316210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@skyethepinkcat wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: skyethepinkcat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: skyethepinkcat is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 568299`
-Commit: [`2b88ea2551c63f5af24212eb2c027e0968657ef9`](https://github.com/NixOS/nixpkgs/commit/2b88ea2551c63f5af24212eb2c027e0968657ef9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b88ea2551c63f5af24212eb2c027e0968657ef9..pull/568299/head))
-Merge: [`01d468ed9a22757f7606b2ac9e5a326265288e98`](https://github.com/NixOS/nixpkgs/commit/01d468ed9a22757f7606b2ac9e5a326265288e98)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36722801254/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.trailbase
-- python314Packages.trailbase
-- trailbase
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.trailbase
-- python314Packages.trailbase
-- trailbase
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- python313Packages.trailbase
-- python314Packages.trailbase
-- trailbase
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
