@@ -1,15 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] servo: 0.5.0 -> 0.6.0, add maintainer niklaskorz
-Date: Wed, 30 Sep 2026 20:52:21 +0000
-Message-ID: <568769.merged.1790801541@nixpkgs.nixlore.dev>
-In-Reply-To: <568769@nixpkgs.nixlore.dev>
-References: <568769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tea-dash: 0.3.8 -> 0.3.9
+Date: Wed, 30 Sep 2026 20:52:40 +0000
+Message-ID: <568768.c5919529198@nixpkgs.nixlore.dev>
+In-Reply-To: <568768@nixpkgs.nixlore.dev>
+References: <568768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568768#issuecomment-5919529198
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8e030f693b01d566a5b544832e4247be0dbaa96e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568768`
+Commit: `9aec7e2f4aa52f6419da3a5cc23c6b7364ec38ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
