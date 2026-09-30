@@ -1,15 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
-Date: Wed, 30 Sep 2026 13:46:53 +0000
-Message-ID: <563993.c5912591085@nixpkgs.nixlore.dev>
-In-Reply-To: <563993@nixpkgs.nixlore.dev>
-References: <563993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: include zerocode terminal interface
+Date: Wed, 30 Sep 2026 14:37:17 +0000
+Message-ID: <563820.c5913485513@nixpkgs.nixlore.dev>
+In-Reply-To: <563820@nixpkgs.nixlore.dev>
+References: <563820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5912591085
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563820#issuecomment-5913485513
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage merged that PR, so I'll defer to him regarding my concerns and your response.
+This needs a rebase.
