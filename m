@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: 0.17.6 -> 1.0.0
-Date: Wed, 30 Sep 2026 14:47:36 +0000
-Message-ID: <568685.patch.7cc542526dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <568685@nixpkgs.nixlore.dev>
-References: <568685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] comrade: init at 0.2.2
+Date: Wed, 30 Sep 2026 14:47:57 +0000
+Message-ID: <568656.rc4145935518@nixpkgs.nixlore.dev>
+In-Reply-To: <568656.patch.08d6c0da3f9a@nixpkgs.nixlore.dev>
+References: <568656@nixpkgs.nixlore.dev> <568656.patch.08d6c0da3f9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568685/commits/7cc542526dc5fb6ad2b6a68032ff310b1ff86d0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568656#discussion_r4145935518
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lief/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/comrade/package.nix b/pkgs/by-name/co/comrade/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  libssh,
+> +  openssl,
+> +  libjuice,
+> +  kcp,
+> +  libdht,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  name = "comrade";
 
-diff --git a/pkgs/by-name/li/lief/package.nix b/pkgs/by-name/li/lief/package.nix
-index bd1ec42d588e..82ea25a01c56 100644
---- a/pkgs/by-name/li/lief/package.nix
-+++ b/pkgs/by-name/li/lief/package.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lief";
--  version = "0.17.6";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     tag = finalAttrs.version;
--    hash = "sha256-WcWKGIQIGngfzW+VnrZEnRPX2w4syNw+so2aqwSgecw=";
-+    hash = "sha256-Qrk1k/M1fyCDpm0yyVps60mFtrN2oIEjh7REalEPGno=";
-   };
- 
-   outputs = [
+```suggestion
+  pname = "comrade";
+```
