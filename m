@@ -1,51 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.extension-helpers: migrate to finalAttrs
-Date: Wed, 30 Sep 2026 11:17:19 +0000
-Message-ID: <568600.patch.367c81f85453@nixpkgs.nixlore.dev>
-In-Reply-To: <568600@nixpkgs.nixlore.dev>
-References: <568600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.fqdn: 1.5.1 -> 1.6.0
+Date: Wed, 30 Sep 2026 11:17:28 +0000
+Message-ID: <568601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568600/commits/367c81f85453d79d8044531124d8d96e043dd73f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568601
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/extension-helpers/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/ypcrts/fqdn/compare/v1.6.0...v1.6.0
 
-diff --git a/pkgs/development/python-modules/extension-helpers/default.nix b/pkgs/development/python-modules/extension-helpers/default.nix
-index ef452a2ab3eb..cbc0321b561d 100644
---- a/pkgs/development/python-modules/extension-helpers/default.nix
-+++ b/pkgs/development/python-modules/extension-helpers/default.nix
-@@ -12,7 +12,7 @@
-   wheel,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "extension-helpers";
-   version = "1.5.0";
-   pyproject = true;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "astropy";
-     repo = "extension-helpers";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-HHFz4GYWVgnIHx8hXIWHY1sKEfF6UhTK4sJJ3YfKB4A=";
-   };
- 
-@@ -54,8 +54,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Helpers to assist with building Python packages with compiled C/Cython extensions";
-     homepage = "https://github.com/astropy/extension-helpers";
--    changelog = "https://github.com/astropy/extension-helpers/blob/${src.tag}/CHANGES.md";
-+    changelog = "https://github.com/astropy/extension-helpers/blob/${finalAttrs.src.tag}/CHANGES.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Changelog: https://github.com/ypcrts/fqdn/releases/tag/v1.6.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568601
+base-commit: 1ce1b790d81450e14568ab7663bfc0f4e6103d87
