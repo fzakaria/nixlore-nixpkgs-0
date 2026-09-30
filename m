@@ -1,31 +1,30 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] soapyuhd: fix meta.homepage
-Date: Wed, 30 Sep 2026 17:40:40 +0000
-Message-ID: <568744.patch.e9f3950f1dae@nixpkgs.nixlore.dev>
-In-Reply-To: <568744@nixpkgs.nixlore.dev>
-References: <568744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] servo: 0.5.0 -> 0.6.0, add maintainer niklaskorz
+Date: Wed, 30 Sep 2026 17:42:57 +0000
+Message-ID: <568688.c5916547528@nixpkgs.nixlore.dev>
+In-Reply-To: <568688@nixpkgs.nixlore.dev>
+References: <568688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568744/commits/e9f3950f1dae491a8faa7b17954b11fb5e4db357
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568688#issuecomment-5916547528
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soapyuhd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+EDIT: I didn't see the `broken` attribute for darwin.
 
-diff --git a/pkgs/by-name/so/soapyuhd/package.nix b/pkgs/by-name/so/soapyuhd/package.nix
-index 69a75225b218..bd9ec6b16424 100644
---- a/pkgs/by-name/so/soapyuhd/package.nix
-+++ b/pkgs/by-name/so/soapyuhd/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-   '';
- 
-   meta = {
--    homepage = "https://github.com/pothosware/SoapyAirspy";
-+    homepage = "https://github.com/pothosware/SoapyUHD";
-     description = "SoapySDR plugin for UHD devices";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ markuskowa ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 568688`
+Commit: [`891f33aa3d05b97a88ecb68811a7bb132ebdbc26`](https://github.com/NixOS/nixpkgs/commit/891f33aa3d05b97a88ecb68811a7bb132ebdbc26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/891f33aa3d05b97a88ecb68811a7bb132ebdbc26..pull/568688/head))
+Merge: [`81ecb5fe4e4b7ee46f4f482b0366d95e45c7ecdd`](https://github.com/NixOS/nixpkgs/commit/81ecb5fe4e4b7ee46f4f482b0366d95e45c7ecdd)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36752852053/attempts/1
+
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
