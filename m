@@ -1,15 +1,17 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zapret: hourly restart via RuntimeMaxSec counts as a unit failure
-Date: Wed, 30 Sep 2026 19:18:45 +0000
-Message-ID: <568518.c5918041815@nixpkgs.nixlore.dev>
-In-Reply-To: <568518@nixpkgs.nixlore.dev>
-References: <568518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.3-unstable-2026-09-09 -> 1.0.0-alpha.4-unstable-2026-09-29
+Date: Wed, 30 Sep 2026 19:54:28 +0000
+Message-ID: <568513.r5371276615@nixpkgs.nixlore.dev>
+In-Reply-To: <568513@nixpkgs.nixlore.dev>
+References: <568513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568518#issuecomment-5918041815
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568513#pullrequestreview-5371276615
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have actually no idea if it is still needed as I am no longer maintaining or using it. Just to be sure it'd be nice to keep it. But the way it is done can be changed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
