@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix{60,70,74}.plugins.{ember-plus,mongodb,mssql,postgresql}: Init
-Date: Wed, 30 Sep 2026 22:22:19 +0000
-Message-ID: <567440.rc4149902160@nixpkgs.nixlore.dev>
-In-Reply-To: <567440.patch.61f0df8834f4@nixpkgs.nixlore.dev>
-References: <567440@nixpkgs.nixlore.dev> <567440.patch.61f0df8834f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: use PATH instead of exec-path to expose wrapped binaries
+Date: Wed, 30 Sep 2026 23:17:18 +0000
+Message-ID: <567551.merged.1790810238@nixpkgs.nixlore.dev>
+In-Reply-To: <567551@nixpkgs.nixlore.dev>
+References: <567551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567440#discussion_r4149902160
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567551
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7519,6 +7519,18 @@ with pkgs;
-> [...]
-> +    plugins = {
-> +      ember-plus =
-> +        (callPackages ../servers/monitoring/zabbix/zabbix-agent2-plugins/ember-plus.nix { }).${version};
-> +      mongodb =
-> +        (callPackages ../servers/monitoring/zabbix/zabbix-agent2-plugins/mongodb.nix { }).${version};
-> +      mssql = (callPackages ../servers/monitoring/zabbix/zabbix-agent2-plugins/mssql.nix { }).${version};
-> +      nvidia-gpu =
-> +        (callPackages ../servers/monitoring/zabbix/zabbix-agent2-plugins/nvidia-gpu.nix { }).${version};
-
-That file seems to be missing from the repo.
+Merged into master as f0800f94a45d082273284b363afde63ca175bd56.
