@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.deriving: enable for Rocq 9.2
-Date: Wed, 30 Sep 2026 20:54:43 +0000
-Message-ID: <566692.merged.1790801683@nixpkgs.nixlore.dev>
-In-Reply-To: <566692@nixpkgs.nixlore.dev>
-References: <566692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: add `libdbusmenu-gtk3` to the available libraries
+Date: Wed, 30 Sep 2026 21:30:32 +0000
+Message-ID: <567009.c5920077403@nixpkgs.nixlore.dev>
+In-Reply-To: <567009@nixpkgs.nixlore.dev>
+References: <567009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566692
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567009#issuecomment-5920077403
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7af65c89771a828f8eff3fa5b24df454c1c9d82.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7662
