@@ -1,22 +1,25 @@
-From: "pallix" <pallix@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-language-platform: 2026-01-15 -> 2026-08-10
-Date: Wed, 30 Sep 2026 14:55:31 +0000
-Message-ID: <568661.rc4146021860@nixpkgs.nixlore.dev>
-In-Reply-To: <568661.rc4145520259@nixpkgs.nixlore.dev>
-References: <568661@nixpkgs.nixlore.dev> <568661.rc4145520259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix-tlspol: fix restart/stop with socket activation
+Date: Wed, 30 Sep 2026 14:55:44 +0000
+Message-ID: <568671.r5367984581@nixpkgs.nixlore.dev>
+In-Reply-To: <568671@nixpkgs.nixlore.dev>
+References: <568671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568661#discussion_r4146021860
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568671#pullrequestreview-5367984581
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/er/erlang-language-platform/update.sh b/pkgs/by-name/er/erlang-language-platform/update.sh
-> @@ -12,8 +12,6 @@ release_json=$(curl_github https://api.github.com/repos/WhatsApp/erlang-language
->  version=$(echo "$release_json" | jq -r '.tag_name')
->  releases=$(echo "$release_json" | jq -r '.assets[] | select(.browser_download_url | test(".tar.gz$")) | .name + ":" + .browser_download_url')
->  
-> -update-source-version erlang-language-platform "$version" --file=./pkgs/by-name/er/erlang-language-platform/package.nix
+Approved.
 
-Thanks for the help, I have dropped the script change from the commits
+> Tested with
+
+the way I could reproduce it was with `systemctl restart postfix-tlspol` ..
+
+as in: starting the service through its service unit would delete the socket file. I do seem to remember that starting the service unit through its socket unit preserved the socket, but not sure any more ..
+
+In any case, I agree that this should fix it.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
