@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pajgps-api: 0.4.0 -> 0.4.1
-Date: Wed, 30 Sep 2026 08:04:57 +0000
-Message-ID: <568477.merged.1790755497@nixpkgs.nixlore.dev>
-In-Reply-To: <568477@nixpkgs.nixlore.dev>
-References: <568477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bottles: add libxfixes to xorgDeps
+Date: Wed, 30 Sep 2026 08:05:31 +0000
+Message-ID: <568526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568477
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83ec6e538031f21acb8b2b48bb8e69ad575e3be4.
+Bot-based backport to `release-26.05`, triggered by a label in #567631.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568526
+base-commit: 78e9c786dc08cd4f3420c2395cd977206a9b1da2
