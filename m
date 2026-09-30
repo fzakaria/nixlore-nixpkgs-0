@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-lokiexplore-app: 2.5.2 -> 2.6.0
-Date: Wed, 30 Sep 2026 12:49:50 +0000
-Message-ID: <568651.patch.800bd6f65078@nixpkgs.nixlore.dev>
-In-Reply-To: <568651@nixpkgs.nixlore.dev>
-References: <568651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.hiredis: 3.4.1 -> 3.4.2
+Date: Wed, 30 Sep 2026 12:50:28 +0000
+Message-ID: <568652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568651/commits/800bd6f65078c29097ff9b226f90961ffe76c875
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568652
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #566596.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-index f9b7fa3653a1..08692eaffd73 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-lokiexplore-app";
--  version = "2.5.2";
--  zipHash = "sha256-MVqubd7CpUhUeFahvYhGUVB9ouGC81gZGYg3n2Ui0F0=";
-+  version = "2.6.0";
-+  zipHash = "sha256-G05EoSVBC/w3c6q3CKT23y3I3bQuogTHbAtgCBGcr8M=";
-   meta = {
-     description = "Browse Loki logs without the need for writing complex queries";
-     license = lib.licenses.agpl3Only;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568652
+base-commit: 07b19eeb4eeb9ddbc8f260efe6ad644fbd46c3eb
