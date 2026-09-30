@@ -1,15 +1,17 @@
-From: "ProggerX" <ProggerX@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tshock: 6.1.0 -> 6.2.1
-Date: Wed, 30 Sep 2026 08:39:08 +0000
-Message-ID: <568401.c5907470954@nixpkgs.nixlore.dev>
-In-Reply-To: <568401@nixpkgs.nixlore.dev>
-References: <568401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: build with html-report like upstream binaries
+Date: Wed, 30 Sep 2026 08:39:21 +0000
+Message-ID: <568295.r5363720797@nixpkgs.nixlore.dev>
+In-Reply-To: <568295@nixpkgs.nixlore.dev>
+References: <568295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568401#issuecomment-5907470954
-X-GitHub-Login: ProggerX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568295#pullrequestreview-5363720797
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
