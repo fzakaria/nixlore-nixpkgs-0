@@ -1,17 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot*: fix build with dtc 1.8
-Date: Wed, 30 Sep 2026 19:10:51 +0000
-Message-ID: <568745.r5370805993@nixpkgs.nixlore.dev>
-In-Reply-To: <568745@nixpkgs.nixlore.dev>
-References: <568745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jay: disable failing io_uring tests
+Date: Wed, 30 Sep 2026 19:12:20 +0000
+Message-ID: <568760.c5917943176@nixpkgs.nixlore.dev>
+In-Reply-To: <568760@nixpkgs.nixlore.dev>
+References: <568760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568745#pullrequestreview-5370805993
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568760#issuecomment-5917943176
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
