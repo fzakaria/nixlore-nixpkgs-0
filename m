@@ -1,56 +1,82 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages.clr: do not define __noinline__ for host compilers
-Date: Wed, 30 Sep 2026 23:21:39 +0000
-Message-ID: <568812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages.clr: cleanup
+Date: Wed, 30 Sep 2026 23:21:40 +0000
+Message-ID: <568812.patch.19f9b5b53cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <568812@nixpkgs.nixlore.dev>
+References: <568812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568812/commits/19f9b5b53cc53c7dcfeffc4359e28d7fea81aaa8
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HIP's `hip/amd_detail/host_defines.h` defines `__noinline__` as an empty macro when a header is compiled by a plain host compiler. libstdc++ 16.2 uses `[[__gnu__::__noinline__]]` in `<format>`, which the macro turns into the invalid `[[__gnu__::]]`, so any host-compiled file that includes a HIP header before `<chrono>` or `<format>` in C++20 mode fails with:
-```
-format:4550:30: error: expected an identifier for the attribute name [-Wtemplate-body]
-```
-This is what breaks `python3Packages.torch` with `rocmSupport` since gcc 16 landed on master (the kineto profiler includes HIP headers before `<chrono>`), see #560210. #562330 works around it by pinning torch's ROCm build to `gcc15Stdenv`; with this change that pin can be dropped.
-
-The macro exists for CUDA source compatibility, but `__noinline__` is a reserved identifier and CUDA's own `host_defines.h` only defines it when a CUDA compiler processes the file. The patch drops the host definition the same way. Submitted upstream as ROCm/rocm-systems#12596; the patch is kept as a local file until that is merged, since the upstream commit will still be rebased.
-
-Verified by building all 72 `rocmPackages` (with `clr.localGpuTargets = [ "gfx90a" ]`) against the patched clr, including rocshmem, which uses bare `__noinline__` on `__device__` functions, and by compiling kineto's six ROCm source files with gcc 16.2 against the patched headers without any change to kineto.
-
-Part of #560210; torch additionally needs the aotriton bump and shebang fix from #562330.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568812
-base-commit: b90a8f17a9b69a1caa9bc5b0f27c181d942581c6
+ pkgs/development/rocm-modules/clr/default.nix | 37 ++++++++++---------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/clr/default.nix b/pkgs/development/rocm-modules/clr/default.nix
+index 297d4f66cea4..cdbfacb21ae3 100644
+--- a/pkgs/development/rocm-modules/clr/default.nix
++++ b/pkgs/development/rocm-modules/clr/default.nix
+@@ -129,22 +129,22 @@ stdenv.mkDerivation (finalAttrs: {
+   separateDebugInfo = true;
+ 
+   cmakeFlags = [
+-    "-DCMAKE_POLICY_DEFAULT_CMP0072=NEW" # Prefer newer OpenGL libraries
+-    "-DCLR_BUILD_HIP=ON"
+-    "-DCLR_BUILD_OCL=ON"
+-    "-DHIP_COMMON_DIR=${hip-common}"
+-    "-DHIPCC_BIN_DIR=${hipcc}/bin"
+-    "-DHIP_PLATFORM=amd"
+-    "-DPROF_API_HEADER_PATH=${roctracer.src}/inc/ext"
+-    "-DROCM_PATH=${rocminfo}"
+-    "-DBUILD_ICD=ON"
+-    "-DAMD_ICD_LIBRARY_DIR=${khronos-ocl-icd-loader}"
++    (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0072" "NEW") # Prefer newer OpenGL libraries
++    (lib.cmakeBool "CLR_BUILD_HIP" true)
++    (lib.cmakeBool "CLR_BUILD_OCL" true)
++    (lib.cmakeFeature "HIP_COMMON_DIR" hip-common.outPath)
++    (lib.cmakeFeature "HIPCC_BIN_DIR" "${hipcc}/bin")
++    (lib.cmakeFeature "HIP_PLATFORM" "amd")
++    (lib.cmakeFeature "PROF_API_HEADER_PATH" "${roctracer.src}/inc/ext")
++    (lib.cmakeFeature "ROCM_PATH" rocminfo.outPath)
++    (lib.cmakeBool "BUILD_ICD" true)
++    (lib.cmakeFeature "AMD_ICD_LIBRARY_DIR" khronos-ocl-icd-loader.outPath)
+ 
+     # Temporarily set variables to work around upstream CMakeLists issue
+     # Can be removed once https://github.com/ROCm/rocm-cmake/issues/121 is fixed
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+   ];
+ 
+   env.LLVM_DIR = "";
+@@ -162,16 +162,19 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     patchShebangs hipamd/*.sh
+     patchShebangs hipamd/src
+-
+-    # We're not on Windows so these are never installed to hipcc...
++  ''
++  # We're not on Windows so these are never installed to hipcc...
++  + ''
+     substituteInPlace hipamd/CMakeLists.txt \
+       --replace-fail "install(PROGRAMS \''${HIPCC_BIN_DIR}/hipcc.bat DESTINATION bin)" "" \
+       --replace-fail "install(PROGRAMS \''${HIPCC_BIN_DIR}/hipconfig.bat DESTINATION bin)" ""
+-
++  ''
++  + ''
+     substituteInPlace hipamd/src/hip_embed_pch.sh \
+       --replace-fail "\''$LLVM_DIR/bin/clang" "${hipClangPath}/clang" \
+       --replace-fail "\''$LLVM_DIR/bin/llvm-mc" "${lib.getExe' llvm.bintools.bintools "llvm-mc"}"
+-
++  ''
++  + ''
+     substituteInPlace opencl/khronos/icd/loader/icd_platform.h \
+       --replace-fail '#define ICD_VENDOR_PATH "/etc/OpenCL/vendors/";' \
+                      '#define ICD_VENDOR_PATH "/run/opengl-driver/etc/OpenCL/vendors/";'
