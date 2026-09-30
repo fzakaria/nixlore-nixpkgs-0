@@ -1,15 +1,15 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/adguardhome: refactor module for maintainability and less bugs
-Date: Wed, 30 Sep 2026 06:44:46 +0000
-Message-ID: <567867.c5905699018@nixpkgs.nixlore.dev>
-In-Reply-To: <567867@nixpkgs.nixlore.dev>
-References: <567867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles: add libxfixes to xorgDeps
+Date: Wed, 30 Sep 2026 08:04:57 +0000
+Message-ID: <567631.merged.1790755497@nixpkgs.nixlore.dev>
+In-Reply-To: <567631@nixpkgs.nixlore.dev>
+References: <567631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567867#issuecomment-5905699018
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567631
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see reason to keep compatibility with old schema versions since NixOS has 6 months lifetime cycle anyway. Would be nice to have another maintainer focused on the module part of adguardhome.
+Merged into master as b6d4a7e74015ef45f48532641130dd875cd385d8.
