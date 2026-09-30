@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.islpy: 2026.1 -> 2026.2.2
-Date: Wed, 30 Sep 2026 12:09:20 +0000
-Message-ID: <565275.c5911011978@nixpkgs.nixlore.dev>
-In-Reply-To: <565275@nixpkgs.nixlore.dev>
-References: <565275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qt6gtk2: drop
+Date: Wed, 30 Sep 2026 12:59:23 +0000
+Message-ID: <565389.merged.1790773163@nixpkgs.nixlore.dev>
+In-Reply-To: <565389@nixpkgs.nixlore.dev>
+References: <565389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#issuecomment-5911011978
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565389
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/tweag-nix-dev-update-59/80362/1
+Merged into master as 49bb14a5f39b826d36b17dbefb18718414396d71.
