@@ -1,79 +1,59 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 154.0.4258.37 -> 154.0.4258.48
-Date: Wed, 30 Sep 2026 00:13:40 +0000
-Message-ID: <568437.patch.74e924e99b30@nixpkgs.nixlore.dev>
-In-Reply-To: <568437@nixpkgs.nixlore.dev>
-References: <568437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/adguardhome: RFC 42 settings, deprecate old schema version
+Date: Wed, 30 Sep 2026 00:17:57 +0000
+Message-ID: <568438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568437/commits/74e924e99b30d0317a720382948d5a42902fd6ce
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568438
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
- pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
- 2 files changed, 9 insertions(+), 9 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/382926
+Closes https://github.com/NixOS/nixpkgs/pull/567875
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index b9023e0be7b7..9d43d7799571 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -186,11 +186,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.4258.37";
-+    version = "154.0.4258.48";
- 
-     src = fetchurl {
-       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-xvopdHM5kTIbRsQGS3hc3sWhTYzd0YK8X9oFfjfnYD0=";
-+      hash = "sha256-uaC6R/AjO04yZuYWMLJRFAZ/olNh32MYLIiqqKQiuY4=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -296,12 +296,12 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "154.0.4258.37";
--    uuid = "f7dec597-801d-4c4b-ae51-c8a53c78925c";
-+    version = "154.0.4258.48";
-+    uuid = "1522ce6b-7a1f-4297-b0c5-b4b4da1e237e";
- 
-     src = fetchurl {
-       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
--      hash = "sha256-R385aGFby0WK64wxHGCbKnDymsUIG+lzTpQfVO2NBgA=";
-+      hash = "sha256-ByDzUQVSqmPp+Nc3bp1KV+P0IUOESs+Be/fymxR1o4E=";
-     };
- 
-     dontPatch = true;
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index cd1fadbe6dd9..520a2251b950 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "154.0.4258.37";
-+  version = "154.0.4258.48";
- 
-   src =
-     let
-@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
-       hash =
-         {
--          mac64_m1 = "sha256-6nwe/vRPh5MkQLTiZNXepfFsLtILwoK925mgLCUUVNg=";
--          mac64 = "sha256-p/cnNKQub6sSEWPz2fJ+FoU7rgzeoZQMkv3PphvvHLw=";
--          linux64 = "sha256-XbOQl9FyckF3Qybb+40474ImJDKahBkekPoydf/TxV0=";
-+          mac64_m1 = "sha256-qY3DxrmrM1QlOJC+PLX8jDO6Y2OOGoKxtKHOFygQop0=";
-+          mac64 = "sha256-Gwj0C+SLXnHFamG9iKYmBFgUtxzUmomcxuAW5G+O92Y=";
-+          linux64 = "sha256-anRg15o6RDWikhxIZtHGP08qyqsXeBln9SHkdj10ARg=";
-         }
-         .${driverArch};
-       stripRoot = false;
+Partially solves https://github.com/NixOS/nixpkgs/issues/567867
+
+The `host` and `port` only had separate options, because at the time of creating them, it was passed as flags, there was no settings file.
+Now that we have a `settings` option, these 2 can be moved there to fix the previously buggy settings merging.
+
+Deprecating the old schema makes this migration simpler, I don't think users have a need to stay on old versions (which would be upgraded at runtime anyways).
+
+I couldn't get the migration work with something like `mkMergedOptionModule`, so I mostly re-implemented what it would do with warnings and hidden options.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568438
+base-commit: 62a5ba58379ca17da2cc0863cafdcbf408f081f6
