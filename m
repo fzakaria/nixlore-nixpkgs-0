@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-connector-odbc: fix install phase
-Date: Wed, 30 Sep 2026 15:49:02 +0000
-Message-ID: <567881.c5914751809@nixpkgs.nixlore.dev>
-In-Reply-To: <567881@nixpkgs.nixlore.dev>
-References: <567881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
+Date: Wed, 30 Sep 2026 17:38:01 +0000
+Message-ID: <567728.r5369819815@nixpkgs.nixlore.dev>
+In-Reply-To: <567728@nixpkgs.nixlore.dev>
+References: <567728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567881#issuecomment-5914751809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728#pullrequestreview-5369819815
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/sqlite-broken-on-i686/80111/5
+Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
