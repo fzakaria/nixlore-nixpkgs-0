@@ -1,12 +1,12 @@
 From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yacreader: remove the PipeWire library path workaround
-Date: Wed, 30 Sep 2026 18:08:41 +0000
-Message-ID: <568749.patch.84a2fd2e5607@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mudlet: remove the PipeWire library path workaround
+Date: Wed, 30 Sep 2026 18:08:42 +0000
+Message-ID: <568749.patch.b3d9664ef62a@nixpkgs.nixlore.dev>
 In-Reply-To: <568749@nixpkgs.nixlore.dev>
 References: <568749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568749/commits/84a2fd2e56075818bbd61803360c7bb657f8689f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568749/commits/b3d9664ef62a0f045052cc975fbe25084847f565
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 QtMultimedia now resolves its PipeWire library directly. Remove the duplicate application wrapper provision while retaining unrelated runtime paths.
 ---
- pkgs/by-name/ya/yacreader/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ pkgs/by-name/mu/mudlet/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yacreader/package.nix b/pkgs/by-name/ya/yacreader/package.nix
-index 60f758f726c2..e78519677e1e 100644
---- a/pkgs/by-name/ya/yacreader/package.nix
-+++ b/pkgs/by-name/ya/yacreader/package.nix
-@@ -13,7 +13,6 @@
-   xz,
-   libwebp,
-   qtwebapp,
+diff --git a/pkgs/by-name/mu/mudlet/package.nix b/pkgs/by-name/mu/mudlet/package.nix
+index 7203a47a2ce6..a9469de076dd 100644
+--- a/pkgs/by-name/mu/mudlet/package.nix
++++ b/pkgs/by-name/mu/mudlet/package.nix
+@@ -15,7 +15,6 @@
+   libsecret,
+   libzip,
+   lua5_1,
 -  pipewire,
+   pugixml,
    qt6Packages,
-   onlyServer ? false,
- }:
-@@ -41,15 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-     rm -rf third_party/QtWebApp
+   yajl,
+@@ -94,11 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
+   preFixup = ''
+     qtWrapperArgs+=(--set LUA_CPATH "${luaEnv}/lib/lua/${lua5_1.luaversion}/?.so")
+     qtWrapperArgs+=(--prefix LUA_PATH : "$NIX_LUA_PATH")
+-    qtWrapperArgs+=(--prefix ${libPathVar} : "${
+-      lib.makeLibraryPath (
+-        lib.optional stdenv.hostPlatform.isLinux pipewire ++ lib.optional withDiscordRpc discord-rpc
+-      )
+-    }")
++    ${lib.optionalString withDiscordRpc ''
++      qtWrapperArgs+=(--prefix ${libPathVar} : "${lib.makeLibraryPath [ discord-rpc ]}")
++    ''}
+     qtWrapperArgs+=(--chdir "$out")
    '';
  
--  # Pipewire is dlopen'd, so we must tell it where to look
--  # So is qtwebapp on macOS
--  preConfigure =
--    lib.optionalString stdenv.hostPlatform.isLinux ''
--      qtWrapperArgs+=("--prefix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ pipewire ]}")
--    ''
--    + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      qtWrapperArgs+=("--prefix" "DYLD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ qtwebapp ]}")
--    '';
-+  # qtwebapp is dlopen'd on macOS.
-+  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    qtWrapperArgs+=("--prefix" "DYLD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ qtwebapp ]}")
-+  '';
- 
-   strictDeps = true;
-   __structuredAttrs = true;
