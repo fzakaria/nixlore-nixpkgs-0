@@ -1,46 +1,49 @@
-From: "tioan" <mail@tioan.org>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/grist: test file import
-Date: Wed, 30 Sep 2026 01:04:40 +0000
-Message-ID: <568446.patch.4eab0d6ef94e@nixpkgs.nixlore.dev>
-In-Reply-To: <568446@nixpkgs.nixlore.dev>
-References: <568446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.37.0 -> 2.37.1
+Date: Wed, 30 Sep 2026 01:14:59 +0000
+Message-ID: <568447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568446/commits/4eab0d6ef94e1d8dadd0ef7fe5e02c0b80b9eebc
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568447
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Covers both import failures from #568407: the missing plugins/ directory
-and the unreadable upload inside the rootless gVisor sandbox.
+changelog: https://github.com/advplyr/audiobookshelf/releases/tag/v2.37.1
 
-Fixes #568407.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/grist.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/nixos/tests/grist.nix b/nixos/tests/grist.nix
-index 83d2718f4972..b6fdf5ec0100 100644
---- a/nixos/tests/grist.nix
-+++ b/nixos/tests/grist.nix
-@@ -103,5 +103,19 @@ in
-       record = check_answer(r)["records"][0]
-       if record["fields"]["result"] != record["fields"]["number"] * 2:
-         sys.exit(1)
-+
-+    # Importing a file needs the built-in parsers registered in plugins/ and a
-+    # gVisor sandbox that can read the upload.
-+    with subtest("Import a CSV file"):
-+      r = requests.post(
-+        f"{url}docs",
-+        files={"upload": ("import.csv", "name,value\nfoo,1\nbar,2\n")},
-+        headers={"X-Requested-With": "XMLHttpRequest"},
-+      )
-+      import_doc_id = check_answer(r)
-+      r = requests.get(f"{url}docs/{import_doc_id}/tables/Import/records")
-+      names = [rec["fields"]["name"] for rec in check_answer(r)["records"]]
-+      if names != ["foo", "bar"]:
-+        sys.exit(1)
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/568447
+base-commit: 8325bda475e709b157aa7a5c63cebb9a4e4fce04
