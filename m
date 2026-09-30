@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vunnel: 0.63.1 -> 0.64.0
-Date: Wed, 30 Sep 2026 10:47:16 +0000
-Message-ID: <568576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vunnel: 0.63.1 -> 0.64.0
+Date: Wed, 30 Sep 2026 10:47:17 +0000
+Message-ID: <568576.patch.7c8bf3a8266c@nixpkgs.nixlore.dev>
+In-Reply-To: <568576@nixpkgs.nixlore.dev>
+References: <568576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568576/commits/7c8bf3a8266cec26ed35a70521dd6c615d93b741
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/anchore/vunnel/compare/v0.63.1...v0.64.0
 
 Changelog: https://github.com/anchore/vunnel/releases/tag/v0.64.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568576
-base-commit: c49deb638d5226d86cbf7553d7bc8dd999621758
+ pkgs/by-name/vu/vunnel/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
+index f33309884a0c..81045d0a3bcc 100644
+--- a/pkgs/by-name/vu/vunnel/package.nix
++++ b/pkgs/by-name/vu/vunnel/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "vunnel";
+-  version = "0.63.1";
++  version = "0.64.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "vunnel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HdMpJRFwTK5iiIuAogoDD7V5lbdMkMx1jYmmIKNb9iE=";
++    hash = "sha256-D5AUtTXzizUIjR/nMjyb2VC26ZcsrUTwHJ5KE7SM5Cw=";
+     leaveDotGit = true;
+   };
+ 
+@@ -77,10 +77,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   disabledTests = [
+     # Compare output
+     "test_status"
+-    # TypeError
+-    "test_parser"
+-    # Test require network access
+-    "test_rhel_provider_supports_ignore_hydra_errors"
+   ];
+ 
+   meta = {
