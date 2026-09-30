@@ -1,52 +1,15 @@
-From: "Thomas Bemme" <thomas.bemme@gmail.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librewolf-unwrapped: 156.0.1-1 -> 157.0-1
-Date: Wed, 30 Sep 2026 11:09:00 +0000
-Message-ID: <568595.patch.6855a9009e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge branch 'NixOS:master' into librewolf-update
+Date: Wed, 30 Sep 2026 11:09:01 +0000
+Message-ID: <568595.patch.fd9344be82e5@nixpkgs.nixlore.dev>
 In-Reply-To: <568595@nixpkgs.nixlore.dev>
 References: <568595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568595/commits/6855a9009e29b37e2cfd83f082a30c33e506dd20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568595/commits/fd9344be82e54f3c1d4dfb604bb8494ffee27bf2
 X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/librewolf.nix |  1 +
- pkgs/by-name/li/librewolf-unwrapped/src.json      | 10 +++++-----
- 2 files changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index 86773237b7c7..e95c11119164 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -41,6 +41,7 @@ rec {
-     rm -rf toolkit/components/ml/vendor/openai
- 
-     cp -r ${source}/themes/browser .
-+    cp ${source}/assets/icons/* browser/themes/shared/icons/
-     cp ${source}/assets/search-config-v2.json services/settings/dumps/main/search-config-v2.json
-     cp ${source}/assets/search-config-icons.json services/settings/dumps/main/search-config-icons.json
-     cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c services/settings/dumps/main/search-config-icons
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 8f1f48272d59..58f258cb79fc 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "156.0.1-1",
-+  "packageVersion": "157.0-1",
-   "source": {
--    "rev": "156.0.1-1",
--    "hash": "sha256-XPHluJoaPEerOw6FRhBCXd/B5Ndrr72MR3fjJaH7xsY="
-+    "rev": "157.0-1",
-+    "hash": "sha256-9LXeUWGZaGRmFf/mCgUZ9l13LYGlT4PCR33sHySte6Y="
-   },
-   "firefox": {
--    "version": "156.0.1",
--    "hash": "sha512-gKMqeSaLZyIG9Ud8pr/eYgy3QZsnqsCQ4B8G3waZDuC72Bu1xKp4rB0O2yaxM7HG+hHLZSJEXszXDILnGaJNWw=="
-+    "version": "157.0",
-+    "hash": "sha512-0MF4gQKQT+g7++7NvfvUAzdD6bt5H/cGPKSipyFGxyLgyH+3UxsyvpSR9bFSmWA2QZcVDCd0LgrqPO/NE+0N3g=="
-   }
- }
+[nixlore: commit fd9344be82e54f3c1d4dfb604bb8494ffee27bf2 is a merge and has no patch of its own.]
