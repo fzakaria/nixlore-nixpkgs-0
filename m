@@ -1,25 +1,19 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: add entry management
-Date: Wed, 30 Sep 2026 05:59:56 +0000
-Message-ID: <568179.rc4141264506@nixpkgs.nixlore.dev>
-In-Reply-To: <568179.rc4137953919@nixpkgs.nixlore.dev>
-References: <568179@nixpkgs.nixlore.dev> <568179.rc4137953919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.18.4 -> 2.0.0
+Date: Wed, 30 Sep 2026 06:00:46 +0000
+Message-ID: <568348.c5905117024@nixpkgs.nixlore.dev>
+In-Reply-To: <568348@nixpkgs.nixlore.dev>
+References: <568348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568179#discussion_r4141264506
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568348#issuecomment-5905117024
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -293,6 +296,37 @@ in
->      };
->  
->      server.enable = mkEnableOption "the Kanidm server";
-> +
-> +    server.entryManagement = mkOption {
+> MakeMKV also releases source code, I got it to build from there.
 
-I'm not a big fan of the name either, but I thought the official name was "Entry Management" based on the title on the website, but yeah, "migrations" would sound nicer.
+that's already what happens. `sourceRoot` points at the `makemkv-oss` tarball, so the GUI, `mmccextr`, `mmgplsrv` and all three libs are compiled from source here.
 
-I'm going to ask on their Matrix to find out what the official name is
+The only things pulled out of `makemkv-bin` are `makemkvcon` and the data blobs in `src/share`, and those can't be built. `makemkvcon` is the actual engine and there's no source release for it. The GUI is just a frontend that spawns it, looking for it next to its own binary via `/proc/self/[exe](https://github.com/proc/self/exe)`, so without it you get `CANT_LOCATE_MAKEMKVCON` at startup.
