@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fleet: 4.90.1 -> 4.92.1
-Date: Wed, 30 Sep 2026 12:30:29 +0000
-Message-ID: <568498.merged.1790771429@nixpkgs.nixlore.dev>
-In-Reply-To: <568498@nixpkgs.nixlore.dev>
-References: <568498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper-gtk-theme: reinit at 0-unstable-2025-04-02
+Date: Wed, 30 Sep 2026 12:31:09 +0000
+Message-ID: <568457.r5366108213@nixpkgs.nixlore.dev>
+In-Reply-To: <568457@nixpkgs.nixlore.dev>
+References: <568457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568498
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568457#pullrequestreview-5366108213
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ca2088e870e4ee1fa00ccdd1442fd94681ea2a0d.
+Changes requested.
