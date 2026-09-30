@@ -1,49 +1,41 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jay: disable failing io_uring tests
-Date: Wed, 30 Sep 2026 17:52:51 +0000
-Message-ID: <568746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jay: disable failing io_uring tests
+Date: Wed, 30 Sep 2026 17:52:52 +0000
+Message-ID: <568746.patch.0656a3c4ac0c@nixpkgs.nixlore.dev>
+In-Reply-To: <568746@nixpkgs.nixlore.dev>
+References: <568746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568746/commits/0656a3c4ac0c9779563c9027a3a6fb1b8b41432a
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once again these tests depend on interacting with io_uring, which is unavailable in the lix sandbox.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+once again these tests depend on interacting with io_uring, which is
+unavailable in the lix sandbox
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568746
-base-commit: c49deb638d5226d86cbf7553d7bc8dd999621758
+ pkgs/by-name/ja/jay/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
+index e30691a57fbb..41a6b3365afc 100644
+--- a/pkgs/by-name/ja/jay/package.nix
++++ b/pkgs/by-name/ja/jay/package.nix
+@@ -53,12 +53,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   checkFlags = [
+-    # these 5 tests fail in the lix sandbox because they rely on io_uring
++    # these tests fail in the lix sandbox because they rely on io_uring
+     "--skip=cpu_worker::tests::cancel"
+     "--skip=cpu_worker::tests::complete"
+     "--skip=eventfd_cache::tests::test"
+-    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_kernel"
+-    "--skip=io_uring::ops::read_write_no_cancel::tests::cancel_in_userspace"
++    "--skip=io_uring::"
++    "--skip=utils::client_trace::"
++    "--skip=utils::cross_process_ring_buffer::"
+   ];
+ 
+   postInstall = ''
