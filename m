@@ -1,19 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene-hardened-malloc: fix build with GCC 16
-Date: Wed, 30 Sep 2026 11:44:28 +0000
-Message-ID: <568607.r5365723597@nixpkgs.nixlore.dev>
-In-Reply-To: <568607@nixpkgs.nixlore.dev>
-References: <568607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 154.0.4258.37 -> 154.0.4258.48
+Date: Wed, 30 Sep 2026 11:45:42 +0000
+Message-ID: <568608.r5365736048@nixpkgs.nixlore.dev>
+In-Reply-To: <568608@nixpkgs.nixlore.dev>
+References: <568608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568607#pullrequestreview-5365723597
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568608#pullrequestreview-5365736048
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-fix is reasonable, and fixes build on {x86_64,aarch64}-linux.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
