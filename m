@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libaom: 3.15.0 -> 3.15.1
-Date: Wed, 30 Sep 2026 23:24:49 +0000
-Message-ID: <568813.patch.919654a7c046@nixpkgs.nixlore.dev>
-In-Reply-To: <568813@nixpkgs.nixlore.dev>
-References: <568813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsfg-vk{-ui}: 1.0.0 -> 2.0.0
+Date: Wed, 30 Sep 2026 23:27:38 +0000
+Message-ID: <568716.r5373113935@nixpkgs.nixlore.dev>
+In-Reply-To: <568716@nixpkgs.nixlore.dev>
+References: <568716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568813/commits/919654a7c04661127c75285f0316552139a035bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568716#pullrequestreview-5373113935
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libaom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libaom/package.nix b/pkgs/by-name/li/libaom/package.nix
-index c8cf959b9bf0..fb5976f23267 100644
---- a/pkgs/by-name/li/libaom/package.nix
-+++ b/pkgs/by-name/li/libaom/package.nix
-@@ -23,11 +23,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaom";
--  version = "3.15.0";
-+  version = "3.15.1";
- 
-   src = fetchzip {
-     url = "https://aomedia.googlesource.com/aom/+archive/v${finalAttrs.version}.tar.gz";
--    hash = "sha256-TixZQP06TEZPtpHvWVOEagzHtXW9hqXWweO2yimBDG4=";
-+    hash = "sha256-TlAgiu+vv2DkxVYvnPyX4UqYFyewkSuNB73gZCifCYM=";
-     stripRoot = false;
-   };
- 
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
