@@ -1,48 +1,95 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Brawl345" <Brawl345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.22.1 -> 4.22.5
-Date: Wed, 30 Sep 2026 15:45:40 +0000
-Message-ID: <568694.c5914691006@nixpkgs.nixlore.dev>
-In-Reply-To: <568694@nixpkgs.nixlore.dev>
-References: <568694@nixpkgs.nixlore.dev>
+Subject: swiftpm: aborts on macOS < 26, swift-collections has no rpath for libswiftCompatibilitySpan.dylib
+Date: Wed, 30 Sep 2026 15:45:53 +0000
+Message-ID: <568710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568694#issuecomment-5914691006
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568710
+X-GitHub-Login: Brawl345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 568694`
-Commit: [`f047f6ec14c67bb4aeb20212162a5e8649936d4b`](https://github.com/NixOS/nixpkgs/commit/f047f6ec14c67bb4aeb20212162a5e8649936d4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f047f6ec14c67bb4aeb20212162a5e8649936d4b..pull/568694/head))
-Merge: [`2a6e62fd5f2b23a4adb374e6186aea8a1c2d135b`](https://github.com/NixOS/nixpkgs/commit/2a6e62fd5f2b23a4adb374e6186aea8a1c2d135b)
+### Describe the bug
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36738590458/attempts/1
+Since the Swift 6.2.4 update (#557896), every swiftpm command aborts on macOS 14 before doing anything. Any derivation that uses the swiftpm setup hook fails in buildPhase with exit code 134.
+
+`libDequeModule.dylib`, `libBasicContainers.dylib` and `libContainersPreview.dylib` from `swift-collections` link `@rpath/libswiftCompatibilitySpan.dylib`, the `Span` back-deployment library for deployment targets below macOS 26. They have no `LC_RPATH`. The only rpath in the load chain is `/usr/lib/swift` from the swiftpm executable. macOS 26 has the library there, but macOS 14 doesn't. The library does exist in `swiftPackages.stdlib` under `lib/swift-6.2/macosx/`, but nothing points to it. The stdlib rpath hook (checked by swiftpm's `backdeploy-references-stdlib` test) only covers binaries built with SwiftPM, not the CMake-built swift-collections.
+
+### Steps to reproduce
+
+1. Use macOS 14 (tested on 14.7.7, aarch64).
+2. Run `nix shell github:NixOS/nixpkgs/b6c8664de9b6cc07fe5666a29f91884ba81197c4#swiftpm -c swift-build --version`
+
+### Expected behaviour
+
+swift-build prints its version.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+dyld[46153]: Library not loaded: @rpath/libswiftCompatibilitySpan.dylib
+  Referenced from: <B9EAAEA2-A94C-39BB-8E6B-9317BBE485A5> /nix/store/al893w5wnl0abwy18x8qms909zd2m33d-swift-collections-1.6.0/lib/libDequeModule.dylib
+  Reason: tried: '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file), '/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file, not in dyld cache), '/System/Volumes/Preboot/Cryptexes/OS/usr/lib/swift/libswiftCompatibilitySpan.dylib' (no such file)
+zsh: abort      nix shell  -c swift-build --version
+```
+### Additional context
+
+Adding the rpath to swift-collections and building swiftpm against it fixes it locally:
+```nix
+swift-collections = pkgs.swiftPackages.swift-collections.overrideAttrs (oldAttrs: {
+  postFixup = (oldAttrs.postFixup or "") + ''
+    for dylib in "''${!outputLib}"/lib/*.dylib; do
+      install_name_tool -add_rpath ${lib.getLib stdlib}/lib/swift-${lib.versions.majorMinor swift_release}/macosx "$dylib"
+    done
+  '';
+});
+swiftpm = pkgs.swiftpm.override { inherit swift-collections; };
+```
+**DISCLAIMER:**
+I used an LLM (Claude) to debug this and draft the report. I ran the reproducer and the workaround myself. Hope that's not a problem! I just noticed a build failure in one of my (private) packages and told Claude to search for the root bug ;)
+
+### System metadata
+
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.7.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/84xbks2h7qk6lavs0pk4j6898381sn5p-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@reckenrode @Samasaur1 @stephank
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- unciv
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unciv
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- unciv
+GitHub: https://github.com/NixOS/nixpkgs/issues/568710
