@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lunatone-rest-api-client: 0.10.2 -> 0.10.3
-Date: Wed, 30 Sep 2026 08:15:19 +0000
-Message-ID: <568528.patch.d7cc42f4acab@nixpkgs.nixlore.dev>
-In-Reply-To: <568528@nixpkgs.nixlore.dev>
-References: <568528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinless: init at 0-unstable-2026-08-06
+Date: Wed, 30 Sep 2026 08:16:58 +0000
+Message-ID: <568520.r5363459928@nixpkgs.nixlore.dev>
+In-Reply-To: <568520@nixpkgs.nixlore.dev>
+References: <568520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568528/commits/d7cc42f4acabe2370ebea3e06460062caa661c0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568520#pullrequestreview-5363459928
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lunatone-rest-api-client/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/lunatone-rest-api-client/default.nix b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-index d77dd52a552a..3c85e6eceb3d 100644
---- a/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-+++ b/pkgs/development/python-modules/lunatone-rest-api-client/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "lunatone-rest-api-client";
--  version = "0.10.2";
-+  version = "0.10.3";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "lunatone-public";
-     repo = "lunatone-rest-api-client";
-     tag = "v${version}";
--    hash = "sha256-QIyXyHQdRHgdV3r58i+1gzGUtiu7VZB1UPzIkoGdKZY=";
-+    hash = "sha256-3yb1D3MTYKyL2EjzRqKTNhVCaYqzkxrj9Lfy9FFTdaw=";
-   };
- 
-   build-system = [ hatchling ];
+Reviewed-by: aaravrav <aaravrav@users.noreply.github.com>
