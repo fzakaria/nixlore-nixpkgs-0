@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "salehihassen" <salehihassen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kitty: 0.48.2 -> 0.49.0
-Date: Wed, 30 Sep 2026 02:55:44 +0000
-Message-ID: <567503.c5903153753@nixpkgs.nixlore.dev>
-In-Reply-To: <567503@nixpkgs.nixlore.dev>
-References: <567503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaylink: 6.2.0-30 -> 6.3.0-48
+Date: Wed, 30 Sep 2026 03:00:39 +0000
+Message-ID: <567247.c5903200123@nixpkgs.nixlore.dev>
+In-Reply-To: <567247@nixpkgs.nixlore.dev>
+References: <567247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567503#issuecomment-5903153753
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567247#issuecomment-5903200123
+X-GitHub-Login: salehihassen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd merge it. It's a workaround to unblock a security backport. It's quicker and easier than cherry-picking patches, and allows stable users to keep using kitty. Feel free to go picking patches instead if you'd prefer. Otherwise I've opened https://github.com/NixOS/nixpkgs/pull/568476 instead of pushing here since it seems to be controversial.
+No new problems noticed so far on the 6.3.0-48 displaylink version on my laptop. Will report back if any new issues are noticed.
