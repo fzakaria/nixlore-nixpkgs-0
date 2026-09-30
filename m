@@ -1,30 +1,34 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/28] wine: specify meta.identifiers.cpeParts
-Date: Wed, 30 Sep 2026 15:15:25 +0000
-Message-ID: <568700.patch.62fd126f3e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/28] redis: specify meta.identifiers.cpeParts
+Date: Wed, 30 Sep 2026 15:15:26 +0000
+Message-ID: <568700.patch.88faae11d201@nixpkgs.nixlore.dev>
 In-Reply-To: <568700@nixpkgs.nixlore.dev>
 References: <568700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/62fd126f3e290ecfbd9367279404a809370b2a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/88faae11d201ce8bbe778fb276bb2d90f34b5adb
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/wine/base.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/re/redis/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-index 776dceef6050..80c20fa6f1cf 100644
---- a/pkgs/applications/emulators/wine/base.nix
-+++ b/pkgs/applications/emulators/wine/base.nix
-@@ -383,6 +383,7 @@ stdenv.mkDerivation (
-         reckenrode
-       ];
-       inherit mainProgram;
-+      identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "winehq" version;
-     };
-   }
- )
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index 89dc58763bd0..aa40f0a6d4b1 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -151,5 +151,11 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/redis/redis/releases/tag/${finalAttrs.version}";
+     mainProgram = "redis-cli";
+     teams = [ lib.teams.redis ];
++    identifiers.cpeParts = {
++      vendor = "redis";
++      product = "redis";
++      inherit (finalAttrs) version;
++      update = "*";
++    };
+   };
+ })
