@@ -1,60 +1,59 @@
-From: "Thomas Bemme" <thomas.bemme@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 156.0.1-1 -> 157.0-1
-Date: Wed, 30 Sep 2026 11:18:13 +0000
-Message-ID: <568602.patch.15c785eee94a@nixpkgs.nixlore.dev>
-In-Reply-To: <568602@nixpkgs.nixlore.dev>
-References: <568602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: 0.3.0 -> 0.4.0
+Date: Wed, 30 Sep 2026 11:19:39 +0000
+Message-ID: <568583.c5910109067@nixpkgs.nixlore.dev>
+In-Reply-To: <568583@nixpkgs.nixlore.dev>
+References: <568583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568602/commits/15c785eee94a3028251bd884f4c782a35f49b517
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568583#issuecomment-5910109067
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-unwrapped/librewolf.nix |  2 ++
- pkgs/by-name/li/librewolf-unwrapped/src.json      | 10 +++++-----
- 2 files changed, 7 insertions(+), 5 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index 86773237b7c7..2dde23ea7ba5 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -26,6 +26,7 @@ rec {
- 
-   extraPreConfigure = ''
-     export MOZ_TELEMETRY_REPORTING=
-+    export MOZ_PKG_VERSION=${packageVersion}
-   '';
- 
-   extraPostPatch = ''
-@@ -41,6 +42,7 @@ rec {
-     rm -rf toolkit/components/ml/vendor/openai
- 
-     cp -r ${source}/themes/browser .
-+    cp ${source}/assets/icons/* browser/themes/shared/icons/
-     cp ${source}/assets/search-config-v2.json services/settings/dumps/main/search-config-v2.json
-     cp ${source}/assets/search-config-icons.json services/settings/dumps/main/search-config-icons.json
-     cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c services/settings/dumps/main/search-config-icons
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 8f1f48272d59..58f258cb79fc 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "156.0.1-1",
-+  "packageVersion": "157.0-1",
-   "source": {
--    "rev": "156.0.1-1",
--    "hash": "sha256-XPHluJoaPEerOw6FRhBCXd/B5Ndrr72MR3fjJaH7xsY="
-+    "rev": "157.0-1",
-+    "hash": "sha256-9LXeUWGZaGRmFf/mCgUZ9l13LYGlT4PCR33sHySte6Y="
-   },
-   "firefox": {
--    "version": "156.0.1",
--    "hash": "sha512-gKMqeSaLZyIG9Ud8pr/eYgy3QZsnqsCQ4B8G3waZDuC72Bu1xKp4rB0O2yaxM7HG+hHLZSJEXszXDILnGaJNWw=="
-+    "version": "157.0",
-+    "hash": "sha512-0MF4gQKQT+g7++7NvfvUAzdD6bt5H/cGPKSipyFGxyLgyH+3UxsyvpSR9bFSmWA2QZcVDCd0LgrqPO/NE+0N3g=="
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 568583`
+Commit: [`c382bdbe377864865ee6a94c41b0d076473f81a8`](https://github.com/NixOS/nixpkgs/commit/c382bdbe377864865ee6a94c41b0d076473f81a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c382bdbe377864865ee6a94c41b0d076473f81a8..pull/568583/head))
+Merge: [`c45baf24110d44592d655bca337283d986d33241`](https://github.com/NixOS/nixpkgs/commit/c45baf24110d44592d655bca337283d986d33241)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36706354198/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.kmtronic
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.pykmtronic
+- python313Packages.pykmtronic
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.kmtronic
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pykmtronic
+- python314Packages.pykmtronic
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pykmtronic
+- python314Packages.pykmtronic
