@@ -1,15 +1,61 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shirok1" <shirok1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openssl_3_5: 3.5.8 -> 3.5.9
-Date: Wed, 30 Sep 2026 05:38:42 +0000
-Message-ID: <568491.merged.1790746722@nixpkgs.nixlore.dev>
-In-Reply-To: <568491@nixpkgs.nixlore.dev>
-References: <568491@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_home-assistant-custom-components.xiaomi=5Fhome_?= =?utf-8?q?0.4.7_=E2=86=92_0.5.0?=
+Date: Wed, 30 Sep 2026 05:43:49 +0000
+Message-ID: <568497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568491
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568497
+X-GitHub-Login: shirok1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1f5405d51c08776fb35a8dd8ecc33da81cb52f42.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+home-assistant-custom-components.xiaomi_home
+
+### Upstream version
+
+0.5.0
+
+### Nixpkgs version
+
+0.4.7
+
+### Changelog
+
+https://github.com/XiaoMi/ha_xiaomi_home/releases/tag/v0.5.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@MakiseKurisu 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568497
