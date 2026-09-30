@@ -1,49 +1,46 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.notmuch-nvim: keep generated meta
-Date: Wed, 30 Sep 2026 02:46:07 +0000
-Message-ID: <568473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.notmuch-nvim: keep generated meta
+Date: Wed, 30 Sep 2026 02:46:08 +0000
+Message-ID: <568473.patch.1fc88c354e3b@nixpkgs.nixlore.dev>
+In-Reply-To: <568473@nixpkgs.nixlore.dev>
+References: <568473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568473/commits/1fc88c354e3b15bba0183813b829e19d88757710
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting meta.license replaced the generated meta, dropping homepage and hydraPlatforms. Merge the license into the existing meta instead.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Setting meta.license replaced the generated meta, dropping homepage and
+hydraPlatforms. Merge the license into the existing meta instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568473
-base-commit: 04f4222b4b2f0c2051bbbb41541ac2760b606661
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 0d65ee512787..cb091d7f5332 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3183,7 +3183,7 @@ assertNoAdditions {
+     };
+   });
+ 
+-  notmuch-nvim = super.notmuch-nvim.overrideAttrs {
++  notmuch-nvim = super.notmuch-nvim.overrideAttrs (old: {
+     checkInputs = [
+       notmuch
+     ];
+@@ -3206,8 +3206,10 @@ assertNoAdditions {
+           --replace-fail 'ffi.load("notmuch")' 'ffi.load("${notmuchLib}")'
+       '';
+ 
+-    meta.license = lib.licenses.mit;
+-  };
++    meta = old.meta // {
++      license = lib.licenses.mit;
++    };
++  });
+ 
+   NrrwRgn = super.NrrwRgn.overrideAttrs (old: {
+     meta = old.meta // {
