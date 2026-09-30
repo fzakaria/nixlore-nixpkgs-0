@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DenzoNL" <DenzoNL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-ninja: 1.6.2 -> 1.7.1a2
-Date: Wed, 30 Sep 2026 12:32:52 +0000
-Message-ID: <554936.closed.1790771572@nixpkgs.nixlore.dev>
-In-Reply-To: <554936@nixpkgs.nixlore.dev>
-References: <554936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rq: 2.10 -> 2.12
+Date: Wed, 30 Sep 2026 16:11:02 +0000
+Message-ID: <554928.c5915113818@nixpkgs.nixlore.dev>
+In-Reply-To: <554928@nixpkgs.nixlore.dev>
+References: <554928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554928#issuecomment-5915113818
+X-GitHub-Login: DenzoNL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Included in #568721, which needs it for romm 5.3.
