@@ -1,27 +1,35 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantor: fix dependencies
-Date: Mon, 28 Sep 2026 09:37:31 +0000
-Message-ID: <544033.rc4120624286@nixpkgs.nixlore.dev>
-In-Reply-To: <544033.rc4116439490@nixpkgs.nixlore.dev>
-References: <544033@nixpkgs.nixlore.dev> <544033.rc4116439490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: Mention more shell functions in `stdenv`
+Date: Wed, 30 Sep 2026 10:23:28 +0000
+Message-ID: <543787.rc4143541929@nixpkgs.nixlore.dev>
+In-Reply-To: <543787.patch.5999a2060182@nixpkgs.nixlore.dev>
+References: <543787@nixpkgs.nixlore.dev> <543787.patch.5999a2060182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#discussion_r4120624286
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787#discussion_r4143541929
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
-> @@ -1,34 +1,90 @@
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1224,10 +1224,19 @@ Example removing all references to the compiler in the output:
 > [...]
-> +  ++ lib.optional withPython "-DPython3_ROOT_DIR=${python3}"
-> +  ++ lib.optional withPython "-DPython3_FIND_STRATEGY=LOCATION";
+> +### `runOneHook` \<hook\> {#fun-runOneHook}
 > +
-> +  preFixup = ''
-> +    ${lib.optionalString withR ''
-> +      patchelf --add-rpath "${lib.getLib R}/lib/R/lib" "$out/bin/cantor_rserver"
-> +    ''}
-> +  '';
+> +Run all hooks that [`runHook`](#fun-runHook) would, but exit after the first successful hook.
+> +Failing hooks are ignored.
+> +
+> +### `echoCmd` \<cmd\> \<args...\> {#fun-echoCmd}
+> +
+> +Print (but don't execute) a command and unambiguously mark word splits.
 
-Thx!
+There is room for an example, show one ;) 
+
+The amount of wording seems right. I am not a fan of using parenthesis in a flowing sentence.
+
+For example could use:
+
+```suggestion
+Print a command without running it, [... ...]  so that argument boundaries are visible.
+```
