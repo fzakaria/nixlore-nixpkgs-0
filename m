@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.100.1 -> 1.102.1
-Date: Wed, 30 Sep 2026 12:12:48 +0000
-Message-ID: <568471.r5366000462@nixpkgs.nixlore.dev>
-In-Reply-To: <568471@nixpkgs.nixlore.dev>
-References: <568471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-gtk: reinit at 20240730
+Date: Wed, 30 Sep 2026 12:14:11 +0000
+Message-ID: <568460.rc4144438455@nixpkgs.nixlore.dev>
+In-Reply-To: <568460.patch.9a25932a5cab@nixpkgs.nixlore.dev>
+References: <568460@nixpkgs.nixlore.dev> <568460.patch.9a25932a5cab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568471#pullrequestreview-5366000462
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568460#discussion_r4144438455
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fl/flat-remix-gtk/package.nix b/pkgs/by-name/fl/flat-remix-gtk/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "flat-remix-gtk";
+> +  version = "20240730";
+> +
 
-Good from paperless-ngx side
+Whoops also needs
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+```
