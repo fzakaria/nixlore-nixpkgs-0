@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] qt6: 6.11.2 -> 6.12.0
-Date: Wed, 30 Sep 2026 18:42:06 +0000
-Message-ID: <568749.closed.1790793726@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 18:42:07 +0000
+Message-ID: <568749.reopened.1790793727@nixpkgs.nixlore.dev>
 In-Reply-To: <568749@nixpkgs.nixlore.dev>
 References: <568749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
