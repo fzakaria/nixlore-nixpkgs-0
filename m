@@ -1,12 +1,12 @@
 From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] yaru: 25.10.3 -> 26.10.3
-Date: Wed, 30 Sep 2026 03:20:38 +0000
-Message-ID: <568480.patch.5ea8965a207c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/regreet: drop the gnome-themes-extra default
+Date: Wed, 30 Sep 2026 03:20:39 +0000
+Message-ID: <568480.patch.c3f1ae096989@nixpkgs.nixlore.dev>
 In-Reply-To: <568480@nixpkgs.nixlore.dev>
 References: <568480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480/commits/5ea8965a207c7c772e4cf1a930cb0d985393ef56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480/commits/c3f1ae096989a990842da34149819a1585bc790a
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,80 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/ya/yaru-theme/package.nix | 25 ++++++++++++++-----------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ .../services/display-managers/regreet.nix     | 20 ++++++++++++-------
+ 2 files changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yaru-theme/package.nix b/pkgs/by-name/ya/yaru-theme/package.nix
-index a3427391d77f..9942d479a118 100644
---- a/pkgs/by-name/ya/yaru-theme/package.nix
-+++ b/pkgs/by-name/ya/yaru-theme/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   fetchFromGitHub,
-   meson,
-   sassc,
-@@ -9,22 +9,25 @@
-   ninja,
-   python3,
-   gtk3,
--  gnome-themes-extra,
-+  nix-update-script,
-   humanity-icon-theme,
-   hicolor-icon-theme,
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 26a2ab83da50..9dee1bac2f5f 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -321,6 +321,8 @@
  
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "yaru";
--  version = "25.10.3";
-+  version = "26.10.3";
+ - `programs.regreet` has been renamed to `services.displayManager.regreet`.
  
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
--    rev = finalAttrs.version;
--    hash = "sha256-3cSVPObfmr62S6yTD2c8AO3s7lxb9KFVuYSydTIJ1jE=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-E8CYl0i9/UzlwhnmBl8IDDeAoB9AxOWAbOnPm2HOcz0=";
++- [`services.displayManager.regreet.theme.package`](#opt-services.displayManager.regreet.theme.package) no longer defaults to `gnome-themes-extra`. GTK4 resolves the `Adwaita`, `Adwaita-dark` and `HighContrast` theme names itself, so regreet no longer installs those theme files system-wide. Add `environment.systemPackages = [ pkgs.gnome-themes-extra ];` if the rest of your environment relies on them.
++
+ - `services.harmonia` gained [`gc`](#opt-services.harmonia.gc.enable) options that run `harmonia-gc`, a faster reimplementation of `nix-collect-garbage`, either on demand via `harmonia-gc.service` or on a timer with `services.harmonia.gc.automatic` as an alternative to `nix.gc.automatic`.
+ 
+ - `komodo` has been updated to the v2 release line (2.x). See the [upstream v1 → v2 upgrade guide](https://github.com/moghtech/komodo/releases/tag/v2.0.0).
+diff --git a/nixos/modules/services/display-managers/regreet.nix b/nixos/modules/services/display-managers/regreet.nix
+index 6ad452badbc6..4558003c917a 100644
+--- a/nixos/modules/services/display-managers/regreet.nix
++++ b/nixos/modules/services/display-managers/regreet.nix
+@@ -67,11 +67,18 @@ in
+     };
+ 
+     theme = {
+-      package = lib.mkPackageOption pkgs "gnome-themes-extra" { } // {
+-        description = ''
+-          The package that provides the theme given in the name option.
+-        '';
+-      };
++      package =
++        lib.mkPackageOption pkgs "GTK theme" {
++          nullable = true;
++          default = null;
++        }
++        // {
++          description = ''
++            The package that provides the theme given in the name option. Not needed
++            for `Adwaita`, `Adwaita-dark`, `HighContrast` and `HighContrastInverse`,
++            which GTK4 provides itself.
++          '';
++        };
+ 
+       name = lib.mkOption {
+         type = lib.types.str;
+@@ -140,8 +147,7 @@ in
    };
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     meson
-     sassc
-@@ -32,10 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     ninja
-     python3
--  ];
--  buildInputs = [
--    gtk3
--    gnome-themes-extra
-+    gtk3 # for gtk-update-icon-cache
-+    hicolor-icon-theme # its setup hook symlinks inherited parent icon themes
-   ];
-   propagatedBuildInputs = [
-     humanity-icon-theme
-@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = "patchShebangs .";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Ubuntu community theme 'yaru' - default Ubuntu theme since 18.10";
-     homepage = "https://github.com/ubuntu/yaru";
-@@ -55,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl21Only
-       lgpl3Only
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [
+-      cfg.theme.package
++    environment.systemPackages = lib.optional (cfg.theme.package != null) cfg.theme.package ++ [
+       cfg.iconTheme.package
+       cfg.cursorTheme.package
      ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [
-       mershl
-       moni
