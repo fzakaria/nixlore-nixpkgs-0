@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.avro: 1.12.1 -> 1.12.2
-Date: Wed, 30 Sep 2026 17:50:42 +0000
-Message-ID: <563057.merged.1790790642@nixpkgs.nixlore.dev>
-In-Reply-To: <563057@nixpkgs.nixlore.dev>
-References: <563057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwl: fix systemd environment imports
+Date: Wed, 30 Sep 2026 22:04:37 +0000
+Message-ID: <563341.merged.1790805877@nixpkgs.nixlore.dev>
+In-Reply-To: <563341@nixpkgs.nixlore.dev>
+References: <563341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563057
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563341
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0462fa161a272df5f8e732cb4a6a7703c468bad4.
+Merged into master as df2eb5d3be61de6b883f7d6c377b859865b8e59d.
