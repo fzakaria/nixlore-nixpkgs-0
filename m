@@ -1,39 +1,58 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qt6Packages.qtforkawesome: 0.3.1 -> 0.3.4
-Date: Wed, 30 Sep 2026 15:20:53 +0000
-Message-ID: <568701.patch.f5d47f2a6cbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] syncthingtray: 2.1.2 -> 2.1.7
+Date: Wed, 30 Sep 2026 15:20:54 +0000
+Message-ID: <568701.patch.3616f3afa3e5@nixpkgs.nixlore.dev>
 In-Reply-To: <568701@nixpkgs.nixlore.dev>
 References: <568701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568701/commits/f5d47f2a6cbcb3ba24ffe82fb8178385549c71cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568701/commits/3616f3afa3e5f0f1c6aad839870d6ea08b57be4d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Martchus/qtforkawesome/compare/v0.3.1...v0.3.4
+Diff: https://github.com/Martchus/syncthingtray/compare/v2.1.2...v2.1.7
 ---
- pkgs/development/libraries/qtforkawesome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sy/syncthingtray/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtforkawesome/default.nix b/pkgs/development/libraries/qtforkawesome/default.nix
-index 7f9b676a40e1..8dfe14ab993d 100644
---- a/pkgs/development/libraries/qtforkawesome/default.nix
-+++ b/pkgs/development/libraries/qtforkawesome/default.nix
-@@ -20,13 +20,13 @@ let
- in
+diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
+index 43b82684ef26..9fe5d0439d1a 100644
+--- a/pkgs/by-name/sy/syncthingtray/package.nix
++++ b/pkgs/by-name/sy/syncthingtray/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   kdePackages,
+   cpp-utilities,
+   boost,
+@@ -27,16 +28,24 @@
+ }:
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "qtforkawesome";
--  version = "0.3.1";
-+  version = "0.3.4";
+-  version = "2.1.2";
++  version = "2.1.7";
+   pname = "syncthingtray";
  
    src = fetchFromGitHub {
      owner = "Martchus";
-     repo = "qtforkawesome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-djYgZt1mNmV5yLfQH/DPikfOPqtF11XZCTOfNXHur28=";
-+    hash = "sha256-184s1BIGFO29uBDkAuSdekJctz4dbz2O5BQZGMW206Q=";
+     repo = "syncthingtray";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-VU47ncrgY00LJTrM4GKMDbhtFtBrcTwakhNCbcucoFo=";
++    hash = "sha256-7yKK27EIzCwuKMPUmv9ekVSrexvKgFQOA3LlrP/9+w4=";
    };
  
-   nativeBuildInputs = [
++  patches = [
++    # https://github.com/Martchus/syncthingtray/issues/463
++    (fetchpatch {
++      url = "https://github.com/Martchus/syncthingtray/commit/cf2aa323f935041a55a8852a19a63968c832f517.patch";
++      hash = "sha256-nE7+RB0Wk6NirljqaCSNPXBxmAvPLMBOzyT+Rl7OkBw=";
++    })
++  ];
++
+   buildInputs = [
+     kdePackages.qtbase
+     kdePackages.qtsvg
