@@ -1,65 +1,50 @@
-From: "kilianar" <mail@kilianar.de>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eduvpn-client: 4.6.0 -> 4.7.2
-Date: Wed, 30 Sep 2026 10:27:38 +0000
-Message-ID: <568572.patch.9f91ae17eebc@nixpkgs.nixlore.dev>
-In-Reply-To: <568572@nixpkgs.nixlore.dev>
-References: <568572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-bin: 26.05 -> 26.09.3
+Date: Wed, 30 Sep 2026 10:36:08 +0000
+Message-ID: <568573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568572/commits/9f91ae17eebcf1a141544e22022decb0c5dc4146
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568573
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/eduVPN/linux-app/releases/tag/4.7.2
----
- pkgs/by-name/ed/eduvpn-client/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+https://github.com/ankitects/anki/releases/tag/26.09.3.
+26.09+ contains security fixes.
 
-diff --git a/pkgs/by-name/ed/eduvpn-client/package.nix b/pkgs/by-name/ed/eduvpn-client/package.nix
-index 9b88183a60b4..e3cd672383fe 100644
---- a/pkgs/by-name/ed/eduvpn-client/package.nix
-+++ b/pkgs/by-name/ed/eduvpn-client/package.nix
-@@ -13,14 +13,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "eduvpn-client";
--  version = "4.6.0";
-+  version = "4.7.2";
-   pyproject = true;
- 
-   src = fetchFromCodeberg {
-     owner = "eduVPN";
-     repo = "linux-app";
--    rev = finalAttrs.version;
--    hash = "sha256-oI/hc1XAddXGtwaLY6+zFoshs82lDTRESF4+xUmi+jc=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-vJZ2C4z5qB5wWwl9LPyaDj60Lne1jcbLml/4Q5tTC/o=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,19 +36,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     networkmanager
-   ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-     eduvpn-common
-     pygobject3
--    setuptools
-   ];
- 
-   postInstall = ''
-     ln -s $out/${python3Packages.python.sitePackages}/eduvpn/data/share/ $out/share
-   '';
- 
--  checkInputs = with python3Packages; [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
- 
-   meta = {
-     changelog = "https://codeberg.org/eduVPN/linux-app/raw/tag/${finalAttrs.version}/CHANGES.md";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568573
+base-commit: 94adaf8e583698572ea2ece3ddbe10589cfaefa2
