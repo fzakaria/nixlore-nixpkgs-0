@@ -1,49 +1,36 @@
-From: "mortebrume" <mortebrume@users.noreply.github.com>
+From: "mortebrume" <me@mortebrume.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yayamlls: init at 0.3.2
-Date: Wed, 30 Sep 2026 14:18:31 +0000
-Message-ID: <568674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mortebrume
+Date: Wed, 30 Sep 2026 14:18:32 +0000
+Message-ID: <568674.patch.b4f2605415ce@nixpkgs.nixlore.dev>
+In-Reply-To: <568674@nixpkgs.nixlore.dev>
+References: <568674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568674/commits/b4f2605415cee97e49464d4ecba5f4895853df7f
 X-GitHub-Login: mortebrume
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [`yayamlls`](https://github.com/home-operations/yayamlls), a YAML LSP server with Kubernetes validation using [`flate`](https://github.com/home-operations/flate) and schema-driven diagnosis.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568674
-base-commit: e2c3933cbd57a7bb2e5cad8312090ae99200d928
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3602e064f4b3..094eb1219eec 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19657,6 +19657,13 @@
+     githubId = 42215704;
+     name = "Moritz Böhme";
+   };
++  mortebrume = {
++    email = "me@mortebrume.eu";
++    github = "mortebrume";
++    githubId = 32543196;
++    matrix = "@brume:mortebrume.eu";
++    name = "Andrea Attali";
++  };
+   mortenmunk = {
+     email = "mortenmunk97@gmail.com";
+     github = "MortenMunk";
