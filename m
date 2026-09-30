@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-desktop: 0.105.0 -> 0.106.0
-Date: Wed, 30 Sep 2026 14:46:10 +0000
-Message-ID: <568646.merged.1790779570@nixpkgs.nixlore.dev>
-In-Reply-To: <568646@nixpkgs.nixlore.dev>
-References: <568646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-actions-lock: init at 0.2.0
+Date: Wed, 30 Sep 2026 14:46:45 +0000
+Message-ID: <568617.rc4145922640@nixpkgs.nixlore.dev>
+In-Reply-To: <568617.rc4145617992@nixpkgs.nixlore.dev>
+References: <568617@nixpkgs.nixlore.dev> <568617.rc4145617992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568646
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568617#discussion_r4145922640
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110f120ea5ad63d7b71ad3c56b2283efa1c4d010.
+> diff --git a/pkgs/by-name/gh/gh-actions-lock/package.nix b/pkgs/by-name/gh/gh-actions-lock/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--use-github-releases"
+> +        "--version-regex=^v([0-9.]+)$"
+> +      ];
+> +    };
+> +  };
+
+ah right sorry the rc.... my apologies for the noise
