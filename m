@@ -1,49 +1,49 @@
-From: "offsetcyan" <offsetcyan@users.noreply.github.com>
+From: "offset---cyan" <offsetcyan@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang-language-platform: fix update script
-Date: Wed, 30 Sep 2026 20:56:10 +0000
-Message-ID: <568779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang-language-platform: fix update script
+Date: Wed, 30 Sep 2026 20:56:11 +0000
+Message-ID: <568779.patch.07a13ab78ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <568779@nixpkgs.nixlore.dev>
+References: <568779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568779/commits/07a13ab78ec19629407330657b4bf14e28161472
 X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces the not-working `update-source-version` with `sed` to update the version in `package.nix`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568779
-base-commit: c7af65c89771a828f8eff3fa5b24df454c1c9d82
+ pkgs/by-name/er/erlang-language-platform/update.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/er/erlang-language-platform/update.sh b/pkgs/by-name/er/erlang-language-platform/update.sh
+index a7fbc9cb7a1d..15176933476e 100755
+--- a/pkgs/by-name/er/erlang-language-platform/update.sh
++++ b/pkgs/by-name/er/erlang-language-platform/update.sh
+@@ -4,6 +4,10 @@
+ 
+ set -euo pipefail
+ 
++SCRIPT_DIR="$(readlink -f "$(dirname "$0")")"
++PACKAGE_FILE="$SCRIPT_DIR/package.nix"
++HASHES_FILE="$SCRIPT_DIR/hashes.json"
++
+ curl_github() {
+     curl -L ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
+ }
+@@ -12,7 +16,8 @@ release_json=$(curl_github https://api.github.com/repos/WhatsApp/erlang-language
+ version=$(echo "$release_json" | jq -r '.tag_name')
+ releases=$(echo "$release_json" | jq -r '.assets[] | select(.browser_download_url | test(".tar.gz$")) | .name + ":" + .browser_download_url')
+ 
+-update-source-version erlang-language-platform "$version" --file=./pkgs/by-name/er/erlang-language-platform/package.nix
++# update version to latest
++sed -i -E "s/^(.*)\bversion = \".*\"/\1version = \"$version\"/" "$PACKAGE_FILE"
+ 
+ for release in $releases; do
+   IFS=: read -r name url <<< "$release"
+@@ -21,4 +26,4 @@ for release in $releases; do
+   hash_sri=$(nix hash to-sri --type sha256 "$hash_prefetched")
+   echo "$hash_name" "$hash_sri"
+ done |
+-  jq -sR 'rtrimstr("\n") | split("\n") | map(split(" ") | {(.[0]): .[1]}) | add' > hashes.json
++  jq -sR 'rtrimstr("\n") | split("\n") | map(split(" ") | {(.[0]): .[1]}) | add' > "$HASHES_FILE"
