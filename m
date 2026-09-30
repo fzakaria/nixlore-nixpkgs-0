@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lavanda-gtk-theme: reinit at 2024-04-28
-Date: Wed, 30 Sep 2026 12:15:11 +0000
-Message-ID: <568461.rc4144446701@nixpkgs.nixlore.dev>
+Date: Wed, 30 Sep 2026 12:15:41 +0000
+Message-ID: <568461.rc4144450932@nixpkgs.nixlore.dev>
 In-Reply-To: <568461.patch.c0a05e44b3ad@nixpkgs.nixlore.dev>
 References: <568461@nixpkgs.nixlore.dev> <568461.patch.c0a05e44b3ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568461#discussion_r4144446701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568461#discussion_r4144450932
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/la/lavanda-gtk-theme/package.nix b/pkgs/by-name/la/lavanda-gtk-theme/package.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +  sassc,
-> +  stdenvNoCC,
-> +}:
+> +  nativeBuildInputs = [
+> +    jdupes
+> +    sassc
+> +  ];
 > +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "lavanda-gtk-theme";
-> +  version = "2024-04-28";
-> +
+> +  preInstall = ''
+> +    mkdir -p $out/share/themes
+> +  '';
 
-```suggestion
-
-  __structuredAttrs = true;
-  strictDeps = true;
-
-```
+This feels weird being a `preInstall`
