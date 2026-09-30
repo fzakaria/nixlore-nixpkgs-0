@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: 1.14.0 -> 1.15.0
-Date: Wed, 30 Sep 2026 16:35:06 +0000
-Message-ID: <568499.c5915502717@nixpkgs.nixlore.dev>
-In-Reply-To: <568499@nixpkgs.nixlore.dev>
-References: <568499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: fix build with C++20
+Date: Wed, 30 Sep 2026 16:52:16 +0000
+Message-ID: <568501.merged.1790787136@nixpkgs.nixlore.dev>
+In-Reply-To: <568501@nixpkgs.nixlore.dev>
+References: <568501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568499#issuecomment-5915502717
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568501
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #568725
+Merged into master as b1d6406f4f13b391ff2837f2cb83ceb56f69aa57.
