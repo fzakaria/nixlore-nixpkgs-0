@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mcp: 1.29.0 -> 2.1.1
-Date: Wed, 30 Sep 2026 12:19:13 +0000
-Message-ID: <556839.closed.1790770753@nixpkgs.nixlore.dev>
-In-Reply-To: <556839@nixpkgs.nixlore.dev>
-References: <556839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Wed, 30 Sep 2026 15:04:30 +0000
+Message-ID: <556957.c5913973795@nixpkgs.nixlore.dev>
+In-Reply-To: <556957@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#issuecomment-5913973795
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> 😭 @Pandapip1 told me I need to squash...
+
+You can reset to the state before the squash with `git reset --hard f48ff93`. See https://github.com/NixOS/nixpkgs/pull/556957#event-31586591770.
