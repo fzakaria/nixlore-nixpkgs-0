@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttchat: 0.1.10 -> 0.1.11
-Date: Wed, 30 Sep 2026 21:34:08 +0000
-Message-ID: <568647.merged.1790804048@nixpkgs.nixlore.dev>
-In-Reply-To: <568647@nixpkgs.nixlore.dev>
-References: <568647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: 3.10.4 -> 3.11.0
+Date: Wed, 30 Sep 2026 21:34:29 +0000
+Message-ID: <568649.merged.1790804069@nixpkgs.nixlore.dev>
+In-Reply-To: <568649@nixpkgs.nixlore.dev>
+References: <568649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568649
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38fbe123b14fbe2d70fcb7f28ba5b9c40b9f991a.
+Merged into master as cfea30e4a43cfff3763951f916edb3eb25c16087.
