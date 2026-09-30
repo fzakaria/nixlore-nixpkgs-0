@@ -1,15 +1,22 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homepage-dashboard: 2.3.0 -> 2.4.0, add yvnth to maintainers
-Date: Wed, 30 Sep 2026 06:09:29 +0000
-Message-ID: <566149.c5905229135@nixpkgs.nixlore.dev>
-In-Reply-To: <566149@nixpkgs.nixlore.dev>
-References: <566149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neo4j: bump to java 25 & add update script
+Date: Wed, 30 Sep 2026 06:27:36 +0000
+Message-ID: <566103.rc4141442552@nixpkgs.nixlore.dev>
+In-Reply-To: <566103.patch.cf164e2b68ed@nixpkgs.nixlore.dev>
+References: <566103@nixpkgs.nixlore.dev> <566103.patch.cf164e2b68ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566149#issuecomment-5905229135
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566103#discussion_r4141442552
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @yvnth thanks for the contribution. I prefer to allow the @r-ryantm bot to automatically update this package so that we can merge without any need for committer approval (which can take several days)
+> diff --git a/pkgs/by-name/ne/neo4j/package.nix b/pkgs/by-name/ne/neo4j/package.nix
+> @@ -4,12 +4,14 @@
+>    fetchurl,
+
+```suggestion
+  fetchurl,
+  gitUpdater
+```
