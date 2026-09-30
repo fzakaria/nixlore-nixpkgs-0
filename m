@@ -1,12 +1,12 @@
 From: "Andrea Ciceri" <andrea@ciceri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/amuled: add amuleapi support, warn about deprecated amuleweb
-Date: Wed, 30 Sep 2026 17:12:29 +0000
-Message-ID: <568736.patch.684c5d29cfb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] amule: backport amuleapi Kad bootstrap byte order fix
+Date: Wed, 30 Sep 2026 17:12:30 +0000
+Message-ID: <568736.patch.f0348ab90c20@nixpkgs.nixlore.dev>
 In-Reply-To: <568736@nixpkgs.nixlore.dev>
 References: <568736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568736/commits/684c5d29cfb5332cbd3c89935c8300ad4887a65c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568736/commits/f0348ab90c20eb258fc2dc54d8c197fcdd5f0fc3
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,185 +14,101 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: omp (claude-opus-5-5)
 ---
- nixos/modules/services/networking/amuled.md  | 17 +++--
- nixos/modules/services/networking/amuled.nix | 72 +++++++++++++++++++-
- 2 files changed, 82 insertions(+), 7 deletions(-)
+ .../amuleapi-kad-bootstrap-byte-order.patch   | 70 +++++++++++++++++++
+ pkgs/by-name/am/amule/package.nix             |  6 ++
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/am/amule/amuleapi-kad-bootstrap-byte-order.patch
 
-diff --git a/nixos/modules/services/networking/amuled.md b/nixos/modules/services/networking/amuled.md
-index 10124ad7bd22..4a50ba58a4a4 100644
---- a/nixos/modules/services/networking/amuled.md
-+++ b/nixos/modules/services/networking/amuled.md
-@@ -5,26 +5,33 @@ It allows users to search for, download, and share files with others on these ne
- The `amuled` daemon is the command-line version of aMule, designed to run as a background service without a graphical user interface, making it suitable for servers or headless systems.
- It handles finding sources, managing download and upload queues, and interacting with the eD2k servers and Kad network.
- 
--Here an example which also enables the web server and sets custom paths for the downloads:
-+Here an example which also enables amuleapi (the REST API and Web UI) and sets custom paths for the downloads:
- 
- ```nix
- {
-   services.amule = {
-     enable = true;
-     openPeerPorts = true;
--    openWebServerPort = true;
-     ExternalConnectPasswordFile = "/run/secrets/amule-password";
--    WebServerPasswordFile = "/run/secrets/amule-web/password";
-+    AmuleApiAdminPasswordFile = "/run/secrets/amule-api-password";
-     settings = {
-       eMule = {
-         IncomingDir = "/mnt/hd/amule";
-         TempDir = "/mnt/hd/amule/Temp";
-       };
--      WebServer.Enabled = 1;
-+      AmuleApi.Enabled = 1;
-     };
+diff --git a/pkgs/by-name/am/amule/amuleapi-kad-bootstrap-byte-order.patch b/pkgs/by-name/am/amule/amuleapi-kad-bootstrap-byte-order.patch
+new file mode 100644
+index 000000000000..f3a5c383b763
+--- /dev/null
++++ b/pkgs/by-name/am/amule/amuleapi-kad-bootstrap-byte-order.patch
+@@ -0,0 +1,70 @@
++--- a/src/webapi/Api.cpp
+++++ b/src/webapi/Api.cpp
++@@ -8604,12 +8604,10 @@
++ 	}
++ 	const auto &obj = root.get<picojson::object>();
++ 
++-	// Body: {"ip": "1.2.3.4", "port": <uint16>}. A dotted quad, and only that. The
++-	// integer form is gone: ParseIpv4Dotted() packs a.b.c.d least-significant byte
++-	// first, while the integer branch took the JSON value verbatim, so 2130706433
++-	// (0x7F000001, the conventional big-endian spelling of 127.0.0.1) bootstrapped
++-	// 1.0.0.127.
++-	std::uint32_t ip_he = 0;
+++	// Body: {"ip": "1.2.3.4", "port": <uint16>}. A dotted quad, and only that.
+++	// ParseIpv4Dotted() packs a.b.c.d least-significant byte first (a | b << 8 |
+++	// c << 16 | d << 24), the order Uint32toStringIP() reads back for the echo below.
+++	std::uint32_t ip = 0;
++ 	{
++ 		const auto it = obj.find("ip");
++ 		if (it == obj.end()) {
++@@ -8621,7 +8619,7 @@
++ 				"`ip` must be a dotted-quad IPv4 address string, e.g. "
++ 				"\"127.0.0.1\"");
++ 		}
++-		if (!ParseIpv4Dotted(it->second.get<std::string>(), ip_he)) {
+++		if (!ParseIpv4Dotted(it->second.get<std::string>(), ip)) {
++ 			return ErrorResponse(400, "bad_request", "`ip` must be a dotted-quad IPv4 address");
++ 		}
++ 	}
++@@ -8640,8 +8638,12 @@
++ 		port = static_cast<std::uint16_t>(v);
++ 	}
++ 
+++	// EC_TAG_BOOTSTRAP_IP is in Kad order, a << 24 | b << 16 | c << 8 | d: amuled hands it
+++	// straight to CKademlia::Bootstrap(), which byte-swaps it for the socket, and it is
+++	// what amulegui (KadDlg) and amuleweb send. Passing the ParseIpv4Dotted() value
+++	// unswapped sent the bootstrap request to d.c.b.a.
++ 	std::unique_ptr<CECPacket> ec_req(new CECPacket(EC_OP_KAD_BOOTSTRAP_FROM_IP));
++-	ec_req->AddTag(CECTag(EC_TAG_BOOTSTRAP_IP, ip_he));
+++	ec_req->AddTag(CECTag(EC_TAG_BOOTSTRAP_IP, wxUINT32_SWAP_ALWAYS(ip)));
++ 	ec_req->AddTag(CECTag(EC_TAG_BOOTSTRAP_PORT, port));
++ 
++ 	const CECPacket *ec_resp = m_app.SendRecvSerialized(ec_req.get());
++@@ -8666,7 +8668,7 @@
++ 	// echo reports which address the daemon actually parsed, which the caller cannot
++ 	// recover anywhere else.
++ 	w.Key("ip");
++-	w.ValueString(Uint32toStringIP(ip_he));
+++	w.ValueString(Uint32toStringIP(ip));
++ 	w.Key("port");
++ 	w.ValueInt(static_cast<int64_t>(port));
++ 	w.EndObject();
++--- a/unittests/curl-tests/amuleapi/16-networks-connect.sh
+++++ b/unittests/curl-tests/amuleapi/16-networks-connect.sh
++@@ -178,12 +178,10 @@
++ _assert_json_eq '. | has("ok")' false 'kad/bootstrap response has no constant ok field'
++ _assert_json_eq '.port' 4672   'kad/bootstrap response echoes port'
++ 
++-# The uint32 form is refused. It was accepted alongside the quad and the two
++-# disagreed about byte order: ParseIpv4Dotted() packs a.b.c.d least-significant
++-# byte first, while the integer was taken verbatim, so 2130706433 (0x7F000001,
++-# what a client computing an IPv4 integer the conventional way writes for
++-# 127.0.0.1) bootstrapped 1.0.0.127. Every IP on this surface is a quad now, in
++-# both directions, so the question does not arise.
+++# The uint32 form is refused: every IP on this surface is a dotted quad, in both
+++# directions, so a client never has to know which byte order EC carries. The
+++# echo above cannot show where the probe went: it is read back with the same
+++# packing the request was parsed with.
++ _curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" \
++ 	-H "Content-Type: application/json" \
++ 	-d '{"ip":2130706433,"port":4672}' \
+diff --git a/pkgs/by-name/am/amule/package.nix b/pkgs/by-name/am/amule/package.nix
+index 8c2be82394fe..d6712730374c 100644
+--- a/pkgs/by-name/am/amule/package.nix
++++ b/pkgs/by-name/am/amule/package.nix
+@@ -66,6 +66,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-IO0sAqCEWNsLtf7jQUHOAbCs50M13KN1vVSO2lBG7d0=";
    };
- }
- ```
  
- You can connect using `amulegui` and choosing the host, port (`4712` by default) and password, the username is always `amule`.
--Otherwise, if you enabled the web server, connect using the browser (port `4711` by default).
-+Otherwise, if you enabled amuleapi, connect using the browser (port `4713` by default) and log in with the admin password.
++  patches = [
++    # https://github.com/amule-org/amule/commit/d7f492d029b4fab1eacddb72278c82b29cf56dcd
++    # Remove once a release includes https://github.com/amule-org/amule/pull/1711.
++    ./amuleapi-kad-bootstrap-byte-order.patch
++  ];
 +
-+Make `AmuleApiAdminPasswordFile` readable by the service user; a missing or unreadable file prevents startup.
-+amuleapi uses the EC port configured in `settings.ExternalConnect.ECPort`.
-+
-+amuleapi listens on `127.0.0.1` by default, the upstream recommendation is to keep it there and put a reverse proxy in front of it.
-+To listen on another address set `settings.AmuleApi.BindAddress`, this requires an admin password, and `openAmuleApiPort` to open the port in the firewall.
-+
-+The legacy web server, `amuleweb`, is deprecated upstream in favour of amuleapi but can still be enabled with `settings.WebServer.Enabled = 1` (port `4711` by default).
-diff --git a/nixos/modules/services/networking/amuled.nix b/nixos/modules/services/networking/amuled.nix
-index 32e7dd7c46b2..36ee8180b418 100644
---- a/nixos/modules/services/networking/amuled.nix
-+++ b/nixos/modules/services/networking/amuled.nix
-@@ -113,9 +113,37 @@ let
-         description = "Web server port";
-       };
-     };
-+    AmuleApi = {
-+      Enabled = mkOption {
-+        type = types.enum [
-+          0
-+          1
-+        ];
-+        default = 0;
-+        description = ''
-+          Set to 1 to let amuled spawn amuleapi, the REST API and Web UI
-+          replacing the deprecated web server.
-+        '';
-+      };
-+      BindAddress = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = ''
-+          Address amuleapi listens on.
-+          amuleapi refuses to bind anything other than `127.0.0.1` unless an admin password is set,
-+          see {option}`services.amule.AmuleApiAdminPasswordFile`.
-+        '';
-+      };
-+      HttpPort = mkOption {
-+        type = types.port;
-+        default = 4713;
-+        description = "amuleapi HTTP port, serving both the REST API and the Web UI";
-+      };
-+    };
-   };
- 
-   webServerEnabled = cfg.settings.WebServer.Enabled == 1;
-+  amuleApiEnabled = cfg.settings.AmuleApi.Enabled == 1;
- in
- {
-   options.services.amule = {
-@@ -125,6 +153,8 @@ in
- 
-     amuleWebPackage = mkPackageOption pkgs "amule-web" { };
- 
-+    amuleApiPackage = mkPackageOption pkgs "amule-api" { };
-+
-     extraArgs = mkOption {
-       type = types.listOf types.str;
-       default = [ ];
-@@ -155,6 +185,8 @@ in
- 
-     openWebServerPort = mkEnableOption "open the web server port";
- 
-+    openAmuleApiPort = mkEnableOption "open the amuleapi (REST API and Web UI) port";
-+
-     ExternalConnectPasswordFile = mkOption {
-       type = types.nullOr types.path;
-       default = null;
-@@ -173,6 +205,16 @@ in
-       '';
-     };
- 
-+    AmuleApiAdminPasswordFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = ''
-+        File containing the admin password for amuleapi (REST API and Web UI).
-+        It is set with `amuleapi --set-admin-pass` before amuled starts,
-+        so it is briefly visible in the process list.
-+      '';
-+    };
-+
-     settings = mkOption {
-       type = types.submodule {
-         freeformType = settingsFormat.type;
-@@ -188,7 +230,7 @@ in
-             IncomingDir = "/mnt/hd/amule/Incoming";
-             TempDir = "/mnt/hd/amule/Temp";
-           };
--          WebServer.Enabled = 1;
-+          AmuleApi.Enabled = 1;
-         }
-       '';
-       default = { };
-@@ -209,6 +251,10 @@ in
-       }
-     ];
- 
-+    warnings = optionals webServerEnabled [
-+      "services.amule: amuleweb (`settings.WebServer.Enabled`) is deprecated upstream, consider switching to amuleapi with `settings.AmuleApi.Enabled = 1`"
-+    ];
-+
-     users.users = optionalAttrs (cfg.user == "amule") {
-       amule = {
-         group = cfg.group;
-@@ -264,7 +310,26 @@ in
-       + optionalString (!isNull cfg.WebServerPasswordFile) ''
-         WEB_PASSWORD=$(cat ${cfg.WebServerPasswordFile} | md5sum | cut -d ' ' -f 1)
-         crudini --inplace --set "$AMULE_CONF" "WebServer" "Password" "$WEB_PASSWORD"
--      '';
-+      ''
-+      + optionalString amuleApiEnabled (
-+        # amuled spawns amuleapi itself, looking it up by this path
-+        ''
-+          crudini --inplace --set "$AMULE_CONF" "AmuleApi" "Path" "${getExe cfg.amuleApiPackage}"
-+
-+          AMULE_API_CONF=${lib.escapeShellArg "${cfg.dataDir}/amuleapi.conf"}
-+          if [ ! -e "$AMULE_API_CONF" ]; then
-+            install -m 600 /dev/null "$AMULE_API_CONF"
-+          fi
-+          crudini --inplace --set "$AMULE_API_CONF" "EC" "Port" \
-+            "${toString cfg.settings.ExternalConnect.ECPort}"
-+        ''
-+        + optionalString (!isNull cfg.AmuleApiAdminPasswordFile) ''
-+          AMULE_API_PASSWORD=$(cat -- ${lib.escapeShellArg cfg.AmuleApiAdminPasswordFile})
-+          ${getExe cfg.amuleApiPackage} \
-+            --config-dir=${lib.escapeShellArg cfg.dataDir} --no-log-file \
-+            --set-admin-pass="$AMULE_API_PASSWORD"
-+        ''
-+      );
- 
-       serviceConfig = {
-         User = cfg.user;
-@@ -313,6 +378,9 @@ in
-       (mkIf cfg.openWebServerPort {
-         allowedTCPPorts = [ cfg.settings.WebServer.Port ];
-       })
-+      (mkIf cfg.openAmuleApiPort {
-+        allowedTCPPorts = [ cfg.settings.AmuleApi.HttpPort ];
-+      })
-     ];
-   };
+   __structuredAttrs = true;
+   strictDeps = true;
  
