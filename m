@@ -1,51 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.swift-collections: add rpaths to support backdeployment
-Date: Wed, 30 Sep 2026 20:14:45 +0000
-Message-ID: <568774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.swift-collections: add rpaths to support backdeployment
+Date: Wed, 30 Sep 2026 20:14:46 +0000
+Message-ID: <568774.patch.a6e9ce3304fd@nixpkgs.nixlore.dev>
+In-Reply-To: <568774@nixpkgs.nixlore.dev>
+References: <568774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568774/commits/a6e9ce3304fd708c7021d8a9b677e1ed784e0fe1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the CMake build does not add the rpaths for back deployment. This should fix `Library not loaded: @rpath/libswiftCompatibilitySpan.dylib` errors for users on macOS 14 or macOS 15.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/568710.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568774
-base-commit: 66afb1e1aa3db13de06cf547614a5519dbd3f154
+ .../swift/by-name/sw/swift-collections/package.nix    | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
+index b9ba08469736..2457bd35eb4b 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-collections/package.nix
+@@ -5,6 +5,7 @@
+   gitUpdater,
+   ninja,
+   stdenv,
++  stdlib,
+   swift-minimal,
+ }:
+ 
+@@ -59,6 +60,16 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '@include@' "''${!outputDev}" \
+       --replace-fail '@lib@' "''${!outputLib}" \
+       --replace-fail '@swiftPlatform@' ${stdenv.hostPlatform.swift.platform}
++  ''
++  # The CMake build doesn’t include the Span backdeploy, but we need it to support all supported deployment targets.
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    for dylib in "''${!outputLib}/lib"/*.dylib; do
++      if otool -L "$dylib" | grep -q "libswiftCompatibilitySpan.dylib"; then
++        install_name_tool "$dylib" \
++          -add_rpath /usr/lib/swift \
++          -add_rpath ${lib.escapeShellArg (lib.getLib stdlib)}/lib/swift-6.2/macosx
++      fi
++    done
+   '';
+ 
+   __structuredAttrs = true;
