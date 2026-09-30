@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecrawl-cli: 1.23.3 -> 1.24.6
-Date: Wed, 30 Sep 2026 11:14:01 +0000
-Message-ID: <568534.merged.1790766841@nixpkgs.nixlore.dev>
-In-Reply-To: <568534@nixpkgs.nixlore.dev>
-References: <568534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.16.0 -> 0.18.0
+Date: Wed, 30 Sep 2026 11:15:26 +0000
+Message-ID: <568512.rc4143943926@nixpkgs.nixlore.dev>
+In-Reply-To: <568512.rc4143257413@nixpkgs.nixlore.dev>
+References: <568512@nixpkgs.nixlore.dev> <568512.rc4143257413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568534
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568512#discussion_r4143943926
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99556298213fd909b1a571a9dbe3ed56954b8839.
+> diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
+> @@ -10,20 +10,30 @@
+> [...]
+> +    NEWT_VERSION=$(go list -m -f '{{.Version}}' github.com/fosrl/newt | sed 's/^v//')
+> +    if [ -z "$NEWT_VERSION" ]; then
+> +      echo "Failed to extract github.com/fosrl/newt version via go list" >&2
+> +      exit 1
+> +    fi
+> +    ldflags+=" -X github.com/fosrl/cli/internal/version.NewtVersionOverride=$NEWT_VERSION"
+> +  '';
+> +
+
+ugh, why does it depend on newt and olm now :(.
