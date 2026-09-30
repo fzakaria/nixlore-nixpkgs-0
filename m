@@ -1,30 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depot-cli: 2.102.9 -> 2.102.14
-Date: Wed, 30 Sep 2026 12:00:01 +0000
-Message-ID: <568549.c5910822778@nixpkgs.nixlore.dev>
-In-Reply-To: <568549@nixpkgs.nixlore.dev>
-References: <568549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rose-pine-gtk-theme: reinit at 2.2.0
+Date: Wed, 30 Sep 2026 12:00:49 +0000
+Message-ID: <568466.rc4144332247@nixpkgs.nixlore.dev>
+In-Reply-To: <568466.patch.3af5dc50d4fb@nixpkgs.nixlore.dev>
+References: <568466@nixpkgs.nixlore.dev> <568466.patch.3af5dc50d4fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568549#issuecomment-5910822778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568466#discussion_r4144332247
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+> diff --git a/pkgs/by-name/ro/rose-pine-gtk-theme/package.nix b/pkgs/by-name/ro/rose-pine-gtk-theme/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "rose-pine-gtk-theme";
+> +  version = "2.2.0";
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+```suggestion
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+  strictDeps = true;
+  __structuredAttrs = true;
+
+```
+
+Hold on I forgot these were also required now
