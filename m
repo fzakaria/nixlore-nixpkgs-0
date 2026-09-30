@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.adafruit-pureio: 1.1.11 -> 1.1.12
-Date: Wed, 30 Sep 2026 19:55:07 +0000
-Message-ID: <568770.c5918588129@nixpkgs.nixlore.dev>
-In-Reply-To: <568770@nixpkgs.nixlore.dev>
-References: <568770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openrgb-python: 0.3.6 -> 0.3.7
+Date: Wed, 30 Sep 2026 19:55:27 +0000
+Message-ID: <568762.c5918593197@nixpkgs.nixlore.dev>
+In-Reply-To: <568762@nixpkgs.nixlore.dev>
+References: <568762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568770#issuecomment-5918588129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568762#issuecomment-5918593197
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 568770`
-Commit: `16be726cf1b8ed29d19282178599ce8919bbb510`
+Command: `nixpkgs-review pr 568762`
+Commit: `044fc31468d10f353b5e4cbe98e77ed15adf4afe`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 4 packages built:
 
-- python313Packages.adafruit-pureio
-- python314Packages.adafruit-pureio
+- python313Packages.openrgb-python
+- python314Packages.openrgb-python
+- ledfx
+- tests.home-assistant-components.openrgb
