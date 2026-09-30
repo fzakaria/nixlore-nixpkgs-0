@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plano-theme: reinit at 4.0
-Date: Wed, 30 Sep 2026 22:59:42 +0000
-Message-ID: <568465.r5372899859@nixpkgs.nixlore.dev>
-In-Reply-To: <568465@nixpkgs.nixlore.dev>
-References: <568465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber-theme: reinit at 3.38-1-unstable-2026-10-01
+Date: Wed, 30 Sep 2026 23:00:24 +0000
+Message-ID: <568464.r5372904704@nixpkgs.nixlore.dev>
+In-Reply-To: <568464@nixpkgs.nixlore.dev>
+References: <568464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568465#pullrequestreview-5372899859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568464#pullrequestreview-5372904704
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
