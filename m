@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: joplin-desktop
-Date: Wed, 30 Sep 2026 15:18:51 +0000
-Message-ID: <568397.closed.1790781531@nixpkgs.nixlore.dev>
-In-Reply-To: <568397@nixpkgs.nixlore.dev>
-References: <568397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-gtk-theme: reinit at unstable-2021-06-08
+Date: Wed, 30 Sep 2026 15:19:43 +0000
+Message-ID: <568424.r5368312768@nixpkgs.nixlore.dev>
+In-Reply-To: <568424@nixpkgs.nixlore.dev>
+References: <568424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568397
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568424#pullrequestreview-5368312768
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
