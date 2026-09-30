@@ -1,58 +1,53 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] syncthingtray: 2.1.2 -> 2.1.7
-Date: Wed, 30 Sep 2026 15:20:54 +0000
-Message-ID: <568701.patch.3616f3afa3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <568701@nixpkgs.nixlore.dev>
-References: <568701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.av: 17.0.1 -> 18.1.0
+Date: Wed, 30 Sep 2026 15:22:29 +0000
+Message-ID: <568702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568701/commits/3616f3afa3e5f0f1c6aad839870d6ea08b57be4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Martchus/syncthingtray/compare/v2.1.2...v2.1.7
----
- pkgs/by-name/sy/syncthingtray/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Diff: https://github.com/PyAV-Org/PyAV/compare/v17.0.1...v18.1.0
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index 43b82684ef26..9fe5d0439d1a 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   kdePackages,
-   cpp-utilities,
-   boost,
-@@ -27,16 +28,24 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "2.1.2";
-+  version = "2.1.7";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VU47ncrgY00LJTrM4GKMDbhtFtBrcTwakhNCbcucoFo=";
-+    hash = "sha256-7yKK27EIzCwuKMPUmv9ekVSrexvKgFQOA3LlrP/9+w4=";
-   };
- 
-+  patches = [
-+    # https://github.com/Martchus/syncthingtray/issues/463
-+    (fetchpatch {
-+      url = "https://github.com/Martchus/syncthingtray/commit/cf2aa323f935041a55a8852a19a63968c832f517.patch";
-+      hash = "sha256-nE7+RB0Wk6NirljqaCSNPXBxmAvPLMBOzyT+Rl7OkBw=";
-+    })
-+  ];
-+
-   buildInputs = [
-     kdePackages.qtbase
-     kdePackages.qtsvg
+Changelog: https://github.com/PyAV-Org/PyAV/blob/v18.1.0/CHANGELOG.rst
+
+Tested by building music-assistant
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568702
+base-commit: 668d046b7eef0043714bdca97c987a508cd3c941
