@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ustreamer: 6.56 -> 6.67
-Date: Wed, 30 Sep 2026 07:54:50 +0000
-Message-ID: <565322.merged.1790754890@nixpkgs.nixlore.dev>
-In-Reply-To: <565322@nixpkgs.nixlore.dev>
-References: <565322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.islpy: 2026.1 -> 2026.2.2
+Date: Wed, 30 Sep 2026 12:09:20 +0000
+Message-ID: <565275.c5911011978@nixpkgs.nixlore.dev>
+In-Reply-To: <565275@nixpkgs.nixlore.dev>
+References: <565275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565322
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#issuecomment-5911011978
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e764ae85c9432109fd4f0a94a58b2b60fa03a179.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tweag-nix-dev-update-59/80362/1
