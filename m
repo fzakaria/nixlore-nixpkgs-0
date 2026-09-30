@@ -1,36 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 11.1.1 -> 11.1.2
-Date: Wed, 30 Sep 2026 20:45:01 +0000
-Message-ID: <568777.patch.fa4104a581d2@nixpkgs.nixlore.dev>
-In-Reply-To: <568777@nixpkgs.nixlore.dev>
-References: <568777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.75.1 -> 4.76.0
+Date: Wed, 30 Sep 2026 20:45:11 +0000
+Message-ID: <568708.merged.1790801111@nixpkgs.nixlore.dev>
+In-Reply-To: <568708@nixpkgs.nixlore.dev>
+References: <568708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568777/commits/fa4104a581d270ad5a0095b5d6454c9fe1243de8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568708
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qe/qemu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 7089a36f3e5f..be5822e4ef36 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -140,11 +140,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString nixosTestRunner "-for-vm-tests"
-     + lib.optionalString toolsOnly "-utils"
-     + lib.optionalString userOnly "-user";
--  version = "11.1.1";
-+  version = "11.1.2";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-B5/7/4pxEbvIkCIQfLq/O7/WFNX8nXzGdZkRlqyhJII=";
-+    hash = "sha256-cxtWgeS7GL4xMjFXm479ApbFsBX6NtxTOHS2ObqDgBY=";
-   };
- 
-   depsBuildBuild = [
+Merged into master as 6adc84c09386a7f9833018f930f4d968822f6bd5.
