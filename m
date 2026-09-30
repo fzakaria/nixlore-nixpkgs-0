@@ -1,48 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vijaykumarsvami" <vijaykumarsvami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zerobyte: 0.42.0 -> 0.43.1
-Date: Wed, 30 Sep 2026 09:39:30 +0000
-Message-ID: <568550.patch.2ad54d0d3563@nixpkgs.nixlore.dev>
-In-Reply-To: <568550@nixpkgs.nixlore.dev>
-References: <568550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.amazonka-dynamodb: unbreak by packaging amazonka-dynamodb-attributevalue
+Date: Wed, 30 Sep 2026 09:41:18 +0000
+Message-ID: <568551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568550/commits/2ad54d0d3563563e3dbc3cd4fdba2bb5bc7d27b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568551
+X-GitHub-Login: vijaykumarsvami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zerobyte/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/ze/zerobyte/package.nix b/pkgs/by-name/ze/zerobyte/package.nix
-index 7594f25f6957..89f8b90efc3e 100644
---- a/pkgs/by-name/ze/zerobyte/package.nix
-+++ b/pkgs/by-name/ze/zerobyte/package.nix
-@@ -68,14 +68,14 @@ let
-       # Required, otherwise the fixed-output derivation references store paths.
-       dontFixup = true;
- 
--      outputHash = "sha256-GHLJ04D+f7uzWhFDxWVP++XGF2tPziMcfYrgaz2oQL8=";
-+      outputHash = "sha256-dW1OJ2AE4HaaJQAHPuyLu5vyv7It3r6OeXlAzEc4OlI=";
-       outputHashAlgo = "sha256";
-       outputHashMode = "recursive";
-     };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zerobyte";
--  version = "0.42.0";
-+  version = "0.43.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "nicotsx";
-     repo = "zerobyte";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gueZUwoEetsEuAG5QXvLgUUrib79sk2azcmD0XZMhQo=";
-+    hash = "sha256-iZmXWxPnp7vYt3joPbluYQ3GXKGoN9qcrUfkWTO3Y7c=";
-   };
- 
-   nativeBuildInputs = [
+`amazonka-dynamodb-attributevalue` is the DynamoDB `AttributeValue` type,
+split out of the `amazonka` git tree into its own package. It's sourced
+from the same commit nixpkgs already pins for the rest of the `amazonka`
+family (see the "2025-01-24" comment in `configuration-common.nix`), but
+was never published to Hackage — so nixpkgs has no way to satisfy
+`amazonka-dynamodb`'s dependency on it, which is why `amazonka-dynamodb`
+is currently marked broken.
+
+This packages it from the `amazonkaSrc` already fetched for the rest of
+the family, and adds it as a build dependency of `amazonka-dynamodb`.
+
+Related upstream context: [amazonka#1045](https://github.com/brendanhay/amazonka/issues/1045)
+confirms this git ref already carries the GHC ≥9.8 compatibility fixes —
+the CI matrix comment ("ghc96 # Latest mainline GHC") is just stale, not
+evidence of a real ceiling.
+
+## Verification
+
+Tested with `nix-build` against a fresh checkout of this branch:
+- `haskellPackages.amazonka-dynamodb.meta.broken` → `false`
+- `haskellPackages.amazonka-dynamodb-attributevalue` builds, 100% haddock coverage
+- `haskellPackages.amazonka-dynamodb` itself builds successfully
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568551
+base-commit: ee089c8b59ed7d12b48988fbe68f35cd6ba8e02f
