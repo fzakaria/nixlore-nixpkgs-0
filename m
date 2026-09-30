@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.mypy-boto3-mediatailor: 1.43.91 -> 1.43.105
-Date: Wed, 30 Sep 2026 06:48:24 +0000
-Message-ID: <568510.patch.3fce9d5193a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.mypy-boto3-opensearch: 1.43.82 -> 1.43.105
+Date: Wed, 30 Sep 2026 06:48:25 +0000
+Message-ID: <568510.patch.141f97d33ae4@nixpkgs.nixlore.dev>
 In-Reply-To: <568510@nixpkgs.nixlore.dev>
 References: <568510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568510/commits/3fce9d5193a233302dd4ef947a99c54a75e60881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568510/commits/141f97d33ae40f25ef5cff067219ee867ad0da1d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index eb71f0d151c9..e155e21be244 100644
+index e155e21be244..0f7ebecba5d0 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -886,8 +886,8 @@ in
-       "sha256-8K0Xm6PMo+daS6xt4kBqaVvO2/LruFV7PVvugI7sNDU=";
+@@ -966,8 +966,8 @@ in
+       "sha256-+gOTCID2Ls2G3YIcw7Us8n3yieOaUDJ2U7W/fzKSDic=";
  
-   mypy-boto3-mediatailor =
--    buildMypyBoto3Package "mediatailor" "1.43.91"
--      "sha256-qF1kQg21OoQo5jP1D0+TODszZA6fS8bY6brXZ69/skI=";
-+    buildMypyBoto3Package "mediatailor" "1.43.105"
-+      "sha256-VVLBa6S6sDnw+DkI+xrE8rVwx17REjZd8hGKkwA5ux0=";
+   mypy-boto3-opensearch =
+-    buildMypyBoto3Package "opensearch" "1.43.82"
+-      "sha256-Bg8eOFGWb2ruPwhQjTHoBzCnj8/ST+sSjW8RrzpRtc0=";
++    buildMypyBoto3Package "opensearch" "1.43.105"
++      "sha256-ShV+UGwrnWTYe8FclbqD61GKBn+d/VxqNrRq2ip7OcQ=";
  
-   mypy-boto3-medical-imaging =
-     buildMypyBoto3Package "medical-imaging" "1.43.4"
+   mypy-boto3-opensearchserverless =
+     buildMypyBoto3Package "opensearchserverless" "1.43.17"
