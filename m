@@ -1,19 +1,31 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-agent-acp: 0.81.2 -> 0.84.0, populate `meta.changelog`
-Date: Wed, 30 Sep 2026 12:23:55 +0000
-Message-ID: <568364.r5366103897@nixpkgs.nixlore.dev>
-In-Reply-To: <568364@nixpkgs.nixlore.dev>
-References: <568364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojave-gtk-theme: reinit at 2024-11-15
+Date: Wed, 30 Sep 2026 12:24:37 +0000
+Message-ID: <568456.rc4144515896@nixpkgs.nixlore.dev>
+In-Reply-To: <568456.patch.3729990b4b3b@nixpkgs.nixlore.dev>
+References: <568456@nixpkgs.nixlore.dev> <568456.patch.3729990b4b3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568364#pullrequestreview-5366103897
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568456#discussion_r4144515896
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/mojave-gtk-theme/package.nix b/pkgs/by-name/mo/mojave-gtk-theme/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +
+> +    passthru.updateScript = gitUpdater { };
+> +
+> +    meta = {
+> +      description = "Mac OSX Mojave like theme for GTK based desktop environments";
+> +      homepage = "https://github.com/vinceliuice/Mojave-gtk-theme";
+> +      license = lib.licenses.gpl3Only;
+> +      platforms = lib.platforms.unix;
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Suggestion for follow-up
 
-Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
+```suggestion
+    platforms = lib.platforms.all;
+```
