@@ -1,74 +1,60 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fider before 0.38.0 SSRF via DNS rebinding in webhook validation
-Date: Wed, 30 Sep 2026 12:23:31 +0000
-Message-ID: <568630@nixpkgs.nixlore.dev>
+Subject: JupyterLab: Cross-site scripting (XSS) in JupyterLab via crafted language package (jupyterlab.json)
+Date: Wed, 30 Sep 2026 12:23:37 +0000
+Message-ID: <568631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568631
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2839)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2840)
 
-## [CVE-2026-102877](https://tracker.security.nixos.org/suggestions/by-id/46169) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102877))
+## [CVE-2026-102830](https://tracker.security.nixos.org/suggestions/by-id/46196) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102830))
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
-- CVSS version (CVSS): 4.0
+**6.8 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**Fider before 0.38.0 SSRF via DNS rebinding in webhook validation**
-Fider before 0.38.0 contains a server-side request forgery vulnerability due to a time-of-check time-of-use gap in URL validation for webhooks and custom OAuth provider endpoints. Administrators controlling DNS can perform DNS rebinding attacks to make the Fider server send requests to internal services or cloud metadata endpoints.
+**JupyterLab: Cross-site scripting (XSS) in JupyterLab via crafted language package (jupyterlab.json)**
+JupyterLab is an extensible environment for interactive and reproducible computing, based on the Jupyter Notebook Architecture. From JupyterLab 3.0.0 until 4.5.11 and 4.6.4, and in JupyterLite Core 0.8.3 and earlier, the Plural-Forms header in a selected third-party language pack can append JavaScript after a valid plural rule because prefix-only regular-expression validation accepts a matching prefix without requiring the entire header to match. JupyterLab passes the accepted expression to new Function, so loading the catalogue and translating a plural string executes the appended code in the authenticated JupyterLab origin. Where Jupyter Server kernels, terminals, and APIs are exposed, the code can use authenticated server APIs to read or modify files and run code. Impact is much more limited in JupyterLite because it typically lacks most exposed Jupyter Server surfaces. The default English locale is unaffected because it does not load a translation catalogue. This issue is fixed in JupyterLab 4.5.11 and 4.6.4 and JupyterLite Core 0.8.4.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-whx4-hxwq-qgjh)](https://github.com/getfider/fider/security/advisories/GHSA-whx4-hxwq-qgjh) (`vendor-advisory`)
-- https://github.com/getfider/fider/commit/45f5627b9fd15b912fb9092635c863fb4c91dd69 (`patch`)
-- https://github.com/getfider/fider/blob/v0.37.0/app/pkg/validate/general.go (`technical-description`)
-- https://github.com/getfider/fider/blob/v0.37.0/app/services/httpclient/httpclient.go (`technical-description`)
-- [fider v0.38.0 Release Notes](https://github.com/getfider/fider/releases/tag/v0.38.0) (`release-notes`)
-- https://github.com/getfider/fider (`product`)
-- [VulnCheck Advisory: Fider before 0.38.0 SSRF via DNS rebinding in webhook validation](https://www.vulncheck.com/advisories/fider-before-0.38.0-ssrf-via-dns-rebinding-in-webhook-validation) (`third-party-advisory`)
+- [https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-3jqq-pw4j-pqcj](https://github.com/jupyterlab/jupyterlab/security/advisories/GHSA-3jqq-pw4j-pqcj) (`x_refsource_CONFIRM`)
+- [https://github.com/jupyterlab/jupyterlab/commit/985a3223cd77fd4f991cd90066342a90711d70f6](https://github.com/jupyterlab/jupyterlab/commit/985a3223cd77fd4f991cd90066342a90711d70f6) (`x_refsource_MISC`)
+- [https://github.com/jupyterlab/jupyterlab/commit/de324ae91346c713c4f5e5485f97b6e914e0f774](https://github.com/jupyterlab/jupyterlab/commit/de324ae91346c713c4f5e5485f97b6e914e0f774) (`x_refsource_MISC`)
+- [https://github.com/jupyterlab/jupyterlab/commit/f9de43dc565a1118120d466117f877a189a4ce90](https://github.com/jupyterlab/jupyterlab/commit/f9de43dc565a1118120d466117f877a189a4ce90) (`x_refsource_MISC`)
+- [https://github.com/jupyterlab/jupyterlab/releases/tag/v4.5.11](https://github.com/jupyterlab/jupyterlab/releases/tag/v4.5.11) (`x_refsource_MISC`)
+- [https://github.com/jupyterlab/jupyterlab/releases/tag/v4.6.4](https://github.com/jupyterlab/jupyterlab/releases/tag/v4.6.4) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `fider` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fider+in%3Atitle+-%3E+in%3Atitle))
+- `python313Packages.jupyterlab` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.jupyterlab+in%3Atitle+-%3E+in%3Atitle))
+- `python314Packages.jupyterlab` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.jupyterlab+in%3Atitle+-%3E+in%3Atitle))
+- `python313Packages.jupyterlite-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.jupyterlite-core+in%3Atitle+-%3E+in%3Atitle))
+- `python314Packages.jupyterlite-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.jupyterlite-core+in%3Atitle+-%3E+in%3Atitle))
 
 ## Affected package maintainers
 
-@niklaskorz
+@thomasjm, @phanirithvij, @Prince213, @GaetanLepage, @natsukium, @eljamm, @haansn08, @ethancedwards8
 
 # Next steps
 
@@ -76,4 +62,4 @@ Fider before 0.38.0 contains a server-side request forgery vulnerability due to 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568630
+GitHub: https://github.com/NixOS/nixpkgs/issues/568631
