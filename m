@@ -1,30 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance-agent: init at 0.1.0
-Date: Wed, 30 Sep 2026 08:35:25 +0000
-Message-ID: <568524.rc4142549283@nixpkgs.nixlore.dev>
-In-Reply-To: <568524.patch.c1008018a988@nixpkgs.nixlore.dev>
-References: <568524@nixpkgs.nixlore.dev> <568524.patch.c1008018a988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tzdata: 2026d -> 2026e
+Date: Wed, 30 Sep 2026 08:35:29 +0000
+Message-ID: <568533.c5907410216@nixpkgs.nixlore.dev>
+In-Reply-To: <568533@nixpkgs.nixlore.dev>
+References: <568533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568524#discussion_r4142549283
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568533#issuecomment-5907410216
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glance-agent/package.nix b/pkgs/by-name/gl/glance-agent/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-vjcyZctfgnAhzFEF0c+GhtWQqa4gVvLLj0E3sCLS0RE=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/glanceapp/agent/internal/agent.buildVersion=0-unstable-2025-10-03"
-
-```suggestion
-    "-X github.com/glanceapp/agent/internal/agent.buildVersion=${finalAttrs.version}"
-```
-Odds of this getting manually updated... Rather slim.
+cc @trofi
