@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddccontrol-db: 20260922 -> 20260928
-Date: Wed, 30 Sep 2026 07:32:26 +0000
-Message-ID: <568517.reopened.1790753546@nixpkgs.nixlore.dev>
-In-Reply-To: <568517@nixpkgs.nixlore.dev>
-References: <568517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lycheeslicer: add argument passthrough to desktop item
+Date: Wed, 30 Sep 2026 07:33:03 +0000
+Message-ID: <568516.c5906417692@nixpkgs.nixlore.dev>
+In-Reply-To: <568516@nixpkgs.nixlore.dev>
+References: <568516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568517
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568516#issuecomment-5906417692
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568516`
+Commit: `7d4d3a3cf64f37abad9920d3bd96378b375af243`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lycheeslicer
