@@ -1,38 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparse: 0.6.4-unstable-2024-02-03 -> 0.6.5-rc1-unstable-2025-12-18
-Date: Wed, 30 Sep 2026 12:11:53 +0000
-Message-ID: <568612.c5911053550@nixpkgs.nixlore.dev>
-In-Reply-To: <568612@nixpkgs.nixlore.dev>
-References: <568612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {tcl,tk}-9_1: init at 9.1.0
+Date: Wed, 30 Sep 2026 12:15:41 +0000
+Message-ID: <568567.c5911113163@nixpkgs.nixlore.dev>
+In-Reply-To: <568567@nixpkgs.nixlore.dev>
+References: <568567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568612#issuecomment-5911053550
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568567#issuecomment-5911113163
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> - Attribute `tcl-9_1` is a new top-level package using `callPackage ./pkgs/development/interpreters/tcl/9.1.nix { /* ... */ }`.
+  Please define it in pkgs/by-name/tc/tcl-9_1/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+ (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-162)
+> - Attribute `tk-9_1` is a new top-level package using `callPackage ./pkgs/development/libraries/tk/9.1.nix { /* ... */ }`.
+  Please define it in pkgs/by-name/tk/tk-9_1/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+ (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-162)
+> This PR introduces additional instances of discouraged patterns as listed above. Please fix them before merging.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
-
-Command: `nixpkgs-review pr 568612`
-Commit: [`60f013c94ba22ced1f6c7222451805dde80732c6`](https://github.com/NixOS/nixpkgs/commit/60f013c94ba22ced1f6c7222451805dde80732c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60f013c94ba22ced1f6c7222451805dde80732c6..pull/568612/head))
-Merge: [`1bd7872e3ad4e846a7e4ee4a718b071bca76a62d`](https://github.com/NixOS/nixpkgs/commit/1bd7872e3ad4e846a7e4ee4a718b071bca76a62d)
-
-Triggered by @VZstless (233668878)
-Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/36712903023/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- sparse
-- mmc-utils
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- sparse
-- mmc-utils
+It's technically a new instance, but I think it's better to group it together with the other tcl/tk versions. If we want to move them to by-name we should move them all together.
