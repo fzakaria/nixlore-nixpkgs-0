@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update jupyterlab, jupyterlite-core, notebook
-Date: Wed, 30 Sep 2026 15:38:49 +0000
-Message-ID: <568690.c5914580070@nixpkgs.nixlore.dev>
-In-Reply-To: <568690@nixpkgs.nixlore.dev>
-References: <568690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postfix-tlspol: fix restart/stop with socket activation
+Date: Wed, 30 Sep 2026 15:41:39 +0000
+Message-ID: <568671.c5914624727@nixpkgs.nixlore.dev>
+In-Reply-To: <568671@nixpkgs.nixlore.dev>
+References: <568671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568690#issuecomment-5914580070
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568671#issuecomment-5914624727
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval failure when doing nixpkgs-review, see logs here https://github.com/eljamm/nixpkgs-review-gha/actions/runs/36735217592/job/109955081361#step:6:527
+I opted not to because it tests generic systemd socket/service interaction, nothing specific with postfix-tlspol. I don't expect this to regress going forward.
