@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-ci-local: 4.75.1 -> 4.76.0
-Date: Wed, 30 Sep 2026 15:42:55 +0000
-Message-ID: <568708.patch.4e208c063fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <568708@nixpkgs.nixlore.dev>
-References: <568708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libvlc: 3.0.23-2 -> 3.0.24
+Date: Wed, 30 Sep 2026 15:43:05 +0000
+Message-ID: <568709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568708/commits/4e208c063fc8cd54b369cbcce1006005dcfd1844
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-ci-local/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #566126.
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-index 12cd2ddc199c..1643be053bbc 100644
---- a/pkgs/by-name/gi/gitlab-ci-local/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-@@ -15,13 +15,13 @@
- 
- let
-   pname = "gitlab-ci-local";
--  version = "4.75.1";
-+  version = "4.76.0";
- 
-   src = fetchFromGitHub {
-     owner = "firecow";
-     repo = "gitlab-ci-local";
-     rev = version;
--    hash = "sha256-2zCfLLOtFTsiW1TGujOa9JGOetlVTzY477pUa2wt2qw=";
-+    hash = "sha256-K03nw+8SNnqm4ouOIa3ejUmcsUdVzdGn2jMZY5bKVOI=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -57,7 +57,7 @@ let
-       runHook postInstall
-     '';
- 
--    outputHash = "sha256-AqO7FeCtd5INzASBjMgSXYI1WPjqtk3Uipd5TjocYX4=";
-+    outputHash = "sha256-yx1ev37/78bjaNcA1/tSxKEn2cHx0CexZByL16AAUvw=";
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568709
+base-commit: 77f391603c7ef9448f3b3cb5d9aa3b01783836d6
