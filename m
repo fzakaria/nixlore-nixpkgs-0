@@ -1,25 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 26.06 -> 26.09
-Date: Wed, 30 Sep 2026 19:59:06 +0000
-Message-ID: <566767.rc4148776074@nixpkgs.nixlore.dev>
-In-Reply-To: <566767.rc4148723426@nixpkgs.nixlore.dev>
-References: <566767@nixpkgs.nixlore.dev> <566767.rc4148723426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.deriving: enable for Rocq 9.2
+Date: Wed, 30 Sep 2026 20:54:43 +0000
+Message-ID: <566692.merged.1790801683@nixpkgs.nixlore.dev>
+In-Reply-To: <566692@nixpkgs.nixlore.dev>
+References: <566692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#discussion_r4148776074
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566692
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -15,8 +15,8 @@ let
->          flex,
->          getopt,
->          git,
-> -        gnat14,
-> -        gcc14,
-> +        gnat15,
-> +        gcc15,
-
-Oh, I could have misunderstood the issue from above. I will test this on my computer.
+Merged into master as c7af65c89771a828f8eff3fa5b24df454c1c9d82.
