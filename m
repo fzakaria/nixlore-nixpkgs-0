@@ -1,15 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 1.17.0 -> 1.18.0
-Date: Wed, 30 Sep 2026 05:58:11 +0000
-Message-ID: <568495.c5905085550@nixpkgs.nixlore.dev>
-In-Reply-To: <568495@nixpkgs.nixlore.dev>
-References: <568495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fleet: 4.90.1 -> 4.92.1
+Date: Wed, 30 Sep 2026 06:03:28 +0000
+Message-ID: <568498.r5362073359@nixpkgs.nixlore.dev>
+In-Reply-To: <568498@nixpkgs.nixlore.dev>
+References: <568498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568495#issuecomment-5905085550
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568498#pullrequestreview-5362073359
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: bddvlpr <bddvlpr@users.noreply.github.com>
