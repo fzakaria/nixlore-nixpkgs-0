@@ -1,17 +1,17 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
-Date: Wed, 30 Sep 2026 17:38:01 +0000
-Message-ID: <567728.r5369819815@nixpkgs.nixlore.dev>
-In-Reply-To: <567728@nixpkgs.nixlore.dev>
-References: <567728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
+Date: Wed, 30 Sep 2026 17:43:56 +0000
+Message-ID: <567803.rc4147571449@nixpkgs.nixlore.dev>
+In-Reply-To: <567803.rc4122405006@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev> <567803.rc4122405006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728#pullrequestreview-5369819815
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4147571449
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/README.md b/doc/README.md
 
-Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
+Thanks! One of them is using `docs/readme` instead of `doc/readme` though; they should match the actual path (non-plural), or at least an abridged representation.
