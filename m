@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rose-pine-gtk-theme: reinit at 2.2.0
-Date: Wed, 30 Sep 2026 22:59:08 +0000
-Message-ID: <568466.r5372896236@nixpkgs.nixlore.dev>
-In-Reply-To: <568466@nixpkgs.nixlore.dev>
-References: <568466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plano-theme: reinit at 4.0
+Date: Wed, 30 Sep 2026 22:59:42 +0000
+Message-ID: <568465.r5372899859@nixpkgs.nixlore.dev>
+In-Reply-To: <568465@nixpkgs.nixlore.dev>
+References: <568465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568466#pullrequestreview-5372896236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568465#pullrequestreview-5372899859
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
