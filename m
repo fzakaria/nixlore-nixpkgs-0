@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postfix-tlspol: fix restart/stop with socket activation
-Date: Wed, 30 Sep 2026 15:41:39 +0000
-Message-ID: <568671.c5914624727@nixpkgs.nixlore.dev>
-In-Reply-To: <568671@nixpkgs.nixlore.dev>
-References: <568671@nixpkgs.nixlore.dev>
+Subject: Tracking: Removing `systemdMinimal`
+Date: Wed, 30 Sep 2026 15:42:11 +0000
+Message-ID: <568707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568671#issuecomment-5914624727
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568707
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opted not to because it tests generic systemd socket/service interaction, nothing specific with postfix-tlspol. I don't expect this to regress going forward.
+systemdMinimal was initially introduced to break cyclic dependencies in the systemd build. Ever since we have `systemdLibs` this has become unnecessary. We can simply leverage `systemdLibs` to break the cyclic dependencies.
+
+We currently needlessly build systemd three times when we build systemd. systemdMinimal has very unclear usage semantics: it is unclear when to use systemdMinimal or systemdLibs or indeed the full systemd. This also leads to a somewhat bloated closure since a normal system will usually include all three of these.
+
+I propose to completely remove systemdMinimal. If a package needs a library (libsystemd or udev) it should use systemdLibs. If a package needs a path from systemd (systemctl or udevadm) it should use the full systemd package directly (since this will be in the closure anyways) or read the path from PATH or use `/run/current-system/sw/bin/systemctl`.
+
+We should introduce a new systemdUdevCheckHook that is solely used for udevCheckHook and never should be part of a runtime closure. It makes sense to have this as a separate package is because the udevCheckHook actually needs more than systemdMinimal (at least withKmod).
+
+Related to #569856 as it will also help reduce re-builds.
+
+## Open PRs
+
+- #588294
+- #588329
+
+cc @NixOS/systemd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568707
