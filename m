@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firefoxpwa: fix DRM
-Date: Wed, 30 Sep 2026 11:44:26 +0000
-Message-ID: <567555.merged.1790768666@nixpkgs.nixlore.dev>
-In-Reply-To: <567555@nixpkgs.nixlore.dev>
-References: <567555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-touch-screen-gui: fix version, modernize
+Date: Wed, 30 Sep 2026 11:46:25 +0000
+Message-ID: <567283.merged.1790768785@nixpkgs.nixlore.dev>
+In-Reply-To: <567283@nixpkgs.nixlore.dev>
+References: <567283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567283
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1fb0fccf8e2824fc675e76ef2fd79fd37cbdbb6a.
+Merged into master as bc3eda11224bd81b031ce9ccf5437ae77b28b037.
