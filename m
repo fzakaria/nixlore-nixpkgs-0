@@ -1,32 +1,27 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl_3: mark as end of life
-Date: Wed, 30 Sep 2026 14:46:57 +0000
-Message-ID: <568684.patch.10c245431c28@nixpkgs.nixlore.dev>
-In-Reply-To: <568684@nixpkgs.nixlore.dev>
-References: <568684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_13: 13.3.1 -> 13.4.2
+Date: Wed, 30 Sep 2026 14:47:19 +0000
+Message-ID: <568658.c5913662415@nixpkgs.nixlore.dev>
+In-Reply-To: <568658@nixpkgs.nixlore.dev>
+References: <568658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568684/commits/10c245431c286fb422485f60f2e6c380634f945d
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568658#issuecomment-5913662415
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 1ecf92644d38..2587ad9eab2b 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -470,6 +470,9 @@ in
- 
-     extraMeta = {
-       license = lib.licenses.asl20;
-+      knownVulnerabilities = [
-+        "OpenSSL 3.0 reached its end of life on 2026/09/07"
-+      ];
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568658 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13.pkgs.python3Packages.triton`
+Commit: `f40cd099743b3a45cf62de73a43e105f972c160c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cudaPackages_13.pkgs.python3Packages.triton
