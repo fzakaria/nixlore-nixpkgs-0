@@ -1,31 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyweatherflowudp: enable darwin support
-Date: Wed, 30 Sep 2026 10:48:08 +0000
-Message-ID: <568580.patch.27389bf4b552@nixpkgs.nixlore.dev>
-In-Reply-To: <568580@nixpkgs.nixlore.dev>
-References: <568580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyoverkiz: 2.1.1 -> 2.2.0
+Date: Wed, 30 Sep 2026 10:48:19 +0000
+Message-ID: <568581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568580/commits/27389bf4b552fa57442063e02514b2327c8cdfd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568581
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyweatherflowudp/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/v2.1.1...v2.2.0
 
-diff --git a/pkgs/development/python-modules/pyweatherflowudp/default.nix b/pkgs/development/python-modules/pyweatherflowudp/default.nix
-index c6b2313bbc7c..19e840019d13 100644
---- a/pkgs/development/python-modules/pyweatherflowudp/default.nix
-+++ b/pkgs/development/python-modules/pyweatherflowudp/default.nix
-@@ -49,6 +49,8 @@ buildPythonPackage (finalAttrs: {
-     "test_invalid_messages"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Library to receive UDP Packets from Weatherflow Weatherstations";
-     homepage = "https://github.com/briis/pyweatherflowudp";
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v2.2.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568581
+base-commit: 6cb205c37b7c0c39b643163d1b7721b5f9bc0913
