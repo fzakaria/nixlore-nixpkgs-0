@@ -1,72 +1,346 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] openjdk/generic.nix: Refactor
-Date: Wed, 30 Sep 2026 17:19:03 +0000
-Message-ID: <568738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openjdk: Refactor how patches get built
+Date: Wed, 30 Sep 2026 17:19:04 +0000
+Message-ID: <568738.patch.e1107b4eebf7@nixpkgs.nixlore.dev>
+In-Reply-To: <568738@nixpkgs.nixlore.dev>
+References: <568738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738/commits/e1107b4eebf74c2143f159419e681e3a05ba5070
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-This is a pretty big refactor as part of my effort to bootstrap openjdk. I've found that in general, something nice to have would be a cleaner `generic.nix`, as adding even more conditionals and patches to that has been fraught and time-consuming, with lots of false-positives. Therefore, I've gone ahead and cleaned it up to the best of my ability
-
-Key Details:
-* Refactored patch definitions out into a separate file, modeled on LLVM's patches file, but with some changes for the OpenJDK usecase. For instance, while LLVM's has to do patches per-subproject, we are free to simply automatically construct a list of patches for a specific version, since we don't have to worry about separate subprojects.
-  * LLVM's patches builder is also slightly non-optimal in my eyes, as there's no way to specify a patch should apply to only a single version, nor to use `fetchpatch` either. Therefore, I've implemented both of those, along with changing the lower bound constraint to be named `atLeast`, instead of `after`[^1][^2]
-* All the patches have been accordingly moved to the filenames the patch builder expects, with no changes to their content.
-* The `openjdk_jfx` and `jdk-bootstrap` attributes are now built directly from the `featureVersion`, as this allows them to be automatically constructed, which helps significantly as an eye towards future bootstrap efforts, since there would need to be a line per version added to `jdk-bootstrap`, which adds up when I'm adding ~20 new versions since we need to build intermediates. I figured that if I was doing that, I should do the same for `openjdk_jfx`, and I've checked and this does not change the behavior of either. This will need some slight refactoring once I get around to bootstrapping, but this should make it easier to change.
-  * Further, there's no need to pull each individual version of temurin-bin or openjfx in now, since they're just taken from `javaPackages`, which again cuts down on maintainance burden.
-* Finally, I've added some convenience functions to the file to assist with easier version comparisons. You'll notice that they are less verbose and I find them simpler to reason about, though note that the `between` function has the same issue as the patches where it is inclusive at the lower end and exclusive at the top end.
-
-I have done the best I can to check all these changes, including ensuring it doesn't break eval, as well as making sure that the throws for unsupported openjfx still function as they should. Ideally, this is a zero-rebuild change as the list of patches and all conditionals should be exactly equal, so this could be sent to the master branch instead, but I'm targeting this to staging to be safe.[^3]
-
-Some future work I have in mind is to do a similar refactor of the `NIX_CFLAGS_COMPILE` and `configureFlags`, but that needs a different design that I'm gonna have to think about some more.
-
-Finally, just want to shout out @whispersofthedawn for helping me out with this, including the suggestion of looking at LLVM's patch builder for inspiration. Fae has been very helpful in getting this work done.
-
-I also wasn't able to run nixpkgs-review on this, but there should not be any regressions or improvements.
-
-I used no AI or LLM tools in creating this work.
-
-  [^1]: Since this version is passed to `versionAtLeast`, it makes more sense to call it `atLeast` since it is inclusive at the lower end, i.e `atLeast = "8";` is equal to `version >= 8`, whereas LLVM's implies `version > 8`(note it's greater, not greater-than-or-equal-to).
-  [^2]: I've kept their "not past this version" predicate named `before`, as it is **exclusive** at the upper end, i.e `before = "9";` means `version < 9`, not `version <= 9`.
-  [^3]: This also includes checking eval performance impacts, and from [what I can tell](https://github.com/pyrox0/nixpkgs/actions/runs/36598050875/attempts/1#summary-109509839415), this does not have a significant impact to evaluation performance(timings are obviously unstable, but the other numbers are ones I'm personally happy with considering the maintainance burden decrease for the future.) There are probably some small fixes to improve the performance of this, but I'm not a nix wizard so I'll leave that to someone else, as that may also impact the readability of the code.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Refactors out the patchset into its own file, with logic encoded.
+Heavily based off of the LLVM functions doing the same, but with changes
+that make sense for OpenJDK instead. Also refactors out a few of the
+generic version comparison functions, as they will make it easier to
+encode logic in the future.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568738
-base-commit: f7d3a77892aabd9dd9c9f4dcfa83b097369fb006
+ .../development/compilers/openjdk/generic.nix | 156 +++++++-----------
+ .../development/compilers/openjdk/patches.nix | 141 ++++++++++++++++
+ 2 files changed, 200 insertions(+), 97 deletions(-)
+ create mode 100644 pkgs/development/compilers/openjdk/patches.nix
+
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index 8de868bb664b..44dc405aa450 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -97,11 +97,58 @@ let
+     featureVersionPrefix = tagPrefix + featureVersion;
+   };
+ 
+-  atLeast11 = lib.versionAtLeast featureVersion "11";
+-  atLeast17 = lib.versionAtLeast featureVersion "17";
+-  atLeast21 = lib.versionAtLeast featureVersion "21";
+-  atLeast23 = lib.versionAtLeast featureVersion "23";
+-  atLeast25 = lib.versionAtLeast featureVersion "25";
++  # Version comparison functions since we check for versions so often
++  atLeast = lib.versionAtLeast featureVersion;
++  is = major: featureVersion == major;
++  # If a JDK version is between two versions, i.e `between "8" "11"` to match versions between 8 and 11.
++  # Note this is inclusive at low end and exclusive at top end, so 8 would match the above example, but 11 will not.
++  between = old: new: (atLeast old) && (lib.versionOlder featureVersion new);
++
++  atLeast11 = atLeast "11";
++  atLeast17 = atLeast "17";
++  atLeast21 = atLeast "21";
++  atLeast23 = atLeast "23";
++  atLeast25 = atLeast "25";
++
++  allPatches = import ./patches.nix { inherit fetchurl fetchpatch; };
++
++  # Checks if a single patch object is applicable to the featureVersion being called.
++  isPatchApplicable =
++    patch:
++    let
++      a = patch.atLeast or "0";
++      # If this doesn't exist, return a number we assume JDK featureVersions will never reach
++      b = patch.before or "9999";
++    in
++    if patch ? only then (is patch.only) else (between a b);
++
++  # Filters all patches in a patchset(list of patch attrs) to find ones applicable to this version
++  findApplicable =
++    name: patchSet:
++    let
++      # Returns a single patch matching this predicate
++      patch = builtins.filter isPatchApplicable patchSet;
++    in
++    # If no patches, return an empty list.
++    # If there is a patch, construct it from the path and patch name, or function if available.
++    if patch == [ ] then
++      [ ]
++    else
++      let
++        # We only expect a single patch.
++        # Warn if there's more than one patch, as we only expect one from every patchset.
++        p = lib.warnIf (builtins.length patch > 1) "multiple applicable versions of patch '${name}'" (
++          builtins.head patch
++        );
++      in
++      [
++        (p.func or /${p.path}/patches/${name})
++      ];
++
++  # `patches` builder
++  # Does not encode any logic for `headless` or `enableGtk` so any patches relying on that
++  # should concat to this list below instead
++  patchesForVersion = lib.concatAttrValues (builtins.mapAttrs findApplicable allPatches);
+ 
+   tagPrefix = if atLeast11 then "jdk-" else "jdk";
+   version = lib.removePrefix "refs/tags/${tagPrefix}" source.src.rev;
+@@ -143,98 +190,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   inherit (source) src;
+ 
+-  patches = [
+-    (
+-      if atLeast25 then
+-        ./25/patches/fix-java-home-jdk25.patch
+-      else if atLeast21 then
+-        ./21/patches/fix-java-home-jdk21.patch
+-      else if atLeast11 then
+-        ./11/patches/fix-java-home-jdk10.patch
+-      else
+-        ./8/patches/fix-java-home-jdk8.patch
+-    )
+-    (
+-      if atLeast25 then
+-        ./25/patches/read-truststore-from-env-jdk25.patch
+-      else if atLeast11 then
+-        ./11/patches/read-truststore-from-env-jdk10.patch
+-      else
+-        ./8/patches/read-truststore-from-env-jdk8.patch
+-    )
+-  ]
+-  ++ lib.optionals (!atLeast23) [
+-    (
+-      if atLeast11 then
+-        ./11/patches/currency-date-range-jdk10.patch
+-      else
+-        ./8/patches/currency-date-range-jdk8.patch
+-    )
+-  ]
+-  ++ lib.optionals atLeast11 [
+-    (
+-      if atLeast17 then
+-        ./17/patches/increase-javadoc-heap-jdk13.patch
+-      else
+-        ./11/patches/increase-javadoc-heap.patch
+-    )
+-  ]
+-  ++ lib.optionals atLeast17 [
+-    (
+-      if atLeast21 then
+-        ./21/patches/ignore-LegalNoticeFilePlugin-jdk18.patch
+-      else
+-        ./17/patches/ignore-LegalNoticeFilePlugin-jdk17.patch
+-    )
+-  ]
+-  ++ lib.optionals (!atLeast21) [
+-    (
+-      if atLeast17 then
+-        ./17/patches/fix-library-path-jdk17.patch
+-      else if atLeast11 then
+-        ./11/patches/fix-library-path-jdk11.patch
+-      else
+-        ./8/patches/fix-library-path-jdk8.patch
+-    )
+-  ]
+-  ++ lib.optionals (atLeast17 && !atLeast23) [
+-    # -Wformat etc. are stricter in newer gccs, per
+-    # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79677
+-    # so grab the work-around from
+-    # https://src.fedoraproject.org/rpms/java-openjdk/pull-request/24
+-    (fetchurl {
+-      url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
+-      sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
+-    })
+-  ]
+-  ++ lib.optionals (featureVersion == "17") [
+-    # Patch borrowed from Alpine to fix build errors with musl libc and recent gcc.
+-    # This is applied anywhere to prevent patchrot.
+-    (fetchurl {
+-      url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
+-      sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
+-    })
+-  ]
+-  ++ lib.optionals (atLeast11 && !atLeast25) [
+-    # Fix build for gnumake-4.4.1:
+-    #   https://github.com/openjdk/jdk/pull/12992
+-    (fetchpatch {
+-      name = "gnumake-4.4.1";
+-      url = "https://github.com/openjdk/jdk/commit/9341d135b855cc208d48e47d30cd90aafa354c36.patch";
+-      hash = "sha256-Qcm3ZmGCOYLZcskNjj7DYR85R4v07vYvvavrVOYL8vg=";
+-    })
+-  ]
+-  ++ lib.optionals atLeast25 [
+-    ./25/patches/make-4.4.1.patch
+-  ]
+-  ++ lib.optionals (!headless && enableGtk) [
+-    (
+-      if atLeast17 then ./17/patches/swing-use-gtk-jdk13.patch else ./11/patches/swing-use-gtk-jdk10.patch
+-    )
+-  ]
+-  ++ lib.optionals (featureVersion == "11") [
+-    ./11/patches/fix-oopdesc-ptr-alignment-ub.patch
+-  ];
++  patches =
++    patchesForVersion
++    ++ lib.optionals (!headless && enableGtk) [
++      (
++        if atLeast17 then ./17/patches/swing-use-gtk-jdk13.patch else ./11/patches/swing-use-gtk-jdk10.patch
++      )
++    ];
+ 
+   strictDeps = true;
+ 
+diff --git a/pkgs/development/compilers/openjdk/patches.nix b/pkgs/development/compilers/openjdk/patches.nix
+new file mode 100644
+index 000000000000..e8b9884fa59f
+--- /dev/null
++++ b/pkgs/development/compilers/openjdk/patches.nix
+@@ -0,0 +1,141 @@
++{ fetchurl, fetchpatch }:
++# JDK Patchsets
++# Each attrset is the name of a patch, with a list of patch attrs
++# Any version that does not match a patchset constraint will not have a patch applied.
++# Each patch attr has the following values:
++# # EITHER:
++# # path: The path to the directory where the patch is found
++# # func: A fetchpatch call to fetch the patch. Available so not everything has to be vendored.
++# # AND
++# # EITHER:
++# # `only`: Specifies this patch only applies to that major version
++# # OR(must have one or both)
++# # `atLeast`: The patch is only applied to this version and higher(INCLUSIVE, so "8" includes 8)
++# # `before`: The patch applies to versions before this number(EXCLUSIVE, so "8" is versions before 8)
++{
++  "fix-java-home.patch" = [
++    {
++      atLeast = "25";
++      path = ./25;
++    }
++    {
++      atLeast = "21";
++      before = "25";
++      path = ./21;
++    }
++    {
++      atLeast = "11";
++      before = "21";
++      path = ./11;
++    }
++    {
++      atLeast = "8";
++      before = "11";
++      path = ./8;
++    }
++  ];
++  "read-truststore-from-env.patch" = [
++    {
++      atLeast = "25";
++      path = ./25;
++    }
++    {
++      atLeast = "11";
++      before = "25";
++      path = ./11;
++    }
++    {
++      before = "11";
++      path = ./8;
++    }
++  ];
++  "currency-date-range.patch" = [
++    {
++      atLeast = "11";
++      before = "23";
++      path = ./11;
++    }
++    {
++      before = "11";
++      path = ./8;
++    }
++  ];
++  "increase-javadoc-heap.patch" = [
++    {
++      atLeast = "17";
++      path = ./17;
++    }
++    {
++      atLeast = "11";
++      before = "17";
++      path = ./11;
++    }
++  ];
++  "ignore-LegalNoticeFilePlugin.patch" = [
++    {
++      atLeast = "21";
++      path = ./21;
++    }
++    {
++      atLeast = "17";
++      before = "21";
++      path = ./17;
++    }
++  ];
++  "fix-library-path.patch" = [
++    {
++      atLeast = "17";
++      before = "21";
++      path = ./17;
++    }
++    {
++      atLeast = "11";
++      before = "17";
++      path = ./11;
++    }
++    {
++      before = "11";
++      path = ./8;
++    }
++  ];
++  "wformat-fix.patch" = [
++    {
++      atLeast = "17";
++      before = "22";
++      func = fetchurl {
++        url = "https://src.fedoraproject.org/rpms/java-openjdk/raw/06c001c7d87f2e9fe4fedeef2d993bcd5d7afa2a/f/rh1673833-remove_removal_of_wformat_during_test_compilation.patch";
++        sha256 = "082lmc30x64x583vqq00c8y0wqih3y4r0mp1c4bqq36l22qv6b6r";
++      };
++    }
++  ];
++  "fix-nullptr-cast.patch" = [
++    {
++      only = "17";
++      func = fetchurl {
++        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
++        sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
++      };
++    }
++  ];
++  "gnumake-4.4-fix.patch" = [
++    {
++      atLeast = "25";
++      path = ./25;
++    }
++    {
++      atLeast = "11";
++      before = "25";
++      func = fetchpatch {
++        name = "gnumake-4.4.1";
++        url = "https://github.com/openjdk/jdk/commit/9341d135b855cc208d48e47d30cd90aafa354c36.patch";
++        hash = "sha256-Qcm3ZmGCOYLZcskNjj7DYR85R4v07vYvvavrVOYL8vg=";
++      };
++    }
++  ];
++  "fix-oopdesc-ptr-alignment-ub.patch" = [
++    {
++      only = "11";
++      path = ./11;
++    }
++  ];
++}
