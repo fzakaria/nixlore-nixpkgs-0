@@ -1,29 +1,31 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjuice: init at 1.7.3
-Date: Wed, 30 Sep 2026 11:48:42 +0000
-Message-ID: <568371.rc4144235446@nixpkgs.nixlore.dev>
-In-Reply-To: <568371.rc4144125927@nixpkgs.nixlore.dev>
-References: <568371@nixpkgs.nixlore.dev> <568371.rc4144125927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-gtk-theme: reinit at 5.5.1
+Date: Wed, 30 Sep 2026 11:51:47 +0000
+Message-ID: <568404.rc4144259813@nixpkgs.nixlore.dev>
+In-Reply-To: <568404.patch.e7902a5e2494@nixpkgs.nixlore.dev>
+References: <568404@nixpkgs.nixlore.dev> <568404.patch.e7902a5e2494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568371#discussion_r4144235446
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568404#discussion_r4144259813
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libjuice/package.nix b/pkgs/by-name/li/libjuice/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/po/pop-gtk-theme/package.nix b/pkgs/by-name/po/pop-gtk-theme/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    ninja
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DUSE_NETTLE=OFF"
+> +    description = "System76 Pop GTK theme";
+> +    homepage = "https://github.com/pop-os/gtk-theme";
+> +    license = with lib.licenses; [
+> +      gpl3Only
+> +      lgpl21Only
+> +      cc-by-sa-40
+> +    ];
+> +    platforms = lib.platforms.linux;
 
-> if this is not the default and nettle would not be used especially if nettle is not available, why explicitly disable it?
+Suggestion for follow-up
 
-Just to be sure it's not using it.
+```suggestion
+    platforms = lib.platforms.all;
+```
