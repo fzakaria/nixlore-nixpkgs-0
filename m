@@ -1,68 +1,81 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] openjdk: Auto-construct openjfx and jdk-bootstrap
-Date: Wed, 30 Sep 2026 17:19:06 +0000
-Message-ID: <568738.patch.28e1ddd5423c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openjdk: convert some conditionals
+Date: Wed, 30 Sep 2026 17:19:07 +0000
+Message-ID: <568738.patch.c28b0c9c849f@nixpkgs.nixlore.dev>
 In-Reply-To: <568738@nixpkgs.nixlore.dev>
 References: <568738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738/commits/28e1ddd5423c76fdf71ba01ca358ff7533ef7abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568738/commits/c28b0c9c849f8d2f71d8ec19ad8b7c70d8b0980d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses major version instead, and just pulls in javaPackages instead of
-each individual package. A lot simpler and doesn't require adding
-additional LoC with every new version.
+This uses the new conditional functions defined earlier, and helps the
+code be more understandable. Note the annoying issue with `between`
+being inclusive at low end and exclusive at high.
 ---
- .../development/compilers/openjdk/generic.nix | 27 ++++---------------
- 1 file changed, 5 insertions(+), 22 deletions(-)
+ pkgs/development/compilers/openjdk/generic.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-index 44dc405aa450..81792f0da541 100644
+index 81792f0da541..84c857500dc6 100644
 --- a/pkgs/development/compilers/openjdk/generic.nix
 +++ b/pkgs/development/compilers/openjdk/generic.nix
-@@ -54,37 +54,20 @@
-   # TODO(@sternenseemann): gtk3 fails to evaluate in pkgsCross.ghcjs.buildPackages
-   # which should be fixable, this is a no-rebuild workaround for GHC.
-   headless ? lib.versionAtLeast featureVersion "21" && stdenv.targetPlatform.isGhcjs,
-+  javaPackages,
+@@ -233,7 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxrandr
+     fontconfig
+   ]
+-  ++ lib.optionals (atLeast11 && !atLeast21) [
++  ++ lib.optionals (between "11" "21") [
+     harfbuzz
+   ]
+   ++ lib.optionals atLeast11 [
+@@ -298,7 +298,7 @@ stdenv.mkDerivation (finalAttrs: {
+         "--with-milestone=fcs"
+       ]
+   )
+-  ++ lib.optionals (!atLeast21 && atLeast11) [
++  ++ lib.optionals (between "11" "21") [
+     "--with-freetype=system"
+     "--with-harfbuzz=system"
+   ]
+@@ -307,7 +307,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-libpng=system"
+     "--with-lcms=system"
+   ]
+-  ++ lib.optionals (featureVersion == "11") [
++  ++ lib.optionals (is "11") [
+     "--disable-warnings-as-errors"
+   ]
+   # OpenJDK 11 cannot be built by recent versions of Clang, as far as I can tell (see
+@@ -322,9 +322,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # This probably shouldn’t apply to OpenJDK 21; see
+   # b7e68243306833845cbf92e2ea1e0cf782481a51 which removed it for
+   # versions 15 through 20.
+-  ++ lib.optional (
+-    (featureVersion == "11" || featureVersion == "21") && stdenv.hostPlatform.isx86_64
+-  ) "--with-jvm-features=zgc"
++  ++ lib.optional ((is "11" || is "21") && stdenv.hostPlatform.isx86_64) "--with-jvm-features=zgc"
+   ++ lib.optional headless (if atLeast11 then "--enable-headless-only" else "--disable-headful")
+   ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx_jdk}";
  
-   enableJavaFX ? false,
--  openjfx17,
--  openjfx21,
--  openjfx25,
-   openjfx_jdk ?
--    {
--      "17" = openjfx17;
--      "21" = openjfx21;
--      "25" = openjfx25;
--    }
--    .${featureVersion} or (throw "JavaFX is not supported on OpenJDK ${featureVersion}"),
-+    javaPackages."openjfx${featureVersion}"
-+      or (throw "JavaFX is not supported on OpenJDK ${featureVersion}"),
- 
-   enableGtk ? true,
-   gtk3,
-   glib,
- 
--  temurin-bin-8,
--  temurin-bin-11,
--  temurin-bin-17,
--  temurin-bin-21,
--  temurin-bin-25,
-   jdk-bootstrap ?
--    {
--      "8" = temurin-bin-8.__spliced.buildBuild or temurin-bin-8;
--      "11" = temurin-bin-11.__spliced.buildBuild or temurin-bin-11;
--      "17" = temurin-bin-17.__spliced.buildBuild or temurin-bin-17;
--      "21" = temurin-bin-21.__spliced.buildBuild or temurin-bin-21;
--      "25" = temurin-bin-25.__spliced.buildBuild or temurin-bin-25;
--    }
--    .${featureVersion},
-+    javaPackages.compiler.temurin-bin."jdk-${featureVersion}".__spliced.buildBuild
-+      or javaPackages.compiler.temurin-bin."jdk-${featureVersion}",
- }:
- 
- assert lib.assertMsg (enableGtk -> lib.versionAtLeast featureVersion "11")
+@@ -355,7 +353,7 @@ stdenv.mkDerivation (finalAttrs: {
+           # `cc1plus: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]`
+           # when building jtreg
+           [ "-Wformat" ]
+-          ++ lib.optionals (stdenv.cc.isGNU && featureVersion == "11") [
++          ++ lib.optionals (stdenv.cc.isGNU && is "11") [
+             # Fix build with gcc15
+             "-std=gnu17"
+           ]
+@@ -380,7 +378,7 @@ stdenv.mkDerivation (finalAttrs: {
+             "-Wno-error=int-conversion"
+             "-Wno-error=incompatible-pointer-types"
+           ]
+-          ++ lib.optionals (stdenv.cc.isGNU && featureVersion == "8") [
++          ++ lib.optionals (stdenv.cc.isGNU && is "8") [
+             # Fix build with gcc15
+             "-std=gnu17"
+           ]
