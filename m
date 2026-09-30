@@ -1,27 +1,34 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot: 1.26.8 -> 1.27.0
+Subject: [PATCH 03/28] racket: specify meta.identifiers.cpeParts
 Date: Wed, 30 Sep 2026 15:15:21 +0000
-Message-ID: <568699.c5914167423@nixpkgs.nixlore.dev>
-In-Reply-To: <568699@nixpkgs.nixlore.dev>
-References: <568699@nixpkgs.nixlore.dev>
+Message-ID: <568700.patch.f6a3a96b67e2@nixpkgs.nixlore.dev>
+In-Reply-To: <568700@nixpkgs.nixlore.dev>
+References: <568700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568699#issuecomment-5914167423
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700/commits/f6a3a96b67e2361d9d25dbdcc32cc911981535fe
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 568699`
-Commit: `2d1f9d9bcfc8af9f1ac10be7f209032b2b7d0909`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ra/racket/minimal.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  :white_check_mark: 1 package built:
-
-- coroot
+diff --git a/pkgs/by-name/ra/racket/minimal.nix b/pkgs/by-name/ra/racket/minimal.nix
+index 6b047e3e8f06..63876029832f 100644
+--- a/pkgs/by-name/ra/racket/minimal.nix
++++ b/pkgs/by-name/ra/racket/minimal.nix
+@@ -165,5 +165,11 @@ stdenv.mkDerivation (finalAttrs: {
+       > Something has gone wrong getting the pointer size; see config.log
+     */
+     badPlatforms = lib.platforms.darwin;
++    identifiers.cpeParts = {
++      vendor = "racket-lang";
++      product = "racket";
++      inherit (finalAttrs) version;
++      update = "*";
++    };
+   };
+ })
