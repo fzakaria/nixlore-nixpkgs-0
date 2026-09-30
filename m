@@ -1,18 +1,15 @@
-From: "Sulroy" <Sulroy@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddccontrol-db: 20260922 -> 20260928
-Date: Wed, 30 Sep 2026 18:09:57 +0000
-Message-ID: <568517.c5916977983@nixpkgs.nixlore.dev>
-In-Reply-To: <568517@nixpkgs.nixlore.dev>
-References: <568517@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zapret: hourly restart via RuntimeMaxSec counts as a unit failure
+Date: Wed, 30 Sep 2026 19:18:45 +0000
+Message-ID: <568518.c5918041815@nixpkgs.nixlore.dev>
+In-Reply-To: <568518@nixpkgs.nixlore.dev>
+References: <568518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568517#issuecomment-5916977983
-X-GitHub-Login: Sulroy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568518#issuecomment-5918041815
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had some hiccups as I fumbled the base and target branch of the PR at first, but CI is green.
-
-Thanks for the commit format hints and suggestions @doronbehar 
-To point a question asked in the initial PR message, I see no reason for preferring to manually update the ddccontrol-dbgen rev over dynamically reading it from ddccontrol-db/.ci/ddccontrol-dbgen.rev. Are both choices possible or is one frowned upon?
+I have actually no idea if it is still needed as I am no longer maintaining or using it. Just to be sure it'd be nice to keep it. But the way it is done can be changed.
