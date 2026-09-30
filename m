@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome-themes-extra: disable the GTK2 engine
-Date: Wed, 30 Sep 2026 11:11:16 +0000
-Message-ID: <568480.rc4143911044@nixpkgs.nixlore.dev>
-In-Reply-To: <568480.patch.5d2c4c037843@nixpkgs.nixlore.dev>
-References: <568480@nixpkgs.nixlore.dev> <568480.patch.5d2c4c037843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbld: 0.49.1 -> 0.49.2
+Date: Wed, 30 Sep 2026 11:12:01 +0000
+Message-ID: <568511.merged.1790766721@nixpkgs.nixlore.dev>
+In-Reply-To: <568511@nixpkgs.nixlore.dev>
+References: <568511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480#discussion_r4143911044
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-themes-extra/package.nix b/pkgs/by-name/gn/gnome-themes-extra/package.nix
-> @@ -40,18 +39,23 @@ stdenv.mkDerivation rec {
-> [...]
->      gdk-pixbuf
->    ];
->    propagatedBuildInputs = [
->      adwaita-icon-theme
->      hicolor-icon-theme
->    ];
->  
-> +  # Only the GTK2 engine and the gtk-2.0 themes it gates need GTK2.
-
-```suggestion
-```
+Merged into master as ab9a8f3054e63a2d37b25526b601539f3fbce52e.
