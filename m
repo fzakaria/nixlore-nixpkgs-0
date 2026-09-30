@@ -1,27 +1,30 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plano-theme: reinit at 4.0
-Date: Wed, 30 Sep 2026 11:59:30 +0000
-Message-ID: <568465.rc4144321638@nixpkgs.nixlore.dev>
-In-Reply-To: <568465.patch.f1f1a4da6676@nixpkgs.nixlore.dev>
-References: <568465@nixpkgs.nixlore.dev> <568465.patch.f1f1a4da6676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depot-cli: 2.102.9 -> 2.102.14
+Date: Wed, 30 Sep 2026 12:00:01 +0000
+Message-ID: <568549.c5910822778@nixpkgs.nixlore.dev>
+In-Reply-To: <568549@nixpkgs.nixlore.dev>
+References: <568549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568465#discussion_r4144321638
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568549#issuecomment-5910822778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plano-theme/package.nix b/pkgs/by-name/pl/plano-theme/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Flat theme for GNOME and Xfce";
-> +    homepage = "https://github.com/lassekongo83/plano-theme";
-> +    license = lib.licenses.gpl3Only;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = [ lib.maintainers.romildo ];
+@ethancedwards8 wants to merge this PR.
 
-Since none of the maintainers had responded to https://github.com/NixOS/nixpkgs/pull/544598 or sent a re-init PR on their own, I think it's probably not safe to say they are actively maintaining this package. Please put yourself down as the package maintainer.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
