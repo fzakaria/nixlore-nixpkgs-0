@@ -1,19 +1,17 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkslides: init at 2.0.21
-Date: Wed, 30 Sep 2026 11:16:58 +0000
-Message-ID: <568383.c5910069079@nixpkgs.nixlore.dev>
-In-Reply-To: <568383@nixpkgs.nixlore.dev>
-References: <568383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cliproxyapi: 7.3.10 -> 8.0.4
+Date: Wed, 30 Sep 2026 11:17:10 +0000
+Message-ID: <568429.r5365430930@nixpkgs.nixlore.dev>
+In-Reply-To: <568429@nixpkgs.nixlore.dev>
+References: <568429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568383#issuecomment-5910069079
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568429#pullrequestreview-5365430930
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-┃ error: hash mismatch in fixed-output derivation '/nix/store/i23c6s1h50z7zp3ck8h6micg7hfzrrgn-source.drv':
-┃          specified: sha256-VCIyt2t3FDrx3QkC5eLqJOLkPLfBHNwa0ide0YfP+mk=
-┃             got:    sha256-j1wDaYa9qfPxF69tFX77WpkgjveG+kchtF3xxGuUEBY=
-```
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
