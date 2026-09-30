@@ -1,39 +1,39 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qt6Packages.qtutilities: 6.22.1 -> 6.22.2
-Date: Wed, 30 Sep 2026 15:20:52 +0000
-Message-ID: <568701.patch.218c671dd274@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qt6Packages.qtforkawesome: 0.3.1 -> 0.3.4
+Date: Wed, 30 Sep 2026 15:20:53 +0000
+Message-ID: <568701.patch.f5d47f2a6cbc@nixpkgs.nixlore.dev>
 In-Reply-To: <568701@nixpkgs.nixlore.dev>
 References: <568701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568701/commits/218c671dd2748248e75c49415b30323ca62a0d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568701/commits/f5d47f2a6cbcb3ba24ffe82fb8178385549c71cf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Martchus/qtutilities/compare/v6.22.1...v6.22.2
+Diff: https://github.com/Martchus/qtforkawesome/compare/v0.3.1...v0.3.4
 ---
- pkgs/development/libraries/qtutilities/default.nix | 4 ++--
+ pkgs/development/libraries/qtforkawesome/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
-index 29c69866e6fb..6e1e9b1e6219 100644
---- a/pkgs/development/libraries/qtutilities/default.nix
-+++ b/pkgs/development/libraries/qtutilities/default.nix
-@@ -10,13 +10,13 @@
- 
+diff --git a/pkgs/development/libraries/qtforkawesome/default.nix b/pkgs/development/libraries/qtforkawesome/default.nix
+index 7f9b676a40e1..8dfe14ab993d 100644
+--- a/pkgs/development/libraries/qtforkawesome/default.nix
++++ b/pkgs/development/libraries/qtforkawesome/default.nix
+@@ -20,13 +20,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "qtutilities";
--  version = "6.22.1";
-+  version = "6.22.2";
+   pname = "qtforkawesome";
+-  version = "0.3.1";
++  version = "0.3.4";
  
    src = fetchFromGitHub {
      owner = "Martchus";
-     repo = "qtutilities";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-l6sGBbxU7v2JNLaslJLEKmiNOiwCLYV99pXcoyoSEA0=";
-+    hash = "sha256-jxs8W1/QMWaupNDZT10GN2Eg0lEanHzWSTm4B+h38uA=";
+     repo = "qtforkawesome";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-djYgZt1mNmV5yLfQH/DPikfOPqtF11XZCTOfNXHur28=";
++    hash = "sha256-184s1BIGFO29uBDkAuSdekJctz4dbz2O5BQZGMW206Q=";
    };
  
    nativeBuildInputs = [
