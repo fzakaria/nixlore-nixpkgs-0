@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] comrade: init at 0.2.2
-Date: Wed, 30 Sep 2026 13:55:46 +0000
-Message-ID: <568656.rc4145370396@nixpkgs.nixlore.dev>
-In-Reply-To: <568656.patch.08d6c0da3f9a@nixpkgs.nixlore.dev>
-References: <568656@nixpkgs.nixlore.dev> <568656.patch.08d6c0da3f9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.1.3 -> 1.1.4
+Date: Wed, 30 Sep 2026 13:55:55 +0000
+Message-ID: <568610.c5912741064@nixpkgs.nixlore.dev>
+In-Reply-To: <568610@nixpkgs.nixlore.dev>
+References: <568610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568656#discussion_r4145370396
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568610#issuecomment-5912741064
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/comrade/package.nix b/pkgs/by-name/co/comrade/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    #  "-DBUILD_TESTING=OFF"
-> +    "-DCOMRADE_CRYPTO=auto"
-> +    # Configure tries to download a list of active STUN servers
-> +    # so we make it fallback to 3 hardcoded servers
-> +    "-DCOMRADE_STUN_FALLBACK=ON"
-
-`cmakeBool`.
+manual backport in #568665
