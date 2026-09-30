@@ -1,30 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/v4l2-relayd: fix buffer starvation and restart rate limiting
-Date: Tue, 29 Sep 2026 23:15:25 +0000
-Message-ID: <567542.rc4139278740@nixpkgs.nixlore.dev>
-In-Reply-To: <567542.patch.4e71acfd8571@nixpkgs.nixlore.dev>
-References: <567542@nixpkgs.nixlore.dev> <567542.patch.4e71acfd8571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
+Date: Wed, 30 Sep 2026 00:56:50 +0000
+Message-ID: <567242.c5901944273@nixpkgs.nixlore.dev>
+In-Reply-To: <567242@nixpkgs.nixlore.dev>
+References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567542#discussion_r4139278740
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5901944273
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/v4l2-relayd.nix b/nixos/modules/services/video/v4l2-relayd.nix
-> @@ -52,6 +52,16 @@ let
-> [...]
->  
-> +        bufferCount = mkOption {
-> +          type = types.ints.positive;
-> +          default = 8;
-> +          description = ''
-> +            How many buffers to allocate for the v4l2loopback device. The
-> +            module default of 2 is too few for GStreamer to keep writing
-> +            while a consumer holds one.
+## `nixpkgs-review` result
 
-```suggestion
-            How many buffers to allocate for the v4l2loopback device.
-            The program default of 2 is not enough for consuming GStreamer.
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 567242 --additional-package nixosTests.paperclip`
+Commit: [`66aaa60e4f9aa22e6ba203b881e28c92d2a13446`](https://github.com/NixOS/nixpkgs/commit/66aaa60e4f9aa22e6ba203b881e28c92d2a13446) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66aaa60e4f9aa22e6ba203b881e28c92d2a13446..pull/567242/head))
+Merge: [`0a34243933d0fa77f4991b99032369239373f76b`](https://github.com/NixOS/nixpkgs/commit/0a34243933d0fa77f4991b99032369239373f76b)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/36651348304
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 2 packages failed to build:
+
+- nixosTests.paperclip
+- paperclip
