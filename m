@@ -1,19 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gnome-themes-extra: disable the GTK2 engine
-Date: Wed, 30 Sep 2026 22:35:29 +0000
-Message-ID: <568480.r5372742325@nixpkgs.nixlore.dev>
-In-Reply-To: <568480@nixpkgs.nixlore.dev>
-References: <568480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
+Date: Wed, 30 Sep 2026 22:54:01 +0000
+Message-ID: <568463.r5372864746@nixpkgs.nixlore.dev>
+In-Reply-To: <568463@nixpkgs.nixlore.dev>
+References: <568463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568480#pullrequestreview-5372742325
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463#pullrequestreview-5372864746
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-everforest-gtk-theme looks good
-
-Reviewed-by: imnotpoz <imnotpoz@users.noreply.github.com>
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
