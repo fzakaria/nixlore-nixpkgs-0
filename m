@@ -1,61 +1,53 @@
-From: "howozz" <howozz@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gtk4_4.22.4_=E2=86=92_4.24.0?=
-Date: Wed, 30 Sep 2026 20:37:20 +0000
-Message-ID: <568775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.4.3 -> 2.4.4
+Date: Wed, 30 Sep 2026 20:38:21 +0000
+Message-ID: <568582.c5919320874@nixpkgs.nixlore.dev>
+In-Reply-To: <568582@nixpkgs.nixlore.dev>
+References: <568582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568775
-X-GitHub-Login: howozz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568582#issuecomment-5919320874
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-### Package name
+Command: `nixpkgs-review pr 568582`
+Commit: [`0cbcfd46e62a750bcdb05b1665cee871da8f57f1`](https://github.com/NixOS/nixpkgs/commit/0cbcfd46e62a750bcdb05b1665cee871da8f57f1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cbcfd46e62a750bcdb05b1665cee871da8f57f1..pull/568582/head))
+Merge: [`40446e347e8a943e3b6b567e0688ec9eeca341c4`](https://github.com/NixOS/nixpkgs/commit/40446e347e8a943e3b6b567e0688ec9eeca341c4)
 
-gtk4
-
-### Upstream version
-
-4.24.0
-
-### Nixpkgs version
-
-4.22.4
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@bobby285271 @jtojnar @nekowinston @theCapypara @thunze
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36773542029/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 3 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python314Packages.pylamarzocco
+- python313Packages.pylamarzocco
+- tests.home-assistant-components.lamarzocco
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568775
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pylamarzocco
+- python314Packages.pylamarzocco
+- tests.home-assistant-components.lamarzocco
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pylamarzocco
+- python314Packages.pylamarzocco
