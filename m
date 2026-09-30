@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerobyte: 0.42.0 -> 0.43.1
-Date: Wed, 30 Sep 2026 10:28:25 +0000
-Message-ID: <568550.c5909388432@nixpkgs.nixlore.dev>
-In-Reply-To: <568550@nixpkgs.nixlore.dev>
-References: <568550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: init at 2026.76.0
+Date: Wed, 30 Sep 2026 10:32:17 +0000
+Message-ID: <568537.c5909441457@nixpkgs.nixlore.dev>
+In-Reply-To: <568537@nixpkgs.nixlore.dev>
+References: <568537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568550#issuecomment-5909388432
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568537#issuecomment-5909441457
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@NixOS/darwin-maintainers can someone build this on their machine?
