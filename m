@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wireshark: 4.6.8 -> 4.6.9
-Date: Wed, 30 Sep 2026 08:50:34 +0000
-Message-ID: <568540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: 4.6.8 -> 4.6.9
+Date: Wed, 30 Sep 2026 08:50:35 +0000
+Message-ID: <568540.patch.e2418b40f328@nixpkgs.nixlore.dev>
+In-Reply-To: <568540@nixpkgs.nixlore.dev>
+References: <568540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568540/commits/e2418b40f3286978919ca77054761b4f7d9f8e58
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #566515.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3aaca1b8f1191402d5c3949c85f21e3a4d8208f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568540
-base-commit: 78e9c786dc08cd4f3420c2395cd977206a9b1da2
+ pkgs/by-name/wi/wireshark/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wireshark/package.nix b/pkgs/by-name/wi/wireshark/package.nix
+index cd3f6b765956..09509eb4e535 100644
+--- a/pkgs/by-name/wi/wireshark/package.nix
++++ b/pkgs/by-name/wi/wireshark/package.nix
+@@ -60,7 +60,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wireshark-${if withQt then "qt" else "cli"}";
+-  version = "4.6.8";
++  version = "4.6.9";
+ 
+   outputs = [
+     "out"
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "wireshark";
+     owner = "wireshark";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qUC2k8LZQxmSu19jj1LHM+oQiF/ao+rV6wwRQhISuzk=";
++    hash = "sha256-AMI36rWrGCg7dnC+Qi1YQoMqW/uprFBAGX5krG56HNw=";
+   };
+ 
+   patches = [
