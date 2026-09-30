@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.183 -> 3.1.184
+Subject: Re: [PATCH 0/1] python3Packages.openrgb-python: 0.3.6 -> 0.3.7
 Date: Wed, 30 Sep 2026 20:35:39 +0000
-Message-ID: <568759.merged.1790800539@nixpkgs.nixlore.dev>
-In-Reply-To: <568759@nixpkgs.nixlore.dev>
-References: <568759@nixpkgs.nixlore.dev>
+Message-ID: <568762.merged.1790800539@nixpkgs.nixlore.dev>
+In-Reply-To: <568762@nixpkgs.nixlore.dev>
+References: <568762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568759
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568762
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f91a37ec2b6f62287d16b88ae7493207f92d416.
+Merged into master as 609af52166d68b5c93eb9544c342d90cbeed9007.
