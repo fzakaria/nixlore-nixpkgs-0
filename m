@@ -1,50 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enroot: fix build
-Date: Wed, 30 Sep 2026 14:35:50 +0000
-Message-ID: <568677.patch.138fbf471842@nixpkgs.nixlore.dev>
-In-Reply-To: <568677@nixpkgs.nixlore.dev>
-References: <568677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-actions-lock: init at 0.2.0
+Date: Wed, 30 Sep 2026 14:36:04 +0000
+Message-ID: <568617.rc4145813309@nixpkgs.nixlore.dev>
+In-Reply-To: <568617.rc4145614446@nixpkgs.nixlore.dev>
+References: <568617@nixpkgs.nixlore.dev> <568617.rc4145614446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568677/commits/138fbf47184267d5d5d81778d73b1c97315337cc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568617#discussion_r4145813309
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enroot/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/gh/gh-actions-lock/package.nix b/pkgs/by-name/gh/gh-actions-lock/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  # Avoid versionCheckHook because displaying the version requires the gh command.
+> +  installCheckPhase = ''
+> +    runHook preInstallCheck
+> +    "$out/bin/${finalAttrs.meta.mainProgram}" --help
+> +    runHook postInstallCheck
+> +  '';
+> +  doInstallCheck = true;
 
-diff --git a/pkgs/by-name/en/enroot/package.nix b/pkgs/by-name/en/enroot/package.nix
-index 23012ad74ae0..d61233563d38 100644
---- a/pkgs/by-name/en/enroot/package.nix
-+++ b/pkgs/by-name/en/enroot/package.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "enroot";
-   version = "4.2.1";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "enroot";
-@@ -21,7 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace Makefile \
--      --replace-fail 'git submodule update' 'echo git submodule update'
-+      --replace-fail \
-+        'git submodule update' \
-+        'echo git submodule update'
-+  ''
-+  # GCC >= 16 implicitly links `-latomic_asneeded`, which does not exist in the musl sysroot
-+  + lib.optionalString (stdenv.cc.isGNU && (lib.versionAtLeast stdenv.cc.version "16")) ''
-+    substituteInPlace Makefile \
-+      --replace-fail \
-+        '$(UTILS): LDFLAGS     += -pie -static-pie' \
-+        '$(UTILS): LDFLAGS     += -pie -static-pie -fno-link-libatomic'
-   '';
- 
-   makeTarget = "install";
+Sorry for the noise, but this PR is still a draft.
+
+Please keep it in draft for a few hours or days. I think setting the version in this package is important because it outputs the schema version in `--json`.
+I am updating this PR locally with a patch for the version string. But another issue is how to test it. This package does not show the version in `--help` and does not have `--version` flag.
+Also, even if I put empty workflow files in `passthru.tests`, it fails with auth token not found error for host github.com
