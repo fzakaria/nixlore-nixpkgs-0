@@ -1,15 +1,31 @@
-From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kitty: 0.48.2 -> 0.49.0
-Date: Wed, 30 Sep 2026 12:32:37 +0000
-Message-ID: <567503.closed.1790771557@nixpkgs.nixlore.dev>
-In-Reply-To: <567503@nixpkgs.nixlore.dev>
-References: <567503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: use `lib.getExe` or `lib.getExe'` when possible
+Date: Wed, 30 Sep 2026 12:36:40 +0000
+Message-ID: <567511.rc4144620677@nixpkgs.nixlore.dev>
+In-Reply-To: <567511.patch.9f608b0e0061@nixpkgs.nixlore.dev>
+References: <567511@nixpkgs.nixlore.dev> <567511.patch.9f608b0e0061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567503
-X-GitHub-Login: github-merge-queue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567511#discussion_r4144620677
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/doc/stdenv/multiple-output.chapter.md b/doc/stdenv/multiple-output.chapter.md
+> @@ -48,9 +48,9 @@ There is a special handling of the `debug` output, described at [](#stdenv-separ
+>  
+>  ### “Binaries first” {#multiple-output-file-binaries-first-convention}
+>  
+> -A commonly adopted convention in `nixpkgs` is that executables provided by the package are contained within its first output. This convention allows the dependent packages to reference the executables provided by packages in a uniform manner. For instance, provided with the knowledge that the `perl` package contains a `perl` executable it can be referenced as `${pkgs.perl}/bin/perl` within a Nix derivation that needs to execute a Perl script.
+> +A commonly adopted convention in `nixpkgs` is that executables provided by the package are contained within its first output. This convention allows the dependent packages to reference the executables provided by packages in a uniform manner. For instance, provided with the knowledge that the `perl` package contains a `perl` executable it can be referenced as `${pkgs.perl}/bin/perl` (or `lib.getExe pkgs.perl`) within a Nix derivation that needs to execute a Perl script.
+>  
+> -The `glibc` package is a deliberate single exception to the “binaries first” convention. The `glibc` has `libs` as its first output allowing the libraries provided by `glibc` to be referenced directly (e.g. `${glibc}/lib/ld-linux-x86-64.so.2`). The executables provided by `glibc` can be accessed via its `bin` attribute (e.g. `${lib.getBin stdenv.cc.libc}/bin/ldd`).
+> +The `glibc` package is a deliberate single exception to the “binaries first” convention. The `glibc` has `libs` as its first output allowing the libraries provided by `glibc` to be referenced directly (e.g. `${glibc}/lib/ld-linux-x86-64.so.2`). The executables provided by `glibc` can be accessed via its `bin` attribute (e.g. `${lib.getBin stdenv.cc.libc}/bin/ldd` or `lib.getExe' stdenv.cc.libc "lld"`).
+
+There is a typo in the change (`lld` instead of `ldd`).
+
+
+```suggestion
+The `glibc` package is a deliberate single exception to the “binaries first” convention. The `glibc` has `libs` as its first output allowing the libraries provided by `glibc` to be referenced directly (e.g. `${glibc}/lib/ld-linux-x86-64.so.2`). The executables provided by `glibc` can be accessed via its `bin` attribute (e.g. `${lib.getBin stdenv.cc.libc}/bin/ldd` or `lib.getExe' stdenv.cc.libc "ldd"`).
+```
