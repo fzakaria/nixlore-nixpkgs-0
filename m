@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpio: pin GNU info page 'updated' time to SDE
-Date: Tue, 29 Sep 2026 14:33:33 +0000
-Message-ID: <566569.merged.1790692413@nixpkgs.nixlore.dev>
-In-Reply-To: <566569@nixpkgs.nixlore.dev>
-References: <566569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.49.0->0.49.1
+Date: Wed, 30 Sep 2026 02:44:10 +0000
+Message-ID: <566605.merged.1790736250@nixpkgs.nixlore.dev>
+In-Reply-To: <566605@nixpkgs.nixlore.dev>
+References: <566605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566569
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566605
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4e395fcce560fb808a0e629e445a8e60e94a7848.
+Merged into master as 04f4222b4b2f0c2051bbbb41541ac2760b606661.
