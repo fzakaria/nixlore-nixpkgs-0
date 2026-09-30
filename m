@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KapJI" <KapJI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tea-dash: 0.3.8 -> 0.3.9
-Date: Wed, 30 Sep 2026 21:11:09 +0000
-Message-ID: <568768.c5919799716@nixpkgs.nixlore.dev>
-In-Reply-To: <568768@nixpkgs.nixlore.dev>
-References: <568768@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: eternal-terminal
+Date: Wed, 30 Sep 2026 21:13:31 +0000
+Message-ID: <568705.c5919839272@nixpkgs.nixlore.dev>
+In-Reply-To: <568705@nixpkgs.nixlore.dev>
+References: <568705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568768#issuecomment-5919799716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568705#issuecomment-5919839272
+X-GitHub-Login: KapJI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frantathefranta wants to merge this PR.
+The build fails for two separate reasons, both of which can be worked around from an overlay. With the patch below it builds on x86_64-linux, aarch64-linux and aarch64-darwin:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: frantathefranta is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: frantathefranta is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+1. abseil 20260817 needs C++20 (`std::partial_ordering`), but ET 7.0.0 pins `CMAKE_CXX_STANDARD 17`.
+2. Under C++20, the bundled `external_imported/ThreadPool/ThreadPool.h` uses `std::result_of`, which C++20 removed. libstdc++ still ships it, but libc++ does not, so darwin fails even after the standard bump.
+```nix
+eternal-terminal = prev.eternal-terminal.overrideAttrs (o: {
+  postPatch = (o.postPatch or "") + ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "CMAKE_CXX_STANDARD 17" "CMAKE_CXX_STANDARD 20"
+    substituteInPlace external_imported/ThreadPool/ThreadPool.h \
+      --replace-fail "std::result_of<F(Args...)>" "std::invoke_result<F, Args...>"
+  '';
+});
+```
+Disclosure: this diagnosis and workaround were produced with Claude Code (Claude Opus 5.5). I reviewed them and verified the builds on all three platforms on my own machines.
