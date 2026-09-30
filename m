@@ -1,34 +1,37 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "tioan" <mail@tioan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] grist-core: fix file imports (plugins/ dir, gVisor uid)
-Date: Wed, 30 Sep 2026 01:04:37 +0000
-Message-ID: <568446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] grist-core: install plugins directory
+Date: Wed, 30 Sep 2026 01:04:38 +0000
+Message-ID: <568446.patch.574dd20e1240@nixpkgs.nixlore.dev>
+In-Reply-To: <568446@nixpkgs.nixlore.dev>
+References: <568446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568446/commits/574dd20e1240514d7cf740bcd4f0716c21551f99
 X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+plugins/core/manifest.yml registers the built-in csv, xlsx and json
+parsers. Without it, every file import fails with "File format is not
+supported." because DocPluginManager finds no matching parser.
+Upstream's Dockerfile copies plugins/ as well.
 
-Fixes file imports (xlsx/csv/json) with `services.grist`, see #568407.
-
-- `grist-core: install plugins directory`: `plugins/core/manifest.yml` registers the built-in parsers; without it every import fails with "File format is not supported.". Upstream's Dockerfile copies it too.
-- `grist-core: run gVisor sandbox as container uid 0`: the module runs `runsc -rootless`, where only container uid 0 maps to the service user. With `os.getuid()` the sandboxed parser can't read the upload (`PermissionError: [Errno 13]`). Container uid 0 is the service user on the host, so no extra privileges.
-- `nixosTests.grist: test file import`: new subtest importing a CSV via `POST /api/docs` and reading the rows back.
-
-Tested: built `grist-core` with these changes and ran it unprivileged with `GRIST_SANDBOX_FLAVOR=gvisor`, `GVISOR_FLAGS="-rootless -platform=ptrace"`; the CSV import from the new subtest succeeds and runs inside `runsc`. I couldn't run the VM test locally (no KVM).
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tested basic functionality of all binary files
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-cc @sinavir
-
+Part of #568407.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568446
-base-commit: a11fc849ac1c10eb124b2c85a370055cb218112d
+ pkgs/by-name/gr/grist-core/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
+index dd37039ee313..6f121162bbbd 100644
+--- a/pkgs/by-name/gr/grist-core/package.nix
++++ b/pkgs/by-name/gr/grist-core/package.nix
+@@ -189,7 +189,7 @@ stdenv.mkDerivation (
+ 
+       mkdir -p "$out/grist-core"
+ 
+-      cp -r {_build,node_modules,sandbox,static,bower_components} "$out/grist-core"
++      cp -r {_build,node_modules,plugins,sandbox,static,bower_components} "$out/grist-core"
+       ${lib.optionalString enterpriseEdition ''
+         mkdir -p "$out/grist-core/ext"
+         cp -r ext/assets "$out/grist-core/ext/"
