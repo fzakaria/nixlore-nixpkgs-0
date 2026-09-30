@@ -1,50 +1,24 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.283 -> 2.1.285
-Date: Wed, 30 Sep 2026 05:54:36 +0000
-Message-ID: <568496.c5905041261@nixpkgs.nixlore.dev>
-In-Reply-To: <568496@nixpkgs.nixlore.dev>
-References: <568496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fleet: 4.90.1 -> 4.92.1
+Date: Wed, 30 Sep 2026 05:56:25 +0000
+Message-ID: <568498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568496#issuecomment-5905041261
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #568275.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 568496`
-Commit: [`fd4566874b5cc10de660aa0482d9809169582882`](https://github.com/NixOS/nixpkgs/commit/fd4566874b5cc10de660aa0482d9809169582882) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd4566874b5cc10de660aa0482d9809169582882..pull/568496/head))
-Merge: [`d725128981dcd0222469f7f86127f5beb6996474`](https://github.com/NixOS/nixpkgs/commit/d725128981dcd0222469f7f86127f5beb6996474)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/36675268208/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/568498
+base-commit: 1f5405d51c08776fb35a8dd8ecc33da81cb52f42
