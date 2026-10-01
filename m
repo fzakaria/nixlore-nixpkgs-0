@@ -1,17 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
-Date: Thu, 01 Oct 2026 18:32:43 +0000
-Message-ID: <569006.c5937970533@nixpkgs.nixlore.dev>
-In-Reply-To: <569006@nixpkgs.nixlore.dev>
-References: <569006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.evtx: 0.12.1 -> 0.13.1
+Date: Thu, 01 Oct 2026 18:33:14 +0000
+Message-ID: <568870.merged.1790879594@nixpkgs.nixlore.dev>
+In-Reply-To: <568870@nixpkgs.nixlore.dev>
+References: <568870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#issuecomment-5937970533
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568870
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @mweinelt pointed out the hydra will not build insecure packages, at least by default(https://github.com/NixOS/nixpkgs/blob/b0482ad6c6589599081b81166584732fc670451b/pkgs/top-level/release.nix#L45).
-
-I think building from master is also a very intermediate solution. I have asked the zotero people when we can expect zotero 11, hopefully I get an answer, at which point we can decide whether we can wait or what to do.
+Merged into master as 314e33c39a700c90c7e2c7db6aa3d67e6b0b26f7.
