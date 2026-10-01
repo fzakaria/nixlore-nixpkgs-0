@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agentaps: 0.3.1 -> 0.4.0
-Date: Thu, 01 Oct 2026 06:10:12 +0000
-Message-ID: <568807.merged.1790835012@nixpkgs.nixlore.dev>
-In-Reply-To: <568807@nixpkgs.nixlore.dev>
-References: <568807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.285 -> 2.1.286
+Date: Thu, 01 Oct 2026 06:10:43 +0000
+Message-ID: <568898.r5375576288@nixpkgs.nixlore.dev>
+In-Reply-To: <568898@nixpkgs.nixlore.dev>
+References: <568898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568807
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568898#pullrequestreview-5375576288
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423d7490521393827fef1365aa58d8288c67bcdd.
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
