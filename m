@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fribidi: 1.0.16 -> 1.0.17
-Date: Thu, 01 Oct 2026 11:02:33 +0000
-Message-ID: <565156.closed.1790852553@nixpkgs.nixlore.dev>
-In-Reply-To: <565156@nixpkgs.nixlore.dev>
-References: <565156@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_zulip:_5.12.4_?= =?utf-8?q?=E2=86=92_5.13.1?=
+Date: Thu, 01 Oct 2026 11:31:47 +0000
+Message-ID: <565186.closed.1790854307@nixpkgs.nixlore.dev>
+In-Reply-To: <565186@nixpkgs.nixlore.dev>
+References: <565186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565156
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565186
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
