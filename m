@@ -1,51 +1,47 @@
-From: "Anish Pallati" <i@anish.land>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/atuin: add nushell integration
-Date: Thu, 01 Oct 2026 08:48:13 +0000
-Message-ID: <568945.patch.ea4058dcad1e@nixpkgs.nixlore.dev>
-In-Reply-To: <568945@nixpkgs.nixlore.dev>
-References: <568945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/television: add nushell integration
+Date: Thu, 01 Oct 2026 08:48:15 +0000
+Message-ID: <568946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568945/commits/ea4058dcad1e0e0823ec8b5612c4853c8890bb1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568946
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- nixos/modules/programs/atuin.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+## Things done
 
-diff --git a/nixos/modules/programs/atuin.nix b/nixos/modules/programs/atuin.nix
-index c473c56e21f1..a14f426796e5 100644
---- a/nixos/modules/programs/atuin.nix
-+++ b/nixos/modules/programs/atuin.nix
-@@ -34,6 +34,11 @@ in
-       defaultText = lib.literalExpression "config.programs.fish.enable";
-     };
- 
-+    enableNushellIntegration = lib.mkEnableOption "Nushell integration" // {
-+      default = config.programs.nushell.enable;
-+      defaultText = lib.literalExpression "config.programs.nushell.enable";
-+    };
-+
-     flags = lib.mkOption {
-       type = lib.types.listOf lib.types.str;
-       default = [ ];
-@@ -161,6 +166,15 @@ in
-       ${lib.getExe cfg.package} init fish ${escapeShellArgs cfg.flags} | source
-     '';
- 
-+    programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
-+      source ${
-+        pkgs.runCommand "atuin-nushell-config.nu" { nativeBuildInputs = [ pkgs.writableTmpDirAsHomeHook ]; }
-+          ''
-+            ${lib.getExe cfg.package} init nu ${escapeShellArgs cfg.flags} > "$out"
-+          ''
-+      }
-+    '';
-+
-     systemd = lib.mkIf (cfg.daemon.enable && pkgs.stdenv.hostPlatform.isLinux) {
-       user.services.atuin-daemon = {
-         unitConfig = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568946
+base-commit: 5d7b59e180af74447274c33e18d758296f2a265b
