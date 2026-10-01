@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Thu, 01 Oct 2026 12:26:02 +0000
-Message-ID: <567803.merged.1790857562@nixpkgs.nixlore.dev>
-In-Reply-To: <567803@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] ceph: 20.2.3 -> 20.2.4 - #560576
+Date: Thu, 01 Oct 2026 12:35:13 +0000
+Message-ID: <567843.merged.1790858113@nixpkgs.nixlore.dev>
+In-Reply-To: <567843@nixpkgs.nixlore.dev>
+References: <567843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567843
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4144a74094fe4572e266f8a3431441deea6a423c.
+Merged into release-26.05 as 6aa11f150ef9fb04b9a4ecdfd27c99cc1233baa8.
