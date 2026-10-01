@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mosh: fails to build on x86_64-linux
-Date: Thu, 01 Oct 2026 16:28:40 +0000
-Message-ID: <569055.c5935784605@nixpkgs.nixlore.dev>
-In-Reply-To: <569055@nixpkgs.nixlore.dev>
-References: <569055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: fix build
+Date: Thu, 01 Oct 2026 16:29:41 +0000
+Message-ID: <568901.c5935802284@nixpkgs.nixlore.dev>
+In-Reply-To: <568901@nixpkgs.nixlore.dev>
+References: <568901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569055#issuecomment-5935784605
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568901#issuecomment-5935802284
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-already fixed in #568002
+Thanks!
