@@ -1,40 +1,32 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] biblioteca: 1.7 -> 1.8
-Date: Thu, 01 Oct 2026 19:46:37 +0000
-Message-ID: <569148.patch.beb9af9a4e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] commit: fix license
+Date: Thu, 01 Oct 2026 19:46:38 +0000
+Message-ID: <569148.patch.f1087fc95d77@nixpkgs.nixlore.dev>
 In-Reply-To: <569148@nixpkgs.nixlore.dev>
 References: <569148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/beb9af9a4e1a4ca04ebe8eedc17a316d5fab2a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/f1087fc95d77e4bdd5a47887df187529e452158b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/workbenchdev/Biblioteca/compare/v1.7...v1.8
+https://github.com/sonnyp/Commit/blob/2cd9a1a00bc25e34f8f6c8a6cc5c1ffd63e6e84b/data/re.sonny.Commit.metainfo.xml#L11
 ---
- pkgs/by-name/bi/biblioteca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/commit/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bi/biblioteca/package.nix b/pkgs/by-name/bi/biblioteca/package.nix
-index 8c8bba890b5c..5979b4a68ed7 100644
---- a/pkgs/by-name/bi/biblioteca/package.nix
-+++ b/pkgs/by-name/bi/biblioteca/package.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "biblioteca";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchFromGitHub {
-     owner = "workbenchdev";
-     repo = "Biblioteca";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-PRm/4t0f8AExOFXCcV7S+JIKkJgYP1gego2xTUbj7FY=";
-+    hash = "sha256-XhmtQyy4OMloeo+LVlNEnXW5KnkLmQq2B6J6W2Mjd1w=";
-   };
- 
-   patches = [
+diff --git a/pkgs/by-name/co/commit/package.nix b/pkgs/by-name/co/commit/package.nix
+index 093b16de4b0c..2e49d8370ae0 100644
+--- a/pkgs/by-name/co/commit/package.nix
++++ b/pkgs/by-name/co/commit/package.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Git commit message editor";
+     homepage = "https://github.com/sonnyp/Commit";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.gpl3Plus;
+     teams = [ lib.teams.gnome-circle ];
+     mainProgram = "re.sonny.Commit";
+     platforms = lib.platforms.linux;
