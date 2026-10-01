@@ -1,36 +1,51 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zoom-us: use the lib output of stdenv.cc in the FHS environment
-Date: Thu, 01 Oct 2026 04:43:51 +0000
-Message-ID: <568883.patch.af42fd2d45ab@nixpkgs.nixlore.dev>
-In-Reply-To: <568883@nixpkgs.nixlore.dev>
-References: <568883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: 7.0.1 -> 7.0.2
+Date: Thu, 01 Oct 2026 04:45:30 +0000
+Message-ID: <568884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568883/commits/af42fd2d45ab17d7954e3391541acaeea28c5dcd
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568884
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zoom only needs libstdc++, libatomic and libgomp at runtime, which live in gcc's
-lib output. Listing the full stdenv.cc.cc also pulls the compiler toolchain and
-its man pages into the FHS environment, adding roughly 295 MiB to its closure.
+Release notes: https://www.redmine.org/projects/redmine/wiki/Changelog_7_0#702-2026-09-30
 
-Assisted-by: OpenCode / DeepSeek V4.1 Flash
+26.05 PR: https://github.com/NixOS/nixpkgs/pull/568887
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/zo/zoom-us/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
-index 7553f252b63a..20dfc04afa6c 100644
---- a/pkgs/by-name/zo/zoom-us/package.nix
-+++ b/pkgs/by-name/zo/zoom-us/package.nix
-@@ -181,7 +181,7 @@ let
-       pkgs.pipewire
-       pkgs.qt6.qtbase
-       pkgs.qt6.qtdeclarative
--      pkgs.stdenv.cc.cc
-+      pkgs.stdenv.cc.cc.lib # only libstdc++, libatomic and libgomp are needed at runtime
-       pkgs.udev
-       pkgs.util-linux.lib # provides libuuid.so.1, which Zoom 7.2 links against
-       pkgs.wayland
+GitHub: https://github.com/NixOS/nixpkgs/pull/568884
+base-commit: c59305bab2065cfecc4944690d9eedbb56f3a9fa
