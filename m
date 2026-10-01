@@ -1,17 +1,27 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: Add `changelog` field to `meta` attrset
-Date: Thu, 01 Oct 2026 20:14:38 +0000
-Message-ID: <564308.c5939706345@nixpkgs.nixlore.dev>
-In-Reply-To: <564308@nixpkgs.nixlore.dev>
-References: <564308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lrcget: 2.1.0 -> 2.2.0
+Date: Thu, 01 Oct 2026 20:34:55 +0000
+Message-ID: <564408.c5940038803@nixpkgs.nixlore.dev>
+In-Reply-To: <564408@nixpkgs.nixlore.dev>
+References: <564408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564308#issuecomment-5939706345
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564408#issuecomment-5940038803
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient My upstream PR was merged, so now all Buildbox releases from the next release on-wards will have a changelog in their release data.
+## `nixpkgs-review` result
 
-I think this is now good to merge? Or should we wait?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564408`
+Commit: `b6f6f5d7003e2e5bc0ce5ba0eb9c4f1eb3580fbc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- lrcget
