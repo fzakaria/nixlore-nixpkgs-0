@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.banacorn.agda-mode: 0.10.2 -> 0.10.3
-Date: Thu, 01 Oct 2026 07:55:34 +0000
-Message-ID: <568791.merged.1790841334@nixpkgs.nixlore.dev>
-In-Reply-To: <568791@nixpkgs.nixlore.dev>
-References: <568791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.22.0 -> 2.23.0
+Date: Thu, 01 Oct 2026 07:56:04 +0000
+Message-ID: <568858.r5376509478@nixpkgs.nixlore.dev>
+In-Reply-To: <568858@nixpkgs.nixlore.dev>
+References: <568858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568791
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568858#pullrequestreview-5376509478
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1115cf158d30b1e1b5f1901ab72a2e713e4f709.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
