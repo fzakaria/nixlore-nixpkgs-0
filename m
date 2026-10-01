@@ -1,40 +1,53 @@
-From: "rntpts" <git@rntpts.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postfix: remove setgid from sendmail wrapper
-Date: Thu, 01 Oct 2026 09:24:35 +0000
-Message-ID: <568959.patch.be3c7b64ba35@nixpkgs.nixlore.dev>
-In-Reply-To: <568959@nixpkgs.nixlore.dev>
-References: <568959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mistral-common: 1.11.7 -> 1.12.0
+Date: Thu, 01 Oct 2026 09:27:21 +0000
+Message-ID: <568960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568959/commits/be3c7b64ba351d7dba2af88c52772f5960865b2f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568960
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postfix's sendmail is not supposed to be setgid or setuid as noted in
-it's manpage:
 
-> By design, this program is not set-user (or group) id.  It is
-> prepared to handle message content from untrusted, possibly remote,
-> users.
+## Things done
+
+Diff: https://github.com/mistralai/mistral-common/compare/v1.11.7...v1.12.0
+Changelog: https://github.com/mistralai/mistral-common/releases/tag/v1.12.0
+
+cc @bgamari
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/mail/postfix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-index cfc6a08895d1..a029814b7c74 100644
---- a/nixos/modules/services/mail/postfix.nix
-+++ b/nixos/modules/services/mail/postfix.nix
-@@ -892,9 +892,9 @@ in
-           program = "sendmail";
-           source = lib.getExe' cfg.package "sendmail";
-           owner = "root";
--          group = setgidGroup;
-+          group = "root";
-           setuid = false;
--          setgid = true;
-+          setgid = false;
-         };
- 
-         security.wrappers.mailq = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/568960
+base-commit: 5f42af5c6f16fc98b55e0fd9f74414dcc7f4c627
