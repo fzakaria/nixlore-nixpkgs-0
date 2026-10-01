@@ -1,48 +1,37 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedink: add macOS app bundles
-Date: Thu, 01 Oct 2026 12:23:25 +0000
-Message-ID: <522055.c5931362643@nixpkgs.nixlore.dev>
-In-Reply-To: <522055@nixpkgs.nixlore.dev>
-References: <522055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Contracts for file backups
+Date: Thu, 01 Oct 2026 21:32:10 +0000
+Message-ID: <522054.c5941052484@nixpkgs.nixlore.dev>
+In-Reply-To: <522054@nixpkgs.nixlore.dev>
+References: <522054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522055#issuecomment-5931362643
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#issuecomment-5941052484
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I got to this https://github.com/ibizaman/selfhostblocks/pull/873. It adds a full backup and restore NixOS VM test for Immich:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+1. Start Immich
+2. Take a backup
+3. Create an album (with nothing in it)
+4. Take a backup
+5. Restore first backup
+6. See album is not found
+7. Restore second backup
+8. See album is found
 
-Command: `nixpkgs-review pr 522055`
-Commit: [`d2b8c76e57c3e624605503e082a2e22b4c14a27b`](https://github.com/NixOS/nixpkgs/commit/d2b8c76e57c3e624605503e082a2e22b4c14a27b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2b8c76e57c3e624605503e082a2e22b4c14a27b..pull/522055/head))
-Merge: [`66a864e89d2fe2c8b8cd0c6c96930af0864fe2ef`](https://github.com/NixOS/nixpkgs/commit/66a864e89d2fe2c8b8cd0c6c96930af0864fe2ef)
+That PR builds on top of:
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36860513006/attempts/1
+- Adding the `before/after backup/restore` hooks to restic and borgbackup https://github.com/ibizaman/selfhostblocks/pull/870
+- Adding support for declarative admin user and onboarding flow skip in Immich https://github.com/ibizaman/selfhostblocks/pull/860
 
----
-### `x86_64-linux`
+A few interesting things:
 
-  :white_check_mark: 1 package built:
+- The backup test is generic. The service specific parts, like what asset to create in the service (for Immich, an album), are passed as function arguments and can thus be adapted per service. The flow stays the same for each service.
+- I took care to only use available API endpoints. No "hack" by toying with postgres directly. I'm hoping this will improve the long term maintenance. This led to some, let's say _interesting_, wait loops in bash which I abhor. These should live in a dedicated cli and some changes should be made upstream to make it easier.
+- The flow needs an API key. The user either needs to provide it or it is minted at bootstrap using the declaratively setup admin. I got the idea from https://github.com/applicative-systems/declarative-runtime/blob/main/services/forgejo/module.nix. My implementation is not robust but I'll work on that in due time.
 
-- freedink
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- freedink
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- freedink
+All in all, I quite like this and don't foresee any particular issue in implementing this for other services in SelfHostBlocks.
