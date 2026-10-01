@@ -1,42 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper-desktop: 2.11.0 -> 2.12.0
-Date: Thu, 01 Oct 2026 23:05:01 +0000
-Message-ID: <569216.c5942396766@nixpkgs.nixlore.dev>
-In-Reply-To: <569216@nixpkgs.nixlore.dev>
-References: <569216@nixpkgs.nixlore.dev>
+Subject: Re: Simplify and document team creation
+Date: Thu, 01 Oct 2026 23:05:51 +0000
+Message-ID: <569160.c5942405533@nixpkgs.nixlore.dev>
+In-Reply-To: <569160@nixpkgs.nixlore.dev>
+References: <569160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569216#issuecomment-5942396766
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569160#issuecomment-5942405533
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Okay, that's unfortunate.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+I see two orthogonal possible points of improvement
 
-Command: `nixpkgs-review pr 569216`
-Commit: [`77add76ce3c5ad91a869eb3ea8e1d03400b1d46b`](https://github.com/NixOS/nixpkgs/commit/77add76ce3c5ad91a869eb3ea8e1d03400b1d46b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77add76ce3c5ad91a869eb3ea8e1d03400b1d46b..pull/569216/head))
-Merge: [`9649a35724009e95f2a4a9045091572f5ec49dc0`](https://github.com/NixOS/nixpkgs/commit/9649a35724009e95f2a4a9045091572f5ec49dc0)
+1. add more `nixpkgs-maintainers` team-maintainers and/or a way to ping them (neither may be feasible)
+2. document a reccomended two-PR approach for team creation, where the first PR creates `lib.teams.foo` and the second PR populates its `github` entry, enabling some velocity.
 
-Triggered by @TyceHerrman (22066434)
-Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/36938300018/attempts/1
+----
 
-Download packages from cache:
+> I see a pending request to make a "coder" team (assuming it's the tool [coder/coder](https://github.com/coder/coder) ?). Does anyone know what that connects to?
 
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tyceherrman.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tyceherrman.cachix.org-1:O9aBx1h2nl8aS3yd1i7HXf+dqceCRYWQka2TaEAmQI8=
-  ' \
-  /nix/store/0k6lrj6ajsr6w4amb7d497zk5myq981m-harper-desktop-2.12.0
-```
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- harper-desktop
+I cannot find anything through searching, we could ask in a second issue.
