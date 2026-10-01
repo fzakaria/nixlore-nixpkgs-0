@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.22.0 -> 2.23.0
-Date: Thu, 01 Oct 2026 08:44:12 +0000
-Message-ID: <568858.c5927917108@nixpkgs.nixlore.dev>
-In-Reply-To: <568858@nixpkgs.nixlore.dev>
-References: <568858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.22.0 -> 2.23.0
+Date: Thu, 01 Oct 2026 08:45:15 +0000
+Message-ID: <568942.c5927932938@nixpkgs.nixlore.dev>
+In-Reply-To: <568942@nixpkgs.nixlore.dev>
+References: <568942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568858#issuecomment-5927917108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568942#issuecomment-5927932938
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #568942
+@NixOS/nixpkgs-merge-bot merge
