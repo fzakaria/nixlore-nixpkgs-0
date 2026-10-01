@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxmf: 1.1.1 -> 1.2.0
-Date: Thu, 01 Oct 2026 05:46:10 +0000
-Message-ID: <568840.r5375426758@nixpkgs.nixlore.dev>
-In-Reply-To: <568840@nixpkgs.nixlore.dev>
-References: <568840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 26.05.5 -> 26.09.1
+Date: Thu, 01 Oct 2026 05:48:52 +0000
+Message-ID: <568790.merged.1790833732@nixpkgs.nixlore.dev>
+In-Reply-To: <568790@nixpkgs.nixlore.dev>
+References: <568790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568840#pullrequestreview-5375426758
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568790
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as a13f0fefea92587f43594f2c5a64c281518d31cc.
