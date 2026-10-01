@@ -1,180 +1,126 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] caddy: 2.11.4 -> 2.11.7
-Date: Thu, 01 Oct 2026 21:17:12 +0000
-Message-ID: <569183.patch.4d43d16e5d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xcaddy: 0.4.6 -> 0.4.7
+Date: Thu, 01 Oct 2026 21:17:13 +0000
+Message-ID: <569183.patch.d8cd5d645718@nixpkgs.nixlore.dev>
 In-Reply-To: <569183@nixpkgs.nixlore.dev>
 References: <569183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569183/commits/4d43d16e5d6184b7b8393d3c6c8e4782c070c1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569183/commits/d8cd5d645718e99d2071b4ef3286b95d01d3f3aa
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caddy/package.nix      | 71 +++++++++++++++-----------
- pkgs/by-name/ca/caddy/plugins.nix      |  9 ++++
- pkgs/by-name/ca/caddy/plugins.test.nix |  2 +-
- 3 files changed, 50 insertions(+), 32 deletions(-)
+ pkgs/by-name/ca/caddy/plugins.test.nix        |  2 +-
+ .../xc/xcaddy/inject_version_info.diff        | 16 --------------
+ pkgs/by-name/xc/xcaddy/package.nix            | 22 +++++++++----------
+ .../xc/xcaddy/use_tmpdir_on_darwin.diff       | 13 -----------
+ 4 files changed, 12 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/by-name/xc/xcaddy/inject_version_info.diff
+ delete mode 100644 pkgs/by-name/xc/xcaddy/use_tmpdir_on_darwin.diff
 
-diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-index 0f544a4b22e9..23e44398b09f 100644
---- a/pkgs/by-name/ca/caddy/package.nix
-+++ b/pkgs/by-name/ca/caddy/package.nix
-@@ -1,37 +1,39 @@
- {
-   lib,
--  buildGoModule,
-+  stdenv,
-+  buildPackages,
-   callPackage,
-+  buildGoModule,
-   fetchFromGitHub,
--  testers,
--  nixosTests,
--  caddy,
-   installShellFiles,
--  stdenv,
--  writableTmpDirAsHomeHook,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  testers,
-+  nixosTests,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "caddy";
--  version = "2.11.4";
-+  version = "2.11.7";
- 
-   __structuredAttrs = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   src = fetchFromGitHub {
-     owner = "caddyserver";
-     repo = "caddy";
-     tag = "v${finalAttrs.version}";
-     # remember to update hashes for `dist` and `plugins` test!
--    hash = "sha256-wzk8KRZfDCbbjRlBwkoKAoMjOhV4xF3yuXUueqtl1xM=";
-+    hash = "sha256-6+USPwF6LzDWUjrNRL2ncxSz5KmqJM0L/6o03Lh8YD8=";
-   };
- 
--  vendorHash = "sha256-2GwSM7EKN9GwN6kte7CekpXIJ0vzHhhsnrs3TC6vTW4=";
-+  vendorHash = "sha256-kJOl5h9gSfEK6ROT/MYOkBUr6MhiNBlbZVZPqwNpbBk=";
- 
-   ldflags = [
-     "-s"
--    "-w"
--    "-X github.com/caddyserver/caddy/v2.CustomVersion=${finalAttrs.version}"
-+    "-X github.com/caddyserver/caddy/v2.CustomVersion=v${finalAttrs.version}"
-   ];
- 
-   # matches upstream since v2.8.0
-@@ -45,44 +47,51 @@ buildGoModule (finalAttrs: {
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
--  __darwinAllowLocalNetworking = true;
-+  checkFlags = [ "-skip=^TestReverseProxySNIPlaceHolder$" ];
- 
-   postInstall = ''
-     install -Dm644 ${finalAttrs.passthru.dist}/init/caddy.service ${finalAttrs.passthru.dist}/init/caddy-api.service -t $out/lib/systemd/system
- 
--    substituteInPlace $out/lib/systemd/system/caddy.service \
--      --replace-fail "/usr/bin/caddy" "$out/bin/caddy"
--    substituteInPlace $out/lib/systemd/system/caddy-api.service \
-+    substituteInPlace $out/lib/systemd/system/caddy.service $out/lib/systemd/system/caddy-api.service \
-       --replace-fail "/usr/bin/caddy" "$out/bin/caddy"
-   ''
--  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # Generating man pages and completions fail on cross-compilation
--    # https://github.com/NixOS/nixpkgs/issues/308283
--
--    $out/bin/caddy manpage --directory manpages
--    installManPage manpages/*
--
--    installShellCompletion --cmd caddy \
--      --bash <($out/bin/caddy completion bash) \
--      --fish <($out/bin/caddy completion fish) \
--      --zsh <($out/bin/caddy completion zsh)
--  '';
-+  + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      ${emulator} $out/bin/caddy manpage --directory manpages
-+      installManPage manpages/*
-+
-+      installShellCompletion --cmd caddy \
-+        --bash <(${emulator} $out/bin/caddy completion bash) \
-+        --fish <(${emulator} $out/bin/caddy completion fish) \
-+        --zsh <(${emulator} $out/bin/caddy completion zsh)
-+    ''
-+  );
- 
-   doInstallCheck = true;
-+  versionCheckKeepEnvironment = [ "HOME" ];
-   nativeInstallCheckInputs = [
--    writableTmpDirAsHomeHook
-     versionCheckHook
-+    writableTmpDirAsHomeHook
-   ];
--  versionCheckKeepEnvironment = [ "HOME" ];
- 
-   passthru = {
--    withPlugins = callPackage ./plugins.nix { inherit caddy; };
-+    withPlugins = callPackage ./plugins.nix { caddy = finalAttrs.finalPackage; };
- 
-     dist = fetchFromGitHub {
-       owner = "caddyserver";
-       repo = "dist";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-oRQfQH1GKjAjVMj+dZo1f1+HOaOdJIyEfod0iGLYcc8=";
-+      hash = "sha256-KvdaqiX06I1ft+p67J1ISgP512SoZ4syDzfe888ZqGI=";
-+    };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--custom-dep"
-+        "dist"
-+      ];
-     };
- 
-     tests = {
-diff --git a/pkgs/by-name/ca/caddy/plugins.nix b/pkgs/by-name/ca/caddy/plugins.nix
-index 2b0910f848ba..2dfb72c98028 100644
---- a/pkgs/by-name/ca/caddy/plugins.nix
-+++ b/pkgs/by-name/ca/caddy/plugins.nix
-@@ -63,6 +63,15 @@ caddy.overrideAttrs (
-         git
-       ];
-       dontUnpack = true;
-+
-+      env.GOTOOLCHAIN = "local";
-+
-+      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-+        "GIT_PROXY_COMMAND"
-+        "SOCKS_SERVER"
-+        "GOPROXY"
-+      ];
-+
-       buildPhase =
-         let
-           withArgs = concatMapStrings (plugin: "--with ${plugin} ") pluginsSorted;
 diff --git a/pkgs/by-name/ca/caddy/plugins.test.nix b/pkgs/by-name/ca/caddy/plugins.test.nix
-index 7c223c860436..e34d19fa25b4 100644
+index e34d19fa25b4..70bb530a8480 100644
 --- a/pkgs/by-name/ca/caddy/plugins.test.nix
 +++ b/pkgs/by-name/ca/caddy/plugins.test.nix
 @@ -14,7 +14,7 @@
  
          package = pkgs.caddy.withPlugins {
            plugins = [ "github.com/caddyserver/replace-response@v0.0.0-20250618171559-80962887e4c6" ];
--          hash = "sha256-oj0IpspxslpNZbJFsexh0W2Sja19XRUsbShoCuY6qkQ=";
-+          hash = "sha256-ZXv/2HW/tiUl9/1xmVjZHjCeuLZknVWN7hM20uJXPto=";
+-          hash = "sha256-ZXv/2HW/tiUl9/1xmVjZHjCeuLZknVWN7hM20uJXPto=";
++          hash = "sha256-RvnrhgktjwNkG/3/th2q/ec6g7fMfGn6qLlGcz2B4TI=";
          };
  
          globalConfig = ''
+diff --git a/pkgs/by-name/xc/xcaddy/inject_version_info.diff b/pkgs/by-name/xc/xcaddy/inject_version_info.diff
+deleted file mode 100644
+index 4d87aa687878..000000000000
+--- a/pkgs/by-name/xc/xcaddy/inject_version_info.diff
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/cmd/main.go b/cmd/main.go
+-index ede7cd8..c553140 100644
+---- a/cmd/main.go
+-+++ b/cmd/main.go
+-@@ -401,8 +401,11 @@ func splitWith(arg string) (module, version, replace string, err error) {
+- 	return
+- }
+-
+-+var customVersion string
+-+
+- // xcaddyVersion returns a detailed version string, if available.
+- func xcaddyVersion() string {
+-+	return customVersion
+- 	mod := goModule()
+- 	ver := mod.Version
+- 	if mod.Sum != "" {
+diff --git a/pkgs/by-name/xc/xcaddy/package.nix b/pkgs/by-name/xc/xcaddy/package.nix
+index c73018fc6f83..ae92e2b86dab 100644
+--- a/pkgs/by-name/xc/xcaddy/package.nix
++++ b/pkgs/by-name/xc/xcaddy/package.nix
+@@ -2,33 +2,33 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "xcaddy";
+-  version = "0.4.6";
++  version = "0.4.7";
++
++  __structuredAttrs = true;
+ 
+   subPackages = [ "cmd/xcaddy" ];
+ 
+   src = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "xcaddy";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-SXCOKrGaTwcdrVhPenQGjdBaDl8/bUGmm1B3spk8eUA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-q69Ey6gf/Uyui9x3nKkGFHiwTpMB0N3ix89JLgTsR1A=";
+   };
+ 
+-  patches = [
+-    ./inject_version_info.diff
+-    ./use_tmpdir_on_darwin.diff
+-  ];
+-
+   ldflags = [
+     "-s"
+-    "-w"
+-    "-X github.com/caddyserver/xcaddy/cmd.customVersion=v${finalAttrs.version}"
++    "-X github.com/caddyserver/xcaddy/cmd.CustomVersion=v${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-K5+Gj4Lqla6q9vx95BtCS67mZMWkMjgIHVYpBUdx/Wc=";
++  vendorHash = "sha256-bZs+2XrwVwfJdNLBZk6FPNi26ctVQ82ywesEU0o5Gkc=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   meta = {
+     homepage = "https://github.com/caddyserver/xcaddy";
+diff --git a/pkgs/by-name/xc/xcaddy/use_tmpdir_on_darwin.diff b/pkgs/by-name/xc/xcaddy/use_tmpdir_on_darwin.diff
+deleted file mode 100644
+index 064d8feb5a05..000000000000
+--- a/pkgs/by-name/xc/xcaddy/use_tmpdir_on_darwin.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/builder.go b/builder.go
+-index ed6c5ef..36e8055 100644
+---- a/builder.go
+-+++ b/builder.go
+-@@ -200,7 +200,7 @@ func NewReplace(old, new string) Replace {
+- // It is the caller's responsibility to remove the folder when finished.
+- func newTempFolder() (string, error) {
+- 	var parentDir string
+--	if runtime.GOOS == "darwin" {
+-+	if false && runtime.GOOS == "darwin" {
+- 		// After upgrading to macOS High Sierra, Caddy builds mysteriously
+- 		// started missing the embedded version information that -ldflags
+- 		// was supposed to produce. But it only happened on macOS after
