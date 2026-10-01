@@ -1,39 +1,41 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] commit: 4.5 -> 4.6
-Date: Thu, 01 Oct 2026 19:46:39 +0000
-Message-ID: <569148.patch.231e0d2f4f09@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] constrict: 26.2 -> 26.4
+Date: Thu, 01 Oct 2026 19:46:40 +0000
+Message-ID: <569148.patch.45d0cb1f8200@nixpkgs.nixlore.dev>
 In-Reply-To: <569148@nixpkgs.nixlore.dev>
 References: <569148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/231e0d2f4f09b7e2855bffee861ad4db620218e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/45d0cb1f820006c1dbb90184b30b086786a02d29
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/sonnyp/Commit/compare/v4.5...v4.6
+diff: https://gitlab.gnome.org/World/Constrict/-/compare/26.2...26.4
 ---
- pkgs/by-name/co/commit/package.nix | 4 ++--
+ pkgs/by-name/co/constrict/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/commit/package.nix b/pkgs/by-name/co/commit/package.nix
-index 2e49d8370ae0..73a6cde6da47 100644
---- a/pkgs/by-name/co/commit/package.nix
-+++ b/pkgs/by-name/co/commit/package.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/co/constrict/package.nix b/pkgs/by-name/co/constrict/package.nix
+index fe5c9a0ef8e9..1fcd49ff7f20 100644
+--- a/pkgs/by-name/co/constrict/package.nix
++++ b/pkgs/by-name/co/constrict/package.nix
+@@ -21,7 +21,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "commit";
--  version = "4.5";
-+  version = "4.6";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "constrict";
+-  version = "26.2";
++  version = "26.4";
+   pyproject = false; # Built with meson
  
-   src = fetchFromGitHub {
-     owner = "sonnyp";
-     repo = "Commit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PyxByqvTK/B5Kr+uRZTZxsHcfhLqAjZrJ0/hW7m8zVQ=";
-+    hash = "sha256-daLXle+J4Skf4pHUOnqGRgf+HuCmoCm2HofnSQhM2fo=";
-     fetchSubmodules = true;
+   src = fetchFromGitLab {
+@@ -29,7 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "World";
+     repo = "Constrict";
+     tag = finalAttrs.version;
+-    hash = "sha256-SkfutiBi0Y7gNx5PyTaSzVw/5rU/0ULxbtf2606i2wA=";
++    hash = "sha256-UYdWPjwemqhGGk+GfTzPc2IpVdCCNerbXnwx31rmZIg=";
    };
  
+   nativeBuildInputs = [
