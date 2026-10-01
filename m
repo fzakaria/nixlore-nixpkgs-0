@@ -1,66 +1,45 @@
-From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazarus: fix build
-Date: Thu, 01 Oct 2026 06:23:51 +0000
-Message-ID: <568901.c5925938732@nixpkgs.nixlore.dev>
-In-Reply-To: <568901@nixpkgs.nixlore.dev>
-References: <568901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.21.1 -> 1.21.2
+Date: Thu, 01 Oct 2026 06:25:17 +0000
+Message-ID: <568828.c5925954879@nixpkgs.nixlore.dev>
+In-Reply-To: <568828@nixpkgs.nixlore.dev>
+References: <568828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568901#issuecomment-5925938732
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568828#issuecomment-5925954879
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-Command: `nixpkgs-review pr 568901`
-Commit: `ba994fb04ff3f4771fb8c34f59b81f6c71c2710e`
+Command: `nixpkgs-review pr 568828`
+Commit: [`ba8e4dba185eea328b9ba03a86672fe42629bb41`](https://github.com/NixOS/nixpkgs/commit/ba8e4dba185eea328b9ba03a86672fe42629bb41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba8e4dba185eea328b9ba03a86672fe42629bb41..pull/568828/head))
+Merge: [`cad9c051f049f0dccf3cbba26de45ae7de528a5d`](https://github.com/NixOS/nixpkgs/commit/cad9c051f049f0dccf3cbba26de45ae7de528a5d)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/36824326565/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  ❌ 1 package failed to build:
-
-- transgui
-
-  ✅ 12 packages built:
-
-- doublecmd
-- ddrescueview
-- cudatext (cudatext-qt)
-- lazarus
-- lazarus-qt5
-- lazpaint
-- cudatext-gtk
-- lazarus-qt6
-- heidisql
-- peazip
-- tomboy-ng
-- goverlay
+- lagrange
+- lagrange-tui
 
 ---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
 
-transgui
-<pre>/nix/store/d77xs8h07m5x6yfjxbpmj5acgmhdvn0c-lazarus-gtk3-4.8-0/share/lazarus/lcl/interfaces/./gtk2/gtk2extra.inc(36,22) Hint: (5057) Local variable &quot;Value&quot; does not seem to be initialized
-/nix/store/d77xs8h07m5x6yfjxbpmj5acgmhdvn0c-lazarus-gtk3-4.8-0/share/lazarus/lcl/interfaces/./gtk2/gtk2extra.pp(39,1) Error: (9003) Can&#x27;t create object file: /homeless-shelter/.lazarus/lib/units/x86_64-linux/gtk2/gtk2extra.o (error code: 2)
-/nix/store/d77xs8h07m5x6yfjxbpmj5acgmhdvn0c-lazarus-gtk3-4.8-0/share/lazarus/lcl/interfaces/./gtk2/gtk2extra.pp(39,1) Fatal: Can&#x27;t create object /homeless-shelter/.lazarus/lib/units/x86_64-linux/gtk2/gtk2extra.o
-Fatal: (1018) Compilation aborted
-Error: /nix/store/jw7p91vl0cvnsas3gk9planrr9m52vkw-fpc-3.2.2/bin/ppcx64 returned an error exitcode
+- lagrange
+- lagrange-tui
 
-  $00000000004AC0FA
-  $00000000004A78B5
-  $000000000040310A
-  $000000000050EB79
-  $0000000000585CE9
-  $0000000000581C16
-  $00000000005FFF0F
-  $0000000000514878
-  $0000000000976DFE
-Error: (lazbuild) Error writing file
-Unable to write state file &quot;/homeless-shelter/.lazarus/lib/units/x86_64-linux/gtk2/lcl.compiled&quot;
-of package LCL 4.8.
-Error: Unable to create file &quot;/homeless-shelter/.lazarus/lib/units/x86_64-linux/gtk2/lcl.compiled&quot;: No such file or directory
-lazbuild is non interactive, aborting now.</pre>
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- lagrange
+- lagrange-tui
