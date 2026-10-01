@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.13.4 -> 1.14.0
-Date: Thu, 01 Oct 2026 11:41:56 +0000
-Message-ID: <568966.c5930578029@nixpkgs.nixlore.dev>
-In-Reply-To: <568966@nixpkgs.nixlore.dev>
-References: <568966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: fix build
+Date: Thu, 01 Oct 2026 11:43:56 +0000
+Message-ID: <568722.c5930606058@nixpkgs.nixlore.dev>
+In-Reply-To: <568722@nixpkgs.nixlore.dev>
+References: <568722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568966#issuecomment-5930578029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568722#issuecomment-5930606058
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #568995
+@surfaceflinger is this good to go?
