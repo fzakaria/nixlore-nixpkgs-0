@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansifilter: 2.23 -> 2.24
-Date: Thu, 01 Oct 2026 13:02:01 +0000
-Message-ID: <569024.patch.69e2510bab2e@nixpkgs.nixlore.dev>
-In-Reply-To: <569024@nixpkgs.nixlore.dev>
-References: <569024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smplayer: add flag -Wunused-but-set-variable=0
+Date: Thu, 01 Oct 2026 13:05:04 +0000
+Message-ID: <569019.rc4155659524@nixpkgs.nixlore.dev>
+In-Reply-To: <569019.patch.b31a79c49ff3@nixpkgs.nixlore.dev>
+References: <569019@nixpkgs.nixlore.dev> <569019.patch.b31a79c49ff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569024/commits/69e2510bab2e8920f9775eb795824733771fbd20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569019#discussion_r4155659524
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansifilter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sm/smplayer/package.nix b/pkgs/by-name/sm/smplayer/package.nix
+> @@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    makeFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+> +  # https://github.com/smplayer-dev/smplayer/issues/1318
+> +  env.NIX_CFLAGS_COMPILE = "-Wunused-but-set-variable=0";
 
-diff --git a/pkgs/by-name/an/ansifilter/package.nix b/pkgs/by-name/an/ansifilter/package.nix
-index 745e150637f8..cf6325e08216 100644
---- a/pkgs/by-name/an/ansifilter/package.nix
-+++ b/pkgs/by-name/an/ansifilter/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ansifilter";
--  version = "2.23";
-+  version = "2.24";
- 
-   src = fetchFromGitLab {
-     owner = "saalen";
-     repo = "ansifilter";
-     tag = finalAttrs.version;
--    hash = "sha256-mWqpHfTzVMCHPnDFZ26rQusEWKxaMjQxl8xwDyiLBrc=";
-+    hash = "sha256-0ghiBiZ9gPFwQS3rMmAy6PCopZUdsVMVQsFRs0ehMaU=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
+```
+small nit which you can disregard if you want (i'm happy to merge in a little bit even if you don't apply this), but i think this conveys the intent a little bit better than `=0`.
