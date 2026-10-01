@@ -1,59 +1,106 @@
-From: "rokokol" <rokokol@users.noreply.github.com>
+From: "ilyusha" <github@rokokol.art>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smartd: run the notify script for systembus-notify alone
-Date: Thu, 01 Oct 2026 12:50:32 +0000
-Message-ID: <569022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smartd: run the notify script for systembus-notify alone
+Date: Thu, 01 Oct 2026 12:50:33 +0000
+Message-ID: <569022.patch.4ab248688b04@nixpkgs.nixlore.dev>
+In-Reply-To: <569022@nixpkgs.nixlore.dev>
+References: <569022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569022/commits/4ab248688b04eb50402b39131f0626f143f9b6af
 X-GitHub-Login: rokokol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The smartd module passes `-M exec <notify script>` to smartd only when mail, wall or x11 notifications are enabled. The condition does not include `systembus-notify`. With `notifications.wall.enable = false` and `notifications.systembus-notify.enable = true`, the script contains the `dbus-send` call, but smartd never runs it. A failing disk then sends no alert, and smartd writes the problem only to the journal.
+The module passes `-M exec` to smartd only when mail, wall or x11 is
+enabled. With `notifications.wall.enable = false` and
+`notifications.systembus-notify.enable = true`, the notify script
+contains the dbus-send call, but smartd never runs the script. A failing
+disk then sends no alert.
 
-This PR adds `ns.enable` to the condition. It also adds `nixosTests.smartd`, the first NixOS test for this module. The test gives the VM an emulated NVMe disk, because QEMU's NVMe controller answers SMART queries. It enables `notifications.test` so that smartd sends one test alert at startup, and it waits for that alert as a D-Bus signal on the system bus.
+Add `ns.enable` to the condition. Add a NixOS test that emulates an NVMe
+disk, sends the smartd test alert and waits for the D-Bus signal.
 
-Testing:
-
-- `nix build -L --file . nixosTests.smartd` fails without the module change: smartd never runs the notify script, and the wait times out after 60 seconds
-- The same command passes with the module change
-- With `dbus-send --system` changed to `--session` in the notify script, the test fails again. Thus the test checks that the alert arrives on the system bus, not only that smartd runs the script
-
-I used Claude Code (claude-opus-5-5) to find the cause, write the change and the test, run the test commands above, and draft this text. I reviewed the change and this text before submission.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code:claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569022
-base-commit: 3ec1b8b9034fb5c806124324b0e4bc5e50a4f13c
+ nixos/modules/services/monitoring/smartd.nix |  2 +-
+ nixos/tests/all-tests.nix                    |  1 +
+ nixos/tests/smartd.nix                       | 44 ++++++++++++++++++++
+ 3 files changed, 46 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/smartd.nix
+
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 4eaf17be76d1..41c3ff055c53 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -61,7 +61,7 @@ let
+     ''}
+   '';
+ 
+-  notifyOpts = lib.optionalString (nm.enable || nw.enable || nx.enable) (
++  notifyOpts = lib.optionalString (nm.enable || ns.enable || nw.enable || nx.enable) (
+     "-m <nomailer> -M exec ${smartdNotify} " + lib.optionalString cfg.notifications.test "-M test "
+   );
+ 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a446bad2b517..6270af2d5042 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1697,6 +1697,7 @@ in
+   slipshow = runTest ./slipshow.nix;
+   slurm = runTest ./slurm.nix;
+   slurm-pam = runTest ./slurm-pam.nix;
++  smartd = runTest ./smartd.nix;
+   smokeping = runTest ./smokeping.nix;
+   snapcast = runTest ./snapcast.nix;
+   snapper = runTest ./snapper.nix;
+diff --git a/nixos/tests/smartd.nix b/nixos/tests/smartd.nix
+new file mode 100644
+index 000000000000..7c91c0965cf7
+--- /dev/null
++++ b/nixos/tests/smartd.nix
+@@ -0,0 +1,44 @@
++{ ... }:
++{
++  name = "smartd";
++
++  nodes.machine = {
++    # QEMU's NVMe controller answers SMART queries, which a virtio disk does not.
++    virtualisation.qemu.options = [
++      "-drive if=none,id=smartnvme,format=raw,file=null-co://"
++      "-device nvme,serial=smartdtest,drive=smartnvme"
++    ];
++
++    services.smartd = {
++      enable = true;
++      autodetect = false;
++      devices = [ { device = "/dev/nvme0"; } ];
++      notifications = {
++        # Send one test alert per device when smartd starts.
++        test = true;
++        systembus-notify.enable = true;
++        # wall is on by default; turn it off so systembus-notify is the only channel.
++        wall.enable = false;
++      };
++    };
++  };
++
++  testScript = ''
++    from datetime import timedelta
++
++    machine.wait_for_unit("multi-user.target")
++
++    # Listen on the system bus before smartd sends its test alert.
++    # The monitor logs its own name signal once it is attached.
++    machine.succeed(
++        "systemd-run --unit=busmon -p StandardOutput=file:/tmp/busmon.log dbus-monitor --system"
++    )
++    machine.wait_until_succeeds("grep -qE 'member=Name(Acquired|Lost)' /tmp/busmon.log")
++
++    machine.succeed("systemctl restart smartd.service")
++    machine.wait_until_succeeds(
++        "grep -q 'Problem detected with disk' /tmp/busmon.log",
++        timeout=timedelta(seconds=60),
++    )
++  '';
++}
