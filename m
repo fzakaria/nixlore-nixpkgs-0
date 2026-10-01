@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-completion: 9.7.1 -> 9.8.0
-Date: Thu, 01 Oct 2026 17:43:55 +0000
-Message-ID: <568969.merged.1790876635@nixpkgs.nixlore.dev>
-In-Reply-To: <568969@nixpkgs.nixlore.dev>
-References: <568969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Thu, 01 Oct 2026 17:44:20 +0000
+Message-ID: <569006.c5937085154@nixpkgs.nixlore.dev>
+In-Reply-To: <569006@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568969
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#issuecomment-5937085154
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b6dfd186ff5ff4ed3deff1ba39f9adb84730c24.
+The plan is to merge this soon, then Hydra will build it for us :)
+I assume picking the fixes would be a nightmare, nothing I will do. The only other viable thing would be to go to the development branch which builds against Firefox 153.
