@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "theeasternfurry" <theeasternfurry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedx-python: 7.4.0 -> 7.5.0
-Date: Thu, 01 Oct 2026 23:10:18 +0000
-Message-ID: <569219.c5942454957@nixpkgs.nixlore.dev>
-In-Reply-To: <569219@nixpkgs.nixlore.dev>
-References: <569219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termusic: build with mpv, gstreamer and cover support
+Date: Thu, 01 Oct 2026 23:22:01 +0000
+Message-ID: <569149.r5386731613@nixpkgs.nixlore.dev>
+In-Reply-To: <569149@nixpkgs.nixlore.dev>
+References: <569149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569219#issuecomment-5942454957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569149#pullrequestreview-5386731613
+X-GitHub-Login: theeasternfurry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks great. These should have been enabled long ago.
 
-Command: `nixpkgs-review pr 569219`
-Commit: `91c855b4ef8e5eaf9dc1ebfd8af8a94435e8603a`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- cyclonedx-python
-- sbom-compliance-tool
+Reviewed-by: theeasternfurry <theeasternfurry@users.noreply.github.com>
