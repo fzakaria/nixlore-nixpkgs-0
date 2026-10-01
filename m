@@ -1,47 +1,77 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonDocs: 3.14.7 -> 3.14.8
-Date: Thu, 01 Oct 2026 10:04:23 +0000
-Message-ID: <568971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonDocs: 3.14.7 -> 3.14.8
+Date: Thu, 01 Oct 2026 10:04:24 +0000
+Message-ID: <568971.patch.ac3e9e72bd8d@nixpkgs.nixlore.dev>
+In-Reply-To: <568971@nixpkgs.nixlore.dev>
+References: <568971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568971/commits/ac3e9e72bd8de68fd1a11beda3c4df3e55cc6cd0
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic ~functionality of all binary files, usually in `./result/bin/`.~ contents of documentation in the different formats.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568971
-base-commit: 449715474577e86dab88b3ebc99341f76beace03
+ .../interpreters/python/cpython/docs/3.14-html.nix          | 6 +++---
+ .../interpreters/python/cpython/docs/3.14-texinfo.nix       | 6 +++---
+ .../interpreters/python/cpython/docs/3.14-text.nix          | 6 +++---
+ 3 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/docs/3.14-html.nix b/pkgs/development/interpreters/python/cpython/docs/3.14-html.nix
+index 3791213f40a1..9fd38c1dbb5f 100644
+--- a/pkgs/development/interpreters/python/cpython/docs/3.14-html.nix
++++ b/pkgs/development/interpreters/python/cpython/docs/3.14-html.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation {
+   pname = "python314-docs-html";
+-  version = "3.14.7";
++  version = "3.14.8";
+ 
+   src = fetchurl {
+-    url = "https://www.python.org/ftp/python/doc/3.14.7/python-3.14.7-docs-html.tar.bz2";
+-    sha256 = "sha256-1IS3hOw1xXdsX/VfgfqYS1JRo4tTKyS7AOQxSL1z/+k=";
++    url = "https://www.python.org/ftp/python/doc/3.14.8/python-3.14.8-docs-html.tar.bz2";
++    sha256 = "sha256-+6/XHOClP7P9hMtWq2YOgTh6iGvT+tqJhkekN7lCxT0=";
+   };
+   installPhase = ''
+     mkdir -p $out/share/doc/python314
+diff --git a/pkgs/development/interpreters/python/cpython/docs/3.14-texinfo.nix b/pkgs/development/interpreters/python/cpython/docs/3.14-texinfo.nix
+index 44c1e6087085..5650e9abf695 100644
+--- a/pkgs/development/interpreters/python/cpython/docs/3.14-texinfo.nix
++++ b/pkgs/development/interpreters/python/cpython/docs/3.14-texinfo.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation {
+   pname = "python314-docs-texinfo";
+-  version = "3.14.7";
++  version = "3.14.8";
+ 
+   src = fetchurl {
+-    url = "https://www.python.org/ftp/python/doc/3.14.7/python-3.14.7-docs-texinfo.tar.bz2";
+-    sha256 = "sha256-FezukFw4rQTPbc8CUB1Afn3VgEDCvgaZAUGp+wv7AmI=";
++    url = "https://www.python.org/ftp/python/doc/3.14.8/python-3.14.8-docs-texinfo.tar.bz2";
++    sha256 = "sha256-xSzL8/kZRFhsaqpFDAtI5G6cGEuB8Q1tqeuUtVRiGPY=";
+   };
+   installPhase = ''
+     mkdir -p $out/share/info
+diff --git a/pkgs/development/interpreters/python/cpython/docs/3.14-text.nix b/pkgs/development/interpreters/python/cpython/docs/3.14-text.nix
+index b5496fb67648..21b857a816d6 100644
+--- a/pkgs/development/interpreters/python/cpython/docs/3.14-text.nix
++++ b/pkgs/development/interpreters/python/cpython/docs/3.14-text.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation {
+   pname = "python314-docs-text";
+-  version = "3.14.7";
++  version = "3.14.8";
+ 
+   src = fetchurl {
+-    url = "https://www.python.org/ftp/python/doc/3.14.7/python-3.14.7-docs-text.tar.bz2";
+-    sha256 = "sha256-CTat/lWLaXZ/50nMy/mddBxMG8CS13g6pGW2V0jRMoo=";
++    url = "https://www.python.org/ftp/python/doc/3.14.8/python-3.14.8-docs-text.tar.bz2";
++    sha256 = "sha256-gZe6uz50Mb/eCpy3lnNZb38jArG4P6B3taEtLsjRDr8=";
+   };
+   installPhase = ''
+     mkdir -p $out/share/doc/python314
