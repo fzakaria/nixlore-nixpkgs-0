@@ -1,15 +1,24 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-cli: 2.0.8 -> 2.0.9
-Date: Thu, 01 Oct 2026 12:15:03 +0000
-Message-ID: <568999.c5931192576@nixpkgs.nixlore.dev>
-In-Reply-To: <568999@nixpkgs.nixlore.dev>
-References: <568999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] stremio-linux-shell: 1.2.0 -> 1.2.1
+Date: Thu, 01 Oct 2026 12:15:13 +0000
+Message-ID: <569002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568999#issuecomment-5931192576
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #568957.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569002
+base-commit: 6a5fdf866927a1486952914e676225967a8dfbd6
