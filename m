@@ -1,36 +1,60 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: disable timing sensitive tests
-Date: Thu, 01 Oct 2026 20:05:29 +0000
-Message-ID: <569158.patch.c63798189668@nixpkgs.nixlore.dev>
-In-Reply-To: <569158@nixpkgs.nixlore.dev>
-References: <569158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: gnome-circle 2026-10-01 updates
+Date: Thu, 01 Oct 2026 20:16:22 +0000
+Message-ID: <569148.c5939737027@nixpkgs.nixlore.dev>
+In-Reply-To: <569148@nixpkgs.nixlore.dev>
+References: <569148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569158/commits/c63798189668e54d7978d7ff60f4c915e64c1224
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148#issuecomment-5939737027
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypdf/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result for [#569148](https://github.com/NixOS/nixpkgs/pull/569148)
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 930b1dc6d421..2d480ff490c8 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -81,6 +81,13 @@ buildPythonPackage (finalAttrs: {
-     "enable_socket"
-   ];
- 
-+  disabledTests = [
-+    # timing sensitive, these allocate hundreds of megabytes and assert on a
-+    # five second pytest-timeout, which slower builders cannot meet
-+    "test_dictionary_object__read_from_stream__missing_length__limit"
-+    "test_flatedecode__decode_png_prediction__speed"
-+  ];
-+
-   meta = {
-     description = "Pure-python PDF library capable of splitting, merging, cropping, and transforming the pages of PDF files";
-     homepage = "https://github.com/py-pdf/pypdf";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 569148`
+Commit: [`1752dde43d690257c827d6b2de0392583984582a`](https://github.com/NixOS/nixpkgs/commit/1752dde43d690257c827d6b2de0392583984582a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1752dde43d690257c827d6b2de0392583984582a..pull/569148/head))
+Merge: [`236486f6fdf0cf973cdc7de388ca21bb46e374ae`](https://github.com/NixOS/nixpkgs/commit/236486f6fdf0cf973cdc7de388ca21bb46e374ae)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/36918013015/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- biblioteca
+- commit
+- constrict
+- deja-dup
+- emblem
+- gnome-secrets
+- iotas
+- junction
+- tangram
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- biblioteca
+- commit
+- constrict
+- deja-dup
+- emblem
+- gnome-secrets
+- iotas
+- junction
+- tangram
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- emblem
