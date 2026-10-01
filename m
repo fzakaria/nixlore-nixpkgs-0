@@ -1,27 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.8 -> 4.6.9
-Date: Thu, 01 Oct 2026 15:22:33 +0000
-Message-ID: <569053.c5934535095@nixpkgs.nixlore.dev>
-In-Reply-To: <569053@nixpkgs.nixlore.dev>
-References: <569053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: fix build
+Date: Thu, 01 Oct 2026 15:27:40 +0000
+Message-ID: <568901.c5934635231@nixpkgs.nixlore.dev>
+In-Reply-To: <568901@nixpkgs.nixlore.dev>
+References: <568901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569053#issuecomment-5934535095
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568901#issuecomment-5934635231
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@7c6f434c Transgui is compiling and running right now on stable and maybe even on nixpkgs unstable and master though I haven't tried. The (confirmed) breakage comes when trying to update it to a recent master commit or here when trying to update lazarus.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Since current transgui master is still targeting gtk2 ( https://github.com/transmission-remote-gui/transgui/commit/dadabdbe208398f48d8027300338c20f3866bbac , https://github.com/transmission-remote-gui/transgui/blob/master/Makefile.fpc#L35 and https://github.com/transmission-remote-gui/transgui/blob/master/setup/unix/smoke_test_gtk2_startup.sh ), we'll probably need to look into the qt front end or even the docker image if it's stuck at qt4... 
 
-Command: `nixpkgs-review pr 569053`
-Commit: `f6bb2c5884a80606a3c5efb33b7ffe2bef5588e8`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- mastodon
+So, given the open ended circumstances, to avoid holding back the gtk2 deprecation or lazarus work, I'm favoring marking transgui as broken.
