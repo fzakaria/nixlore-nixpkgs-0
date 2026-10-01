@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nielmin" <nielmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretalx: fix missing localization files
-Date: Thu, 01 Oct 2026 20:57:49 +0000
-Message-ID: <569168.merged.1790888269@nixpkgs.nixlore.dev>
-In-Reply-To: <569168@nixpkgs.nixlore.dev>
-References: <569168@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rpcs3
+Date: Thu, 01 Oct 2026 20:58:00 +0000
+Message-ID: <569145.closed.1790888280@nixpkgs.nixlore.dev>
+In-Reply-To: <569145@nixpkgs.nixlore.dev>
+References: <569145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569168
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569145
+X-GitHub-Login: nielmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b81550908302775117cb869af3781a0e62ac58c6.
+Closed.
