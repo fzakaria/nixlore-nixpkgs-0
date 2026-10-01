@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.evtx: 0.12.1 -> 0.13.1
-Date: Thu, 01 Oct 2026 18:33:14 +0000
-Message-ID: <568870.merged.1790879594@nixpkgs.nixlore.dev>
-In-Reply-To: <568870@nixpkgs.nixlore.dev>
-References: <568870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Thu, 01 Oct 2026 18:33:28 +0000
+Message-ID: <569006.rc4159040425@nixpkgs.nixlore.dev>
+In-Reply-To: <569006.rc4156261474@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev> <569006.rc4156261474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568870
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#discussion_r4159040425
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 314e33c39a700c90c7e2c7db6aa3d67e6b0b26f7.
+> diff --git a/pkgs/by-name/zo/zotero/firefox-esr-140.nix b/pkgs/by-name/zo/zotero/firefox-esr-140.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +        version = lib.removeSuffix "esr" version;
+> +      };
+> +      purlParts = {
+> +        type = "generic";
+> +        spec = "firefox@${lib.removeSuffix "esr" version}";
+> +      };
+> +    };
+> +    insecure = true;
+
+I think it's fine to just put a String saying "EOL at 29.9.2026" as a known Vulnerability?
