@@ -1,17 +1,15 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vara: init at 0.1.260926
-Date: Thu, 01 Oct 2026 16:18:28 +0000
-Message-ID: <569047.r5382213127@nixpkgs.nixlore.dev>
-In-Reply-To: <569047@nixpkgs.nixlore.dev>
-References: <569047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomi: 1.6.4 -> 1.6.5
+Date: Thu, 01 Oct 2026 16:18:37 +0000
+Message-ID: <568827.merged.1790871517@nixpkgs.nixlore.dev>
+In-Reply-To: <568827@nixpkgs.nixlore.dev>
+References: <568827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569047#pullrequestreview-5382213127
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568827
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-welcome to nixpkgs! can you squash your fix commits into the original commit (and rename it to `vara: init at 0.1.260926`)?
+Merged into master as e9f3a6802a9411362bc63c27e57fca9792126a3e.
