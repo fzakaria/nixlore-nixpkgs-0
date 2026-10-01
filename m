@@ -1,23 +1,17 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-helm: Append `HELM_PLUGINS` ENV instead of overwriting it
-Date: Thu, 01 Oct 2026 19:19:34 +0000
-Message-ID: <569016.rc4159507809@nixpkgs.nixlore.dev>
-In-Reply-To: <569016.rc4158818227@nixpkgs.nixlore.dev>
-References: <569016@nixpkgs.nixlore.dev> <569016.rc4158818227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuios: 0.8.1 -> 0.8.5
+Date: Thu, 01 Oct 2026 19:24:23 +0000
+Message-ID: <569034.c5938905646@nixpkgs.nixlore.dev>
+In-Reply-To: <569034@nixpkgs.nixlore.dev>
+References: <569034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569016#discussion_r4159507809
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569034#issuecomment-5938905646
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/wrapper.nix b/pkgs/applications/networking/cluster/helm/wrapper.nix
-> @@ -30,7 +30,7 @@ let
->        # extra actions upon
->        postBuild = ''
->          wrapProgram "$out/bin/helm" \
-> -          "--set" "HELM_PLUGINS" "${pluginsDir}" ${extraMakeWrapperArgs}
-> +          "--set" "HELM_PLUGINS" "$HELM_PLUGINS:${pluginsDir}" ${extraMakeWrapperArgs}
+> Builds and runs fine for me on linux.
 
-Thanks for the suggestion, fixed.
+I will check tomorrow on another machine
