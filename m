@@ -1,31 +1,33 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "veralvx" <veralvx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] s2n-tls: enable structuredAttrs
-Date: Thu, 01 Oct 2026 11:12:01 +0000
-Message-ID: <568987.patch.63bff9748afa@nixpkgs.nixlore.dev>
-In-Reply-To: <568987@nixpkgs.nixlore.dev>
-References: <568987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] piper-tts: move to python3Packages
+Date: Thu, 01 Oct 2026 11:12:11 +0000
+Message-ID: <568982.c5930145919@nixpkgs.nixlore.dev>
+In-Reply-To: <568982@nixpkgs.nixlore.dev>
+References: <568982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568987/commits/63bff9748afa9d6829ef6e8bc753a679268eba45
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568982#issuecomment-5930145919
+X-GitHub-Login: veralvx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/s2/s2n-tls/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index bd68a6273ca5..712e3d6c424a 100644
---- a/pkgs/by-name/s2/s2n-tls/package.nix
-+++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit nix;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "C99 implementation of the TLS/SSL protocols";
-     homepage = "https://github.com/aws/s2n-tls";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568982`
+Commit: `caf7342d6e252f16647549fa5105cc68bbaddde4`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- calibre
+- convertx
+- piper-tts
+- python313Packages.piper-tts
+- python314Packages.piper-tts
+- unbook
+- wyoming-piper
