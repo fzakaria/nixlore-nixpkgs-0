@@ -1,42 +1,49 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] deja-dup: 50.1 -> 50.2
-Date: Thu, 01 Oct 2026 19:46:41 +0000
-Message-ID: <569148.patch.a70955c3bb6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] emblem: 1.6.0 -> 1.7.0
+Date: Thu, 01 Oct 2026 19:46:42 +0000
+Message-ID: <569148.patch.8d7c69be03a5@nixpkgs.nixlore.dev>
 In-Reply-To: <569148@nixpkgs.nixlore.dev>
 References: <569148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/a70955c3bb6ff39289d182ab6ccb3c64ffe7ea2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148/commits/8d7c69be03a53b65e19e336fa9899ee7e3a6128b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/World/deja-dup/-/blob/50.2/NEWS.md
-
-diff: https://gitlab.gnome.org/World/deja-dup/-/compare/50.1...50.2
+diff: https://gitlab.gnome.org/World/design/emblem/-/compare/1.6.0...1.7.0
 ---
- pkgs/by-name/de/deja-dup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/em/emblem/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/de/deja-dup/package.nix b/pkgs/by-name/de/deja-dup/package.nix
-index 2cb59e02e9ee..cd0d56f1f6a1 100644
---- a/pkgs/by-name/de/deja-dup/package.nix
-+++ b/pkgs/by-name/de/deja-dup/package.nix
-@@ -28,14 +28,14 @@
+diff --git a/pkgs/by-name/em/emblem/package.nix b/pkgs/by-name/em/emblem/package.nix
+index 034c341f9f6b..bceefe648ded 100644
+--- a/pkgs/by-name/em/emblem/package.nix
++++ b/pkgs/by-name/em/emblem/package.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deja-dup";
--  version = "50.1";
-+  version = "50.2";
+ stdenv.mkDerivation rec {
+   pname = "emblem";
+-  version = "1.6.0";
++  version = "1.7.0";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "deja-dup";
-     tag = finalAttrs.version;
--    hash = "sha256-c4Myy1nV6CupGG53Iqm0Z82yVx/Llgot4IZCrnubacE=";
-+    hash = "sha256-dXu5uN1yMAXSdZQniDCYV6VcLbFw/XXpkkvWrPN0dB4=";
+@@ -26,14 +26,12 @@ stdenv.mkDerivation rec {
+     owner = "design";
+     repo = "emblem";
+     tag = version;
+-    hash = "sha256-OqP6KLaDix4hR/AA+lfaMu4nZPqpAKfYzZu7tr+RUJI=";
+-    # Temporary workaround for https://github.com/NixOS/nixpkgs/issues/485701
+-    forceFetchGit = true;
++    hash = "sha256-hKsME/edn8E+tKF3TbhqQF7GsRdbvfXprV4fFgHdx6w=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-J00zw8jOeMLjGyn2Gj4TA5vHjIWOw+x/XEIXMyBFMdw=";
++    hash = "sha256-M0z+twxu16FON/OgbG3SCfVYCHAkkfSzf5QTt983MhA=";
    };
  
    nativeBuildInputs = [
