@@ -1,17 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.18.0 -> 2.19.0
-Date: Thu, 01 Oct 2026 18:06:50 +0000
-Message-ID: <568994.r5383449696@nixpkgs.nixlore.dev>
-In-Reply-To: <568994@nixpkgs.nixlore.dev>
-References: <568994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.7.2 -> 4.7.3
+Date: Thu, 01 Oct 2026 18:07:02 +0000
+Message-ID: <569051.r5383451780@nixpkgs.nixlore.dev>
+In-Reply-To: <569051@nixpkgs.nixlore.dev>
+References: <569051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568994#pullrequestreview-5383449696
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569051#pullrequestreview-5383451780
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+diff: https://github.com/mastodon/mastodon/compare/v4.7.2...v4.7.3
+
+Skimmed through the diff (is very minimal excluding the translation updates). Tested in a small VM for basic functionality. Works.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
