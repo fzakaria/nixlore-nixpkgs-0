@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.560 -> 0.0.583
-Date: Thu, 01 Oct 2026 01:48:25 +0000
-Message-ID: <568851.patch.0a3c65021319@nixpkgs.nixlore.dev>
-In-Reply-To: <568851@nixpkgs.nixlore.dev>
-References: <568851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscache: Introduce "package" option
+Date: Thu, 01 Oct 2026 01:48:27 +0000
+Message-ID: <568782.c5923089773@nixpkgs.nixlore.dev>
+In-Reply-To: <568782@nixpkgs.nixlore.dev>
+References: <568782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568851/commits/0a3c650213190218f0937f8460e9a242197cac1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568782#issuecomment-5923089773
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 91326263f214..395f225f17e9 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "namespace-cli";
--  version = "0.0.560";
-+  version = "0.0.583";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BDGdnTmoEyCoTj8BFLqvust2hwBSGrTGJmrTMxTXYc4=";
-+    hash = "sha256-8nm1CEAfEbDIDVolYOic+aEN3A0qfYH5LN6hHpSsQqA=";
-   };
- 
--  vendorHash = "sha256-o/Ru1IayrgzH9obkvAwpC7wleIFoWsbfq24KBt3nMxQ=";
-+  vendorHash = "sha256-sINJLwkdxDlHxvL1dTn8XeMypuocMaKE1GoXZAdgEZM=";
- 
-   subPackages = [
-     "cmd/nsc"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568782`
+Commit: `5eaa3fcf58f5cccc4fd2681379dd2bbfbbd65eda`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
