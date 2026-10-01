@@ -1,43 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowler: 5.43.0 -> 5.44.0
-Date: Thu, 01 Oct 2026 20:47:07 +0000
-Message-ID: <569172.patch.eb674686437f@nixpkgs.nixlore.dev>
-In-Reply-To: <569172@nixpkgs.nixlore.dev>
-References: <569172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-credential-nostr: init at 0.1.0-unstable-2026-10-03
+Date: Thu, 01 Oct 2026 20:47:24 +0000
+Message-ID: <569173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569172/commits/eb674686437f3c76c1b2555229fb0c885a9284b4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569173
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prowler-cloud/prowler/compare/5.43.0...5.44.0
+This PR introduces `git-credential-nostr` (the Git credential helper producing NIP-98 authentication headers for Nostr git repositories from [Block's Buzz](https://github.com/block/buzz) ecosystem).
 
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.44.0
+This complements `buzz-cli` (added in #338902 by @sebfried), `buzz-relay` (#569154), and `buzz-desktop` (#569165), aligning with the upstream in-tree Flake contribution in [block/buzz#8047](https://github.com/block/buzz/pull/8047) (RFC [block/buzz#2516](https://github.com/block/buzz/issues/2516)).
+
+### Features & Packaging Details:
+- RFC 140 `by-name` layout: `pkgs/by-name/gi/git-credential-nostr/package.nix`.
+- Formatted with RFC 166 style (`nixfmt`).
+- Linters checked: `deadnix` and `statix` pass with 0 warnings.
+- Binary built: `git-credential-nostr`.
+- Wrapped with `git` in `PATH` via `makeWrapper` (`git config` invocations at runtime).
+- All 8 upstream integration tests pass in `checkPhase` (with `git` in `nativeCheckInputs`).
+- Added maintainer `kleinbem` to `maintainers/maintainer-list.nix` in alphabetical order.
+
+### Tested:
+- Built on `x86_64-linux` (`nix-build -A git-credential-nostr` succeeded with exit code 0).
+- Ran full test suite in Nix build sandbox (`cargo test --package=git-credential-nostr` - 8 tests passed).
+- Tested Git credential helper protocol via stdin/stdout: verified signed NIP-98 (kind:27235) HTTP Authorization bearer token generation for relay git endpoints.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of `./result/bin/git-credential-nostr`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Cc @sebfried
+
 ---
- pkgs/by-name/pr/prowler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index 9544540b4499..bb7dd54306dc 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "prowler";
--  version = "5.43.0";
-+  version = "5.44.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = finalAttrs.version;
--    hash = "sha256-eh3LitCEVqd60rZ+C9yh+3vnTNYlEziQzj7on/rTkIU=";
-+    hash = "sha256-dqj1yP0nnoNpkaCmqKwtm3dQuejT27znNg4+GAeB858=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/569173
+base-commit: bfd52ddb620ef63afc854afcb13c460d2f7e9c79
