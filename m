@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-composite-blur: cleanup, fix
-Date: Thu, 01 Oct 2026 17:57:57 +0000
-Message-ID: <569081.merged.1790877477@nixpkgs.nixlore.dev>
-In-Reply-To: <569081@nixpkgs.nixlore.dev>
-References: <569081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-make: 0.74.0 -> 0.75.0
+Date: Thu, 01 Oct 2026 18:00:01 +0000
+Message-ID: <569085.merged.1790877601@nixpkgs.nixlore.dev>
+In-Reply-To: <569085@nixpkgs.nixlore.dev>
+References: <569085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569085
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6ed045b182a159fc16d629292b0fea65f906752.
+Merged into master as a95862f611cacd9aa9fda99de92d9f3ca0bf1e12.
