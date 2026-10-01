@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.astral-sh.ty: init at 2026.76.0
-Date: Thu, 01 Oct 2026 08:23:10 +0000
-Message-ID: <568537.c5927621018@nixpkgs.nixlore.dev>
-In-Reply-To: <568537@nixpkgs.nixlore.dev>
-References: <568537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra: add riscv64 support
+Date: Thu, 01 Oct 2026 08:39:45 +0000
+Message-ID: <568506.c5927853234@nixpkgs.nixlore.dev>
+In-Reply-To: <568506@nixpkgs.nixlore.dev>
+References: <568506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568537#issuecomment-5927621018
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568506#issuecomment-5927853234
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 568537`
-Commit: [`0c98e70e6c3db9cc2dcc1da9c7c118d8980821dc`](https://github.com/NixOS/nixpkgs/commit/0c98e70e6c3db9cc2dcc1da9c7c118d8980821dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c98e70e6c3db9cc2dcc1da9c7c118d8980821dc..pull/568537/head))
-Merge: [`68175bd85bbeb9741ae8a1970e2ef1acd66f1da7`](https://github.com/NixOS/nixpkgs/commit/68175bd85bbeb9741ae8a1970e2ef1acd66f1da7)
-
-Triggered by @carlossless (498906)
-Logs: https://github.com/carlossless/nixpkgs-review-gha/actions/runs/36834157807/attempts/1
+Command: `nixpkgs-review pr 568506 --package cassandra`
+Commit: `1b7ba67752fc979e051e787a908d553cf3af05bf`
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+### `riscv64-linux`
 
-- vscode-extensions.astral-sh.ty
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vscode-extensions.astral-sh.ty
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- vscode-extensions.astral-sh.ty
+- cassandra
