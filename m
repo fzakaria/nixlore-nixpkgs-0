@@ -1,15 +1,15 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.16.0 -> 5.1.0
-Date: Thu, 01 Oct 2026 08:27:49 +0000
-Message-ID: <563004.c5927685595@nixpkgs.nixlore.dev>
-In-Reply-To: <563004@nixpkgs.nixlore.dev>
-References: <563004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fast-nix-gc: init at 0.1.0-unstable-2026-09-10
+Date: Thu, 01 Oct 2026 11:20:11 +0000
+Message-ID: <562665.closed.1790853611@nixpkgs.nixlore.dev>
+In-Reply-To: <562665@nixpkgs.nixlore.dev>
+References: <562665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563004#issuecomment-5927685595
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562665
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the github runners timed out, I think we still need your EPYC box.
+Closed without merging.
