@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "skorpy2009" <skorpy2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddhx: 0.12.0 -> 0.13.0
-Date: Thu, 01 Oct 2026 21:39:54 +0000
-Message-ID: <569194.patch.b116ea2666b5@nixpkgs.nixlore.dev>
-In-Reply-To: <569194@nixpkgs.nixlore.dev>
-References: <569194@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_pmbootstrap_3.10.2_=E2=86=92_3.11.1?=
+Date: Thu, 01 Oct 2026 21:42:02 +0000
+Message-ID: <569195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569194/commits/b116ea2666b5dd44ecf0892b392a8a7007a259ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569195
+X-GitHub-Login: skorpy2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddhx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Package name
 
-diff --git a/pkgs/by-name/dd/ddhx/package.nix b/pkgs/by-name/dd/ddhx/package.nix
-index 4346e49e65fe..c260081448f9 100644
---- a/pkgs/by-name/dd/ddhx/package.nix
-+++ b/pkgs/by-name/dd/ddhx/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildDubPackage (finalAttrs: {
-   pname = "ddhx";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "dd86k";
-     repo = "ddhx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vmWO7NodB5j5ZhzdiB9H3hzXVgW5MCqlGlnp7VKnui0=";
-+    hash = "sha256-WKwDxbim46r+nMwYfOR22SI6E62PwfsIknMkDHkCvIY=";
-   };
- 
-   dubLock.dependencies = { };
+pmbootstrap
+
+### Version in unstable
+
+3.11.1
+
+### Version in stable
+
+3.10.2
+
+### Reasoning for backport
+
+Currently broken in stable
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569195
