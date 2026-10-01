@@ -1,15 +1,15 @@
-From: "cris441git" <cris441git@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: COSMIC DE In The NixOS Installer
-Date: Thu, 01 Oct 2026 19:26:14 +0000
-Message-ID: <569130.c5938936624@nixpkgs.nixlore.dev>
-In-Reply-To: <569130@nixpkgs.nixlore.dev>
-References: <569130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vale-ls: 0.5.1 -> 0.6.0
+Date: Thu, 01 Oct 2026 19:28:34 +0000
+Message-ID: <569132.c5938973702@nixpkgs.nixlore.dev>
+In-Reply-To: <569132@nixpkgs.nixlore.dev>
+References: <569132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569130#issuecomment-5938936624
-X-GitHub-Login: cris441git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569132#issuecomment-5938973702
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-its using calamares so it shouldnt be hard to implement no?
+@NixOS/nixpkgs-merge-bot merge
