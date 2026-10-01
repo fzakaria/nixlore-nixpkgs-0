@@ -1,26 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envision: drop
+Subject: [PATCH 1/1] prowler: 5.43.0 -> 5.44.0
 Date: Thu, 01 Oct 2026 20:47:07 +0000
-Message-ID: <569161.r5385324947@nixpkgs.nixlore.dev>
-In-Reply-To: <569161@nixpkgs.nixlore.dev>
-References: <569161@nixpkgs.nixlore.dev>
+Message-ID: <569172.patch.eb674686437f@nixpkgs.nixlore.dev>
+In-Reply-To: <569172@nixpkgs.nixlore.dev>
+References: <569172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569161#pullrequestreview-5385324947
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569172/commits/eb674686437f3c76c1b2555229fb0c885a9284b4
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Diff: https://github.com/prowler-cloud/prowler/compare/5.43.0...5.44.0
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.44.0
+---
+ pkgs/by-name/pr/prowler/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index 9544540b4499..bb7dd54306dc 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -8,7 +8,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "prowler";
+-  version = "5.43.0";
++  version = "5.44.0";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "prowler-cloud";
+     repo = "prowler";
+     tag = finalAttrs.version;
+-    hash = "sha256-eh3LitCEVqd60rZ+C9yh+3vnTNYlEziQzj7on/rTkIU=";
++    hash = "sha256-dqj1yP0nnoNpkaCmqKwtm3dQuejT27znNg4+GAeB858=";
+   };
+ 
+   postPatch = ''
