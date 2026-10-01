@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alekseysidorov" <alekseysidorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cline: init at 3.0.44
-Date: Tue, 29 Sep 2026 14:52:36 +0000
-Message-ID: <543246.r5354335002@nixpkgs.nixlore.dev>
-In-Reply-To: <543246@nixpkgs.nixlore.dev>
-References: <543246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundationdb: enable aarch64-darwin build
+Date: Thu, 01 Oct 2026 07:25:07 +0000
+Message-ID: <543229.closed.1790839507@nixpkgs.nixlore.dev>
+In-Reply-To: <543229@nixpkgs.nixlore.dev>
+References: <543229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543246#pullrequestreview-5354335002
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543229
+X-GitHub-Login: alekseysidorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can we merge this as it is now? and try a source build later?
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Closed without merging.
