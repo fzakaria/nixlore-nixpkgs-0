@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arity: 0.23.0 -> 0.24.0
-Date: Thu, 01 Oct 2026 17:56:51 +0000
-Message-ID: <569082.c5937294064@nixpkgs.nixlore.dev>
-In-Reply-To: <569082@nixpkgs.nixlore.dev>
-References: <569082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fatou: 0.21.0 -> 0.22.0
+Date: Thu, 01 Oct 2026 17:56:52 +0000
+Message-ID: <569103.c5937294387@nixpkgs.nixlore.dev>
+In-Reply-To: <569103@nixpkgs.nixlore.dev>
+References: <569103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569082#issuecomment-5937294064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569103#issuecomment-5937294387
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
