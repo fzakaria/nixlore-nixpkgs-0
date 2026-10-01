@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] victorialogs: 1.52.0 -> 1.52.1
-Date: Thu, 01 Oct 2026 21:13:23 +0000
-Message-ID: <569175.merged.1790889203@nixpkgs.nixlore.dev>
-In-Reply-To: <569175@nixpkgs.nixlore.dev>
-References: <569175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.10 -> 0.6.13
+Date: Thu, 01 Oct 2026 21:13:48 +0000
+Message-ID: <569126.merged.1790889228@nixpkgs.nixlore.dev>
+In-Reply-To: <569126@nixpkgs.nixlore.dev>
+References: <569126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569175
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 98dabab287d5acce4d3e59862b525ad7925ae4d1.
+Merged into master as b78b6b5109984be8bd72d4b6e2bcc31ccbc9f5fc.
