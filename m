@@ -1,47 +1,74 @@
-From: "Felix Becker" <felix+git@becker.koeln>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rspamd: drop redundant type attribute from worker blocks
-Date: Thu, 01 Oct 2026 00:08:48 +0000
-Message-ID: <568821.patch.16dbc2110bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <568821@nixpkgs.nixlore.dev>
-References: <568821@nixpkgs.nixlore.dev>
+Subject: Build failure: smplayer
+Date: Thu, 01 Oct 2026 00:21:44 +0000
+Message-ID: <568822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568821/commits/16dbc2110bbbe9839d8fb9d63c3934e6796679f3
-X-GitHub-Login: devfbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568822
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module renders every worker as
+### Nixpkgs version
 
-  worker "<type>" {
-    type = "<type>";
-    ...
-  }
+- Unstable (26.11)
 
-rspamd takes the worker type from the block key (cfg_rcl.cxx,
-rspamd_rcl_worker_handler: `const auto *worker_type = key;`), and
-"type" is not in the handler's list of known worker attributes, so
-every configured worker logs
+### Steps to reproduce
 
-  unknown worker attribute: type; worker type: <type>
+add `smplayer` as a package.
 
-at each start. The attribute has no effect; remove it.
+### Can Hydra reproduce this build failure?
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/347440772/step/1/log
+
+### Relevant log output
+
+```console
+https://hydra.nixos.org/build/347440772/step/1/log
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.7-zen1, NixOS, 26.11 (Zokor), 26.11.20260928.7a0f122`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/s7cw0cq2w6qdqixcif23fsacbka4cv0j-source`
+
+
+### Notify maintainers
+
+
+
 ---
- nixos/modules/services/mail/rspamd.nix | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-index 11867a6601ac..d1e891916c42 100644
---- a/nixos/modules/services/mail/rspamd.nix
-+++ b/nixos/modules/services/mail/rspamd.nix
-@@ -210,7 +210,6 @@ let
-         in
-         ''
-           worker "${value.type}" {
--            type = "${value.type}";
-             ${optionalString (value.enable != null) "enabled = ${lib.boolToYesNo (value.enable != false)};"}
-             ${mkBindSockets value.enable value.bindSockets}
-             ${optionalString (value.count != null) "count = ${toString value.count};"}
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/568822
