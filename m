@@ -1,16 +1,27 @@
-From: "Anton-4" <Anton-4@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: roc: update to zig beyond 0.13 and llvm beyond 18
-Date: Thu, 01 Oct 2026 20:59:34 +0000
-Message-ID: <556391.c5940429592@nixpkgs.nixlore.dev>
-In-Reply-To: <556391@nixpkgs.nixlore.dev>
-References: <556391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.metal-toolchain: init at 32023.921
+Date: Thu, 01 Oct 2026 21:21:23 +0000
+Message-ID: <556193.rc4160610154@nixpkgs.nixlore.dev>
+In-Reply-To: <556193@nixpkgs.nixlore.dev>
+References: <556193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556391#issuecomment-5940429592
-X-GitHub-Login: Anton-4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556193#discussion_r4160610154
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@whispersofthedawn would you be able to arrange a review of https://github.com/NixOS/nixpkgs/pull/564994?
-I'd like to get that merged so that we're ready for releasing Roc 0.1. There would likely be no meaningful structural changes to the package.nix for the nightly and for Roc 0.1.
+> diff --git a/pkgs/os-specific/darwin/metal-toolchain/default.nix b/pkgs/os-specific/darwin/metal-toolchain/default.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    version = "32023.883";
+> +    sha256 = "sha256-7/nR1TOnc3PtQxdjrL+3Trd29sHBhtwCyGkm1ao2IA4=";
+> +  };
+> +
+> +  metal-toolchain =
+> +    self."${attrNameOf (
+> +      if (stdenvNoCC.targetPlatform ? metalToolchainVer) then
+> +        stdenvNoCC.targetPlatform.metalToolchainVer
+
+This doesn't make sense to me as `targetPlatform` doesn't define any `metalToolchainVer`. Let's just omit it?
