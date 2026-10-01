@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.70.1 -> 1.70.2
-Date: Thu, 01 Oct 2026 20:42:13 +0000
-Message-ID: <569128.c5940162689@nixpkgs.nixlore.dev>
-In-Reply-To: <569128@nixpkgs.nixlore.dev>
-References: <569128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: 0.9.1 -> 0.9.3
+Date: Thu, 01 Oct 2026 20:43:31 +0000
+Message-ID: <569162.r5385285000@nixpkgs.nixlore.dev>
+In-Reply-To: <569162@nixpkgs.nixlore.dev>
+References: <569162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569128#issuecomment-5940162689
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569162#pullrequestreview-5385285000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Command: `nixpkgs-review pr 569128`
-Commit: `1b1cda9e763b0fe922514ad9a39030b5fbc906d0`
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nerva
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
