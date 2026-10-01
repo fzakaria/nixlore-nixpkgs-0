@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansifilter: 2.23 -> 2.24
-Date: Thu, 01 Oct 2026 13:52:20 +0000
-Message-ID: <569024.merged.1790862740@nixpkgs.nixlore.dev>
-In-Reply-To: <569024@nixpkgs.nixlore.dev>
-References: <569024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbil*: license asl20 -> asl20 AND lgpl21Only
+Date: Thu, 01 Oct 2026 13:53:26 +0000
+Message-ID: <568990.c5932891087@nixpkgs.nixlore.dev>
+In-Reply-To: <568990@nixpkgs.nixlore.dev>
+References: <568990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569024
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568990#issuecomment-5932891087
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f447bfe48437d2a16e409a7dbd59f2fb0ec369.
+Also changed my `lgpl21Plus` into `lgpl21Only`
+I never know which one to pick, if `Only` was already here, let's keep them all the same
