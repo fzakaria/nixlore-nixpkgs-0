@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.forgit: 26.09.1 -> 26.10.0
-Date: Thu, 01 Oct 2026 08:15:34 +0000
-Message-ID: <568917.merged.1790842534@nixpkgs.nixlore.dev>
-In-Reply-To: <568917@nixpkgs.nixlore.dev>
-References: <568917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.4 -> 26.7.5
+Date: Thu, 01 Oct 2026 08:15:58 +0000
+Message-ID: <568929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568917
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5420fb0be4dcdf58992a512b2f2c6a626013dd75.
+Bot-based backport to `release-26.05`, triggered by a label in #568845.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568929
+base-commit: 357fb6c6b6c74dc36f5f0cbf85d64baa649e8ffa
