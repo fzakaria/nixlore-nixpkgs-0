@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fyne: 1.7.2 -> 1.7.3; add self as maintainer
-Date: Thu, 01 Oct 2026 17:49:47 +0000
-Message-ID: <568733.merged.1790876987@nixpkgs.nixlore.dev>
-In-Reply-To: <568733@nixpkgs.nixlore.dev>
-References: <568733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudquery: 6.42.3 -> 6.43.0
+Date: Thu, 01 Oct 2026 17:50:38 +0000
+Message-ID: <568662.merged.1790877038@nixpkgs.nixlore.dev>
+In-Reply-To: <568662@nixpkgs.nixlore.dev>
+References: <568662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568662
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 857a138e08cc906fb5eb597121372dbb8110d731.
+Merged into master as d737bf550bdefeaecbe36ad039969c4f75056e8b.
