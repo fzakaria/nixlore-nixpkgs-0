@@ -1,15 +1,19 @@
-From: "DeepslateQAQ" <DeepslateQAQ@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qq: downloads now require a time-limited signed URL (403 without it)
-Date: Thu, 01 Oct 2026 14:37:27 +0000
-Message-ID: <569048.c5933693628@nixpkgs.nixlore.dev>
-In-Reply-To: <569048@nixpkgs.nixlore.dev>
-References: <569048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xml-security-c: fix build failure
+Date: Thu, 01 Oct 2026 14:37:50 +0000
+Message-ID: <568963.r5380843229@nixpkgs.nixlore.dev>
+In-Reply-To: <568963@nixpkgs.nixlore.dev>
+References: <568963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569048#issuecomment-5933693628
-X-GitHub-Login: DeepslateQAQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568963#pullrequestreview-5380843229
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #564893 (`qq: 3.2.32 -> 3.2.34`), which replaces `fetchurl` with a fixed-output fetcher that calls `trpc.qqntv2.urlsign.UrlSign/GetSign` at build time — the same approach suggested here, and already approved by a package maintainer. Closing this as a duplicate once that PR lands is fine.
+Approved.
+
+i don't know if you left this drafted for any particular reason, but this looks good to me. it doesn't look like upstream really wants external contributions (or usage at all) so it makes sense to me to just pin to whatever they're using.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
