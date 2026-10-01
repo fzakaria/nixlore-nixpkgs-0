@@ -1,49 +1,36 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pypdf: disable timing sensitive tests
-Date: Thu, 01 Oct 2026 20:05:28 +0000
-Message-ID: <569158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pypdf: disable timing sensitive tests
+Date: Thu, 01 Oct 2026 20:05:29 +0000
+Message-ID: <569158.patch.c63798189668@nixpkgs.nixlore.dev>
+In-Reply-To: <569158@nixpkgs.nixlore.dev>
+References: <569158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569158/commits/c63798189668e54d7978d7ff60f4c915e64c1224
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/568764
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569158
-base-commit: e1e1027640a073ea40d2ca8d5bdb5e87e61ac01f
+ pkgs/development/python-modules/pypdf/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+index 930b1dc6d421..2d480ff490c8 100644
+--- a/pkgs/development/python-modules/pypdf/default.nix
++++ b/pkgs/development/python-modules/pypdf/default.nix
+@@ -81,6 +81,13 @@ buildPythonPackage (finalAttrs: {
+     "enable_socket"
+   ];
+ 
++  disabledTests = [
++    # timing sensitive, these allocate hundreds of megabytes and assert on a
++    # five second pytest-timeout, which slower builders cannot meet
++    "test_dictionary_object__read_from_stream__missing_length__limit"
++    "test_flatedecode__decode_png_prediction__speed"
++  ];
++
+   meta = {
+     description = "Pure-python PDF library capable of splitting, merging, cropping, and transforming the pages of PDF files";
+     homepage = "https://github.com/py-pdf/pypdf";
