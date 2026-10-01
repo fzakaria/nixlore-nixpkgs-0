@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 2.5.14 -> 2.5.15
-Date: Thu, 01 Oct 2026 15:54:22 +0000
-Message-ID: <569066.patch.4fd6b990826d@nixpkgs.nixlore.dev>
-In-Reply-To: <569066@nixpkgs.nixlore.dev>
-References: <569066@nixpkgs.nixlore.dev>
+Subject: WordPress WP Statistics plugin <= 14.16.13 - Cross Site Scripting (XSS) vulnerability
+Date: Thu, 01 Oct 2026 15:54:23 +0000
+Message-ID: <569067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569066/commits/4fd6b990826dc66dd8fbba15f37068bc590275a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569067
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2857)
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index 86973ca3d847..1e91b819072d 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "biome";
--  version = "2.5.14";
-+  version = "2.5.15";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "@biomejs/biome@${finalAttrs.version}";
--    hash = "sha256-p9GwRdtD4gRXRP0Z313V5u3FlCrKV90Ikas31Nu4aiQ=";
-+    hash = "sha256-27I1d9cqC0oTMvfef4oYJViIx3QF+3b4WnZIx2gj5c4=";
-   };
- 
--  cargoHash = "sha256-YCB7EAGuEz5mZq4sTyLInTzPajtASZtHNULrA+D6t3Y=";
-+  cargoHash = "sha256-lC4IGhA6TXlmW0rbMvtnFE6R8SH8sI5uHWsS3t48ruQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+## [CVE-2026-93770](https://tracker.security.nixos.org/suggestions/by-id/46705) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-93770))
+
+**7.1 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
+
+**WordPress WP Statistics plugin <= 14.16.13 - Cross Site Scripting (XSS) vulnerability**
+Unauthenticated Cross Site Scripting (XSS) in WP Statistics <= 14.16.13 versions.
+
+### References
+
+- https://patchstack.com/database/wordpress/plugin/wp-statistics/vulnerability/wordpress-wp-statistics-plugin-14-16-13-cross-site-scripting-xss-vulnerability?_s_id=cve (`vdb-entry`)
+
+## Affected packages
+
+- `wordpressPackages.plugins.wp-statistics` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpressPackages.plugins.wp-statistics+in%3Atitle+-%3E+in%3Atitle))
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569067
