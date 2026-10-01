@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: 1.7.4 -> 1.10.0
-Date: Wed, 30 Sep 2026 10:04:42 +0000
-Message-ID: <555192.merged.1790762682@nixpkgs.nixlore.dev>
-In-Reply-To: <555192@nixpkgs.nixlore.dev>
-References: <555192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raddebugger: init at v0.9.29-alpha
+Date: Thu, 01 Oct 2026 00:51:16 +0000
+Message-ID: <555219.c5922483390@nixpkgs.nixlore.dev>
+In-Reply-To: <555219@nixpkgs.nixlore.dev>
+References: <555219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555192
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555219#issuecomment-5922483390
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcb75ce9fc5f6bc4d6ae3269d07637e416b03003.
+Rebased to master and updated to v0.9.29-alpha
