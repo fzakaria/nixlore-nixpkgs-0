@@ -1,93 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Thu, 01 Oct 2026 22:09:15 +0000
-Message-ID: <569205.patch.43f8c5e5ecfe@nixpkgs.nixlore.dev>
-In-Reply-To: <569205@nixpkgs.nixlore.dev>
-References: <569205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] betterleaks: 1.8.1 -> 1.9.0
+Date: Thu, 01 Oct 2026 22:09:39 +0000
+Message-ID: <569206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569205/commits/43f8c5e5ecfe7c632ac4e5fee85ecba083d0cdcd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569206
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 37 ++++++++++++++++++++++++++++-------
- 1 file changed, 30 insertions(+), 7 deletions(-)
+Diff: https://github.com/betterleaks/betterleaks/compare/v1.8.1...v1.9.0
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index ce9bec03bdb8..1635d3d06e1f 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -161,8 +161,7 @@
-       "samuela": 226872
-     },
-     "members": {
--      "ethancedwards8": 60861925,
--      "prusnak": 42201
-+      "ethancedwards8": 60861925
-     },
-     "name": "cuda-maintainers"
-   },
-@@ -248,7 +247,6 @@
-       "mstone": 412508,
-       "n8henrie": 1234956,
-       "ofalvai": 1694986,
--      "prusnak": 42201,
-       "reckenrode": 7413633,
-       "ryand56": 22267679,
-       "samrose": 115821,
-@@ -386,6 +384,31 @@
-     },
-     "name": "Freedesktop"
-   },
-+  "gaming": {
-+    "description": "Maintain games, game engines, launchers, compatibility layers, game-related utilities and other gaming software in nixpkgs.",
-+    "id": 19617985,
-+    "maintainers": {
-+      "TomaSajt": 62384384,
-+      "ethancedwards8": 60861925,
-+      "iedame": 60272,
-+      "keenanweaver": 37268985,
-+      "l0b0": 168301
-+    },
-+    "members": {
-+      "DrymarchonShaun": 40149778,
-+      "Gliczy": 129636582,
-+      "Mistyttm": 51770769,
-+      "PaulGrandperrin": 1748936,
-+      "RoGreat": 64620440,
-+      "carlossless": 498906,
-+      "dwt": 57199,
-+      "liamthexpl0rer": 119797945,
-+      "liberodark": 4238928,
-+      "qubitnano": 146656568,
-+      "yvnth": 201552597
-+    },
-+    "name": "Gaming"
-+  },
-   "geospatial": {
-     "description": "Maintain geospatial, remote sensing and OpenStreetMap software",
-     "id": 7084621,
-@@ -939,16 +962,16 @@
-     "name": "Scala"
-   },
-   "sdl": {
--    "description": "Maintain core SDL libraries",
-+    "description": "Maintain core SDL libraries. Matrix: #nixpkgs-sdl-team:nixos.org",
-     "id": 13033942,
-     "maintainers": {
-+      "LordGrimmauld": 49513131,
-+      "marcin-serwin": 12128106,
-       "pbsds": 140964
-     },
-     "members": {
--      "LordGrimmauld": 49513131,
-       "evysgarden": 92547295,
--      "jansol": 2588851,
--      "marcin-serwin": 12128106
-+      "jansol": 2588851
-     },
-     "name": "SDL"
-   },
+Changelog: https://github.com/betterleaks/betterleaks/releases/tag/v1.9.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569206
+base-commit: f90301b9558a88a459901e4d87606113fa6c1860
