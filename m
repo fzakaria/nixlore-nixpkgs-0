@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Thu, 01 Oct 2026 11:28:39 +0000
-Message-ID: <567803.rc4154860136@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 11:29:09 +0000
+Message-ID: <567803.rc4154864035@nixpkgs.nixlore.dev>
 In-Reply-To: <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
 References: <567803@nixpkgs.nixlore.dev> <567803.patch.7c280f091ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4154860136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4154864035
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/README.md b/doc/README.md
 > @@ -30,55 +33,36 @@ nix-repl> :doc lib.mapAttrsToList
 > [...]
-> -   ```
-> +If the `nixos-render-docs` source-code changes, `devmode` must be restarted.
+>  ### Testing redirects
 >  
-> -#### Live preview
-> +### Building the docs
+> -Once you have a successful build, you can open the relevant HTML (path mentioned above) in a browser along with the anchor, and observe the redirection.
+> +Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.
 >  
-> -Run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual: it rebuilds on every change and reloads the page in your browser automatically.
-> +To build the documentation, run `nix-build doc`.
+> -Note that if you already loaded the page and *then* input the anchor, you will need to perform a reload.
+> -This is because browsers do not re-run client JS code when only the anchor has changed.
+> +To test redirects, perform a browser refresh, as browsers do not re-run client JS code when only the anchor has changed.
 
-Same:
-```suggestion
-```
+Here, the paragraph break feels more justified as the sentences are longer. I'd say this is borderline whether it should be one or two paragraphs.
