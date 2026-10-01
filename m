@@ -1,17 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: fix build
-Date: Thu, 01 Oct 2026 12:02:23 +0000
-Message-ID: <568722.c5930930660@nixpkgs.nixlore.dev>
-In-Reply-To: <568722@nixpkgs.nixlore.dev>
-References: <568722@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_zulip:_5.13.1_?= =?utf-8?q?=E2=86=92_5.13.2?=
+Date: Thu, 01 Oct 2026 12:02:25 +0000
+Message-ID: <568997.r5378942784@nixpkgs.nixlore.dev>
+In-Reply-To: <568997@nixpkgs.nixlore.dev>
+References: <568997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568722#issuecomment-5930930660
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568997#pullrequestreview-5378942784
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @surfaceflinger is this good to go?
+Approved.
 
-I guess? It's the same thing as https://github.com/NixOS/nixpkgs/pull/545413 which was merged
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>
