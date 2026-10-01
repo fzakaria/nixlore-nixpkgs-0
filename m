@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/merge: indicate how to join nixos/nixpkgs-maintainers
-Date: Thu, 01 Oct 2026 06:37:05 +0000
-Message-ID: <519945.c5926093995@nixpkgs.nixlore.dev>
-In-Reply-To: <519945@nixpkgs.nixlore.dev>
-References: <519945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
+Date: Thu, 01 Oct 2026 21:05:44 +0000
+Message-ID: <519655.r5385510421@nixpkgs.nixlore.dev>
+In-Reply-To: <519655@nixpkgs.nixlore.dev>
+References: <519655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519945#issuecomment-5926093995
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#pullrequestreview-5385510421
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #568906
+Approved.
+
+Removed data dir and freshly redeployed. All settings are being set and it's working.
+
+Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
