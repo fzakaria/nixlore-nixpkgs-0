@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymavlink: 2.4.49 -> 2.4.50
-Date: Thu, 01 Oct 2026 23:53:19 +0000
-Message-ID: <569217.r5386912035@nixpkgs.nixlore.dev>
-In-Reply-To: <569217@nixpkgs.nixlore.dev>
-References: <569217@nixpkgs.nixlore.dev>
+Subject: Re: Simplify and document team creation
+Date: Thu, 01 Oct 2026 23:55:07 +0000
+Message-ID: <569160.c5942938480@nixpkgs.nixlore.dev>
+In-Reply-To: <569160@nixpkgs.nixlore.dev>
+References: <569160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569217#pullrequestreview-5386912035
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569160#issuecomment-5942938480
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In principle, I suppose we could build something similar to the [RFC39 bot](https://github.com/NixOS/rfc39) - the one that invites *users* to the `nixpkgs-maintainers` team.
 
-Change looks good to me.
+A privileged bot should be able to mark *teams* as children of `nixpkgs-maintainers` too; I'm not sure how we'd _trigger_ such a bot, but we don't need to get into those details yet.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Such a bot would only be worth the effort if we're regularly creating teams at a rate that org owners and team maintainers can't keep up with. _And_ someone has time and motivation. Otherwise, it's just another piece of infrastructure to develop and maintain.
