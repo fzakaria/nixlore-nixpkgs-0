@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.litellm: add anish to maintainers
-Date: Thu, 01 Oct 2026 00:47:50 +0000
-Message-ID: <568832.patch.1d074562cbb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] litellm: read extras from oldAttrs
+Date: Thu, 01 Oct 2026 00:47:51 +0000
+Message-ID: <568832.patch.303374f4ad39@nixpkgs.nixlore.dev>
 In-Reply-To: <568832@nixpkgs.nixlore.dev>
 References: <568832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/1d074562cbb33fd3264c7aafe0d45b32312121c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/303374f4ad396d4a1e0ce7418ea06c4d6101fdd2
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/development/python-modules/litellm/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/litellm/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 4a6a66eb8118..fdd1cb8a8f42 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -236,6 +236,9 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/BerriAI/litellm";
-     changelog = "https://github.com/BerriAI/litellm/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ happysalada ];
-+    maintainers = with lib.maintainers; [
-+      happysalada
-+      anish
-+    ];
-   };
- })
+diff --git a/pkgs/by-name/li/litellm/package.nix b/pkgs/by-name/li/litellm/package.nix
+index 015ba536f137..2a4f10d0ffd0 100644
+--- a/pkgs/by-name/li/litellm/package.nix
++++ b/pkgs/by-name/li/litellm/package.nix
+@@ -1,14 +1,15 @@
+-{ python3Packages }:
++{ lib, python3Packages }:
+ 
+-let
+-  litellm = python3Packages.litellm;
+-in
+ python3Packages.toPythonApplication (
+-  litellm.overridePythonAttrs (oldAttrs: {
++  python3Packages.litellm.overridePythonAttrs (oldAttrs: {
+     dependencies =
+       (oldAttrs.dependencies or [ ])
+-      ++ litellm.optional-dependencies.proxy
+-      ++ litellm.optional-dependencies.extra_proxy
+-      ++ litellm.optional-dependencies.proxy-runtime;
++      ++ lib.concatAttrValues (
++        lib.getAttrs [
++          "proxy"
++          "extra_proxy"
++          "proxy-runtime"
++        ] oldAttrs.optional-dependencies
++      );
+   })
+ )
