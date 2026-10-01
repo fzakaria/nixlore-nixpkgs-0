@@ -1,28 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-dns: 0.37.0 -> 0.37.2
-Date: Thu, 01 Oct 2026 23:40:51 +0000
-Message-ID: <569229.c5942795814@nixpkgs.nixlore.dev>
-In-Reply-To: <569229@nixpkgs.nixlore.dev>
-References: <569229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yq-go: 4.53.3 -> 4.54.1
+Date: Thu, 01 Oct 2026 23:42:12 +0000
+Message-ID: <569091.c5942809507@nixpkgs.nixlore.dev>
+In-Reply-To: <569091@nixpkgs.nixlore.dev>
+References: <569091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569229#issuecomment-5942795814
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569091#issuecomment-5942809507
+X-GitHub-Login: cRolandoJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Can you see why those other builds broke?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for running the review! I looked into the three failures and none of them come from this bump:
 
-Command: `nixpkgs-review pr 569229`
-Commit: `bc2aaee92d05dfb9b69893b59e0e31f2da813440`
+- jaspr_cli and webdev fail in configurePhase with `ln: failed to create symbolic link 'pubspec.lock' -> ''`. Their `yq -i` call lives in `preBuild`, so yq-go never even runs before the failure. I reproduced the same error on master (2e32022d4) with yq-go 4.53.3. Both are also listed in #566956 (packages that have never built successfully on Hydra).
+- dorion fails because its dependency webkitgtk 2.54.0 doesn't configure: `Volk is required for USE_VULKAN`. yq-go is not in webkitgtk's build closure.
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.google-cloud-dns
-- python314Packages.google-cloud-dns
+The remaining 12 reverse dependencies (k3s, renovate, kata-runtime, serverpod_cli, …) built fine on both Linux platforms.
