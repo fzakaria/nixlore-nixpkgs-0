@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "cris441git" <cris441git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inspector: remove unused arg
-Date: Thu, 01 Oct 2026 19:24:53 +0000
-Message-ID: <569112.r5384418435@nixpkgs.nixlore.dev>
-In-Reply-To: <569112@nixpkgs.nixlore.dev>
-References: <569112@nixpkgs.nixlore.dev>
+Subject: Re: COSMIC DE In The NixOS Installer
+Date: Thu, 01 Oct 2026 19:25:47 +0000
+Message-ID: <569130.c5938929396@nixpkgs.nixlore.dev>
+In-Reply-To: <569130@nixpkgs.nixlore.dev>
+References: <569130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569112#pullrequestreview-5384418435
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569130#issuecomment-5938929396
+X-GitHub-Login: cris441git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+great idea, ill like this
