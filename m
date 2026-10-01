@@ -1,15 +1,28 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 48.0.1 -> 49.0.2
-Date: Thu, 01 Oct 2026 21:26:46 +0000
-Message-ID: <567149.c5940960385@nixpkgs.nixlore.dev>
-In-Reply-To: <567149@nixpkgs.nixlore.dev>
-References: <567149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.markovify: init at 0.9.4
+Date: Thu, 01 Oct 2026 21:45:18 +0000
+Message-ID: <567534.c5941298286@nixpkgs.nixlore.dev>
+In-Reply-To: <567534@nixpkgs.nixlore.dev>
+References: <567534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567149#issuecomment-5940960385
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567534#issuecomment-5941298286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c2fc2f build errors look unrelated to the wasmtime changes.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567534`
+Commit: `4a8fee2a21e5d27c974306203c0a43b5ec318603`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.markovify
+- python314Packages.markovify
