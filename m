@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-agent-acp: 0.81.2 -> 0.84.0, populate `meta.changelog`
-Date: Thu, 01 Oct 2026 18:24:36 +0000
-Message-ID: <568364.merged.1790879076@nixpkgs.nixlore.dev>
-In-Reply-To: <568364@nixpkgs.nixlore.dev>
-References: <568364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butterfly: fix license
+Date: Thu, 01 Oct 2026 18:37:19 +0000
+Message-ID: <568260.merged.1790879839@nixpkgs.nixlore.dev>
+In-Reply-To: <568260@nixpkgs.nixlore.dev>
+References: <568260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568364
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568260
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b781962669aa54c49c09685b6adb45d1a3329b.
+Merged into master as efe41bf0b5fb745bbb6f623316a4e18d24f69c42.
