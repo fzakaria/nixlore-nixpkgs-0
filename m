@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vitess: 24.0.3 -> 24.0.5
-Date: Thu, 01 Oct 2026 18:42:07 +0000
-Message-ID: <569124.patch.677ed48ec2e6@nixpkgs.nixlore.dev>
-In-Reply-To: <569124@nixpkgs.nixlore.dev>
-References: <569124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antec-flux-pro-display: init at 1.2
+Date: Thu, 01 Oct 2026 22:53:22 +0000
+Message-ID: <539162.r5386555601@nixpkgs.nixlore.dev>
+In-Reply-To: <539162@nixpkgs.nixlore.dev>
+References: <539162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569124/commits/677ed48ec2e6fe4dfcab49e931c08dc9c90a85ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539162#pullrequestreview-5386555601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vitess/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/vi/vitess/package.nix b/pkgs/by-name/vi/vitess/package.nix
-index a074c6f1386d..025ded9e9ed9 100644
---- a/pkgs/by-name/vi/vitess/package.nix
-+++ b/pkgs/by-name/vi/vitess/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vitess";
--  version = "24.0.3";
-+  version = "24.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "vitessio";
-     repo = "vitess";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uORRLos9ybCYmqdR0XM4TwtLr1pmVnbDLCvHkjtl4rE=";
-+    hash = "sha256-fsF2twy/S+hNFgVwJy/jUmYZALQyRAbg4JPU86LSftg=";
-   };
- 
--  vendorHash = "sha256-S6hzgSIYJdTKFMFpNqYyWzcMGT4aSaWE6SfmOWB7NOM=";
-+  vendorHash = "sha256-ZkdEr6SWvkCeTPkxzyVdnSKhyNTAx1hYjcVZVn591Pg=";
- 
-   buildInputs = [ sqlite ];
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
