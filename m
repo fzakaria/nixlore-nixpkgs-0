@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ustreamer: 6.56 -> 6.67
-Date: Thu, 01 Oct 2026 16:34:20 +0000
-Message-ID: <569084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ustreamer: 6.56 -> 6.67
+Date: Thu, 01 Oct 2026 16:34:21 +0000
+Message-ID: <569084.patch.b6cc3e8b4746@nixpkgs.nixlore.dev>
+In-Reply-To: <569084@nixpkgs.nixlore.dev>
+References: <569084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569084/commits/b6cc3e8b474660fc468f335740fb2151d1ccede5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #565322.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bcfea1da19e83dab26709f4d9adbffbdbf9a4a64)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569084
-base-commit: 00042c1fac5f14de5dbb831fa11fb5da97355f50
+ pkgs/by-name/us/ustreamer/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/us/ustreamer/package.nix b/pkgs/by-name/us/ustreamer/package.nix
+index 296f2b34a4f8..61e8fd05eab2 100644
+--- a/pkgs/by-name/us/ustreamer/package.nix
++++ b/pkgs/by-name/us/ustreamer/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ustreamer";
+-  version = "6.56";
++  version = "6.67";
+ 
+   src = fetchFromGitHub {
+     owner = "pikvm";
+     repo = "ustreamer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-02mEZ14fwCrdmXUGhyKrkoo5IZ6/pDJZ/oREaZZe1RA=";
++    hash = "sha256-fIjvxgFiwpPJ2M8v5AxeRnm+7kofXozD5dEe6pIjczk=";
+   };
+ 
+   buildInputs = [
+@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+       setuptools
+       build
+       pip
++      installer
+     ]
+   )
+   ++ lib.optionals withSystemd [
