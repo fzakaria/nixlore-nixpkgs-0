@@ -1,47 +1,15 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 18.4.4 -> 18.4.8
-Date: Thu, 01 Oct 2026 13:51:53 +0000
-Message-ID: <569035.patch.2dfa3ead8f19@nixpkgs.nixlore.dev>
-In-Reply-To: <569035@nixpkgs.nixlore.dev>
-References: <569035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: fix build
+Date: Thu, 01 Oct 2026 13:52:18 +0000
+Message-ID: <568901.c5932869172@nixpkgs.nixlore.dev>
+In-Reply-To: <568901@nixpkgs.nixlore.dev>
+References: <568901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569035/commits/2dfa3ead8f1947335f43bab4d89621feac177c1d
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568901#issuecomment-5932869172
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v18.4.8
----
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 34326ba15067..3bcfe62a7cf5 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -32,7 +32,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "18.4.4";
-+  version = "18.4.8";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -41,12 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S8Oz/xYEJCIc36S9u2UWXqYYQhjFxKMMzgFiB9PRVcY=";
-+    hash = "sha256-AMWaw6lbNV4+yncRnWtU3ifaKTk2d+dlyGmE+KySjdQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-8iLC2HfeYFWF8QJJGxPeveogLP5k+Tyik/ozgzZpXXo=";
-+    hash = "sha256-8E8WBFD61zTBnwTPwrKAVbtFRnRKibtrUZfixi+2xvo=";
-   };
- 
-   postPatch = ''
+@RamKromberg I think fixing a package that has been broken before is allowed (and encouraged) during a feature-freeze, if you find time to do it. Otherwise sure, it can be marked broken for the time being.
