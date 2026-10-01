@@ -1,15 +1,15 @@
-From: "glados-creator" <glados-creator@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph
-Date: Thu, 01 Oct 2026 11:31:41 +0000
-Message-ID: <561956.c5930430519@nixpkgs.nixlore.dev>
-In-Reply-To: <561956@nixpkgs.nixlore.dev>
-References: <561956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-minimal-versions: init at 0.1.37
+Date: Thu, 01 Oct 2026 12:35:37 +0000
+Message-ID: <561567.c5931591591@nixpkgs.nixlore.dev>
+In-Reply-To: <561567@nixpkgs.nixlore.dev>
+References: <561567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561956#issuecomment-5930430519
-X-GitHub-Login: glados-creator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561567#issuecomment-5931591591
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so we can close this one
+As is, it doesn't work for me. I changed it to `propagatedBuildInputs` locally, which fixes the issue.
