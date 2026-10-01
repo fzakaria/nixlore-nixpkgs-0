@@ -1,29 +1,37 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Thu, 01 Oct 2026 13:28:37 +0000
-Message-ID: <554418.rc4155890720@nixpkgs.nixlore.dev>
-In-Reply-To: <554418.rc4057300094@nixpkgs.nixlore.dev>
-References: <554418@nixpkgs.nixlore.dev> <554418.rc4057300094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
+Date: Thu, 01 Oct 2026 19:49:41 +0000
+Message-ID: <554287.c5939300596@nixpkgs.nixlore.dev>
+In-Reply-To: <554287@nixpkgs.nixlore.dev>
+References: <554287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#discussion_r4155890720
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#issuecomment-5939300596
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pokemmo/package.nix b/pkgs/by-name/po/pokemmo/package.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +
-> +            for size in 16 32 128; do
-> +              install -Dm644 data/icons/"$size"x"$size".png \
-> +                "$out"/share/icons/hicolor/"$size"x"$size"/apps/pokemmo.png
-> +            done
-> +
-> +            mkdir "$out"/share/pokemmo
-> +            cp --recursive data "$_"
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-            cp --recursive data "$out"/share/pokemmo
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 554287`
+Commit: [`31dba176c82dade04dccd1ae42ec9a045079c053`](https://github.com/NixOS/nixpkgs/commit/31dba176c82dade04dccd1ae42ec9a045079c053) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31dba176c82dade04dccd1ae42ec9a045079c053..pull/554287/head))
+Merge: [`13719ac8ad16cedb4be9c328ae33943622d95c29`](https://github.com/NixOS/nixpkgs/commit/13719ac8ad16cedb4be9c328ae33943622d95c29)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/36914905780/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lookapp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lookapp
