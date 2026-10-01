@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.litellm: modernize
-Date: Thu, 01 Oct 2026 00:47:47 +0000
-Message-ID: <568832.patch.0028b762b7df@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python3Packages.litellm: package more optional dependencies
+Date: Thu, 01 Oct 2026 00:47:48 +0000
+Message-ID: <568832.patch.9dbb550f66ff@nixpkgs.nixlore.dev>
 In-Reply-To: <568832@nixpkgs.nixlore.dev>
 References: <568832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/0028b762b7df2c98638f99390a20f703a497643f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/9dbb550f66ff9f956dd2babe2e36002cde527a11
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,65 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/development/python-modules/litellm/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../python-modules/litellm/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 7bfa98c8a5b5..c30574978745 100644
+index c30574978745..8475f811496c 100644
 --- a/pkgs/development/python-modules/litellm/default.nix
 +++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -33,7 +33,6 @@
+@@ -4,6 +4,7 @@
+   aiohttp,
+   anthropic,
+   apscheduler,
++  azure-ai-contentsafety,
+   azure-identity,
+   azure-keyvault-secrets,
+   azure-storage-blob,
+@@ -13,6 +14,7 @@
+   buildPythonPackage,
+   click,
+   cryptography,
++  detect-secrets,
+   expression,
+   fastapi,
+   fastapi-sso,
+@@ -33,6 +35,7 @@
    jinja2,
    jsonschema,
    langfuse,
--  maturin,
++  llm-sandbox,
    mcp,
    openai,
    opentelemetry-api,
-@@ -71,7 +70,7 @@
-   nix-update-script,
- }:
+@@ -52,6 +55,7 @@
+   python-dotenv,
+   python-multipart,
+   pyyaml,
++  redisvl,
+   resend,
+   restrictedpython,
+   rich,
+@@ -172,16 +176,16 @@ buildPythonPackage (finalAttrs: {
+       google-cloud-kms
+       prisma
+       psycopg
+-      # FIXME package redisvl
++      redisvl
+       resend
+     ];
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "litellm";
-   version = "1.106.2";
-   pyproject = true;
-@@ -79,7 +78,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "BerriAI";
-     repo = "litellm";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-WZP27aJWtGpvCTHQShE/ufqp/MerqTM2dTTVj1T9EfI=";
+     proxy-runtime = [
+       anthropic
+-      # FIXME package azure-ai-contentsafety
++      azure-ai-contentsafety
+       azure-storage-file-datalake
+       # FIXME package ddtrace
+-      # FIXME package detect-secrets
++      detect-secrets
+       # FIXME package google-cloud-aiplatform
+       google-cloud-speech
+       google-genai
+@@ -191,11 +195,13 @@ buildPythonPackage (finalAttrs: {
+       opentelemetry-api
+       opentelemetry-exporter-otlp
+       opentelemetry-sdk
+-      # FIXME package llm-sandbox
++      llm-sandbox
+       prometheus-client
+       pypdf
+       sentry-sdk
+-    ];
++    ]
++    # litellm's skills executor uses the default docker backend
++    ++ llm-sandbox.optional-dependencies.docker;
    };
  
-@@ -91,7 +90,7 @@ buildPythonPackage rec {
-   cargoRoot = "litellm-rust";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit
-+    inherit (finalAttrs)
-       pname
-       version
-       src
-@@ -107,7 +106,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "maturin==1.15.0" "maturin==${maturin.version}"
-+      --replace-fail "maturin==1.15.0" "maturin>=1.0,<2.0"
-   '';
- 
-   dependencies = [
-@@ -229,8 +228,8 @@ buildPythonPackage rec {
-     description = "Use any LLM as a drop in replacement for gpt-3.5-turbo. Use Azure, OpenAI, Cohere, Anthropic, Ollama, VLLM, Sagemaker, HuggingFace, Replicate (100+ LLMs)";
-     mainProgram = "litellm";
-     homepage = "https://github.com/BerriAI/litellm";
--    changelog = "https://github.com/BerriAI/litellm/releases/tag/${src.tag}";
-+    changelog = "https://github.com/BerriAI/litellm/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ happysalada ];
-   };
--}
-+})
+   pythonImportsCheck = [ "litellm" ];
