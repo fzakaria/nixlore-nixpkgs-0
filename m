@@ -1,30 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.4 -> 26.7.5
-Date: Thu, 01 Oct 2026 09:15:16 +0000
-Message-ID: <568929.c5928420807@nixpkgs.nixlore.dev>
-In-Reply-To: <568929@nixpkgs.nixlore.dev>
-References: <568929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemc: build with the compiler default C++ standard
+Date: Thu, 01 Oct 2026 09:18:50 +0000
+Message-ID: <568935.c5928476563@nixpkgs.nixlore.dev>
+In-Reply-To: <568935@nixpkgs.nixlore.dev>
+References: <568935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568929#issuecomment-5928420807
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568935#issuecomment-5928476563
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ap-1 wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ap-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ap-1 is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 568935`
+Commit: [`7eb4eac6ce4cccaffb5280510b64570a44324543`](https://github.com/NixOS/nixpkgs/commit/7eb4eac6ce4cccaffb5280510b64570a44324543) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7eb4eac6ce4cccaffb5280510b64570a44324543..pull/568935/head))
+Merge: [`4d37e69a41202d274b056112c3a757e0bf93f291`](https://github.com/NixOS/nixpkgs/commit/4d37e69a41202d274b056112c3a757e0bf93f291)
+
+Triggered by @carlossless (498906)
+Logs: https://github.com/carlossless/nixpkgs-review-gha/actions/runs/36836184097/attempts/1
+
+---
+### `x86_64-linux`
+:x: 2 packages still failing to build (also failed on master):
+
+- veridian
+- librelane
+:white_check_mark: 4 packages built:
+
+- hal-hardware-analyzer
+- systemc
+- fusesoc
+- verilator
+
+---
+### `aarch64-linux`
+:x: 2 packages still failing to build (also failed on master):
+
+- veridian
+- librelane
+:white_check_mark: 4 packages built:
+
+- hal-hardware-analyzer
+- systemc
+- verilator
+- fusesoc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- fusesoc
+- hal-hardware-analyzer
+- systemc
+- verilator
