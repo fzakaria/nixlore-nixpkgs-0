@@ -1,46 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.psutil: skip failing test on aarch64-linux for python<3.13
-Date: Thu, 01 Oct 2026 08:44:07 +0000
-Message-ID: <568941.patch.b00c2ae91fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <568941@nixpkgs.nixlore.dev>
-References: <568941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.22.0 -> 2.23.0
+Date: Thu, 01 Oct 2026 08:44:10 +0000
+Message-ID: <568942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568941/commits/b00c2ae91fa23e28b7360d92b8cc04bbcaacc42a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psutil/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #568858.
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 32de2a6c859c..20308a844428 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
- 
-   # build-system
-   setuptools,
-@@ -70,7 +71,14 @@ buildPythonPackage (finalAttrs: {
-     "sensors_temperatures"
-     "user"
-     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
--  ];
-+  ]
-+  ++
-+    lib.optionals ((pythonOlder "3.13") && stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
-+      [
-+        # Asserts that glibc holds live mmap'ed chunks, which depends on the allocation pattern.
-+        # Fails with python312 on aarch64-linux: assert 0 > 0 (mmap_used)
-+        "test_heap_info"
-+      ];
- 
-   preCheck = ''
-     rm -rf psutil
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568942
+base-commit: 357fb6c6b6c74dc36f5f0cbf85d64baa649e8ffa
