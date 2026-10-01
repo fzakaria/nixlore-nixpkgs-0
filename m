@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gopodder: init gopodder
-Date: Thu, 01 Oct 2026 14:18:11 +0000
-Message-ID: <552505.r5380590207@nixpkgs.nixlore.dev>
-In-Reply-To: <552505@nixpkgs.nixlore.dev>
-References: <552505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openbsd: fix package and static builds
+Date: Thu, 01 Oct 2026 19:09:03 +0000
+Message-ID: <552510.r5384227265@nixpkgs.nixlore.dev>
+In-Reply-To: <552510@nixpkgs.nixlore.dev>
+References: <552510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552505#pullrequestreview-5380590207
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552510#pullrequestreview-5384227265
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
