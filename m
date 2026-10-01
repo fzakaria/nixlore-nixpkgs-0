@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] markitdown: 0.1.7 -> 0.1.8
-Date: Thu, 01 Oct 2026 05:35:08 +0000
-Message-ID: <568895.patch.00753d4661ac@nixpkgs.nixlore.dev>
-In-Reply-To: <568895@nixpkgs.nixlore.dev>
-References: <568895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 26.05.5 -> 26.09.1
+Date: Thu, 01 Oct 2026 05:39:53 +0000
+Message-ID: <568790.c5925466862@nixpkgs.nixlore.dev>
+In-Reply-To: <568790@nixpkgs.nixlore.dev>
+References: <568790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568895/commits/00753d4661ac25377c1e47574d96213d489afe05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568790#issuecomment-5925466862
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/markitdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/markitdown/default.nix b/pkgs/development/python-modules/markitdown/default.nix
-index f084dd26b193..430a73892ad2 100644
---- a/pkgs/development/python-modules/markitdown/default.nix
-+++ b/pkgs/development/python-modules/markitdown/default.nix
-@@ -41,14 +41,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "markitdown";
--  version = "0.1.7";
-+  version = "0.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "markitdown";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iipiyUFwnmEGyJvnXmJZun/GQl7TDbvwgEYB4MtFWgk=";
-+    hash = "sha256-nOzhvIqyq5iV2pKeHqStKELFLRnTRF7+pbxHaV0XZ4s=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/markitdown";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568790 --package nixosTests.bookstack`
+Commit: `9956f1208c9d84ca3fc4b42f27313598511d261c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.bookstack
