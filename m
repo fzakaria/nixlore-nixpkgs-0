@@ -1,27 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.161.0 -> 1.162.0
+Subject: Re: [PATCH 0/1] gomi: 1.6.4 -> 1.6.5
 Date: Thu, 01 Oct 2026 16:04:29 +0000
-Message-ID: <568597.c5935358948@nixpkgs.nixlore.dev>
-In-Reply-To: <568597@nixpkgs.nixlore.dev>
-References: <568597@nixpkgs.nixlore.dev>
+Message-ID: <568827.r5382053359@nixpkgs.nixlore.dev>
+In-Reply-To: <568827@nixpkgs.nixlore.dev>
+References: <568827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568597#issuecomment-5935358948
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568827#pullrequestreview-5382053359
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 568597 --package nixosTests.matrix-synapse`
-Commit: `ae3c9498141ae5dc7d93ce72f52a5548d4cb6748`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.matrix-synapse
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
