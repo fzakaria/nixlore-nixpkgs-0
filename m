@@ -1,47 +1,31 @@
-From: "raylas" <raylas@users.noreply.github.com>
+From: "Raymond Douglas" <ray@rmdd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] littlefedi: init at 26.10.01
-Date: Thu, 01 Oct 2026 17:09:12 +0000
-Message-ID: <569093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: update email for raylas
+Date: Thu, 01 Oct 2026 17:09:13 +0000
+Message-ID: <569093.patch.141a68104014@nixpkgs.nixlore.dev>
+In-Reply-To: <569093@nixpkgs.nixlore.dev>
+References: <569093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569093/commits/141a6810401403bf0272be226d2debc905de572c
 X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569093
-base-commit: ec29f764b15c1d31b421da38d721d54549c056ba
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 88083e31e811..3c9dac1291e3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24345,7 +24345,7 @@
+     name = "Connor Glosser";
+   };
+   raylas = {
+-    email = "r@raymond.sh";
++    email = "ray@rmdd.net";
+     github = "raylas";
+     githubId = 8099415;
+     name = "Raymond Douglas";
