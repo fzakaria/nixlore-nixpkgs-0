@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agent-browser: run tests sequentially to fix flakiness
-Date: Thu, 01 Oct 2026 18:20:16 +0000
-Message-ID: <566845.c5937736760@nixpkgs.nixlore.dev>
-In-Reply-To: <566845@nixpkgs.nixlore.dev>
-References: <566845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] sunshine: 2026.516.143833 -> 2026.914.233613
+Date: Thu, 01 Oct 2026 18:31:18 +0000
+Message-ID: <566972.c5937943059@nixpkgs.nixlore.dev>
+In-Reply-To: <566972@nixpkgs.nixlore.dev>
+References: <566972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566845#issuecomment-5937736760
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566972#issuecomment-5937943059
+X-GitHub-Login: MarkusZoppelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and welcome to nixpkgs!
+Just pointing out that this backport is the security fix for [GHSA-fp6g-27w5-489j](https://github.com/LizardByte/Sunshine/security/advisories/GHSA-fp6g-27w5-489j).
 
-Now that you've added yourself to `maintainer-list.nix` you should in short time be invited to join the `nixos/nixpkgs-maintainers` group in GitHub. That invite email will expire in a week, and is quite cumbersome to resend. Joining the group will give you additional permissions in nixpkgs, like the ability to change labels and triage issues and pull requests, as well as use the merge bot on eligible PRs.
+Happy to help test or sort out the Darwin and coredump bits if that gets it moving.
