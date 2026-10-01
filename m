@@ -1,15 +1,29 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.52.0 -> 1.53.0
-Date: Thu, 01 Oct 2026 20:43:35 +0000
-Message-ID: <569153.merged.1790887415@nixpkgs.nixlore.dev>
-In-Reply-To: <569153@nixpkgs.nixlore.dev>
-References: <569153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.10 -> 0.6.13
+Date: Thu, 01 Oct 2026 20:43:37 +0000
+Message-ID: <569126.c5940183880@nixpkgs.nixlore.dev>
+In-Reply-To: <569126@nixpkgs.nixlore.dev>
+References: <569126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569153
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569126#issuecomment-5940183880
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5600dd5db69245133e3c4e2a15487751e66d92bd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569126`
+Commit: `f8d3e692c051016dd4f55454e93e95edb9e02505`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.boschshcpy
+- python314Packages.boschshcpy
+- tests.home-assistant-components.bosch_shc
