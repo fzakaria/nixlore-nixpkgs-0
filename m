@@ -1,33 +1,22 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "CoffeeImpliesCode" <CoffeeImpliesCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] digital: add miniharinn to maintainers
-Date: Thu, 01 Oct 2026 13:13:21 +0000
-Message-ID: <569027.patch.2bbf70a5cf0f@nixpkgs.nixlore.dev>
-In-Reply-To: <569027@nixpkgs.nixlore.dev>
-References: <569027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime-legacy1: fix GCC 16 build
+Date: Thu, 01 Oct 2026 13:19:47 +0000
+Message-ID: <568713.rc4155802988@nixpkgs.nixlore.dev>
+In-Reply-To: <568713.rc4150454751@nixpkgs.nixlore.dev>
+References: <568713@nixpkgs.nixlore.dev> <568713.rc4150454751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569027/commits/2bbf70a5cf0f167026872b2f53a7ab709f11fbfa
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568713#discussion_r4155802988
+X-GitHub-Login: CoffeeImpliesCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/digital/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix b/pkgs/by-name/in/intel-compute-runtime-legacy1/package.nix
+> @@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      # https://github.com/intel/compute-runtime/pull/879
+>      ./add-cstdint-include-gcc15.patch
+> +    # https://github.com/intel/compute-runtime/commit/c1eb6c1a183c2f69e0d6e9ed5aa042fac2201217
 
-diff --git a/pkgs/by-name/di/digital/package.nix b/pkgs/by-name/di/digital/package.nix
-index 754d8e5fbfa7..a2f8a70d0d98 100644
---- a/pkgs/by-name/di/digital/package.nix
-+++ b/pkgs/by-name/di/digital/package.nix
-@@ -83,6 +83,9 @@ maven.buildMavenPackage (finalAttrs: {
-     mainProgram = "digital";
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ Dettorer ];
-+    maintainers = with lib.maintainers; [
-+      Dettorer
-+      miniharinn
-+    ];
-   };
- })
+sure, changed it, is that version fine?
