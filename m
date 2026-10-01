@@ -1,8 +1,8 @@
 From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z3: 4.16.0 -> 5.1.0
-Date: Thu, 01 Oct 2026 17:44:33 +0000
-Message-ID: <563004.closed.1790876673@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 17:44:38 +0000
+Message-ID: <563004.reopened.1790876678@nixpkgs.nixlore.dev>
 In-Reply-To: <563004@nixpkgs.nixlore.dev>
 References: <563004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
