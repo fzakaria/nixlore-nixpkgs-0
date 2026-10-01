@@ -1,52 +1,74 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mako: Path traversal via drive-letter URI on Windows in TemplateLookup
-Date: Thu, 01 Oct 2026 15:54:48 +0000
-Message-ID: <569074@nixpkgs.nixlore.dev>
+Subject: GraphicsMagick WPG File wpg.c ExtractPostscript recursion
+Date: Thu, 01 Oct 2026 15:54:54 +0000
+Message-ID: <569075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569075
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2863)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2864)
 
-## [CVE-2026-102991](https://tracker.security.nixos.org/suggestions/by-id/46971) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102991))
+## [CVE-2026-103118](https://tracker.security.nixos.org/suggestions/by-id/47093) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-103118))
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N
-- CVSS version (CVSS): 3.1
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): Not Defined (X)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-**Mako: Path traversal via drive-letter URI on Windows in TemplateLookup**
-Mako is a template library written in Python. Prior to 1.4.2, on Windows, TemplateLookup.get_template() in mako/lookup.py resolves template URIs with posixpath, while Template.__init__() in mako/template.py validates them with os.path, which uses ntpath. A URI beginning with a drive designator causes ntpath to absorb the traversal segments before the leading dot-dot check, while posixpath resolution can escape the configured template directory. An application that passes attacker-controlled template names or include paths can disclose process-readable files on the same volume, and a targeted file containing Mako template syntax may also be parsed and executed as a template. Raw URL paths are generally normalized before reaching this form, but query strings, form or JSON bodies, route parameters, and dynamic include expressions can preserve it. This issue is fixed in version 1.4.2.
+**GraphicsMagick WPG File wpg.c ExtractPostscript recursion**
+A vulnerability was detected in GraphicsMagick up to 1.3.47. Affected by this vulnerability is the function ExtractPostscript of the file coders/wpg.c of the component WPG File Handler. Performing a manipulation results in uncontrolled recursion. The attack may be initiated remotely. The patch is named 627b5b1b2fc2. It is suggested to install a patch to address this issue. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.
 
 ### References
 
-- [https://github.com/sqlalchemy/mako/security/advisories/GHSA-5639-2j2p-m4mx](https://github.com/sqlalchemy/mako/security/advisories/GHSA-5639-2j2p-m4mx) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/sqlalchemy/mako/issues/441](https://github.com/sqlalchemy/mako/issues/441) (`x_refsource_MISC`)
-- [https://github.com/sqlalchemy/mako/commit/000ed85e4e48771eff460bf4fc721fb43de80e08](https://github.com/sqlalchemy/mako/commit/000ed85e4e48771eff460bf4fc721fb43de80e08) (`x_refsource_MISC`)
-- [https://github.com/sqlalchemy/mako/releases/tag/rel_1_4_2](https://github.com/sqlalchemy/mako/releases/tag/rel_1_4_2) (`x_refsource_MISC`)
+- [VDB-411874 | GraphicsMagick WPG File wpg.c ExtractPostscript recursion](https://vuldb.com/vuln/411874) (`technical-description`, `vdb-entry`)
+- [VDB-411874 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/411874/cti) (`permissions-required`, `signature`)
+- [CVE-2026-103118 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-103118) (`third-party-advisory`)
+- [Submit #954970 | Graphicsmagick 1.3.47 and prior; fixed in development changeset 627b5b1b2fc2 (2026-08-24), not yet in any release Uncontrolled Recursion](https://vuldb.com/submit/954970) (`third-party-advisory`)
+- https://foss.heptapod.net/graphicsmagick/graphicsmagick/-/commit/627b5b1b2fc2 (`patch`)
 
 ## Affected packages
 
-- `python313Packages.mako` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.mako+in%3Atitle+-%3E+in%3Atitle))
-- `python314Packages.mako` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.mako+in%3Atitle+-%3E+in%3Atitle))
+- `graphicsmagick` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+graphicsmagick+in%3Atitle+-%3E+in%3Atitle))
+- `graphicsmagick_q16` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+graphicsmagick_q16+in%3Atitle+-%3E+in%3Atitle))
+- `graphicsmagick-imagemagick-compat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+graphicsmagick-imagemagick-compat+in%3Atitle+-%3E+in%3Atitle))
+
+## Affected package maintainers
+
+@Ambossmann
 
 # Next steps
 
@@ -54,4 +76,4 @@ Mako is a template library written in Python. Prior to 1.4.2, on Windows, Templa
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569074
+GitHub: https://github.com/NixOS/nixpkgs/issues/569075
