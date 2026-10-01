@@ -1,15 +1,23 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 48.0.1 -> 49.0.2
-Date: Thu, 01 Oct 2026 04:53:02 +0000
-Message-ID: <567149.c5924993552@nixpkgs.nixlore.dev>
-In-Reply-To: <567149@nixpkgs.nixlore.dev>
-References: <567149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.5.2 -> 2.5.10
+Date: Thu, 01 Oct 2026 07:17:28 +0000
+Message-ID: <567454.rc4152787933@nixpkgs.nixlore.dev>
+In-Reply-To: <567454.rc4120349143@nixpkgs.nixlore.dev>
+References: <567454@nixpkgs.nixlore.dev> <567454.rc4120349143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567149#issuecomment-5924993552
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567454#discussion_r4152787933
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be nice if this were bumped to 49.0.1, which contains some security fixes
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -83,10 +83,16 @@
+>  
+>        networking.firewall.checkReversePath = lib.mkIf cfg.tunMode (lib.mkDefault "loose");
+>  
+> -      systemd.services.clash-verge = lib.mkIf cfg.serviceMode {
+> +      systemd.services.clash-verge-service = lib.mkIf cfg.serviceMode {
+
+Its full systemd unit name would be `clash-verge-service@service`.
