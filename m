@@ -1,12 +1,12 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.7.2 -> 4.7.3
-Date: Thu, 01 Oct 2026 15:21:52 +0000
-Message-ID: <569051.c5934521582@nixpkgs.nixlore.dev>
-In-Reply-To: <569051@nixpkgs.nixlore.dev>
-References: <569051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.8 -> 4.6.9
+Date: Thu, 01 Oct 2026 15:22:33 +0000
+Message-ID: <569053.c5934535095@nixpkgs.nixlore.dev>
+In-Reply-To: <569053@nixpkgs.nixlore.dev>
+References: <569053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569051#issuecomment-5934521582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569053#issuecomment-5934535095
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569051`
-Commit: `8b7ea72ccfa4044850a3c35f2893cc2b19693984`
+Command: `nixpkgs-review pr 569053`
+Commit: `f6bb2c5884a80606a3c5efb33b7ffe2bef5588e8`
 
 ---
 ### `aarch64-linux`
