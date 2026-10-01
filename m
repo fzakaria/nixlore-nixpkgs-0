@@ -1,57 +1,52 @@
-From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
+From: "Rolando Cobis" <cobiscalleja@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yq-go: 4.53.3 -> 4.54.1
-Date: Thu, 01 Oct 2026 16:53:00 +0000
-Message-ID: <569091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yq-go: 4.53.3 -> 4.54.1
+Date: Thu, 01 Oct 2026 16:53:01 +0000
+Message-ID: <569091.patch.7434a70c7c97@nixpkgs.nixlore.dev>
+In-Reply-To: <569091@nixpkgs.nixlore.dev>
+References: <569091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569091/commits/7434a70c7c97c5f1167ac8c1de3cf4588e2d4b4e
 X-GitHub-Login: cRolandoJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mikefarah/yq/releases/tag/v4.54.1
-
-nixpkgs was still on 4.53.3; this also picks up 4.53.4–4.53.6 (bug fixes, dependency bumps). 4.54.1 adds a jq-style `if-then-elif-else-end` operator and `@base64url`/`@base64urld`, and now errors on int64 overflow in `+`, `-`, `*` instead of silently wrapping.
-
-The package test is updated from `yq eval -j` to `yq eval -o=json`: 4.54.1 prints "Flag --tojson has been deprecated, please use -o=json instead". The test still passed with `-j` (the warning goes to stderr), but it should not rely on a deprecated flag.
-
-### AI disclosure
-
-Per the [automation/AI policy], the commit carries an `Assisted-by:` trailer. Claude Code (model `claude-opus-5-5`) helped me find this outdated package, cross-checked the source and vendor hashes with an independent build, and spotted the deprecated flag. I made the edit, obtained both hashes myself, ran the builds and tests listed below, and reviewed the diff before opening this PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Anthropic), model claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569091
-base-commit: 455914b214fdc017823aca9640786571b3ea58ec
+ pkgs/by-name/yq/yq-go/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/yq/yq-go/package.nix b/pkgs/by-name/yq/yq-go/package.nix
+index 0b704772c8a9..9c4419863139 100644
+--- a/pkgs/by-name/yq/yq-go/package.nix
++++ b/pkgs/by-name/yq/yq-go/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "yq-go";
+-  version = "4.53.3";
++  version = "4.54.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mikefarah";
+     repo = "yq";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-e4/Tu40Fe2DKzP7+ZLqkWty+VJ5eWGyKAwH0U07gQeg=";
++    hash = "sha256-XuFeCF8oyURkcBuQsv2ePjRST/nZtHh+PnLFwD/GMCM=";
+   };
+ 
+-  vendorHash = "sha256-B+FGknoNYfWXT8nx0teSCdT9i18VJMv8L1dv1w8gcF8=";
++  vendorHash = "sha256-CaglyW5YwmukObKYXMTsTiLY31gs2bgLwyTfxJUtTdY=";
+ 
+   nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     installShellFiles
+@@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
+   passthru = {
+     tests = {
+       simple = runCommand "yq-go-test" { } ''
+-        echo "test: 1" | ${finalAttrs.finalPackage}/bin/yq eval -j > $out
++        echo "test: 1" | ${finalAttrs.finalPackage}/bin/yq eval -o=json > $out
+         [ "$(cat $out | tr -d $'\n ')" = '{"test":1}' ]
+       '';
+     };
