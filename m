@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx-rearmed: 0-unstable-2026-09-05 -> 0-unstable-2026-10-02
-Date: Thu, 01 Oct 2026 12:44:08 +0000
-Message-ID: <569017.patch.a83468fd9107@nixpkgs.nixlore.dev>
-In-Reply-To: <569017@nixpkgs.nixlore.dev>
-References: <569017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.98.1 -> 1.99.0
+Date: Thu, 01 Oct 2026 12:44:10 +0000
+Message-ID: <569018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569017/commits/a83468fd91079af9d77ffaee350c5dbcd30cce8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569018
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+blog: https://blog.rust-lang.org/releases/1.99.0
+changelog: https://github.com/rust-lang/rust/releases/tag/1.99.0
+diff: https://github.com/rust-lang/rust/compare/1.98.1...1.99.0
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-index 3cce373692e3..ce20b6421f0c 100644
---- a/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2026-09-05";
-+  version = "0-unstable-2026-10-02";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "8625c395a24411f8c77e69802b516df9c613a712";
--    hash = "sha256-Kup3qx3/ylAEO7lwjdesLkOclcqJN8UMeB5OFIaax5c=";
-+    rev = "c8816799b50388e61cfe237fe2cdbb7d8175f20a";
-+    hash = "sha256-KAl4SS2sut9U+OFm28ZpgORJk7hG0Mdae+KJlDisdjs=";
-   };
- 
-   dontConfigure = true;
+tested builds:
+- x86_64-linux: rustc, cargo, rustfmt, clippy, fd, ripgrep, wezterm, firefox, pkgsStatic.fd, pkgsCross.aarch64-multiplatform.fd
+- aarch64-linux: rustc, cargo, rustfmt, clippy, fd, ripgrep
+- aarch64-darwin: rustc, cargo, rustfmt, clippy, fd, ripgrep
+
+mrow
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569018
+base-commit: 621f280856e63d113b70e2761d7d2e04324e58a4
