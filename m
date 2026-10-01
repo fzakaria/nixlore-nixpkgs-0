@@ -1,158 +1,186 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: zeroc-ice
-Date: Thu, 01 Oct 2026 02:48:03 +0000
-Message-ID: <568863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 11.1.1 -> 11.1.2
+Date: Thu, 01 Oct 2026 02:49:43 +0000
+Message-ID: <568777.c5923739457@nixpkgs.nixlore.dev>
+In-Reply-To: <568777@nixpkgs.nixlore.dev>
+References: <568777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568863
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568777#issuecomment-5923739457
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-```console
-$ nix repl --file "<nixpkgs>"
-Nix 2.35.2
-Type :? for help.
-Loading installable ''...
-Added 28490 variables.
-AAAAAASomeThingsFailToEvaluate, AMB-plugins, ArchiSteamFarm, AusweisApp2, CHOWTapeModel, ChowCentaur, ChowKick, ChowPhaser, CoinMP, CuboCore, DisnixWebService, EBTKS, EmptyEpsilon, FIL-plugins, Fabric, LAStools, LASzip, LASzip2, LPCNet, LibreArp
-... and 28470 more; view with :ll
-nix-repl> :b zeroc-ice
-```
-### Can Hydra reproduce this build failure?
+Command: `nixpkgs-review pr 568777`
+Commit: `fa4104a581d270ad5a0095b5d6454c9fe1243de8`
 
-Yes, Hydra can reproduce this build failure.
+---
+### `x86_64-linux`
 
-### Link to Hydra build job
+  ❌ 3 packages failed to build:
 
-https://hydra.nixos.org/build/347457500
+- cloud-init
+- prowler
+- qemu_full
 
-### Relevant log output
-```console
-copying path '/nix/store/wli1vg7xhv8w0iya2kb9w5wmys9w8k6v-mcpp-zeroc-ice-2.7.2.20' from 'https://cache.nixos.org'...
-copying path '/nix/store/vf1bm9y1xld3knjk01wisq777fh7fcjc-source' from 'https://cache.nixos.org'...
-copying path '/nix/store/8phnmsh16rs7f6wz8x403ph6s2rrjj5d-python3.14-libpass-1.9.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/vbsysf7xrp7m0nal7qlsa7xif12arpx6-lmdb-0.9.36-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/9bds22sd1jcm203xbbh68rhyb7dg6rgv-lmdb-0.9.36-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/g48lckn54ml0a59g2vix18qzzw9im08b-python3.14-passlib-1.9.3' from 'https://cache.nixos.org'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/vf1bm9y1xld3knjk01wisq777fh7fcjc-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-build flags: -j16 SHELL=/nix/store/10dxp0qxqxxsyiljrh2kp0xqhz6arhcx-bash-5.3p15/bin/bash prefix=/nix/store/hn6arm80a0nkwx6ahfai6wr9v5xaagbp-zeroc-ice-3.7.10 OPTIMIZE=yes USR_DIR_INSTALL=yes LANGUAGES=cpp CONFIGS=shared SKIP=slice2py
-making all in cpp
-make[1]: Entering directory '/build/source/cpp'
-Compiling [x86_64-static] src/Slice/Grammar.cpp
-Compiling [x86_64-static] src/Slice/Scanner.cpp
-Compiling [x86_64-static] src/Slice/CPlusPlusUtil.cpp
-Compiling [x86_64-static] src/Slice/Checksum.cpp
-Compiling [x86_64-static] src/Slice/FileTracker.cpp
-Compiling [x86_64-static] src/Slice/JavaUtil.cpp
-Compiling [x86_64-static] src/Slice/MD5.cpp
-Compiling [x86_64-static] src/Slice/MD5I.cpp
-Compiling [x86_64-static] src/Slice/PHPUtil.cpp
-Compiling [x86_64-static] src/Slice/Parser.cpp
-Compiling [x86_64-static] src/Slice/Preprocessor.cpp
-Compiling [x86_64-static] src/Slice/Python.cpp
-Compiling [x86_64-static] src/Slice/PythonUtil.cpp
-Compiling [x86_64-static] src/Slice/Ruby.cpp
-Compiling [x86_64-static] src/Slice/RubyUtil.cpp
-Compiling [x86_64-static] src/Slice/SliceUtil.cpp
-Compiling [x86_64-static] src/Slice/StringLiteralUtil.cpp
-Compiling [x86_64-static] src/IceUtil/ConsoleUtil.cpp
-src/Slice/Grammar.cpp: In function 'int slice_parse()':
-src/Slice/Grammar.cpp:69:25: error: variable 'slice_nerrs' set but not used [-Werror=unused-but-set-variable=]
-   69 | #define yynerrs         slice_nerrs
-      |                         ^~~~~~~~~~~
-src/Slice/Grammar.cpp:1661:9: note: in expansion of macro 'yynerrs'
- 1661 | /* The semantic value of the lookahead symbol.  */
-      |         ^~~~~~~
-Compiling [x86_64-static] src/IceUtil/ConvertUTF.cpp
-Compiling [x86_64-static] src/IceUtil/CtrlCHandler.cpp
-Compiling [x86_64-static] src/IceUtil/FileUtil.cpp
-Compiling [x86_64-static] src/IceUtil/InputUtil.cpp
-Compiling [x86_64-static] src/IceUtil/MutexProtocol.cpp
-Compiling [x86_64-static] src/IceUtil/Options.cpp
-Compiling [x86_64-static] src/IceUtil/OutputUtil.cpp
-Compiling [x86_64-static] src/IceUtil/Random.cpp
-Compiling [x86_64-static] src/IceUtil/RecMutex.cpp
-Compiling [x86_64-static] src/IceUtil/Shared.cpp
-Compiling [x86_64-static] src/IceUtil/StringConverter.cpp
-Compiling [x86_64-static] src/IceUtil/StringUtil.cpp
-Compiling [x86_64-static] src/IceUtil/ThreadException.cpp
-Compiling [x86_64-static] src/IceUtil/Time.cpp
-Compiling [x86_64-static] src/IceUtil/UUID.cpp
-Compiling [x86_64-static] src/IceUtil/Unicode.cpp
-Compiling [x86_64-static] src/IceUtil/UtilException.cpp
-In file included from src/Slice/Parser.h:9,
-                 from src/Slice/Parser.cpp:8:
-In member function 'IceUtil::Handle<T>& IceUtil::Handle<T>::operator=(T*) [with T = Slice::DefinitionContext]',
-    inlined from 'Slice::Builtin::Builtin(const Slice::UnitPtr&, Kind)' at src/Slice/Parser.cpp:592:26:
-include/IceUtil/Handle.h:187:18: error: '((IceUtil::Handle<Slice::DefinitionContext>*)<unknown>)[3].IceUtil::Handle<Slice::DefinitionContext>::IceUtil::HandleBase<Slice::DefinitionContext>.IceUtil::HandleBase<Slice::DefinitionContext>::_ptr' is used uninitialized [-Werror=uninitialized]
-  187 |         if(this->_ptr != p)
-      |            ~~~~~~^~~~
-In member function 'T* IceUtil::HandleBase<T>::operator->() const [with T = Slice::Unit]',
-    inlined from 'Slice::ClassDecl::ClassDecl(const Slice::ContainerPtr&, const std::string&, bool, bool)' at src/Slice/Parser.cpp:3652:28:
-include/IceUtil/Handle.h:32:13: error: '((const IceUtil::HandleBase<Slice::Unit>*)<unknown>)[2].IceUtil::HandleBase<Slice::Unit>::_ptr' is used uninitialized [-Werror=uninitialized]
-   32 |         if(!_ptr)
-      |             ^~~~
-Linking [x86_64-static] lib64/libIceUtil.a
-cc1plus: all warnings being treated as errors
-make[1]: *** [Makefile:25: src/Slice/build/x86_64/static/Grammar.o] Error 1
-make[1]: *** Waiting for unfinished jobs....
-cc1plus: all warnings being treated as errors
-make[1]: *** [Makefile:25: src/Slice/build/x86_64/static/Parser.o] Error 1
-make[1]: Leaving directory '/build/source/cpp'
-make: *** [Makefile:20: all] Error 1
-```
-### Additional context
+  ✅ 130 packages built:
 
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.8, NixOS, 26.11 (Zokor), 26.11pre1082427.b4fd65b198c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.2`
- - nixpkgs: `/nix/store/4lwdkl1dli9756cpz40s7dlmnn8ribsx-hjb67cb0kfxs6mg78af40d86kw1j6khd-nixpkgs-src-patched`
-
-### Notify maintainers
-
-(none)
+- cloud-utils
+- alpine-make-vm-image
+- OVMFFull
+- goldboot
+- lima
+- lima-full
+- kata-runtime
+- debos
+- cot
+- mkosi-full
+- colima
+- ocamlPackages.ocaml-solo5 (ocamlPackages_latest.ocaml-solo5)
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- nemu
+- libguestfs-with-appliance
+- libguestfs (python314Packages.guestfs)
+- gnome-boxes
+- guestfs-tools
+- python313Packages.cot
+- out-of-tree
+- python313Packages.guestfs
+- python313Packages.keystoneauth1
+- barbicanclient
+- python313Packages.openstacksdk
+- python313Packages.osc-lib
+- ironicclient
+- python313Packages.os-client-config
+- python313Packages.osc-placement
+- glanceclient
+- python313Packages.oslo-serialization
+- python313Packages.oslo-utils
+- python313Packages.oslo-log
+- openstackclient
+- python313Packages.python-barbicanclient
+- manilaclient
+- heatclient
+- python313Packages.python-glanceclient
+- python313Packages.python-designateclient
+- python313Packages.python-heatclient
+- python313Packages.python-keystoneclient
+- python313Packages.python-ironicclient
+- python313Packages.python-manilaclient
+- python313Packages.python-cinderclient
+- python313Packages.oslo-db
+- python313Packages.oslo-concurrency
+- python313Packages.python-octaviaclient
+- python313Packages.python-openstackclient
+- python313Packages.python-swiftclient
+- python313Packages.osprofiler
+- magnumclient
+- python313Packages.python-neutronclient
+- python313Packages.python-zunclient
+- neutronclient
+- python313Packages.tempest
+- python313Packages.python-magnumclient
+- python313Packages.aodhclient
+- python313Packages.python-novaclient
+- python313Packages.qemu
+- python313Packages.python-zaqarclient
+- mistralclient
+- python313Packages.python-mistralclient
+- python313Packages.python-watcherclient
+- openstackclient-full
+- python314Packages.cot
+- python313Packages.python-troveclient
+- python314Packages.oslo-serialization
+- python314Packages.oslo-utils
+- python314Packages.oslo-log
+- python314Packages.keystoneauth1
+- python314Packages.openstacksdk
+- python314Packages.osc-placement
+- python314Packages.osc-lib
+- python314Packages.oslo-db
+- python314Packages.python-designateclient
+- python314Packages.python-glanceclient
+- python314Packages.os-client-config
+- python314Packages.python-keystoneclient
+- python314Packages.python-ironicclient
+- python314Packages.python-barbicanclient
+- python314Packages.python-manilaclient
+- python314Packages.python-heatclient
+- python314Packages.python-octaviaclient
+- python314Packages.python-openstackclient
+- python314Packages.python-swiftclient
+- python314Packages.python-cinderclient
+- python314Packages.python-watcherclient
+- python314Packages.oslo-metrics
+- python314Packages.oslo-concurrency
+- python314Packages.python-zunclient
+- python314Packages.python-zaqarclient
+- qemu
+- python314Packages.tempest
+- qemu-user
+- qemu-utils
+- python314Packages.osprofiler
+- python314Packages.python-magnumclient
+- qemu_test
+- python314Packages.python-mistralclient
+- python314Packages.aodhclient
+- python313Packages.oslo-metrics
+- qemu_xen
+- python314Packages.qemu
+- solo5
+- python314Packages.python-novaclient
+- python313Packages.otcextensions
+- qemu-python-utils
+- python314Packages.python-neutronclient
+- python314Packages.otcextensions
+- qemu_kvm
+- seconlay
+- troveclient
+- quickemu
+- swiftclient
+- vmctl
+- watcherclient
+- tests.cross.mbuffer
+- zpool-auto-expand-partitions
+- python314Packages.python-troveclient
+- youtrack
+- zunclient
+- qtemu
+- virt-v2v
+- vagrant
+- quickgui
+- tests.trivial-builders.references
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.testers.nixosTest-example
+- tests.testers.lycheeLinkCheck.network
+- diffoscope
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+cloud-init
+<pre>tests/unittests/config/test_schema.py::TestVersionedSchemas::test_versioned_cloud_config_schema_is_valid_json[schema0-None]
+tests/unittests/config/test_schema.py::TestVersionedSchemas::test_versioned_cloud_config_schema_is_valid_json[schema1-None]
+tests/unittests/config/test_schema.py::TestVersionedSchemas::test_versioned_cloud_config_schema_is_valid_json[schema2-is not one of [&#x27;v1&#x27;]]
+tests/unittests/config/test_schema.py::TestVersionedSchemas::test_versioned_cloud_config_schema_is_valid_json[schema3-is not of type &#x27;string&#x27;]
+tests/unittests/config/test_schema.py::TestVersionedSchemas::test_versioned_cloud_config_schema_is_valid_json[schema4-None]
+  /build/source/cloudinit/config/schema.py:411: DeprecationWarning: Automatically retrieving remote references can be a security vulnerability and is discouraged by the JSON Schema specifications. Relying on this behavior is deprecated and will shortly become an error. If you are sure you want to remotely retrieve your reference and that it is safe to do so, you can find instructions for doing so via referencing.Registry in the referencing documentation (https://referencing.readthedocs.org).
+    all_errs = list(
 
-### I assert that this issue is relevant for Nixpkgs
+tests/unittests/sources/test_cloudstack.py::TestCloudStackHostname::test_get_domainname_isc_dhclient
+  /build/source/tests/unittests/sources/test_cloudstack.py:110: PytestMockWarning: Mocks returned by pytest-mock do not need to be used as context managers. The mocker fixture automatically undoes mocking at the end of a test. This warning can be ignored if it was triggered by mocking a context manager. https://pytest-mock.readthedocs.io/en/latest/usage.html#usage-as-context-manager
+    with mocker.patch(
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+tests/unittests/sources/test_cloudstack.py::TestCloudStackHostname::test_get_hostname_fqdn_fallback
+  /build/source/tests/unittests/sources/test_cloudstack.py:218: PytestMockWarning: Mocks returned by pytest-mock do not need to be used as context managers. The mocker fixture automatically undoes mocking at the end of a test. This warning can be ignored if it was triggered by mocking a context manager. https://pytest-mock.readthedocs.io/en/latest/usage.html#usage-as-context-manager
+    with mocker.patch(MOD_PATH + &quot;.util.load_text_file&quot;):
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/568863
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unittests/config/test_schema.py::TestValidateCloudConfigSchema::test_validateconfig_schema_non_strict_emits_warnings - AssertionError: [(&#x27;cloudinit.config.schema&#x27;, 30, &quot;cloud-config failed schem...
+= 1 failed, 5249 passed, 10 skipped, 39 deselected, 15 xfailed, 93 warnings in 443.66s (0:07:23) =</pre>
