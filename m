@@ -1,15 +1,15 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.57.0 -> 2.60.0
-Date: Thu, 01 Oct 2026 19:16:42 +0000
-Message-ID: <568334.closed.1790882202@nixpkgs.nixlore.dev>
-In-Reply-To: <568334@nixpkgs.nixlore.dev>
-References: <568334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.ipa: allow specifying backup server
+Date: Thu, 01 Oct 2026 20:03:09 +0000
+Message-ID: <568408.c5939521354@nixpkgs.nixlore.dev>
+In-Reply-To: <568408@nixpkgs.nixlore.dev>
+References: <568408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568334
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568408#issuecomment-5939521354
+X-GitHub-Login: kacper-uminski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+CC: @benley saw you looking at the last MR for this file.
