@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyb: 1.95 -> 1.97
-Date: Thu, 01 Oct 2026 23:32:46 +0000
-Message-ID: <569230.patch.15079bf25d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <569230@nixpkgs.nixlore.dev>
-References: <569230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pegasus-frontend: 0-unstable-2026-07-18 -> 0-unstable-2026-10-02
+Date: Thu, 01 Oct 2026 23:33:23 +0000
+Message-ID: <569225.c5942703349@nixpkgs.nixlore.dev>
+In-Reply-To: <569225@nixpkgs.nixlore.dev>
+References: <569225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569230/commits/15079bf25d8e61687ec5a412c56f4b8046f5150c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569225#issuecomment-5942703349
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gy/gyb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gy/gyb/package.nix b/pkgs/by-name/gy/gyb/package.nix
-index ef9566f7f151..67ca4d06c477 100644
---- a/pkgs/by-name/gy/gyb/package.nix
-+++ b/pkgs/by-name/gy/gyb/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "gyb";
--  version = "1.95";
-+  version = "1.97";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "GAM-team";
-     repo = "got-your-back";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WCM+8Qvu8EF5gC5BSEbkqcyITIiHELFp1RP+Oko4MRE=";
-+    hash = "sha256-//j1omBZ2m7tVwjSjCZL/waTjZoCbHZ70dIidm+M6Y0=";
-   };
- 
-   dependencies = with python3.pkgs; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569225`
+Commit: `62c1fe0cee63e78ba7ab47590f6b1e3fedcde70b`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pegasus-frontend
+
+---
+
+pegasus-frontend
+<pre>              |                  ~~~~~~~~~^~~~~~~~~~
+/build/source/src/backend/parsers/MetaFile.cpp:140:16: error: no match for call to &#x27;(const std::function&lt;void(const metafile::Error&amp;)&gt;) (&lt;brace-enclosed initializer list&gt;)&#x27;
+  140 |         onError({ linenum, LOGMSG(&quot;line invalid, skipped&quot;) });
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  • there is 1 candidate
+    /nix/store/5q6bdxkp7lc70gn9mnf4yiybrx8ry5xq-gcc-16.2.0/include/c++/16.2.0/bits/std_function.h:324:11:
+      324 |     class function&lt;_Res(_ArgTypes...)&gt;
+          |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    • candidate 1: &#x27;_Res std::function&lt;_Res(_ArgTypes ...)&gt;::operator()(_ArgTypes ...) const [with _Res = void; _ArgTypes = {const metafile::Error&amp;}]&#x27;
+      /nix/store/5q6bdxkp7lc70gn9mnf4yiybrx8ry5xq-gcc-16.2.0/include/c++/16.2.0/bits/std_function.h:577:7:
+        577 |       operator()(_ArgTypes... __args) const
+            |       ^~~~~~~~
+      • no known conversion for argument 1 from &#x27;&lt;brace-enclosed initializer list&gt;&#x27; to &#x27;const metafile::Error&amp;&#x27;
+        /nix/store/5q6bdxkp7lc70gn9mnf4yiybrx8ry5xq-gcc-16.2.0/include/c++/16.2.0/bits/std_function.h:577:27:
+          577 |       operator()(_ArgTypes... __args) const
+              |                  ~~~~~~~~~^~~~~~~~~~
+make[2]: *** [src/backend/CMakeFiles/pegasus-backend.dir/build.make:226: src/backend/CMakeFiles/pegasus-backend.dir/parsers/MetaFile.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:1549: src/backend/CMakeFiles/pegasus-backend.dir/all] Error 2
+make: *** [Makefile:146: all] Error 2</pre>
