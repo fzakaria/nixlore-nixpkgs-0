@@ -1,17 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fermyon-spin: 3.6.3 -> 4.1.0, build from source
-Date: Thu, 01 Oct 2026 15:59:36 +0000
-Message-ID: <565131.c5935272185@nixpkgs.nixlore.dev>
-In-Reply-To: <565131@nixpkgs.nixlore.dev>
-References: <565131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fribidi: use hash, do not use pname in url
+Date: Thu, 01 Oct 2026 16:07:18 +0000
+Message-ID: <565199.r5382086157@nixpkgs.nixlore.dev>
+In-Reply-To: <565199@nixpkgs.nixlore.dev>
+References: <565199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565131#issuecomment-5935272185
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565199#pullrequestreview-5382086157
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I patch it, or just wait for upstream to fix it?
+Approved.
 
-Don't worry!, this is something from spin, we could patch it but let's not block this PR on that. Thanks!
+Thanks, looks good.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
