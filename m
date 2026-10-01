@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nielmin" <nielmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuios: 0.8.1 -> 0.8.5
-Date: Thu, 01 Oct 2026 19:10:33 +0000
-Message-ID: <569034.c5938642224@nixpkgs.nixlore.dev>
-In-Reply-To: <569034@nixpkgs.nixlore.dev>
-References: <569034@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Thu, 01 Oct 2026 19:14:00 +0000
+Message-ID: <569044.c5938706674@nixpkgs.nixlore.dev>
+In-Reply-To: <569044@nixpkgs.nixlore.dev>
+References: <569044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569034#issuecomment-5938642224
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569044#issuecomment-5938706674
+X-GitHub-Login: nielmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs fine for me on linux.
+`ceph` failing to build also affects `samba4Full`, unless you set override `enableCephFS = false`.
