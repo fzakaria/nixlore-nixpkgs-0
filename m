@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapnik: 4.3.0 -> 4.3.2
-Date: Thu, 01 Oct 2026 06:11:20 +0000
-Message-ID: <568806.merged.1790835080@nixpkgs.nixlore.dev>
-In-Reply-To: <568806@nixpkgs.nixlore.dev>
-References: <568806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pythran: 0.18.1 -> 0.19.0
+Date: Thu, 01 Oct 2026 06:12:59 +0000
+Message-ID: <568795.closed.1790835179@nixpkgs.nixlore.dev>
+In-Reply-To: <568795@nixpkgs.nixlore.dev>
+References: <568795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568806
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3ee2ed24df196855497b39ec137b682c4130864.
+Closed without merging.
