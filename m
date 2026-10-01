@@ -1,94 +1,54 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python3Packages.datasets: 4.5.0 -> 5.1.0
-Date: Thu, 01 Oct 2026 08:54:47 +0000
-Message-ID: <568954.patch.a3b6c37f17a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python3Packages.tokenizers: 0.23.2 -> 0.23.3
+Date: Thu, 01 Oct 2026 08:54:48 +0000
+Message-ID: <568954.patch.97fabe2df47f@nixpkgs.nixlore.dev>
 In-Reply-To: <568954@nixpkgs.nixlore.dev>
 References: <568954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568954/commits/a3b6c37f17a1c21562f9da2fc253d94276188201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568954/commits/97fabe2df47f33a77991754df50012bdae8e9cdf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/datasets/compare/4.5.0...5.1.0
+Diff: https://github.com/huggingface/tokenizers/compare/v0.23.2...v0.23.3
 
-Changelog: https://github.com/huggingface/datasets/releases/tag/5.1.0
+Changelog: https://github.com/huggingface/tokenizers/releases/tag/v0.23.3
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/datasets/default.nix       | 22 +++----------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/tokenizers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 3fc65b8e5010..5528e2634623 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -9,27 +9,26 @@
-   dill,
-   filelock,
-   fsspec,
--  httpx,
-   huggingface-hub,
-   multiprocess,
-   numpy,
-   pandas,
-   pyarrow,
-   pyyaml,
--  requests,
-   tqdm,
-   xxhash,
- }:
+diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
+index a8fd18a280fb..02adf07ee7b2 100644
+--- a/pkgs/development/python-modules/tokenizers/default.nix
++++ b/pkgs/development/python-modules/tokenizers/default.nix
+@@ -56,7 +56,7 @@ let
+ in
  buildPythonPackage (finalAttrs: {
-   pname = "datasets";
--  version = "4.5.0";
-+  version = "5.1.0";
+   pname = "tokenizers";
+-  version = "0.23.2";
++  version = "0.23.3";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
+@@ -64,7 +64,7 @@ buildPythonPackage (finalAttrs: {
      owner = "huggingface";
-     repo = "datasets";
-     tag = finalAttrs.version;
--    hash = "sha256-K8JqIbYz3ZfT1t1h5dRGCo9kBQp0E+kElqzaw2InaOI=";
-+    hash = "sha256-lQL9DeEU5FdPQESO7kwsV9zl8UHwweFKeFhp1587EYc=";
+     repo = "tokenizers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-liHx1YRFZC/PUNiv1MJyb9oAw7/xHbaRbFsn1n8gtuI=";
++    hash = "sha256-vpEkYbELFqS1Jt3q0AxCAkmMO5uiCwkYS0ugicQz7Bc=";
    };
  
-   build-system = [
-@@ -40,35 +39,20 @@ buildPythonPackage (finalAttrs: {
-     dill
-     filelock
-     fsspec
--    httpx
-     huggingface-hub
-     multiprocess
-     numpy
-     pandas
-     pyarrow
-     pyyaml
--    requests
-     tqdm
-     xxhash
-   ]
-   ++ fsspec.optional-dependencies.http;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -74,7 +74,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-AVmmOqyH1iX5agDjB58SpzHuk56aV2d1lvopVcR6u4s=";
++    hash = "sha256-LODG+UHDXT5KeJpzytD+tZx5SHydfE8KqzEtwL0iy/o=";
+   };
  
--  pythonRelaxDeps = [
--    # https://github.com/huggingface/datasets/blob/a256b85cbc67aa3f0e75d32d6586afc507cf535b/setup.py#L117
--    # "pin until dill has official support for determinism"
--    "dill"
--    # https://github.com/huggingface/datasets/blob/4.5.0/setup.py#L127
--    "multiprocess"
--    # https://github.com/huggingface/datasets/blob/4.5.0/setup.py#L130
--    "fsspec"
--  ];
--
-   # Tests require pervasive internet access
-   doCheck = false;
- 
--  # Module import will attempt to create a cache directory
--  postFixup = "export HF_MODULES_CACHE=$TMPDIR";
--
-   pythonImportsCheck = [ "datasets" ];
- 
-   passthru = {
+   sourceRoot = "${finalAttrs.src.name}/bindings/python";
