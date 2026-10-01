@@ -1,30 +1,48 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Contracts for file backups
-Date: Sun, 27 Sep 2026 09:44:40 +0000
-Message-ID: <522054.c5854761181@nixpkgs.nixlore.dev>
-In-Reply-To: <522054@nixpkgs.nixlore.dev>
-References: <522054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedink: add macOS app bundles
+Date: Thu, 01 Oct 2026 12:23:25 +0000
+Message-ID: <522055.c5931362643@nixpkgs.nixlore.dev>
+In-Reply-To: <522055@nixpkgs.nixlore.dev>
+References: <522055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522054#issuecomment-5854761181
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522055#issuecomment-5931362643
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been thinking more about this and I think what's missing here is a full backup and recovery story. It's close, but not there yet. This realization comes from me wanting to create a test where I backup and restore Immich in my project. Immich is composed of a database + files on the filesystem so for a holistic backup, we need to backup both atomically and consistently.
+## :white_check_mark: `nixpkgs-review` result
 
-At first, I thought I'd need to somehow coordinate the backup of the database and of the files in the filesystem, but Immich does provide an admin api to create its own database backup file and put it in the same location as the files to be backed up. I find this a good pattern since Immich knows exactly what it must save from the database and can do this correctly for its data model. Taking a random dump of the database is good but would not yield the same consistency guarantees.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-So the contract here could work for Immich if we added the following hooks in the request part of the contract. The names should be enough to indicate clearly when they would be run.
+Command: `nixpkgs-review pr 522055`
+Commit: [`d2b8c76e57c3e624605503e082a2e22b4c14a27b`](https://github.com/NixOS/nixpkgs/commit/d2b8c76e57c3e624605503e082a2e22b4c14a27b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2b8c76e57c3e624605503e082a2e22b4c14a27b..pull/522055/head))
+Merge: [`66a864e89d2fe2c8b8cd0c6c96930af0864fe2ef`](https://github.com/NixOS/nixpkgs/commit/66a864e89d2fe2c8b8cd0c6c96930af0864fe2ef)
 
-- `beforeBackup`: Make an admin curl call to Immich to take a backup of the database and store it in a file.
-- `afterBackup`: Remove the database backup file.
-- `beforeRestore`: Nothing needed for Immich.
-- `afterRestore`: Make an admin curl call to Immich to restore from the database backup file and remove the file on success.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/36860513006/attempts/1
 
-The admin curl call all suppose they have access to an admin token with `backup.*` permission in Immich permission lingo. This creates a chicken and egg problem where we can't fully enable the backups on first deployment of Immich since we need Immich up and running first to get the admin token.
+---
+### `x86_64-linux`
 
-Of course, things could go wrong and I'm of the opinion the backup or restore should abort on first issue, print a clear error message and provide low-level commands to be able to run each phase manually.
+  :white_check_mark: 1 package built:
 
-Anyway, I'm experimenting with this in my project SelfHostBlocks and will report when I think I'm done.
+- freedink
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- freedink
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- freedink
