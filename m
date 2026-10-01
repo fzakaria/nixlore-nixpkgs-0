@@ -1,49 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-combined: 0.79.0 -> 0.80.0
-Date: Thu, 01 Oct 2026 20:01:45 +0000
-Message-ID: <569156.patch.06589fbfa5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <569156@nixpkgs.nixlore.dev>
-References: <569156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotatui: 0.42.0 -> 0.43.0
+Date: Thu, 01 Oct 2026 20:02:57 +0000
+Message-ID: <569107.merged.1790884977@nixpkgs.nixlore.dev>
+In-Reply-To: <569107@nixpkgs.nixlore.dev>
+References: <569107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569156/commits/06589fbfa5f0ec878c600f267f0cc2b0bb215209
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569107
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index b1a8d008ed1e..27c97a22b367 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -78,7 +78,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.79.0";
-+  version = "0.80.0";
- 
-   __structuredAttrs = true;
- 
-@@ -86,7 +86,7 @@ buildGoModule (finalAttrs: {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bi83uh8VKvFGUY+AxP34VCXYxpZI1C/oOa6eHmKXpDw=";
-+    hash = "sha256-oZgDYmNzf8UESUEbwn0Br0CaPTNLaEpuiKR2wW5zeGw=";
-   };
- 
-   overrideModAttrs = final: prev: {
-@@ -100,7 +100,7 @@ buildGoModule (finalAttrs: {
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-+JwuUz8msyoiPUTz8cH3vn9DrvLp6gaM2NqFuTOcRdg=";
-+  vendorHash = "sha256-2lM0KtyU3RxA7KJtM10JslMpyHmgqxQ23B1Ieq986Y8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as e1e1027640a073ea40d2ca8d5bdb5e87e61ac01f.
