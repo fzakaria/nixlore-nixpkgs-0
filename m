@@ -1,34 +1,15 @@
-From: "Izuna Seikatsu" <izuna.seikatsu@ccbluex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] liquidlauncher-unwrapped: add aarch64-linux to platforms
-Date: Thu, 01 Oct 2026 16:19:13 +0000
-Message-ID: <569083.patch.970b48d38220@nixpkgs.nixlore.dev>
-In-Reply-To: <569083@nixpkgs.nixlore.dev>
-References: <569083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-graph: 0.1.1 -> 0.1.2
+Date: Thu, 01 Oct 2026 16:19:57 +0000
+Message-ID: <569062.merged.1790871597@nixpkgs.nixlore.dev>
+In-Reply-To: <569062@nixpkgs.nixlore.dev>
+References: <569062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569083/commits/970b48d38220cfb8ab6b12ce1a55588eb9f13223
-X-GitHub-Login: 1zun4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/li/liquidlauncher-unwrapped/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix b/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
-index fdc866780e5c..01f9e27d7cc9 100644
---- a/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
-+++ b/pkgs/by-name/li/liquidlauncher-unwrapped/package.nix
-@@ -111,6 +111,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ _1zun4 ];
-     mainProgram = "liquidlauncher";
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-   };
- })
+Merged into master as c45fd99d0a29f29b29a24e61cee18fb09b1d15bf.
