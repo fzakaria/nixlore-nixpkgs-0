@@ -1,15 +1,15 @@
-From: "SkeletonXD" <SkeletonXD@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogebra6: 6-0-794-0 -> 6-0-804-0
-Date: Tue, 29 Sep 2026 23:21:31 +0000
-Message-ID: <486962.closed.1790724091@nixpkgs.nixlore.dev>
-In-Reply-To: <486962@nixpkgs.nixlore.dev>
-References: <486962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.webvtt-py: init at 0.5.1
+Date: Thu, 01 Oct 2026 23:25:28 +0000
+Message-ID: <486638.c5942620638@nixpkgs.nixlore.dev>
+In-Reply-To: <486638@nixpkgs.nixlore.dev>
+References: <486638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486962
-X-GitHub-Login: SkeletonXD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486638#issuecomment-5942620638
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@natsukium Apologies for the ping, could I get this reviewed?
