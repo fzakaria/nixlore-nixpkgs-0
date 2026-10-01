@@ -1,19 +1,42 @@
-From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {h,ste}elix: Haskell grammar causes heap corruption
-Date: Thu, 01 Oct 2026 12:28:44 +0000
-Message-ID: <569011.c5931467815@nixpkgs.nixlore.dev>
-In-Reply-To: <569011@nixpkgs.nixlore.dev>
-References: <569011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-tools: 100.18.0 -> 100.19.1
+Date: Thu, 01 Oct 2026 12:29:14 +0000
+Message-ID: <569007.c5931477120@nixpkgs.nixlore.dev>
+In-Reply-To: <569007@nixpkgs.nixlore.dev>
+References: <569007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569011#issuecomment-5931467815
-X-GitHub-Login: ulic-youthlic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569007#issuecomment-5931477120
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The purpose of creating this issue is that there are currently two ways to fix it:
-- Use the `-fno-strict-aliasing` compilation flag when building the parser, and wait for an upstream update.
-- Patch grammar.json to obtain the updated tree-sitter-haskell. However, note that the new tree-sitter-haskell changes some query formats, so this method requires patching `highlights.scm` and `tags.scm`.
+## :white_check_mark: `nixpkgs-review` result
 
-I am not sure which approach is more appropriate, so I am using this issue to inquire.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569007`
+Commit: [`6384d7bcf09d3e8015adacd52ed258cc7421ce28`](https://github.com/NixOS/nixpkgs/commit/6384d7bcf09d3e8015adacd52ed258cc7421ce28) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6384d7bcf09d3e8015adacd52ed258cc7421ce28..pull/569007/head))
+Merge: [`abdcbaf9db626ded1296502b55a66d0a4c16bdda`](https://github.com/NixOS/nixpkgs/commit/abdcbaf9db626ded1296502b55a66d0a4c16bdda)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/36861227461/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-tools
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-tools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mongodb-tools
