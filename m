@@ -1,38 +1,31 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] smplayer: add flag -Wno-error=unused-but-set-variable
-Date: Thu, 01 Oct 2026 12:44:38 +0000
-Message-ID: <569019.patch.c8a812be074e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smplayer: adopt by skohtv
+Date: Thu, 01 Oct 2026 12:44:39 +0000
+Message-ID: <569019.patch.b31a79c49ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <569019@nixpkgs.nixlore.dev>
 References: <569019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569019/commits/c8a812be074e6f0f7f187b5c17e80296d8398338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569019/commits/b31a79c49ff32dd6b14c4a68d27389b9371878c8
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sm/smplayer/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/sm/smplayer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sm/smplayer/package.nix b/pkgs/by-name/sm/smplayer/package.nix
-index c04611cab071..470d505ea197 100644
+index 470d505ea197..4800a93acca7 100644
 --- a/pkgs/by-name/sm/smplayer/package.nix
 +++ b/pkgs/by-name/sm/smplayer/package.nix
-@@ -26,10 +26,15 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ qtscript ];
- 
-+  enableParallelBuilding = true;
-+
-   dontUseQmakeConfigure = true;
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-+  # https://github.com/smplayer-dev/smplayer/issues/1318
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
-+
-   meta = {
-     homepage = "https://www.smplayer.info";
-     description = "Complete front-end for MPlayer";
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     changelog = "https://github.com/smplayer-dev/smplayer/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.skohtv ];
+     platforms = lib.platforms.linux;
+   };
+ })
