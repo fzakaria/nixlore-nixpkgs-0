@@ -1,31 +1,44 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] smplayer: adopt by skohtv
-Date: Thu, 01 Oct 2026 12:44:39 +0000
-Message-ID: <569019.patch.b31a79c49ff3@nixpkgs.nixlore.dev>
-In-Reply-To: <569019@nixpkgs.nixlore.dev>
-References: <569019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.earth2studio: 0.18.0 -> 0.19.0
+Date: Thu, 01 Oct 2026 12:48:05 +0000
+Message-ID: <569014.c5931793253@nixpkgs.nixlore.dev>
+In-Reply-To: <569014@nixpkgs.nixlore.dev>
+References: <569014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569019/commits/b31a79c49ff32dd6b14c4a68d27389b9371878c8
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569014#issuecomment-5931793253
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smplayer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/smplayer/package.nix b/pkgs/by-name/sm/smplayer/package.nix
-index 470d505ea197..4800a93acca7 100644
---- a/pkgs/by-name/sm/smplayer/package.nix
-+++ b/pkgs/by-name/sm/smplayer/package.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     changelog = "https://github.com/smplayer-dev/smplayer/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.skohtv ];
-     platforms = lib.platforms.linux;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569014`
+Commit: `8f458fa334f3e0111c0a4213dd93c9a56b063257`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.earth2studio
+- python314Packages.earth2studio
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.earth2studio
+- python313Packages.earth2studio
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.earth2studio
+- python313Packages.earth2studio
