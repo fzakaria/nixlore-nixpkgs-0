@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-26.05] typesense: 29.0 -> 29.1; python3Packages.typesense: 1.1.1 -> 1.3.0
-Date: Thu, 01 Oct 2026 13:30:29 +0000
-Message-ID: <567055.merged.1790861429@nixpkgs.nixlore.dev>
-In-Reply-To: <567055@nixpkgs.nixlore.dev>
-References: <567055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.9.1 -> 2.10.0
+Date: Thu, 01 Oct 2026 14:43:53 +0000
+Message-ID: <566932.rc4156720226@nixpkgs.nixlore.dev>
+In-Reply-To: <566932.rc4108384123@nixpkgs.nixlore.dev>
+References: <566932@nixpkgs.nixlore.dev> <566932.rc4108384123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567055
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566932#discussion_r4156720226
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 833c345e7832c4e8c7ef0ac9439ecccbdf280e91.
+> diff --git a/pkgs/by-name/au/aurral/package.json.patch b/pkgs/by-name/au/aurral/package.json.patch
+> @@ -7,7 +7,7 @@ index 5e1328e5..0f289597 100644
+>     "private": true,
+>     "type": "module",
+>  -  "engines": {
+> --    "node": "22.23.x"
+> +-    "node": "26.8.x"
+
+@staticdev this comment is not addressed.
