@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergo: 6.0.6 -> 6.0.7
-Date: Thu, 01 Oct 2026 18:01:48 +0000
-Message-ID: <569099.merged.1790877708@nixpkgs.nixlore.dev>
-In-Reply-To: <569099@nixpkgs.nixlore.dev>
-References: <569099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arity: 0.23.0 -> 0.24.0
+Date: Thu, 01 Oct 2026 18:03:26 +0000
+Message-ID: <569082.merged.1790877806@nixpkgs.nixlore.dev>
+In-Reply-To: <569082@nixpkgs.nixlore.dev>
+References: <569082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569099
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0482ad6c6589599081b81166584732fc670451b.
+Merged into master as 8e0d26895509f0f0889071252f28789cc765cae7.
