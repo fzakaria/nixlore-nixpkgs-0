@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geant4: 11.4.2 -> 11.4.3
-Date: Thu, 01 Oct 2026 13:29:12 +0000
-Message-ID: <569029.patch.b3b6f2b7b3a3@nixpkgs.nixlore.dev>
-In-Reply-To: <569029@nixpkgs.nixlore.dev>
-References: <569029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup_3: 3.6.6 -> 3.8.0
+Date: Thu, 01 Oct 2026 13:30:28 +0000
+Message-ID: <569023.c5932482265@nixpkgs.nixlore.dev>
+In-Reply-To: <569023@nixpkgs.nixlore.dev>
+References: <569023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569029/commits/b3b6f2b7b3a378b218a119960a4d1fe68779dc8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569023#issuecomment-5932482265
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geant4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, skimming the change log, the security fixes look like the changes with the most potential of breakage so even backporting the security fixes might still break something. Did you notice any libsoup-related changes in the other projects’ change logs? If not, we can be reasonably sure this does not break anything important.
 
-diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
-index c710d89bdd19..c725ef07ec1b 100644
---- a/pkgs/by-name/ge/geant4/package.nix
-+++ b/pkgs/by-name/ge/geant4/package.nix
-@@ -38,12 +38,12 @@ let
- in
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.4.2";
-+  version = "11.4.3";
-   pname = "geant4";
- 
-   src = fetchurl {
-     url = "https://cern.ch/geant4-data/releases/geant4-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-VyDyu6aSECfiBq1PCgb5vMNIras2JA6LJ3EPIM4+lxo=";
-+    hash = "sha256-8ZK9WApuOk9gYADoHD99cIlkTeKQakIjPZ8iO3S0qUQ=";
-   };
- 
-   # Fix broken paths in a .pc
+The only potentially breaking thing I found would be:
+
+> Add missing autoptr defines for `SoupMessageBody`
+
+If some consumer defined the autocleanup themselves (conflicting symbols). But it does not look like anything on GitHub did that.
+
+So I would agree with backporting it as a whole. Just maybe let the release managers know we are doing that.
