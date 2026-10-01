@@ -1,26 +1,36 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbil*: license asl20 -> asl20 AND lgpl21Only
-Date: Thu, 01 Oct 2026 13:48:31 +0000
-Message-ID: <568990.rc4156091200@nixpkgs.nixlore.dev>
-In-Reply-To: <568990.patch.f415bd086e41@nixpkgs.nixlore.dev>
-References: <568990@nixpkgs.nixlore.dev> <568990.patch.f415bd086e41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g2o: cleanup, fix
+Date: Thu, 01 Oct 2026 13:49:27 +0000
+Message-ID: <569013.c5932812073@nixpkgs.nixlore.dev>
+In-Reply-To: <569013@nixpkgs.nixlore.dev>
+References: <569013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568990#discussion_r4156091200
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569013#issuecomment-5932812073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/gerbil-mysql.nix b/pkgs/development/compilers/gerbil/gerbil-mysql.nix
-> @@ -28,7 +28,12 @@
->    meta = {
->      description = "MySQL bindings for Gerbil";
->      homepage = "https://github.com/mighty-gerbils/gerbil-mysql";
-> -    license = lib.licenses.asl20;
-> +    license =
-> +      with lib.license;
+## `nixpkgs-review` result
 
-```suggestion
-      with lib.licenses;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569013`
+Commit: `30fbc348c85611cc047eff9dea1f5ec826621d04`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- g2o
+- rtabmap
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- g2o
+- rtabmap
