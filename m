@@ -1,22 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: add riscv64 support
-Date: Thu, 01 Oct 2026 22:28:54 +0000
-Message-ID: <569094.c5941948834@nixpkgs.nixlore.dev>
-In-Reply-To: <569094@nixpkgs.nixlore.dev>
-References: <569094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: 0.9.1 -> 0.9.3
+Date: Thu, 01 Oct 2026 22:29:47 +0000
+Message-ID: <569162.r5386381402@nixpkgs.nixlore.dev>
+In-Reply-To: <569162@nixpkgs.nixlore.dev>
+References: <569162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569094#issuecomment-5941948834
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569162#pullrequestreview-5386381402
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why's this draft?
+Approved.
 
-Hi,
-
-Because im work on it.
-Im try to fix issue before to move ready to merge.
-
-Best Regards
+Reviewed-by: agilesteel <agilesteel@users.noreply.github.com>
