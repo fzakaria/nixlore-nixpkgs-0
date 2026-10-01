@@ -1,49 +1,43 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerdns-admin: Fix build by upgrading yarn lock
-Date: Thu, 01 Oct 2026 07:20:22 +0000
-Message-ID: <568914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerdns-admin: Fix build by upgrading yarn lock
+Date: Thu, 01 Oct 2026 07:20:23 +0000
+Message-ID: <568914.patch.56b93fbed9a3@nixpkgs.nixlore.dev>
+In-Reply-To: <568914@nixpkgs.nixlore.dev>
+References: <568914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568914/commits/56b93fbed9a3d178e7a2a561c7705ef412c961c1
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Otherwise it fails due to lock version 10 being expected.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568914
-base-commit: 42eb9fddef66fc9bd90fe317ebb317be3d0e8744
+ pkgs/by-name/po/powerdns-admin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/po/powerdns-admin/package.nix b/pkgs/by-name/po/powerdns-admin/package.nix
+index 7aafa5bb862a..88b025b4f043 100644
+--- a/pkgs/by-name/po/powerdns-admin/package.nix
++++ b/pkgs/by-name/po/powerdns-admin/package.nix
+@@ -21,8 +21,8 @@ let
+ 
+   inherit (yarn-berry_4-fetcher) fetchYarnBerryDeps yarnBerryConfigHook;
+ 
+-  yarnLock = runCommand "yarn-v9.lock" { } ''
+-    sed -e 's/^  version: 8$/  version: 9/' ${src}/yarn.lock > $out
++  yarnLock = runCommand "yarn-v10.lock" { } ''
++    sed -e 's/^  version: 8$/  version: 10/' ${src}/yarn.lock > $out
+   '';
+ 
+   python = python3;
+@@ -76,7 +76,7 @@ let
+ 
+     offlineCache = fetchYarnBerryDeps {
+       inherit yarnLock;
+-      hash = "sha256-VVew6/rjc0Uz6xM2komL9Sceym3vFrGnAqrdLtGxQVI=";
++      hash = "sha256-jdYmtAbEhZwaNGmUVTyvz4ejhTRJg95fsy+7r8dwWS8=";
+     };
+ 
+     postPatch = ''
