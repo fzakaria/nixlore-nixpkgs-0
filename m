@@ -1,12 +1,12 @@
 From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stilo-themes: reinit at 4.0
-Date: Thu, 01 Oct 2026 13:41:27 +0000
-Message-ID: <568462.c5932671754@nixpkgs.nixlore.dev>
-In-Reply-To: <568462@nixpkgs.nixlore.dev>
-References: <568462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plano-theme: reinit at 4.0
+Date: Thu, 01 Oct 2026 13:41:29 +0000
+Message-ID: <568465.c5932672234@nixpkgs.nixlore.dev>
+In-Reply-To: <568465@nixpkgs.nixlore.dev>
+References: <568465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568462#issuecomment-5932671754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568465#issuecomment-5932672234
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
