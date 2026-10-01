@@ -1,54 +1,30 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/starship: add nushell integration
-Date: Thu, 01 Oct 2026 08:48:31 +0000
-Message-ID: <568951.patch.b896862bf176@nixpkgs.nixlore.dev>
-In-Reply-To: <568951@nixpkgs.nixlore.dev>
-References: <568951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.22.0 -> 2.23.0
+Date: Thu, 01 Oct 2026 08:50:05 +0000
+Message-ID: <568942.c5928011772@nixpkgs.nixlore.dev>
+In-Reply-To: <568942@nixpkgs.nixlore.dev>
+References: <568942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568951/commits/b896862bf17655acb5daf1c109ac44522f9a911e
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568942#issuecomment-5928011772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- nixos/modules/programs/starship.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+@chvp wants to merge this PR.
 
-diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-index 46166690724d..65fb1bd63e21 100644
---- a/nixos/modules/programs/starship.nix
-+++ b/nixos/modules/programs/starship.nix
-@@ -50,6 +50,9 @@ in
-     enableXonshIntegration = lib.mkEnableOption "Xonsh integration" // {
-       default = true;
-     };
-+    enableNushellIntegration = lib.mkEnableOption "Nushell integration" // {
-+      default = true;
-+    };
- 
-     interactiveOnly =
-       lib.mkEnableOption ''
-@@ -188,6 +191,20 @@ in
-         del _os, _sc
-         execx($(${cfg.package}/bin/starship init xonsh))
-     '';
-+
-+    programs.nushell.interactiveShellInit = lib.mkIf cfg.enableNushellIntegration ''
-+      if $env.TERM? != "dumb" {
-+        let config = $env.STARSHIP_CONFIG? | default ($env.HOME | path join ".config/starship.toml")
-+        if ($config | path type) != "file" {
-+          $env.STARSHIP_CONFIG = "${settingsFile}"
-+        }
-+        use ${
-+          pkgs.runCommand "starship-nushell-config.nu" { } ''
-+            ${cfg.package}/bin/starship init nu > "$out"
-+          ''
-+        }
-+      }
-+    '';
-   };
- 
-   meta.maintainers = pkgs.starship.meta.maintainers;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
