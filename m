@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollaya: 0.7.5 -> 0.8.0
-Date: Thu, 01 Oct 2026 09:03:42 +0000
-Message-ID: <568937.merged.1790845422@nixpkgs.nixlore.dev>
-In-Reply-To: <568937@nixpkgs.nixlore.dev>
-References: <568937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valeStyles.redhat: 678 -> 680
+Date: Thu, 01 Oct 2026 09:07:58 +0000
+Message-ID: <568952.merged.1790845678@nixpkgs.nixlore.dev>
+In-Reply-To: <568952@nixpkgs.nixlore.dev>
+References: <568952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568937
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568952
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2240a2b1759777f2c02bf49b2337fa91d0ce6aeb.
+Merged into master as 9d410e02bad0f2231c84619b2a8923a6be0e1f91.
