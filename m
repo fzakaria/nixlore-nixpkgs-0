@@ -1,41 +1,36 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "vimeh" <vimeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: 1.52.0 -> 1.52.1
-Date: Thu, 01 Oct 2026 20:49:44 +0000
-Message-ID: <569175.patch.1226ab55c01f@nixpkgs.nixlore.dev>
-In-Reply-To: <569175@nixpkgs.nixlore.dev>
-References: <569175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: 0.9.1 -> 0.9.3
+Date: Thu, 01 Oct 2026 20:50:00 +0000
+Message-ID: <569162.c5940278626@nixpkgs.nixlore.dev>
+In-Reply-To: <569162@nixpkgs.nixlore.dev>
+References: <569162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569175/commits/1226ab55c01f36d0e1de2061b45ab146ff30e788
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569162#issuecomment-5940278626
+X-GitHub-Login: vimeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.52.1
----
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 0cf91f12570e..15a2095cc8a3 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.52.0";
-+  version = "1.52.1";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-@@ -49,7 +49,7 @@ buildGoModule (finalAttrs: {
- 
-   passthru = {
-     tests = lib.recurseIntoAttrs nixosTests.victorialogs;
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script { extraArgs = [ "--version-regex=v(1\\.52\\.[0-9]+)" ]; };
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569162 --tests`
+Commit: `b836b5133cf2e20f653ae40d6f078f8af9c2f235`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 test built:
+
+- nixpkgs-manual.tests.manpage-urls
+
+  ✅ 2 packages built:
+
+- herdr
+- nixpkgs-manual
