@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] archivebox: init module and package (re-init?)
-Date: Mon, 28 Sep 2026 20:01:23 +0000
-Message-ID: <523852.c5877477610@nixpkgs.nixlore.dev>
-In-Reply-To: <523852@nixpkgs.nixlore.dev>
-References: <523852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.4.7 -> 2.5.1
+Date: Thu, 01 Oct 2026 07:21:28 +0000
+Message-ID: <523998.c5926686774@nixpkgs.nixlore.dev>
+In-Reply-To: <523998@nixpkgs.nixlore.dev>
+References: <523998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523852#issuecomment-5877477610
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523998#issuecomment-5926686774
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do you mean the authorship notices? Co-author?
-
-Yes
+#524006
