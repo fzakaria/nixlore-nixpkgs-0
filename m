@@ -1,19 +1,17 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grist-core: 1.7.19 -> 1.7.20
-Date: Thu, 01 Oct 2026 08:21:49 +0000
-Message-ID: <568392.r5376747005@nixpkgs.nixlore.dev>
-In-Reply-To: <568392@nixpkgs.nixlore.dev>
-References: <568392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grist-core: fix file imports (plugins/ dir, gVisor uid)
+Date: Thu, 01 Oct 2026 08:31:32 +0000
+Message-ID: <568446.r5376838209@nixpkgs.nixlore.dev>
+In-Reply-To: <568446@nixpkgs.nixlore.dev>
+References: <568446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568392#pullrequestreview-5376747005
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568446#pullrequestreview-5376838209
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-Reviewed-by: soyouzpanda <soyouzpanda@users.noreply.github.com>
+LGTM modulo the commit guidelines.
