@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.4.0 -> 2.4.1
-Date: Thu, 01 Oct 2026 08:25:17 +0000
-Message-ID: <568796.r5376778755@nixpkgs.nixlore.dev>
-In-Reply-To: <568796@nixpkgs.nixlore.dev>
-References: <568796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/wrappers: assert AT_SECURE is set for target binary
+Date: Thu, 01 Oct 2026 08:28:03 +0000
+Message-ID: <568933.c5927688861@nixpkgs.nixlore.dev>
+In-Reply-To: <568933@nixpkgs.nixlore.dev>
+References: <568933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568796#pullrequestreview-5376778755
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568933#issuecomment-5927688861
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Interestingly, the test fails for the capability thing. Which may be a security issue.
