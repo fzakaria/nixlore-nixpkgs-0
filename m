@@ -1,57 +1,32 @@
-From: "kanru" <kanru@users.noreply.github.com>
+From: "Kan-Ru Chen" <kanru@kanru.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gdm: ensure gnome can find gdm gsettings schema
-Date: Thu, 01 Oct 2026 04:01:46 +0000
-Message-ID: <568876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gdm: ensure gnome can find gdm gsettings schema
+Date: Thu, 01 Oct 2026 04:01:47 +0000
+Message-ID: <568876.patch.b4f8c458bb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <568876@nixpkgs.nixlore.dev>
+References: <568876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568876/commits/b4f8c458bb2d8d1705f150d1035d786e2299f9a1
 X-GitHub-Login: kanru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add gdm to `services.desktopManager.gnome.sessionPath` if fprintd is enabled.
-
-I first discovered this via
-
-https://discourse.nixos.org/t/fingerprint-reader-options-in-gnome-nixos-25-11/74118/4
-
-and confirmed that in https://gitlab.gnome.org/GNOME/gnome-control-center/-/blob/5731614dbeb65fdb42f976ac20582ec2cc8e0d40/panels/system/users/cc-user-page.c#L678 `Settings` requires the `org.gnome.login-screen` settings schema.
-
-It seems a good idea to have gdm in the session path anyway.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568876
-base-commit: c59305bab2065cfecc4944690d9eedbb56f3a9fa
+ nixos/modules/services/display-managers/gdm.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
+index 3f8501f1ece5..ebc1e45a230b 100644
+--- a/nixos/modules/services/display-managers/gdm.nix
++++ b/nixos/modules/services/display-managers/gdm.nix
+@@ -380,6 +380,9 @@ in
+ 
+     environment.etc."gdm/Xsession".source = config.services.displayManager.sessionData.wrapper;
+ 
++    # GDM gsettings schema is required for the fingerprint settings panel
++    services.desktopManager.gnome.sessionPath = lib.mkIf config.services.fprintd.enable [ pkgs.gdm ];
++
+     # GDM LFS PAM modules, adapted somehow to NixOS
+     security.pam.services = {
+       gdm-launch-environment = {
