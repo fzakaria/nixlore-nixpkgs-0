@@ -1,27 +1,39 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildstream-plugins-community: init at 2.3.3
-Date: Thu, 01 Oct 2026 21:48:54 +0000
-Message-ID: <510072.rc4160846133@nixpkgs.nixlore.dev>
-In-Reply-To: <510072.rc4160587151@nixpkgs.nixlore.dev>
-References: <510072@nixpkgs.nixlore.dev> <510072.rc4160587151@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 22:45:07 +0000
+Message-ID: <510072.c5942177985@nixpkgs.nixlore.dev>
+In-Reply-To: <510072@nixpkgs.nixlore.dev>
+References: <510072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072#discussion_r4160846133
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072#issuecomment-5942177985
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/buildstream-plugins-community.nix b/nixos/tests/buildstream-plugins-community.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +  nodes.machine =
-> +    { pkgs, ... }:
-> +    {
-> +      # buildbox-casd finds `buildbox-fuse` on PATH and defaults to real
-> +      # FUSE-based staging, which needs `/dev/fuse` and a working mount
-> +      # path that the Nix build sandbox can't provide. Running here as a
-> +      # VM test instead exercises the real FUSE-backed path.
+## :white_check_mark: `nixpkgs-review` result
 
-BuildStream needs Buildbox to run the CAS daemon and sandbox in the plugin tests. It's part of test coverage, and I think its a nice-to-have. I'd like to be sure it works under Nix as well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 510072`
+Commit: [`7c2278221fbf8dc1804ef9d8e19a30a7f8dafd70`](https://github.com/NixOS/nixpkgs/commit/7c2278221fbf8dc1804ef9d8e19a30a7f8dafd70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c2278221fbf8dc1804ef9d8e19a30a7f8dafd70..pull/510072/head))
+Merge: [`b385b9d90716fed9a7b5ba2f15432af601777d62`](https://github.com/NixOS/nixpkgs/commit/b385b9d90716fed9a7b5ba2f15432af601777d62)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/36936409618/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.buildstream-plugins-community
+- python314Packages.buildstream-plugins-community
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.buildstream-plugins-community
+- python314Packages.buildstream-plugins-community
