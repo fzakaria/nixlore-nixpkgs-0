@@ -1,42 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.losant-rest: 2.2.2 -> 2.3.0
-Date: Thu, 01 Oct 2026 22:13:10 +0000
-Message-ID: <569207.patch.b6df0468469c@nixpkgs.nixlore.dev>
-In-Reply-To: <569207@nixpkgs.nixlore.dev>
-References: <569207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-readers-twitter: 0.5.0 -> 0.6.0, python3Packages.llama-index-readers-txtai: 0.5.0 -> 0.6.0
+Date: Thu, 01 Oct 2026 22:14:20 +0000
+Message-ID: <569198.c5941715422@nixpkgs.nixlore.dev>
+In-Reply-To: <569198@nixpkgs.nixlore.dev>
+References: <569198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569207/commits/b6df0468469cd402f12df6c9bf2d75982adbf006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569198#issuecomment-5941715422
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Losant/losant-rest-python/compare/v2.2.2...v2.3.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Losant/losant-rest-python/releases/tag/v2.3.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569198`
+Commit: `d8ad11e41706a3db0daa94eca4bc1b858afd3b53`
+
 ---
- pkgs/development/python-modules/losant-rest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/losant-rest/default.nix b/pkgs/development/python-modules/losant-rest/default.nix
-index abb643062db8..4a62e3e66e65 100644
---- a/pkgs/development/python-modules/losant-rest/default.nix
-+++ b/pkgs/development/python-modules/losant-rest/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "losant-rest";
--  version = "2.2.2";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Losant";
-     repo = "losant-rest-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gXsuLeNRajHJL3z1KgANelHmGrD11vSkO+Jz2jwa9WA=";
-+    hash = "sha256-7KSW9jZRhByAKQlDBx74Jd+nyN5KqEDu0DFoHeTp7nU=";
-   };
- 
-   build-system = [ setuptools ];
+  ✅ 4 packages built:
+
+- python314Packages.llama-index-readers-txtai
+- python314Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-twitter
