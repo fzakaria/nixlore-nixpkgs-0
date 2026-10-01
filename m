@@ -1,60 +1,60 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "Ryan Yin" <xiaoyin_c@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zoom-us: 7.1.5.4332 -> 7.2.1.5760, fix missing libuuid and trim the FHS environment
-Date: Thu, 01 Oct 2026 04:43:48 +0000
-Message-ID: <568883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zoom-us: 7.1.5.4332 -> 7.2.1.5760
+Date: Thu, 01 Oct 2026 04:43:49 +0000
+Message-ID: <568883.patch.951e1d32834f@nixpkgs.nixlore.dev>
+In-Reply-To: <568883@nixpkgs.nixlore.dev>
+References: <568883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568883/commits/951e1d32834f252212039d13e2f8aea08261d46a
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Zoom to 7.2 (aarch64-darwin `7.2.2.88465`, x86_64-linux `7.2.1.5760`). Supersedes #564915.
+Zoom 7.2 links /opt/zoom/zoom against libuuid.so.1, which is not part of the FHS
+environment yet. Add util-linux's lib output, which provides libuuid.so.1, so the
+binary can start instead of exiting with status 127.
 
-Zoom 7.2 links `zoom`, `ZoomClips` and `ZoomWebviewHost` against `libuuid.so.1`, which is missing from the FHS environment, so the launcher exited with status 127 and never opened its window. This adds `util-linux.lib`, whose `lib` output provides `libuuid.so.1` without pulling the unrelated util-linux binaries into the environment.
-
-`nixosTests.zoom-us` now waits for the main window with a bounded timeout and fails as soon as the launcher process exits, so a startup failure like this one is reported immediately instead of after the 15 minute window timeout. The window title is matched as a substring, like the previous `wait_for_window` call, so titles such as `Zoom Workplace - <account>` still count.
-
-This also replaces `stdenv.cc.cc` with `stdenv.cc.cc.lib`: Zoom only needs `libstdc++`, `libatomic` and `libgomp` at runtime, which live in gcc's `lib` output. Dropping the compiler toolchain and its man pages shrinks the FHS environment closure from 3051.6 MiB to 2756.5 MiB (~295 MiB).
-
-Changelog: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222
-
-AI disclosure: this change was prepared with AI assistance (OpenCode / DeepSeek V4.1 Flash) and reviewed by the submitter.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Ran a full Zoom meeting on a NixOS Wayland desktop (x86_64-linux); it worked normally.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode / DeepSeek V4.1 Flash
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568883
-base-commit: 88eef7451209acd2f70756a3caa57b08bc474098
+ pkgs/by-name/zo/zoom-us/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index f867eb87f659..7553f252b63a 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -54,20 +54,20 @@ let
+   # Zoom versions are released at different times per platform and often with different versions.
+   # We write them on three lines like this (rather than using {}) so that the updater script can
+   # find where to edit them.
+-  versions.aarch64-darwin = "7.1.5.84650";
++  versions.aarch64-darwin = "7.2.2.88465";
+ 
+   # This is the fallback version so that evaluation can produce a meaningful result.
+-  versions.x86_64-linux = "7.1.5.4332";
++  versions.x86_64-linux = "7.2.1.5760";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
+       name = "zoomusInstallerFull.pkg";
+-      hash = "sha256-Sc9wr2dBdvNwi507UZ9YVCTEQsz3RP2WWTJ5Z5ccgnk=";
++      hash = "sha256-/xXZJu9acUxmg8wj7WKKfC/EPQgKiKxUr04gC6A6JFY=";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
+-      hash = "sha256-5znZNrySgRrs9I5zhqN5p5dPfXpEHXKf8o2dWeYTPso=";
++      hash = "sha256-Nuh5j0L1bqinPHcqrFlKMPFqGqTRUdYVdrPcgufS5Qo=";
+     };
+   };
+ 
+@@ -183,6 +183,7 @@ let
+       pkgs.qt6.qtdeclarative
+       pkgs.stdenv.cc.cc
+       pkgs.udev
++      pkgs.util-linux.lib # provides libuuid.so.1, which Zoom 7.2 links against
+       pkgs.wayland
+       pkgs.libx11
+       pkgs.libxcomposite
