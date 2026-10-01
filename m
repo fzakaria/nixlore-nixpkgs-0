@@ -1,13 +1,13 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cogfly: init at 1.2.5
-Date: Thu, 01 Oct 2026 20:32:48 +0000
-Message-ID: <560694.rc4160180918@nixpkgs.nixlore.dev>
-In-Reply-To: <560694.patch.e31a2340212e@nixpkgs.nixlore.dev>
-References: <560694@nixpkgs.nixlore.dev> <560694.patch.e31a2340212e@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 23:42:19 +0000
+Message-ID: <560694.rc4161579467@nixpkgs.nixlore.dev>
+In-Reply-To: <560694.rc4160180918@nixpkgs.nixlore.dev>
+References: <560694@nixpkgs.nixlore.dev> <560694.rc4160180918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560694#discussion_r4160180918
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560694#discussion_r4161579467
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  __structuredAttrs = true;
 > +  __darwinAllowLocalNetworking = true;
 
-you specified this darwin specific attribute here, but `meta.platforms` indicates it only builds on `x86_64-linux`. 
-
-Can remove this if you are only building for `*-linux` platforms.
+Done! Thanks for catching that.
