@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "rebizzz" <rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.285 -> 2.1.286
-Date: Thu, 01 Oct 2026 06:17:02 +0000
-Message-ID: <568898.merged.1790835422@nixpkgs.nixlore.dev>
-In-Reply-To: <568898@nixpkgs.nixlore.dev>
-References: <568898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pake: init at 3.17.2
+Date: Thu, 01 Oct 2026 06:17:10 +0000
+Message-ID: <568899.c5925861744@nixpkgs.nixlore.dev>
+In-Reply-To: <568899@nixpkgs.nixlore.dev>
+References: <568899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568898
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568899#issuecomment-5925861744
+X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a78029695c7659cd16dd559f044dfd4a20c853e8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568899`
+Commit: `a24192469484ce3eccc32c5ae09dc018d641ecbb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pake
