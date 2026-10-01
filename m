@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pythran: 0.18.1 -> 0.19.0
-Date: Thu, 01 Oct 2026 06:12:59 +0000
-Message-ID: <568795.closed.1790835179@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 06:13:01 +0000
+Message-ID: <568795.reopened.1790835181@nixpkgs.nixlore.dev>
 In-Reply-To: <568795@nixpkgs.nixlore.dev>
 References: <568795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
