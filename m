@@ -1,15 +1,19 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] rimsort: 1.0.76 -> 1.14.1, remove weirdrock from maintainers
-Date: Thu, 01 Oct 2026 09:53:18 +0000
-Message-ID: <528328.c5929017090@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 22:34:58 +0000
+Message-ID: <528328.r5386428798@nixpkgs.nixlore.dev>
 In-Reply-To: <528328@nixpkgs.nixlore.dev>
 References: <528328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528328#issuecomment-5929017090
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528328#pullrequestreview-5386428798
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to RimSort 1.14.1.
+Approved.
+
+Seems okay, let's finally get these updates merged…
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
