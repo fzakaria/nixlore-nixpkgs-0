@@ -1,15 +1,15 @@
-From: "mikaeladev" <mikaeladev@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openlinkhub: init
-Date: Fri, 25 Sep 2026 01:03:20 +0000
-Message-ID: <447973.c5824918627@nixpkgs.nixlore.dev>
-In-Reply-To: <447973@nixpkgs.nixlore.dev>
-References: <447973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] guile: Clean up derivations, make a generic guile builder
+Date: Thu, 01 Oct 2026 14:44:24 +0000
+Message-ID: <447898.c5933821227@nixpkgs.nixlore.dev>
+In-Reply-To: <447898@nixpkgs.nixlore.dev>
+References: <447898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447973#issuecomment-5824918627
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447898#issuecomment-5933821227
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi everyone! i'm glad to say that the home-manager module was [merged](https://github.com/nix-community/home-manager/pull/9631) yesterday and a nixos service module is in the works over in https://github.com/NixOS/nixpkgs/pull/566538
+I do not have infinite patience for waiting around and begging people to review my work. Pick it up if you care.
