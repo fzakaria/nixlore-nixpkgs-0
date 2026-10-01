@@ -1,41 +1,52 @@
-From: "Michael Bryniarski" <michael.bryniarski@gmail.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktx-tools: fix build with GCC 16
-Date: Thu, 01 Oct 2026 03:53:13 +0000
-Message-ID: <568874.patch.9157ca6c0d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <568874@nixpkgs.nixlore.dev>
-References: <568874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-applet-qalculate: init at 0.11.3
+Date: Thu, 01 Oct 2026 03:57:00 +0000
+Message-ID: <568875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568874/commits/9157ca6c0d8b883d391ecbb977c67571c8430e2f
-X-GitHub-Login: northbymidwest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568875
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 16 defaults to gnu++20, which 4.4.2's fmt usage does not compile
-under. Pin C++17 until 5.0.0 is released. See
-https://github.com/KhronosGroup/KTX-Software/issues/1172.
+Adds [plasma-applet-qalculate](https://github.com/dschopf/plasma-applet-qalculate), a plasma applet that embeds qalculate.
+related: #377803
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Tested on my Plasma 6.6.6 install.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/kt/ktx-tools/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/kt/ktx-tools/package.nix b/pkgs/by-name/kt/ktx-tools/package.nix
-index b3bc46692173..f6f686875c23 100644
---- a/pkgs/by-name/kt/ktx-tools/package.nix
-+++ b/pkgs/by-name/kt/ktx-tools/package.nix
-@@ -29,7 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeBuildType = "RelWithDebInfo";
- 
--  cmakeFlags = [ "-DKTX_FEATURE_DOC=ON" ];
-+  cmakeFlags = [
-+    "-DKTX_FEATURE_DOC=ON"
-+    # 4.4.x does not build with GCC 16's default of gnu++20; fixed upstream in 5.0.0
-+    # https://github.com/KhronosGroup/KTX-Software/issues/1172
-+    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
-+  ];
- 
-   postPatch = ''
-     patchShebangs .
+GitHub: https://github.com/NixOS/nixpkgs/pull/568875
+base-commit: 9eebe99f5792c34cee7d7dd1839a6da49048844b
