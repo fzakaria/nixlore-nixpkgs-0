@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylibjpeg-openjpeg: 2.5.0 -> 2.6.0
-Date: Thu, 01 Oct 2026 11:13:13 +0000
-Message-ID: <568989.patch.097dbf18d965@nixpkgs.nixlore.dev>
-In-Reply-To: <568989@nixpkgs.nixlore.dev>
-References: <568989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boundary-desktop: init at 2.6.3
+Date: Thu, 01 Oct 2026 11:19:27 +0000
+Message-ID: <568712.rc4154786553@nixpkgs.nixlore.dev>
+In-Reply-To: <568712.rc4151582417@nixpkgs.nixlore.dev>
+References: <568712@nixpkgs.nixlore.dev> <568712.rc4151582417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568989/commits/097dbf18d965ed96e65029a2a1f043374ca18158
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568712#discussion_r4154786553
+X-GitHub-Login: cRolandoJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pylibjpeg-openjpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bo/boundary-desktop/package.nix b/pkgs/by-name/bo/boundary-desktop/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    rm $out/bin/boundary-desktop
+> +    makeWrapper $out/lib/boundary-desktop/boundary-desktop $out/bin/boundary-desktop \
+> +      --add-flags "--no-sandbox" \
+> +      --set NIXOS_OZONE_WL 1 \
+> +      --set ELECTRON_OZONE_PLATFORM_HINT wayland
+> +
+> +    runHook postInstall
+> +  '';
 
-diff --git a/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
-index 8a256d8e0b8d..804b0662281c 100644
---- a/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
-+++ b/pkgs/development/python-modules/pylibjpeg-openjpeg/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pylibjpeg-openjpeg";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydicom";
-     repo = "pylibjpeg-openjpeg";
-     tag = "v${version}";
--    hash = "sha256-siZ/Mm1wmd7dWhGa4rdH9Frxis2jB9av/Kw2dEe5dpI=";
-+    hash = "sha256-LLYinJ6cePXPkY+QhCr/xOeD2tWk9OyU8J/6yWgSXoI=";
-   };
- 
-   # don't use vendored openjpeg submodule:
+Thank you, this is a significant improvement over what I had. I applied it and
+verified the result rather than just taking it on faith.
+
+What I measured, same machine, running `boundary-desktop --version` before and after:
+
+| | before | after |
+|---|---:|---:|
+| `libEGL.so.1` dlopen failures | 36 | 0 |
+| `ERROR:` lines | 51 | 0 |
+| "Exiting GPU process due to errors" | 3 | 0 |
+| `GLib-GIO-CRITICAL` (GSettings schema) | 1 | 0 |
+
+The only remaining output is Fontconfig warnings coming from my own /etc/fonts, not
+from the package. `auto-patchelf: 0 dependencies could not be satisfied`, and the
+binary launches.
+
+Two things I had flagged to myself and could not fix on my own, which your version
+resolves: the unresolved libEGL at runtime (the libglvnd/mesa/libgbm additions plus
+addDriverRunpath) and the leftover Debian packaging in share/lintian and share/doc.
+
+I also understand why the Wayland flags are now conditional on NIXOS_OZONE_WL and
+WAYLAND_DISPLAY rather than forced - an X11 user should not get them.
+
+Force-pushed. Please let me know if anything else needs changing.
