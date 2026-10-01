@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud35: 35.0.0 -> 35.0.1
-Date: Thu, 01 Oct 2026 06:45:43 +0000
-Message-ID: <568297.c5926197100@nixpkgs.nixlore.dev>
-In-Reply-To: <568297@nixpkgs.nixlore.dev>
-References: <568297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.17.1 -> 1.18.0
+Date: Thu, 01 Oct 2026 08:08:11 +0000
+Message-ID: <568227.merged.1790842091@nixpkgs.nixlore.dev>
+In-Reply-To: <568227@nixpkgs.nixlore.dev>
+References: <568227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568297#issuecomment-5926197100
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568227
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ma27 can we get this merged soon?
+Merged into master as 212a28400f0f823f1bcbcf73059b1c70725c7cd6.
