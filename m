@@ -1,139 +1,569 @@
-From: "fqidz" <faidz.arante@gmail.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "subtitleedit: drop"
-Date: Thu, 01 Oct 2026 06:27:26 +0000
-Message-ID: <568903.patch.c28dd79b311d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] subtitleedit: 4.0.16 -> 5.1.0
+Date: Thu, 01 Oct 2026 06:27:27 +0000
+Message-ID: <568903.patch.4c79f7bd948b@nixpkgs.nixlore.dev>
 In-Reply-To: <568903@nixpkgs.nixlore.dev>
 References: <568903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568903/commits/c28dd79b311da5fbe9a2ba86cd9b7c328d6089bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568903/commits/4c79f7bd948bba3f16d4e65a15a235858e0050e2
 X-GitHub-Login: fqidz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5812d9a571b5aa1139dd8aadc420f03e4fb17c61.
 ---
- pkgs/by-name/su/subtitleedit/package.nix | 100 +++++++++++++++++++++++
- pkgs/top-level/aliases.nix               |   1 -
- 2 files changed, 100 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/su/subtitleedit/package.nix
+ pkgs/by-name/su/subtitleedit/deps.json   | 422 +++++++++++++++++++++++
+ pkgs/by-name/su/subtitleedit/package.nix |  68 ++--
+ 2 files changed, 449 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/su/subtitleedit/deps.json
 
-diff --git a/pkgs/by-name/su/subtitleedit/package.nix b/pkgs/by-name/su/subtitleedit/package.nix
+diff --git a/pkgs/by-name/su/subtitleedit/deps.json b/pkgs/by-name/su/subtitleedit/deps.json
 new file mode 100644
-index 000000000000..a1cdc42d725a
+index 000000000000..12fd968f8cc1
 --- /dev/null
++++ b/pkgs/by-name/su/subtitleedit/deps.json
+@@ -0,0 +1,422 @@
++[
++  {
++    "pname": "Avalonia",
++    "version": "12.1.0",
++    "hash": "sha256-G824thlSx6grixZdFX0yonwGXQYequFLwFAyhEyuPzk="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.27548.20260419",
++    "hash": "sha256-dtZ5AQl+kXPRVe/EwrfSyOMSLywuBBUCjrDIhHijhvk="
++  },
++  {
++    "pname": "Avalonia.AvaloniaEdit",
++    "version": "12.0.0",
++    "hash": "sha256-DDopKuyhufekxFDxV39vqjQSbldUKRTHiXTZ4woe2eE="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "11.3.2",
++    "hash": "sha256-6wx06tjSKWQOlX2czdp6Wh0nuwVapx5qf/s8Qj5we40="
++  },
++  {
++    "pname": "Avalonia.Controls.DataGrid",
++    "version": "12.1.0",
++    "hash": "sha256-ivrjda3meZJMpoCglss5cYXxeldsR8li76tILwNQO/g="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "12.1.0",
++    "hash": "sha256-bKqjBBIqTmFJ6qX4HHzHUM0B8qWOL6bQWX+FSkDEHI0="
++  },
++  {
++    "pname": "Avalonia.Fonts.Inter",
++    "version": "12.1.0",
++    "hash": "sha256-YftgXpcYGWL6oZT9EBh2R+PQGQjTEuIXLzpySJST1xg="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "12.1.0",
++    "hash": "sha256-ba4NDAxe4kp8TooGwws1HekMdF9MBezHbsYZb2Agjt4="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop.AtSpi",
++    "version": "12.1.0",
++    "hash": "sha256-3CVUOuKLXjTvcEYozutyX/gLmjM5TsE69pSKM1CBaqE="
++  },
++  {
++    "pname": "Avalonia.HarfBuzz",
++    "version": "12.1.0",
++    "hash": "sha256-0uxtp+KmAFQz78Szvxa4hwo/vLNSkdgvcCynpaSeCjQ="
++  },
++  {
++    "pname": "Avalonia.Markup.Declarative",
++    "version": "12.1.0",
++    "hash": "sha256-bq7BylebrrSo+6Y7KoQYm4swnv59hAdnxiLSS5oPmhY="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "12.1.0",
++    "hash": "sha256-fshmU1Px5n8nRGmKKevLi0zPgyZJSNF3N0bqdiYQFPg="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "12.1.0",
++    "hash": "sha256-PXrrCyFLIdrcEnNUz2ZzjFjs65hVaxEm5h/ux8tOo0k="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "12.1.0",
++    "hash": "sha256-6f/isIqnWUCEeWlfooN32tkbi78DKdBBuTka70br9U4="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "12.1.0",
++    "hash": "sha256-lvDXmhWLaB20IzRXKdrl6lTEF86nNd9MbZ7FspDK0wc="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "12.1.0",
++    "hash": "sha256-eU0pezq/1PLB/iDGDt9NWn183uSr29P3Nr58vYsQztM="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "12.1.0",
++    "hash": "sha256-n2QWzUw5UsDtMEHI/MSkbPFucdStdz/1gLDqVR5zW/A="
++  },
++  {
++    "pname": "AvaloniaEdit.TextMate",
++    "version": "12.0.0",
++    "hash": "sha256-LEmuy0CF8zQiChzpv3kLJZMUhRQo4u7/+yu4ls0BkPk="
++  },
++  {
++    "pname": "AvaloniaUI.DiagnosticsSupport",
++    "version": "2.2.3",
++    "hash": "sha256-JIFcmHnxVAreGaFJ7nK1RESg0zYINL6Zyc79k2QwFUk="
++  },
++  {
++    "pname": "CommunityToolkit.Mvvm",
++    "version": "8.4.2",
++    "hash": "sha256-jLS1vo6V+fHsJs80HYT77oJE6IEC68fIgkLpYODjWAU="
++  },
++  {
++    "pname": "Google.Api.CommonProtos",
++    "version": "2.17.0",
++    "hash": "sha256-OwmbvR8rhoER0zlESUkNhfeRRHNUr7oZZtFhU2oY1q8="
++  },
++  {
++    "pname": "Google.Api.Gax",
++    "version": "4.13.1",
++    "hash": "sha256-Zj5CXx7HZa6NtO0vbGP6fLr1+zxIXLKdzBbB0BDO7Dg="
++  },
++  {
++    "pname": "Google.Api.Gax.Grpc",
++    "version": "4.12.1",
++    "hash": "sha256-0H13wclStD6LoGHXMjT4wd+SYKuOZsWRiMWEle74EAk="
++  },
++  {
++    "pname": "Google.Api.Gax.Grpc",
++    "version": "4.13.1",
++    "hash": "sha256-OW92+7E8HYK2WobM7MSB6g2++yBPYRRHDUY8sfu6tRs="
++  },
++  {
++    "pname": "Google.Apis",
++    "version": "1.73.0",
++    "hash": "sha256-nzx9GLmQxw8m3u7Pe4FEqF+NcXYLMfgLXoPQzxhC/U8="
++  },
++  {
++    "pname": "Google.Apis.Auth",
++    "version": "1.69.0",
++    "hash": "sha256-T6n3hc+KpgHNqQQeJLOmgHQWkjBvnhIob5giHabREV8="
++  },
++  {
++    "pname": "Google.Apis.Auth",
++    "version": "1.73.0",
++    "hash": "sha256-hHVdu1rCVTsmIJuiasHIjJcuFXyZWVoE362XpOTsJ28="
++  },
++  {
++    "pname": "Google.Apis.Core",
++    "version": "1.73.0",
++    "hash": "sha256-INhTWa5o8h1YdxjpcZX5wA3VzUfIi8ENh9S6RzIod7U="
++  },
++  {
++    "pname": "Google.Cloud.TextToSpeech.V1",
++    "version": "3.18.0",
++    "hash": "sha256-/jlhjZ4w1dG44c7kyk7LoEymey1X4kyT//NfcKOAZbg="
++  },
++  {
++    "pname": "Google.LongRunning",
++    "version": "3.5.0",
++    "hash": "sha256-JpgE1sPNGeHJjiXH8T6ynVBQFGAGSZAUJr773I4Shr0="
++  },
++  {
++    "pname": "Google.Protobuf",
++    "version": "3.31.1",
++    "hash": "sha256-UEcn4H8F+zK0AjSmz1aTyyMksLxJOGNf2IROtF+DydA="
++  },
++  {
++    "pname": "Grpc.Auth",
++    "version": "2.71.0",
++    "hash": "sha256-rAPPqUeRlWuoMGhdwCrLd1UlIFfSnGP1qhg1yDG3d9c="
++  },
++  {
++    "pname": "Grpc.Core.Api",
++    "version": "2.71.0",
++    "hash": "sha256-OEA0FHDwIlegydD1+Ml5erYx4qTQnkL6NCpxq3r2InM="
++  },
++  {
++    "pname": "Grpc.Net.Client",
++    "version": "2.71.0",
++    "hash": "sha256-qswuDuRoMSkXlVOIex9KTfTagRhzfoIBCV5GO7RddoA="
++  },
++  {
++    "pname": "Grpc.Net.Common",
++    "version": "2.71.0",
++    "hash": "sha256-TEPDYKHR6b9iJtmEULjWtJZLBPIw2RO6/6HSNV1SMNI="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.1.3",
++    "hash": "sha256-/+ZEhjpOs8B4tMPw3vDyuQqGGZHJEWvy3WaKMaDwmrU="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.1.5",
++    "hash": "sha256-TYtZDQMRQh6nrzn5lnPCIg6X29TPWKN/u/1xRZJMkUs="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "8.3.1.5",
++    "hash": "sha256-a5W5zd7ANdCoWszRiinEIDisdxTTZqAESU3n8Lm2YVc="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "8.3.1.5",
++    "hash": "sha256-n3M98XpFeU2yIaWS7iO1dDArvjVCVGVvpN1JXEyaEE0="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "8.3.1.3",
++    "hash": "sha256-arBiI82fXPjAqftqnG7Wc3BRzZ6+vKd7b58vQSWJVk0="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "8.3.1.5",
++    "hash": "sha256-lAhW/vjJNzdU5UQ+IefwDHFskeRObQYtP/zkxjurK80="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.6",
++    "hash": "sha256-RTr200R3sZuyxi0XQ25ox2p1kVt5R1CbH/YBs21+eNg="
++  },
++  {
++    "pname": "Microsoft.Bcl.AsyncInterfaces",
++    "version": "6.0.0",
++    "hash": "sha256-49+H/iFwp+AfCICvWcqo9us4CzxApPKC37Q5Eqrw+JU="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-t6dABgN3qUQZX37MDk5ON4Ri3XUXySQLZjMBVTI9IQI="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-c92J9xsVcMB3azaHBMju4Bgp54vhBAOGj/iUO+hzZU8="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Binder",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-1K4k97xU8H9uZu+yz1v0Ceh3VNpR7uS51y9Und0YcXw="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-LIcFp+jVAUPkZKJWhHw6xgHVEEg4v2Kprc6Z/VcMQiw="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-rG+JO++7sWvWx+XA7nq6F9JN5tsrVBT4cHUA726iFwE="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-VhZYIYTDzJOcgNvzHpP502muYwfQzgLE8hn1ZzycEUQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-DQes0Lf5EcGe4BruasnNMduuYQN4Ccg9nreEChQ5yVk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Http",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-yUzDjhOvDG1LtNV2Sn4TRtWoiVJCN2nfMknBt+aBFRs="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-zjBfCdYsxIbKiTX+P7EOJTQ9mGWRsOlL/iCnnd/Eri4="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-IpNSkYSj+5xnaAIVGJdCz2dO0dRduY2zMtrEUf7Q/ik="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "6.0.0",
++    "hash": "sha256-QNqcQ3x+MOK7lXbWkCzSOWa/2QyYNbdM/OEEbWN15Sw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-Jmddjeg8U5S+iBTwRlVAVLeIHxc4yrrNgqVMOB7EjM4="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-81XwYRPkAMALBH61hR9ScGB8g+3etS1XVMWqaOQ8Tws="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-NH3YxiI/VQ17KezwYcg1f+J5LZF+IdjSnOjHmKVUtJw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-Vau+xWOe2CzAoQDBlXQ6kkJC6/SUX+Wt2T0AOPjo/Fc="
++  },
++  {
++    "pname": "Microsoft.IO.RecyclableMemoryStream",
++    "version": "3.0.1",
++    "hash": "sha256-unFg/5EcU/XKJbob4GtQC43Ydgi5VjeBGs7hfhj4EYo="
++  },
++  {
++    "pname": "NETStandard.Library.Ref",
++    "version": "2.1.0",
++    "hash": "sha256-Ruovy9EKgXaFuFr3zgw5fRKUS9yBIJ4nLeHgXv0zx4o="
++  },
++  {
++    "pname": "Newtonsoft.Json",
++    "version": "13.0.4",
++    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
++  },
++  {
++    "pname": "Onigwrap",
++    "version": "1.0.10",
++    "hash": "sha256-x1TJeOdANiWDdwgN+GsFznHMgPUnq/6iSN0BlIt0QJM="
++  },
++  {
++    "pname": "Optris.Icons.Avalonia",
++    "version": "12.0.7",
++    "hash": "sha256-JxG3Tzervdm219MPA8wgJL+BHH5OVDuJRGcPepelxak="
++  },
++  {
++    "pname": "Optris.Icons.Avalonia.FontAwesome",
++    "version": "12.0.7",
++    "hash": "sha256-BQnHZGo4f+wIng+zyfnB9WmHII/5Jru83V8I0Z08GSc="
++  },
++  {
++    "pname": "Optris.Icons.Avalonia.MaterialDesign",
++    "version": "12.0.7",
++    "hash": "sha256-5FHaPBmmehUAg/I7aJxxvAJiFmfkX0eTxVKxJJUGMnQ="
++  },
++  {
++    "pname": "SharpCompress",
++    "version": "0.50.1",
++    "hash": "sha256-ANjMgwZEExdGQYamVGVfMoaLAEXj5sL4G/LDnfgK0PM="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.119.4",
++    "hash": "sha256-4ypEnTGUXAudFp61vGduHj9YmqtpiI5J1wP9wcOEwXY="
++  },
++  {
++    "pname": "SkiaSharp.HarfBuzz",
++    "version": "3.119.4",
++    "hash": "sha256-yUt67HxiRrJV7oyI7L28KyhuKVYF1pSux2tHqUtMrss="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "3.119.4",
++    "hash": "sha256-+uBVQFmxEH73iI5GwgvftUhAHvenpvc5GtT63HQy1Qo="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.119.4",
++    "hash": "sha256-9/L1Oc5bujN6pKjW6sJcr1jL3RLt8/Mt3MmClOcwzyw="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "3.119.4",
++    "hash": "sha256-xLfsWBsFFpv5Qg79GIMi+5CM6YDfcg//oywNlB5Y3J0="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.119.4",
++    "hash": "sha256-WlaYsbTh/cn/6YaN9odNtfpp8hpN52unGgGlQum0M5E="
++  },
++  {
++    "pname": "System.CodeDom",
++    "version": "7.0.0",
++    "hash": "sha256-7IPt39cY+0j0ZcRr/J45xPtEjnSXdUJ/5ai3ebaYQiE="
++  },
++  {
++    "pname": "System.Diagnostics.DiagnosticSource",
++    "version": "11.0.0-preview.2.26159.112",
++    "hash": "sha256-4AhQeJqWn+WTgaki4WfwEOd3/eBwoFM6YmcgauPkqFg="
++  },
++  {
++    "pname": "System.Management",
++    "version": "7.0.2",
++    "hash": "sha256-bJ21ILQfbHb8mX2wnVh7WP/Ip7gdVPIw+BamQuifTVY="
++  },
++  {
++    "pname": "System.Runtime.CompilerServices.Unsafe",
++    "version": "4.7.1",
++    "hash": "sha256-UvyoDV8O0oY3HPG1GbA56YVdvwTGEfjYR5gW1O7IK4U="
++  },
++  {
++    "pname": "System.Runtime.CompilerServices.Unsafe",
++    "version": "6.1.2",
++    "hash": "sha256-X2p/U680Zfkr622oc+vg5JYgbDEzE7mLre5DVaayWTc="
++  },
++  {
++    "pname": "System.Text.Encoding.CodePages",
++    "version": "4.7.1",
++    "hash": "sha256-OUA8ttAKGgqD5KUwtnO2OewBF/tJI0nO3YcunK5qMPg="
++  },
++  {
++    "pname": "TagLibSharp",
++    "version": "2.3.0",
++    "hash": "sha256-PD9bVZiPaeC8hNx2D+uDUf701cCaMi2IRi5oPTNN+/w="
++  },
++  {
++    "pname": "TextMateSharp",
++    "version": "2.0.3",
++    "hash": "sha256-mYZPeBWt2ek3I7oSRiXcOqcpQMjEbD6wR5CtHIHSLko="
++  },
++  {
++    "pname": "TextMateSharp.Grammars",
++    "version": "2.0.3",
++    "hash": "sha256-DiYxCPBg0jPcdlhduTMlCWOOY9Mc77Qt/aCGEPEgFEQ="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.94.1",
++    "hash": "sha256-T3HQasQOcl/7zxt5hT3ZMhhpWoTyPTb6/IX0d6TJWA8="
++  },
++  {
++    "pname": "UTF.Unknown",
++    "version": "2.6.0",
++    "hash": "sha256-cm3anHxu/tL+xMJ55vDoISmCTJUwIiP+jMFTbl0pR5s="
++  },
++  {
++    "pname": "WeCantSpell.Hunspell",
++    "version": "7.0.1",
++    "hash": "sha256-LNusMa3vpLvgBIJm6jInW+f4AhOej3B1Te0mXw4z7UU="
++  }
++]
+diff --git a/pkgs/by-name/su/subtitleedit/package.nix b/pkgs/by-name/su/subtitleedit/package.nix
+index a1cdc42d725a..1c7a95dc9d54 100644
+--- a/pkgs/by-name/su/subtitleedit/package.nix
 +++ b/pkgs/by-name/su/subtitleedit/package.nix
-@@ -0,0 +1,100 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  makeDesktopItem,
-+  nix-update-script,
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  stdenv,
+-  fetchzip,
++  buildDotnetModule,
++  dotnetCorePackages,
++  fetchFromGitHub,
+   makeDesktopItem,
+   nix-update-script,
+ 
+@@ -10,73 +11,58 @@
+   makeWrapper,
+ 
+   ffmpeg,
+-  gtk2,
+   hunspell,
+-  mono,
++  libGL,
++  libx11,
+   mpv,
+   tesseract4,
+ }:
+ 
+-stdenv.mkDerivation rec {
++buildDotnetModule (finalAttrs: {
+   pname = "subtitleedit";
+-  version = "4.0.16";
++  version = "5.1.0";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/SubtitleEdit/subtitleedit/releases/download/${version}/SE${
+-      lib.replaceStrings [ "." ] [ "" ] version
+-    }.zip";
+-    hash = "sha256-SXM5aMBNXI/ClrhvoXDeo86KUntU2Ad3fxx8O3dr+j0=";
+-    stripRoot = false;
++  src = fetchFromGitHub {
++    owner = "SubtitleEdit";
++    repo = "subtitleedit";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3WwRXD1JhZisJ/1sOF91PvrklfjCiI2Ena4i8AdLcm0=";
+   };
+ 
++  projectFile = "src/ui/UI.csproj";
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++  nugetDeps = ./deps.json;
 +
-+  copyDesktopItems,
-+  icoutils,
-+  makeWrapper,
++  executables = [ "SubtitleEdit" ];
 +
-+  ffmpeg,
-+  gtk2,
-+  hunspell,
-+  mono,
-+  mpv,
-+  tesseract4,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "subtitleedit";
-+  version = "4.0.16";
-+
-+  src = fetchzip {
-+    url = "https://github.com/SubtitleEdit/subtitleedit/releases/download/${version}/SE${
-+      lib.replaceStrings [ "." ] [ "" ] version
-+    }.zip";
-+    hash = "sha256-SXM5aMBNXI/ClrhvoXDeo86KUntU2Ad3fxx8O3dr+j0=";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    icoutils
-+    makeWrapper
-+  ];
-+
-+  runtimeLibs = lib.makeLibraryPath [
-+    gtk2
-+    hunspell
-+    mpv
-+    tesseract4
-+  ];
-+
-+  runtimeBins = lib.makeBinPath [
-+    ffmpeg
-+    hunspell
-+    tesseract4
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/icons/hicolor/{16x16,32x32,48x48,256x256}/apps
-+
-+    cp -r * $out/bin/
-+    ln -s ${hunspell.out}/lib/libhunspell*.so $out/bin/libhunspell.so
-+    makeWrapper "${mono}/bin/mono" $out/bin/subtitleedit \
-+      --add-flags "$out/bin/SubtitleEdit.exe" \
-+      --prefix LD_LIBRARY_PATH : ${runtimeLibs} \
-+      --prefix PATH : ${runtimeBins}
-+
-+    wrestool -x -t 14 SubtitleEdit.exe > subtitleedit.ico
-+    icotool -x -i 3 -o $out/share/icons/hicolor/16x16/apps/subtitleedit.png subtitleedit.ico
-+    icotool -x -i 6 -o $out/share/icons/hicolor/32x32/apps/subtitleedit.png subtitleedit.ico
-+    icotool -x -i 9 -o $out/share/icons/hicolor/48x48/apps/subtitleedit.png subtitleedit.ico
-+    icotool -x -i 10 -o $out/share/icons/hicolor/256x256/apps/subtitleedit.png subtitleedit.ico
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      desktopName = "Subtitle Edit";
-+      exec = "subtitleedit";
-+      icon = "subtitleedit";
-+      comment = meta.description;
-+      categories = [ "AudioVideo" ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Subtitle editor";
-+    longDescription = ''
-+      With Subtitle Edit you can easily adjust a subtitle if it is out of sync with
-+      the video in several different ways. You can also use it for making
-+      new subtitles from scratch (using the time-line /waveform/spectrogram)
-+      or for translating subtitles.
-+    '';
-+    homepage = "https://nikse.dk/subtitleedit";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4d37d58656ef..a3cdc13318ed 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2486,7 +2486,6 @@ mapAliases {
-   sublime-music = throw "`sublime-music` has been removed because upstream has announced it is no longer maintained. Upstream suggests using `supersonic` instead."; # Added 2025-09-20
-   substituteAll = throw "`substituteAll` has been removed. Use `replaceVars` instead."; # Added 2025-05-23
-   substituteAllFiles = throw "`substituteAllFiles` has been removed. Use `replaceVars` for each file instead."; # Added 2025-05-23
--  subtitleedit = throw "'subtitleedit' has been removed, as it relies on gtk2 libraries"; # Added 2026-08-30
-   suitesparse_4_2 = throw "'suitesparse_4_2' has been removed as it was unmaintained upstream"; # Added 2025-05-17
-   suitesparse_4_4 = throw "'suitesparse_4_4' has been removed as it was unmaintained upstream"; # Added 2025-05-17
-   sumaclust = throw "'sumaclust' has been removed as it was archived upstream and broken with GCC 14"; # Added 2025-06-14
+   nativeBuildInputs = [
+     copyDesktopItems
+     icoutils
+     makeWrapper
+   ];
+ 
+-  runtimeLibs = lib.makeLibraryPath [
+-    gtk2
++  runtimeDeps = [
++    libGL
++    libx11
+     hunspell
+     mpv
+     tesseract4
+   ];
+ 
+-  runtimeBins = lib.makeBinPath [
++  runtimePathDeps = [
+     ffmpeg
+     hunspell
+     tesseract4
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/icons/hicolor/{16x16,32x32,48x48,256x256}/apps
+-
+-    cp -r * $out/bin/
+-    ln -s ${hunspell.out}/lib/libhunspell*.so $out/bin/libhunspell.so
+-    makeWrapper "${mono}/bin/mono" $out/bin/subtitleedit \
+-      --add-flags "$out/bin/SubtitleEdit.exe" \
+-      --prefix LD_LIBRARY_PATH : ${runtimeLibs} \
+-      --prefix PATH : ${runtimeBins}
+-
+-    wrestool -x -t 14 SubtitleEdit.exe > subtitleedit.ico
+-    icotool -x -i 3 -o $out/share/icons/hicolor/16x16/apps/subtitleedit.png subtitleedit.ico
+-    icotool -x -i 6 -o $out/share/icons/hicolor/32x32/apps/subtitleedit.png subtitleedit.ico
+-    icotool -x -i 9 -o $out/share/icons/hicolor/48x48/apps/subtitleedit.png subtitleedit.ico
+-    icotool -x -i 10 -o $out/share/icons/hicolor/256x256/apps/subtitleedit.png subtitleedit.ico
+-
+-    runHook postInstall
+-  '';
+-
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
++      name = finalAttrs.pname;
+       desktopName = "Subtitle Edit";
+       exec = "subtitleedit";
+       icon = "subtitleedit";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       categories = [ "AudioVideo" ];
+     })
+   ];
+@@ -94,7 +80,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://nikse.dk/subtitleedit";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.all;
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     maintainers = [ ];
+   };
+-}
++})
