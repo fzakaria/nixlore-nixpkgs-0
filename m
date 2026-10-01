@@ -1,49 +1,63 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: 1.17.3 -> 1.17.7
-Date: Thu, 01 Oct 2026 09:29:22 +0000
-Message-ID: <568962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: 1.17.3 -> 1.17.7
+Date: Thu, 01 Oct 2026 09:29:23 +0000
+Message-ID: <568962.patch.0c38c680b84e@nixpkgs.nixlore.dev>
+In-Reply-To: <568962@nixpkgs.nixlore.dev>
+References: <568962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568962/commits/0c38c680b84e2c609c14a6824e1dfdec95d83259
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 clef was removed in https://github.com/ethereum/go-ethereum/releases/tag/v1.17.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568962
-base-commit: 9d410e02bad0f2231c84619b2a8923a6be0e1f91
+ pkgs/by-name/go/go-ethereum/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-ethereum/package.nix b/pkgs/by-name/go/go-ethereum/package.nix
+index f3a004a8cc51..e7c42d4db9cc 100644
+--- a/pkgs/by-name/go/go-ethereum/package.nix
++++ b/pkgs/by-name/go/go-ethereum/package.nix
+@@ -6,26 +6,23 @@
+ }:
+ 
+ let
+-  # A list of binaries to put into separate outputs
+-  bins = [
+-    "geth"
+-    "clef"
+-  ];
++  # Place geth in a separate output from the other utilities in subPackages, to reduce closure size of the module.
++  bins = [ "geth" ];
+ 
+ in
+ buildGoModule (finalAttrs: {
+   pname = "go-ethereum";
+-  version = "1.17.3";
++  version = "1.17.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = "go-ethereum";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-BLcpUbE2lkXkpzYWSIVaLNXlFTvSuXw9Vm0iTtrqOKQ=";
++    hash = "sha256-FaVO1p7eZsXQN1Ikq2CcgiugHkSyETGagZLw6hIF7to=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-AOdGqr738EgwbZhHHP3ctQYUilgyOc/tIJyaI0H3oeM=";
++  vendorHash = "sha256-AsKicppcvr7xZ2sZ1pvsu8inXBRM1W3lFMlWAvV/EL0=";
+ 
+   doCheck = false;
+ 
+@@ -43,7 +40,6 @@ buildGoModule (finalAttrs: {
+     "cmd/abidump"
+     "cmd/abigen"
+     "cmd/blsync"
+-    "cmd/clef"
+     "cmd/devp2p"
+     "cmd/era"
+     "cmd/ethkey"
