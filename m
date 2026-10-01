@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mastodon: 4.6.8 -> 4.6.9
-Date: Thu, 01 Oct 2026 18:52:51 +0000
-Message-ID: <569053.r5384036847@nixpkgs.nixlore.dev>
-In-Reply-To: <569053@nixpkgs.nixlore.dev>
-References: <569053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wt: 4.14.3 -> 4.14.4
+Date: Thu, 01 Oct 2026 18:53:13 +0000
+Message-ID: <569015.merged.1790880793@nixpkgs.nixlore.dev>
+In-Reply-To: <569015@nixpkgs.nixlore.dev>
+References: <569015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569053#pullrequestreview-5384036847
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569015
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into master as c41378dc6cce0c38c046823751c3e889b9ae4f63.
