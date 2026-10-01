@@ -1,27 +1,26 @@
-From: "paotsaq" <paotsaq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Thu, 01 Oct 2026 08:39:24 +0000
-Message-ID: <567803.rc4153440117@nixpkgs.nixlore.dev>
-In-Reply-To: <567803.rc4147672186@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev> <567803.rc4147672186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xpraWithNvenc: fix build, remove cudatoolkit; add nv-codec-headers-13
+Date: Thu, 01 Oct 2026 10:07:30 +0000
+Message-ID: <567893.rc4154216078@nixpkgs.nixlore.dev>
+In-Reply-To: <567893.patch.f826e9e64469@nixpkgs.nixlore.dev>
+References: <567893@nixpkgs.nixlore.dev> <567893.patch.f826e9e64469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4153440117
-X-GitHub-Login: paotsaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567893#discussion_r4154216078
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -30,55 +33,38 @@ nix-repl> :doc lib.mapAttrsToList
-> [...]
-> +Within the developer environment, run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual.
->  
-> -   ```ShellSession
-> -   $ cd doc
-> -   $ echo "use nix" > .envrc
-> -   $ direnv allow
-> -   ```
-> +Changes to the renderer `pkgs/by-name/ni/nixos-render-docs` need a manual restart: run `devmode` again.
+> diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
+> @@ -105,7 +105,9 @@ in
+>  effectiveBuildPythonApplication rec {
+>    pname = "xpra";
+>    version = "6.5.4";
+> -  format = "setuptools";
+> +  pyproject = true;
+> +
 
-Included that commit in this PR! 🙂
+```suggestion
+```
+turbo nit
