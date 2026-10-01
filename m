@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autobrr: 1.84.0 -> 1.87.0; nixos/autobrr: remove secretFile
-Date: Thu, 01 Oct 2026 12:14:29 +0000
-Message-ID: <568265.merged.1790856869@nixpkgs.nixlore.dev>
-In-Reply-To: <568265@nixpkgs.nixlore.dev>
-References: <568265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rasdaemon: 0.8.5 -> 1.0.0
+Date: Thu, 01 Oct 2026 12:59:04 +0000
+Message-ID: <568394.merged.1790859544@nixpkgs.nixlore.dev>
+In-Reply-To: <568394@nixpkgs.nixlore.dev>
+References: <568394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568265
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568394
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95de1b44dee1c3bca6f3c28b48d5b25cfe049b75.
+Merged into master as 6d83401decc3a15f559efe63a7c574a54a98c4a3.
