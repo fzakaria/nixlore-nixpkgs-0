@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.72 -> 3.24.76
-Date: Thu, 01 Oct 2026 18:26:20 +0000
-Message-ID: <568958.merged.1790879180@nixpkgs.nixlore.dev>
-In-Reply-To: <568958@nixpkgs.nixlore.dev>
-References: <568958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.4.3 -> 2.4.4
+Date: Thu, 01 Oct 2026 18:27:49 +0000
+Message-ID: <568582.merged.1790879269@nixpkgs.nixlore.dev>
+In-Reply-To: <568582@nixpkgs.nixlore.dev>
+References: <568582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568958
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e29350412c324ae0f0d160e18766df0e91ef3eb2.
+Merged into master as 34c614aeee36f6f82252e3923e4cbfce8a99c351.
