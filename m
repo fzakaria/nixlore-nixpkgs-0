@@ -1,29 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] various: manual CPE assignments
-Date: Thu, 01 Oct 2026 10:29:28 +0000
-Message-ID: <568700.rc4154393113@nixpkgs.nixlore.dev>
-In-Reply-To: <568700.patch.c19de32f1fd1@nixpkgs.nixlore.dev>
-References: <568700@nixpkgs.nixlore.dev> <568700.patch.c19de32f1fd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.258.0 -> 1.260.0
+Date: Thu, 01 Oct 2026 10:31:37 +0000
+Message-ID: <568826.c5929568533@nixpkgs.nixlore.dev>
+In-Reply-To: <568826@nixpkgs.nixlore.dev>
+References: <568826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568700#discussion_r4154393113
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568826#issuecomment-5929568533
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pango/package.nix b/pkgs/by-name/pa/pango/package.nix
-> @@ -142,5 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
->      ++ lib.optionals x11Support [
->        "pangoxft"
->      ];
-> +
-> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pango" finalAttrs.version;
+## `nixpkgs-review` result
 
-```suggestion
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`pango` as the vendor seems to be deprecated, see e.g. https://nvd.nist.gov/products/cpe/detail/2052a463-b1c2-4ea5-9f90-4d701e676eec.
+Command: `nixpkgs-review pr 568826 --package wasm-tools`
+Commit: `2b18ebfab5ea2fbe804ff284a4d529c2a6d50088`
 
-(reviewing only pango, which I maintain)
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wasm-tools
