@@ -1,39 +1,59 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: fix tests on FreeBSD
-Date: Thu, 01 Oct 2026 20:43:40 +0000
-Message-ID: <569171.patch.ae5f72ed6869@nixpkgs.nixlore.dev>
-In-Reply-To: <569171@nixpkgs.nixlore.dev>
-References: <569171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.mypy-boto3-*: updates
+Date: Thu, 01 Oct 2026 20:43:41 +0000
+Message-ID: <569111.c5940184808@nixpkgs.nixlore.dev>
+In-Reply-To: <569111@nixpkgs.nixlore.dev>
+References: <569111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569171/commits/ae5f72ed68693b178c03c3ed7f1044b2b551e3a3
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569111#issuecomment-5940184808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index d7d40540b096..db07f3f7cc3d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -97,12 +97,11 @@ let
-       + lib.optionalString stdenv.hostPlatform.isCygwin ''
-         rm test/recipes/01-test_symbol_presence.t
-       ''
--      # this test has inconsistent behavior in the freebsd sandbox
--      # (binds to only ipv6 and connects on only ipv4)
-+      # this test has multiple issues in the freebsd sandbox:
-+      # * binds to only ipv6 and connects on only ipv4
-+      # * attempts name resolution which fails
-       + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
--        substituteInPlace test/recipes/82-test_ocsp_cert_chain.t \
--          --replace-fail '"-accept",' '"-4", "-accept",' \
--          --replace-fail '"-connect",' '"-4", "-connect",'
-+        rm test/recipes/82-test_ocsp_cert_chain.t
-       '';
- 
-       outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569111`
+Commit: `6eefbc993a14c9e76304dadf78d74905385ff82e`
+
+---
+### `x86_64-linux`
+
+  ✅ 33 packages built:
+
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-s3
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-dynamodb
+- python314Packages.boto3-stubs
+- python313Packages.mypy-boto3-connect
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-globalaccelerator
+- python314Packages.mypy-boto3-account
+- python314Packages.mypy-boto3-connect
+- python314Packages.mypy-boto3-dynamodb
+- python314Packages.mypy-boto3-ecs
+- python314Packages.mypy-boto3-globalaccelerator
+- python313Packages.mypy-boto3-batch
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-guardduty
+- python314Packages.mypy-boto3-organizations
+- python314Packages.mypy-boto3-s3
+- python314Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-account
+- python314Packages.mypy-boto3-logs
+- python314Packages.mypy-boto3-batch
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-guardduty
+- python313Packages.mypy-boto3-logs
+- python313Packages.mypy-boto3-organizations
+- aws-sam-cli
+- python314Packages.dependency-injector
+- python313Packages.dependency-injector
+- python314Packages.codecarbon
+- python314Packages.pytorch-bench
+- python313Packages.pytorch-bench
+- python313Packages.codecarbon
