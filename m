@@ -1,57 +1,67 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.cryptography: disable tests failing with overcommit
-Date: Thu, 01 Oct 2026 19:14:52 +0000
-Message-ID: <569137.patch.b40d316f4d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.anyio: 4.13.0 -> 4.14.0
+Date: Thu, 01 Oct 2026 19:14:53 +0000
+Message-ID: <569137.patch.ebc306599787@nixpkgs.nixlore.dev>
 In-Reply-To: <569137@nixpkgs.nixlore.dev>
 References: <569137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137/commits/b40d316f4d9d927f31f0e5ffe8bece7858490255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137/commits/ebc3065997875a87c84abc40a36e99da4228e3d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbc8fd8ee3a085a4dbe937d6d579a07aabc77a93)
+https://github.com/agronholm/anyio/blob/4.14.0/docs/versionhistory.rst
+(cherry picked from commit 1c97950f52ad01ae1dc4e8bee8bf80fd9add4999)
 ---
- .../python-modules/cryptography/default.nix         | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/anyio/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index f2cff8b4ecd6..39cf18b83e9f 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   buildPythonPackage,
-   callPackage,
-   setuptools,
-@@ -56,6 +57,12 @@ buildPythonPackage rec {
-       excludes = [ ".github/actions/**" ];
-       hash = "sha256-9WFoA+H/OMLLkSfJvhBf9cgSYrhuVokYKLr6WeNJAgI=";
-     })
-+    # Add test marks where malloc failure is expected on systems with overcommit enabled
-+    (fetchpatch {
-+      name = "malloc-overcommit-mark.patch";
-+      url = "https://github.com/pyca/cryptography/commit/2efeba9cc67809b67e659bea8eaea680df2135e8.patch";
-+      hash = "sha256-06Z+sk2JTJ50CCnPf2vXyPL5BZeI98oc43LpccenzNg=";
-+    })
-   ];
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 822bc7b0b484..2337ee8f6c8b 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -20,6 +20,7 @@
+   hypothesis,
+   psutil,
+   pytest-mock,
++  pytest-timeout,
+   pytest-xdist,
+   pytestCheckHook,
+   trustme,
+@@ -31,14 +32,14 @@
  
-   postPatch = ''
-@@ -93,12 +100,6 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "4.13.0";
++  version = "4.14.0";
+   pyproject = true;
  
-   pytestFlags = [ "--disable-pytest-warnings" ];
+   src = fetchFromGitHub {
+     owner = "agronholm";
+     repo = "anyio";
+     tag = version;
+-    hash = "sha256-W2uR1VwI9u4QIPmbcYp8jDatEdya97NaJwAABlaRHzM=";
++    hash = "sha256-g+2d/j3ke+RjwIYq0JyFfYxg80QXrura9Dsx7cQyMIQ=";
+   };
  
--  disabledTests = [
--    # Tries to allocate 1 TiB with vm.overcommit_memory=1
--    # https://github.com/pyca/cryptography/pull/14782
--    "test_argon2_malloc_failure"
--  ];
--
-   disabledTestPaths = [
-     # save compute time by not running benchmarks
-     "tests/bench"
+   build-system = [ setuptools-scm ];
+@@ -59,6 +60,7 @@ buildPythonPackage rec {
+     hypothesis
+     psutil
+     pytest-mock
++    pytest-timeout
+     pytest-xdist
+     pytestCheckHook
+     trustme
+@@ -98,6 +100,9 @@ buildPythonPackage rec {
+     "test_run_in_custom_limiter"
+     "test_cancel_from_shielded_scope"
+     "test_start_task_soon_cancel_later"
++
++    # fails to monkeypatch __file__.__main__
++    "test_entrypoint_main_module"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
