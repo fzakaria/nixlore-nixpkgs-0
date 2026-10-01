@@ -1,26 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.9.1 -> 0.9.3
-Date: Thu, 01 Oct 2026 20:43:31 +0000
-Message-ID: <569162.r5385285000@nixpkgs.nixlore.dev>
-In-Reply-To: <569162@nixpkgs.nixlore.dev>
-References: <569162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bc-detect-secrets: 1.5.51 -> 1.5.52
+Date: Thu, 01 Oct 2026 20:43:35 +0000
+Message-ID: <569127.c5940183212@nixpkgs.nixlore.dev>
+In-Reply-To: <569127@nixpkgs.nixlore.dev>
+References: <569127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569162#pullrequestreview-5385285000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569127#issuecomment-5940183212
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 569127`
+Commit: `6919da66e96eae553fa44d697c2a70d4e2a07dd8`
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- checkov
+
+  ✅ 2 packages built:
+
+- python314Packages.bc-detect-secrets
+- python313Packages.bc-detect-secrets
