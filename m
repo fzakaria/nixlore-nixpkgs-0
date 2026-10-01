@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.11.0 -> 5.13.0
-Date: Thu, 01 Oct 2026 19:54:12 +0000
-Message-ID: <567735.merged.1790884452@nixpkgs.nixlore.dev>
-In-Reply-To: <567735@nixpkgs.nixlore.dev>
-References: <567735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mtools: fix license, remove outdated patch, adopt
+Date: Thu, 01 Oct 2026 20:55:03 +0000
+Message-ID: <567661.rc4160387886@nixpkgs.nixlore.dev>
+In-Reply-To: <567661.patch.a2b1f7416de8@nixpkgs.nixlore.dev>
+References: <567661@nixpkgs.nixlore.dev> <567661.patch.a2b1f7416de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567735
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567661#discussion_r4160387886
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b7dfddfbc619b6ab678cb46732835eeb96ef6c.
+> diff --git a/pkgs/by-name/mt/mtools/package.nix b/pkgs/by-name/mt/mtools/package.nix
+> @@ -39,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://www.gnu.org/software/mtools/";
+>      description = "Utilities to access MS-DOS disks";
+>      platforms = lib.platforms.unix;
+> -    license = lib.licenses.gpl3;
+> +    license = lib.licenses.gpl3Only;
+
+Looking at the file headers, shouldn't `meta.license` be `gpl3Plus`?
