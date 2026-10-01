@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.kaiju: 260608 -> 260910
-Date: Thu, 01 Oct 2026 01:49:43 +0000
-Message-ID: <568853.patch.3ee8d90535ff@nixpkgs.nixlore.dev>
-In-Reply-To: <568853@nixpkgs.nixlore.dev>
-References: <568853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] brave: 1.96.59 -> 1.96.60
+Date: Thu, 01 Oct 2026 01:49:59 +0000
+Message-ID: <568854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568853/commits/3ee8d90535ff5d02210468dfd386280909ba5c72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568854
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/kaiju/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://community.brave.app/t/release-channel-1-96-60/659016
 
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-index 2aded838a94d..f1d94b7663bc 100644
---- a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -25,13 +25,13 @@ let
- 
-   self = buildGhidraExtension (finalAttrs: {
-     pname = "kaiju";
--    version = "260608";
-+    version = "260910";
- 
-     src = fetchFromGitHub {
-       owner = "CERTCC";
-       repo = "kaiju";
-       rev = finalAttrs.version;
--      hash = "sha256-T8Ta8lQob7w0iPsVbZix795AjVwdo2U8yuvgCUBi5fw=";
-+      hash = "sha256-vs8J53V+23aKL9/pb9VBE1ZCvjCW19YWtAEKBnSX6sA=";
-     };
- 
-     buildInputs = [
+Manually backported version bump related to https://github.com/NixOS/nixpkgs/pull/568848
+Built from this branch and running it right now on nixos-unstable. Don't see any issues.
+
+Not-cherry-picked-because: stable branch still requires x86_64-darwin
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/568854
+base-commit: 8e030f693b01d566a5b544832e4247be0dbaa96e
