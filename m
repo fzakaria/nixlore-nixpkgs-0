@@ -1,21 +1,27 @@
-From: "aljazerzen" <aljazerzen@users.noreply.github.com>
+From: "rebizzz" <rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zensical: init at 0.0.62
-Date: Thu, 01 Oct 2026 10:07:27 +0000
-Message-ID: <568829.r5377855900@nixpkgs.nixlore.dev>
-In-Reply-To: <568829@nixpkgs.nixlore.dev>
-References: <568829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pake: init at 3.17.2
+Date: Thu, 01 Oct 2026 10:10:41 +0000
+Message-ID: <568899.c5929266159@nixpkgs.nixlore.dev>
+In-Reply-To: <568899@nixpkgs.nixlore.dev>
+References: <568899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568829#pullrequestreview-5377855900
-X-GitHub-Login: aljazerzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568899#issuecomment-5929266159
+X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Code looks good.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't know what's the nixpkgs's policy on which python packages to include. Can anyone weigh in on this?
+Command: `nixpkgs-review pr 568899`
+Commit: `95c3374e1cf52b3a2eddb92f6416c1cfbbe31532`
 
-Reviewed-by: aljazerzen <aljazerzen@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pake
