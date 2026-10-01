@@ -1,15 +1,29 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pegasus-frontend: 0-unstable-2026-07-18 -> 0-unstable-2026-10-02
-Date: Thu, 01 Oct 2026 23:32:33 +0000
-Message-ID: <569225.c5942694665@nixpkgs.nixlore.dev>
-In-Reply-To: <569225@nixpkgs.nixlore.dev>
-References: <569225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.auditwheel: 6.7.0 -> 6.8.2
+Date: Thu, 01 Oct 2026 23:32:36 +0000
+Message-ID: <569220.c5942695242@nixpkgs.nixlore.dev>
+In-Reply-To: <569220@nixpkgs.nixlore.dev>
+References: <569220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569225#issuecomment-5942694665
-X-GitHub-Login: irgolic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569220#issuecomment-5942695242
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, could you add yourself as a maintainer in a separate commit?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569220`
+Commit: `3226817387d6a3a315f340b985ca9c4f4fd28269`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- auditwheel
+- python314Packages.auditwheel
+- python313Packages.auditwheel
