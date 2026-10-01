@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: add riscv64 support
-Date: Thu, 01 Oct 2026 09:56:35 +0000
-Message-ID: <568502.merged.1790848595@nixpkgs.nixlore.dev>
-In-Reply-To: <568502@nixpkgs.nixlore.dev>
-References: <568502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.13.223 -> 1.13.225
+Date: Thu, 01 Oct 2026 10:40:46 +0000
+Message-ID: <568521.r5378170434@nixpkgs.nixlore.dev>
+In-Reply-To: <568521@nixpkgs.nixlore.dev>
+References: <568521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568502
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568521#pullrequestreview-5378170434
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78716e5d5c81bd279d8d07af9695a541c700a3a3.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
