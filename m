@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "1oglop1" <1oglop1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steelix: build grammars from source
-Date: Thu, 24 Sep 2026 18:55:40 +0000
-Message-ID: <540253.merged.1790276140@nixpkgs.nixlore.dev>
-In-Reply-To: <540253@nixpkgs.nixlore.dev>
-References: <540253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackcli: init at 4.4.0
+Date: Thu, 01 Oct 2026 10:08:03 +0000
+Message-ID: <540232.c5929228998@nixpkgs.nixlore.dev>
+In-Reply-To: <540232@nixpkgs.nixlore.dev>
+References: <540232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540232#issuecomment-5929228998
+X-GitHub-Login: 1oglop1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da463bde9294384eaca4ff08f0834889091955d5.
+ Is this a dupe of #529438 ?
