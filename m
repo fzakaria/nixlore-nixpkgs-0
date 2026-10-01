@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.18.3 -> 1.18.4
-Date: Thu, 01 Oct 2026 08:36:45 +0000
-Message-ID: <568940.patch.7d2d06b71677@nixpkgs.nixlore.dev>
-In-Reply-To: <568940@nixpkgs.nixlore.dev>
-References: <568940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: add composable affiliation metadata ("functional identities")
+Date: Thu, 01 Oct 2026 08:37:41 +0000
+Message-ID: <568731.c5927823697@nixpkgs.nixlore.dev>
+In-Reply-To: <568731@nixpkgs.nixlore.dev>
+References: <568731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568940/commits/7d2d06b716775584fe04299e4f0d50061ee81a46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568731#issuecomment-5927823697
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velero/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pbsds Yes, I still need to decide on a solution on this. For now this is a draft demonstrating general feasibility and how this idea might look in practice.
 
-diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
-index c68e101b0fc3..f542168c46e8 100644
---- a/pkgs/by-name/ve/velero/package.nix
-+++ b/pkgs/by-name/ve/velero/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "velero";
--  version = "1.18.3";
-+  version = "1.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "velero-io";
-     repo = "velero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lvHbR+GaN6DeSv2UkIyR+aN3UWt3fYTCnvZyYhK+wzw=";
-+    hash = "sha256-ftFq6F6lHzHDHRFr5Z2t08rL8t8JhrgfedpE8GiYViY=";
-   };
- 
-   ldflags = [
-@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
-   ];
- 
--  vendorHash = "sha256-mVCy+9ApfxLxEl73gDsb/x5sdrMu3t/zw3H47EwpAxw=";
-+  vendorHash = "sha256-mi/aiYUzyPpJIaN3XSlN+24fcpF1Lb2gtc7QBV4tyjY=";
- 
-   excludedPackages = [
-     "issue-template-gen"
+I am open for ideas. I did not immediately introduce a thin shim layer file with the wrapping code, because this changes the call entry path for working with maintainers. But likely there are not many immediate consumers *by path* except for the maintainers/scripts/ which we can just adapt in the PR as well.
