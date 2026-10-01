@@ -1,27 +1,24 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
-Date: Thu, 01 Oct 2026 14:02:25 +0000
-Message-ID: <569006.rc4156261474@nixpkgs.nixlore.dev>
-In-Reply-To: <569006.patch.5987a28db731@nixpkgs.nixlore.dev>
-References: <569006@nixpkgs.nixlore.dev> <569006.patch.5987a28db731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] qrcp: 0.11.6 -> 0.11.7
+Date: Thu, 01 Oct 2026 14:02:33 +0000
+Message-ID: <569039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#discussion_r4156261474
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569039
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero/firefox-esr-140.nix b/pkgs/by-name/zo/zotero/firefox-esr-140.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +        version = lib.removeSuffix "esr" version;
-> +      };
-> +      purlParts = {
-> +        type = "generic";
-> +        spec = "firefox@${lib.removeSuffix "esr" version}";
-> +      };
-> +    };
-> +    insecure = true;
+Bot-based backport to `release-26.05`, triggered by a label in #568815.
 
-I think you have to set [knownVulnerabilities](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#knownvulnerabilities-var-meta-knownvulnerabilities) as that seems to be used for security checks(https://github.com/NixOS/nixpkgs/blob/a0dfce9edd4d356b84ecce4aa49368ecdfc1b7d9/pkgs/stdenv/generic/check-meta.nix#L162)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569039
+base-commit: d9e2005ce7a9d0a784305fa4a47a10e868851748
