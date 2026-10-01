@@ -1,67 +1,74 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pihole-ftl (GCC 16, -Werror=unused-but-set-variable)
-Date: Thu, 01 Oct 2026 05:52:39 +0000
-Message-ID: <568900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fresh-editor: 0.4.10 -> 0.5.2; update meta
+Date: Thu, 01 Oct 2026 05:53:28 +0000
+Message-ID: <568892.c5925604810@nixpkgs.nixlore.dev>
+In-Reply-To: <568892@nixpkgs.nixlore.dev>
+References: <568892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568900
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568892#issuecomment-5925604810
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-nixos-unstable (26.11), rev `b4fd65b198c599cbe814fcb9f42d25d021595ec9` (still failing at `c59305b`)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-### Can Hydra reproduce this build failure?
+Command: `nixpkgs-review pr 568892`
+Commit: [`464cd27f9ba7a6e6ec5ea3001bf255eb89b02334`](https://github.com/NixOS/nixpkgs/commit/464cd27f9ba7a6e6ec5ea3001bf255eb89b02334) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/464cd27f9ba7a6e6ec5ea3001bf255eb89b02334..pull/568892/head))
+Merge: [`9482776df30f258c274d76f7f2a047cd039f6282`](https://github.com/NixOS/nixpkgs/commit/9482776df30f258c274d76f7f2a047cd039f6282)
 
-Yes: https://hydra.nixos.org/build/347383023
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/36820242863/attempts/1
 
-### Steps to reproduce
+Download packages from cache:
 
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/qqiq8wmks4qzvmm0x031swvhzcgik78g-fresh-0.5.2
 ```
-nix build nixpkgs#pihole-ftl
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/l5397bi8902xz2fizy6h4grcqsq1v88d-fresh-0.5.2
 ```
-
-on `x86_64-linux`.
-
-### Relevant log output
-
-```console
-[ 76%] Building C object src/config/CMakeFiles/config.dir/validator.c.o
-/build/source/src/config/validator.c: In function 'sanitize_dns_hosts':
-/build/source/src/config/validator.c:824:13: error: variable 'i' set but not used [-Werror=unused-but-set-variable]
-cc1: all warnings being treated as errors
-make[2]: *** [src/config/CMakeFiles/config.dir/build.make:247: src/config/CMakeFiles/config.dir/validator.c.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1098: src/config/CMakeFiles/config.dir/all] Error 2
-make: *** [Makefile:136: all] Error 2
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/bxjsimmj12b6i6h0676qhnaflprxfbzn-fresh-0.5.2
 ```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-### Cause
-
-pihole-ftl builds with `-Werror`, and GCC 16 (16.2.0 here) now diagnoses `i` in `sanitize_dns_hosts`: it is declared and incremented, but never read. It is vestigial from the loop's O(n²) → O(n) rewrite described in the comment directly above it.
-
-https://github.com/pi-hole/FTL/blob/v6.7.1/src/config/validator.c#L824
-
-```c
-int i = 0;
-for(cJSON *item = val->json != NULL ? val->json->child : NULL; item != NULL; item = item->next, i++)
-```
-
-### Workaround
-
-```nix
-pihole-ftl = prev.pihole-ftl.overrideAttrs (old: {
-  env = (old.env or { }) // {
-    NIX_CFLAGS_COMPILE = "${old.env.NIX_CFLAGS_COMPILE or ""} -Wno-error=unused-but-set-variable";
-  };
-});
-```
-
-### Proper fix
-
-Upstream dropping `int i = 0;` and the `, i++` would resolve it; a patch in nixpkgs would do in the meantime.
+- fresh-editor
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/568900
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fresh-editor
