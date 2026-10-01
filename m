@@ -1,16 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbil*: license asl20 -> asl20 AND lgpl21Only
-Date: Thu, 01 Oct 2026 13:53:26 +0000
-Message-ID: <568990.c5932891087@nixpkgs.nixlore.dev>
-In-Reply-To: <568990@nixpkgs.nixlore.dev>
-References: <568990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxmaxima: 26.08.0 -> 26.09.0
+Date: Thu, 01 Oct 2026 13:53:33 +0000
+Message-ID: <569021.merged.1790862813@nixpkgs.nixlore.dev>
+In-Reply-To: <569021@nixpkgs.nixlore.dev>
+References: <569021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568990#issuecomment-5932891087
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569021
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also changed my `lgpl21Plus` into `lgpl21Only`
-I never know which one to pick, if `Only` was already here, let's keep them all the same
+Merged into master as dc7071e63b9118cfa536f0dce3dcc0a7850bcd3c.
