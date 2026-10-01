@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] wpa_supplicant: 2.11 -> 2.12, hostapd: apply 2026-1 patches
-Date: Thu, 01 Oct 2026 19:46:11 +0000
-Message-ID: <567029.c5939245971@nixpkgs.nixlore.dev>
-In-Reply-To: <567029@nixpkgs.nixlore.dev>
-References: <567029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: remove unreachable homepages
+Date: Thu, 01 Oct 2026 19:50:02 +0000
+Message-ID: <566973.merged.1790884202@nixpkgs.nixlore.dev>
+In-Reply-To: <566973@nixpkgs.nixlore.dev>
+References: <566973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567029#issuecomment-5939245971
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566973
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I mean the w1.fi patches are obvious, I'm switching them over rn. I meant that the revert-change-breaking-auth-broadcom.patch is 3rd party since it's from arch. But that is vendored in the version that went to main anyway so I guess that one is fine to leave as is.
+Merged into master as 9eebe99f5792c34cee7d7dd1839a6da49048844b.
