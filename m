@@ -2,14 +2,14 @@ From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feather: build abseil-cpp with c++17
 Date: Thu, 01 Oct 2026 12:03:43 +0000
-Message-ID: <568993.c5930959128@nixpkgs.nixlore.dev>
+Message-ID: <568993.closed.1790856223@nixpkgs.nixlore.dev>
 In-Reply-To: <568993@nixpkgs.nixlore.dev>
 References: <568993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568993#issuecomment-5930959128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568993
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing in favor of that one
+Closed without merging.
