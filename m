@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.azure-ai-contentsafety: init at 1.0.0
-Date: Thu, 01 Oct 2026 00:47:44 +0000
-Message-ID: <568832.patch.405f2cdd66fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.llm-sandbox: init at 0.3.45
+Date: Thu, 01 Oct 2026 00:47:45 +0000
+Message-ID: <568832.patch.835ada420ee4@nixpkgs.nixlore.dev>
 In-Reply-To: <568832@nixpkgs.nixlore.dev>
 References: <568832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/405f2cdd66fd046ffefad66981acc8584c9ea9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568832/commits/835ada420ee4bc9eb577e8993bb6633d8714a4fe
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,70 +14,96 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- .../azure-ai-contentsafety/default.nix        | 43 +++++++++++++++++++
+ .../python-modules/llm-sandbox/default.nix    | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-ai-contentsafety/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-sandbox/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-ai-contentsafety/default.nix b/pkgs/development/python-modules/azure-ai-contentsafety/default.nix
+diff --git a/pkgs/development/python-modules/llm-sandbox/default.nix b/pkgs/development/python-modules/llm-sandbox/default.nix
 new file mode 100644
-index 000000000000..776a5853e31c
+index 000000000000..5fd1fd97d299
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-ai-contentsafety/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/llm-sandbox/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  azure-core,
-+  isodate,
++  pyprojectVersionPatchHook,
++  hatchling,
++  pydantic,
++  docker,
++  kubernetes,
++  mcp,
++  podman,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "azure-ai-contentsafety";
-+  version = "1.0.0";
++  pname = "llm-sandbox";
++  version = "0.3.45";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = "azure-sdk-for-python";
-+    tag = "azure-ai-contentsafety_${finalAttrs.version}";
-+    hash = "sha256-g3QI3D0bLpUl6CvcuU/5cact9598GGZQuPs73k9ZtQw=";
++    owner = "vndee";
++    repo = "llm-sandbox";
++    tag = finalAttrs.version;
++    hash = "sha256-t/6e2hepZU8nG9bZSS6vhFF89dSjwsvwxvqn1aaOB3A=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/sdk/contentsafety/azure-ai-contentsafety";
++  build-system = [ hatchling ];
 +
-+  build-system = [ setuptools ];
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-+  dependencies = [
-+    azure-core
-+    isodate
-+  ];
++  dependencies = [ pydantic ];
 +
-+  pythonImportsCheck = [ "azure.ai.contentsafety" ];
++  optional-dependencies = {
++    docker = [ docker ];
++    k8s = [ kubernetes ];
++    podman = [
++      docker
++      podman
++    ];
++    mcp-docker = [
++      docker
++      mcp
++    ];
++    mcp-k8s = [
++      kubernetes
++      mcp
++    ];
++    mcp-podman = [
++      docker
++      mcp
++      podman
++    ];
++  };
 +
-+  # tests need devtools_testutils from azure-sdk-for-python
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  pythonImportsCheck = [ "llm_sandbox" ];
 +
 +  meta = {
-+    description = "Microsoft Azure AI Content Safety client library for Python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/contentsafety/azure-ai-contentsafety";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/${finalAttrs.src.tag}/sdk/contentsafety/azure-ai-contentsafety/CHANGELOG.md";
++    description = "Lightweight and portable LLM sandbox runtime";
++    homepage = "https://github.com/vndee/llm-sandbox";
++    changelog = "https://github.com/vndee/llm-sandbox/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ anish ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bde2d3e64098..92356c454a6c 100644
+index 92356c454a6c..3840d2f05230 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1740,6 +1740,8 @@ self: super: with self; {
+@@ -10222,6 +10222,8 @@ self: super: with self; {
  
-   azure-ai-agents = callPackage ../development/python-modules/azure-ai-agents { };
+   llm-perplexity = callPackage ../development/python-modules/llm-perplexity { };
  
-+  azure-ai-contentsafety = callPackage ../development/python-modules/azure-ai-contentsafety { };
++  llm-sandbox = callPackage ../development/python-modules/llm-sandbox { };
 +
-   azure-ai-documentintelligence =
-     callPackage ../development/python-modules/azure-ai-documentintelligence
-       { };
+   llm-sentence-transformers = callPackage ../development/python-modules/llm-sentence-transformers { };
+ 
+   llm-templates-fabric = callPackage ../development/python-modules/llm-templates-fabric { };
