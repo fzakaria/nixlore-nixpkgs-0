@@ -1,48 +1,65 @@
-From: "MythbladeStudios" <MythbladeStudios@users.noreply.github.com>
+From: "MythbladeStudios" <201421987+MythbladeStudios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twemoji-colr: init at 0.7.0
-Date: Thu, 01 Oct 2026 21:46:45 +0000
-Message-ID: <569196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twemoji-colr: init at 0.7.0
+Date: Thu, 01 Oct 2026 21:46:46 +0000
+Message-ID: <569196.patch.9d9e39d07d98@nixpkgs.nixlore.dev>
+In-Reply-To: <569196@nixpkgs.nixlore.dev>
+References: <569196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569196/commits/9d9e39d07d98fff275c3f24052fa5a0ab529d651
 X-GitHub-Login: MythbladeStudios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569196
-base-commit: 0b5a4da9beb841a94b502a21b75d9225deb9dd99
+ pkgs/by-name/tw/twemoji-colr/package.nix | 40 ++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/tw/twemoji-colr/package.nix
+
+diff --git a/pkgs/by-name/tw/twemoji-colr/package.nix b/pkgs/by-name/tw/twemoji-colr/package.nix
+new file mode 100644
+index 000000000000..4dee541646aa
+--- /dev/null
++++ b/pkgs/by-name/tw/twemoji-colr/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "twemoji-colr";
++  version = "0.7.0";
++
++  src = fetchurl {
++    url = "https://github.com/mozilla/twemoji-colr/releases/download/v${finalAttrs.version}/Twemoji.Mozilla.ttf";
++    hash = "sha256-bZAVLuDSnoL+Kod5OvWqS3rRPmU4NgiJ4UHoHtKZ7o4=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 $src $out/share/fonts/truetype/Twemoji.Mozilla.ttf
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Twemoji font in COLR/CPAL layered format";
++    homepage = "https://github.com/mozilla/twemoji-colr";
++    license = with lib.licenses; [
++      asl20
++      cc-by-40
++    ];
++    maintainers = [ ];
++    platforms = lib.platforms.all;
++  };
++})
