@@ -1,15 +1,17 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbgpd: 9.2 -> 9.3
-Date: Thu, 01 Oct 2026 07:35:58 +0000
-Message-ID: <568648.c5926919417@nixpkgs.nixlore.dev>
-In-Reply-To: <568648@nixpkgs.nixlore.dev>
-References: <568648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazarus: fix build
+Date: Thu, 01 Oct 2026 07:36:45 +0000
+Message-ID: <568901.c5926932353@nixpkgs.nixlore.dev>
+In-Reply-To: <568901@nixpkgs.nixlore.dev>
+References: <568901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568648#issuecomment-5926919417
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568901#issuecomment-5926932353
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@flyingpeakock transgui is behind master (rolling release) and was failing to build last update attempt as well: https://github.com/NixOS/nixpkgs/pull/541228
+
+If you can't / won't be bothered to update and get it compiling before the freeze, just set its meta to broken. Regrettably I haven't had much luck sorting it out last time so I'll probably wait until after release to see if I can do anything about it.
