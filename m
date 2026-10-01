@@ -1,32 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.phonors: 0.3.0 -> 0.5.0
-Date: Thu, 01 Oct 2026 22:24:17 +0000
-Message-ID: <569197.c5941876766@nixpkgs.nixlore.dev>
-In-Reply-To: <569197@nixpkgs.nixlore.dev>
-References: <569197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golly: fix build with GCC 16
+Date: Thu, 01 Oct 2026 22:26:13 +0000
+Message-ID: <569210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569197#issuecomment-5941876766
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569210
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix #568866 by qualifying Golly's global `popcount` references as `::popcount` to resolve the GCC 16 ambiguity with `std::popcount`.
+The GCC 16.2 build and `bgolly --popcount` smoke test passed on x86_64-linux, and Codex (GPT-6) assisted with the code and PR text.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 569197`
-Commit: `c63d4ca41efae07024b23eccb2d7739419f628b4`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. (`bgolly` tested; the GUI requires a graphical session.)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.phonors
-- python313Packages.phonors
-- python313Packages.phonopy
-- python314Packages.phonopy
-- python313Packages.atomman
-- python314Packages.atomman
+GitHub: https://github.com/NixOS/nixpkgs/pull/569210
+base-commit: a7dd49464af2178e040f2f2b20e681ddc7ddd043
