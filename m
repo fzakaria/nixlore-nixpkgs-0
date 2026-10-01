@@ -1,31 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Simplify and document team creation
-Date: Thu, 01 Oct 2026 20:20:05 +0000
-Message-ID: <569160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] envision: drop
+Date: Thu, 01 Oct 2026 20:20:46 +0000
+Message-ID: <569161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569160
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569161
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting https://github.com/NixOS/nixpkgs/pull/565441#issuecomment-5939186408, we seem to have the following flow to create new nixpkgs teams:
+Has been broken and fairly unmaintained for a while.
 
-> 1. Create the team (done).
-> 1. Grant the team permissions on Nixpkgs (e.g. by becoming a child of `nixpkgs-maintainers`).
-> 1. Run `sync.yml` workflow (manually or via schedule)
-> 1. Merge the sync PR
-> 1. Rebase this PR [read: addition to lib.teams] on the updated `master`
+## Things done
 
-Most of this work can be done by any committer, but step 2 requires an org owner or a `nixpkgs-maintainers` maintainer to get involved, who typically run stretched thin. I think we should:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-* Reduce or simplify this flow, if possible
-* Document it _(along with optional matrix room creation)_
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Documentation is easy to put in say `team-list.nix` (and i could take a swing a that), but do you have any ideas on how to first simplify?
-
-CC @NixOS/nixpkgs-ci
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569160
+GitHub: https://github.com/NixOS/nixpkgs/pull/569161
+base-commit: 05e59dbe8f222fefa5da324de42c5b0062ec8387
