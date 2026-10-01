@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "AidanWelch" <AidanWelch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-vpn-cli: 1.0.2 -> 1.0.5
-Date: Thu, 01 Oct 2026 03:51:57 +0000
-Message-ID: <551357.closed.1790826717@nixpkgs.nixlore.dev>
-In-Reply-To: <551357@nixpkgs.nixlore.dev>
-References: <551357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sonic-pi_4.6.0_=E2=86=92_5.0.0?=
+Date: Thu, 01 Oct 2026 17:40:05 +0000
+Message-ID: <551228.c5937018975@nixpkgs.nixlore.dev>
+In-Reply-To: <551228@nixpkgs.nixlore.dev>
+References: <551228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551357
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551228#issuecomment-5937018975
+X-GitHub-Login: AidanWelch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be closed, https://github.com/NixOS/nixpkgs/pull/556412 was merged
