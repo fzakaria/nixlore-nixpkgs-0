@@ -1,19 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] xpraWithNvenc: fix build, remove cudatoolkit; add nv-codec-headers-13
-Date: Thu, 01 Oct 2026 10:08:07 +0000
-Message-ID: <567893.rc4154221301@nixpkgs.nixlore.dev>
-In-Reply-To: <567893.patch.f826e9e64469@nixpkgs.nixlore.dev>
-References: <567893@nixpkgs.nixlore.dev> <567893.patch.f826e9e64469@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 10:08:26 +0000
+Message-ID: <567893.r5377856289@nixpkgs.nixlore.dev>
+In-Reply-To: <567893@nixpkgs.nixlore.dev>
+References: <567893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567893#discussion_r4154221301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567893#pullrequestreview-5377856289
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
-> @@ -105,7 +105,9 @@ in
->  effectiveBuildPythonApplication rec {
-
-Can we use `finalAttrs` instead?
+Looking good. I made very minor comments.
