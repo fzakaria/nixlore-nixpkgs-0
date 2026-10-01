@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-workflows: 2.24.1 -> 2.25.0
-Date: Thu, 01 Oct 2026 19:31:08 +0000
-Message-ID: <569142.patch.2ae8ecd67a8f@nixpkgs.nixlore.dev>
-In-Reply-To: <569142@nixpkgs.nixlore.dev>
-References: <569142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.16.9 -> 0.16.10
+Date: Thu, 01 Oct 2026 19:33:22 +0000
+Message-ID: <569143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569142/commits/2ae8ecd67a8f1439a6e64b18e6ecddc06db98075
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569143
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-workflows/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.10
+Diff: https://github.com/astral-sh/ruff/compare/0.16.9...0.16.10
 
-diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
-index dcd803bd410a..d461b68b1caa 100644
---- a/pkgs/development/python-modules/llama-index-workflows/default.nix
-+++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-workflows";
--  version = "2.24.1";
-+  version = "2.25.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_workflows";
-     inherit (finalAttrs) version;
--    hash = "sha256-4VSlASEYhfuN9Cny/uRmxPsDdx+SRCY7jjVxOZeoec0=";
-+    hash = "sha256-8aapDMwrgY4/2w+WYN6zQBmww/U1M+nOyzVAiCtSf0k=";
-   };
- 
-   postPatch = ''
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569143
+base-commit: da63dfc885b4da16601c1c559607a2cfd70ed5ad
