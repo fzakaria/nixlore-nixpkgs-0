@@ -1,17 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.7.2 -> 4.7.3
-Date: Thu, 01 Oct 2026 18:54:52 +0000
-Message-ID: <569051.r5384059689@nixpkgs.nixlore.dev>
-In-Reply-To: <569051@nixpkgs.nixlore.dev>
-References: <569051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grantlee: Fix build with patch
+Date: Thu, 01 Oct 2026 19:01:02 +0000
+Message-ID: <568920.c5938479961@nixpkgs.nixlore.dev>
+In-Reply-To: <568920@nixpkgs.nixlore.dev>
+References: <568920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569051#pullrequestreview-5384059689
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568920#issuecomment-5938479961
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568920`
+Commit: `60926ec0045dc0704ddb7ad366b8af18bb064d0a`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- grantlee (libsForQt5.grantlee)
+- subsurface
+- skrooge
