@@ -1,40 +1,51 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] knot-resolver_6: pull upstream patches for 6.5.0 regressions
-Date: Thu, 01 Oct 2026 17:24:07 +0000
-Message-ID: <569096.patch.ea99ba1a63ff@nixpkgs.nixlore.dev>
-In-Reply-To: <569096@nixpkgs.nixlore.dev>
-References: <569096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-rs: 0.9.3 -> 0.9.4
+Date: Thu, 01 Oct 2026 17:25:21 +0000
+Message-ID: <569097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569096/commits/ea99ba1a63ff90243a0dbb3a8d68ce34ed714b00
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569097
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knot-resolver_6/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/kn/knot-resolver_6/package.nix b/pkgs/by-name/kn/knot-resolver_6/package.nix
-index 9743feb1f90f..0fe1724ebf3a 100644
---- a/pkgs/by-name/kn/knot-resolver_6/package.nix
-+++ b/pkgs/by-name/kn/knot-resolver_6/package.nix
-@@ -52,6 +52,17 @@ let
-     patches = [
-       # Install-time paths sometimes differ from run-time paths in nixpkgs.
-       ./paths.patch
-+      # Temporary patches that will be included in further upstream releases.
-+      (fetchpatch {
-+        name = "logging-level-regression.patch";
-+        url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/ec5b6d9f1a0defa5f817bf2d1c53a5df2f2a5e99.diff";
-+        hash = "sha256-Bde8mIFUjf8aVBFh2TeWZMiw94VGMXkfd1+SvhzhvLo=";
-+      })
-+      (fetchpatch {
-+        name = "musl-build-regression.patch";
-+        url = "https://gitlab.nic.cz/knot/knot-resolver/-/commit/8c4bd515a0c0da5fbff85038322a2b9f2d077dfd.diff";
-+        hash = "sha256-+fHQ2pmUGTLiCP+OKb5PobFfQ2nwdEGm+IXbSpK35Ik=";
-+      })
-     ];
- 
-     # systemd Exec* options are difficult to override in NixOS *if present*, so we drop them.
+## Things done
+
+Diff: https://github.com/EricLBuehler/mistral.rs/compare/v0.9.3...v0.9.4
+Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.9.4
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569097
+base-commit: ce58efa871cf882789e1e188f5aede59e69ad5b0
