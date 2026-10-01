@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlock: init at 1.3.0, nixos/airlock: init module
-Date: Thu, 01 Oct 2026 17:35:08 +0000
-Message-ID: <558423.c5936942918@nixpkgs.nixlore.dev>
-In-Reply-To: <558423@nixpkgs.nixlore.dev>
-References: <558423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] latexml-oxide: init at 0.7.6
+Date: Thu, 01 Oct 2026 18:25:18 +0000
+Message-ID: <558366.merged.1790879118@nixpkgs.nixlore.dev>
+In-Reply-To: <558366@nixpkgs.nixlore.dev>
+References: <558366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558423#issuecomment-5936942918
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558366
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't randomly request committers to approve your PRs, please post in the appropriate channels on discourse or matrix instead.
+Merged into release-26.05 as 0d3b87cfa261ddb6103189440ac5624a79fd404b.
