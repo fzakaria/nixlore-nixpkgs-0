@@ -1,42 +1,19 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-cli-rs: init at 0.3.1
-Date: Thu, 01 Oct 2026 12:29:55 +0000
-Message-ID: <563557.c5931490413@nixpkgs.nixlore.dev>
-In-Reply-To: <563557@nixpkgs.nixlore.dev>
-References: <563557@nixpkgs.nixlore.dev>
+Subject: Re: nixos/iwd: iwd should load pkcs8_key_parser kernel module
+Date: Thu, 01 Oct 2026 14:28:24 +0000
+Message-ID: <564013.c5933533666@nixpkgs.nixlore.dev>
+In-Reply-To: <564013@nixpkgs.nixlore.dev>
+References: <564013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563557#issuecomment-5931490413
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564013#issuecomment-5933533666
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+heya, if either of you have a working EAP-TLS `.8021x` file, please could you create an example on the wiki page? https://wiki.nixos.org/wiki/Iwd#eduroam
 
-## `nixpkgs-review` result
+there is not that many resources on how to do this, so a working example would be appreciated.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563557`
-Commit: `468f67b0c069c5dbaf84303535ad53b7d954edb6`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- filen-cli-rs
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- filen-cli-rs
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- filen-cli-rs
+(after enabling the module with modprobe, I'm getting `l_key_decrypt fails with ... /client.pem` which I suspect is user error)
