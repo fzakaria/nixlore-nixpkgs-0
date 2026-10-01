@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-graph: 0.1.1 -> 0.1.2
-Date: Thu, 01 Oct 2026 16:04:40 +0000
-Message-ID: <569062.c5935362033@nixpkgs.nixlore.dev>
-In-Reply-To: <569062@nixpkgs.nixlore.dev>
-References: <569062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.5.14 -> 2.5.15
+Date: Thu, 01 Oct 2026 16:04:41 +0000
+Message-ID: <569066.c5935362283@nixpkgs.nixlore.dev>
+In-Reply-To: <569066@nixpkgs.nixlore.dev>
+References: <569066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569062#issuecomment-5935362033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569066#issuecomment-5935362283
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AlexAntonik wants to merge this PR.
+@SchahinRohani wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: AlexAntonik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: AlexAntonik is a maintainer of all touched packages on the master branch.
+- :white_check_mark: SchahinRohani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: SchahinRohani is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
