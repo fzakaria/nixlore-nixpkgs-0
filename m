@@ -1,27 +1,29 @@
 From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] doc/README: refactor and shorten
-Date: Thu, 01 Oct 2026 11:31:03 +0000
-Message-ID: <567803.rc4154878972@nixpkgs.nixlore.dev>
-In-Reply-To: <567803.rc4147655632@nixpkgs.nixlore.dev>
-References: <567803@nixpkgs.nixlore.dev> <567803.rc4147655632@nixpkgs.nixlore.dev>
+Date: Thu, 01 Oct 2026 11:42:29 +0000
+Message-ID: <567803.rc4154969071@nixpkgs.nixlore.dev>
+In-Reply-To: <567803.rc4154864035@nixpkgs.nixlore.dev>
+References: <567803@nixpkgs.nixlore.dev> <567803.rc4154864035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4154878972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567803#discussion_r4154969071
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/README.md b/doc/README.md
-> @@ -30,55 +33,38 @@ nix-repl> :doc lib.mapAttrsToList
+> @@ -30,55 +33,36 @@ nix-repl> :doc lib.mapAttrsToList
 > [...]
-> -```ShellSession
-> -$ cd /path/to/nixpkgs
-> -$ nix-build doc
-> -```
-> +The Nixpkgs manual is rendered by [nixos-render-docs](https://github.com/nixos/nixpkgs/tree/master/pkgs/by-name/ni/nixos-render-docs/) (sometimes abbreviated `nrd`)
+>  ### Testing redirects
 >  
-> -If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.html`.
-> +Its index is [`nav.json`](https://github.com/NixOS/nixpkgs/blob/master/doc/nav.json).
+> -Once you have a successful build, you can open the relevant HTML (path mentioned above) in a browser along with the anchor, and observe the redirection.
+> +Once you have a successful build, you can open the aforementioned path in a browser along with the anchor, and observe the redirection.
+>  
+> -Note that if you already loaded the page and *then* input the anchor, you will need to perform a reload.
+> -This is because browsers do not re-run client JS code when only the anchor has changed.
+> +To test redirects, perform a browser refresh, as browsers do not re-run client JS code when only the anchor has changed.
 
-Okay – that makes perfect sense! Only now did the rule _really click_, but I would argue that it really must be clarified that it refers to source rather than rendered output.
+I see. This thread really pushed my understanding of Markdown and source formatting in general! Thanks for the valuable inputs.
+
+I agree that the paragraph breaks on your two suggestions are unnecessary; I'll hopefully come to that soon! 🙌
