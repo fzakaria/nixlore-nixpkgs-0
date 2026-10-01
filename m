@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-topology-views: 4.5.1 -> 4.7.0
-Date: Thu, 01 Oct 2026 14:01:20 +0000
-Message-ID: <567419.c5933034578@nixpkgs.nixlore.dev>
-In-Reply-To: <567419@nixpkgs.nixlore.dev>
-References: <567419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-plugin-prometheus-sd: 2.0.0 -> 2.2.0
+Date: Thu, 01 Oct 2026 14:01:21 +0000
+Message-ID: <567421.c5933034897@nixpkgs.nixlore.dev>
+In-Reply-To: <567421@nixpkgs.nixlore.dev>
+References: <567421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567419#issuecomment-5933034578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567421#issuecomment-5933034897
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
