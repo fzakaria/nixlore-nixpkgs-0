@@ -1,53 +1,89 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "Matthew Brunelle" <ciferkey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird-mcp: 0.7.4 -> 0.9.1
-Date: Thu, 01 Oct 2026 15:22:47 +0000
-Message-ID: <569057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird-mcp: 0.7.4 -> 0.9.1
+Date: Thu, 01 Oct 2026 15:22:48 +0000
+Message-ID: <569057.patch.9fa3ce8b4fb0@nixpkgs.nixlore.dev>
+In-Reply-To: <569057@nixpkgs.nixlore.dev>
+References: <569057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569057/commits/9fa3ce8b4fb0dbeea94a9e8dc28abb08136cfc6c
 X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `thunderbird-mcp` including an [important security release](https://github.com/TKasperczyk/thunderbird-mcp/releases). It looks like no dependencies have changed between the two major versions according to the release notes.
-
-Created using `nix-update`, though I had to update `packages.nix` by hand. I've added `extraArgs = [ "--generate-lockfile" ];` so it will do that in the future.
-
-There was a new test added in `test/release-workflow.test.cjs` which tests the project's CI. I've disabled that since it doesn't work with the sandbox, and it's weird for us to test their CI.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569057
-base-commit: 9c2d170ec77fb08e9a8d3a21a9fd7aa6256c0440
+ .../th/thunderbird-mcp/package-lock.json      |  4 ++--
+ pkgs/by-name/th/thunderbird-mcp/package.nix   | 21 ++++++++++++++-----
+ 2 files changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/th/thunderbird-mcp/package-lock.json b/pkgs/by-name/th/thunderbird-mcp/package-lock.json
+index 3ad83f5984f8..b6898bb0ad9b 100644
+--- a/pkgs/by-name/th/thunderbird-mcp/package-lock.json
++++ b/pkgs/by-name/th/thunderbird-mcp/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "thunderbird-mcp",
+-  "version": "0.7.4",
++  "version": "0.9.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "thunderbird-mcp",
+-      "version": "0.7.4",
++      "version": "0.9.1",
+       "license": "MIT",
+       "bin": {
+         "thunderbird-mcp": "mcp-bridge.cjs"
+diff --git a/pkgs/by-name/th/thunderbird-mcp/package.nix b/pkgs/by-name/th/thunderbird-mcp/package.nix
+index a15fa5372f94..87ca28a07a39 100644
+--- a/pkgs/by-name/th/thunderbird-mcp/package.nix
++++ b/pkgs/by-name/th/thunderbird-mcp/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "thunderbird-mcp";
+-  version = "0.7.4";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TKasperczyk";
+     repo = "thunderbird-mcp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jrmHqToe+lJTpoG1QYaYHVk84PaO5zKAXLwr3Opl0A4=";
++    hash = "sha256-uN/xvN+bbtFTWMd2Kko/d07FXna5e7jdfZPX8vAwfa4=";
+   };
+ 
+   postPatch = ''
+@@ -23,16 +23,27 @@ buildNpmPackage (finalAttrs: {
+   forceEmptyCache = true;
+   dontNpmBuild = true;
+ 
+-  npmDepsHash = "sha256-D0DAjK/u59rOKNf5kCu/OYkch+4lZYgdHkuib0sqtIw=";
++  npmDepsHash = "sha256-Dhm/6nJOGAFKUTmnWmDfnsLyYcDSVPvrWS4DlyOlBNk=";
+ 
+   doCheck = true;
+ 
+   # Tests use local mock servers.
+   __darwinAllowLocalNetworking = true;
+ 
+-  checkPhase = "npm test";
++  checkPhase = ''
++    runHook preCheck
++    npm test
++    runHook postCheck
++  '';
++
++  preCheck = ''
++    # This is a test for the project's CI
++    rm test/release-workflow.test.cjs
++  '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--generate-lockfile" ];
++  };
+ 
+   meta = {
+     description = "MCP server for Thunderbird - enables AI assistants to access email, contacts, and calendars";
