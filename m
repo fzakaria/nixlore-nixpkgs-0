@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ci/github-script/merge: indicate how to join nixos/nixpkgs-maintainers
-Date: Thu, 01 Oct 2026 06:57:56 +0000
-Message-ID: <568906.merged.1790837876@nixpkgs.nixlore.dev>
-In-Reply-To: <568906@nixpkgs.nixlore.dev>
-References: <568906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astyle: 3.6.18 -> 3.6.19
+Date: Thu, 01 Oct 2026 06:58:20 +0000
+Message-ID: <568843.r5375916143@nixpkgs.nixlore.dev>
+In-Reply-To: <568843@nixpkgs.nixlore.dev>
+References: <568843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568906
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568843#pullrequestreview-5375916143
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 357fb6c6b6c74dc36f5f0cbf85d64baa649e8ffa.
+Approved.
+
+Reviewed-by: karstx <karstx@users.noreply.github.com>
