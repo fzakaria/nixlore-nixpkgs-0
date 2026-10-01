@@ -1,48 +1,67 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "lukasngl" <lukasngl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-shear: 1.13.4 -> 1.14.0
-Date: Thu, 01 Oct 2026 11:50:41 +0000
-Message-ID: <568995.c5930698375@nixpkgs.nixlore.dev>
-In-Reply-To: <568995@nixpkgs.nixlore.dev>
-References: <568995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libqxp,libmspub: fix build with gcc16
+Date: Thu, 01 Oct 2026 11:51:39 +0000
+Message-ID: <568996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568995#issuecomment-5930698375
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568996
+X-GitHub-Login: lukasngl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+We noticed that scribus failed to compile on master because two of its dependencies, libqxp and libmspub, no longer compile after the switch to GCC 16 (a1eee2b35c78), which defaults to C++20:
+```console
+$ nix build .#legacyPackages.x86_64-linux.scribus
+--- SNIP --
+checking whether the g++ -std=gnu++11 linker (ld -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... (cached) GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether g++ -std=gnu++11 supports C++11 features by default... yes
+checking for __attribute__((format))... yes
+checking for __attribute__((visibility))... yes
+checking for __attribute__((fallthrough))... yes
+checking for [[clang:fallthrough]]... no
+checking pkg-config is at least version 0.20... yes
+checking for librevenge-0.0... yes
+checking for boost/cstdint.hpp... yes
+checking for boost/math/constants/constants.hpp... no
+configure: error: Required boost headers not found.
+```
+Adding `env.CXXFLAGS=-std=gnu++17` to the libs did fix the problem.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+## Things done
 
-Command: `nixpkgs-review pr 568995`
-Commit: [`3fe2dc5f8786c1f2c3aa2bf5f9e6f7ecd035982a`](https://github.com/NixOS/nixpkgs/commit/3fe2dc5f8786c1f2c3aa2bf5f9e6f7ecd035982a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fe2dc5f8786c1f2c3aa2bf5f9e6f7ecd035982a..pull/568995/head))
-Merge: [`159b1e705f070f8c87873c826dbcfcac50d46ab3`](https://github.com/NixOS/nixpkgs/commit/159b1e705f070f8c87873c826dbcfcac50d46ab3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @CathalMullan (37139470)
-Logs: https://github.com/CathalMullan/nixpkgs-review-gha/actions/runs/36857038796/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- cargo-shear
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- cargo-shear
-
----
-### `x86_64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- cargo-shear
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- cargo-shear
+GitHub: https://github.com/NixOS/nixpkgs/pull/568996
+base-commit: 4b0f5c22978871a446f42bf18e221b5861468cc6
