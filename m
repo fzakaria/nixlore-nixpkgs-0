@@ -1,51 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] victorialogs: 1.52.0 -> 1.53.0
-Date: Thu, 01 Oct 2026 19:54:06 +0000
-Message-ID: <569153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victorialogs: 1.52.0 -> 1.53.0
+Date: Thu, 01 Oct 2026 19:54:07 +0000
+Message-ID: <569153.patch.59a1deea92b3@nixpkgs.nixlore.dev>
+In-Reply-To: <569153@nixpkgs.nixlore.dev>
+References: <569153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569153/commits/59a1deea92b33c9207be4bc75cd26919429413c9
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.53.0
-
-Apparently 1.52.x is LTS, so we could [backport a point release](https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/v1.52.1) if we want instead of this version bump.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569153
-base-commit: d13618bc1f32272c92584ac8c794ab8416e42178
+ pkgs/by-name/vi/victorialogs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+index 0cf91f12570e..37f6828b9244 100644
+--- a/pkgs/by-name/vi/victorialogs/package.nix
++++ b/pkgs/by-name/vi/victorialogs/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   nix-update-script,
+   nixosTests,
+@@ -8,15 +8,15 @@
+   withVlAgent ? false,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "VictoriaLogs";
+-  version = "1.52.0";
++  version = "1.53.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaLogs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-V4TWpv72LJ0FUYruwXvhmCpOLQh5l+7Of7aJS8vF6J0=";
++    hash = "sha256-vNoXwez+NIpFGGaTrYQ8rqM1MloFWN31hqAXhcr7VC8=";
+   };
+ 
+   vendorHash = null;
