@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuki-themes: reinit at 4.0-unstable-2026-10-01
-Date: Thu, 01 Oct 2026 17:28:15 +0000
-Message-ID: <568463.r5383027169@nixpkgs.nixlore.dev>
-In-Reply-To: <568463@nixpkgs.nixlore.dev>
-References: <568463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 156.0b4 -> 158.0b1
+Date: Thu, 01 Oct 2026 17:32:06 +0000
+Message-ID: <568509.merged.1790875926@nixpkgs.nixlore.dev>
+In-Reply-To: <568509@nixpkgs.nixlore.dev>
+References: <568509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568463#pullrequestreview-5383027169
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568509
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'd recommend asking upstream to make a new release/tag. Not asking for you to `fetchpatch2` here as I'd expect it to have merge conflicts.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Merged into master as 05b932236925c44d382ac8b256e5575c212c5dff.
