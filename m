@@ -1,14 +1,16 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "lethargii" <lethargii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/direnv: add nushell integration
+Subject: [PATCH 0/4] android-tv-remote: init at 1.1.3
 Date: Thu, 01 Oct 2026 08:48:26 +0000
-Message-ID: <568949@nixpkgs.nixlore.dev>
+Message-ID: <568950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568949
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568950
+X-GitHub-Login: lethargii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Add the android-tv-remote app for remotely controlling Android TV devices
 
 ## Things done
 
@@ -21,7 +23,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -43,5 +45,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/568949
-base-commit: 5d7b59e180af74447274c33e18d758296f2a265b
+GitHub: https://github.com/NixOS/nixpkgs/pull/568950
+base-commit: b65186780adcd78dcbffdf191fca76f73d1ab374
