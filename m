@@ -1,226 +1,72 @@
-From: =?utf-8?q?Daniels_=C5=A0atcs?= <dev@dshatz.com>
+From: "dkowis" <dkowis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] programs.chromium: add nativeMessagingHosts.packages
-Date: Thu, 01 Oct 2026 14:00:34 +0000
-Message-ID: <569037.patch.b4b59b23cee9@nixpkgs.nixlore.dev>
-In-Reply-To: <569037@nixpkgs.nixlore.dev>
-References: <569037@nixpkgs.nixlore.dev>
+Subject: Update Request: Victoriametrics to use CGO again
+Date: Thu, 01 Oct 2026 14:01:01 +0000
+Message-ID: <569038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569037/commits/b4b59b23cee90a7a55a51da69a93e51695935d46
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569038
+X-GitHub-Login: dkowis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/browserpass.nix        |  15 ++-
- nixos/modules/programs/chromium.nix           | 119 +++++++++++-------
- .../gnome/gnome-browser-connector.nix         |  13 +-
- 3 files changed, 88 insertions(+), 59 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/programs/browserpass.nix b/nixos/modules/programs/browserpass.nix
-index 7053117e914c..8567c7c3181c 100644
---- a/nixos/modules/programs/browserpass.nix
-+++ b/nixos/modules/programs/browserpass.nix
-@@ -10,6 +10,19 @@
-   options.programs.browserpass.enable = lib.mkEnableOption "Browserpass native messaging host";
- 
-   config = lib.mkIf config.programs.browserpass.enable {
-+    # chromium and chrome native messaging hosts
-+    programs.chromium.nativeMessagingHosts.packages = [
-+      (
-+        let
-+          host = "${pkgs.browserpass}/lib/browserpass/hosts/chromium/com.github.browserpass.native.json";
-+        in
-+        pkgs.linkFarm "browserpass-chromium-native-messaging-host" {
-+          "etc/chromium/native-messaging-hosts/com.github.browserpass.native.json" = host;
-+          "etc/opt/chrome/native-messaging-hosts/com.github.browserpass.native.json" = host;
-+        }
-+      )
-+    ];
-+
-     environment.etc =
-       let
-         appId = "com.github.browserpass.native.json";
-@@ -17,11 +30,9 @@
-       in
-       {
-         # chromium
--        "chromium/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-         "chromium/policies/managed/${appId}".source = source "policies/chromium";
- 
-         # chrome
--        "opt/chrome/native-messaging-hosts/${appId}".source = source "hosts/chromium";
-         "opt/chrome/policies/managed/${appId}".source = source "policies/chromium";
- 
-         # vivaldi
-diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
-index 2d2aefd421ce..04871d5890b6 100644
---- a/nixos/modules/programs/chromium.nix
-+++ b/nixos/modules/programs/chromium.nix
-@@ -8,6 +8,25 @@
- let
-   cfg = config.programs.chromium;
- 
-+  nativeMessagingHostsPackages =
-+    cfg.nativeMessagingHosts.packages
-+    ++ lib.optionals (cfg.enable && cfg.enablePlasmaBrowserIntegration) [
-+      cfg.plasmaBrowserIntegrationPackage
-+    ];
-+
-+  nativeMessagingHosts = pkgs.buildEnv {
-+    name = "chromium-native-messaging-hosts";
-+    paths = nativeMessagingHostsPackages;
-+    pathsToLink = [
-+      "/etc/chromium/native-messaging-hosts"
-+      "/etc/opt/chrome/native-messaging-hosts"
-+    ];
-+    postBuild = ''
-+      mkdir -p $out/etc/chromium/native-messaging-hosts \
-+        $out/etc/opt/chrome/native-messaging-hosts
-+    '';
-+  };
-+
-   defaultProfile = lib.filterAttrs (k: v: v != null) {
-     HomepageLocation = cfg.homepageLocation;
-     DefaultSearchProviderEnabled = cfg.defaultSearchProviderEnabled;
-@@ -147,56 +166,66 @@ in
-           }
-         '';
-       };
-+      nativeMessagingHosts.packages = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-+        default = [ ];
-+        description = ''
-+          Additional packages containing native messaging hosts that should be made available to Chromium extensions.
-+
-+          Host manifests are taken from `etc/chromium/native-messaging-hosts` (Chromium)
-+          and `etc/opt/chrome/native-messaging-hosts` (Google Chrome) in each package.
-+        '';
-+      };
-     };
-   };
- 
-   ###### implementation
- 
-   config = {
--    environment.etc = lib.mkIf cfg.enable {
--      # for chromium
--      "chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json" =
--        lib.mkIf cfg.enablePlasmaBrowserIntegration
--          {
--            source = "${cfg.plasmaBrowserIntegrationPackage}/etc/chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json";
--          };
--      "chromium/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
--        text = builtins.toJSON defaultProfile;
--      };
--      "chromium/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
--        text = builtins.toJSON cfg.extraOpts;
--      };
--      "chromium/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
--        text = builtins.toJSON cfg.extraOptsRecommended;
--      };
--      "chromium/initial_preferences" = lib.mkIf (cfg.initialPrefs != { }) {
--        text = builtins.toJSON cfg.initialPrefs;
--      };
--      # for google-chrome https://www.chromium.org/administrators/linux-quick-start
--      "opt/chrome/native-messaging-hosts/org.kde.plasma.browser_integration.json" =
--        lib.mkIf cfg.enablePlasmaBrowserIntegration
--          {
--            source = "${cfg.plasmaBrowserIntegrationPackage}/etc/opt/chrome/native-messaging-hosts/org.kde.plasma.browser_integration.json";
--          };
--      "opt/chrome/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
--        text = builtins.toJSON defaultProfile;
--      };
--      "opt/chrome/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
--        text = builtins.toJSON cfg.extraOpts;
--      };
--      "opt/chrome/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
--        text = builtins.toJSON cfg.extraOptsRecommended;
--      };
--      # for brave
--      "brave/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
--        text = builtins.toJSON defaultProfile;
--      };
--      "brave/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
--        text = builtins.toJSON cfg.extraOpts;
--      };
--      "brave/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
--        text = builtins.toJSON cfg.extraOptsRecommended;
--      };
--    };
-+    environment.etc = lib.mkMerge [
-+      # Not gated on cfg.enable, so that other modules can register hosts via
-+      # programs.chromium.nativeMessagingHosts.packages without enabling policies.
-+      (lib.mkIf (nativeMessagingHostsPackages != [ ]) {
-+        # for chromium
-+        "chromium/native-messaging-hosts".source =
-+          "${nativeMessagingHosts}/etc/chromium/native-messaging-hosts";
-+        # for google-chrome https://www.chromium.org/administrators/linux-quick-start
-+        "opt/chrome/native-messaging-hosts".source =
-+          "${nativeMessagingHosts}/etc/opt/chrome/native-messaging-hosts";
-+      })
-+      (lib.mkIf cfg.enable {
-+        "chromium/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
-+          text = builtins.toJSON defaultProfile;
-+        };
-+        "chromium/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
-+          text = builtins.toJSON cfg.extraOpts;
-+        };
-+        "chromium/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
-+          text = builtins.toJSON cfg.extraOptsRecommended;
-+        };
-+        "chromium/initial_preferences" = lib.mkIf (cfg.initialPrefs != { }) {
-+          text = builtins.toJSON cfg.initialPrefs;
-+        };
-+        "opt/chrome/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
-+          text = builtins.toJSON defaultProfile;
-+        };
-+        "opt/chrome/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
-+          text = builtins.toJSON cfg.extraOpts;
-+        };
-+        "opt/chrome/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
-+          text = builtins.toJSON cfg.extraOptsRecommended;
-+        };
-+        # for brave
-+        "brave/policies/managed/default.json" = lib.mkIf (defaultProfile != { }) {
-+          text = builtins.toJSON defaultProfile;
-+        };
-+        "brave/policies/managed/extra.json" = lib.mkIf (cfg.extraOpts != { }) {
-+          text = builtins.toJSON cfg.extraOpts;
-+        };
-+        "brave/policies/recommended/extra.json" = lib.mkIf (cfg.extraOptsRecommended != { }) {
-+          text = builtins.toJSON cfg.extraOptsRecommended;
-+        };
-+      })
-+    ];
-   };
- }
-diff --git a/nixos/modules/services/desktops/gnome/gnome-browser-connector.nix b/nixos/modules/services/desktops/gnome/gnome-browser-connector.nix
-index 30bb7375cb20..f4faa2ec05c5 100644
---- a/nixos/modules/services/desktops/gnome/gnome-browser-connector.nix
-+++ b/nixos/modules/services/desktops/gnome/gnome-browser-connector.nix
-@@ -26,22 +26,11 @@ in
-   };
- 
-   config = mkIf config.services.gnome.gnome-browser-connector.enable {
--    environment.etc = {
--      "chromium/native-messaging-hosts/org.gnome.browser_connector.json".source =
--        "${pkgs.gnome-browser-connector}/etc/chromium/native-messaging-hosts/org.gnome.browser_connector.json";
--      "opt/chrome/native-messaging-hosts/org.gnome.browser_connector.json".source =
--        "${pkgs.gnome-browser-connector}/etc/opt/chrome/native-messaging-hosts/org.gnome.browser_connector.json";
--      # Legacy paths.
--      "chromium/native-messaging-hosts/org.gnome.chrome_gnome_shell.json".source =
--        "${pkgs.gnome-browser-connector}/etc/chromium/native-messaging-hosts/org.gnome.chrome_gnome_shell.json";
--      "opt/chrome/native-messaging-hosts/org.gnome.chrome_gnome_shell.json".source =
--        "${pkgs.gnome-browser-connector}/etc/opt/chrome/native-messaging-hosts/org.gnome.chrome_gnome_shell.json";
--    };
--
-     environment.systemPackages = [ pkgs.gnome-browser-connector ];
- 
-     services.dbus.packages = [ pkgs.gnome-browser-connector ];
- 
-+    programs.chromium.nativeMessagingHosts.packages = [ pkgs.gnome-browser-connector ];
-     programs.firefox.nativeMessagingHosts.packages = [ pkgs.gnome-browser-connector ];
-   };
- }
+- Unstable (26.11)
+
+### Package name
+
+victoriametrics
+
+### Upstream version
+
+1.153
+
+### Nixpkgs version
+
+1.152
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+I got bit by the [1.153 zstd go decompression failure that victoriametrics](https://github.com/VictoriaMetrics/VictoriaMetrics/issues/11683) has, but for arm64 and amd64 it should have not failed, because it should've been using CGO (if we're trying to follow upstream's behavior that is.)
+
+According to upstream: https://github.com/VictoriaMetrics/VictoriaMetrics/commit/548b604873cdf94865d485422817b91b04536484
+
+Once upon a time it got disabled https://github.com/NixOS/nixpkgs/pull/461921, so this request is to re-enable it, since the [required commit has been landed.](https://github.com/NixOS/nixpkgs/commit/ce37d84094757a3bd7d244144c3edc63de5ce5ee)
+
+I did have a clanker help me figure out why my victoriametrics was dead this morning, and I asked it to dig in a bit more based on the comment from victoriametrics that arm64 and amd64 should not have been affected.
+
+
+If we don't want to follow upstreams behavior on purpose, that's cool too, I just saw the disparity in behavior and thought I'd bring it up!
+
+Thanks!
+
+### Notify maintainers
+
+@yorickvP @leona-ya @Shawn8901 @ryan4yin
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569038
