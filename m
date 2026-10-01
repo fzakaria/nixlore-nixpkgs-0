@@ -1,19 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.4.4 -> 18.4.8
-Date: Thu, 01 Oct 2026 16:04:18 +0000
-Message-ID: <569035.r5382051244@nixpkgs.nixlore.dev>
-In-Reply-To: <569035@nixpkgs.nixlore.dev>
-References: <569035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.161.0 -> 1.162.0
+Date: Thu, 01 Oct 2026 16:04:29 +0000
+Message-ID: <568597.c5935358948@nixpkgs.nixlore.dev>
+In-Reply-To: <568597@nixpkgs.nixlore.dev>
+References: <568597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569035#pullrequestreview-5382051244
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568597#issuecomment-5935358948
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>
+Command: `nixpkgs-review pr 568597 --package nixosTests.matrix-synapse`
+Commit: `ae3c9498141ae5dc7d93ce72f52a5548d4cb6748`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.matrix-synapse
