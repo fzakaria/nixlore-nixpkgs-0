@@ -1,41 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python3Packages.anyio: 4.14.1 -> 4.14.2
-Date: Thu, 01 Oct 2026 19:14:55 +0000
-Message-ID: <569137.patch.a36041ef974b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3Packages.anyio: Disable test_keyboard_interrupt_does_not_resume_test
+Date: Thu, 01 Oct 2026 19:14:56 +0000
+Message-ID: <569137.patch.38e6f6fbb6ea@nixpkgs.nixlore.dev>
 In-Reply-To: <569137@nixpkgs.nixlore.dev>
 References: <569137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137/commits/a36041ef974bca26d738ba40e95e199696c66929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137/commits/38e6f6fbb6ea2f3dbc5ef3865846527d6d13da02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/4.14.2/docs/versionhistory.rst
-(cherry picked from commit ff412bb903b6de505410d1854ee7e0137c65a37c)
+Times out when run on a 21yo machine.
+
+(cherry picked from commit 67073b57ac26a416b100adaf17fde2a412da9d8f)
 ---
- pkgs/development/python-modules/anyio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/anyio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 2aa45bf41a62..278a5e4de9b4 100644
+index 278a5e4de9b4..616b07091526 100644
 --- a/pkgs/development/python-modules/anyio/default.nix
 +++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -32,14 +32,14 @@
+@@ -92,6 +92,8 @@ buildPythonPackage rec {
+     #  3 second timeout expired
+     "test_keyboardinterrupt_during_test"
+     "test_dynamic_async_fixture_access_does_not_hang"
++    # 5 second timeout expires on weak hardware
++    "test_keyboard_interrupt_does_not_resume_test"
+     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
+     "test_multiple_threads"
  
- buildPythonPackage rec {
-   pname = "anyio";
--  version = "4.14.1";
-+  version = "4.14.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "agronholm";
-     repo = "anyio";
-     tag = version;
--    hash = "sha256-LPNRNb1RuSVQqsI6aAAiYWC2c2CZAhFS67XW9OfbIiE=";
-+    hash = "sha256-MEU0c8/NI1vlyNtBsg/hGLv6DR619ZqoZzNY1eJLEWM=";
-   };
- 
-   build-system = [ setuptools-scm ];
