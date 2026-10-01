@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tolyandre" <Tolyandre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-08-18
-Date: Wed, 30 Sep 2026 19:28:17 +0000
-Message-ID: <554025.c5918187155@nixpkgs.nixlore.dev>
-In-Reply-To: <554025@nixpkgs.nixlore.dev>
-References: <554025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v2raya: 2.2.7.5 -> 2.4.25
+Date: Thu, 01 Oct 2026 10:05:24 +0000
+Message-ID: <553840.c5929191360@nixpkgs.nixlore.dev>
+In-Reply-To: <553840@nixpkgs.nixlore.dev>
+References: <553840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025#issuecomment-5918187155
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553840#issuecomment-5929191360
+X-GitHub-Login: Tolyandre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happened here? Did this just fizzle out? Can someone drive this across the finish line?
+Hi, why does it take so much time?
