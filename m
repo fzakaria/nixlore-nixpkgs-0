@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openlist: init
-Date: Tue, 29 Sep 2026 00:27:45 +0000
-Message-ID: <543514.r5346270689@nixpkgs.nixlore.dev>
-In-Reply-To: <543514@nixpkgs.nixlore.dev>
-References: <543514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/devenv: init
+Date: Thu, 01 Oct 2026 07:58:37 +0000
+Message-ID: <543412.r5376531763@nixpkgs.nixlore.dev>
+In-Reply-To: <543412@nixpkgs.nixlore.dev>
+References: <543412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543514#pullrequestreview-5346270689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543412#pullrequestreview-5376531763
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
