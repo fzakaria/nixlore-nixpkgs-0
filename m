@@ -1,15 +1,220 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.19.0 -> 0.22.0
-Date: Thu, 01 Oct 2026 22:38:50 +0000
-Message-ID: <569185.merged.1790894330@nixpkgs.nixlore.dev>
-In-Reply-To: <569185@nixpkgs.nixlore.dev>
-References: <569185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5_5: 5.5.0 -> 5.5.1
+Date: Thu, 01 Oct 2026 22:40:36 +0000
+Message-ID: <569199.c5942126960@nixpkgs.nixlore.dev>
+In-Reply-To: <569199@nixpkgs.nixlore.dev>
+References: <569199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569185
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569199#issuecomment-5942126960
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d6e7a9a3b6562d03d5e35cbf8ff24759b2ff3d0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569199`
+Commit: `fd7b58c9fa98038c1dacdb8ccfdb55e74ebc1b33`
+
+---
+### `x86_64-linux`
+
+  ❌ 188 packages failed to build:
+
+- grimblast
+- hdrop
+- caelestia-shell
+- hyprland
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hypr-darkwindow
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprsplit
+- hyprlandPlugins.hyprtasking
+- hyprlandPlugins.imgborders
+- hyprmoncfg
+- hyprshade
+- hyprshell
+- hyprshot
+- lua55Packages.alt-getopt
+- lua55Packages.ansicolors
+- lua55Packages.argparse
+- lua55Packages.basexx
+- lua55Packages.bcrypt
+- lua55Packages.binaryheap
+- lua55Packages.busted
+- lua55Packages.busted-htest
+- lua55Packages.bustedCheckHook
+- lua55Packages.canola-nvim
+- lua55Packages.cassowary
+- lua55Packages.cjson (lua55Packages.lua-cjson)
+- lua55Packages.cldr
+- lua55Packages.commons-nvim
+- lua55Packages.compat53
+- lua55Packages.coop-nvim
+- lua55Packages.cosmo
+- lua55Packages.coxpcall
+- lua55Packages.cyan
+- lua55Packages.datafile
+- lua55Packages.digestif
+- lua55Packages.dkjson
+- lua55Packages.enet
+- lua55Packages.etlua
+- lua55Packages.fallo
+- lua55Packages.fennel
+- lua55Packages.fidget-nvim
+- lua55Packages.fifo
+- lua55Packages.funnyfiles-nvim
+- heretic
+- lua55Packages.fzf-lua
+- lua55Packages.gitsigns-nvim
+- lua55Packages.grug-far-nvim
+- lua55Packages.fzy
+- lua55Packages.image-nvim
+- lua55Packages.json
+- lua55Packages.inspect
+- lua55Packages.jsregexp
+- lua55Packages.libluv
+- lua55Packages.linenoise
+- lua55Packages.llscheck
+- lua55Packages.loadkit
+- lua55Packages.lpeg
+- lua55Packages.kulala-nvim
+- lua55Packages.lpeg_patterns
+- lua55Packages.lpeglabel
+- lua55Packages.lrexlib-gnu
+- lua55Packages.lrexlib-pcre2
+- lua55Packages.lrexlib-oniguruma
+- lua55Packages.lrexlib-posix
+- lua55Packages.lsqlite3
+- lua55Packages.lsp-progress-nvim
+- lua55Packages.ltreesitter
+- lua55Packages.ltreesitter-ts
+- lua55Packages.lua-cmsgpack
+- lua55Packages.lua-https
+- lua55Packages.lua-ffi-zlib
+- lua55Packages.lua-iconv
+- lua55Packages.lua-messagepack
+- lua55Packages.lua-protobuf
+- lua55Packages.lua-resty-core
+- lua55Packages.lua-resty-http
+- lua55Packages.lua-resty-lrucache
+- lua55Packages.lua-resty-jwt
+- lua55Packages.lua-resty-openssl
+- lua55Packages.lua-resty-session
+- lua55Packages.lua-term
+- lua55Packages.lua-resty-openidc
+- lua55Packages.lua-utils-nvim
+- lua55Packages.lua-toml
+- lua55Packages.lua_cliargs
+- lua55Packages.lua-yajl
+- lua55Packages.luacov
+- lua55Packages.luacheck
+- lua55Packages.luacov-reporter-lcov
+- lua55Packages.luaexpat
+- lua55Packages.luafilesystem
+- lua55Packages.lualdap
+- lua55Packages.lualine-nvim
+- lua55Packages.luaprompt
+- lua55Packages.lualogging
+- lua55Packages.luarepl
+- lua55Packages.luarocks
+- lua55Packages.luarocks-build-rust-mlua
+- lua55Packages.luarocks-build-treesitter-parser
+- lua55Packages.luarocks-build-tree-sitter-cli
+- lua55Packages.luarocks-build-treesitter-parser-cpp
+- lua55Packages.luarocksCheckHook
+- lua55Packages.luarocks_bootstrap
+- lua55Packages.luasec
+- lua55Packages.luasnip
+- lua55Packages.luasocket
+- lua55Packages.luasql-sqlite3
+- lua55Packages.luassert
+- lua55Packages.luasystem
+- lua55Packages.luatext
+- lua55Packages.luaunbound
+- lua55Packages.luaunit
+- lua55Packages.luautf8
+- lua55Packages.lusc_luv
+- lua55Packages.luv
+- lua55Packages.lux-lua
+- lua55Packages.lyaml
+- lua55Packages.lze
+- lua55Packages.lzextras
+- lua55Packages.md5
+- lua55Packages.mediator_lua
+- lua55Packages.mega-cmdparse
+- lua55Packages.mega-logging
+- lua55Packages.middleclass
+- lua55Packages.mimetypes
+- lua55Packages.mini-test
+- lua55Packages.luarocks-nix
+- lua55Packages.moonscript
+- lua55Packages.mpack
+- lua55Packages.neotest
+- lua55Packages.nginx-lua-prometheus
+- lua55Packages.nlua
+- lua55Packages.nui-nvim
+- lua55Packages.nvim-nio
+- lua55Packages.nvim-web-devicons
+- lua55Packages.oil-nvim
+- lua55Packages.pathlib-nvim
+- lua55Packages.penlight
+- lua55Packages.psl
+- lua55Packages.rapidjson
+- lua55Packages.rtp-nvim
+- lua55Packages.say
+- lua55Packages.std-_debug
+- lua55Packages.teal-language-server
+- lua55Packages.tl
+- lua55Packages.toml-edit
+- lua55Packages.tomlua
+- lua55Packages.tree-sitter-cli
+- lua55Packages.tree-sitter-http
+- lua55Packages.tree-sitter-kulala_http
+- lua55Packages.tree-sitter-norg-meta
+- lua55Packages.tree-sitter-teal
+- lua55Packages.neotest-nix
+- lua55Packages.utf8
+- lua55Packages.vicious
+- lua55Packages.wrapLua
+- lua55Packages.vusted
+- nwg-panel
+- python313Packages.heretic-llm
+- python313Packages.lupa
+- python313Packages.optuna
+- python313Packages.ax-platform
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-pipeline
+- python313Packages.pymoo
+- python313Packages.syne-tune
+- python313Packages.whisperx
+- python313Packages.wikitextprocessor
+- python313Packages.wiktextract
+- python314Packages.heretic-llm
+- python314Packages.lupa
+- python314Packages.optuna
+- python314Packages.pyannote-audio
+- python314Packages.pyannote-pipeline
+- python314Packages.pymoo
+- python314Packages.whisperx
+- python314Packages.wikitextprocessor
+- python314Packages.wiktextract
+- whisper-ctranslate2
+- whisperx
+- xdg-desktop-portal-hyprland
+- python313Packages.optuna-dashboard
+
+  ✅ 3 packages built:
+
+- lua5_5 (lua55Packages.lua)
+- lua55Packages.luxio
+- lua5_5_compat
