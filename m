@@ -1,51 +1,70 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] autenticacao-gov-pt-bin: 3.14.0 -> 3.15.0; cleanup
-Date: Fri, 02 Oct 2026 22:50:01 +0000
-Message-ID: <569608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] autenticacao-gov-pt-bin: use finalAttrs
+Date: Fri, 02 Oct 2026 22:50:02 +0000
+Message-ID: <569608.patch.e0b047ee3151@nixpkgs.nixlore.dev>
+In-Reply-To: <569608@nixpkgs.nixlore.dev>
+References: <569608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569608/commits/e0b047ee31517dee9105657bf44b896afce3d843
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/amagovpt/autenticacao.gov/releases/tag/v3.15.0
-
-Tested by signing a PDF with CMD
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569608
-base-commit: 1ca4ebb76c01a237ce7006913fa15e2d7368ad9e
+ .../by-name/au/autenticacao-gov-pt-bin/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+index 844ffc8788b9..fc722457a8da 100644
+--- a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
++++ b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+@@ -49,12 +49,12 @@ let
+   };
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "autenticacao-gov-pt-bin";
+   version = "3.14.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/amagovpt/autenticacao.gov/releases/download/v${version}/pteid-mw-${version}.flatpak";
++    url = "https://github.com/amagovpt/autenticacao.gov/releases/download/v${finalAttrs.version}/pteid-mw-${finalAttrs.version}.flatpak";
+     hash = "sha256-eOUW3sWG8ujihqNuTvYbwzQh9sP5nS4YxL2kHngQ/V0=";
+   };
+ 
+@@ -96,14 +96,14 @@ stdenv.mkDerivation rec {
+ 
+   unpackPhase = ''
+     ostree init --repo=pteid --mode=archive-z2
+-    ostree static-delta apply-offline --repo=pteid ${src}
++    ostree static-delta apply-offline --repo=pteid ${finalAttrs.src}
+     ostree checkout --repo=pteid -U $(cd pteid/objects && echo */*.commit | sed -E "s/\/|\.commit$//g") pteid_out
+   '';
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
+-      exec = pname;
++      name = finalAttrs.pname;
++      exec = finalAttrs.pname;
+       desktopName = "Autenticação.gov";
+       genericName = "Portuguese eID Data";
+       comment = "Middleware for Electronic Identification in Portugal";
+@@ -123,7 +123,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    makeWrapper "${proot}/bin/proot" "$out/bin/${pname}" \
++    makeWrapper "${proot}/bin/proot" "$out/bin/${finalAttrs.pname}" \
+       --add-flags "-b" \
+       --add-flags "$out/app:/app" \
+       --add-flags "$out/app/bin/eidguiV2" \
+@@ -166,4 +166,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ vaavaav ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
