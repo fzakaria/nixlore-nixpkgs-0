@@ -1,27 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.32 -> 3.2.34
-Date: Fri, 02 Oct 2026 09:21:49 +0000
-Message-ID: <564893.rc4164426917@nixpkgs.nixlore.dev>
-In-Reply-To: <564893.rc4164204265@nixpkgs.nixlore.dev>
-References: <564893@nixpkgs.nixlore.dev> <564893.rc4164204265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release=26.05] nextcloud-client: 4.0.8 -> 34.0.3
+Date: Fri, 02 Oct 2026 11:11:12 +0000
+Message-ID: <564933.r5391097603@nixpkgs.nixlore.dev>
+In-Reply-To: <564933@nixpkgs.nixlore.dev>
+References: <564933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564893#discussion_r4164426917
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564933#pullrequestreview-5391097603
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-> @@ -31,12 +34,40 @@
-> [...]
->  let
-> -  sources = import ./sources.nix { inherit fetchurl; };
-> +  fetchqq =
-> +    {
-> +      url,
-> +      hash,
-> +    }:
-> +    runCommandLocal (baseNameOf url)
+Approved.
 
-@chillcicada What do you think?
+I really do not want to maintain a separate version for stable, so here go. Technically we talk to cloud software that is being updated, so fine according to the policies.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
