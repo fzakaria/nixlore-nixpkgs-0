@@ -1,30 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.5.0 -> 3.5.1
-Date: Fri, 02 Oct 2026 16:47:18 +0000
-Message-ID: <569404.c5957010802@nixpkgs.nixlore.dev>
-In-Reply-To: <569404@nixpkgs.nixlore.dev>
-References: <569404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.85.0 -> 1.86.0
+Date: Fri, 02 Oct 2026 16:48:34 +0000
+Message-ID: <569267.c5957028939@nixpkgs.nixlore.dev>
+In-Reply-To: <569267@nixpkgs.nixlore.dev>
+References: <569267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569404#issuecomment-5957010802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569267#issuecomment-5957028939
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: paperdigits is a maintainer of all touched packages on the staging branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
+Command: `nixpkgs-review pr 569267`
+Commit: [`444e3361242a64434ee62e168b5877235ff82ec8`](https://github.com/NixOS/nixpkgs/commit/444e3361242a64434ee62e168b5877235ff82ec8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/444e3361242a64434ee62e168b5877235ff82ec8..pull/569267/head))
+Merge: [`7c66f72787df4e7005047ceb9469de678e012e75`](https://github.com/NixOS/nixpkgs/commit/7c66f72787df4e7005047ceb9469de678e012e75)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/37034251202/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
