@@ -1,51 +1,44 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] kanidm_1_9: mark as unsupported; kanidm_1_10: mark as unsupported
-Date: Fri, 02 Oct 2026 12:40:36 +0000
-Message-ID: <569432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm_1_9: mark as unsupported
+Date: Fri, 02 Oct 2026 12:40:37 +0000
+Message-ID: <569432.patch.44cc47b04bed@nixpkgs.nixlore.dev>
+In-Reply-To: <569432@nixpkgs.nixlore.dev>
+References: <569432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569432/commits/44cc47b04beda20a665376e842599959b99183d9
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual Backport of #569179
-
-Not sure why the Backport failed. Manually it worked without any problems.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 88ba7772cb0de2ebb6908a626868253f2e0e6703)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569432
-base-commit: 9d18fec86670fd58aba6cc4720162d249a25eb12
+ pkgs/servers/kanidm/1_9.nix | 2 +-
+ pkgs/top-level/release.nix  | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/kanidm/1_9.nix b/pkgs/servers/kanidm/1_9.nix
+index 12a749448345..330ac479d431 100644
+--- a/pkgs/servers/kanidm/1_9.nix
++++ b/pkgs/servers/kanidm/1_9.nix
+@@ -2,5 +2,5 @@ import ./generic.nix {
+   version = "1.9.4";
+   hash = "sha256-sz4jbnaRU+mUCBwxODMGkKnk9DMAmD6cyPyCbYp6aOQ=";
+   cargoHash = "sha256-1U262qRtYzRTQZLNF027LlCASCvbxmuBvZJpDPnI/vU=";
+-  eolDate = "2026-05-31";
++  unsupported = true;
+ }
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index c8b59f37e0ae..e0e4c710fdcd 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -47,6 +47,8 @@
+         "olm-3.2.16" # see PR #347899
+         "kanidm_1_8-1.8.6"
+         "kanidmWithSecretProvisioning_1_8-1.8.6"
++        "kanidm_1_9-1.9.4"
++        "kanidmWithSecretProvisioning_1_9-1.9.4"
+       ];
+     };
+ 
