@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.9.1 -> 0.9.2
-Date: Fri, 02 Oct 2026 11:59:17 +0000
-Message-ID: <569412.r5391475949@nixpkgs.nixlore.dev>
-In-Reply-To: <569412@nixpkgs.nixlore.dev>
-References: <569412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update src urls
+Date: Fri, 02 Oct 2026 12:00:05 +0000
+Message-ID: <569417.r5391481623@nixpkgs.nixlore.dev>
+In-Reply-To: <569417@nixpkgs.nixlore.dev>
+References: <569417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569412#pullrequestreview-5391475949
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569417#pullrequestreview-5391481623
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Validated the change of the URLs.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
