@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: support bup 0.34
-Date: Fri, 02 Oct 2026 15:51:15 +0000
-Message-ID: <569300.c5956064221@nixpkgs.nixlore.dev>
-In-Reply-To: <569300@nixpkgs.nixlore.dev>
-References: <569300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.286 -> 2.1.287
+Date: Fri, 02 Oct 2026 15:51:30 +0000
+Message-ID: <569297.merged.1790956290@nixpkgs.nixlore.dev>
+In-Reply-To: <569297@nixpkgs.nixlore.dev>
+References: <569297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569300#issuecomment-5956064221
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569297
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Merged into master as e2e207ad9c18781e642d49684e8603a2fa64f8c2.
