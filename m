@@ -1,79 +1,29 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] angr-management: 9.2.154 -> 10.0.4
-Date: Fri, 02 Oct 2026 02:04:23 +0000
-Message-ID: <554851.c5944240156@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 02:06:02 +0000
+Message-ID: <554851.c5944256425@nixpkgs.nixlore.dev>
 In-Reply-To: <554851@nixpkgs.nixlore.dev>
 References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5944240156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5944256425
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+```
+       > SKIPPED [4] tests/test_to_interpreter.py:42: requires Python 3.13+
+       > SKIPPED [4] tests/test_to_interpreter.py:48: requires Python 3.13+
+       > FAILED tests/streams/test_tls.py::test_tls_connectable[asyncio] - ValueError('server_hostname can only be specified in client mode') [single exception in ExceptionGroup]
+       > FAILED tests/streams/test_tls.py::test_tls_connectable[asyncio+uvloop] - ValueError('server_hostname can only be specified in client mode') [single exception in ExceptionGroup]
+       > FAILED tests/streams/test_tls.py::test_tls_connectable[asyncio+eager] - ValueError('server_hostname can only be specified in client mode') [single exception in ExceptionGroup]
+       > FAILED tests/streams/test_tls.py::test_tls_connectable[trio] - ValueError('server_hostname can only be specified in client mode') [single exception in ExceptionGroup]
+       > FAILED tests/test_from_thread.py::TestRunAsyncFromThread::test_sniffio[asyncio+eager] - ExceptionGroup: multiple unraisable exception warnings (6 sub-exceptions)
+       > ERROR tests/test_from_thread.py::TestRunAsyncFromThread::test_run_async_closed_event_loop[asyncio+eager] - ExceptionGroup: multiple unraisable exception warnings (2 sub-exceptions)
+       > ======= 5 failed, 2595 passed, 102 skipped, 5 xfailed, 1 error in 10.72s =======
+       For full logs, run:
+         nix log /nix/store/h595cdhgvy8s9ajn3b4xrpxrwy8isylm-python3.12-anyio-4.14.2.drv
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554851`
-Commit: `9991fc5a2476943f457e21b4170ae3de4b14bf12`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- angr-management
-- angr-management.dist
-
-  :white_check_mark: 48 packages built:
-
-- python313Packages.angr
-- python313Packages.angr-data
-- python313Packages.angr-data.dist
-- python313Packages.angr.dist
-- python313Packages.angrcli
-- python313Packages.angrcli.dist
-- python313Packages.angrop
-- python313Packages.angrop.dist
-- python313Packages.archinfo
-- python313Packages.archinfo.dist
-- python313Packages.binsync
-- python313Packages.binsync.dist
-- python313Packages.cle
-- python313Packages.cle.dist
-- python313Packages.declib
-- python313Packages.declib.dist
-- python313Packages.pypcode
-- python313Packages.pypcode.dist
-- python313Packages.pyqodeng
-- python313Packages.pyqodeng.dist
-- python313Packages.pyvex
-- python313Packages.pyvex.dist
-- python313Packages.pyxdia
-- python313Packages.pyxdia.dist
-- python314Packages.angr
-- python314Packages.angr-data
-- python314Packages.angr-data.dist
-- python314Packages.angr.dist
-- python314Packages.angrcli
-- python314Packages.angrcli.dist
-- python314Packages.angrop
-- python314Packages.angrop.dist
-- python314Packages.archinfo
-- python314Packages.archinfo.dist
-- python314Packages.binsync
-- python314Packages.binsync.dist
-- python314Packages.cle
-- python314Packages.cle.dist
-- python314Packages.declib
-- python314Packages.declib.dist
-- python314Packages.pypcode
-- python314Packages.pypcode.dist
-- python314Packages.pyqodeng
-- python314Packages.pyqodeng.dist
-- python314Packages.pyvex
-- python314Packages.pyvex.dist
-- python314Packages.pyxdia
-- python314Packages.pyxdia.dist
+I assume this is just me
