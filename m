@@ -1,74 +1,88 @@
-From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.warna: init at 0.3.5-2
-Date: Fri, 02 Oct 2026 05:32:14 +0000
-Message-ID: <569303.patch.b5872dd10975@nixpkgs.nixlore.dev>
-In-Reply-To: <569303@nixpkgs.nixlore.dev>
-References: <569303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-annex: support bup 0.34
+Date: Fri, 02 Oct 2026 05:32:30 +0000
+Message-ID: <569300.c5946179098@nixpkgs.nixlore.dev>
+In-Reply-To: <569300@nixpkgs.nixlore.dev>
+References: <569300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569303/commits/b5872dd109751e7dd57a95c1f18f0561f07ec60a
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569300#issuecomment-5946179098
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 34 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index f1c21539cd09..219de5e4eaee 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -185,4 +185,5 @@ utf8,,,,,,
- vicious,,,,,,
- vstruct,,,,,,
- vusted,,,,,,
-+warna,,,,,,Freed-Wu
- xml2lua,,,,,,teto
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 075ba501f108..437888bb53b3 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6809,6 +6809,40 @@ final: prev: {
-     }
-   ) { };
- 
-+  warna = callPackage (
-+    {
-+      buildLuarocksPackage,
-+      fetchFromGitHub,
-+      fetchurl,
-+      luaOlder,
-+    }:
-+    buildLuarocksPackage {
-+      pname = "warna";
-+      version = "0.3.5-2";
-+      knownRockspec =
-+        (fetchurl {
-+          url = "https://luarocks.org/warna-0.3.5-2.rockspec";
-+          sha256 = "0vkkpldgaav9cnx63wal6851rlcq6n93fpv5xpvm9al308q45d0r";
-+        }).outPath;
-+      src = fetchFromGitHub {
-+        owner = "komothecat";
-+        repo = "warna";
-+        tag = "v0.3.5-2";
-+        hash = "sha256-6L2MNVlBwhQC/dqnXIMqQh+U11LqEx0KU3/FOCLySOA=";
-+      };
-+
-+      disabled = luaOlder "5.1";
-+
-+      meta = {
-+        homepage = "https://github.com/komothecat/warna#readme";
-+        maintainers = with lib.maintainers; [ Freed-Wu ];
-+        license = lib.licenses.mit;
-+        description = "🎨 Terminal text styling for Lua";
-+        longDescription = "Warna is a simple text styling for the terminal. View more on GitHub.";
-+      };
-+    }
-+  ) { };
-+
-   xml2lua = callPackage (
-     {
-       buildLuarocksPackage,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569300`
+Commit: `ae18ed52cfbba1bbd4246d6b18118bf97e3451b8`
+
+---
+### `x86_64-linux`
+
+  ❌ 4 packages failed to build:
+
+- datalad-gooey (python314Packages.datalad-gooey)
+- python314Packages.datalad-next
+- python313Packages.datalad-next
+- python313Packages.datalad-gooey
+
+  ✅ 9 packages built:
+
+- git-annex (haskellPackages.git-annex)
+- git-annex-metadata-gui
+- python313Packages.git-annex-adapter
+- datalad
+- python314Packages.datalad
+- python314Packages.git-annex-adapter
+- python314Packages.heudiconv
+- python313Packages.datalad
+- python313Packages.heudiconv
+
+---
+
+python314Packages.datalad-next
+<pre>It is highly recommended to configure Git before using DataLad. Set both &#x27;user.name&#x27; and &#x27;user.email&#x27; configuration variables.
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest --ignore-glob=datalad_next/commands/tests/test_download.py --ignore-glob=datalad_next/archive_operations/tests/test_tarfile.py -k not\ \(test_uncurl_addurl_unredirected\)\ and\ not\ \(test_uncurl\)\ and\ not\ \(test_uncurl_ria_access\)\ and\ not\ \(test_uncurl_store\)\ and\ not\ \(test_uncurl_remove\)\ and\ not\ \(test_uncurl_testremote\)\ and\ not\ \(test_replace_add_archive_content\)\ and\ not\ \(test_annex_remote\)\ and\ not\ \(test_export_remote\)\ and\ not\ \(test_annex_remote_autorepush\)\ and\ not\ \(test_export_remote_autorepush\)\ and\ not\ \(test_typeweb_annex\)\ and\ not\ \(test_typeweb_annex_uncompressed\)\ and\ not\ \(test_typeweb_export\)\ and\ not\ \(test_submodule_url\)\ and\ not\ \(test_uncurl_progress_reporting_to_annex\)\ and\ not\ \(test_archivist_retrieval\)\ and\ not\ \(test_archivist_retrieval_legacy\)\ and\ not\ \(test_auto_if_wanted_data_transfer_path_restriction\)\ and\ not\ \(test_auto_data_transfer\)\ and\ not\ \(test_compressed_file_stay_compressed\)\ and\ not\ \(test_delete_method\)\ and\ not\ \(test_delete_timeout\)\ and\ not\ \(test_http_url_operations\)\ and\ not\ \(test_iter_tar\)\ and\ not\ \(test_ls_file_collection_tarfile\)\ and\ not\ \(test_push_wanted\)\ and\ not\ \(test_transparent_decompression\)\ and\ not\ \(test_tree_with_broken_symlinks\)
+============================= test session starts ==============================
+platform linux -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+collected 368 items / 2 errors / 35 deselected / 333 selected
+
+==================================== ERRORS ====================================
+__ ERROR collecting datalad_next/patches/tests/test_create_sibling_ghlike.py ___
+&#x27;flaky&#x27; not found in `markers` configuration option
+___________ ERROR collecting datalad_next/patches/tests/test_push.py ___________
+&#x27;ai_generated&#x27; not found in `markers` configuration option
+=========================== short test summary info ============================
+ERROR datalad_next/patches/tests/test_create_sibling_ghlike.py - Failed: &#x27;flaky&#x27; not found in `markers` configuration option
+ERROR datalad_next/patches/tests/test_push.py - Failed: &#x27;ai_generated&#x27; not found in `markers` configuration option
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================= 35 deselected, 2 errors in 1.58s =======================</pre>
+
+python313Packages.datalad-next
+<pre>It is highly recommended to configure Git before using DataLad. Set both &#x27;user.name&#x27; and &#x27;user.email&#x27; configuration variables.
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest --ignore-glob=datalad_next/commands/tests/test_download.py --ignore-glob=datalad_next/archive_operations/tests/test_tarfile.py -k not\ \(test_uncurl_addurl_unredirected\)\ and\ not\ \(test_uncurl\)\ and\ not\ \(test_uncurl_ria_access\)\ and\ not\ \(test_uncurl_store\)\ and\ not\ \(test_uncurl_remove\)\ and\ not\ \(test_uncurl_testremote\)\ and\ not\ \(test_replace_add_archive_content\)\ and\ not\ \(test_annex_remote\)\ and\ not\ \(test_export_remote\)\ and\ not\ \(test_annex_remote_autorepush\)\ and\ not\ \(test_export_remote_autorepush\)\ and\ not\ \(test_typeweb_annex\)\ and\ not\ \(test_typeweb_annex_uncompressed\)\ and\ not\ \(test_typeweb_export\)\ and\ not\ \(test_submodule_url\)\ and\ not\ \(test_uncurl_progress_reporting_to_annex\)\ and\ not\ \(test_archivist_retrieval\)\ and\ not\ \(test_archivist_retrieval_legacy\)\ and\ not\ \(test_auto_if_wanted_data_transfer_path_restriction\)\ and\ not\ \(test_auto_data_transfer\)\ and\ not\ \(test_compressed_file_stay_compressed\)\ and\ not\ \(test_delete_method\)\ and\ not\ \(test_delete_timeout\)\ and\ not\ \(test_http_url_operations\)\ and\ not\ \(test_iter_tar\)\ and\ not\ \(test_ls_file_collection_tarfile\)\ and\ not\ \(test_push_wanted\)\ and\ not\ \(test_transparent_decompression\)\ and\ not\ \(test_tree_with_broken_symlinks\)
+============================= test session starts ==============================
+platform linux -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0
+rootdir: /build/source
+configfile: pyproject.toml
+collected 368 items / 2 errors / 35 deselected / 333 selected
+
+==================================== ERRORS ====================================
+__ ERROR collecting datalad_next/patches/tests/test_create_sibling_ghlike.py ___
+&#x27;flaky&#x27; not found in `markers` configuration option
+___________ ERROR collecting datalad_next/patches/tests/test_push.py ___________
+&#x27;ai_generated&#x27; not found in `markers` configuration option
+=========================== short test summary info ============================
+ERROR datalad_next/patches/tests/test_create_sibling_ghlike.py - Failed: &#x27;flaky&#x27; not found in `markers` configuration option
+ERROR datalad_next/patches/tests/test_push.py - Failed: &#x27;ai_generated&#x27; not found in `markers` configuration option
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+======================= 35 deselected, 2 errors in 1.58s =======================</pre>
