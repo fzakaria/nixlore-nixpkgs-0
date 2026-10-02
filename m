@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain-bittorrent: 2.4.0 -> 2.4.1
-Date: Fri, 02 Oct 2026 11:22:00 +0000
-Message-ID: <569408.patch.02c89910e259@nixpkgs.nixlore.dev>
-In-Reply-To: <569408@nixpkgs.nixlore.dev>
-References: <569408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: fix build
+Date: Fri, 02 Oct 2026 11:23:15 +0000
+Message-ID: <569401.c5951298505@nixpkgs.nixlore.dev>
+In-Reply-To: <569401@nixpkgs.nixlore.dev>
+References: <569401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569408/commits/02c89910e2594748229423e2b1387d0d5b0d8c9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569401#issuecomment-5951298505
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rain-bittorrent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rain-bittorrent/package.nix b/pkgs/by-name/ra/rain-bittorrent/package.nix
-index 0ee868c8671a..14a68cda6be8 100644
---- a/pkgs/by-name/ra/rain-bittorrent/package.nix
-+++ b/pkgs/by-name/ra/rain-bittorrent/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rain";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "cenkalti";
-     repo = "rain";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bl9d3U3ztjHnTB3tUNe/k9n4z0THXMLmC0/wzBiaGMw=";
-+    hash = "sha256-fP2/hM38h/l5cMxmATaUH0e5BtU8fZHYNeS0k3YOtTo=";
-   };
- 
--  vendorHash = "sha256-hmBUvtLtbWa/a2Ah1mr1rsZxxFT3xY0Sy6uHVyTMljw=";
-+  vendorHash = "sha256-6snNcBOkFz4vLi/53N+64OMGa8M+JIbxOXl20NBUXCs=";
- 
-   meta = {
-     description = "BitTorrent client and library in Go";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569401`
+Commit: [`26d1b236d7e20b9c055be94593b0f3609bf2c7d9`](https://github.com/NixOS/nixpkgs/commit/26d1b236d7e20b9c055be94593b0f3609bf2c7d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26d1b236d7e20b9c055be94593b0f3609bf2c7d9..pull/569401/head))
+Merge: [`f4386a503280a41fdc42bf0405f71748e72ab364`](https://github.com/NixOS/nixpkgs/commit/f4386a503280a41fdc42bf0405f71748e72ab364)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/36999228300/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eternal-terminal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eternal-terminal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- eternal-terminal
