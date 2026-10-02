@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xapp: 3.2.2 -> 3.2.3
-Date: Fri, 02 Oct 2026 01:35:41 +0000
-Message-ID: <569257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xapp: 3.2.2 -> 3.2.3
+Date: Fri, 02 Oct 2026 01:35:42 +0000
+Message-ID: <569257.patch.7e860623f62e@nixpkgs.nixlore.dev>
+In-Reply-To: <569257@nixpkgs.nixlore.dev>
+References: <569257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569257/commits/7e860623f62e4a10fdb4df922ec084b8b26b6603
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561103.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 60acd9bcdcbdeca82d29ff913f6aed251b7e4bee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569257
-base-commit: 1532cf179cffe35d1cb25b9c1eedcd0396145b29
+ pkgs/by-name/xa/xapp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
+index f22a5048769f..ae316ef397c0 100644
+--- a/pkgs/by-name/xa/xapp/package.nix
++++ b/pkgs/by-name/xa/xapp/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xapp";
+-  version = "3.2.2";
++  version = "3.2.3";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "linuxmint";
+     repo = "xapp";
+     rev = finalAttrs.version;
+-    hash = "sha256-xVGIrK7koqX6xKoanVHWQMBUusUjtvHzQg2OV0E0b78=";
++    hash = "sha256-WisSymt3l+bt02aUy+SaqDa5S9V+xxgy8mkFQfB+shM=";
+   };
+ 
+   # Recommended by upstream, which enables the build of xapp-debug.
