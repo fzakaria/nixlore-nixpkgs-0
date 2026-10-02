@@ -1,58 +1,30 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conmon: fix static build
-Date: Fri, 02 Oct 2026 16:59:50 +0000
-Message-ID: <569510.patch.d49a3bd88c73@nixpkgs.nixlore.dev>
-In-Reply-To: <569510@nixpkgs.nixlore.dev>
-References: <569510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.17.0-unstable-2026-09-23 -> 1.17.0-unstable-2026-10-02
+Date: Fri, 02 Oct 2026 17:00:21 +0000
+Message-ID: <569459.c5957283734@nixpkgs.nixlore.dev>
+In-Reply-To: <569459@nixpkgs.nixlore.dev>
+References: <569459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569510/commits/d49a3bd88c73c247cfc1fa3ba1c6f49ec15ebacc
-X-GitHub-Login: curoky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569459#issuecomment-5957283734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemdMinimal is unavailable on static hosts, so pkgsStatic.conmon
-fails during evaluation. Reuse one systemd availability check to omit the
-optional journald dependency and set conmon's supported DISABLE_SYSTEMD
-flag whenever systemd is unavailable.
+@znaniye wants to merge this PR.
 
-Assisted-by: TraeCode (GPT-5)
----
- pkgs/by-name/co/conmon/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: znaniye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: znaniye is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/co/conmon/package.nix b/pkgs/by-name/co/conmon/package.nix
-index 644d8157a5df..441e9b4ac63e 100644
---- a/pkgs/by-name/co/conmon/package.nix
-+++ b/pkgs/by-name/co/conmon/package.nix
-@@ -11,6 +11,9 @@
-   versionCheckHook,
- }:
- 
-+let
-+  withSystemd = lib.meta.availableOn stdenv.hostPlatform systemdMinimal;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "conmon";
-   version = "2.2.1";
-@@ -37,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     glib
-     libseccomp
--    systemdMinimal
-   ]
-+  ++ lib.optional withSystemd systemdMinimal
-   ++ lib.optionals (!stdenv.hostPlatform.isMusl) [
-     glibc
-     glibc.static
-@@ -47,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # manpage requires building the vendored go-md2man
-   makeFlags = [
-     "bin/conmon"
--  ];
-+  ]
-+  ++ lib.optional (!withSystemd) "DISABLE_SYSTEMD=1";
- 
-   installPhase = ''
-     runHook preInstall
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
