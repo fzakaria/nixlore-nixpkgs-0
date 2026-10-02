@@ -1,27 +1,48 @@
-From: "plasmagoat" <plasmagoat@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: outline: src postFetch patch substitutes yarn-berry_4.lockfileVersion inside a fixed-output derivation, broken since the 4.18 bump
-Date: Fri, 02 Oct 2026 10:24:23 +0000
-Message-ID: <569393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handlr: fix build with shared-mime-info 2.5
+Date: Fri, 02 Oct 2026 10:27:27 +0000
+Message-ID: <569391.c5950358027@nixpkgs.nixlore.dev>
+In-Reply-To: <569391@nixpkgs.nixlore.dev>
+References: <569391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569393
-X-GitHub-Login: plasmagoat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569391#issuecomment-5950358027
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-outline's `src` is a `fetchFromGitHub` with a `postFetch` that applies `yarn-fix.patch` after substituting `yarn-berry_4.lockfileVersion` into it. The patch content is therefore an input to a fixed-output derivation: when the yarn-berry 4.14.1 -> 4.18.0 bump reached master through the staging merge, the substituted patch changed under the recorded `hash = "sha256-msFMfjNkpXaJisbTpJMQowyD0KZ5zfvSgTutEeLp9Vk="`, and the source derivation stopped building:
+## :white_check_mark: `nixpkgs-review` result
 
-```
-unpacking source archive /build/download.tar.gz
-patching file .yarnrc.yml
-Hunk #1 FAILED at 12.
-1 out of 1 hunk FAILED -- saving rejects to file .yarnrc.yml.rej
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Reproduce with `nix build github:nixos/nixpkgs/c59305bab2065cfecc4944690d9eedbb56f3a9fa#outline.src` (current nixos-unstable at the time of writing). The upstream v1.10.1 tag is unchanged (original signed tag object from 2026-09-09), so this is not an upstream retag; the FOD's effective inputs moved while its hash stayed.
+Command: `nixpkgs-review pr 569391`
+Commit: [`1f89cfba6cad11032b29933f7e09a877590cddb0`](https://github.com/NixOS/nixpkgs/commit/1f89cfba6cad11032b29933f7e09a877590cddb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f89cfba6cad11032b29933f7e09a877590cddb0..pull/569391/head))
+Merge: [`dd93d79dd22539479e34c61051293c0d144e3c5a`](https://github.com/NixOS/nixpkgs/commit/dd93d79dd22539479e34c61051293c0d144e3c5a)
 
-The package comment says the patch can go once outline is on Yarn 4.15+, so the fix is either adapting the patch and hash to the current yarn-berry_4 or bumping outline past the need for it. Longer term, substituting a changing value into a patch applied inside a FOD will break again on every yarn-berry bump; applying the patch outside the FOD (e.g. in postPatch) would keep the source hash stable.
+Triggered by @zacharyarnaise (121795280)
+Logs: https://github.com/zacharyarnaise/nixpkgs-review-gha/actions/runs/36994567701/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569393
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- handlr
+- handlr-regex
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- handlr
+- handlr-regex
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- handlr
