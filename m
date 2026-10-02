@@ -1,19 +1,29 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: 3.14.0 -> 3.15.0
-Date: Fri, 02 Oct 2026 07:54:50 +0000
-Message-ID: <569258.r5389462630@nixpkgs.nixlore.dev>
-In-Reply-To: <569258@nixpkgs.nixlore.dev>
-References: <569258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zamg: 0.4.1 -> 0.4.2
+Date: Fri, 02 Oct 2026 07:55:49 +0000
+Message-ID: <569332.c5947758528@nixpkgs.nixlore.dev>
+In-Reply-To: <569332@nixpkgs.nixlore.dev>
+References: <569332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569258#pullrequestreview-5389462630
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569332#issuecomment-5947758528
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+Command: `nixpkgs-review pr 569332`
+Commit: `f757e549a77ed342a01dab3a641ea0158e1f3d13`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.zamg
+- python313Packages.zamg
+- tests.home-assistant-components.zamg
