@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefly-iii: 6.6.6 -> 6.7.6
-Date: Fri, 02 Oct 2026 08:39:58 +0000
-Message-ID: <569136.c5948359607@nixpkgs.nixlore.dev>
-In-Reply-To: <569136@nixpkgs.nixlore.dev>
-References: <569136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 6.5.4 -> 6.6.0
+Date: Fri, 02 Oct 2026 08:40:13 +0000
+Message-ID: <569238.merged.1790930413@nixpkgs.nixlore.dev>
+In-Reply-To: <569238@nixpkgs.nixlore.dev>
+References: <569238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569136#issuecomment-5948359607
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569238
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7b2f2fef8c0f1b5fb437f68e6f4bed9cc0f46b2d.
