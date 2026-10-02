@@ -1,29 +1,15 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harlequin: 2.15.0 -> 2.16.1
-Date: Fri, 02 Oct 2026 12:06:51 +0000
-Message-ID: <569399.r5391530289@nixpkgs.nixlore.dev>
-In-Reply-To: <569399@nixpkgs.nixlore.dev>
-References: <569399@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.05]_ejabberd:_26.07_?= =?utf-8?q?=E2=86=92_26.09?=
+Date: Fri, 02 Oct 2026 12:07:08 +0000
+Message-ID: <569414.merged.1790942828@nixpkgs.nixlore.dev>
+In-Reply-To: <569414@nixpkgs.nixlore.dev>
+References: <569414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569399#pullrequestreview-5391530289
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks @GaetanLepage . Looks good to me.
-
-We can close this afterwards: https://github.com/NixOS/nixpkgs/pull/563025
-
-Also would be good to see if we can merge this:  
-  
-https://github.com/NixOS/nixpkgs/pull/527799
-
-It has been up for months, the code seems fine, basically the same as the other harlequin adapters.
-
-There is also an update for [harlequin-postgres](https://github.com/NixOS/nixpkgs/pull/559033) (I have no merge rights)
-
-Reviewed-by: pcboy <pcboy@users.noreply.github.com>
+Merged into release-26.05 as 9d18fec86670fd58aba6cc4720162d249a25eb12.
