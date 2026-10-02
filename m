@@ -1,44 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins: update on 2026-10-01
-Date: Fri, 02 Oct 2026 07:02:09 +0000
-Message-ID: <569278.c5947076050@nixpkgs.nixlore.dev>
-In-Reply-To: <569278@nixpkgs.nixlore.dev>
-References: <569278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selene: 0.31.0 -> 0.32.0
+Date: Fri, 02 Oct 2026 07:06:21 +0000
+Message-ID: <569288.c5947121660@nixpkgs.nixlore.dev>
+In-Reply-To: <569288@nixpkgs.nixlore.dev>
+References: <569288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569278#issuecomment-5947076050
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569288#issuecomment-5947121660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@liberodark wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review`
-Commit: `cc7da63ceb2672466cdc62730867d772405db99c`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.clipboard
-- yaziPlugins.mime-ext
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.clipboard
-- yaziPlugins.mime-ext
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.clipboard
-- yaziPlugins.mime-ext
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
