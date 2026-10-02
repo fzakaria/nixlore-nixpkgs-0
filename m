@@ -1,13 +1,13 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harlequin: 2.15.0 -> 2.16.1
-Date: Fri, 02 Oct 2026 11:50:17 +0000
-Message-ID: <569399.c5951752057@nixpkgs.nixlore.dev>
-In-Reply-To: <569399@nixpkgs.nixlore.dev>
-References: <569399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.9.3 -> 0.9.4
+Date: Fri, 02 Oct 2026 11:50:48 +0000
+Message-ID: <569097.c5951760797@nixpkgs.nixlore.dev>
+In-Reply-To: <569097@nixpkgs.nixlore.dev>
+References: <569097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569399#issuecomment-5951752057
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569097#issuecomment-5951760797
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569399`
-Commit: `506508f87695a4e36d88c2eedce8744b9f685bc3`
+Command: `nixpkgs-review pr 569097 --additional-package mistral-rs.tests`
+Commit: `943a60c3e6f56de68ab299068dbbfffd94de7be2`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  ⏩ 1 package marked as broken and skipped:
 
-- harlequin
+- mistral-rs.tests.withMkl
 
-  :white_check_mark: 5 packages built:
+  ✅ 1 test built:
 
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-textarea
-- python314Packages.textual-fastdatatable
-- python314Packages.textual-textarea
-- sqlit-tui
+- mistral-rs.tests.withCuda
+
+  ✅ 1 package built:
+
+- mistral-rs
 
 ---
+### `aarch64-linux`
 
-harlequin
-<pre>no configure script, doing nothing
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built harlequin-2.16.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/harlequin-2.16.1...OK
-Repacking wheel as ./harlequin-2.16.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for harlequin-2.16.1-py3-none-any.whl
-  - wcwidth&lt;0.10,&gt;=0.9.1 not satisfied by version 0.8.2</pre>
+  ✅ 1 test built:
+
+- mistral-rs.tests.withCuda
+
+  ✅ 1 package built:
+
+- mistral-rs
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- mistral-rs (mistral-rs.tests.withMetal)
