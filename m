@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.411 -> 0.412
-Date: Fri, 02 Oct 2026 12:25:43 +0000
-Message-ID: <569411.merged.1790943943@nixpkgs.nixlore.dev>
-In-Reply-To: <569411@nixpkgs.nixlore.dev>
-References: <569411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: fix build
+Date: Fri, 02 Oct 2026 12:27:39 +0000
+Message-ID: <569401.c5952322557@nixpkgs.nixlore.dev>
+In-Reply-To: <569401@nixpkgs.nixlore.dev>
+References: <569401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569411
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569401#issuecomment-5952322557
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8529fef572a8b4fd40c6c9a5bad32c2ee3802a86.
+Update: Contrary to my expectations, the Darwin build still fails, now again due to an abseil-cpp C++ standard issue. Investigating.
