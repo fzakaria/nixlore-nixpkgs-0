@@ -1,17 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eternal-terminal: fix build
-Date: Fri, 02 Oct 2026 13:05:59 +0000
-Message-ID: <569401.c5953042648@nixpkgs.nixlore.dev>
-In-Reply-To: <569401@nixpkgs.nixlore.dev>
-References: <569401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.19.1 -> 4.21.1
+Date: Fri, 02 Oct 2026 13:06:17 +0000
+Message-ID: <569443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569401#issuecomment-5953042648
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KapJI It seems unlikely that it just builds fine on your end and fails in nixpkgs-review, except perhaps if there have been commits on master meanwhile that change how we build abseil-cpp or protobuf.
+Bot-based backport to `release-26.05`, triggered by a label in #568050.
 
-I've now pushed a version with a more explicit fix via patch, and it seems to build fine on Darwin (in addition to the previous successful builds on Linux)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569443
+base-commit: 63cc18952194311a4d8b48d9c33cd23b56021957
