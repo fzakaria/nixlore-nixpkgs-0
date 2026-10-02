@@ -1,30 +1,48 @@
-From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse, clickhouse-lts: disable own hermetic build
-Date: Fri, 02 Oct 2026 16:06:01 +0000
-Message-ID: <569495.patch.051d2dea0357@nixpkgs.nixlore.dev>
-In-Reply-To: <569495@nixpkgs.nixlore.dev>
-References: <569495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnmon: 0.3.6 -> 0.4.0
+Date: Fri, 02 Oct 2026 16:06:26 +0000
+Message-ID: <569491.c5956301512@nixpkgs.nixlore.dev>
+In-Reply-To: <569491@nixpkgs.nixlore.dev>
+References: <569491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569495/commits/051d2dea0357fce6dda7fd3e90acce6c71aedc52
-X-GitHub-Login: thevar1able
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569491#issuecomment-5956301512
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/generic.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
-index b1bf61bf8b46..1f3840418900 100644
---- a/pkgs/by-name/cl/clickhouse/generic.nix
-+++ b/pkgs/by-name/cl/clickhouse/generic.nix
-@@ -194,6 +194,7 @@ llvmStdenv.mkDerivation (finalAttrs: {
-     "-DENABLE_DELTA_KERNEL_RS=0"
-     "-DENABLE_XRAY=OFF"
-     "-DCOMPILER_CACHE=disabled"
-+    "-DDISABLE_HERMETIC_BUILD=ON"
-   ]
-   ++ lib.optional (
-     stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569491`
+Commit: [`6b2ec8bc313b85f30a62b31a310098e9c1c3e36b`](https://github.com/NixOS/nixpkgs/commit/6b2ec8bc313b85f30a62b31a310098e9c1c3e36b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b2ec8bc313b85f30a62b31a310098e9c1c3e36b..pull/569491/head))
+Merge: [`3544669e92c60c162e71c774cfea85985c245246`](https://github.com/NixOS/nixpkgs/commit/3544669e92c60c162e71c774cfea85985c245246)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/37030873550/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rnmon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rnmon
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rnmon
