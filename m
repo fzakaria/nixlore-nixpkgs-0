@@ -1,19 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fresh-editor: 0.4.10 -> 0.5.2; update meta
-Date: Fri, 02 Oct 2026 06:32:40 +0000
-Message-ID: <568892.r5388903999@nixpkgs.nixlore.dev>
-In-Reply-To: <568892@nixpkgs.nixlore.dev>
-References: <568892@nixpkgs.nixlore.dev>
+Subject: Re: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory
+Date: Fri, 02 Oct 2026 06:32:53 +0000
+Message-ID: <568639.c5946774198@nixpkgs.nixlore.dev>
+In-Reply-To: <568639@nixpkgs.nixlore.dev>
+References: <568639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568892#pullrequestreview-5388903999
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568639#issuecomment-5946774198
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@chillcicada Out of interest: what is the tradeoff you sought with going for `checkType = "debug";`? Just speed, or did you have other concerns? That might be worth a comment for people like me, with not so deep in rust knowhow.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+another CVE which is not matched yet: https://github.com/NixOS/nixpkgs/issues/569318
