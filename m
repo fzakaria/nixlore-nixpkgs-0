@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.119.0 -> 0.120.0
-Date: Fri, 02 Oct 2026 22:33:17 +0000
-Message-ID: <569578.r5397474310@nixpkgs.nixlore.dev>
-In-Reply-To: <569578@nixpkgs.nixlore.dev>
-References: <569578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.optim: Fix build
+Date: Fri, 02 Oct 2026 22:37:03 +0000
+Message-ID: <569594.merged.1790980623@nixpkgs.nixlore.dev>
+In-Reply-To: <569594@nixpkgs.nixlore.dev>
+References: <569594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569578#pullrequestreview-5397474310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569594
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 9c526c229918383277da32a03e93bf1a244659d4.
