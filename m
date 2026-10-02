@@ -1,15 +1,15 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clash-verge-rev: 2.4.7 -> 2.5.1
-Date: Thu, 01 Oct 2026 07:21:28 +0000
-Message-ID: <523998.c5926686774@nixpkgs.nixlore.dev>
-In-Reply-To: <523998@nixpkgs.nixlore.dev>
-References: <523998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q2repro: init at 0-unstable-2026-09-27
+Date: Fri, 02 Oct 2026 00:45:44 +0000
+Message-ID: <523993.c5943453575@nixpkgs.nixlore.dev>
+In-Reply-To: <523993@nixpkgs.nixlore.dev>
+References: <523993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523998#issuecomment-5926686774
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523993#issuecomment-5943453575
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#524006
+@carlossless Can you bump to the latest unstable, then we can ping the newly created gaming team to take a look and get this finally merged?
