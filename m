@@ -1,44 +1,49 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.licenses: mkLicense include non-nulls
-Date: Fri, 02 Oct 2026 13:34:37 +0000
-Message-ID: <569454.patch.1a12b81bcf74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.licenses: SPDX exceptions override the license
+Date: Fri, 02 Oct 2026 13:34:38 +0000
+Message-ID: <569454.patch.27afc5e29096@nixpkgs.nixlore.dev>
 In-Reply-To: <569454@nixpkgs.nixlore.dev>
 References: <569454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569454/commits/1a12b81bcf7468129433364bf012d2b19aad3bdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569454/commits/27afc5e2909682e7f09fea14714d01b8e2a1fdcd
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fullName`, `spdxId` and `url` are included with `optionalAttrs` if they
-are present in `attrs` but they have default values so they are always
-present. Check whether they are different from the default value
-instead.
+The semantics of SPDX exceptions, added using the "WITH" operator, are
+that they can change clauses from the license or add new ones. An
+exception could change the entire license, it overrides it.
+
+`handleComplexProperty` recursed for licenses with exceptions, combining
+the result with `&&`. This means the exception can only override boolean
+properties to be more false. This is clearly not the intended semantics.
+
+Ideally exceptions would only define the properties that they want to
+override but the intended way to create them seems to be `mkLicense`,
+which sets all the properties to default values. This makes it
+impossible to detect whether an exception means to override a certain
+property or is just set to the default. (An override could be equal to
+the default if the license is different from the default so we cannot
+detect equality with default values to determine intent to override.)
+
+The only way to respect exceptions as overriding the license they apply
+to is to only check the exception.
 ---
- lib/licenses/helpers.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/licenses/helpers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
-index f4f844042eeb..34f34303e046 100644
+index 34f34303e046..8839a23e8141 100644
 --- a/lib/licenses/helpers.nix
 +++ b/lib/licenses/helpers.nix
-@@ -265,14 +265,14 @@ rec {
-         ;
-       licenseType = "simple";
-     }
--    // optionalAttrs (attrs ? spdxId) {
-+    // optionalAttrs (spdxId != null) {
-       inherit spdxId;
-       url = "https://spdx.org/licenses/${spdxId}.html";
-     }
--    // optionalAttrs (attrs ? url) {
-+    // optionalAttrs (url != null) {
-       inherit url;
-     }
--    // optionalAttrs (attrs ? fullName) {
-+    // optionalAttrs (fullName != null) {
-       inherit fullName;
-     };
- }
+@@ -17,7 +17,7 @@ let
+       else
+         throw "Unknown license operator"
+     else if license.licenseType == "exception" then
+-      evaluateSubProperty license.license && evaluateSubProperty license.exception
++      evaluateSubProperty license.exception
+     else if license.licenseType == "plus" then
+       evaluateSubProperty license.license
+     else
