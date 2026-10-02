@@ -1,120 +1,95 @@
-From: "networkException" <git@nwex.de>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 154.0.8037.57-1 -> 154.0.8037.97-1
-Date: Fri, 02 Oct 2026 21:19:08 +0000
-Message-ID: <569587.patch.4473e01a6f63@nixpkgs.nixlore.dev>
-In-Reply-To: <569587@nixpkgs.nixlore.dev>
-References: <569587@nixpkgs.nixlore.dev>
+Subject: Build failure: quartus-prime-lite
+Date: Fri, 02 Oct 2026 21:20:06 +0000
+Message-ID: <569588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569587/commits/4473e01a6f6315dea52de9747e2cbebf633cfda6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569588
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop.html
+### Nixpkgs version
 
-This update includes 11 security fixes.
+- Unstable (26.11)
 
-CVEs:
-CVE-2026-103628 CVE-2026-103626 CVE-2026-103621 CVE-2026-103630
-CVE-2026-103625 CVE-2026-103624 CVE-2026-103629 CVE-2026-103622
-CVE-2026-103623 CVE-2026-103631 CVE-2026-103627
+### Steps to reproduce
 
-https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01807488085.html
+The hashes have changed for some reason.
 
-This update includes 33 security fixes.
+### Can Hydra reproduce this build failure?
 
-CVEs:
-CVE-2026-102331 CVE-2026-102317 CVE-2026-102312 CVE-2026-102313
-CVE-2026-102299 CVE-2026-102306 CVE-2026-102307 CVE-2026-102323
-CVE-2026-102303 CVE-2026-102311 CVE-2026-102300 CVE-2026-102326
-CVE-2026-102316 CVE-2026-102304 CVE-2026-102328 CVE-2026-102309
-CVE-2026-102325 CVE-2026-102308 CVE-2026-102301 CVE-2026-102319
-CVE-2026-102324 CVE-2026-102318 CVE-2026-102329 CVE-2026-102315
-CVE-2026-102302 CVE-2026-102321 CVE-2026-102320 CVE-2026-102310
-CVE-2026-102327 CVE-2026-102330 CVE-2026-102314 CVE-2026-102305
+Please select the Hydra Status.
 
-(cherry picked from commit 194ece7b5c56877fe2e7075d012eec97ef7d3a42)
+### Link to Hydra build job
+
+<SORRY, HYDRA GIVES ME A TIMEOUT, I CAN'T CHECK THE STATUS :sad-face:>
+
+### Relevant log output
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/2zpn948kaxgg09g2x490c1fw3sya3nhf-max10-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-gFeESwuRwrp+8rN7GYbRmOxPGDHMm+ClLRjl/rTBnOk=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/mgnk7hb41ckxkp41qr8yjdaqlwn2003p-max10-25.1std.0.1129.qdz
+             got path: /nix/store/7qjj6wlw709sh7ywk4jx56z266jb72y6-max10-25.1std.0.1129.qdz
+error: hash mismatch in fixed-output derivation '/nix/store/jzhjrq4l0sylkndddxdxrnfzwi2i5ckn-max10-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-gFeESwuRwrp+8rN7GYbRmOxPGDHMm+ClLRjl/rTBnOk=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/mgnk7hb41ckxkp41qr8yjdaqlwn2003p-max10-25.1std.0.1129.qdz
+             got path: /nix/store/7qjj6wlw709sh7ywk4jx56z266jb72y6-max10-25.1std.0.1129.qdz
+error: hash mismatch in fixed-output derivation '/nix/store/hpj38dpgcmh8gycgyzd2mk04c9l2glp4-cyclone-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-lKOYy61BHxY4OyonxADg6d7IGwckGX8zu0x6dpGB5Lo=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/rgx2z0risaz6jgp6qqpzi3651mpjnwbx-cyclone-25.1std.0.1129.qdz
+             got path: /nix/store/c9iwqs2bmgc0hf65r4x6sldj3mbjkciz-cyclone-25.1std.0.1129.qdz
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.4, NixOS, 26.11 (Zokor), 26.11.20260908.d6524aa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/user/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/i3x3d9ym1ja94vpjn14in2snyg2rpnnn-lix-2.95.2/share`
+ - channels(user): `""`
+ - nixpkgs: `/nix/store/j0xsrr9a6dx6b4rf3lnzmak43ff82cs6-source`
+
+### Notify maintainers
+
+@bjornfor @kwohlfahrt @zainkergaye @doronbehar
+
 ---
- .../networking/browsers/chromium/info.json    | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 950ba1d311df..68a3d269f222 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -858,7 +858,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "154.0.8037.57",
-+    "version": "154.0.8037.97",
-     "deps": {
-       "depot_tools": {
-         "rev": "c101dcbe0489c455fce7c2247bfee19680b116c3",
-@@ -870,16 +870,16 @@
-         "hash": "sha256-2PZkXvE7GSxFhZinIwMMzz+8ObAH97vCvX4JlG11h/A="
-       },
-       "ungoogled-patches": {
--        "rev": "154.0.8037.57-1",
--        "hash": "sha256-Ykt3qX7GOcKuv3cRcx3/5Ccv/2JHavd+7+uOVYi6dpE="
-+        "rev": "154.0.8037.97-1",
-+        "hash": "sha256-Wdh12r7zgD6/j4cXvGXPMlA+KG/u2LOE8YR/BAq/jPg="
-       },
-       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "73c14f6228d7cd537c855007e8f88678969cc0eb",
--        "hash": "sha256-LqS0Up2B1g7YWGx9N85hwMDQ2SktPjvxlJDfo8gxFOg=",
-+        "rev": "b510e9d7cd3a2fbd78d0ddc42234103206c5f78d",
-+        "hash": "sha256-AEolOO7VpF2DRA27gidQCmvhjj2Q71lz0qu3YEMO7fQ=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -949,8 +949,8 @@
-       },
-       "src/third_party/angle": {
-         "url": "https://chromium.googlesource.com/angle/angle.git",
--        "rev": "1ff8799c596d4fc9acea28343610b1f33650a6fa",
--        "hash": "sha256-aNsNXGV9V3tE9Xj0eb80EdPGi4gYJzmgQk3BIo/wxmY="
-+        "rev": "e12217f3e133cb1029b050d893b1806d141483be",
-+        "hash": "sha256-U2jOqL9RgpwA8CLJ6Ev+zw7+rOS+IRGMpcHYCz1v+PI="
-       },
-       "src/third_party/angle/third_party/glmark2/src": {
-         "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -989,8 +989,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "8597a1aaec546a7f19e8e662a49ebf03b2e91308",
--        "hash": "sha256-zCY7dE1C2PGb2pQ/H6oNGjpSHUhhRTfTFkAgdJm3efE="
-+        "rev": "38bc7fb0b3a024d05212958ae843e4ddf8c44ff1",
-+        "hash": "sha256-l1naz112kynSTtFsE0LrpLSzvdGLxJJ19UMNfHvUkmw="
-       },
-       "src/third_party/dawn/third_party/glfw3/src": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -1674,8 +1674,8 @@
-       },
-       "src/third_party/webrtc": {
-         "url": "https://webrtc.googlesource.com/src.git",
--        "rev": "3a8b0c76e6b7bf0e72141047f82eb2c3f4862c8d",
--        "hash": "sha256-G0R6xmcvBfbd+UghQScDeOvRxB8vbpDA8DxMSvQvkS8="
-+        "rev": "dbaaaf413fe8c1d01c340af1a461c069960f43fc",
-+        "hash": "sha256-BW6ve8ofEfDfeI/D5ZYxhJzctm63ERQ/l7Dk/ZotVmU="
-       },
-       "src/third_party/wuffs/src": {
-         "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
-@@ -1704,8 +1704,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "671f7c27ac0403ceb8074a8dfbcc02cdd7369c3f",
--        "hash": "sha256-0eEMZgbwW5edL4as79OibOVQidQL5rWYcGSdpq7ZPQo="
-+        "rev": "b3d6849efaf11696198e15b32290e6d6b0d540c1",
-+        "hash": "sha256-Z8rruB23ovlJ6BtuVfJ/OqjqdfLPSrqyaAqZi47V5Ng="
-       },
-       "src/agents/shared": {
-         "url": "https://chromium.googlesource.com/chromium/agents.git",
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569588
