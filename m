@@ -1,31 +1,37 @@
-From: "Gliczy" <gliczy.h@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update Gliczy
-Date: Fri, 02 Oct 2026 23:15:30 +0000
-Message-ID: <569614.patch.9d63212ec176@nixpkgs.nixlore.dev>
-In-Reply-To: <569614@nixpkgs.nixlore.dev>
-References: <569614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 154.0.8037.57-1 -> 154.0.8037.97-1
+Date: Fri, 02 Oct 2026 23:17:02 +0000
+Message-ID: <569587.r5397760589@nixpkgs.nixlore.dev>
+In-Reply-To: <569587@nixpkgs.nixlore.dev>
+References: <569587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569614/commits/9d63212ec17649b775eeb68de466a8bc9e7a52b5
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569587#pullrequestreview-5397760589
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b80c106e184c..7aff453dd9d8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10601,6 +10601,8 @@
-     name = "Gliczy";
-     github = "Gliczy";
-     githubId = 129636582;
-+    email = "gliczy.h+nix@gmail.com";
-+    matrix = "@gliczy:matrix.org";
-   };
-   glittershark = {
-     name = "Griffin Smith";
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/k18pi5sz4ddal6vcb5x0rbi5kw12bn7r-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569587`
+Commit: `4473e01a6f6315dea52de9747e2cbebf633cfda6`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
