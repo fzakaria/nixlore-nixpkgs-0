@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywayland: 0.4.18 -> 0.4.19
-Date: Fri, 02 Oct 2026 19:47:54 +0000
-Message-ID: <566468.merged.1790970474@nixpkgs.nixlore.dev>
-In-Reply-To: <566468@nixpkgs.nixlore.dev>
-References: <566468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexoptix-app: 5.57.0-latest -> 5.68.0-latest
+Date: Fri, 02 Oct 2026 19:49:55 +0000
+Message-ID: <566178.merged.1790970595@nixpkgs.nixlore.dev>
+In-Reply-To: <566178@nixpkgs.nixlore.dev>
+References: <566178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566178
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1c0837e77d285566688d396b84c45bb6e444180.
+Merged into master as ce8ade372643e42c7d44c8ba0436b5ef02a9dc50.
