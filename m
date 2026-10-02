@@ -1,72 +1,61 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.htmldate: 1.10.0 -> 1.11.0
-Date: Fri, 02 Oct 2026 17:22:39 +0000
-Message-ID: <569519.patch.d89fca281231@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.trafilatura: 2.2.0 -> 2.3.0
+Date: Fri, 02 Oct 2026 17:22:40 +0000
+Message-ID: <569519.patch.5174cb2c170c@nixpkgs.nixlore.dev>
 In-Reply-To: <569519@nixpkgs.nixlore.dev>
 References: <569519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569519/commits/d89fca281231e1d55c54cfe3f11c841ffb96b889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569519/commits/5174cb2c170c38390af9c17c749e405b2e61e7d2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adbar/htmldate/compare/v1.10.0...v1.11.0
----
- .../python-modules/htmldate/default.nix       | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+Diff: https://github.com/adbar/trafilatura/compare/v2.2.0...v2.3.0
 
-diff --git a/pkgs/development/python-modules/htmldate/default.nix b/pkgs/development/python-modules/htmldate/default.nix
-index 805efeb1cd04..98482c0e5e58 100644
---- a/pkgs/development/python-modules/htmldate/default.nix
-+++ b/pkgs/development/python-modules/htmldate/default.nix
-@@ -5,7 +5,6 @@
-   dateparser,
-   faust-cchardet,
-   fetchFromGitHub,
--  fetchpatch,
-   lxml,
-   pytestCheckHook,
-   python-dateutil,
-@@ -15,25 +14,16 @@
+Changelog: https://github.com/adbar/trafilatura/blob/v2.3.0/HISTORY.md
+---
+ .../python-modules/trafilatura/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index 034c72ea69c2..1e571031ccd3 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -23,7 +23,7 @@
  
- buildPythonPackage rec {
-   pname = "htmldate";
--  version = "1.10.0";
-+  version = "1.11.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "trafilatura";
+-  version = "2.2.0";
++  version = "2.3.0";
    pyproject = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
+@@ -31,11 +31,16 @@ buildPythonPackage (finalAttrs: {
      owner = "adbar";
-     repo = "htmldate";
-     tag = "v${version}";
--    hash = "sha256-3qtksgzqcgWtUv81Aqeh0nTWYnH0PjPLG4NuYChbV0g=";
-+    hash = "sha256-ehhhM3AmZq5CzNzSYDsuX2/0F3M4GzylYqxa+UZY5D4=";
+     repo = "trafilatura";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-U6sqUuPQZiv7VMCJ5lLJ3qqdEBq60J82nHHlGdCOyX4=";
++    hash = "sha256-Bf50Q+rJaRy3SoWyInzNWs37slDBfSlWxRddf3eqqLM=";
    };
  
--  patches = [
--    # https://github.com/adbar/htmldate/pull/199
--    (fetchpatch {
--      name = "fix-tests-with-dateparser-1.4.2.patch";
--      url = "https://github.com/adbar/htmldate/commit/14c70c4944f1a6950bedaf8b6e46b6ec726984b8.patch";
--      hash = "sha256-rtRUk9lGsNQyOZ5RAjvMP5JRa4WGWdo0Xzh0OvskYPs=";
--    })
--  ];
--
    build-system = [ setuptools ];
  
-   dependencies = [
-@@ -44,7 +34,11 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
--  pythonRelaxDeps = [ "lxml" ];
 +  pythonRelaxDeps = [
 +    "charset_normalizer"
 +    "lxml"
 +    "urllib3"
 +  ];
+   dependencies = [
+     certifi
+     charset-normalizer
+@@ -70,6 +75,8 @@ buildPythonPackage (finalAttrs: {
  
-   optional-dependencies = {
-     speed = [
+   pythonImportsCheck = [ "trafilatura" ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "Python package and command-line tool designed to gather text on the Web";
+     homepage = "https://trafilatura.readthedocs.io";
