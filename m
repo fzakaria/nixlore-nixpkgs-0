@@ -1,13 +1,13 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_home: 0.4.7 -> 0.5.0
-Date: Fri, 02 Oct 2026 11:59:05 +0000
-Message-ID: <569416.c5951863765@nixpkgs.nixlore.dev>
-In-Reply-To: <569416@nixpkgs.nixlore.dev>
-References: <569416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.9.1 -> 0.9.2
+Date: Fri, 02 Oct 2026 11:59:16 +0000
+Message-ID: <569412.c5951865958@nixpkgs.nixlore.dev>
+In-Reply-To: <569412@nixpkgs.nixlore.dev>
+References: <569412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569416#issuecomment-5951863765
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569412#issuecomment-5951865958
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569416`
-Commit: `9790e79fd4ab2a53b02c9ab3b9bfeabf91a8006a`
+Command: `nixpkgs-review pr 569412`
+Commit: `6ea15a892a928baa0f70783b59403adbf493fc02`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-custom-components.xiaomi_home
+- serie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serie
