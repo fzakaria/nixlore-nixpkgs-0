@@ -1,49 +1,67 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
-Date: Fri, 02 Oct 2026 13:11:25 +0000
-Message-ID: <569444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
+Date: Fri, 02 Oct 2026 13:11:26 +0000
+Message-ID: <569444.patch.32ed9a733d60@nixpkgs.nixlore.dev>
+In-Reply-To: <569444@nixpkgs.nixlore.dev>
+References: <569444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569444/commits/32ed9a733d60d808805fbaf341cf7ec2ddf43d38
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#567913 will ban using scripts in security wrappers ++ it's generally very hard to make them secure. Swap to a tiny single purpose bin.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569444
-base-commit: 3615430f51f0f710a9ba0a4e785aae21ddaea317
+ nixos/modules/programs/ccache.nix | 37 ++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+index 4f6b5259afb9..0651e37a2a36 100644
+--- a/nixos/modules/programs/ccache.nix
++++ b/nixos/modules/programs/ccache.nix
+@@ -55,20 +55,31 @@ in
+         inherit (cfg) owner group;
+         setuid = false;
+         setgid = true;
+-        source = pkgs.writeScript "nix-ccache.pl" ''
+-          #!${pkgs.perl}/bin/perl
++        source = lib.getExe (
++          (pkgs.writeCBin "nix-ccache" ''
++            #include <err.h>
++            #include <regex.h>
++            #include <unistd.h>
+ 
+-          %ENV=( CCACHE_DIR => '${cfg.cacheDir}' );
+-          sub untaint {
+-            my $v = shift;
+-            return '-C' if $v eq '-C' || $v eq '--clear';
+-            return '-V' if $v eq '-V' || $v eq '--version';
+-            return '-s' if $v eq '-s' || $v eq '--show-stats';
+-            return '-z' if $v eq '-z' || $v eq '--zero-stats';
+-            exec('${pkgs.ccache}/bin/ccache', '-h');
+-          }
+-          exec('${pkgs.ccache}/bin/ccache', map { untaint $_ } @ARGV);
+-        '';
++            #define CCACHE "${lib.getExe pkgs.ccache}"
++
++            int main(int argc, char *argv[]) {
++              regex_t allowed;
++              if (regcomp(&allowed, "^(-[CVsz]|--(clear|version|show-stats|zero-stats))$", REG_EXTENDED | REG_NOSUB))
++                err(1, "regcomp");
++
++              // if any arg isn't on the allowlist, run `ccache` w/o args
++              for (int i = 1; i < argc; i++)
++                if (regexec(&allowed, argv[i], 0, nullptr, 0))
++                  argv[1] = nullptr;
++
++              argv[0] = CCACHE;
++              execve(CCACHE, argv, (char *[]){ "CCACHE_DIR=${cfg.cacheDir}", nullptr });
++              err(127, CCACHE);
++            }
++          '').overrideAttrs
++            { env.NIX_CFLAGS_COMPILE = "-std=c23"; }
++        );
+       };
+     })
+ 
