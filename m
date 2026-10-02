@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.markitdown: 0.1.7 -> 0.1.8
-Date: Fri, 02 Oct 2026 04:46:24 +0000
-Message-ID: <569291.patch.92d8cc49b655@nixpkgs.nixlore.dev>
-In-Reply-To: <569291@nixpkgs.nixlore.dev>
-References: <569291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pegasus-frontend: 0-unstable-2026-07-18 -> 0-unstable-2026-10-02
+Date: Fri, 02 Oct 2026 04:46:51 +0000
+Message-ID: <569225.c5945771875@nixpkgs.nixlore.dev>
+In-Reply-To: <569225@nixpkgs.nixlore.dev>
+References: <569225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569291/commits/92d8cc49b655fa0e593eb39a9fc648d55550de36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569225#issuecomment-5945771875
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/markitdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/markitdown/default.nix b/pkgs/development/python-modules/markitdown/default.nix
-index f084dd26b193..430a73892ad2 100644
---- a/pkgs/development/python-modules/markitdown/default.nix
-+++ b/pkgs/development/python-modules/markitdown/default.nix
-@@ -41,14 +41,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "markitdown";
--  version = "0.1.7";
-+  version = "0.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "markitdown";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iipiyUFwnmEGyJvnXmJZun/GQl7TDbvwgEYB4MtFWgk=";
-+    hash = "sha256-nOzhvIqyq5iV2pKeHqStKELFLRnTRF7+pbxHaV0XZ4s=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/markitdown";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569225`
+Commit: `4e7011973b4b20fc2ce4fb19e2c3c22b4e9022dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pegasus-frontend
