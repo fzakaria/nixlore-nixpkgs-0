@@ -1,85 +1,15 @@
-From: "Lyndon Sanche" <lsanche@lyndeno.ca>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: Harden systemd services
-Date: Fri, 02 Oct 2026 18:44:11 +0000
-Message-ID: <569542.patch.89e8ed8f0c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <569542@nixpkgs.nixlore.dev>
-References: <569542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 154.0.4258.48 -> 154.0.4258.53
+Date: Fri, 02 Oct 2026 18:44:58 +0000
+Message-ID: <569534.c5959053680@nixpkgs.nixlore.dev>
+In-Reply-To: <569534@nixpkgs.nixlore.dev>
+References: <569534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569542/commits/89e8ed8f0c9b5ec558beb6358309d04cba522783
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569534#issuecomment-5959053680
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-automatic-timezoned and automatic-timezoned-geoclue-agent both only need
-to talk to geoclue and timedated over Dbus. We can lock them down to
-only the bare requirements needed for this functionality.
-
-`systemd-analyze security` scores are at 0.8, down from 9.2 and 8.8,
-respectively.
-
-Assisted-by: Claude Sonnet 5
----
- .../services/system/automatic-timezoned.nix   | 34 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/system/automatic-timezoned.nix b/nixos/modules/services/system/automatic-timezoned.nix
-index f6e347e2729f..c1156a269d39 100644
---- a/nixos/modules/services/system/automatic-timezoned.nix
-+++ b/nixos/modules/services/system/automatic-timezoned.nix
-@@ -6,6 +6,33 @@
- }:
- let
-   cfg = config.services.automatic-timezoned;
-+  commonHardening = {
-+    ProtectSystem = "strict";
-+    ProtectHome = true;
-+    PrivateTmp = true;
-+    PrivateDevices = true;
-+    ProtectKernelTunables = true;
-+    ProtectControlGroups = true;
-+    RestrictSUIDSGID = true;
-+    PrivateMounts = true;
-+    RemoveIPC = true;
-+    UMask = "0077";
-+    CapabilityBoundingSet = "";
-+    NoNewPrivileges = true;
-+    ProtectKernelModules = true;
-+    SystemCallArchitectures = "native";
-+    SystemCallFilter = [ "@system-service" ];
-+    ProtectKernelLogs = true;
-+    ProtectClock = true;
-+    RestrictAddressFamilies = [ "AF_UNIX" ];
-+    PrivateNetwork = true;
-+    LockPersonality = true;
-+    ProtectHostname = true;
-+    RestrictRealtime = true;
-+    MemoryDenyWriteExecute = true;
-+    PrivateUsers = true;
-+    RestrictNamespaces = true;
-+  };
- in
- {
-   options = {
-@@ -65,7 +92,8 @@ in
-           Type = "exec";
-           User = "automatic-timezoned";
-           ExecStart = "${cfg.package}/bin/automatic-timezoned";
--        };
-+        }
-+        // commonHardening;
-         wantedBy = [ "multi-user.target" ];
-       };
- 
-@@ -78,8 +106,8 @@ in
-           User = "automatic-timezoned";
-           ExecStart = "${pkgs.geoclue2-with-demo-agent}/libexec/geoclue-2.0/demos/agent";
-           Restart = "on-failure";
--          PrivateTmp = true;
--        };
-+        }
-+        // commonHardening;
-       };
- 
-     };
+@NixOS/nixpkgs-merge-bot merge
