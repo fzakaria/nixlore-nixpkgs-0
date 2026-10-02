@@ -1,17 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bulwark: 1.10.0 -> 1.12.0
-Date: Thu, 01 Oct 2026 18:27:52 +0000
-Message-ID: <566566.r5383711870@nixpkgs.nixlore.dev>
-In-Reply-To: <566566@nixpkgs.nixlore.dev>
-References: <566566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-annex: fix local bup special remotes with bup 0.34
+Date: Fri, 02 Oct 2026 15:58:38 +0000
+Message-ID: <566678.closed.1790956718@nixpkgs.nixlore.dev>
+In-Reply-To: <566678@nixpkgs.nixlore.dev>
+References: <566678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566566#pullrequestreview-5383711870
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566678
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pinpox <pinpox@users.noreply.github.com>
+Closed without merging.
