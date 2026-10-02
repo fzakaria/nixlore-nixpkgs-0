@@ -1,45 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smartgit: 26.1.052 -> 26.1.055, add aarch64-linux support
-Date: Fri, 02 Oct 2026 21:18:25 +0000
-Message-ID: <566988.c5961635771@nixpkgs.nixlore.dev>
-In-Reply-To: <566988@nixpkgs.nixlore.dev>
-References: <566988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Fri, 02 Oct 2026 21:37:41 +0000
+Message-ID: <566996.rc4170044976@nixpkgs.nixlore.dev>
+In-Reply-To: <566996.rc4150207064@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev> <566996.rc4150207064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566988#issuecomment-5961635771
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#discussion_r4170044976
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/crossover/package.nix b/pkgs/by-name/cr/crossover/package.nix
+> @@ -1,73 +1,395 @@
+> [...]
+> +    libxrandr
+> +    ocl-icd
+> +    openssl
+> +    pcsclite
+> +    sane-backends
+> +    vte # provides Vte-2.91.typelib, needed by the install wizard
+> +    zlib
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 566988`
-Commit: [`722d104286e4c0360bbd1769ec4accc4a0def1b8`](https://github.com/NixOS/nixpkgs/commit/722d104286e4c0360bbd1769ec4accc4a0def1b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/722d104286e4c0360bbd1769ec4accc4a0def1b8..pull/566988/head))
-Merge: [`c00c8da0628472850ae2bfeebb79b117c5f45aaf`](https://github.com/NixOS/nixpkgs/commit/c00c8da0628472850ae2bfeebb79b117c5f45aaf)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/37065657793/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smartgit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smartgit
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Thanks for the detailed audit — added fontconfig, cairo, libdrm, cups, udev, dbus, gnutls, unixodbc, vulkan-loader, SDL2, libxcomposite/libxfixes/libxrender/libxxf86vm/libxinerama, libva/libv4l/ncurses, and libcap (the one I'd missed after the first pass — rebuilt locally on x86_64-linux to confirm it lands on the RUNPATH and the build still succeeds). Left out samba4/libkrb5 per your note that they're probably droppable. Also took the `runtimeLibNames`-derives-both-lists refactor — much cleaner than the two hand-maintained 28-line lists, thanks for the suggestion.
