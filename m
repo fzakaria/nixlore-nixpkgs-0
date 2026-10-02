@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lookapp: 0.6.13 -> 0.7.1
-Date: Fri, 02 Oct 2026 09:28:11 +0000
-Message-ID: <569280.c5949197778@nixpkgs.nixlore.dev>
-In-Reply-To: <569280@nixpkgs.nixlore.dev>
-References: <569280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.17.4 -> 0.17.5
+Date: Fri, 02 Oct 2026 09:29:13 +0000
+Message-ID: <569377.c5949213325@nixpkgs.nixlore.dev>
+In-Reply-To: <569377@nixpkgs.nixlore.dev>
+References: <569377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569280#issuecomment-5949197778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569377#issuecomment-5949213325
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Teamofeyy wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Teamofeyy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Teamofeyy is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 569377`
+Commit: [`a5aeaf4ce3e40b96ca6d1813976de3e2782e0a20`](https://github.com/NixOS/nixpkgs/commit/a5aeaf4ce3e40b96ca6d1813976de3e2782e0a20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5aeaf4ce3e40b96ca6d1813976de3e2782e0a20..pull/569377/head))
+Merge: [`09bcb9937d92f4f302022374324d5229a3af0a77`](https://github.com/NixOS/nixpkgs/commit/09bcb9937d92f4f302022374324d5229a3af0a77)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/36989468586/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mango
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mango
