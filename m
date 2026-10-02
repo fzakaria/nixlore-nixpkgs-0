@@ -1,70 +1,49 @@
-From: "whoomee" <git@miglix.eu>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eternal-terminal: fix darwin build failure
-Date: Fri, 02 Oct 2026 11:06:14 +0000
-Message-ID: <569401.patch.286af8e655b5@nixpkgs.nixlore.dev>
-In-Reply-To: <569401@nixpkgs.nixlore.dev>
-References: <569401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gummy: fix build by pinning fmt_11
+Date: Fri, 02 Oct 2026 11:08:06 +0000
+Message-ID: <569402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569401/commits/286af8e655b5e950557645c6cd4c402b40a29ef4
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569402
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vendored ThreadPool library uses std::result_of, removed in C++20.
-Patch the sources to replace usage with std::invoke_result.
----
- pkgs/by-name/et/eternal-terminal/package.nix  |  1 +
- .../thread-pool-c++20-result-of.patch         | 30 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
+[![](https://hydra-banner.harinn.dev/build/347327430)](https://hydra.nixos.org/build347327430)
 
-diff --git a/pkgs/by-name/et/eternal-terminal/package.nix b/pkgs/by-name/et/eternal-terminal/package.nix
-index c9efa3e98e8b..3e5488c92d07 100644
---- a/pkgs/by-name/et/eternal-terminal/package.nix
-+++ b/pkgs/by-name/et/eternal-terminal/package.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   patches = [
-     ./cmake-cxx-version.patch
-+    ./thread-pool-c++20-result-of.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch b/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
-new file mode 100644
-index 000000000000..da7df85a9be4
---- /dev/null
-+++ b/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
-@@ -0,0 +1,30 @@
-+--- 1/external_imported/ThreadPool/ThreadPool.h
-++++ 2/external_imported/ThreadPool/ThreadPool.h
-+@@ -10,13 +10,14 @@
-+ #include <future>
-+ #include <functional>
-+ #include <stdexcept>
-++#include <type_traits>
-+ 
-+ class ThreadPool {
-+ public:
-+     ThreadPool(size_t);
-+     template<class F, class... Args>
-+     auto enqueue(F&& f, Args&&... args) 
-+-        -> std::future<typename std::result_of<F(Args...)>::type>;
-++        -> std::future<typename std::invoke_result<F, Args...>::type>;
-+     ~ThreadPool();
-+ private:
-+     // need to keep track of threads so we can join them
-+@@ -61,9 +62,9 @@ inline ThreadPool::ThreadPool(size_t threads)
-+ // add new work item to the pool
-+ template<class F, class... Args>
-+ auto ThreadPool::enqueue(F&& f, Args&&... args) 
-+-    -> std::future<typename std::result_of<F(Args...)>::type>
-++    -> std::future<typename std::invoke_result<F, Args...>::type>
-+ {
-+-    using return_type = typename std::result_of<F(Args...)>::type;
-++    using return_type = typename std::invoke_result<F, Args...>::type;
-+ 
-+     auto task = std::make_shared< std::packaged_task<return_type()> >(
-+             std::bind(std::forward<F>(f), std::forward<Args>(args)...)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569402
+base-commit: af0493cbefc620a5c7b8468ede547003290b595b
