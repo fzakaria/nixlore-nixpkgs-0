@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uhi: 1.1.1 -> 1.2.0
-Date: Fri, 02 Oct 2026 18:43:13 +0000
-Message-ID: <569541.patch.31890ec590cb@nixpkgs.nixlore.dev>
-In-Reply-To: <569541@nixpkgs.nixlore.dev>
-References: <569541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: do not attempt to show def-value in `_module.check` error
+Date: Fri, 02 Oct 2026 18:43:40 +0000
+Message-ID: <569232.r5395413044@nixpkgs.nixlore.dev>
+In-Reply-To: <569232@nixpkgs.nixlore.dev>
+References: <569232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569541/commits/31890ec590cbc6779635e6688b67f3d1f0c98630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569232#pullrequestreview-5395413044
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uhi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/uhi/default.nix b/pkgs/development/python-modules/uhi/default.nix
-index 54274af4aa4c..e656b1fc617e 100644
---- a/pkgs/development/python-modules/uhi/default.nix
-+++ b/pkgs/development/python-modules/uhi/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "uhi";
--  version = "1.1.1";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-05xNwWLWkby0Q1KanPX+mbEeFKOHzfgoQVTMJYcNL/A=";
-+    hash = "sha256-PCkr94hKfD815ofpLcdWQH5XXRnBXJ+ZyBl6FvtnCMI=";
-   };
- 
-   build-system = [
+I agree that the definitions are not worth the risk.
+
+I don't understand why you wrote the comments that way. They remind me of something, ~~but I'll give you the benefit of the doubt :)~~
+I didn't read the whole description. **Please always review critically before submitting.**
