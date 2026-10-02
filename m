@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 7.0.1 -> 7.0.2
-Date: Fri, 02 Oct 2026 08:47:43 +0000
-Message-ID: <568884.merged.1790930863@nixpkgs.nixlore.dev>
-In-Reply-To: <568884@nixpkgs.nixlore.dev>
-References: <568884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libvlc: 3.0.23-2 -> 3.0.24
+Date: Fri, 02 Oct 2026 08:47:52 +0000
+Message-ID: <568709.merged.1790930872@nixpkgs.nixlore.dev>
+In-Reply-To: <568709@nixpkgs.nixlore.dev>
+References: <568709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568709
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88eef7451209acd2f70756a3caa57b08bc474098.
+Merged into release-26.05 as a43ff4e3448d1d0c988efdd02e5296baa2fabb01.
