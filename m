@@ -1,57 +1,40 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipboard-jh: fix build by pinning gcc15stdenv
-Date: Fri, 02 Oct 2026 19:20:48 +0000
-Message-ID: <569550.patch.9fad6ba378f8@nixpkgs.nixlore.dev>
-In-Reply-To: <569550@nixpkgs.nixlore.dev>
-References: <569550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: properly skip gettext on musl
+Date: Fri, 02 Oct 2026 19:21:02 +0000
+Message-ID: <569476.rc4169040867@nixpkgs.nixlore.dev>
+In-Reply-To: <569476.rc4168585428@nixpkgs.nixlore.dev>
+References: <569476@nixpkgs.nixlore.dev> <569476.rc4168585428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569550/commits/9fad6ba378f8faac366a6fc6ba4cc48fc5495efc
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476#discussion_r4169040867
+X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipboard-jh/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+> @@ -149,30 +146,32 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  postPatch = ''
+> -    # Fix references to gettext introduced by ./git-sh-i18n.patch
+> -    substituteInPlace git-sh-i18n.sh \
+> +  ]
+> +  ++ lib.optional (!stdenv.hostPlatform.isMusl) ./git-sh-i18n.patch;
+> +  # Fix references to gettext.sh at runtime: hard-code it to
+> +  # ${pkgs.gettext}/bin/gettext.sh instead of assuming gettext.sh is in $PATH
+> +  # (Pull only on glibc)
 
-diff --git a/pkgs/by-name/cl/clipboard-jh/package.nix b/pkgs/by-name/cl/clipboard-jh/package.nix
-index b2acf91064f2..8281789e96b7 100644
---- a/pkgs/by-name/cl/clipboard-jh/package.nix
-+++ b/pkgs/by-name/cl/clipboard-jh/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  stdenv,
-+  gcc15Stdenv,
-   fetchFromGitHub,
-   cmake,
-   libffi,
-@@ -14,7 +14,7 @@
-   openssl,
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+gcc15Stdenv.mkDerivation (finalAttrs: {
-   pname = "clipboard-jh";
-   version = "0.10.0";
- 
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     openssl
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+  ++ lib.optionals gcc15Stdenv.hostPlatform.isLinux [
-     libffi
-     wayland-protocols
-     wayland
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DINSTALL_PREFIX=${placeholder "out"}"
-   ];
- 
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+  postFixup = lib.optionalString gcc15Stdenv.hostPlatform.isLinux ''
-     patchelf $out/bin/cb --add-rpath $out/lib
-   '';
- 
+> I think the commentary here is a bit confusing. Generally the comments should appear immediately before the code they're talking about, not after. I also think "Pull only on glibc" isn't super clear; I'm not sure what "pull" is intended to mean here, and the comment assumes (a) that glibc and musl are the only options, and (b) that the reader will know this.
+
+I'll just remove that extra comment, since in retrospect it offers little value (and already-present musl-related setup in the package aren't commented on either).
+
+> (assuming that's correct; I'm not clear on why we disable gettext for musl...).
+
+I was going off of those lines in the `git` package
+```Nix
+++ lib.optionals stdenv.hostPlatform.isMusl [
+    "NO_SYS_POLL_H=1"
+    "NO_GETTEXT=YesPlease"
+  ]
+  ```
+That's because musl doesn't have the same `i18n` locale support like glibc does, it's very basic in comparison. Overall, there is little use for `gettext` in this case. The problem is, with current setup, that dependency leaks into final closure *despite* only being a build-time dependency. That means `gitMinimal` takes up about 65MB, about a third of which,  24-25 MB is `gettext`. It's a fairly sizeable deadweight.
