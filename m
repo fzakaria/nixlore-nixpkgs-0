@@ -1,118 +1,76 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "ferris-qq" <ferris-qq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyroaring: link against nixpkgs croaring, not vendored amalgamation
-Date: Fri, 02 Oct 2026 15:05:11 +0000
-Message-ID: <569480.patch.6dce11161ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <569480@nixpkgs.nixlore.dev>
-References: <569480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] switch-to-configuration-ng: stop masked user units, don't restart them
+Date: Fri, 02 Oct 2026 15:07:04 +0000
+Message-ID: <569481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569480/commits/6dce11161ebcc634acb5dd46d6bc23a20484088d
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569481
+X-GitHub-Login: ferris-qq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setup.py always compiled the bundled pyroaring/roaring.c amalgamation
-(CRoaring v4.2.3) into the extension regardless of any CFLAGS/LDFLAGS,
-and croaring.dev/croaring.lib don't exist since croaring is a
-single-output derivation. Patch setup.py to link against system
-libroaring instead, fix croaring.pxd's include path to
-roaring/roaring.h (nixpkgs' croaring installs headers under
-include/roaring/), remove the vendored roaring.c/.h, and add croaring
-to buildInputs so the compiler/linker pick it up via the standard
-setup hooks.
+Masking a running user unit that is not loaded from `/etc`, for example with `systemd.user.services.foo.enable = false` for a unit that a package ships in `share/systemd/user`, makes the switch fail with exit code 4:
+```
+restarting (post-activation) the following user units: foo.service
+Failed to restart user unit foo.service: Unit foo.service is masked.
+warning: user activation for alice failed
+```
+I ran into this when I masked two Plasma user units that were running (`kunifiedpush-distributor` and `plasma-gmenudbusmenuproxy`). The rest of the switch was activated, and `systemctl --user stop` finished the job by hand.
 
-Assisted-by: Claude <noreply@anthropic.com>
+The cause is in the user-unit migration added in #507588. It picks units that run from outside `/etc/systemd/user` and that the new generation defines there, and it checks this with `Path::exists()`. That follows the link, so a mask (a link to `/dev/null`) counts as a definition to migrate to. After the reload the masked unit reports a `FragmentPath` in `/etc`, and parsing `/dev/null` gives no `X-*` directives, so the second pass restarts it. A unit that the previous manager already stopped is started instead, which fails the same way.
+
+With this PR a mask is not a definition to migrate to:
+
+- A unit running from a lower-priority search-path entry (`$XDG_DATA_DIRS`, `$XDG_DATA_HOME`, …) is stopped in the first pass, before the reload, like a unit removed from `/etc`. Its `ExecStop` still runs, and `X-StopOnRemoval=false` keeps it running.
+- A unit shadowed by `~/.config` whose copy the per-user activation removes (home-manager/sd-switch) is stopped in the second pass if it still runs, and left alone if the previous manager already stopped it. Its `ExecStop` does not run here, because its definition is gone by then.
+
+The candidate selection still skips entries it cannot read, as `exists()` did, now with a debug message.
+
+The switch test (part `user`) gets four cases: a unit from `~/.local/share/systemd/user` that gets masked (stopped in the first pass, `ExecStop` ran, a second switch leaves it alone), the same with `X-StopOnRemoval=false` (keeps running, masked), and a `~/.config` copy that a fake sd-switch removes, once stopping the unit (nothing to do) and once leaving it running (stopped after activation).
+
+Checked locally on x86_64-linux:
+- Without the fix, on e158d9ed: the data-dir case and both `~/.config` cases fail with `Failed to restart user unit masked.service: Unit masked.service is masked.` (`Failed to start …` where the unit was already stopped), then `warning: user activation for usertest failed`.
+- With the fix, on e158d9ed: `nixosTests.switchTest-user` passes, and so does every test in `switch-to-configuration-ng.tests` (`switchTest`, `switchTest-basics`, `switchTest-units`, `switchTest-user`, `activation-template-dropin`). clippy has no warnings, `cargo test` passes and rustfmt is clean.
+- On this branch, rebased onto master c677f58e72d7 with both files unchanged: all five tests in `switch-to-configuration-ng.tests` pass again, clippy has no warnings and `cargo test` passes.
+- `nix-build ci -A fmt.check` passes, 0 files changed.
+
+cc @r-vdp
+
+Disclosure: written, tested and drafted with help from Claude Code (Claude Opus 5.5).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pyroaring/default.nix      | 14 ++++++-
- .../pyroaring/use-system-croaring.patch       | 40 +++++++++++++++++++
- 2 files changed, 53 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/pyroaring/use-system-croaring.patch
-
-diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
-index 7e13361143c7..db1f82240e86 100644
---- a/pkgs/development/python-modules/pyroaring/default.nix
-+++ b/pkgs/development/python-modules/pyroaring/default.nix
-@@ -4,11 +4,11 @@
-   fetchFromGitHub,
-   cython,
-   setuptools,
-+  croaring,
-   hypothesis,
-   pytestCheckHook,
-   nix-update-script,
- }:
--
- buildPythonPackage rec {
-   pname = "pyroaring";
-   version = "1.1.0";
-@@ -21,11 +21,23 @@ buildPythonPackage rec {
-     hash = "sha256-hCllqGcyPRVC7Bh4gvXv0NYRCD7Hqh0OMB6Ab3miA6o=";
-   };
- 
-+  patches = [
-+    # Link against nixpkgs' croaring instead of building the vendored
-+    # amalgamation (pyroaring/roaring.{c,h}).
-+    ./use-system-croaring.patch
-+  ];
-+
-+  postPatch = ''
-+    rm pyroaring/roaring.c pyroaring/roaring.h
-+  '';
-+
-   build-system = [
-     cython
-     setuptools
-   ];
- 
-+  buildInputs = [ croaring ];
-+
-   pythonImportsCheck = [ "pyroaring" ];
- 
-   passthru.updateScript = nix-update-script { };
-diff --git a/pkgs/development/python-modules/pyroaring/use-system-croaring.patch b/pkgs/development/python-modules/pyroaring/use-system-croaring.patch
-new file mode 100644
-index 000000000000..7e086d236ae8
---- /dev/null
-+++ b/pkgs/development/python-modules/pyroaring/use-system-croaring.patch
-@@ -0,0 +1,40 @@
-+diff --git c/pyroaring/croaring.pxd i/pyroaring/croaring.pxd
-+index 9b94de5..aae5cd6 100644
-+--- c/pyroaring/croaring.pxd
-++++ i/pyroaring/croaring.pxd
-+@@ -1,7 +1,7 @@
-+ from libc.stdint cimport uint8_t, int32_t, uint32_t, uint64_t, int64_t
-+ from libcpp cimport bool
-+ 
-+-cdef extern from "roaring.h":
-++cdef extern from "roaring/roaring.h":
-+     ctypedef struct roaring_array_t:
-+         pass
-+     ctypedef struct roaring_bitmap_t:
-+diff --git c/setup.py i/setup.py
-+index 270a9cf..1c779e2 100755
-+--- c/setup.py
-++++ i/setup.py
-+@@ -64,20 +64,11 @@ else:
-+         'pyroaring',
-+         sources=[os.path.join(PKG_DIR, 'pyroaring.pyx')],
-+         extra_compile_args=compile_args + ["-std=c++11"],
-++        libraries=['roaring'],
-+         language='c++',
-+     )
-+ 
-+-    # Because we compile croaring with a c compiler with sometimes incompatible arguments,
-+-    # define croaring compilation with an extra argument for the c11 standard, which is
-+-    # required for atomic support.
-+-    croaring = (
-+-        'croaring',
-+-        {
-+-            'sources': [os.path.join(PKG_DIR, 'roaring.c')],
-+-            "extra_compile_args": compile_args + ["-std=c11"],
-+-        },
-+-    )
-+-    libraries = [croaring]
-++    libraries = None
-+ 
-+ setup(
-+     name='pyroaring',
+GitHub: https://github.com/NixOS/nixpkgs/pull/569481
+base-commit: ea728752c1183f6d6da5223b598e3ae827e5b59d
