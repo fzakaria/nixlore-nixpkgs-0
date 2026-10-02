@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp: 3.2.2 -> 3.2.3
-Date: Fri, 02 Oct 2026 01:35:43 +0000
-Message-ID: <561103.c5943950013@nixpkgs.nixlore.dev>
-In-Reply-To: <561103@nixpkgs.nixlore.dev>
-References: <561103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.14.0 -> 2.15.1
+Date: Fri, 02 Oct 2026 02:46:53 +0000
+Message-ID: <561222.c5944659567@nixpkgs.nixlore.dev>
+In-Reply-To: <561222@nixpkgs.nixlore.dev>
+References: <561222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561103#issuecomment-5943950013
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561222#issuecomment-5944659567
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569257
+@ornicar Currently, nixpkgs-ci cannot assign you as a reviewer.
+
+Please check the steps to join the team.
+
+https://github.com/NixOS/nixpkgs/blob/6003a8c9f2b2e1f822758ed29a517049348325e3/maintainers/README.md?plain=1#L37-L42
+
+And you can check it from this link: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers?query=ornicar
+
+I think you can also use the merge-bot after these steps.
