@@ -1,23 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.14.0 -> 2.15.1
-Date: Fri, 02 Oct 2026 02:46:53 +0000
-Message-ID: <561222.c5944659567@nixpkgs.nixlore.dev>
-In-Reply-To: <561222@nixpkgs.nixlore.dev>
-References: <561222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.73 -> 4.3.160
+Date: Fri, 02 Oct 2026 04:23:35 +0000
+Message-ID: <561494.c5945566454@nixpkgs.nixlore.dev>
+In-Reply-To: <561494@nixpkgs.nixlore.dev>
+References: <561494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561222#issuecomment-5944659567
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561494#issuecomment-5945566454
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ornicar Currently, nixpkgs-ci cannot assign you as a reviewer.
-
-Please check the steps to join the team.
-
-https://github.com/NixOS/nixpkgs/blob/6003a8c9f2b2e1f822758ed29a517049348325e3/maintainers/README.md?plain=1#L37-L42
-
-And you can check it from this link: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers?query=ornicar
-
-I think you can also use the merge-bot after these steps.
+updated to 4.3.160. can somebody please take a look and merge?
