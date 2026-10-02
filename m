@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-lasuite: 0.0.29 -> 0.0.30
-Date: Fri, 02 Oct 2026 10:57:23 +0000
-Message-ID: <569397.patch.f86b1c334601@nixpkgs.nixlore.dev>
-In-Reply-To: <569397@nixpkgs.nixlore.dev>
-References: <569397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.286 -> 2.1.287
+Date: Fri, 02 Oct 2026 10:57:49 +0000
+Message-ID: <569297.c5950881441@nixpkgs.nixlore.dev>
+In-Reply-To: <569297@nixpkgs.nixlore.dev>
+References: <569297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569397/commits/f86b1c334601f9334e1166d645fc8c0a650d0929
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569297#issuecomment-5950881441
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-lasuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-lasuite/default.nix b/pkgs/development/python-modules/django-lasuite/default.nix
-index 92a0d8bc7ade..60b47b5ab740 100644
---- a/pkgs/development/python-modules/django-lasuite/default.nix
-+++ b/pkgs/development/python-modules/django-lasuite/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-lasuite";
--  version = "0.0.29";
-+  version = "0.0.30";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "django-lasuite";
-     tag = "v${version}";
--    hash = "sha256-sQ4wt4DjYCrhxAZHM5vhOAYYhcNhrXvy+HsDsCAwXzQ=";
-+    hash = "sha256-NX/V2sBOjvzWYEUBcREHzkXwddwXKEksaPJe73mcYRw=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569297`
+Commit: [`c6401e81da749e16a0b11d65996608549ff01327`](https://github.com/NixOS/nixpkgs/commit/c6401e81da749e16a0b11d65996608549ff01327) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6401e81da749e16a0b11d65996608549ff01327..pull/569297/head))
+Merge: [`c97312b1280d20c7190dbe322c7b81dc41758fdd`](https://github.com/NixOS/nixpkgs/commit/c97312b1280d20c7190dbe322c7b81dc41758fdd)
+
+Triggered by @novalkun (43009254)
+Logs: https://github.com/novalkun/nixpkgs-review-gha/actions/runs/36997931421/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
