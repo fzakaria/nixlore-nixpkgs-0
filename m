@@ -1,84 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wcwidth: 0.8.2 -> 0.9.2
-Date: Fri, 02 Oct 2026 12:11:38 +0000
-Message-ID: <569421.patch.bc640ae50856@nixpkgs.nixlore.dev>
-In-Reply-To: <569421@nixpkgs.nixlore.dev>
-References: <569421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: multiple fixes
+Date: Fri, 02 Oct 2026 12:11:59 +0000
+Message-ID: <569264.c5952033669@nixpkgs.nixlore.dev>
+In-Reply-To: <569264@nixpkgs.nixlore.dev>
+References: <569264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569421/commits/bc640ae508564614e7c8397b583790b83c52ce72
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264#issuecomment-5952033669
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jquast/wcwidth/compare/0.8.2...0.9.2
+Welp, guess I'll add the Python version bump to this then.
+My clusters have been running Ceph on Python 3.14 for a while, and while I was waiting for the build to succeed before bumping, I guess these changes are only going to *nixos-unstable* so it should be fine?
 
-Changelog: https://github.com/jquast/wcwidth/releases/tag/0.9.2
+> I couldn't display the error on your Hydra
+
+Oh, interesting.
+I didn't know the logs were fetched directly from the S3 bucket (and only the full logs, the truncated ones are proxied by Hydra).
+That one is IPv6-only, so that's probably why.
+My Hydra *would* be IPv6-only, if it weren't for GitHub :/
+
 ---
- .../python-modules/wcwidth/default.nix        | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index df2870666854..a322354c5835 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -2,30 +2,41 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  hatchling,
-+
-+  # build-system
-+  setuptools,
-+
-+  # tests
-   pytest-cov-stub,
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wcwidth";
--  version = "0.8.2";
-+  version = "0.9.2";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jquast";
-     repo = "wcwidth";
--    tag = version;
--    hash = "sha256-PMYGLqxbTYIE+2vn0wmaBB/y8lRs9AXX+rOPpYYXHSw=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-rOT2cJDgzKSvx6iLXzBvtcttg8B7cUKBDQma14adCE4=";
-   };
- 
--  build-system = [ hatchling ];
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytestCheckHook
-   ];
- 
-+  # Otherwise tests import wcwidth from the sources instead of the installed files in $out.
-+  #   AssertionError: C extension not loaded in extension mode
-+  preCheck = ''
-+    rm -rf wcwidth
-+  '';
-+
-   pythonImportsCheck = [ "wcwidth" ];
- 
-   meta = {
-@@ -37,8 +48,8 @@ buildPythonPackage rec {
-       no 3rd-party dependencies.
-     '';
-     homepage = "https://github.com/jquast/wcwidth";
--    changelog = "https://github.com/jquast/wcwidth/releases/tag/${src.tag}";
-+    changelog = "https://github.com/jquast/wcwidth/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Anyway, link to the build has been updated, and it's [attempting to build Ceph right away](https://hydra.cloud.bsocat.net/build/1270079/nixlog/3/tail).
