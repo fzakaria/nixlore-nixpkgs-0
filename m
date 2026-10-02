@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 154.0.8037.92 -> 154.0.8037.97
-Date: Fri, 02 Oct 2026 18:30:38 +0000
-Message-ID: <569532.r5395351198@nixpkgs.nixlore.dev>
-In-Reply-To: <569532@nixpkgs.nixlore.dev>
-References: <569532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-09-04 -> 0-unstable-2026-09-26
+Date: Fri, 02 Oct 2026 18:33:57 +0000
+Message-ID: <569330.merged.1790966037@nixpkgs.nixlore.dev>
+In-Reply-To: <569330@nixpkgs.nixlore.dev>
+References: <569330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569532#pullrequestreview-5395351198
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569330
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Merged into master as fff31369a6512e27136568074cff46206f720cde.
