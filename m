@@ -1,15 +1,19 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.4.26 -> 1.4.27
-Date: Fri, 02 Oct 2026 22:30:49 +0000
-Message-ID: <569602.c5962496443@nixpkgs.nixlore.dev>
-In-Reply-To: <569602@nixpkgs.nixlore.dev>
-References: <569602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-bigquery-datatransfer: 3.23.0 -> 3.24.0
+Date: Fri, 02 Oct 2026 22:32:36 +0000
+Message-ID: <569603.r5397470430@nixpkgs.nixlore.dev>
+In-Reply-To: <569603@nixpkgs.nixlore.dev>
+References: <569603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569602#issuecomment-5962496443
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569603#pullrequestreview-5397470430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
