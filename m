@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.2.3 -> 0.2.4
-Date: Fri, 02 Oct 2026 14:31:24 +0000
-Message-ID: <569394.c5954693416@nixpkgs.nixlore.dev>
-In-Reply-To: <569394@nixpkgs.nixlore.dev>
-References: <569394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.6.0 -> 4.6.1
+Date: Fri, 02 Oct 2026 14:33:29 +0000
+Message-ID: <569447.merged.1790951609@nixpkgs.nixlore.dev>
+In-Reply-To: <569447@nixpkgs.nixlore.dev>
+References: <569447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569394#issuecomment-5954693416
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8908b86895891421be383fa99b14335341e6df29.
