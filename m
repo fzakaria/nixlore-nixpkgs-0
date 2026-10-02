@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ashell: 0.10.0 -> 0.11.0
-Date: Fri, 02 Oct 2026 18:42:37 +0000
-Message-ID: <569540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ashell: 0.10.0 -> 0.11.0
+Date: Fri, 02 Oct 2026 18:42:38 +0000
+Message-ID: <569540.patch.1eac91dcd6ea@nixpkgs.nixlore.dev>
+In-Reply-To: <569540@nixpkgs.nixlore.dev>
+References: <569540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569540/commits/1eac91dcd6ea21996e47bafed1df2ceba0585090
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/MalpenZibo/ashell/releases/tag/0.11.0
 Diff: https://github.com/MalpenZibo/ashell/compare/0.10.0...0.11.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569540
-base-commit: b7ab8869eb362f4f4482a7794fa9ab517497c39e
+ pkgs/by-name/as/ashell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/as/ashell/package.nix b/pkgs/by-name/as/ashell/package.nix
+index 3247a134ad30..6fe9543f3907 100644
+--- a/pkgs/by-name/as/ashell/package.nix
++++ b/pkgs/by-name/as/ashell/package.nix
+@@ -15,16 +15,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ashell";
+-  version = "0.10.0";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MalpenZibo";
+     repo = "ashell";
+     tag = finalAttrs.version;
+-    hash = "sha256-1ci09G9qQCAmYnERtd1Pm2hZPEL0AMuYF7B9AlnnfbE=";
++    hash = "sha256-mBbKWTA/mN5yJy6AUoJ3AzNYVvjSKuM7bS81B3RcMLY=";
+   };
+ 
+-  cargoHash = "sha256-yuj74sMsL1c0vLEb0iyXTJYUw0rH7bJdxJRVVpPCkf0=";
++  cargoHash = "sha256-vc1aV7NOwfRrb1RUnpGyMJ6KXjcYicM4QyrBd5Q9P1A=";
+ 
+   nativeBuildInputs = [
+     pkg-config
