@@ -1,19 +1,17 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemc: default SC_CPLUSPLUS to C++17 in installed headers
-Date: Fri, 02 Oct 2026 22:27:46 +0000
-Message-ID: <569106.c5962462064@nixpkgs.nixlore.dev>
-In-Reply-To: <569106@nixpkgs.nixlore.dev>
-References: <569106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python313: 3.13.15 -> 3.13.16; python314: 3.14.7 -> 3.14.8
+Date: Fri, 02 Oct 2026 22:29:53 +0000
+Message-ID: <569174.r5397451362@nixpkgs.nixlore.dev>
+In-Reply-To: <569174@nixpkgs.nixlore.dev>
+References: <569174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569106#issuecomment-5962462064
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569174#pullrequestreview-5397451362
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there's an alternate approach at #569405. i don't know which y'all want to go with, but wanted to mention it here as a possibility. could potentially be a simpler approach.
+Approved.
 
-SystemC only 'officially' supports C++17, so should have the pin by default. I prefer this approach despite the additional complexity. See also #568935.
-
-Thanks @whispersofthedawn.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
