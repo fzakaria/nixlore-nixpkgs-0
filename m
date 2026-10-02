@@ -1,51 +1,32 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimdoc-language-server: fix license
-Date: Fri, 02 Oct 2026 17:11:12 +0000
-Message-ID: <569517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimdoc-language-server: fix license
+Date: Fri, 02 Oct 2026 17:11:13 +0000
+Message-ID: <569517.patch.e427d6387e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <569517@nixpkgs.nixlore.dev>
+References: <569517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569517/commits/e427d6387e4f573971d9ff4070069eef89b9bb90
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. License-changing commit: https://github.com/barrettruth/vimdoc-language-server/commit/1816c556994d0373b5143ed84939cb31a2722bac
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569517
-base-commit: 42d2e0ff849147928d53597d6cb46fa6c4ac9949
+ pkgs/by-name/vi/vimdoc-language-server/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/vi/vimdoc-language-server/package.nix b/pkgs/by-name/vi/vimdoc-language-server/package.nix
+index 0d0b79b41805..772809b4eacc 100644
+--- a/pkgs/by-name/vi/vimdoc-language-server/package.nix
++++ b/pkgs/by-name/vi/vimdoc-language-server/package.nix
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Language server for vim help files";
+     homepage = "https://github.com/barrettruth/vimdoc-language-server";
+     changelog = "https://github.com/barrettruth/vimdoc-language-server/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.mit;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ barrettruth ];
+     mainProgram = "vimdoc-language-server";
+   };
