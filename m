@@ -1,27 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cline: init at 3.0.65
-Date: Fri, 02 Oct 2026 08:51:54 +0000
-Message-ID: <568905.rc4164221009@nixpkgs.nixlore.dev>
-In-Reply-To: <568905.rc4153151668@nixpkgs.nixlore.dev>
-References: <568905@nixpkgs.nixlore.dev> <568905.rc4153151668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fresh-editor: 0.4.10 -> 0.5.2; update meta
+Date: Fri, 02 Oct 2026 08:53:40 +0000
+Message-ID: <568892.c5948556693@nixpkgs.nixlore.dev>
+In-Reply-To: <568892@nixpkgs.nixlore.dev>
+References: <568892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568905#discussion_r4164221009
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568892#issuecomment-5948556693
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cline/package.nix b/pkgs/by-name/cl/cline/package.nix
-> @@ -0,0 +1,286 @@
-> [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +    writableTmpDirAsHomeHook
-> +    inetutils
-> +  ];
-> +  versionCheckProgramArg = "--version";
-> +  versionCheckKeepEnvironment = "HOME PATH";
-
-I would presume that these dependencies (`inetutils`, and `coreutils`) should actually by added to `PATH` via the wrapper.
+@chillcicada would you mind adding a comment to that line explaining that without this some assertions would be skipped during the test run (or something similar)?
