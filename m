@@ -1,17 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: mark as broken on Darwin
-Date: Fri, 02 Oct 2026 21:23:00 +0000
-Message-ID: <565347.c5961691963@nixpkgs.nixlore.dev>
-In-Reply-To: <565347@nixpkgs.nixlore.dev>
-References: <565347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.20.2 -> 0.21.6
+Date: Fri, 02 Oct 2026 23:21:23 +0000
+Message-ID: <565444.r5397794204@nixpkgs.nixlore.dev>
+In-Reply-To: <565444@nixpkgs.nixlore.dev>
+References: <565444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565347#issuecomment-5961691963
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565444#pullrequestreview-5397794204
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I won't normally test this on darwin, but 26.10.0 did build for me. Should we still merge this or leave as-is?
+Approved.
 
-I'd rather just merge the update if it fixes darwin support. I'm currently running nixpkgs-review-gha on the update PR to test it out. If it ends up failing again in the future, Hydra will catch it in the logs, which is fine by me.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565444`
+Commit: `1fe4247db5f0b3be2c2469bf83148017c85bb46f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
+
+Reviewed-by: encode42 <encode42@users.noreply.github.com>
