@@ -1,20 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ornicar
-Date: Fri, 02 Oct 2026 14:29:19 +0000
-Message-ID: <569428.rc4166676022@nixpkgs.nixlore.dev>
-In-Reply-To: <569428.patch.9c2749628c6f@nixpkgs.nixlore.dev>
-References: <569428@nixpkgs.nixlore.dev> <569428.patch.9c2749628c6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.2.3 -> 0.2.4
+Date: Fri, 02 Oct 2026 14:30:52 +0000
+Message-ID: <569394.r5393009719@nixpkgs.nixlore.dev>
+In-Reply-To: <569394@nixpkgs.nixlore.dev>
+References: <569394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569428#discussion_r4166676022
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569394#pullrequestreview-5393009719
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+Approved.
 
-If you actually plan to rename your nixpkgs ID, please also update the packages you maintain. This ID is used there.
-
-https://github.com/NixOS/nixpkgs/blob/454e8846b30ebb7d7a76fa411d12c320f215cf5e/pkgs/by-name/fi/fishnet/package.nix#L77
-https://github.com/NixOS/nixpkgs/blob/454e8846b30ebb7d7a76fa411d12c320f215cf5e/pkgs/by-name/st/stockfish/package.nix#L119
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
