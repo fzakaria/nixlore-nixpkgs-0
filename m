@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrogen: 1.2.6 -> 1.2.7
-Date: Fri, 02 Oct 2026 20:32:56 +0000
-Message-ID: <569571.patch.925f2b6991af@nixpkgs.nixlore.dev>
-In-Reply-To: <569571@nixpkgs.nixlore.dev>
-References: <569571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vikunja: 2.6.0 -> 2.7.0
+Date: Fri, 02 Oct 2026 20:38:40 +0000
+Message-ID: <569572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569571/commits/925f2b6991afd0cc9d10f8942b9f6fb60dcf1d42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569572
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydrogen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/go-vikunja/vikunja/blob/v2.7.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/hy/hydrogen/package.nix b/pkgs/by-name/hy/hydrogen/package.nix
-index c51d87be431b..26b33cbe1d4c 100644
---- a/pkgs/by-name/hy/hydrogen/package.nix
-+++ b/pkgs/by-name/hy/hydrogen/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydrogen";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "hydrogen-music";
-     repo = "hydrogen";
-     tag = finalAttrs.version;
--    hash = "sha256-JK4AAGMby2S2fh9bmgb2mSHBgKfUQ481GDjAvOdSnjs=";
-+    hash = "sha256-q+awJeq0wtZDPTLSsvWxxEGwlXo4+AY/fDLoJHff79w=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569572
+base-commit: 850809813a501515941f9bfb4e9d85d6d7e22db5
