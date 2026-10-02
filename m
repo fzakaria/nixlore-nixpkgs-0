@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 2.9.5 -> 2.9.6
-Date: Fri, 02 Oct 2026 07:26:35 +0000
-Message-ID: <569329.patch.ccdfa6c7de9d@nixpkgs.nixlore.dev>
-In-Reply-To: <569329@nixpkgs.nixlore.dev>
-References: <569329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: 2.11.4 -> 2.11.7
+Date: Fri, 02 Oct 2026 07:31:38 +0000
+Message-ID: <569183.c5947413360@nixpkgs.nixlore.dev>
+In-Reply-To: <569183@nixpkgs.nixlore.dev>
+References: <569183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569329/commits/ccdfa6c7de9d415922cf23a8e4b9cb0a65695511
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569183#issuecomment-5947413360
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
-index d87fbdbe31b6..3f9fd80bacca 100644
---- a/pkgs/by-name/fl/fluxcd/package.nix
-+++ b/pkgs/by-name/fl/fluxcd/package.nix
-@@ -9,10 +9,10 @@
- }:
- 
- let
--  version = "2.9.5";
--  srcHash = "sha256-XHK9GkKyLLogtvahcf+hOvfyk2Bxp6kpWN977gOOkHM=";
--  vendorHash = "sha256-NRt/exSNjgBdFtj6ZsPk0ounwQGKZ4Ndpx8FsupdVNo=";
--  manifestsHash = "sha256-CncxZ/ADsKlLbCHI5kxcUT/WHlv3hYCfFFoqDIuqvMY=";
-+  version = "2.9.6";
-+  srcHash = "sha256-McTgHU54fp1UDOE+VBJdX87ZaxYXP7uISD/fhz7AhCw=";
-+  vendorHash = "sha256-riIU2ZsUgoNKtDQrzns+T9STZbq89GuOvBh0GG7o1KU=";
-+  manifestsHash = "sha256-S67U39zCqSokMgsG2yUsQUCrqp9Pmd3kdVeEmRcp0E0=";
- 
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569183`
+Commit: [`ab3ea0bec2de386ee65d3a9fdf1be1e3b8f28ef7`](https://github.com/NixOS/nixpkgs/commit/ab3ea0bec2de386ee65d3a9fdf1be1e3b8f28ef7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab3ea0bec2de386ee65d3a9fdf1be1e3b8f28ef7..pull/569183/head))
+Merge: [`0e87a8948b484fdfea5fe864ba9d4973a0a53f12`](https://github.com/NixOS/nixpkgs/commit/0e87a8948b484fdfea5fe864ba9d4973a0a53f12)
+
+Triggered by @stepbrobd (81826728)
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/36978063376/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- xcaddy
+- caddy
+- styx
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- xcaddy
+- caddy
+- styx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- caddy
+- styx
+- xcaddy
