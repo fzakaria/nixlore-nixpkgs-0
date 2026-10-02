@@ -1,64 +1,41 @@
-From: "curoky" <curoky@users.noreply.github.com>
+From: "curoky" <cccuroky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libewf: fix same-architecture cross compilation
-Date: Fri, 02 Oct 2026 06:25:51 +0000
-Message-ID: <569313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libewf: fix same-architecture cross compilation
+Date: Fri, 02 Oct 2026 06:25:52 +0000
+Message-ID: <569313.patch.30dba16f24ae@nixpkgs.nixlore.dev>
+In-Reply-To: <569313@nixpkgs.nixlore.dev>
+References: <569313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569313/commits/30dba16f24aea699a3daf9b2409c4698819f29ce
 X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Autoconf determines cross compilation from differing build and host
-triples. For same-architecture crosses such as x86_64-linux-gnu to
-x86_64-linux-musl, `buildPlatform.canExecute hostPlatform` remains true.
-Consequently, the OpenSSL XTS runtime probe is not cached and configure
-attempts to run a target program before aborting.
+triples. buildPlatform.canExecute hostPlatform remains true for
+same-architecture crosses such as x86_64-linux-gnu to
+x86_64-linux-musl, so the OpenSSL XTS runtime probe is not cached and
+configure aborts.
 
-Check whether the build and host platforms differ instead, ensuring the
-existing cached result is supplied for every cross build.
+Check whether buildPlatform and hostPlatform differ instead so all
+cross builds receive the cached result.
 
-Validated with native x86_64 Linux, x86_64-musl cross, and aarch64-musl
-cross evaluations/builds. All x86_64-musl command-line programs pass a
-version smoke test and are statically linked. The aarch64 target was
-cross-built but was not executed on ARM hardware.
-
-Automation/AI disclosure: This PR was prepared with assistance from
-TraeCode (GPT-5). I reviewed the diff, root cause, and validation results
-and take responsibility for the change.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: TraeCode (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569313
-base-commit: 55ce8b46882d97694fccf0c326224d97ccaa6f43
+ pkgs/by-name/li/libewf/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libewf/package.nix b/pkgs/by-name/li/libewf/package.nix
+index 179bbd1da2d3..eccdff0594fe 100644
+--- a/pkgs/by-name/li/libewf/package.nix
++++ b/pkgs/by-name/li/libewf/package.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ bzip2 ];
+ 
+   # cannot run test program while cross compiling
+-  configureFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "ac_cv_openssl_xts_duplicate_keys=yes"
+   ];
+ 
