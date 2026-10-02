@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] wpa_supplicant: 2.11 -> 2.12, hostapd: apply 2026-1 patches
-Date: Fri, 02 Oct 2026 05:08:51 +0000
-Message-ID: <567029.c5945964120@nixpkgs.nixlore.dev>
-In-Reply-To: <567029@nixpkgs.nixlore.dev>
-References: <567029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
+Date: Fri, 02 Oct 2026 07:13:57 +0000
+Message-ID: <566927.r5389154317@nixpkgs.nixlore.dev>
+In-Reply-To: <566927@nixpkgs.nixlore.dev>
+References: <566927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567029#issuecomment-5945964120
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#pullrequestreview-5389154317
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you may need to add a `Not-cherry-picked-because: <reason>` to you commit messages, so CI calms down.
+Approved.
+
+Reviewed-by: DmitrySkibitsky <DmitrySkibitsky@users.noreply.github.com>
