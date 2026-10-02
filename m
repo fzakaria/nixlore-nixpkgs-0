@@ -1,60 +1,61 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: =?utf-8?q?=C3=93lafur_Bjarki_Bogason?= <olafur@genkiinstruments.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: drop toolchain references from the LTO libpython on darwin
-Date: Fri, 02 Oct 2026 14:17:46 +0000
-Message-ID: <569465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: drop toolchain references from the LTO libpython on darwin
+Date: Fri, 02 Oct 2026 14:17:47 +0000
+Message-ID: <569465.patch.240ea7933bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <569465@nixpkgs.nixlore.dev>
+References: <569465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569465/commits/240ea7933bfbd1adef787c3c5118a1c304b02b18
 X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin, every `python3` depends at runtime on `clang-wrapper`, `apple-sdk`, `llvm` and `cctools`, so the closure is **1.3 GiB**, almost all of it toolchain (aarch64-darwin `python3-3.14.7`, `/nix/store/0kcws5blwbdyxqxjd1w8hjipz61xny3k-…`).
+On darwin CPython is built --with-lto, so the static libpython in
+lib/python3.X/config-*/ is an archive of LLVM bitcode. Its string tables
+hold store paths without the leading /nix/, e.g.
 
-**Cause:** CPython on darwin is built `--with-lto`, so the static `lib/python3.14/config-3.14-darwin/libpython3.14.a` is an archive of LLVM bitcode (189 members). Its string tables hold store paths without the leading `/nix/`:
-```
-...PyType_GetTypeDataSizestore/v1zb8pq…-clang-wrapper-21.1.8/resource...
-```
-The existing postInstall `nuke-refs` pass over `config-*` (#51668) only matches complete `/nix/store/<hash>-` paths, so these survive (the archive contains 0 full `/nix/store/` occurrences). Nix's reference scanner only needs the hash, so it keeps the toolchain in the runtime closure.
+  ...PyType_GetTypeDataSizestore/<hash>-clang-wrapper-21.1.8/resource...
 
-**Fix:** for clang LTO builds, rewrite the remaining `store/<hash>-` occurrences in `libpython*.a` in place. The replacement has the same length, so the bitcode stays valid. GCC builds are untouched: the `python3` drvPath is unchanged on x86_64-linux and aarch64-linux, so this only rebuilds darwin.
+nuke-refs, which postInstall already runs over config-* for #51668,
+only matches complete /nix/store/<hash>- paths and leaves these alone.
+The surviving hashes are enough for Nix's reference scanner, so every
+python3 on darwin depended on clang-wrapper, apple-sdk, llvm and cctools
+at runtime: its closure is 1.3 GiB, almost all of it toolchain.
 
-**Verification (aarch64-darwin):**
-- closure `1.3 GiB → 138.9 MiB`; no clang, apple-sdk, llvm or cctools left in `nix path-info -r`
-- all 189 archive members still parse with `llvm-dis` (llvm 21), and `llvm-nm` lists 2962 defined symbols
-- `python3 -c 'import ssl, sqlite3, ctypes, zlib, lzma, bz2'` works
+Rewrite the remaining hashes in the archive in place. The replacement
+has the same length, so the bitcode stays valid; all 189 members still
+round-trip through llvm-dis. It only applies to clang LTO builds, so
+Linux with GCC is unchanged.
 
-I built and tested it on top of `nixpkgs-unstable` (b6c8664de9b6), where everything except python3 was cached, then cherry-picked it cleanly onto `staging`, where it evaluates on aarch64-darwin and x86_64-linux.
+aarch64-darwin python3-3.14.7 closure: 1.3 GiB -> 138.9 MiB.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux (drv unchanged)
-  - [ ] aarch64-linux (drv unchanged)
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-**AI disclosure:** the investigation, the patch, the commit message and this description were produced with Claude Code (Claude Opus 5.5). The commit carries an `Assisted-by:` trailer. This PR is a draft until I have reviewed it myself.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569465
-base-commit: c80a207452c7a1fcd7fe3c38f075a4ade96fa286
+ .../interpreters/python/cpython/default.nix          | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 35a356e30a30..e2baf44afcd3 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -688,6 +688,18 @@ stdenv.mkDerivation (finalAttrs: {
+       find $out/lib -name '_sysconfig_vars*.json*' -print -exec nuke-refs ${keep-references} '{}' +
+       ln -s "$out/lib/${libPrefix}/"_sysconfig_vars*.json "$out/${sitePackages}/"
+     ''
++    + optionalString (enableLTO && stdenv.cc.isClang) ''
++      # With clang, --with-lto turns the static libpython in config-* into an
++      # archive of LLVM bitcode. Its string tables hold store paths without the
++      # leading "${builtins.storeDir}/", which nuke-refs above does not match,
++      # so references to the compiler wrapper and the SDK survived and pulled
++      # the whole toolchain into python's runtime closure. Rewrite the
++      # remaining hashes in place; the replacement keeps the length, so the
++      # bitcode stays valid.
++      LC_ALL=C sed -i -E \
++        's#${baseNameOf builtins.storeDir}/[a-z0-9]{32}-#${baseNameOf builtins.storeDir}/${lib.strings.replicate 32 "e"}-#g' \
++        $out/lib/python*/config-*/libpython*.a
++    ''
+     + optionalString stripConfig ''
+       rm -R $out/bin/python*-config $out/lib/python*/config-*
+     ''
