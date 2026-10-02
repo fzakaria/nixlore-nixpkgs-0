@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] peazip: 11.1.0 -> 11.3.0
-Date: Fri, 02 Oct 2026 19:24:17 +0000
-Message-ID: <568331.merged.1790969057@nixpkgs.nixlore.dev>
-In-Reply-To: <568331@nixpkgs.nixlore.dev>
-References: <568331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fadein: 5.0.14 -> 5.0.15
+Date: Fri, 02 Oct 2026 20:23:47 +0000
+Message-ID: <568421.c5960866859@nixpkgs.nixlore.dev>
+In-Reply-To: <568421@nixpkgs.nixlore.dev>
+References: <568421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568421#issuecomment-5960866859
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8f32315105d9a5846b5ab4782977d1562dc7ecf8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568421`
+Commit: `244653cc6e1ac78652eca1d0a256c43c1df05448`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fadein
