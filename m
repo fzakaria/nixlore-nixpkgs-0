@@ -1,38 +1,66 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Andrea Ciceri" <andrea@ciceri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] helix, steelix: fix Haskell grammar heap corruption with GCC 16
-Date: Fri, 02 Oct 2026 21:22:38 +0000
-Message-ID: <569589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] helix, steelix: fix Haskell grammar heap corruption with GCC 16
+Date: Fri, 02 Oct 2026 21:22:39 +0000
+Message-ID: <569589.patch.e90979165eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <569589@nixpkgs.nixlore.dev>
+References: <569589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569589/commits/e90979165eb9378b701454533630a89a15a9772b
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #569011.
-Also named the overlay with fixes putting it in the `let` and commented what a previously existing fix for the perl grammar is.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Assisted-by: omp (openai-codex/gpt-6-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569589
-base-commit: 850809813a501515941f9bfb4e9d85d6d7e22db5
+ pkgs/by-name/he/helix/package.nix | 29 ++++++++++++++++++++---------
+ 1 file changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+index 7e2956d42b7a..0929a4165142 100644
+--- a/pkgs/by-name/he/helix/package.nix
++++ b/pkgs/by-name/he/helix/package.nix
+@@ -66,6 +66,25 @@ let
+         }
+     ) prev;
+ 
++  grammarFixesOverlay = final: prev: {
++    tree-sitter-haskell = prev.tree-sitter-haskell.overrideAttrs (oldAttrs: {
++      # Avoid GCC 16 heap corruption in the pinned Haskell scanner.
++      # https://github.com/NixOS/nixpkgs/issues/569011
++      # Remove once both Helix and Steelix include the grammar update:
++      # https://github.com/helix-editor/helix/pull/16331
++      env = oldAttrs.env // {
++        NIX_CFLAGS_COMPILE = (oldAttrs.env.NIX_CFLAGS_COMPILE or "") + " -fno-strict-aliasing";
++      };
++    });
++    tree-sitter-perl = prev.tree-sitter-perl.overrideAttrs {
++      postPatch = ''
++        rm src/bsearch.c
++        substituteInPlace src/tsp_unicode.h \
++          --replace-fail '#include "bsearch.c"' ""
++      '';
++    };
++  };
++
+   helixTreeSitterGrammars =
+     lib.filterAttrs (drvName: _: lib.hasAttr (lib.removePrefix "tree-sitter-" drvName) lockedGrammars)
+       (
+@@ -73,15 +92,7 @@ let
+           lib.composeManyExtensions [
+             lockedVersionsOverlay
+             grammarsOverlay
+-            (self: super: {
+-              tree-sitter-perl = super.tree-sitter-perl.overrideAttrs {
+-                postPatch = ''
+-                  rm src/bsearch.c
+-                  substituteInPlace src/tsp_unicode.h \
+-                    --replace-fail '#include "bsearch.c"' ""
+-                '';
+-              };
+-            })
++            grammarFixesOverlay
+           ]
+         )
+       );
