@@ -1,12 +1,12 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/testing: support container-only nspawn nixos tests on darwin
-Date: Fri, 02 Oct 2026 21:47:09 +0000
-Message-ID: <563416.rc4170103442@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 21:48:31 +0000
+Message-ID: <563416.rc4170112488@nixpkgs.nixlore.dev>
 In-Reply-To: <563416.patch.d6c82714075f@nixpkgs.nixlore.dev>
 References: <563416@nixpkgs.nixlore.dev> <563416.patch.d6c82714075f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4170103442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4170112488
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,11 @@ Content-Transfer-Encoding: 8bit
 >  
 >  If you run the tests on a **macOS** machine, you also need a "remote" builder for Linux; possibly a VM. [nix-darwin](https://daiderd.com/nix-darwin/) users may enable [`nix.linux-builder.enable`](https://daiderd.com/nix-darwin/manual/index.html#opt-nix.linux-builder.enable) to launch such a VM.
 > +Container-only tests run `systemd-nspawn` inside a Linux QEMU virtual machine on macOS.
+> +They require the `apple-virt` system feature but do not require the macOS builder to support `uid-range`.
+> +Tests that use both containers and QEMU virtual machine nodes are not supported on macOS.
 
-nit: I think this is clearer:
+If I were to read this in the docs, this sentence would nerd snipe me into wondering "why"? It would be a bit of work to track down the reasoning in the commit message:
 
-```suggestion
-On macOS, container-only tests run `systemd-nspawn` inside a Linux QEMU virtual machine.
-```
+> Nested qemu is slow, so keeping it to homogenous (container only) tests, which should cover the majority of nspawn tests.
+
+Perhaps it's worth including the reasoning here?
