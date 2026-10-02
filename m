@@ -1,15 +1,27 @@
-From: "backuitist" <backuitist@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ente-desktop_1.7.24_=E2=86=92_1.7.29?=
-Date: Fri, 02 Oct 2026 20:22:39 +0000
-Message-ID: <561973.c5960849910@nixpkgs.nixlore.dev>
-In-Reply-To: <561973@nixpkgs.nixlore.dev>
-References: <561973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jarl: 0.5.0 -> 0.6.0-unstable-2026-08-30
+Date: Fri, 02 Oct 2026 21:08:20 +0000
+Message-ID: <561991.rc4169854041@nixpkgs.nixlore.dev>
+In-Reply-To: <561991.rc4169087597@nixpkgs.nixlore.dev>
+References: <561991@nixpkgs.nixlore.dev> <561991.rc4169087597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561973#issuecomment-5960849910
-X-GitHub-Login: backuitist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991#discussion_r4169854041
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/569544
+> diff --git a/pkgs/by-name/ja/jarl/package.nix b/pkgs/by-name/ja/jarl/package.nix
+> @@ -40,16 +42,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # but `installShellCompletion` only has support for Bash, Zsh and Fish at the moment.
+>    postInstall = ''
+> +    installShellCompletion --cmd jarl \
+> +      --bash <(COMPLETE=bash $out/bin/jarl) \
+> +      --fish <(COMPLETE=fish $out/bin/jarl) \
+> +      --zsh <(COMPLETE=zsh $out/bin/jarl) \
+> +
+>      rm $out/bin/xtask_codegen
+
+I think it's done. Couldn't test it though
