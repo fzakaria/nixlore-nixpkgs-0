@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_ejabberd:_26.07_=E2=86=92_?= =?utf-8?q?26.09?=
-Date: Fri, 02 Oct 2026 11:40:06 +0000
-Message-ID: <569414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ejabberd: fix nix-shell shebangs
+Date: Fri, 02 Oct 2026 11:40:07 +0000
+Message-ID: <569414.patch.d875acc2d3e0@nixpkgs.nixlore.dev>
+In-Reply-To: <569414@nixpkgs.nixlore.dev>
+References: <569414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569414/commits/d875acc2d3e02eafe6c5844d557ed2a5df8b9378
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #568271.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3a278bac9e7aef4fa814d806868dee2b33aba7da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569414
-base-commit: 467c4a0a1138ceef1774bfd732351f1c6a50c092
+ pkgs/by-name/ej/ejabberd/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ej/ejabberd/update.sh b/pkgs/by-name/ej/ejabberd/update.sh
+index 3727293d77b9..3c5b3fdde9ac 100755
+--- a/pkgs/by-name/ej/ejabberd/update.sh
++++ b/pkgs/by-name/ej/ejabberd/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts "rebar3WithPlugins {globalPlugins = [beamPackages.rebar3-nix];}" erlang autoconf automake nixfmt
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts "rebar3WithPlugins {globalPlugins = [beamMinimalPackages.rebar3-nix];}" beamMinimalPackages.erlang autoconf automake nixfmt
+ #shellcheck shell=bash
+ 
+ set -eu -o pipefail
