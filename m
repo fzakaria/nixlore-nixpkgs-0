@@ -1,20 +1,15 @@
-From: "kunkka19xx" <kunkka19xx@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lookapp: 0.6.13 -> 0.7.1
-Date: Fri, 02 Oct 2026 04:22:50 +0000
-Message-ID: <569280.r5388291556@nixpkgs.nixlore.dev>
-In-Reply-To: <569280@nixpkgs.nixlore.dev>
-References: <569280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raddebugger: init at 0.9.29-alpha
+Date: Fri, 02 Oct 2026 04:23:43 +0000
+Message-ID: <569274.c5945567605@nixpkgs.nixlore.dev>
+In-Reply-To: <569274@nixpkgs.nixlore.dev>
+References: <569274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569280#pullrequestreview-5388291556
-X-GitHub-Login: kunkka19xx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569274#issuecomment-5945567605
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for upgrading the version. 
-LGTM
-
-Reviewed-by: kunkka19xx <kunkka19xx@users.noreply.github.com>
+This is technically a dupe of #555219, but this is sufficiently different that I think it should be kept around for now (I may or may not have accidentally only searched for `raddbg` instead of `raddebugger` before making this PR).
