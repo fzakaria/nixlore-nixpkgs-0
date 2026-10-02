@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/styleguide: separate quoted examples to render as multiple lines
-Date: Fri, 02 Oct 2026 00:28:16 +0000
-Message-ID: <567393.rc4161802047@nixpkgs.nixlore.dev>
-In-Reply-To: <567393.patch.50c63e75c32c@nixpkgs.nixlore.dev>
-References: <567393@nixpkgs.nixlore.dev> <567393.patch.50c63e75c32c@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 00:30:23 +0000
+Message-ID: <567393.rc4161811579@nixpkgs.nixlore.dev>
+In-Reply-To: <567393.rc4161802047@nixpkgs.nixlore.dev>
+References: <567393@nixpkgs.nixlore.dev> <567393.rc4161802047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567393#discussion_r4161802047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567393#discussion_r4161811579
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -> Our software uses [SQLite](https://sqlite.org/) for storage.
 > +> Our software uses [SQLite](https://sqlite.org/) for storage.
 
-We don't need `
-` HTML tags; markdown can represent a line break with either multiple whitespace at the end of a line, or a `\` escape at the end of line:
-```suggestion
-> Our software uses [SQLite](https://sqlite.org/) for storage. \
-```
+That said, a line break may not have actually been intended here; in Nixpkgs docs we format markdown using [one-sentence-per-line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line), even when we want the sentences to be rendered _without_ linebreaks.
