@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.js-debug: 1.117.0 -> 1.140.0
+Subject: [PATCH 0/1] gitlab-ci-local: backport 4.76.0
 Date: Fri, 02 Oct 2026 14:17:03 +0000
-Message-ID: <569462.patch.95e9c90f1acc@nixpkgs.nixlore.dev>
-In-Reply-To: <569462@nixpkgs.nixlore.dev>
-References: <569462@nixpkgs.nixlore.dev>
+Message-ID: <569463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569462/commits/95e9c90f1acc406f7d0a88afb18b5d8a72127a45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569463
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-vscode.js-debug/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The current version is affected by a nasty bug, making it unusable: https://github.com/firecow/gitlab-ci-local/issues/1925
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-index 591be36c5c44..31b9a64604e1 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-@@ -17,19 +17,19 @@ let
-   vsix = stdenv.mkDerivation (finalAttrs: {
-     name = "vscode-js-debug-${finalAttrs.version}.vsix";
-     pname = "vscode-js-debug-vsix";
--    version = "1.117.0";
-+    version = "1.140.0";
- 
-     src = fetchFromGitHub {
-       owner = "microsoft";
-       repo = "vscode-js-debug";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-1Mj7nfX5iVO0hhydCV/VbqN1x77WFEzG6/ahk1kN1fw=";
-+      hash = "sha256-4bYss4fWLGrOsmfKYbaF9zSGl45jmUH73GCuba2IFw0=";
-     };
- 
-     npmDeps = fetchNpmDeps {
-       name = "${finalAttrs.pname}-npm-deps";
-       inherit (finalAttrs) src;
--      hash = "sha256-uTtA5XjHfuI2e9IuNAYfDNKZE8c/wa+CWqAsmd/M3Xk=";
-+      hash = "sha256-VoWBedocCL1EyMm7y2f4eOfl3s8SB6LujJQp6wAUJRM=";
-     };
-     makeCacheWritable = true;
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569463
+base-commit: ed9756736f8c3bbd04f1721e0d64bcbd12fb4372
