@@ -1,21 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages.kulala-nvim: 6.29.0-1 -> 6.31.1-1
-Date: Fri, 02 Oct 2026 13:52:13 +0000
-Message-ID: <569283.c5953889916@nixpkgs.nixlore.dev>
-In-Reply-To: <569283@nixpkgs.nixlore.dev>
-References: <569283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] apacheHttpd: 2.4.68 -> 2.4.69
+Date: Fri, 02 Oct 2026 13:52:33 +0000
+Message-ID: <569434.c5953897249@nixpkgs.nixlore.dev>
+In-Reply-To: <569434@nixpkgs.nixlore.dev>
+References: <569434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569283#issuecomment-5953889916
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569434#issuecomment-5953897249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into this a bit more. The plugin, formatter, and tree-sitter grammar are public again under `dont-be-evil-company`, but core is still private. The maintainer’s [updated comment](https://www.reddit.com/r/neovim/comments/1wse29v/comment/pcvdyip/) says core is no longer MIT, and newer plugin releases use token-gated downloads. Development is continuing: [6.33.1](https://github.com/dont-be-evil-company/kulala.nvim/releases/tag/v6.33.1) is already out.
+@arcayr wants to merge this PR.
 
-Our core 0.37.0 source URL returns 404, but `cache.nixos.org` still has the exact source, dependencies, and built package. I checked that the cached source retains its MIT license and matches our source hash.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arcayr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-There is a separate concern with this update: [6.31.1 expects core 1.1.0](https://github.com/dont-be-evil-company/kulala.nvim/blob/v6.31.1/lua/kulala/globals/versions/backend.lua), while Nixpkgs supplies 0.37.0. The plugin skips its version check when an explicit core path is configured, as our override does.
-
-I tested the combination on x86_64-linux. Basic HTTP requests worked through the 6.31.1 Neovim bridge, but the new keep-alive streaming path produced no incremental events and returned the whole response only after the connection closed.
+:x: Pull Request could not be merged (#305350)
