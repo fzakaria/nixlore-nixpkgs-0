@@ -1,15 +1,20 @@
-From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boundary-desktop: init at 2.6.3
-Date: Fri, 02 Oct 2026 01:55:09 +0000
-Message-ID: <568712.c5944143777@nixpkgs.nixlore.dev>
-In-Reply-To: <568712@nixpkgs.nixlore.dev>
-References: <568712@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Fri, 02 Oct 2026 02:00:32 +0000
+Message-ID: <569044.c5944199427@nixpkgs.nixlore.dev>
+In-Reply-To: <569044@nixpkgs.nixlore.dev>
+References: <569044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568712#issuecomment-5944143777
-X-GitHub-Login: cRolandoJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569044#issuecomment-5944199427
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 2.6.3 (latest on releases.hashicorp.com). Rebuilt and re-ran the runtime check against 2.6.0: libEGL dlopen failures, ERROR lines, GPU-process exits and GLib-GIO-CRITICAL are all 0. The one `net::ERR_FILE_NOT_FOUND` at startup is also present in 2.6.0 and the start screen loads normally.
+> these logs look like you just need to backport something like https://github.com/ceph/ceph/commit/91231d89b2d8af6a101b0ceb85c8e1e472cc2eb3
+
+Thank you very much for pointing out the appropriate upstream diff!
+
+I just had a go at pulling in both the commit, as well as the entire PR that commit is from, however neither applies cleanly, and it doesn't look like the relevant *Formatter.h* has been touched on the *tentacle* branch yet.
+So for now it looks like we'll have to vendor the patch for this.
