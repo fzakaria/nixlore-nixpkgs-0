@@ -1,15 +1,15 @@
-From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security.ipa: allow specifying backup server
-Date: Fri, 02 Oct 2026 19:15:43 +0000
-Message-ID: <568408.c5959665052@nixpkgs.nixlore.dev>
-In-Reply-To: <568408@nixpkgs.nixlore.dev>
-References: <568408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 26.05] peazip: 11.1.0 -> 11.3.0
+Date: Fri, 02 Oct 2026 19:18:30 +0000
+Message-ID: <568331.c5959709283@nixpkgs.nixlore.dev>
+In-Reply-To: <568331@nixpkgs.nixlore.dev>
+References: <568331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568408#issuecomment-5959665052
-X-GitHub-Login: kacper-uminski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568331#issuecomment-5959709283
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking a look! I'm not sure why the check is failing. Does that have to do with the code? It looks like that there was some network error...
+Backporting small updates ist usually preferred
