@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nufmt: 0-unstable-2026-09-20 -> 0-unstable-2026-09-28
-Date: Fri, 02 Oct 2026 17:21:43 +0000
-Message-ID: <569189.r5394708684@nixpkgs.nixlore.dev>
-In-Reply-To: <569189@nixpkgs.nixlore.dev>
-References: <569189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: 11.1.0 -> 11.1.1
+Date: Fri, 02 Oct 2026 17:22:36 +0000
+Message-ID: <569178.r5394716578@nixpkgs.nixlore.dev>
+In-Reply-To: <569178@nixpkgs.nixlore.dev>
+References: <569178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569189#pullrequestreview-5394708684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569178#pullrequestreview-5394716578
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
