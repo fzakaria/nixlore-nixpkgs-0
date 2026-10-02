@@ -1,31 +1,39 @@
-From: "SkohTV" <contact@skoh.dev>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bibletime: adopt by skohtv
-Date: Fri, 02 Oct 2026 10:58:08 +0000
-Message-ID: <569398.patch.b5be7a77a04f@nixpkgs.nixlore.dev>
-In-Reply-To: <569398@nixpkgs.nixlore.dev>
-References: <569398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: fix darwin
+Date: Fri, 02 Oct 2026 10:58:49 +0000
+Message-ID: <569109.c5950893035@nixpkgs.nixlore.dev>
+In-Reply-To: <569109@nixpkgs.nixlore.dev>
+References: <569109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569398/commits/b5be7a77a04fdc8e0a024992bfea2996eeb0a3e5
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569109#issuecomment-5950893035
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bibletime/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bibletime/package.nix b/pkgs/by-name/bi/bibletime/package.nix
-index 8c2e8453f3d3..327937c4d8b2 100644
---- a/pkgs/by-name/bi/bibletime/package.nix
-+++ b/pkgs/by-name/bi/bibletime/package.nix
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Powerful cross platform Bible study tool";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "bibletime";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.skohtv ];
-     platforms = lib.platforms.linux;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 569109 -a servo.tests`
+Commit: [`4a765b8125f141d6508ad8c774d37e8bb8998843`](https://github.com/NixOS/nixpkgs/commit/4a765b8125f141d6508ad8c774d37e8bb8998843) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a765b8125f141d6508ad8c774d37e8bb8998843..pull/569109/head))
+Merge: [`f175b8021cb0792bf197b7b1da69beb7e2f5e4df`](https://github.com/NixOS/nixpkgs/commit/f175b8021cb0792bf197b7b1da69beb7e2f5e4df)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36990274452/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- servo
+- servo.tests.servo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- servo
+- servo.tests.servo
