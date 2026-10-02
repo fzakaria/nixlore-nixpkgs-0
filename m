@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/styleguide: separate quoted examples to render as multiple lines
-Date: Fri, 02 Oct 2026 17:53:32 +0000
-Message-ID: <567393.c5958150145@nixpkgs.nixlore.dev>
-In-Reply-To: <567393@nixpkgs.nixlore.dev>
-References: <567393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: 3.3.1 -> 3.4.0
+Date: Fri, 02 Oct 2026 19:07:14 +0000
+Message-ID: <567161.merged.1790968034@nixpkgs.nixlore.dev>
+In-Reply-To: <567161@nixpkgs.nixlore.dev>
+References: <567161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567393#issuecomment-5958150145
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567161
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like most of these blockquotes come from @hsjobeki in https://github.com/NixOS/nixpkgs/pull/523597. It'd be great to understand his original intent before deciding on separate blockquotes vs explicit linebreaks within blockquotes.
+Merged into master as f89af10a3c28378dc9c32da93cbe5fe5a9e6cdf7.
