@@ -1,52 +1,107 @@
-From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] poppler: add gtk3 to test closure for unit tests
-Date: Fri, 02 Oct 2026 17:59:03 +0000
-Message-ID: <569531.patch.a8c7f83b23c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] poppler: 26.06.0 -> 26.09.0
+Date: Fri, 02 Oct 2026 17:59:04 +0000
+Message-ID: <569531.patch.2744b7667b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <569531@nixpkgs.nixlore.dev>
 References: <569531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531/commits/a8c7f83b23c1261e79a1dee8b3e281e51173934b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531/commits/2744b7667b0f318f9d2df58531d9e3fe576288ad
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d6d1e535f58b354b262bc56c96a365bcbb21d2c)
+changelog: https://gitlab.freedesktop.org/poppler/poppler/-/raw/poppler-26.09.0/NEWS
+
+diff: https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.06.0...poppler-26.09.0
+(cherry picked from commit 6e699d9302bdc7b59cc1159ced8e6366afe3a702)
 ---
- pkgs/development/libraries/poppler/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../development/libraries/poppler/default.nix | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 988fadb886cd..b04dcd0e1dd0 100644
+index b04dcd0e1dd0..03873ae39191 100644
 --- a/pkgs/development/libraries/poppler/default.nix
 +++ b/pkgs/development/libraries/poppler/default.nix
-@@ -40,6 +40,7 @@
-   cups-filters,
-   gdal,
-   gegl,
-+  gtk3,
-   inkscape,
-   scribus,
-   vips,
-@@ -195,9 +196,17 @@ stdenv.mkDerivation (finalAttrs: {
-       gdal = gdal.override { usePoppler = true; };
-       python-poppler-qt5 = python3.pkgs.poppler-qt5;
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchurl,
+   fetchFromGitLab,
+-  fetchpatch,
+   cairo,
+   clang-tools,
+   cmake,
+@@ -12,12 +11,14 @@
+   fontconfig,
+   freetype,
+   glib,
++  harfbuzz,
+   lcms,
+   libiconv,
+   libintl,
+   libjpeg,
+   libtiff,
+   ninja,
++  noto-fonts-cjk-sans,
+   openjpeg,
+   pkg-config,
+   python3,
+@@ -58,13 +59,13 @@ let
+     domain = "gitlab.freedesktop.org";
+     owner = "poppler";
+     repo = "test";
+-    rev = "f0068e9c530017ad811d1f28b95f9b7f59264e37";
+-    hash = "sha256-Xf8duSh0r1o09b5BKB7mBvzrMfXYlzTuTOuK2ZCeItc=";
++    rev = "48b6219b84fc0a708040cb279d51095cc4e1c603";
++    hash = "sha256-2eH4dZs2J0CeTWrXOYEHb0Xnpfa7tX8mi7AX2E9D41U=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "poppler-${suffix}";
+-  version = "26.06.0";
++  version = "26.09.0";
  
--      pkg-config = testers.hasPkgConfigModules {
--        package = finalAttrs.finalPackage;
--      };
-+      pkg-config =
-+        testers.hasPkgConfigModules {
-+          package = finalAttrs.finalPackage;
-+        }
-+        // lib.optionalAttrs (!minimal) {
-+          # Poppler skips tests unless GTK3 is detected; add to closure
-+          poppler-with-gtk-tests = finalAttrs.finalPackage.overrideAttrs (old: {
-+            pname = "${old.pname}-gtk-tests";
-+            buildInputs = old.buildInputs ++ [ gtk3 ];
-+          });
-+        };
-     };
+   outputs = [
+     "out"
+@@ -73,19 +74,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://poppler.freedesktop.org/poppler-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-TLTlo9yMte7HUciiPIuhn2H5be3AzQfSruawyOLPa6Q=";
++    hash = "sha256-gFnq22gFNAdo8TjEZbV/gWTJK0oHc8N+8DHqbA2Yey4=";
    };
  
+-  patches = [
+-    # Backports Darwin crash fix from upstream
+-    # https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1743
+-    (fetchpatch {
+-      name = "darwin-mutex-lock-crash.patch";
+-      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/08f4bca6a669f9fce75dbab743db559a86591738.patch";
+-      hash = "sha256-+eWqVK/v3Ys9k2+z/dCoS2o82m039UER1StMUW4PIgM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -105,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     boost
++    harfbuzz
+     libiconv
+     libintl
+   ]
+@@ -137,6 +129,11 @@ stdenv.mkDerivation (finalAttrs: {
+     gpgme
+   ];
+ 
++  # Test `fontsubsetting-basic-test` needs a font that supports cjk.
++  nativeCheckInputs = [
++    noto-fonts-cjk-sans
++  ];
++
+   cmakeFlags = [
+     (mkFlag true "UNSTABLE_API_ABI_HEADERS") # previously "XPDF_HEADERS"
+     (mkFlag (!minimal) "GLIB")
