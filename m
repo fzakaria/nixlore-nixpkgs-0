@@ -1,23 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] engelsystem: 3.7.0 -> 3.7.1
-Date: Fri, 02 Oct 2026 14:15:52 +0000
-Message-ID: <569211.r5392859195@nixpkgs.nixlore.dev>
-In-Reply-To: <569211@nixpkgs.nixlore.dev>
-References: <569211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] WiP: Add support for 4th gen NVSwitch
+Date: Fri, 02 Oct 2026 14:16:16 +0000
+Message-ID: <569456.c5954450247@nixpkgs.nixlore.dev>
+In-Reply-To: <569456@nixpkgs.nixlore.dev>
+References: <569456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569211#pullrequestreview-5392859195
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569456#issuecomment-5954450247
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We also have this internally that I've been procrastinating cleaning up (it's also somewhat vibed). Let me gather the pieces and post it here or in a gist. Hopefully having two independent implementations will help make review more thorough :)
 
-Ok, the NixOS test failure seems to be a preexisting issue, not sure when that broke. The relevant lines mangle a CSRF token somehow and HTTP 419 would indicate that somehow the token ended up invalid, perhaps the token format changed in some way that broke the processing code in the test?
-
-Considering the security implications, I'd say we go ahead with the update anyways and try to fix the NixOS test independently.
-
-Thanks for the PR!
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+EDIT: also i think Pedro, the person who wrote ours, is going to help with the review for this
