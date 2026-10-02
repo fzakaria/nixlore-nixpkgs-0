@@ -1,68 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-appengine-logging: 1.10.0 -> 1.11.0
-Date: Fri, 02 Oct 2026 17:07:58 +0000
-Message-ID: <569514.patch.46fcd04d670e@nixpkgs.nixlore.dev>
-In-Reply-To: <569514@nixpkgs.nixlore.dev>
-References: <569514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: fix static build
+Date: Fri, 02 Oct 2026 17:08:47 +0000
+Message-ID: <569515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569514/commits/46fcd04d670ea0c823380580ac0d49e81a0eaa63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569515
+X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-appengine-logging/default.nix      | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+radare2's bundled sdb subproject unconditionally creates a shared library even
+when Meson is configured with `default_library=static`. With `pkgsStatic`, this
+tries to link non-PIC musl objects into `libsdb.so` and fails with:
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index fe7dbded4bd7..183a78515cab 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -3,7 +3,8 @@
-   buildPythonPackage,
-   fetchPypi,
-   google-api-core,
--  grpc-google-iam-v1,
-+  google-auth,
-+  grpcio,
-   mock,
-   proto-plus,
-   protobuf,
-@@ -14,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.10.0";
-+  version = "1.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_appengine_logging";
-     inherit version;
--    hash = "sha256-tVY+dgEKNuat8cxIliDCnuT7O5hrAG0jfpoGHrDwq7c=";
-+    hash = "sha256-zgU3kt+Y/eR5DF8HAXYIjJ6/DlWjfHVMj44Rso3bTXM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -31,7 +32,9 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     google-api-core
--    grpc-google-iam-v1
-+    google-auth
-+    grpcio
-+    proto-plus
-     proto-plus
-     protobuf
-   ]
-@@ -51,7 +54,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Appengine logging client library";
-     homepage = "https://github.com/googleapis/python-appengine-logging";
--    changelog = "https://github.com/googleapis/python-appengine-logging/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-appengine-logging-v${version}/packages/google-cloud-appengine-logging/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
+    relocation R_X86_64_32 against hidden symbol `__TMC_END__' can not be used when making a shared object
+
+Make the sdb target honor static mode and use the resulting static target for
+linking and pkg-config metadata. In radare2, skip copying and installing the
+shared sdb library when building statically. The existing shared, both-library,
+and UEFI behavior is preserved.
+
+This is a vendored source-level fix split between radare2 and its bundled sdb
+subproject. It should be removed once corresponding fixes are available in
+upstream releases.
+
+`nixpkgs-review rev HEAD` reported eight successful packages: radare2,
+python313Packages.r2pipe, python314Packages.r2pipe, iaito, quark-engine, jadx,
+apkleaks, and diffoscope. mobsf was blocked by an unrelated current failure in
+semgrep: semgrep requires `pyjwt~=2.13.0`, while nixpkgs provides 2.14.0.
+
+Automation disclosure: I used TraeCode with GPT-5 to investigate the failure,
+develop the source patch, run validation, and draft this contribution. I
+manually reviewed and understand the resulting changes and validation limits.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [x] Ran `nixpkgs-review` on this PR, with the unrelated mobsf failure described above.
+- [ ] Tested basic functionality of all binary files.
+  - The main `r2` executable was smoke-tested against `/bin/true`.
+- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, and other applicable guidance.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569515
+base-commit: 42d2e0ff849147928d53597d6cb46fa6c4ac9949
