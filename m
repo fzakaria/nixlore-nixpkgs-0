@@ -1,21 +1,51 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: properly skip gettext on musl
-Date: Fri, 02 Oct 2026 18:27:37 +0000
-Message-ID: <569476.r5395213289@nixpkgs.nixlore.dev>
-In-Reply-To: <569476@nixpkgs.nixlore.dev>
-References: <569476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 154.0.4258.48 -> 154.0.4258.53
+Date: Fri, 02 Oct 2026 18:27:48 +0000
+Message-ID: <569534.c5958743801@nixpkgs.nixlore.dev>
+In-Reply-To: <569534@nixpkgs.nixlore.dev>
+References: <569534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476#pullrequestreview-5395213289
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569534#issuecomment-5958743801
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :white_check_mark: `nixpkgs-review` result
 
-I was initially a bit alarmed about a musl-only change requiring a change to all builds, but that's going to be in part a result of the order of the patch files changing, and I think the reordering is sensible to keep the packaging code clear.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-One meaningful-but-cosmetic change, and one check where I _think_ you've accidentally deleted a couple of lines, but I could just be misunderstanding what's going on.
+Command: `nixpkgs-review pr 569534`
+Commit: [`7e03c2d7fed363478c59127eb37dae54793f7921`](https://github.com/NixOS/nixpkgs/commit/7e03c2d7fed363478c59127eb37dae54793f7921) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e03c2d7fed363478c59127eb37dae54793f7921..pull/569534/head))
+Merge: [`fa8162152b38f1cb550ffc5f61e657e972e6ba18`](https://github.com/NixOS/nixpkgs/commit/fa8162152b38f1cb550ffc5f61e657e972e6ba18)
 
-As you've pointed out, the x86_64-linux-musl builds can't complete anyway, which makes testing this fix somewhat difficult, but other than these two points the change looks good and sensible.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/37046978694/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
