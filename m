@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ufo5260987423.magic-scheme: 0.0.6 -> 0.0.16
-Date: Thu, 01 Oct 2026 08:09:06 +0000
-Message-ID: <530477.merged.1790842146@nixpkgs.nixlore.dev>
-In-Reply-To: <530477@nixpkgs.nixlore.dev>
-References: <530477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Versions_of_the_package_degit_before_2.8.6,_from_3.0.0_and_?= =?utf-8?q?=E2=80=A6?=
+Date: Fri, 02 Oct 2026 11:44:21 +0000
+Message-ID: <530325.closed.1790941461@nixpkgs.nixlore.dev>
+In-Reply-To: <530325@nixpkgs.nixlore.dev>
+References: <530325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530477
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530325
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d55d9e6eb1175b8f327411c19bac392e28d4615c.
+Closed.
