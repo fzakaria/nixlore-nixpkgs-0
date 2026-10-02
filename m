@@ -1,8 +1,8 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.wcwidth: 0.8.2 -> 0.9.2
-Date: Fri, 02 Oct 2026 19:51:38 +0000
-Message-ID: <569421.closed.1790970698@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 19:51:41 +0000
+Message-ID: <569421.reopened.1790970701@nixpkgs.nixlore.dev>
 In-Reply-To: <569421@nixpkgs.nixlore.dev>
 References: <569421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
