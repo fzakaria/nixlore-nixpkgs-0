@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: golly
-Date: Fri, 02 Oct 2026 04:17:22 +0000
-Message-ID: <568866.closed.1790914642@nixpkgs.nixlore.dev>
-In-Reply-To: <568866@nixpkgs.nixlore.dev>
-References: <568866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markitdown: 0.1.7 -> 0.1.8
+Date: Fri, 02 Oct 2026 04:54:15 +0000
+Message-ID: <568895.c5945836082@nixpkgs.nixlore.dev>
+In-Reply-To: <568895@nixpkgs.nixlore.dev>
+References: <568895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568866
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568895#issuecomment-5945836082
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+see https://github.com/NixOS/nixpkgs/pull/568835 as well
