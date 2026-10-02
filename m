@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_ivm: 1.15 -> 1.16
-Date: Fri, 02 Oct 2026 09:21:29 +0000
-Message-ID: <569376.patch.1c4a5b8c798e@nixpkgs.nixlore.dev>
-In-Reply-To: <569376@nixpkgs.nixlore.dev>
-References: <569376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.eris: 1.0.0-unstable-2026-03-11 -> 1.0.0-unstable-2026-09-30
+Date: Fri, 02 Oct 2026 09:22:09 +0000
+Message-ID: <569365.r5390183289@nixpkgs.nixlore.dev>
+In-Reply-To: <569365@nixpkgs.nixlore.dev>
+References: <569365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569376/commits/1c4a5b8c798e5b456da7a984e8eb129547aff28c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569365#pullrequestreview-5390183289
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-index 349367f08d64..695e09584e85 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_ivm";
--  version = "1.15";
-+  version = "1.16";
- 
-   src = fetchFromGitHub {
-     owner = "sraoss";
-     repo = "pg_ivm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8JQ7r/e5FRAWsshTcTmPnVnbwjXkshP4yaulYS7Zse4=";
-+    hash = "sha256-mSyi8k1j8rIf9TIKkpL1oFlDQYlvp1PUAtcarjeGVVg=";
-   };
- 
-   meta = {
+Update is simple, and the only consumer (kapla), has a nixosTest which successfully runs.
+
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
