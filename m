@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] gnome: 50.4 -> 51.0
-Date: Fri, 02 Oct 2026 05:49:12 +0000
-Message-ID: <559510.reopened.1790920152@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 05:49:32 +0000
+Message-ID: <559510.closed.1790920172@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
