@@ -1,42 +1,30 @@
-From: "Ruben-C7" <Ruben-C7@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustdesk: hash mismatch in source.drv on nixos-unstable
-Date: Fri, 02 Oct 2026 12:57:43 +0000
-Message-ID: <569440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yet-another-cloudwatch-exporter: 0.67.0 -> 0.68.0
+Date: Fri, 02 Oct 2026 12:57:59 +0000
+Message-ID: <569272.c5952872468@nixpkgs.nixlore.dev>
+In-Reply-To: <569272@nixpkgs.nixlore.dev>
+References: <569272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569440
-X-GitHub-Login: Ruben-C7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569272#issuecomment-5952872468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+@rhousand wants to merge this PR.
 
-When building `rustdesk` (version 1.5.0) on `nixos-unstable`, the build fails due to a fixed-output derivation hash mismatch in `source.drv` (specifically after checking out the `libs/hbb_common` submodule).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rhousand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rhousand is a maintainer of all touched packages on the master branch.
 
-### Steps to reproduce
-
-```bash
-nix build nixpkgs#rustdesk
-```
-
-### Error message
-
-```text
-source> Submodule path 'libs/hbb_common': checked out '229b904508364c8997aad0fb5af57effac859f60'
-source> removing '.git'...
-error: hash mismatch in fixed-output derivation '/nix/store/...-source.drv':
-       specified: sha256-xuIUWxicsqCJoKRvIDy0YISCHK3qolf1nWS3XMAM3PM=
-          got:    sha256-1xa7X+swBIb8Lz3c6m8SeNZAiJWNCUpw+UbdSsMkeSk=
-error: Cannot build '...-rustdesk-1.5.0.drv'.
-       Reason: 1 dependency failed.
-```
-
-### Metadata
-
-- system: `"x86_64-linux"`
-- channel: `nixos-unstable`
-- package: `pkgs.rustdesk` (1.5.0)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/569440
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
