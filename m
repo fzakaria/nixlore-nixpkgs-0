@@ -1,34 +1,37 @@
-From: "abdurrahman-nexthop" <abdurrahman-nexthop@users.noreply.github.com>
+From: "Abdurrahman Hussain" <abdurrahman@nexthop.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dts-lsp: fix cargoHash
-Date: Fri, 02 Oct 2026 23:15:16 +0000
-Message-ID: <569613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dts-lsp: fix cargoHash
+Date: Fri, 02 Oct 2026 23:15:17 +0000
+Message-ID: <569613.patch.8ab19fea0325@nixpkgs.nixlore.dev>
+In-Reply-To: <569613@nixpkgs.nixlore.dev>
+References: <569613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569613/commits/8ab19fea0325fe8f56117c5c0a2893f2f1c80039
 X-GitHub-Login: abdurrahman-nexthop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The 0.1.5 -> 0.1.7 bump (47c86ae5) left the cargoHash from 0.1.5, so the
+build fails in the cargo-setup hook with "Cargo.lock is not the same in
+/build/dts-lsp-0.1.7-vendor": 0.1.6 and 0.1.7 pulled in new dependencies
+(zmij, syn 3.0.6) that the vendored lock does not contain.
 
-`dts-lsp` currently fails to build on master. The 0.1.5 -> 0.1.7 bump in 47c86ae5 updated `version` and `src` but kept the `cargoHash` from 0.1.5, so the vendor dir no longer matches the source's `Cargo.lock`:
-
-```
-ERROR: cargoHash or cargoSha256 is out of date
-
-Cargo.lock is not the same in /build/dts-lsp-0.1.7-vendor
-```
-
-0.1.6 and 0.1.7 pulled in dependencies (`zmij`, `syn` 3.0.6) that are absent from the vendored lock. This updates `cargoHash` to the value for the 0.1.7 lock.
-
-## Things done
-
-- Built on platform(s): x86_64-linux
-- `nix-build -A dts-lsp` succeeds with the new hash; the resulting `bin/dts-lsp` starts and serves a devicetree workspace.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569613
-base-commit: 89cd1df217287250b37e22c18aac8264844039f8
+ pkgs/by-name/dt/dts-lsp/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dt/dts-lsp/package.nix b/pkgs/by-name/dt/dts-lsp/package.nix
+index 93d2639e5247..6661ae7ea36e 100644
+--- a/pkgs/by-name/dt/dts-lsp/package.nix
++++ b/pkgs/by-name/dt/dts-lsp/package.nix
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-d2yiJ8vP3DuwnHGe4dq3B72XouW07We3zy4SSrKUoBo=";
+   };
+ 
+-  cargoHash = "sha256-533Eubyltz4aDpUNRB4s2wZQ1kAr7SrnMWntxnoNjHk=";
++  cargoHash = "sha256-Sfr8BIrEQ6koYbjn5dW+pEdkVc6db/8aNJebUIcg3N4=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
