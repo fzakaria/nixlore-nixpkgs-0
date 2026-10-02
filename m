@@ -1,15 +1,28 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libewf: fix same-architecture cross compilation
-Date: Fri, 02 Oct 2026 08:53:51 +0000
-Message-ID: <569313.merged.1790931231@nixpkgs.nixlore.dev>
-In-Reply-To: <569313@nixpkgs.nixlore.dev>
-References: <569313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
+Date: Fri, 02 Oct 2026 08:55:18 +0000
+Message-ID: <569341.c5948591764@nixpkgs.nixlore.dev>
+In-Reply-To: <569341@nixpkgs.nixlore.dev>
+References: <569341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569313
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-5948591764
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a356f05b4d62ae082b0331fc09bccaa2fbe4ca09.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569341`
+Commit: `c4e5b4dab2130965b3cc5dc87fa74321c2c39b1a`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- gdbuspp
+- openvpn3
