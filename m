@@ -1,35 +1,112 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgadmin4: use NODE_ENV production
-Date: Fri, 02 Oct 2026 05:55:45 +0000
-Message-ID: <569309.patch.17e20b84b734@nixpkgs.nixlore.dev>
-In-Reply-To: <569309@nixpkgs.nixlore.dev>
-References: <569309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.streamlit-echarts: 0.4.0 -> 0.7.0
+Date: Fri, 02 Oct 2026 06:04:37 +0000
+Message-ID: <569244.c5946477210@nixpkgs.nixlore.dev>
+In-Reply-To: <569244@nixpkgs.nixlore.dev>
+References: <569244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569309/commits/17e20b84b7344b7afd4fb2fc9a1d3cd4b80353fe
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569244#issuecomment-5946477210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be enabled in production anyway
-and fixes https://github.com/NixOS/nixpkgs/pull/569309#issuecomment-5947070962
+## `nixpkgs-review` result
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569244`
+Commit: `986be70b69df4ec6beb581465ed983e69bf9fead`
+
 ---
- pkgs/by-name/pg/pgadmin4/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
-index 9aac7b744c55..06364810a948 100644
---- a/pkgs/by-name/pg/pgadmin4/package.nix
-+++ b/pkgs/by-name/pg/pgadmin4/package.nix
-@@ -114,7 +114,7 @@ pythonPackages.buildPythonApplication rec {
-       export LD=$CC # https://github.com/imagemin/optipng-bin/issues/108
-       yarnBerryConfigHook
-     )
--    yarn webpacker
-+    NODE_ENV=production yarn webpacker
-     cp -r * ../pip-build/pgadmin4
-     # save some disk space
-     rm -rf ../pip-build/pgadmin4/node_modules
+  ❌ 2 packages failed to build:
+
+- aider-chat-with-browser
+- aider-chat-full
+
+  ✅ 35 packages built:
+
+- python313Packages.extra-streamlit-components
+- python313Packages.cometx
+- python313Packages.optuna-dashboard
+- python313Packages.streamlit
+- python313Packages.st-pages
+- python313Packages.streamlit-card
+- python313Packages.streamlit-echarts
+- python313Packages.streamlit-avatar
+- python313Packages.streamlit-kpi-card
+- python313Packages.skops
+- python313Packages.streamlit-notify
+- mlflow-server
+- python314Packages.extra-streamlit-components
+- python314Packages.mlflow
+- python313Packages.streamlit-folium
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow
+- python314Packages.cometx
+- python313Packages.mmengine
+- python313Packages.mmcv
+- python314Packages.skops
+- python314Packages.streamlit
+- python314Packages.sagemaker-mlflow
+- python314Packages.streamlit-echarts
+- python314Packages.streamlit-avatar
+- python314Packages.streamlit-kpi-card
+- streamlit
+- python314Packages.streamlit-folium
+- python314Packages.streamlit-notify
+- python314Packages.streamlit-card
+- python314Packages.st-pages
+- python314Packages.mmengine
+- python314Packages.mmcv
+- python314Packages.txtai
+- python313Packages.txtai
+
+---
+
+aider-chat-with-browser
+<pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_deletion - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_unicode_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_utf_unicode_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_suggest_shell_commands - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_token_limit_error_handling - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_create_new_file_with_other_file_in_chat - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit_dry_run - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_litellm_exceptions_load - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_exceptions_tuple - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_get_ex_info - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_rate_limit_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_context_window_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_openrouter_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+===== 25 failed, 435 passed, 1 skipped, 14 deselected in 68.41s (0:01:08) ======</pre>
+
+aider-chat-full
+<pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_deletion - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_unicode_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_utf_unicode_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_suggest_shell_commands - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_coder.py::TestCoder::test_token_limit_error_handling - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_create_new_file_with_other_file_in_chat - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit_dry_run - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_litellm_exceptions_load - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_exceptions_tuple - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_get_ex_info - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_rate_limit_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_context_window_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_exceptions.py::test_openrouter_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: VectorStoreSearchError is in litellm but not in aider&#x27;s excepti...
+===== 25 failed, 435 passed, 1 skipped, 14 deselected in 66.37s (0:01:06) ======</pre>
