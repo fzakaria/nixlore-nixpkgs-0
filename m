@@ -1,27 +1,59 @@
-From: "ToBinio" <ToBinio@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: 9.14 -> 9.18
-Date: Fri, 02 Oct 2026 07:01:41 +0000
-Message-ID: <569309.c5947070962@nixpkgs.nixlore.dev>
-In-Reply-To: <569309@nixpkgs.nixlore.dev>
-References: <569309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages.kulala-nvim: 6.29.0-1 -> 6.31.1-1
+Date: Fri, 02 Oct 2026 07:02:06 +0000
+Message-ID: <569283.c5947075475@nixpkgs.nixlore.dev>
+In-Reply-To: <569283@nixpkgs.nixlore.dev>
+References: <569283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569309#issuecomment-5947070962
-X-GitHub-Login: ToBinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569283#issuecomment-5947075475
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This very well could be me, but when trying to access `pgadmin4-desktopmode` via the browser, it always errors with 
+## `nixpkgs-review` result
 
-```
-Content-Security-Policy: The page’s settings blocked a JavaScript eval (script-src) from being executed because it violates the following directive: “script-src 'self' 'nonce-AL_Gq2IDJ3HOaFLVjN6hSw'” (Missing 'unsafe-eval')
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-seems to be related to https://github.com/pgadmin-org/pgadmin4/pull/10308
+Command: `nixpkgs-review`
+Commit: `d74529b799e3f3969832c9cad2379b46fee9905b`
 
+---
+### `x86_64-linux`
 
-edit:
-Based on what I can tell, this is caused by webpack not being built in production mode
+  ✅ 7 packages built:
 
-using `NODE_ENV=production yarn webpacker` seems to fix the problem
+- lua51Packages.kulala-nvim
+- lua53Packages.kulala-nvim
+- lua54Packages.kulala-nvim
+- lua55Packages.kulala-nvim
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- luajitPackages.kulala-nvim
+- vimPlugins.kulala-nvim
+
+---
+### `aarch64-linux`
+
+  ✅ 7 packages built:
+
+- lua51Packages.kulala-nvim
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- lua53Packages.kulala-nvim
+- lua54Packages.kulala-nvim
+- lua55Packages.kulala-nvim
+- luajitPackages.kulala-nvim
+- vimPlugins.kulala-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 7 packages built:
+
+- lua51Packages.kulala-nvim
+- lua53Packages.kulala-nvim
+- lua54Packages.kulala-nvim
+- lua55Packages.kulala-nvim
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- luajitPackages.kulala-nvim
+- vimPlugins.kulala-nvim
