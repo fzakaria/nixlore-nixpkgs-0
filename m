@@ -1,90 +1,61 @@
 From: "Romain Delhommais" <romain@delhommais.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wealthfolio-server: 3.8.0 -> 3.9.1
-Date: Fri, 02 Oct 2026 10:11:43 +0000
-Message-ID: <569389.patch.e5d0b8a4a931@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/wealthfolio: support 3.9.x profiles and encryption
+Date: Fri, 02 Oct 2026 10:11:44 +0000
+Message-ID: <569389.patch.832c3d94f99f@nixpkgs.nixlore.dev>
 In-Reply-To: <569389@nixpkgs.nixlore.dev>
 References: <569389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569389/commits/e5d0b8a4a9312e237bd091cb1b4edc056b43a4a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569389/commits/832c3d94f99f1ce690a2b857a5c9f63d01a574e8
 X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumps version and hashes
-- Adds `pkg-config`, `openssl`, `cacert` to fix the new optional
-  database encryption dependencies
-- Patches test environment to preserve `SSL_CERT_FILE` injection in the
-  sandbox
+- Adds `WF_DATA_DIR` alongside `WF_DB_PATH` to support the multi-profile
+  storage
+- Adds `requireDatabaseEncryption` option to expose the
+  `WF_DB_REQUIRE_ENCRYPTION` setting
 ---
- .../by-name/we/wealthfolio-server/package.nix | 32 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/wealthfolio.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
-index a0f94eb7ecab..b2266801dda9 100644
---- a/pkgs/by-name/we/wealthfolio-server/package.nix
-+++ b/pkgs/by-name/we/wealthfolio-server/package.nix
-@@ -8,6 +8,9 @@
-   pnpmConfigHook,
-   nodejs,
-   makeWrapper,
-+  pkg-config,
-+  openssl,
-+  cacert,
- }:
+diff --git a/nixos/modules/services/web-apps/wealthfolio.nix b/nixos/modules/services/web-apps/wealthfolio.nix
+index 61d488595a90..e19931fd24d9 100644
+--- a/nixos/modules/services/web-apps/wealthfolio.nix
++++ b/nixos/modules/services/web-apps/wealthfolio.nix
+@@ -117,6 +117,18 @@ in
+       default = "text";
+       description = "Log output format. `json` is recommended if shipping to log aggregators.";
+     };
++
++    requireDatabaseEncryption = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Enforces database encryption.
++
++        WARNING: This does not encrypt an existing database. If you have an existing
++        plaintext database, you must keep this `false`, stop the service, and manually
++        run `wealthfolio-server db encrypt` against your data directory before enabling.
++      '';
++    };
+   };
  
- rustPlatform.buildRustPackage (
-@@ -28,7 +31,7 @@ rustPlatform.buildRustPackage (
+   config = lib.mkIf cfg.enable {
+@@ -144,6 +156,7 @@ in
  
-         pnpm = pnpm_10;
-         fetcherVersion = 3;
--        hash = "sha256-P7N2Y41W467PxEcg6EGBuEB1s6n7wfQh4Rg2Mv8z8bs=";
-+        hash = "sha256-1Oz+A+afc2AxSHKfVzMRAGrQvoYpa5TSTrMQjNiK/kw=";
+       environment = {
+         WF_LISTEN_ADDR = "${cfg.address}:${toString cfg.port}";
++        WF_DATA_DIR = "/var/lib/wealthfolio";
+         WF_DB_PATH = "/var/lib/wealthfolio/wealthfolio.db";
+         WF_AUTH_REQUIRED = lib.boolToString cfg.authRequired;
+         WF_CORS_ALLOW_ORIGINS = cfg.corsAllowOrigins;
+@@ -151,6 +164,7 @@ in
+         WF_COOKIE_SECURE = cfg.cookieSecure;
+         WF_REQUEST_TIMEOUT_MS = toString cfg.requestTimeoutMs;
+         WF_LOG_FORMAT = cfg.logFormat;
++        WF_DB_REQUIRE_ENCRYPTION = lib.boolToString cfg.requireDatabaseEncryption;
        };
  
-       nativeBuildInputs = [
-@@ -54,20 +57,39 @@ rustPlatform.buildRustPackage (
-     __structuredAttrs = true;
- 
-     pname = "wealthfolio-server";
--    version = "3.8.0";
-+    version = "3.9.1";
- 
-     src = fetchFromGitHub {
-       owner = "wealthfolio";
-       repo = "wealthfolio";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-5CqLHnwBzqA+yf/sQM2ie3xuO+5aM5EDA0bhZ6r1VIM=";
-+      hash = "sha256-ozdNgUytQMWzPf7N+8x2boNC/GgxMmzGzAnioGW20VA=";
-     };
- 
-     cargoRoot = ".";
-     buildAndTestSubdir = "apps/server";
--    cargoHash = "sha256-PFMmpQhQubMzomvLWMJZrriH9emwEzO/rTFCovzFt6w=";
-+    cargoHash = "sha256-skElXNXFcTwPv+rLKY90He8XLZfVrOJ8jYC4kL2vj9c=";
- 
--    nativeBuildInputs = [ makeWrapper ];
-+    env = {
-+      OPENSSL_NO_VENDOR = 1;
-+      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+    };
-+
-+    nativeBuildInputs = [
-+      makeWrapper
-+      pkg-config
-+    ];
-+
-+    buildInputs = [ openssl ];
-+
-+    postPatch = ''
-+      # The configuration tests intentionally wipe the environment to simulate a blank slate.
-+      # This strips Nix's injected SSL_CERT_FILE. We use sed to patch the test files
-+      # so that whenever they clear the environment, they immediately re-inject the cert path.
-+      find apps/server/tests -type f -name "*.rs" -exec sed -i \
-+        -e 's/\.env_clear()/.env_clear().env("SSL_CERT_FILE", std::env::var("SSL_CERT_FILE").unwrap_or_default())/g' \
-+        {} +
-+    '';
- 
-     postInstall = ''
-       mkdir -p $out/share/wealthfolio/dist
+       script = ''
