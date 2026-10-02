@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [26.05] gnome: 50.4 -> 50.5
-Date: Fri, 02 Oct 2026 06:01:41 +0000
-Message-ID: <567877.merged.1790920901@nixpkgs.nixlore.dev>
-In-Reply-To: <567877@nixpkgs.nixlore.dev>
-References: <567877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.19.1 -> 4.21.1
+Date: Fri, 02 Oct 2026 13:06:19 +0000
+Message-ID: <568050.c5953049728@nixpkgs.nixlore.dev>
+In-Reply-To: <568050@nixpkgs.nixlore.dev>
+References: <568050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567877
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568050#issuecomment-5953049728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 774debe7a0d1b496e35677ad955a1011c6ff74f3.
+Successfully created backport PR for `release-26.05`:
+- #569443
