@@ -1,19 +1,18 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mangojuice: 0.8.9 -> 1.0.0
-Date: Fri, 02 Oct 2026 17:52:21 +0000
-Message-ID: <565548.r5394993397@nixpkgs.nixlore.dev>
-In-Reply-To: <565548@nixpkgs.nixlore.dev>
-References: <565548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.20.2 -> 0.21.6
+Date: Fri, 02 Oct 2026 19:14:36 +0000
+Message-ID: <565444.c5959649190@nixpkgs.nixlore.dev>
+In-Reply-To: <565444@nixpkgs.nixlore.dev>
+References: <565444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565548#pullrequestreview-5394993397
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565444#issuecomment-5959649190
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+changelog: https://github.com/modrinth/code/releases/tag/v0.21.6
+diff: https://github.com/modrinth/code/compare/v0.20.2...v0.21.6
 
-Thanks!!
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Still seems fine with me.
