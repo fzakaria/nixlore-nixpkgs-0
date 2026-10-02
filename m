@@ -1,49 +1,46 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chuck: fix license
-Date: Fri, 02 Oct 2026 17:55:15 +0000
-Message-ID: <569528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.10.4 -> 0.11.0
+Date: Fri, 02 Oct 2026 17:55:16 +0000
+Message-ID: <569516.c5958176808@nixpkgs.nixlore.dev>
+In-Reply-To: <569516@nixpkgs.nixlore.dev>
+References: <569516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569528
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569516#issuecomment-5958176808
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/NixOS/nixpkgs/issues/564638
+## :white_check_mark: `nixpkgs-review` result
 
-## Things done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+Command: `nixpkgs-review pr 569516`
+Commit: [`35862cf9894b5de9624dec95a802788c7238a53f`](https://github.com/NixOS/nixpkgs/commit/35862cf9894b5de9624dec95a802788c7238a53f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35862cf9894b5de9624dec95a802788c7238a53f..pull/569516/head))
+Merge: [`f9cd5d77efeba57725f0172f27577823c992c353`](https://github.com/NixOS/nixpkgs/commit/f9cd5d77efeba57725f0172f27577823c992c353)
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/37042552992/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569528
-base-commit: cc8992489e258affb613378baff536497efd0980
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- md-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- md-tui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- md-tui
