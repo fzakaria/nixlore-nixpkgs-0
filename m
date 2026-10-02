@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcaselector: 2.8 -> 2.9
-Date: Fri, 02 Oct 2026 20:37:34 +0000
-Message-ID: <569164.merged.1790973454@nixpkgs.nixlore.dev>
-In-Reply-To: <569164@nixpkgs.nixlore.dev>
-References: <569164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wcwidth: 0.8.2 -> 0.9.2
+Date: Fri, 02 Oct 2026 20:40:15 +0000
+Message-ID: <569421.c5961107348@nixpkgs.nixlore.dev>
+In-Reply-To: <569421@nixpkgs.nixlore.dev>
+References: <569421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569164
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569421#issuecomment-5961107348
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 239964881c66cc0b8d419e2af7e223111079162b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569421 --package python3Packages.wcwidth`
+Commit: `36c5a6fb053b27a148e877c521497f35c0c7850b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- python3Packages.wcwidth
