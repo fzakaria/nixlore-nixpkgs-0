@@ -1,60 +1,36 @@
-From: "David Mkhitaryan" <davtot111@icloud.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] git: properly skip gettext on musl
-Date: Fri, 02 Oct 2026 15:02:41 +0000
-Message-ID: <569476.patch.f1eb37157ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] git: don't set NO_SYS_POLL_H for musl
+Date: Fri, 02 Oct 2026 15:02:42 +0000
+Message-ID: <569476.patch.43321734fa5f@nixpkgs.nixlore.dev>
 In-Reply-To: <569476@nixpkgs.nixlore.dev>
 References: <569476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476/commits/f1eb37157ea2d62e0b2e812575213e6697d60196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569476/commits/43321734fa5f3835e439a8e139ed7e59d54e9da5
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite existing checks made to ensure gettext is not present under musl,
-it ended up being unconditionally added to the closure by the patching steps.
-Gettext is less appealing in musl due to lack of i18n feature parity with glibc.
-Thus, we make related patches be fully skipped in musl instead.
+Some testing implies this is no longer necessary, and we shouldn't be
+setting build options we don't actually need.
 ---
- pkgs/by-name/gi/git/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/gi/git/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index 380e45075e2c..b7eee6cd8d82 100644
+index b7eee6cd8d82..c36ae49d4e76 100644
 --- a/pkgs/by-name/gi/git/package.nix
 +++ b/pkgs/by-name/gi/git/package.nix
-@@ -125,9 +125,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # and (2) make sure `gitman.info' isn't produced since it's broken
-     # (duplicate node names).
-     ./docbook2texi.patch
--    # Fix references to gettext.sh at runtime: hard-code it to
--    # ${pkgs.gettext}/bin/gettext.sh instead of assuming gettext.sh is in $PATH
--    ./git-sh-i18n.patch
-     # Do not search for sendmail in /usr, only in $PATH
-     ./git-send-email-honor-PATH.patch
-     # The 'total N' header from ls -l is unstable on ZFS and similar
-@@ -149,14 +146,18 @@ stdenv.mkDerivation (finalAttrs: {
-     # Hard-code the ssh executable to ${pkgs.openssh}/bin/ssh instead of
-     # searching in $PATH
-     ./ssh-path.patch
--  ];
-+  ]
-+  # Fix references to gettext.sh at runtime: hard-code it to
-+  # ${pkgs.gettext}/bin/gettext.sh instead of assuming gettext.sh is in $PATH
-+  ++ lib.optional (!stdenv.hostPlatform.isMusl) ./git-sh-i18n.patch;
- 
-   postPatch = ''
--    # Fix references to gettext introduced by ./git-sh-i18n.patch
--    substituteInPlace git-sh-i18n.sh \
--        --subst-var-by gettext ${gettext}
-     substituteInPlace contrib/credential/libsecret/Makefile \
--        --replace-fail 'pkg-config' "$PKG_CONFIG"
-+      --replace-fail 'pkg-config' "$PKG_CONFIG"
-+  ''
-+  + lib.optionalString (!stdenv.hostPlatform.isMusl) ''
-+    substituteInPlace git-sh-i18n.sh \
-+      --subst-var-by gettext ${gettext}
-   ''
-   + lib.optionalString finalAttrs.doInstallCheck ''
-     # ensure we are using the correct shell when executing the test scripts
+@@ -261,10 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "NO_INET_PTON="
+   ]
+   ++ (if stdenv.hostPlatform.isDarwin then [ "NO_APPLE_COMMON_CRYPTO=1" ] else [ "sysconfdir=/etc" ])
+-  ++ lib.optionals stdenv.hostPlatform.isMusl [
+-    "NO_SYS_POLL_H=1"
+-    "NO_GETTEXT=YesPlease"
+-  ]
++  ++ lib.optional stdenv.hostPlatform.isMusl "NO_GETTEXT=YesPlease"
+   ++ lib.optional withpcre2 "USE_LIBPCRE2=1"
+   ++ lib.optional (!nlsSupport) "NO_GETTEXT=1"
+   # git-gui refuses to start with the version of tk distributed with
