@@ -1,53 +1,45 @@
-From: "VAWVAW" <VAWVAW@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] khard: 0.20.1 -> 0.22.0
-Date: Fri, 02 Oct 2026 21:00:49 +0000
-Message-ID: <569580@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] umami: increase test timeout and use CI reporter for clearer logging
+Date: Fri, 02 Oct 2026 21:00:50 +0000
+Message-ID: <569579.patch.e19739ffd19e@nixpkgs.nixlore.dev>
+In-Reply-To: <569579@nixpkgs.nixlore.dev>
+References: <569579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569580
-X-GitHub-Login: VAWVAW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569579/commits/e19739ffd19ed9eb607228277f5a31d94e29a7ad
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated
-
-[Changelog](https://github.com/lucc/khard/blob/main/CHANGES) (drops python3.9)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Maintainer ping @matthiasbeyer
-
+(cherry picked from commit 7828afbd247b1cb6dbad9cbad524d5ff1ce79ee4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569580
-base-commit: fc669138b7645d56592dd28a560d7a13011ba7cb
+ pkgs/by-name/um/umami/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index a34e6f8a8812..a51239626c8d 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -114,8 +114,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     cp "${inter}/share/fonts/truetype/InterVariable.ttf" src/app/Inter.ttf
+ 
+     # Biome executable needs to be patched to run, but we don't need to format code anyway, so just skip it.
++    # Also, increase test timeout as some tests may take longer on resource-constrained machines.
+     substituteInPlace ./package.json \
+-      --replace-fail ' && biome format --write src/tracker/index.d.ts' '''
++      --replace-fail ' && biome format --write src/tracker/index.d.ts' ''' \
++      --replace-fail '"vitest run"' '"vitest run --test-timeout=10000"'
+     substituteInPlace ./scripts/generate-api-client.ts \
+       --replace-fail 'await format(written);' ""
+   '';
+@@ -163,7 +165,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preCheck
+ 
+     # Tests fail if NODE_ENV=production
+-    NODE_ENV=development pnpm test
++    # Logging is much more readable when CI=1
++    NODE_ENV=development CI=1 pnpm test
+ 
+     runHook postCheck
+   '';
