@@ -1,61 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] qpdf: 12.3.2 -> 12.4.2
-Date: Fri, 02 Oct 2026 17:40:23 +0000
-Message-ID: <569525.patch.5349d954b290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pikepdf: 10.10.0 -> 10.16.0
+Date: Fri, 02 Oct 2026 17:40:24 +0000
+Message-ID: <569525.patch.8faa5cf3594c@nixpkgs.nixlore.dev>
 In-Reply-To: <569525@nixpkgs.nixlore.dev>
 References: <569525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569525/commits/5349d954b290adb99d1954e4f66eba38b15b243b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569525/commits/8faa5cf3594cdc6a680377a07edf314f37a2a368
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/qpdf/qpdf/compare/v12.3.2...v12.4.2
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.10.0...v10.16.0
 
-Changelog: https://qpdf.readthedocs.io/en/12.4/release-notes.html
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.16.0/docs/releasenotes/version10.md
 ---
- pkgs/by-name/qp/qpdf/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/pikepdf/default.nix            | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qp/qpdf/package.nix b/pkgs/by-name/qp/qpdf/package.nix
-index d24e78fb7e35..b3877e9943c3 100644
---- a/pkgs/by-name/qp/qpdf/package.nix
-+++ b/pkgs/by-name/qp/qpdf/package.nix
-@@ -6,6 +6,7 @@
-   libjpeg,
-   perl,
-   zlib,
-+  bash,
-   ctestCheckHook,
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 0dad049fcd08..68bf488d01d2 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -6,8 +6,10 @@
+   clang-tools,
+   cmake,
+   fetchFromGitHub,
++  fonttools,
+   hypothesis,
+   jbig2dec,
++  jsonschema,
+   deprecated,
+   lxml,
+   withMupdf ? false,
+@@ -23,13 +25,14 @@
+   python-dateutil,
+   python-xmp-toolkit,
+   qpdf,
++  referencing,
+   replaceVars,
+   scikit-build-core,
+ }:
  
-   # for passthru.tests
-@@ -18,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpdf";
--  version = "12.3.2";
-+  version = "12.4.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "pikepdf";
+-  version = "10.10.0";
++  version = "10.16.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "qpdf";
-     repo = "qpdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qHc9v3VYrxbOhpsPbaaO7foumI2AdeFN9Z9Zbs4XtKg=";
-+    hash = "sha256-57zplmLTWz+SRgIrE/rowQF+QppPyCYRTvLsXimpdWc=";
+@@ -42,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-ZNynqKNmUO8wGoT3Ml2sS2kOGJD37JRaHzBV9igvoHw=";
++    hash = "sha256-6EDwFOs/++LBlAbHcCV42IvQ909B/9IlyV04ahZJqFo=";
    };
  
-   outputs = [
-@@ -45,7 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
+   patches = [
+@@ -94,6 +97,14 @@ buildPythonPackage (finalAttrs: {
+     pillow
    ];
  
--  nativeCheckInputs = [ ctestCheckHook ];
-+  nativeCheckInputs = [
-+    bash
-+    ctestCheckHook
-+  ];
++  optional-dependencies = {
++    pdfa = [
++      fonttools
++      jsonschema
++      referencing
++    ];
++  };
++
+   pythonImportsCheck = [ "pikepdf" ];
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+   meta = {
