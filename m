@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: fix local bup special remotes with bup 0.34
-Date: Fri, 02 Oct 2026 15:58:38 +0000
-Message-ID: <566678.closed.1790956718@nixpkgs.nixlore.dev>
-In-Reply-To: <566678@nixpkgs.nixlore.dev>
-References: <566678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: add passthru.updateScript
+Date: Fri, 02 Oct 2026 16:49:24 +0000
+Message-ID: <566630.c5957044353@nixpkgs.nixlore.dev>
+In-Reply-To: <566630@nixpkgs.nixlore.dev>
+References: <566630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566678
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566630#issuecomment-5957044353
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@shymega you shouldn't need to continuously rebase, if it's fast-forwardable i think the committer can just merge it as is. also, as long as you enable edits by maintainers, they should have perms to rebase for you right before they merge
+
+(just mentioning because it sends emails to everyone subscribed to the thread every time a new commit is pushed to the branch)
