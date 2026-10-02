@@ -1,15 +1,21 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.clr: do not define __noinline__ for host compilers
-Date: Fri, 02 Oct 2026 10:56:49 +0000
-Message-ID: <568812.merged.1790938609@nixpkgs.nixlore.dev>
-In-Reply-To: <568812@nixpkgs.nixlore.dev>
-References: <568812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Fri, 02 Oct 2026 10:59:54 +0000
+Message-ID: <569006.c5950905813@nixpkgs.nixlore.dev>
+In-Reply-To: <569006@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568812
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#issuecomment-5950905813
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17bbc9cb597233fb742a0959bfe12296da41a27e.
+> Then you clearly require a committer.
+
+Why do we need a committer for this? I'm suggesting instead of removing this added firefox once zotero 11 is released we just keep it and bump the version with each zotero update.
+
+> But also, shipping Firefox versions with known security vulnerabilities is a fools errant.
+
+I admit it is not ideal, but I don't see much of an option? It's either this or breaking zotero on every second firefox update? The [last breakage](https://forums.zotero.org/discussion/comment/518056#Comment_518056) also was at runtime so that makes it even more difficult to try and ship mismatching versions.
