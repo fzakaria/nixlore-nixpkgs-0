@@ -1,27 +1,17 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolprop: init at 8.0.0
-Date: Fri, 02 Oct 2026 19:47:49 +0000
-Message-ID: <563143.rc4169242598@nixpkgs.nixlore.dev>
-In-Reply-To: <563143.patch.0e935e757f1b@nixpkgs.nixlore.dev>
-References: <563143@nixpkgs.nixlore.dev> <563143.patch.0e935e757f1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wmclock: init at 1.0.16
+Date: Fri, 02 Oct 2026 19:51:30 +0000
+Message-ID: <563278.r5396149800@nixpkgs.nixlore.dev>
+In-Reply-To: <563278@nixpkgs.nixlore.dev>
+References: <563278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563143#discussion_r4169242598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563278#pullrequestreview-5396149800
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coolprop/package.nix b/pkgs/by-name/co/coolprop/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +    "-DCPM_fmt_SOURCE=${fmt.dev}"
-> +    "-DCPM_boost_headers_SOURCE=${boost.dev}/include"
-> +    "-DCPM_IF97_SOURCE=${if97_src}"
-> +    "-DCPM_REFPROP_headers_SOURCE=${refprop_headers_src}"
-> +    "-DCPM_multicomplex_SOURCE=${multicomplex_src}"
-> +  ];
-> +
-> +  postInstall = ''
+Changes requested.
 
-what are you trying to do with the `postInstall`?
+Hey, welcome to nixpkgs! Please squash the last 4 commits into the second :)
