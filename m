@@ -1,19 +1,15 @@
-From: "barrettruth" <barrettruth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimdoc-language-server: fix license
-Date: Fri, 02 Oct 2026 21:28:22 +0000
-Message-ID: <569517.r5397025053@nixpkgs.nixlore.dev>
-In-Reply-To: <569517@nixpkgs.nixlore.dev>
-References: <569517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 2.11.0 -> 2.12.0
+Date: Fri, 02 Oct 2026 21:29:58 +0000
+Message-ID: <569543.merged.1790976598@nixpkgs.nixlore.dev>
+In-Reply-To: <569543@nixpkgs.nixlore.dev>
+References: <569543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569517#pullrequestreview-5397025053
-X-GitHub-Login: barrettruth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569543
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-good catch
-
-Reviewed-by: barrettruth <barrettruth@users.noreply.github.com>
+Merged into master as 850809813a501515941f9bfb4e9d85d6d7e22db5.
