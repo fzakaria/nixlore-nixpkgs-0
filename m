@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 156.0 -> 157.0.1
-Date: Fri, 02 Oct 2026 22:49:41 +0000
-Message-ID: <569215.c5962695941@nixpkgs.nixlore.dev>
-In-Reply-To: <569215@nixpkgs.nixlore.dev>
-References: <569215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemc: default SC_CPLUSPLUS to C++17 in installed headers
+Date: Fri, 02 Oct 2026 23:04:47 +0000
+Message-ID: <569106.r5397691919@nixpkgs.nixlore.dev>
+In-Reply-To: <569106@nixpkgs.nixlore.dev>
+References: <569106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569215#issuecomment-5962695941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569106#pullrequestreview-5397691919
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569607
+Approved.
+
+these seem to build fine and the approach seems reasonable, thanks! 
+
+and hi feny :3
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
