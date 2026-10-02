@@ -1,36 +1,35 @@
-From: =?utf-8?q?Anna_Fr=C3=BChling?= <skorpy@frankfurt.ccc.de>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add skorpy
-Date: Fri, 02 Oct 2026 13:46:48 +0000
-Message-ID: <569457.patch.d26c71e2ac99@nixpkgs.nixlore.dev>
-In-Reply-To: <569457@nixpkgs.nixlore.dev>
-References: <569457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: multiple fixes
+Date: Fri, 02 Oct 2026 13:47:13 +0000
+Message-ID: <569264.c5953796097@nixpkgs.nixlore.dev>
+In-Reply-To: <569264@nixpkgs.nixlore.dev>
+References: <569264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569457/commits/d26c71e2ac992cfe84e9800eac62d46b6ebbdd42
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264#issuecomment-5953796097
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d8b07e0ace9c..efad67aea2cd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27226,6 +27226,13 @@
-     github = "kinkou";
-     githubId = 931329;
-   };
-+  skorpy = {
-+    email = "git@skorpy.space";
-+    name = "skorpy";
-+    github = "skorpy2009";
-+    githubId = 161558;
-+    matrix = "@skorpy:entropia.de";
-+  };
-   skovati = {
-     github = "skovati";
-     githubId = 49844593;
+Alright, this one seems to fall flat due to a lack of what seems to be https://github.com/ceph/ceph/commit/ea218daf73965fdaee54693bbfcd675c031992f9.
+```text
+/build/ceph-20.2.4.tar.gz-patched/src/mds/Server.cc: In member function 'virtual void Batch_Getattr_Lookup::_respond(int)':
+/build/ceph-20.2.4.tar.gz-patched/src/mds/Server.cc:154:65: error: call of overloaded 'make_message<MClientReply>(const MClientRequest&, int&)' is ambiguous
+  154 |     server->reply_client_request(mdr, make_message<MClientReply>(*mdr->client_request, r));
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+  • there are 2 candidates
+In file included from /build/ceph-20.2.4.tar.gz-patched/src/common/TrackedOp.h:29,
+                 from /build/ceph-20.2.4.tar.gz-patched/src/mds/Mutation.h:34,
+                 from /build/ceph-20.2.4.tar.gz-patched/src/mds/Server.h:18,
+                 from /build/ceph-20.2.4.tar.gz-patched/src/mds/Server.cc:15:
+    • candidate 1: 'ceph::ref_t<T> ceph::make_message(Args&& ...) [with T = MClientReply; Args = {const MClientRequest&, int&}; ref_t<T> = boost::intrusive_ptr<MClientReply>]'
+      /build/ceph-20.2.4.tar.gz-patched/src/msg/Message.h:595:16:
+        595 | ceph::ref_t<T> make_message(Args&&... args) {
+            |                ^~~~~~~~~~~~
+    • candidate 2: 'MURef<T> crimson::make_message(Args&& ...) [with T = MClientReply; Args = {const MClientRequest&, int&}; MURef<T> = std::unique_ptr<MClientReply, ceph::common::UniquePtrDeleter>]'
+      /build/ceph-20.2.4.tar.gz-patched/src/msg/Message.h:602:10:
+        602 | MURef<T> make_message(Args&&... args) {
+            |          ^~~~~~~~~~~~
+```
+Before I end up cherry-picking all of the commits from that PR, I'll try and rebase that PR onto 20.2.4, fix the merge conflicts, and then *format-patch* that into a proper diff we can vendor.
