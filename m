@@ -1,58 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlexSutila" <AlexSutila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 3.14.0 -> 3.15.0
-Date: Fri, 02 Oct 2026 01:39:21 +0000
-Message-ID: <569258.patch.681a3befd243@nixpkgs.nixlore.dev>
-In-Reply-To: <569258@nixpkgs.nixlore.dev>
-References: <569258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro: add irogb core
+Date: Fri, 02 Oct 2026 01:40:30 +0000
+Message-ID: <569259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569258/commits/681a3befd243a8c2897eb7242973ee5f8282a496
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569259
+X-GitHub-Login: AlexSutila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index 0bbebfb81ba6..dc63f695a9fb 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -38,7 +38,7 @@
- }:
- 
- let
--  version = "3.14.0";
-+  version = "3.15.0";
- 
-   pname = "prometheus";
- 
-@@ -46,7 +46,7 @@ let
-     owner = "prometheus";
-     repo = "prometheus";
-     tag = "v${version}";
--    hash = "sha256-7PSfh+KWUpmL3BZ7INa1DOZ/ysaXXdWG9n/F+H0cGYo=";
-+    hash = "sha256-H0VkirdEVWoFxg86g8utf6EuCSH3pHD8iuHg6y0xOZE=";
-   };
- 
-   assets = stdenv.mkDerivation (finalAssetsAttrs: {
-@@ -65,7 +65,7 @@ let
-       inherit (finalAssetsAttrs) pname version src;
-       pnpm = pnpm_11;
-       fetcherVersion = 4;
--      hash = "sha256-lmKUkeDdinb6WlnZSx3FnBlF/ACgUmvSMpYo84tRdCw=";
-+      hash = "sha256-iSnP2zImIBklU/Ejq2NiuAYAo0SCuWtYbsAyTFHuD7Q=";
-     };
- 
-     nativeBuildInputs = [
-@@ -113,7 +113,7 @@ buildGoModule (finalAttrs: {
-     src
-     ;
- 
--  vendorHash = "sha256-sCgxO2/w3Bi6Ncs/Q+JVZVtQC448FEx3llYxe/UxWEE=";
-+  vendorHash = "sha256-ax/uL+fR0dGOiEMQfEzYPh+437i6sUGFmBEBfENbEqI=";
- 
-   proxyVendor = true;
- 
+1. Added the `libretro.irogb` libretro core, which is already supported by libretro's nightly buildbot infrastructure.
+2. Validated the resulting artifacts from running `nix build .#libretro.irogb`.
+3. Tested the resulting `.so` artifact through multiple versions of retroarch using real binary game dumps.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569259
+base-commit: b08244d9463e7524d3dd412e643a24f5ed990eed
