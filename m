@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat-desktop: 7.0.2 -> 7.0.3
-Date: Fri, 02 Oct 2026 12:06:46 +0000
-Message-ID: <569419.patch.bf9ad32640d3@nixpkgs.nixlore.dev>
-In-Reply-To: <569419@nixpkgs.nixlore.dev>
-References: <569419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harlequin: 2.15.0 -> 2.16.1
+Date: Fri, 02 Oct 2026 12:06:51 +0000
+Message-ID: <569399.r5391530289@nixpkgs.nixlore.dev>
+In-Reply-To: <569399@nixpkgs.nixlore.dev>
+References: <569399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569419/commits/bf9ad32640d37e17707bc45b83313236dcea48d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569399#pullrequestreview-5391530289
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 969a55c9ebf0..a0325e46bebe 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -7,16 +7,16 @@
- 
- let
-   pname = "simplex-chat-desktop";
--  version = "7.0.2";
-+  version = "7.0.3";
- 
-   sources = {
-     "aarch64-linux" = fetchurl {
-       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-aarch64.AppImage";
--      hash = "sha256-VNQaDtd32pFIkSILxuUKFjsfns5SLOqpY0W4bWK7iKs=";
-+      hash = "sha256-jq/aFpDIGhATa14oTYCs/ES56PkZ+kpSLTK4rJ69kV0=";
-     };
-     "x86_64-linux" = fetchurl {
-       url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--      hash = "sha256-hYf5f1F4u4fvxWsmHAHJhSh5QdTNzfdADptotlsXEcE=";
-+      hash = "sha256-QEIg8W8cA4ebjXQC4x6M5SXcPOemkEY3vUjhmXTyU2o=";
-     };
-   };
- 
+Thanks @GaetanLepage . Looks good to me.
+
+We can close this afterwards: https://github.com/NixOS/nixpkgs/pull/563025
+
+Also would be good to see if we can merge this:  
+  
+https://github.com/NixOS/nixpkgs/pull/527799
+
+It has been up for months, the code seems fine, basically the same as the other harlequin adapters.
+
+There is also an update for [harlequin-postgres](https://github.com/NixOS/nixpkgs/pull/559033) (I have no merge rights)
+
+Reviewed-by: pcboy <pcboy@users.noreply.github.com>
