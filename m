@@ -1,15 +1,26 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud35: 35.0.0 -> 35.0.1
-Date: Fri, 02 Oct 2026 13:44:16 +0000
-Message-ID: <568297.c5953751754@nixpkgs.nixlore.dev>
-In-Reply-To: <568297@nixpkgs.nixlore.dev>
-References: <568297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kanidm: add entry management
+Date: Fri, 02 Oct 2026 14:01:20 +0000
+Message-ID: <568179.r5392706240@nixpkgs.nixlore.dev>
+In-Reply-To: <568179@nixpkgs.nixlore.dev>
+References: <568179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568297#issuecomment-5953751754
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568179#pullrequestreview-5392706240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@provokateurin Can you rebase and resolve the conflicts I will then merge it.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
