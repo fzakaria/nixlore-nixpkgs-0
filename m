@@ -1,66 +1,70 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] eternal-terminal: fix broken build due to C++ standard setting
-Date: Fri, 02 Oct 2026 14:05:27 +0000
-Message-ID: <569461.patch.89260a66561c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] eternal-terminal: fix darwin build failure
+Date: Fri, 02 Oct 2026 14:05:28 +0000
+Message-ID: <569461.patch.286af8e655b5@nixpkgs.nixlore.dev>
 In-Reply-To: <569461@nixpkgs.nixlore.dev>
 References: <569461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569461/commits/89260a66561cbd6fdaee2561faadddf70fcfb07f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569461/commits/286af8e655b5e950557645c6cd4c402b40a29ef4
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer abseil-cpp versions used by Protobuf default to C++20, but
-EternalTerminal sets a fixed default of C++17 upstream.
-Patch it to default to C++20.
+Vendored ThreadPool library uses std::result_of, removed in C++20.
+Patch the sources to replace usage with std::invoke_result.
 ---
- .../et/eternal-terminal/cmake-cxx-version.patch       | 11 +++++++++++
- pkgs/by-name/et/eternal-terminal/package.nix          |  8 ++++----
- 2 files changed, 15 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/et/eternal-terminal/cmake-cxx-version.patch
+ pkgs/by-name/et/eternal-terminal/package.nix  |  1 +
+ .../thread-pool-c++20-result-of.patch         | 30 +++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
 
-diff --git a/pkgs/by-name/et/eternal-terminal/cmake-cxx-version.patch b/pkgs/by-name/et/eternal-terminal/cmake-cxx-version.patch
-new file mode 100644
-index 000000000000..5f8d69219f40
---- /dev/null
-+++ b/pkgs/by-name/et/eternal-terminal/cmake-cxx-version.patch
-@@ -0,0 +1,11 @@
-+--- result/CMakeLists.txt	1970-01-01 01:00:01.000000000 +0100
-++++ ./CMakeLists.txt	2026-10-02 01:44:39.238936270 +0200
-+@@ -249,7 +250,7 @@
-+ endif()
-+ 
-+ # Enable C++-17
-+-set(CMAKE_CXX_STANDARD 17)
-++set(CMAKE_CXX_STANDARD 20)
-+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
-+ 
-+ # Enable compile commands export for vscode
 diff --git a/pkgs/by-name/et/eternal-terminal/package.nix b/pkgs/by-name/et/eternal-terminal/package.nix
-index 399a1d539608..c9efa3e98e8b 100644
+index c9efa3e98e8b..3e5488c92d07 100644
 --- a/pkgs/by-name/et/eternal-terminal/package.nix
 +++ b/pkgs/by-name/et/eternal-terminal/package.nix
-@@ -24,6 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-uZnjtSubTljFlbIZEznfEmNRaUWsuZotRapn0wexkow=";
-   };
+@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  patches = [
-+    ./cmake-cxx-version.patch
-+  ];
-+
+   patches = [
+     ./cmake-cxx-version.patch
++    ./thread-pool-c++20-result-of.patch
+   ];
+ 
    nativeBuildInputs = [
-     cmake
-   ];
-@@ -47,10 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DDISABLE_CRASH_LOG=TRUE"
-   ];
- 
--  env = lib.optionalAttrs stdenv.cc.isClang {
--    CXXFLAGS = toString [ "-std=c++17" ];
--  };
--
-   doCheck = true;
-   doInstallCheck = true;
- 
+diff --git a/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch b/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
+new file mode 100644
+index 000000000000..da7df85a9be4
+--- /dev/null
++++ b/pkgs/by-name/et/eternal-terminal/thread-pool-c++20-result-of.patch
+@@ -0,0 +1,30 @@
++--- 1/external_imported/ThreadPool/ThreadPool.h
+++++ 2/external_imported/ThreadPool/ThreadPool.h
++@@ -10,13 +10,14 @@
++ #include <future>
++ #include <functional>
++ #include <stdexcept>
+++#include <type_traits>
++ 
++ class ThreadPool {
++ public:
++     ThreadPool(size_t);
++     template<class F, class... Args>
++     auto enqueue(F&& f, Args&&... args) 
++-        -> std::future<typename std::result_of<F(Args...)>::type>;
+++        -> std::future<typename std::invoke_result<F, Args...>::type>;
++     ~ThreadPool();
++ private:
++     // need to keep track of threads so we can join them
++@@ -61,9 +62,9 @@ inline ThreadPool::ThreadPool(size_t threads)
++ // add new work item to the pool
++ template<class F, class... Args>
++ auto ThreadPool::enqueue(F&& f, Args&&... args) 
++-    -> std::future<typename std::result_of<F(Args...)>::type>
+++    -> std::future<typename std::invoke_result<F, Args...>::type>
++ {
++-    using return_type = typename std::result_of<F(Args...)>::type;
+++    using return_type = typename std::invoke_result<F, Args...>::type;
++ 
++     auto task = std::make_shared< std::packaged_task<return_type()> >(
++             std::bind(std::forward<F>(f), std::forward<Args>(args)...)
