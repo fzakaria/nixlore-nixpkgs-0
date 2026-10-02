@@ -1,50 +1,49 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: multiple fixes
-Date: Fri, 02 Oct 2026 15:46:48 +0000
-Message-ID: <569264.c5955988691@nixpkgs.nixlore.dev>
-In-Reply-To: <569264@nixpkgs.nixlore.dev>
-References: <569264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flatbuffers_23: use same code as main package
+Date: Fri, 02 Oct 2026 15:47:52 +0000
+Message-ID: <569486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264#issuecomment-5955988691
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569486
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the Python-patches-picking path, next failure is this Django test in `/nix/store/qlngm36sag7apapr2z9smjz6bhij27nz-python3.12-django-5.2.17.drv`:
+Make it a little bit less repetitive.
 
-```
-======================================================================
-ERROR: test_dimensions (model_fields.test_imagefield.TwoImageFieldTests.test_dimensions)
-Dimensions are updated correctly in various situations.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/unittest/case.py", line 58, in testPartExecutor
-    yield
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/unittest/case.py", line 671, in doCleanups
-    self._callCleanup(function, *args, **kwargs)
-    ^^^^^^^^^^^^^^^^^
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/unittest/case.py", line 597, in _callCleanup
-    function(*args, **kwargs)
-    ^^^^^^^^^^^^^^^^^
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/shutil.py", line 759, in rmtree
-    _rmtree_safe_fd(stack, onexc)
-    ^^^^^^^^^^^^^^^^^
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/shutil.py", line 703, in _rmtree_safe_fd
-    onexc(func, path, err)
-    ^^^^^^^^^^^^^^^^^
-  File "/nix/store/v7wvwm1bpm6kzlqgw33m98arm7sw40ln-python3-3.12.15/lib/python3.12/shutil.py", line 662, in _rmtree_safe_fd
-    os.rmdir(name, dir_fd=dirfd)
-    ^^^^^^^^^^^^^^^^^
-OSError: [Errno 39] Directory not empty: '/build/django_5t78v2bm/tmpwgnmchkm'
+## Things done
 
-----------------------------------------------------------------------
-Ran 18166 tests in 88.571s
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-FAILED (errors=1, skipped=1439, expected failures=5)
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Might be racy cleanup -> flaky
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Edit: Yup, flaky, rebuliding made it disappear.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569486
+base-commit: b9210733e3e46fceaddc624cc2e3be94e94dd7cb
