@@ -1,28 +1,26 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "chorongi" <chorongi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaka-packager: pin abseil-cpp to 202601
-Date: Fri, 02 Oct 2026 06:18:43 +0000
-Message-ID: <569302.c5946632593@nixpkgs.nixlore.dev>
-In-Reply-To: <569302@nixpkgs.nixlore.dev>
-References: <569302@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: passes unrecognized option '--output=cat' to systemd-run
+Date: Fri, 02 Oct 2026 06:22:57 +0000
+Message-ID: <569311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569302#issuecomment-5946632593
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569311
+X-GitHub-Login: chorongi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Running sudo nixos-rebuild boot (or switch) fails during configuration activation with:
+```
+systemd-run: unrecognized option '--output=cat'
+Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --wait --verbose --output=cat --quiet --service-type=exec --unit=nixos-rebuild-switch-to-configuration <system-path>/bin/switch-to-configuration boot' returned non-zero exit status 1.
+```
+# Root cause:
+In nixos-rebuild-ng, nixos_rebuild/nix.py (line 52) adds "--output=cat" to the systemd-run argument list. systemd-run does not have an --output flag (unlike journalctl), causing systemd-run to immediately exit with status 1.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569302`
-Commit: `314ca453d2c4e901e987dc26f1ae107258256f91`
+Metadata:
+Nixpkgs commit: c59305bab2065cfecc4944690d9eedbb56f3a9fa
+Package: nixos-rebuild-ng-26.11
 
 ---
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- shaka-packager
-- dash-mpd-cli
+GitHub: https://github.com/NixOS/nixpkgs/issues/569311
