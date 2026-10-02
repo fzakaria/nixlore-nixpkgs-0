@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: 11.1.0 -> 11.1.1
-Date: Fri, 02 Oct 2026 21:07:39 +0000
-Message-ID: <569178.c5961499498@nixpkgs.nixlore.dev>
-In-Reply-To: <569178@nixpkgs.nixlore.dev>
-References: <569178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 154.0.8037.57-1 -> 154.0.8037.97-1
+Date: Fri, 02 Oct 2026 21:10:47 +0000
+Message-ID: <569555.r5396891129@nixpkgs.nixlore.dev>
+In-Reply-To: <569555@nixpkgs.nixlore.dev>
+References: <569555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569178#issuecomment-5961499498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569555#pullrequestreview-5396891129
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569584
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
