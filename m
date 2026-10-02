@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocm-cli: 0.42.0 -> 0.51.0
-Date: Fri, 02 Oct 2026 19:46:19 +0000
-Message-ID: <569558.patch.6196e2bd060e@nixpkgs.nixlore.dev>
-In-Reply-To: <569558@nixpkgs.nixlore.dev>
-References: <569558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotcut: 26.7.30 -> 26.9.27
+Date: Fri, 02 Oct 2026 19:51:11 +0000
+Message-ID: <569559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569558/commits/6196e2bd060e6f444fc3292739cae7604c9c1f1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569559
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocm-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+Missed a couple releases due to how upstream tags releases and just influx of work on other things. There should be no breaking changes however, and from building locally and testing it all seems to work as intended
 
-diff --git a/pkgs/by-name/oc/ocm-cli/package.nix b/pkgs/by-name/oc/ocm-cli/package.nix
-index 6fa10cd028ba..289115d4dd33 100644
---- a/pkgs/by-name/oc/ocm-cli/package.nix
-+++ b/pkgs/by-name/oc/ocm-cli/package.nix
-@@ -10,16 +10,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "ocm-cli";
--  version = "0.42.0";
-+  version = "0.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-component-model";
-     repo = "ocm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-c0xQB/OhVcRM2nY4M6NQrfIZPuPKoTClMs0sZ64s2iY=";
-+    hash = "sha256-vn3XGNWhTvju5+Zk8vED/gTnj60xtEI3MLwKu+PZMpo=";
-   };
- 
--  vendorHash = "sha256-zKIuued0MwEkQoOsRC98frEsEsFd+WCiz0fGRvH00lQ=";
-+  vendorHash = "sha256-wbCw/nA6Z/+3e/MVk9VU5RxMcOuVgtS8yNLUn6QuJ2Q=";
- 
-   subPackages = [
-     "cmds/ocm"
+## Release Notes
+https://github.com/mltframework/shotcut/releases#release-v26.9.27
+https://github.com/mltframework/shotcut/releases#release-v26.8.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569559
+base-commit: ce8ade372643e42c7d44c8ba0436b5ef02a9dc50
