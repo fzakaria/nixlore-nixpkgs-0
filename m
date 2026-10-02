@@ -1,17 +1,16 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 2.11.0 -> 2.12.0
-Date: Fri, 02 Oct 2026 21:03:58 +0000
-Message-ID: <569543.r5396830459@nixpkgs.nixlore.dev>
-In-Reply-To: <569543@nixpkgs.nixlore.dev>
-References: <569543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: 11.1.0 -> 11.1.1
+Date: Fri, 02 Oct 2026 21:07:39 +0000
+Message-ID: <569178.c5961499498@nixpkgs.nixlore.dev>
+In-Reply-To: <569178@nixpkgs.nixlore.dev>
+References: <569178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569543#pullrequestreview-5396830459
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569178#issuecomment-5961499498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MasterEvarior <MasterEvarior@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #569584
