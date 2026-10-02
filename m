@@ -1,26 +1,55 @@
-From: "chorongi" <chorongi@users.noreply.github.com>
+From: "curoky" <curoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild-ng: passes unrecognized option '--output=cat' to systemd-run
-Date: Fri, 02 Oct 2026 06:22:57 +0000
-Message-ID: <569311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnutar: fix static linking with acl 2.4.0
+Date: Fri, 02 Oct 2026 06:23:10 +0000
+Message-ID: <569312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569311
-X-GitHub-Login: chorongi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569312
+X-GitHub-Login: curoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running sudo nixos-rebuild boot (or switch) fails during configuration activation with:
-```
-systemd-run: unrecognized option '--output=cat'
-Command 'systemd-run -E LOCALE_ARCHIVE -E NIXOS_INSTALL_BOOTLOADER -E NIXOS_NO_CHECK --collect --no-ask-password --wait --verbose --output=cat --quiet --service-type=exec --unit=nixos-rebuild-switch-to-configuration <system-path>/bin/switch-to-configuration boot' returned non-zero exit status 1.
-```
-# Root cause:
-In nixos-rebuild-ng, nixos_rebuild/nix.py (line 52) adds "--output=cat" to the systemd-run argument list. systemd-run does not have an --output flag (unlike journalctl), causing systemd-run to immediately exit with status 1.
+acl 2.4.0 exports `setxattrat`, `getxattrat`, and `listxattrat`. These collide with helper functions of the same names in GNU tar when both static archives are linked, causing multiple-definition errors. The `setxattrat` signatures also differ, so accepting duplicate definitions could bind the wrong ABI.
 
-Metadata:
-Nixpkgs commit: c59305bab2065cfecc4944690d9eedbb56f3a9fa
-Package: nixos-rebuild-ng-26.11
+Extend the existing acl 2.4.0 name-conflict patch to namespace the GNU tar helpers with `tar_`, including their declarations and call site. This follows the approach already used by the patch for the ACL helpers.
+
+This is a follow-up to #536757.
+
+AI disclosure: TraeCode (GPT-5) was used to investigate the linker failure and assist with the patch and this PR summary.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569311
+GitHub: https://github.com/NixOS/nixpkgs/pull/569312
+base-commit: c80a207452c7a1fcd7fe3c38f075a4ade96fa286
