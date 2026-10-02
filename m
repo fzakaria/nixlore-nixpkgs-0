@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_2.0.1_=E2=86=92_2.1.0?=
-Date: Fri, 02 Oct 2026 20:56:15 +0000
-Message-ID: <569455.merged.1790974575@nixpkgs.nixlore.dev>
-In-Reply-To: <569455@nixpkgs.nixlore.dev>
-References: <569455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: 1.5.1 -> 1.5.2
+Date: Fri, 02 Oct 2026 20:57:08 +0000
+Message-ID: <569159.merged.1790974628@nixpkgs.nixlore.dev>
+In-Reply-To: <569159@nixpkgs.nixlore.dev>
+References: <569159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569455
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569159
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e344dc095891fe4f27151af3534a17736b61bf3.
+Merged into master as fc669138b7645d56592dd28a560d7a13011ba7cb.
