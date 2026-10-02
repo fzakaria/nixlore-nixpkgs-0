@@ -1,50 +1,48 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.reflex: 0.9.7 -> 0.9.12
-Date: Fri, 02 Oct 2026 17:30:01 +0000
-Message-ID: <569521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ruff-format: 0.5.3 -> 0.5.4
+Date: Fri, 02 Oct 2026 17:30:02 +0000
+Message-ID: <569521.patch.4ed606f6ebc2@nixpkgs.nixlore.dev>
+In-Reply-To: <569521@nixpkgs.nixlore.dev>
+References: <569521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569521/commits/4ed606f6ebc2c199f40282cef063a62b9bca1402
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.ruff-format: 0.5.3 -> 0.5.4**
-- **python3Packages.reflex: 0.9.7 -> 0.9.12**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569521
-base-commit: 1b689c0b053e14a6789822458ca4115c04f61e9d
+ pkgs/development/python-modules/ruff-format/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ruff-format/default.nix b/pkgs/development/python-modules/ruff-format/default.nix
+index e8b29db84b72..dcb0fbb7b395 100644
+--- a/pkgs/development/python-modules/ruff-format/default.nix
++++ b/pkgs/development/python-modules/ruff-format/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "ruff-format";
+-  version = "0.5.3";
++  version = "0.5.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "reflex-dev";
+     repo = "ruff-format";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7XWeEcvbsVffaDbGDW2251qaZtUj6Sip3TEs9lytoo8=";
++    hash = "sha256-nhcp3FsV0S9MRnoCt5zYrZYoDg6R9ELYTdicLITVmUA=";
+   };
+ 
+   postPatch = ''
+@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-D19Irgy8kh14neAJDMlNRQ81qyYB8NNZ25wxjbUk7wk=";
++    hash = "sha256-UBEH7Wmuf46xS8oGEpdqh9Yq7jcwbZheE96D7rLMoe0=";
+   };
+ 
+   build-system = [
