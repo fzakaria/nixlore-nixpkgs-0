@@ -1,15 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.majutsu: 0.6.0-unstable-2026-07-23 -> 2026-09-14
-Date: Fri, 02 Oct 2026 10:12:25 +0000
-Message-ID: <569381.r5390648229@nixpkgs.nixlore.dev>
-In-Reply-To: <569381@nixpkgs.nixlore.dev>
-References: <569381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: fix darwin
+Date: Fri, 02 Oct 2026 10:13:22 +0000
+Message-ID: <569109.c5950080507@nixpkgs.nixlore.dev>
+In-Reply-To: <569109@nixpkgs.nixlore.dev>
+References: <569109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569381#pullrequestreview-5390648229
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569109#issuecomment-5950080507
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 569109`
+Commit: [`4a765b8125f141d6508ad8c774d37e8bb8998843`](https://github.com/NixOS/nixpkgs/commit/4a765b8125f141d6508ad8c774d37e8bb8998843) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a765b8125f141d6508ad8c774d37e8bb8998843..pull/569109/head))
+Merge: [`f175b8021cb0792bf197b7b1da69beb7e2f5e4df`](https://github.com/NixOS/nixpkgs/commit/f175b8021cb0792bf197b7b1da69beb7e2f5e4df)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/36990379804/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- servo
