@@ -1,47 +1,45 @@
 From: "2gn" <2gn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golazo: 0.26.0 -> 0.33.0
-Date: Fri, 02 Oct 2026 21:25:36 +0000
-Message-ID: <569590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golazo: 0.26.0 -> 0.33.0
+Date: Fri, 02 Oct 2026 21:25:37 +0000
+Message-ID: <569590.patch.df5d11949478@nixpkgs.nixlore.dev>
+In-Reply-To: <569590@nixpkgs.nixlore.dev>
+References: <569590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569590/commits/df5d119494788caa7ae54b7164e0e88f9182390d
 X-GitHub-Login: 2gn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+update hash
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+updated go vendor hash
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569590
-base-commit: 18714cc6e00b76360f8b2e57cfb0640fb2e9a3d9
+ pkgs/by-name/go/golazo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/golazo/package.nix b/pkgs/by-name/go/golazo/package.nix
+index 99506cefaecb..d3c1234a572b 100644
+--- a/pkgs/by-name/go/golazo/package.nix
++++ b/pkgs/by-name/go/golazo/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "golazo";
+-  version = "0.26.0";
++  version = "0.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "0xjuanma";
+     repo = "golazo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g9JPPP/pZ65Jgq2hXYzRynhZebF7s2ZTNU4Ca1Iu5uc=";
++    hash = "sha256-8aP0cfVNC/F+DCWfilMpqRZ53TbA/juZrdRcufqWNXE=";
+   };
+ 
+-  vendorHash = "sha256-M2gfqU5rOfuiVSZnH/Dr8OVmDhyU2jYkgW7RuIUTd+E=";
++  vendorHash = "sha256-m0h/pgcom/P6NdHvuhhiAhw1kQqV+JHM7Tb8AJ37eD8=";
+ 
+   subPackages = [ "." ];
+ 
