@@ -1,46 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.10.4 -> 0.11.0
+Subject: [PATCH 1/1] chuck: fix license
 Date: Fri, 02 Oct 2026 17:55:16 +0000
-Message-ID: <569516.c5958176808@nixpkgs.nixlore.dev>
-In-Reply-To: <569516@nixpkgs.nixlore.dev>
-References: <569516@nixpkgs.nixlore.dev>
+Message-ID: <569528.patch.91f71617dee8@nixpkgs.nixlore.dev>
+In-Reply-To: <569528@nixpkgs.nixlore.dev>
+References: <569528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569516#issuecomment-5958176808
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569528/commits/91f71617dee849cd05a7e88fd99d23b9ea4086e8
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
-
-Command: `nixpkgs-review pr 569516`
-Commit: [`35862cf9894b5de9624dec95a802788c7238a53f`](https://github.com/NixOS/nixpkgs/commit/35862cf9894b5de9624dec95a802788c7238a53f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35862cf9894b5de9624dec95a802788c7238a53f..pull/569516/head))
-Merge: [`f9cd5d77efeba57725f0172f27577823c992c353`](https://github.com/NixOS/nixpkgs/commit/f9cd5d77efeba57725f0172f27577823c992c353)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/37042552992/attempts/1
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/ch/chuck/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-- md-tui
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- md-tui
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- md-tui
+diff --git a/pkgs/by-name/ch/chuck/package.nix b/pkgs/by-name/ch/chuck/package.nix
+index db12ce525f13..b6ab090c1975 100644
+--- a/pkgs/by-name/ch/chuck/package.nix
++++ b/pkgs/by-name/ch/chuck/package.nix
+@@ -56,11 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Programming language for real-time sound synthesis and music creation";
+     homepage = "http://chuck.cs.princeton.edu";
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      # or
+-      mit
+-    ];
++    license =
++      with lib.licenses;
++      OR [
++        gpl2Plus
++        mit
++      ];
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
+     mainProgram = "chuck";
