@@ -1,21 +1,15 @@
-From: "SohamG" <SohamG@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
-Date: Fri, 02 Oct 2026 16:49:01 +0000
-Message-ID: <569341.c5957036244@nixpkgs.nixlore.dev>
-In-Reply-To: <569341@nixpkgs.nixlore.dev>
-References: <569341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.17.0-unstable-2026-09-23 -> 1.17.0-unstable-2026-10-02
+Date: Fri, 02 Oct 2026 16:49:20 +0000
+Message-ID: <569459.c5957043020@nixpkgs.nixlore.dev>
+In-Reply-To: <569459@nixpkgs.nixlore.dev>
+References: <569459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-5957036244
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569459#issuecomment-5957043020
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to make the PR!
-
-1. The gdbuspp patch makes sense. Hopefully upstream cuts a v4 release soon.
-2. I'll have to double check the openvpn changes as I haven't looked into that derivation
-3. Do we want `-Wno-error=...` instead of patches? The gcc15 comment in gdbuspp suggests the previous fix was to just demote the warning
-
-I'll defer reviewing to someone who's more regular/the listed maintainers
+@NixOS/nixpkgs-merge-bot merge
