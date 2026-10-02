@@ -1,31 +1,65 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/doc: add release note for contracts
-Date: Fri, 02 Oct 2026 15:53:48 +0000
-Message-ID: <569488.patch.df13cad167cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/tests/contracts: make the file secrets content check optional
+Date: Fri, 02 Oct 2026 15:53:49 +0000
+Message-ID: <569488.patch.1a08a99c5d03@nixpkgs.nixlore.dev>
 In-Reply-To: <569488@nixpkgs.nixlore.dev>
 References: <569488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488/commits/df13cad167cc80a5087cde1f3d1c0bf7f8e70ef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569488/commits/1a08a99c5d03d4941b05e18661459c10b47e75cd
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+The file secrets contract does not set the content of the secret. Some
+providers generate the content, for example as a random password. Thus
+the shared test cannot know the content for each provider.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 87bc0bfc81bb..5693e6ed264a 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -579,6 +579,8 @@
+Now `test.content` is `null` by default, and the test checks the content
+only if a value is set. The `hardcoded-secret` test sets the content, thus
+it still checks it.
+---
+ nixos/tests/contracts/filesecrets/hardcoded-secret.nix | 1 +
+ nixos/tests/contracts/filesecrets/test.nix             | 8 ++++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+index 09b83f87addf..5bd638329fa9 100644
+--- a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+@@ -24,6 +24,7 @@ test {
+         # fails when the provider sets the owner before the user exists.
+         test.owner = "secretowner";
+         test.group = "secretgroup";
++        test.content = "a super secret secret!";
+         testing.hardcoded-secret.fileSecrets.mysecret.providerOptions.content = config.test.content;
+       }
+     )
+diff --git a/nixos/tests/contracts/filesecrets/test.nix b/nixos/tests/contracts/filesecrets/test.nix
+index d45b1930efb0..325282bef052 100644
+--- a/nixos/tests/contracts/filesecrets/test.nix
++++ b/nixos/tests/contracts/filesecrets/test.nix
+@@ -37,9 +37,11 @@ in
+           default = "0400";
+         };
  
- - `services.cassandra` now runs with `PrivateTmp`. Cassandra keeps no durable or high-traffic data in `/tmp`, so this change only improves the security posture, but at the cost of ease of access to some diagnostic files. The private `/tmp` is a directory on the same file system as before, and systemd removes it when the service stops. See [](#module-services-cassandra-diagnostics) for the files that this affects, and for the commands that now need to run in the mount namespace of the service.
++        # Some providers generate the content, thus the test cannot know it.
++        # If `null`, the test does not check the content.
+         content = mkOption {
+-          type = types.str;
+-          default = "a super secret secret!";
++          type = types.nullOr types.str;
++          default = null;
+         };
+       };
  
-+- A contracts mechanism is added, implementing [RFC189](https://github.com/NixOS/rfcs/pull/189). With a contract, a module can request a resource, for example a secret file, without a dependency on one specific provider. More info at [](#contracts). The first contract type is `lib.contracts.fileSecrets`, with a provider `testing.hardcoded-secret`. `services.stash` has the new options `passwordSecret`, `jwtSecretKeySecret` and `sessionStoreKeySecret`, which take the `fileSecrets` contract.
-+
- - `programs.regreet` has been renamed to `services.displayManager.regreet`.
+@@ -81,6 +83,8 @@ in
+       if mode != wantedMode:
+           raise Exception(f"Mode should be '{wantedMode}' but got '{mode}'")
  
- - [`programs.hyprland`](#opt-programs.hyprland.enable) no longer installs a `cap_sys_nice` security wrapper for `Hyprland`. Since 0.57.0, Hyprland requests realtime scheduling from rtkit instead, so the module now enables [`security.rtkit`](#opt-security.rtkit.enable) by default.
++    ''
++    + lib.optionalString (cfg.test.content != null) ''
+       content = machine.succeed("cat ${response.path}").strip()
+       print(f"Got content {content}")
+       if content != "${cfg.test.content}":
