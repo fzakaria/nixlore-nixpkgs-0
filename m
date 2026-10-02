@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-weasyprint: 2.5.0 -> 2.6.0
-Date: Fri, 02 Oct 2026 20:15:44 +0000
-Message-ID: <569568.patch.02e1e489c055@nixpkgs.nixlore.dev>
-In-Reply-To: <569568@nixpkgs.nixlore.dev>
-References: <569568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xr-hardware: 1.1.1 -> 1.1.2
+Date: Fri, 02 Oct 2026 20:20:21 +0000
+Message-ID: <569569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569568/commits/02e1e489c0551c078132ff260aa4a2047d4639c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #567964.
 
-diff --git a/pkgs/development/python-modules/django-weasyprint/default.nix b/pkgs/development/python-modules/django-weasyprint/default.nix
-index 1f2cbbc79b3c..895df43a348a 100644
---- a/pkgs/development/python-modules/django-weasyprint/default.nix
-+++ b/pkgs/development/python-modules/django-weasyprint/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-weasyprint";
--  version = "2.5.0";
-+  version = "2.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdemmer";
-     repo = "django-weasyprint";
-     tag = "v${version}";
--    hash = "sha256-EwTEBIqAZGmtSXkSLZgNPCKA98IrymsUEaCHc1uQ2XE=";
-+    hash = "sha256-XTG3PQG9WcoUu25saTy6svCq5uskEGE2QTqrLrydq58=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569569
+base-commit: 3743b81afc35dedf15e1aa94ddabe3dd74448425
