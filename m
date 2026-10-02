@@ -1,48 +1,53 @@
 From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ceph: bump python to 3.14
-Date: Fri, 02 Oct 2026 02:13:18 +0000
-Message-ID: <569264.patch.0a737e454c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ceph: fix compilation with newer gcc version
+Date: Fri, 02 Oct 2026 02:13:19 +0000
+Message-ID: <569264.patch.6c31598fe76d@nixpkgs.nixlore.dev>
 In-Reply-To: <569264@nixpkgs.nixlore.dev>
 References: <569264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264/commits/0a737e454c04a2fc66581c9dc0b037f780b78673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264/commits/6c31598fe76dc220e3e215b369953a9ceadc4db5
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A dependency fails to build on Python 3.12, and bumping the version was already preliminarily tested.
+Picking just the first commit which would solve the immediate compiler error during compilation with the new *gcc* already causes a merge conflict.
+The original upstream Ceph PR is not enough to fix compilation, instead resulting in linking failures when building the *radosgw* binaries.
+Pulling in the patch from the Arch Linux repositories saves us from having to vendor a set of several patches.
+However the AUR patches do include a snippet which causes a dependency cycle for the CMake calculations, so we have to tiptoe around that.
 
 Signed-off-by: benaryorg <binary@benary.org>
 ---
- pkgs/by-name/ce/ceph/python-env.nix | 2 +-
- pkgs/by-name/ce/ceph/scope.nix      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ce/ceph/src.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/ce/ceph/python-env.nix b/pkgs/by-name/ce/ceph/python-env.nix
-index 78c5df5a17f2..1f666db28310 100644
---- a/pkgs/by-name/ce/ceph/python-env.nix
-+++ b/pkgs/by-name/ce/ceph/python-env.nix
-@@ -9,7 +9,7 @@ ceph-python.withPackages (
-     ceph-python-common
- 
-     # build time
--    cython_0
-+    cython
- 
-     # debian/control
-     bcrypt
-diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
-index 6efdb5319cdf..563e9a2733a7 100644
---- a/pkgs/by-name/ce/ceph/scope.nix
-+++ b/pkgs/by-name/ce/ceph/scope.nix
-@@ -5,7 +5,7 @@ lib.makeScope pkgs.newScope (self: {
-   ceph-rocksdb = self.callPackage ./rocksdb.nix { };
- 
-   # to get an idea which Python versions are supported by Ceph, see upstream `do_cmake.sh` (see `PYBUILD=` variable)
--  ceph-python = self.callPackage ({ python312 }: python312) { };
-+  ceph-python = self.callPackage ({ python314 }: python314) { };
-   ceph-python-common = self.callPackage ./python-common.nix { };
-   ceph-python-env = self.callPackage ./python-env.nix { };
- 
+diff --git a/pkgs/by-name/ce/ceph/src.nix b/pkgs/by-name/ce/ceph/src.nix
+index 4bf3475af3dd..b6e9c5f419e1 100644
+--- a/pkgs/by-name/ce/ceph/src.nix
++++ b/pkgs/by-name/ce/ceph/src.nix
+@@ -31,5 +31,24 @@ applyPatches (final: {
+     # fixes issues when python3 is not on the PATH
+     # See: https://github.com/ceph/ceph/pull/67904
+     ./patches/0001-mgr-python-interpreter.patch
++    # fixes compilation on the gcc version present in nixos-unstable
++    # See: https://github.com/ceph/ceph/pull/67081
++    (fetchpatch2 {
++      name = "ceph-20.2.1-backport-gcc16-fixes.patch";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/ceph-20.2.1-backport-gcc16-fixes.patch?h=ceph&id=b158fda8a3e3834a7aa362954dc17077dc46f609";
++      hash = "sha256-uLl20Sdd+JJFWqbMHIZRt53OpGRXlTaceajgpzYCaTM=";
++      excludes = [
++        # these cause CMake dependency cycles
++        "src/test/CMakeLists.txt"
++        "src/rgw/CMakeLists.txt"
++      ];
++    })
++    # fixes compilation on the gcc version present in nixos-unstable
++    # See: https://github.com/ceph/ceph/pull/69166
++    (fetchpatch2 {
++      name = "ceph-20.2.4-radosgw-gcc16-fixes.patch";
++      url = "https://github.com/ceph/ceph/pull/69166.patch?full_index=1";
++      hash = "sha256-yaqOrmw0ZItT2efzNfpDqjTRsva8VN0R+TLqbTX0snc=";
++    })
+   ];
+ })
