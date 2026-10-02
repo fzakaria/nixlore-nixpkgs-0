@@ -1,33 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] log4shib: 1.0.9 -> 2.0.1
-Date: Fri, 02 Oct 2026 20:15:11 +0000
-Message-ID: <566838.c5960739469@nixpkgs.nixlore.dev>
-In-Reply-To: <566838@nixpkgs.nixlore.dev>
-References: <566838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Fri, 02 Oct 2026 21:04:37 +0000
+Message-ID: <566996.rc4169827857@nixpkgs.nixlore.dev>
+In-Reply-To: <566996.rc4150058634@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev> <566996.rc4150058634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566838#issuecomment-5960739469
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#discussion_r4169827857
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/crossover/package.nix b/pkgs/by-name/cr/crossover/package.nix
+> @@ -1,73 +1,395 @@
+> [...]
+> +      inherit updateScript;
+> +    };
+> +
+> +    sourceRoot = ".";
+> +
+> +    installPhase = ''
+> +      mkdir -p $out/Applications
+> +      cp -R CrossOver.app $out/Applications/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566838`
-Commit: `a78c0fedc7dabc6789f150ae294538afb6d9bf15`
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- opensaml-cpp
-- shibboleth-sp
-- xml-tooling-c
-
-  :white_check_mark: 1 package built:
-
-- log4shib
+Done — added a `$out/bin/crossover` symlink so `mainProgram` resolves on Darwin too. Used an absolute path (`$out/Applications/CrossOver.app/Contents/MacOS/CrossOver`) rather than the relative one from the suggestion, since a relative target from `$out/bin/crossover` would need to be `../Applications/CrossOver.app/...` to resolve.
