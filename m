@@ -1,169 +1,19 @@
-From: "curoky" <cccuroky@gmail.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare2: fix static build
-Date: Fri, 02 Oct 2026 17:08:48 +0000
-Message-ID: <569515.patch.55a7ccb269a5@nixpkgs.nixlore.dev>
-In-Reply-To: <569515@nixpkgs.nixlore.dev>
-References: <569515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
+Date: Fri, 02 Oct 2026 17:09:11 +0000
+Message-ID: <569341.c5957438310@nixpkgs.nixlore.dev>
+In-Reply-To: <569341@nixpkgs.nixlore.dev>
+References: <569341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569515/commits/55a7ccb269a57489c76e2cb653e1578998556754
-X-GitHub-Login: curoky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-5957438310
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sdb unconditionally creates a shared library, even when Meson is configured with default_library=static. This tries to link non-PIC musl objects into libsdb.so and fails.
+> 3. Do we want `-Wno-error=...` instead of patches? The gcc15 comment in gdbuspp suggests the previous fix was to just demote the warning
 
-Build only a static sdb target in static mode and avoid installing the shared sdb copy from radare2. Preserve the existing shared and UEFI paths.
+I was considering that too, but I chose the patches as they are more targeted and I don't really like `-Wno-error`. Also, the patches will fail to apply after the next update, as a reminder to remove them. If I add `-Wno-error=…`, it might stick even after automatic updates.
 
-Assisted-by: TraeCode (GPT-5)
----
- .../tools/analysis/radare2/default.nix        |   2 +
- .../radare2/fix-static-sdb-build.patch        | 125 ++++++++++++++++++
- 2 files changed, 127 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/radare2/fix-static-sdb-build.patch
-
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 5888d17bc7a2..9cf416327d1d 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -63,6 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-7BCNdPWzsjUuVftbxUZ6iChR5KDp2yKVjKi+1oHt9O8=";
-   };
- 
-+  patches = [ ./fix-static-sdb-build.patch ];
-+
-   mesonFlags = [
-     (lib.mesonBool "use_sys_capstone" true)
-     (lib.mesonBool "use_sys_lz4" true)
-diff --git a/pkgs/development/tools/analysis/radare2/fix-static-sdb-build.patch b/pkgs/development/tools/analysis/radare2/fix-static-sdb-build.patch
-new file mode 100644
-index 000000000000..1b4be61e60cd
---- /dev/null
-+++ b/pkgs/development/tools/analysis/radare2/fix-static-sdb-build.patch
-@@ -0,0 +1,125 @@
-+diff --git a/meson.build b/meson.build
-+index d1b99a3..2f0fb23 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -564,9 +564,10 @@ install_data(script_files, install_dir: r2_scripts)
-+
-+ libsdb_sp = subproject('sdb')
-+ libsdb_static = libsdb_sp.get_variable('libsdb_static')
-++default_library_type = get_option('default_library')
-+ if host_machine.system() == 'uefi'
-+   libsdb_dynamic = libsdb_static
-+-else
-++elif default_library_type != 'static'
-+   libsdb_dynamic = libsdb_sp.get_variable('libsdb').get_shared_lib()
-+ endif
-+ libsdb_includes = libsdb_sp.get_variable('sdb_inc')
-+@@ -606,12 +607,14 @@ elif os_name == 'windows'
-+     lib_extension = '.dll'
-+ endif
-+
-+-libsdb_install = custom_target('libr2sdb',
-+-  input : libsdb_dynamic,
-+-  output : 'libsdb' + lib_extension,
-+-  command : copyinout,
-+-  install : true,
-+-  install_dir : get_option('libdir'))
-++if host_machine.system() == 'uefi' or default_library_type != 'static'
-++  libsdb_install = custom_target('libr2sdb',
-++    input : libsdb_dynamic,
-++    output : 'libsdb' + lib_extension,
-++    command : copyinout,
-++    install : true,
-++    install_dir : get_option('libdir'))
-++endif
-+
-+ sdb_gen_cmd_cgen = [ sdb_exe, '-t', '-C', '-o', '@OUTPUT@', '@INPUT@' ]
-+ sdb_gen_cmd = [ sdb_exe, '@OUTPUT@', '==', '@INPUT@' ]
-+diff --git a/subprojects/sdb/meson.build b/subprojects/sdb/meson.build
-+index 17e45ea..cc10fd0 100644
-+--- a/subprojects/sdb/meson.build
-++++ b/subprojects/sdb/meson.build
-+@@ -56,13 +56,29 @@ if get_option('local') and get_option('default_library') == 'shared'
-+   rpath_exe = '$ORIGIN/../' + get_option('libdir')
-+ endif
-+
-+-libsdb = both_libraries(libsdb_name, libsdb_sources,
-+-  include_directories: sdb_inc,
-+-  implicit_include_directories: false,
-+-  soversion: sdb_libversion,
-+-  install: not meson.is_subproject(),
-+-  install_rpath: rpath_lib
-+-)
-++default_library_type = get_option('default_library')
-++if default_library_type == 'static'
-++  libsdb = static_library(libsdb_name, libsdb_sources,
-++    include_directories: sdb_inc,
-++    implicit_include_directories: false,
-++    install: not meson.is_subproject(),
-++    install_rpath: rpath_lib
-++  )
-++else
-++  libsdb = both_libraries(libsdb_name, libsdb_sources,
-++    include_directories: sdb_inc,
-++    implicit_include_directories: false,
-++    soversion: sdb_libversion,
-++    install: not meson.is_subproject(),
-++    install_rpath: rpath_lib
-++  )
-++endif
-++
-++if default_library_type == 'static'
-++  libsdb_static_link = libsdb
-++else
-++  libsdb_static_link = libsdb.get_static_lib()
-++endif
-+
-+ libsdb_static = static_library('libsdb_static', libsdb_sources,
-+   include_directories: sdb_inc,
-+@@ -76,12 +92,12 @@ libsdb_static = static_library('libsdb_static', libsdb_sources,
-+ #else
-+ #  link_with = libsdb.get_shared_lib()
-+ #endif
-+-default_library_type = get_option('default_library')
-+-
-+ if default_library_type == 'shared'
-+   link_with = libsdb.get_shared_lib()
-++elif default_library_type == 'static'
-++  link_with = libsdb
-+ else
-+-  link_with = libsdb.get_static_lib()
-++  link_with = libsdb_static_link
-+ endif
-+
-+ sdb_dep = declare_dependency(
-+@@ -153,10 +169,16 @@ else
-+   sdb_native_exe = sdb_exe
-+ endif
-+
-++if default_library_type == 'static'
-++  pkgconfig_library = libsdb
-++else
-++  pkgconfig_library = libsdb.get_shared_lib()
-++endif
-++
-+ pkgconfig_mod.generate(
-+   name: 'sdb',
-+   filebase: 'sdb',
-+-  libraries: [libsdb.get_shared_lib()],
-++  libraries: [pkgconfig_library],
-+   description: 'Simple DataBase',
-+   subdirs: ['sdb'],
-+   version: sdb_version,
-+diff --git a/subprojects/sdb/test/bench/meson.build b/subprojects/sdb/test/bench/meson.build
-+index 947d2ff..9817bd2 100644
-+--- a/subprojects/sdb/test/bench/meson.build
-++++ b/subprojects/sdb/test/bench/meson.build
-+@@ -11,7 +11,7 @@ foreach test : tests
-+   name = 'bench-' + test
-+   exe = executable(name, name + '.c',
-+     include_directories: sdb_inc,
-+-    link_with: libsdb.get_static_lib()
-++    link_with: libsdb_static_link
-+   )
-+   benchmark(name, exe)
-+ endforeach
+That said, I don't feel strongly about it, and would be happy to change it if needed.
