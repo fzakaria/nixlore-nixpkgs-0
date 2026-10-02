@@ -1,31 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: multiple fixes
-Date: Fri, 02 Oct 2026 15:19:42 +0000
-Message-ID: <569264.c5955506194@nixpkgs.nixlore.dev>
-In-Reply-To: <569264@nixpkgs.nixlore.dev>
-References: <569264@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_trayscale:_0.18.9_=E2=86=92_0.19.0?=
+Date: Fri, 02 Oct 2026 15:24:11 +0000
+Message-ID: <569475.c5955577030@nixpkgs.nixlore.dev>
+In-Reply-To: <569475@nixpkgs.nixlore.dev>
+References: <569475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264#issuecomment-5955506194
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569475#issuecomment-5955577030
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benaryorg Before/while you pour time into that: My LLM suggests that this `anyio` issue will also occur with newer Python versions, but doesn't currently because nixpkgs only has a recent version of Python 3.12 (namely `3.12.15`) but not of 3.13 and 3.14 so the point release that breaks `anyio` for these isn't in nixpkgs yet:
+## :white_check_mark: `nixpkgs-review` result
 
-* https://github.com/python/cpython/issues/156793
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-It also suggests that this is the `anyio` upstream fix (open PR as of writing from 14 hours ago):
+Command: `nixpkgs-review pr 569475`
+Commit: [`38fafd9cd2300174705c3c6c168b390111fc1a07`](https://github.com/NixOS/nixpkgs/commit/38fafd9cd2300174705c3c6c168b390111fc1a07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38fafd9cd2300174705c3c6c168b390111fc1a07..pull/569475/head))
+Merge: [`b58b48d5942e13474dfe787bf19e285f159a0170`](https://github.com/NixOS/nixpkgs/commit/b58b48d5942e13474dfe787bf19e285f159a0170)
 
-* https://github.com/agronholm/anyio/pull/1374
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/37024142415/attempts/1
 
-by nixpkgs contributor @philiptaron.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Open nixpkgs PR that would break it for all versions:
+- trayscale
 
-* https://github.com/NixOS/nixpkgs/pull/569174
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-but the proposed patch is part of that PR:
+- trayscale
 
-* https://github.com/NixOS/nixpkgs/pull/569174/changes/c0e4b6c229bd075e27e1ecae610c1b5cc236459d#diff-d17ab6763573bba09bf1438123217048a83138e8c3858095e102a440025731e5R45
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- trayscale
