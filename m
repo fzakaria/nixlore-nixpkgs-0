@@ -1,94 +1,56 @@
-From: "ficaa1" <17272851+ficaa1@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] micko: init at 0.8.0
-Date: Fri, 02 Oct 2026 10:10:53 +0000
-Message-ID: <569388.patch.990ba4fb8a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <569388@nixpkgs.nixlore.dev>
-References: <569388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wealthfolio-server: 3.8.0 -> 3.9.1, nixos/wealthfolio: new option
+Date: Fri, 02 Oct 2026 10:11:41 +0000
+Message-ID: <569389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569388/commits/990ba4fb8a4f9d4e7cfccc7f778bfd1651248727
-X-GitHub-Login: ficaa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569389
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build the Argo Workflows TUI from source, provide runtime commands, and run the upstream Go tests and installed version check.
+Updates the `wealthfolio-server` package to 3.9.1. It adds a few dependencies to allow for optional DB_ENCRYPTION.
+I added a new parameter in the nixos module to support this option.
 
-Assisted-by: Hermes Agent (OpenAI GPT-6.1-sol)
+Confirmed it ran correctly locally with `nix run`.
+
+Note: I also added an update script. I was not able to test if it updates the frontend hash automatically, but it should work if I'm not mistaken.
+
+Disclaimer: I used Gemini to troubleshoot the issues with CA certificates in tests and write the `sed` command.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mi/micko/package.nix | 66 +++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/mi/micko/package.nix
-
-diff --git a/pkgs/by-name/mi/micko/package.nix b/pkgs/by-name/mi/micko/package.nix
-new file mode 100644
-index 000000000000..4e49e9a3183f
---- /dev/null
-+++ b/pkgs/by-name/mi/micko/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  runtimeShell,
-+  kubectl,
-+  xdg-utils,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "micko";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ficaa1";
-+    repo = "micko";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SS5Bjal2/lQ9zmGFlRdyV+vUIVuNd+XRJF/ieVF+56E=";
-+  };
-+
-+  vendorHash = "sha256-Vie8cP+GurJevwwdG1OXPHCeYC6I1CbGhtm75broJwE=";
-+
-+  subPackages = [ "cmd/micko" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/ficaa1/micko/internal/buildinfo.Commit=e05032b"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace internal/app/pipe.go \
-+      --replace-fail '"/bin/sh"' '"${runtimeShell}"'
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    go test ./...
-+    runHook postCheck
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/micko \
-+      --suffix PATH : ${
-+        lib.makeBinPath ([ kubectl ] ++ lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ])
-+      }
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Keyboard-first terminal UI for Argo Workflows";
-+    homepage = "https://github.com/ficaa1/micko";
-+    changelog = "https://github.com/ficaa1/micko/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ficaa1 ];
-+    mainProgram = "micko";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/569389
+base-commit: dab8a58c2822d4bf4f580b909cf38185d4593223
