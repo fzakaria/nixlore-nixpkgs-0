@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 4.1.19 -> 4.1.22
-Date: Fri, 02 Oct 2026 17:25:45 +0000
-Message-ID: <569239.r5394746347@nixpkgs.nixlore.dev>
-In-Reply-To: <569239@nixpkgs.nixlore.dev>
-References: <569239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-09-20 -> 0-unstable-2026-09-25
+Date: Fri, 02 Oct 2026 17:25:52 +0000
+Message-ID: <569113.merged.1790961952@nixpkgs.nixlore.dev>
+In-Reply-To: <569113@nixpkgs.nixlore.dev>
+References: <569113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569239#pullrequestreview-5394746347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569113
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9c5f8613311fcef9a44b4cc5d720cbdf6abfb324.
