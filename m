@@ -1,15 +1,17 @@
-From: "levihuayuzhang" <levihuayuzhang@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_firefox-devedition_156.0b4_=E2=86=92_158.0b?= =?utf-8?q?eta?=
-Date: Fri, 02 Oct 2026 03:02:34 +0000
-Message-ID: <568222.closed.1790910154@nixpkgs.nixlore.dev>
-In-Reply-To: <568222@nixpkgs.nixlore.dev>
-References: <568222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stelliberty: 2.0.25 -> 2.0.36
+Date: Fri, 02 Oct 2026 07:55:20 +0000
+Message-ID: <568252.c5947752333@nixpkgs.nixlore.dev>
+In-Reply-To: <568252@nixpkgs.nixlore.dev>
+References: <568252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568222
-X-GitHub-Login: levihuayuzhang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568252#issuecomment-5947752333
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7673
