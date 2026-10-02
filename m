@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
-Date: Fri, 02 Oct 2026 20:36:07 +0000
-Message-ID: <563993.c5961044238@nixpkgs.nixlore.dev>
-In-Reply-To: <563993@nixpkgs.nixlore.dev>
-References: <563993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlMinimal: add httpsigSupport
+Date: Fri, 02 Oct 2026 21:10:46 +0000
+Message-ID: <563728.c5961540433@nixpkgs.nixlore.dev>
+In-Reply-To: <563728@nixpkgs.nixlore.dev>
+References: <563728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5961044238
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563728#issuecomment-5961540433
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this is a minor bump, I think that it makes sense to backport it. Any thoughts @ConnorBaker ?
+As an experimental feature I think it should stay explicit opt-in, especially as we have an upcoming NixOS stable release.
