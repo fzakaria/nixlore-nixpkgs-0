@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-z: 2.0.0 -> 2.0.1
-Date: Fri, 02 Oct 2026 05:22:31 +0000
-Message-ID: <569301.patch.f96e68f3b8a3@nixpkgs.nixlore.dev>
-In-Reply-To: <569301@nixpkgs.nixlore.dev>
-References: <569301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shaka-packager: pin abseil-cpp to 202601
+Date: Fri, 02 Oct 2026 05:28:22 +0000
+Message-ID: <569302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569301/commits/f96e68f3b8a3fc53e3e0281e2e3be96340b81d05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569302
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-z/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+abseil-cpp was bumped to 202608 in #559122. [shaka-packager broke][1] as it builds with `-Werror` while using functions which were deprecated by the abseil-cpp update. Unbreak shaka-packager by pinning abseil-cpp to the 202601 branch [used by upstream][2].
 
-diff --git a/pkgs/by-name/zs/zsh-z/package.nix b/pkgs/by-name/zs/zsh-z/package.nix
-index de418f0f4fa9..5f6a657341e7 100644
---- a/pkgs/by-name/zs/zsh-z/package.nix
-+++ b/pkgs/by-name/zs/zsh-z/package.nix
-@@ -6,7 +6,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-z";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   __structuredAttrs = true;
- 
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "agkozak";
-     repo = "zsh-z";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r12crTTTYRYztuTCz7/59d4ig/O1x+I7lvf4r+b2fFM=";
-+    hash = "sha256-3dDvvDoXfSZlFv0L5wQZW/v/3FdVS9U5gT/r9DfUvjk=";
-   };
- 
-   strictDeps = true;
+[1]: https://hydra.nixos.org/build/347275661
+[2]: https://github.com/shaka-project/shaka-packager/tree/v3.9.3/packager/third_party/abseil-cpp
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569302
+base-commit: 55ce8b46882d97694fccf0c326224d97ccaa6f43
