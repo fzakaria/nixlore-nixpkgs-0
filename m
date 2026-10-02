@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud35: 35.0.0 -> 35.0.1
-Date: Fri, 02 Oct 2026 18:22:07 +0000
-Message-ID: <568297.c5958650143@nixpkgs.nixlore.dev>
-In-Reply-To: <568297@nixpkgs.nixlore.dev>
-References: <568297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drawio: 31.4.5 -> 31.7.0
+Date: Fri, 02 Oct 2026 18:53:36 +0000
+Message-ID: <568372.c5959239321@nixpkgs.nixlore.dev>
+In-Reply-To: <568372@nixpkgs.nixlore.dev>
+References: <568372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568297#issuecomment-5958650143
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568372#issuecomment-5959239321
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569536
+31.7.0 released, if you want to push to that one instead
