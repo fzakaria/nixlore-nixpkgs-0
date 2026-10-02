@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mmfallacy" <mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.9.5 -> 2.9.6
-Date: Fri, 02 Oct 2026 13:04:27 +0000
-Message-ID: <569329.merged.1790946267@nixpkgs.nixlore.dev>
-In-Reply-To: <569329@nixpkgs.nixlore.dev>
-References: <569329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.7.1 -> 0.7.4
+Date: Fri, 02 Oct 2026 13:05:20 +0000
+Message-ID: <569169.r5392125147@nixpkgs.nixlore.dev>
+In-Reply-To: <569169@nixpkgs.nixlore.dev>
+References: <569169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569329
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569169#pullrequestreview-5392125147
+X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc939a17b15f32dc61dea1ddc43f0c0a6e787131.
+Approved.
+
+Reviewed-by: mmfallacy <mmfallacy@users.noreply.github.com>
