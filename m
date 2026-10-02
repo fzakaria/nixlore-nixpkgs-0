@@ -1,29 +1,29 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ferris-qq" <ferris-qq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] linuxPackages.nvidiaPackages: fetch open kernel module sources from NVIDIA, move nvidia-modprobe into nvidiaPackages
-Date: Fri, 02 Oct 2026 12:19:53 +0000
-Message-ID: <566223.c5952205147@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 13:53:12 +0000
+Message-ID: <566223.c5953913157@nixpkgs.nixlore.dev>
 In-Reply-To: <566223@nixpkgs.nixlore.dev>
 References: <566223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-5952205147
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566223#issuecomment-5953913157
+X-GitHub-Login: ferris-qq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiskae @ferris-qq this PR now also carries a verifier and a short doc.
+Thanks, the per-URL checks do catch the case they're for. As a negative control I pointed the NVIDIA URL of the 595.104.02 open sources at the 595.45.04 tarball: an ordinary build of that source stayed green (it only tried GitHub), while `verify.sh --path production.passthru.open` reported `HASH MISMATCH` for the NVIDIA URL and exited 1. Three things I noticed while running it at 04cb3cf:
 
-`maintainers/scripts/nvidia-source-hashes/verify.sh` walks `linuxPackages.nvidiaPackages`, picks up every component with a fixed-output `.src`, and builds one salted, single-URL derivation per URL, so each link is fetched and compared against the hash nixpkgs declares on its own. A normal build stops at the first URL that works, so a hash that matches only the GitHub archive or only the NVIDIA tarball stays unnoticed. Platform specific sources are evaluated for each supported platform and their URL and hash are transplanted onto the host derivation, which covers the 32-bit and aarch64 hashes without a builder for them. `--prefetch` prints the hash a URL currently serves, for version bumps.
+1. **A URL that doesn't exist fails the whole run.** `verify.sh --path passthru.open,passthru.modprobe` ends with
 
-`pkgs/os-specific/linux/nvidia-x11/README.md` covers adding and updating a driver, obtaining and checking hashes, and calling `mkDriver` with a version that is not in nixpkgs.
+   ```
+   58/60 URL(s) matched their declared hash, 2 failed: dc_570-passthru-modprobe-x86_64-u0 vulkan_beta-passthru-open-x86_64-u1
+   ```
 
-The script found a real problem on my refactor branch (#519313). The utility split there moves `settings.nix` and `persistenced.nix` from `sha256 = ...` to `hash = ...`, while `legacy_340` still carries nix32 hashes:
+   Those are the two 404s from my review (`nvidia-modprobe` has no `570.172.08` tag, and NVIDIA doesn't serve `NVIDIA-kernel-module-source-595.44.09`). A full run includes both checks, so it can't exit 0 on this tree. It will also happen on bumps: GitHub gets new releases later than NVIDIA's servers, which is the reason for this PR, so a fresh version can still be a 404 on GitHub. `--prefetch` is affected too: for `dc_570.passthru.modprobe` it prints the NVIDIA hash, which equals the declared one, then reports `1 hash(es) obtained, 1 failed` and exits 1.
 
-```
-error: hash '1ax4xn3nmxg1y6immq933cqzw6cj04x93saiasdc0kjlv0pvvnkn' does not include a type, nor is the type otherwise known from context
-```
+2. **libnvidia-container's nvidia-modprobe isn't checked.** It uses the `src` of `linuxPackages.nvidiaPackages.stable.modprobe.override { … }` with version 550.54.14, so it has both URLs as well. But it lives outside `linuxPackages.nvidiaPackages`, and `--list` has no entry for it. Both URLs matched when I checked them separately for the review, but the script won't see a later bump there.
 
-The same tree evaluates fine on this branch, so the split introduced it. I converted `legacy_340`'s four hashes to SRI there.
+3. **The versioned `name` from my review covers the case where nobody runs the script.** The open, modprobe, settings and persistenced sources are all still named `source`. I gave `production.open` beta's open hash, as if the version had been bumped and the hash forgotten. With beta's source already in the store, the build was green with no download and returned the 595.45.04 tree (`NVIDIA_VERSION = 595.45.04` in `version.mk`). This time I also tried the actual change: with `name = "${repo}-${tag}";` added to `fetchFromGithubOrNvidia`, the same mistake fails with `hash mismatch … got: sha256-fUUc…`, so the accident @Kiskae described is caught by an ordinary build. With the correct hash the source still matches, and `production.modprobe` and `libnvidia-container` still build with the change.
 
-AI disclosure: this comment was written with assistance from omp (DeepSeek V4.1 Flash).
+Disclosure: tested and drafted with help from Claude Code (Claude Opus 5.5).
