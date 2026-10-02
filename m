@@ -1,54 +1,48 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ceph: multiple fixes
-Date: Fri, 02 Oct 2026 02:13:17 +0000
-Message-ID: <569264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ceph: bump python to 3.14
+Date: Fri, 02 Oct 2026 02:13:18 +0000
+Message-ID: <569264.patch.0a737e454c04@nixpkgs.nixlore.dev>
+In-Reply-To: <569264@nixpkgs.nixlore.dev>
+References: <569264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264/commits/0a737e454c04a2fc66581c9dc0b037f780b78673
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A vendored patch is pulled in to provide compiler compatibility, and Python is bumped to 3.14.
+A dependency fails to build on Python 3.12, and bumping the version was already preliminarily tested.
 
-- Fixes #569044
-- Fixes #560235
-- Tests for `x86_64-linux`: https://hydra.cloud.bsocat.net/eval/1517567
-- Should not be backported; [it is not required as of time of writing](https://hydra.nixos.org/build/347814038), and the Python bump should ideally hit with the next NixOS release
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: benaryorg <binary@benary.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569264
-base-commit: b6b4035ae18d572b48abbd7c96fe314fc2b04599
+ pkgs/by-name/ce/ceph/python-env.nix | 2 +-
+ pkgs/by-name/ce/ceph/scope.nix      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ce/ceph/python-env.nix b/pkgs/by-name/ce/ceph/python-env.nix
+index 78c5df5a17f2..1f666db28310 100644
+--- a/pkgs/by-name/ce/ceph/python-env.nix
++++ b/pkgs/by-name/ce/ceph/python-env.nix
+@@ -9,7 +9,7 @@ ceph-python.withPackages (
+     ceph-python-common
+ 
+     # build time
+-    cython_0
++    cython
+ 
+     # debian/control
+     bcrypt
+diff --git a/pkgs/by-name/ce/ceph/scope.nix b/pkgs/by-name/ce/ceph/scope.nix
+index 6efdb5319cdf..563e9a2733a7 100644
+--- a/pkgs/by-name/ce/ceph/scope.nix
++++ b/pkgs/by-name/ce/ceph/scope.nix
+@@ -5,7 +5,7 @@ lib.makeScope pkgs.newScope (self: {
+   ceph-rocksdb = self.callPackage ./rocksdb.nix { };
+ 
+   # to get an idea which Python versions are supported by Ceph, see upstream `do_cmake.sh` (see `PYBUILD=` variable)
+-  ceph-python = self.callPackage ({ python312 }: python312) { };
++  ceph-python = self.callPackage ({ python314 }: python314) { };
+   ceph-python-common = self.callPackage ./python-common.nix { };
+   ceph-python-env = self.callPackage ./python-env.nix { };
+ 
