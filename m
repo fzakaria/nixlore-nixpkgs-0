@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kanidm: add entry management
-Date: Fri, 02 Oct 2026 14:01:20 +0000
-Message-ID: <568179.r5392706240@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 14:10:38 +0000
+Message-ID: <568179.c5954345486@nixpkgs.nixlore.dev>
 In-Reply-To: <568179@nixpkgs.nixlore.dev>
 References: <568179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568179#pullrequestreview-5392706240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568179#issuecomment-5954345486
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+> This looks good to me. Can you add to the nixos release notes so that it gets a bit more visibility? Would be great for people to leverage this instead of kanidm-provision.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Done! I've added an entry to the release notes
