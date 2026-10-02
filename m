@@ -1,46 +1,36 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rayfish: init at 0.5.21
-Date: Fri, 02 Oct 2026 07:48:29 +0000
-Message-ID: <561773.c5947669821@nixpkgs.nixlore.dev>
-In-Reply-To: <561773@nixpkgs.nixlore.dev>
-References: <561773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/{k3s,rke2}: avoid IFD when generating auto-deploy chart manifests
+Date: Fri, 02 Oct 2026 13:03:14 +0000
+Message-ID: <561842.r5392104618@nixpkgs.nixlore.dev>
+In-Reply-To: <561842@nixpkgs.nixlore.dev>
+References: <561842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561773#issuecomment-5947669821
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561842#pullrequestreview-5392104618
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 561773`
-Commit: [`033ac32fd82553805d3bf1822a1211b6b5eaa5d5`](https://github.com/NixOS/nixpkgs/commit/033ac32fd82553805d3bf1822a1211b6b5eaa5d5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/033ac32fd82553805d3bf1822a1211b6b5eaa5d5..pull/561773/head))
-Merge: [`6bcbf00cda41929d2069656c4bf8437152fc38e8`](https://github.com/NixOS/nixpkgs/commit/6bcbf00cda41929d2069656c4bf8437152fc38e8)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/36977440353/attempts/1
+Command: `nixpkgs-review pr 561842 --package k3s.tests`
+Commit: `011c1bdb102b0191d091f747cbefff1539f3a96d`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- rayfish
+  :white_check_mark: 6 packages built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- k3s.tests.auto-deploy
+- k3s.tests.configuration
+- k3s.tests.etcd
+- k3s.tests.image-upgrade
+- k3s.tests.multi-node
+- k3s.tests.single-node
 
-- rayfish
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- rayfish
+Reviewed-by: maevii <maevii@users.noreply.github.com>
