@@ -1,27 +1,31 @@
-From: "abus-sh" <abus-sh@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cogfly: init at 1.2.5
-Date: Thu, 01 Oct 2026 23:42:19 +0000
-Message-ID: <560694.rc4161579467@nixpkgs.nixlore.dev>
-In-Reply-To: <560694.rc4160180918@nixpkgs.nixlore.dev>
-References: <560694@nixpkgs.nixlore.dev> <560694.rc4160180918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-unfuck: use cizra fork
+Date: Fri, 02 Oct 2026 01:52:39 +0000
+Message-ID: <560901.r5387539414@nixpkgs.nixlore.dev>
+In-Reply-To: <560901@nixpkgs.nixlore.dev>
+References: <560901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560694#discussion_r4161579467
-X-GitHub-Login: abus-sh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560901#pullrequestreview-5387539414
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cogfly/package.nix b/pkgs/by-name/co/cogfly/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  mitmCache = pkgs.gradle.fetchDeps {
-> +    pkg = finalAttrs.finalPackage;
-> +    data = ./deps.json;
-> +  };
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +  __darwinAllowLocalNetworking = true;
+Approved.
 
-Done! Thanks for catching that.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560901`
+Commit: `7f35bd27e86432df3012bd79d8259cb908acaa3e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dwarf-fortress-packages.dwarf-fortress_0_47_05
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
