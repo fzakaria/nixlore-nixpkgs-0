@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastcore: 2.2.30 -> 2.2.32
-Date: Fri, 02 Oct 2026 14:28:44 +0000
-Message-ID: <569467.patch.3d39712fd84b@nixpkgs.nixlore.dev>
-In-Reply-To: <569467@nixpkgs.nixlore.dev>
-References: <569467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add ornicar
+Date: Fri, 02 Oct 2026 14:29:19 +0000
+Message-ID: <569428.rc4166676022@nixpkgs.nixlore.dev>
+In-Reply-To: <569428.patch.9c2749628c6f@nixpkgs.nixlore.dev>
+References: <569428@nixpkgs.nixlore.dev> <569428.patch.9c2749628c6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569467/commits/3d39712fd84bc3d1c8c173ec1e664df6a8a4c98b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569428#discussion_r4166676022
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
-index e0128257c601..4e0095294ad3 100644
---- a/pkgs/development/python-modules/fastcore/default.nix
-+++ b/pkgs/development/python-modules/fastcore/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastcore";
--  version = "2.2.30";
-+  version = "2.2.32";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastai";
-     repo = "fastcore";
-     tag = finalAttrs.version;
--    hash = "sha256-FRPsVrLrcy6iy6zyHp2suP/Y6GmyjrxzDb/LpPUboj4=";
-+    hash = "sha256-MUc+/wWIVF7aeVHKOfng4uwsPEiXlKhYNBgfIJy/go8=";
-   };
- 
-   build-system = [ setuptools ];
+If you actually plan to rename your nixpkgs ID, please also update the packages you maintain. This ID is used there.
+
+https://github.com/NixOS/nixpkgs/blob/454e8846b30ebb7d7a76fa411d12c320f215cf5e/pkgs/by-name/fi/fishnet/package.nix#L77
+https://github.com/NixOS/nixpkgs/blob/454e8846b30ebb7d7a76fa411d12c320f215cf5e/pkgs/by-name/st/stockfish/package.nix#L119
