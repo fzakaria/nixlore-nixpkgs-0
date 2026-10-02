@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare-lsp: init at 0.2.1
-Date: Fri, 02 Oct 2026 15:15:46 +0000
-Message-ID: <567177.c5955444800@nixpkgs.nixlore.dev>
-In-Reply-To: <567177@nixpkgs.nixlore.dev>
-References: <567177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flirc: 3.27.15 -> 3.27.19
+Date: Fri, 02 Oct 2026 15:22:52 +0000
+Message-ID: <567182.r5393562856@nixpkgs.nixlore.dev>
+In-Reply-To: <567182@nixpkgs.nixlore.dev>
+References: <567182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567177#issuecomment-5955444800
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567182#pullrequestreview-5393562856
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7674
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
