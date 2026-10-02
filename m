@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 26.06 -> 26.09
-Date: Fri, 02 Oct 2026 15:06:59 +0000
-Message-ID: <566767.r5393392814@nixpkgs.nixlore.dev>
-In-Reply-To: <566767@nixpkgs.nixlore.dev>
-References: <566767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [release-26.05] typesense: 29.0 -> 29.1; python3Packages.typesense: 1.1.1 -> 1.3.0
+Date: Fri, 02 Oct 2026 15:29:35 +0000
+Message-ID: <567055.c5955673244@nixpkgs.nixlore.dev>
+In-Reply-To: <567055@nixpkgs.nixlore.dev>
+References: <567055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566767#pullrequestreview-5393392814
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567055#issuecomment-5955673244
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+github was slow and flaky yesterday, it could be an event that got dropped
