@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] projectdo: init at 1.0.0
-Date: Thu, 01 Oct 2026 18:30:01 +0000
-Message-ID: <444705.rc4159004350@nixpkgs.nixlore.dev>
-In-Reply-To: <444705.patch.beb52b7f7969@nixpkgs.nixlore.dev>
-References: <444705@nixpkgs.nixlore.dev> <444705.patch.beb52b7f7969@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 16:02:26 +0000
+Message-ID: <444705.rc4167487806@nixpkgs.nixlore.dev>
+In-Reply-To: <444705.rc4159004350@nixpkgs.nixlore.dev>
+References: <444705@nixpkgs.nixlore.dev> <444705.rc4159004350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705#discussion_r4159004350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444705#discussion_r4167487806
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postCheck
 > +  '';
 
-Is this not the default?
+Removed the override of `checkPhase`; `doCheck` doesn't appear to be enabled by default (nixos/rfcs#95)
