@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 9.11 -> 9.12
-Date: Fri, 02 Oct 2026 21:42:16 +0000
-Message-ID: <564032.merged.1790977336@nixpkgs.nixlore.dev>
-In-Reply-To: <564032@nixpkgs.nixlore.dev>
-References: <564032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
+Date: Fri, 02 Oct 2026 21:52:36 +0000
+Message-ID: <563993.c5962065476@nixpkgs.nixlore.dev>
+In-Reply-To: <563993@nixpkgs.nixlore.dev>
+References: <563993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564032
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5962065476
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 61e5855af40ac08cd17844e193851b4c4f15caf4.
+@ConnorBaker the userspace libraries actively verify the version of the kernel module in use and switching the driver doesn't (usually) update the active kernel module. But it does immediately update the userspace libraries.
+
+So after switching any use of the libraries in /run/hardware-driver will be unreliable. This check can be suppressed with an environment variable but presumably the API is unstable and this is why the check exists.
+
+Functionally we'd need to decouple the userspace libraries from the current-system and instead couple it to the active module version to make this work.
+
+The only (limited) exception is libcuda for the purposes of forward compatibility.
