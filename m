@@ -1,21 +1,54 @@
-From: "s-cerevisiae" <s-cerevisiae@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
-Date: Fri, 02 Oct 2026 06:24:21 +0000
-Message-ID: <558575.c5946689128@nixpkgs.nixlore.dev>
-In-Reply-To: <558575@nixpkgs.nixlore.dev>
-References: <558575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/kavita: improve credential management
+Date: Fri, 02 Oct 2026 07:21:56 +0000
+Message-ID: <558963.c5947302184@nixpkgs.nixlore.dev>
+In-Reply-To: <558963@nixpkgs.nixlore.dev>
+References: <558963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#issuecomment-5946689128
-X-GitHub-Login: s-cerevisiae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558963#issuecomment-5947302184
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I'm against this as a user of Pi; the JS runtime Bun has the worst quality among existing implementations especially after the port to Rust. I've been following their progress and it resulted in pure disappointment.
+## :white_check_mark: `nixpkgs-review` result
 
-They currently have 10,103 unsafe blocks in the code, most of which are blatantly unsound with no safe usage possible and has many [immediate UBs](https://github.com/oven-sh/bun/blob/468efacace06d28645b2f65d45212f0a370c34a2/src/jsc/VirtualMachine.rs#L964) sprinkled throughout the codebase (this one results in UB whenever it's called, I can find dozens more if you want).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Most importantly the maintainers behind Bun didn't demonstrate their ability to fix or improve the current situation; the count of unsound unsafe blocks in the project has not been decreasing since the initial port, and it's easy to tell that they don't know what is correct from their docs and publications. I can't trust such a program on my machine even if it's run by myself, and can't imagine how bad it can be for agents to execute code with it.
+Command: `nixpkgs-review pr 558963`
+Commit: [`d1b7397c024e1651165fe62489dbb5261baec3dd`](https://github.com/NixOS/nixpkgs/commit/d1b7397c024e1651165fe62489dbb5261baec3dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1b7397c024e1651165fe62489dbb5261baec3dd..pull/558963/head))
+Merge: [`a76bed2f4be619b7d38b009f8357e0369e21cbb5`](https://github.com/NixOS/nixpkgs/commit/a76bed2f4be619b7d38b009f8357e0369e21cbb5)
 
-Thanks for your work, but please don't do this.
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/36977409865/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
