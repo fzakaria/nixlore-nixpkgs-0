@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "barrettruth" <barrettruth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 154.0.8037.92 -> 154.0.8037.97
-Date: Fri, 02 Oct 2026 21:22:42 +0000
-Message-ID: <569512.merged.1790976162@nixpkgs.nixlore.dev>
-In-Reply-To: <569512@nixpkgs.nixlore.dev>
-References: <569512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimdoc-language-server: fix license
+Date: Fri, 02 Oct 2026 21:28:22 +0000
+Message-ID: <569517.r5397025053@nixpkgs.nixlore.dev>
+In-Reply-To: <569517@nixpkgs.nixlore.dev>
+References: <569517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569512
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569517#pullrequestreview-5397025053
+X-GitHub-Login: barrettruth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as daa225bcc784c18af26224ca497d0177459b802b.
+Approved.
+
+good catch
+
+Reviewed-by: barrettruth <barrettruth@users.noreply.github.com>
