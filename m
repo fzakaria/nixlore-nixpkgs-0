@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andreasuvoss" <andreasuvoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-09-22 -> sdk-v0.0.5-unstable-2026-10-02
-Date: Fri, 02 Oct 2026 10:40:09 +0000
-Message-ID: <569306.c5950579468@nixpkgs.nixlore.dev>
-In-Reply-To: <569306@nixpkgs.nixlore.dev>
-References: <569306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.application-insights: 2.0.0b1 -> 2.0.0b2
+Date: Fri, 02 Oct 2026 10:42:59 +0000
+Message-ID: <569390.r5390883031@nixpkgs.nixlore.dev>
+In-Reply-To: <569390@nixpkgs.nixlore.dev>
+References: <569390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569306#issuecomment-5950579468
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569390#pullrequestreview-5390883031
+X-GitHub-Login: andreasuvoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: andreasuvoss <andreasuvoss@users.noreply.github.com>
