@@ -1,19 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnmon: 0.3.6 -> 0.4.0
-Date: Fri, 02 Oct 2026 16:06:28 +0000
-Message-ID: <569491.r5394012730@nixpkgs.nixlore.dev>
-In-Reply-To: <569491@nixpkgs.nixlore.dev>
-References: <569491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: switch to llvmPackages_22
+Date: Fri, 02 Oct 2026 16:08:05 +0000
+Message-ID: <569474.c5956333180@nixpkgs.nixlore.dev>
+In-Reply-To: <569474@nixpkgs.nixlore.dev>
+References: <569474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569491#pullrequestreview-5394012730
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569474#issuecomment-5956333180
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 569474`
+Commit: `e2c8b3970303ead896b124473a9e6762744f03cf`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- clickhouse
+- clickhouse-lts
