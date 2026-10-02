@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrar-free: 0.3.3 -> 0.3.4
-Date: Fri, 02 Oct 2026 12:58:15 +0000
-Message-ID: <569441.patch.074b93c0a650@nixpkgs.nixlore.dev>
-In-Reply-To: <569441@nixpkgs.nixlore.dev>
-References: <569441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.9.5 -> 2.9.6
+Date: Fri, 02 Oct 2026 12:58:31 +0000
+Message-ID: <569329.c5952883654@nixpkgs.nixlore.dev>
+In-Reply-To: <569329@nixpkgs.nixlore.dev>
+References: <569329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569441/commits/074b93c0a6502531e60ef09b9b7116fea0501d81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569329#issuecomment-5952883654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrar-free/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SchahinRohani wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unrar-free/package.nix b/pkgs/by-name/un/unrar-free/package.nix
-index 4fe0e9d8d41c..1c43932a0842 100644
---- a/pkgs/by-name/un/unrar-free/package.nix
-+++ b/pkgs/by-name/un/unrar-free/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unrar-free";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitLab {
-     owner = "bgermann";
-     repo = "unrar-free";
-     tag = finalAttrs.version;
--    hash = "sha256-3eI8vWc6E+gj+LwBG6jG1l8h8EXXcAQ44W0ALzwOOFg=";
-+    hash = "sha256-Eg5yGDtmaJLmUHWY5jdvhFtyPxMWWuWBrKR8noZqZw8=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: SchahinRohani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: SchahinRohani is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
