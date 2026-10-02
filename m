@@ -1,21 +1,26 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: Patch to ensure compatibility with pandoc <3.8
-Date: Thu, 01 Oct 2026 21:43:42 +0000
-Message-ID: <557907.c5941274257@nixpkgs.nixlore.dev>
-In-Reply-To: <557907@nixpkgs.nixlore.dev>
-References: <557907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elk: init at 1.0.1; nixos/elk: init
+Date: Fri, 02 Oct 2026 13:58:58 +0000
+Message-ID: <557977.r5392679499@nixpkgs.nixlore.dev>
+In-Reply-To: <557977@nixpkgs.nixlore.dev>
+References: <557977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557907#issuecomment-5941274257
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557977#pullrequestreview-5392679499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ???? So do I have to resolve suggestions instead of force pushing the changes?
-> 
-> Now it is closed and there is no option to merge.
+Thanks for contributing to the documentation
 
-You would normally make the changes, amend them to relevant commits and then force push.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-But you seem to have squashed the entire history of nixpkgs into one commit, which doesn't have any history in common with master, so GitHub automatically closes the PR.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
