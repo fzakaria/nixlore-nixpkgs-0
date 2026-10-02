@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "not-my-profile" <not-my-profile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_4: 5.4.7 -> 5.4.9
-Date: Fri, 02 Oct 2026 13:28:26 +0000
-Message-ID: <569266.c5953416239@nixpkgs.nixlore.dev>
-In-Reply-To: <569266@nixpkgs.nixlore.dev>
-References: <569266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport release-26.05] nixpkgs-update: update links after move to NixOS org
+Date: Fri, 02 Oct 2026 13:29:50 +0000
+Message-ID: <569448.r5392358750@nixpkgs.nixlore.dev>
+In-Reply-To: <569448@nixpkgs.nixlore.dev>
+References: <569448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569266#issuecomment-5953416239
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569448#pullrequestreview-5392358750
+X-GitHub-Login: not-my-profile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you have access to some remote builders (the nix-community  one), then it's easy to run a nixpkgs-review over there (lua rebuilds are not THAT huge). Otherwise I would build the interpreter plus some of the popular/core packages and see if that's fine. I encourage you to apply for a nix-community builder access if you haven't done it by now. As a maintainer you are legitimate to do so.
+Approved.
+
+Reviewed-by: not-my-profile <not-my-profile@users.noreply.github.com>
