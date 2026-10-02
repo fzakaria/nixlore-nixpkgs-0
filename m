@@ -1,17 +1,17 @@
-From: "cakeforcat" <cakeforcat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plenty: init at 0.1.0
-Date: Fri, 02 Oct 2026 20:41:05 +0000
-Message-ID: <566012.c5961120609@nixpkgs.nixlore.dev>
-In-Reply-To: <566012@nixpkgs.nixlore.dev>
-References: <566012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: 0.0.36 -> 0.0.38
+Date: Fri, 02 Oct 2026 20:51:35 +0000
+Message-ID: <565819.c5961282840@nixpkgs.nixlore.dev>
+In-Reply-To: <565819@nixpkgs.nixlore.dev>
+References: <565819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566012#issuecomment-5961120609
-X-GitHub-Login: cakeforcat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565819#issuecomment-5961282840
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this ready to be packaged in Nixpkgs yet? It only has 4 stars on GitHub as of me writing this.
+> But now it is, so I'd say we can merge it, no?
 
-I think so? The app is incredibly simple, so there's not much else that would be developed
+0.0.38 is marked as pre-release, but the changes are pretty small, so yes I guess, were you able to test it?
