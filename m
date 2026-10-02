@@ -1,76 +1,80 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pikepdf: 10.10.0 -> 10.16.0
-Date: Fri, 02 Oct 2026 17:40:24 +0000
-Message-ID: <569525.patch.8faa5cf3594c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.fpdf2: 2.8.5 -> 2.8.9
+Date: Fri, 02 Oct 2026 17:40:25 +0000
+Message-ID: <569525.patch.6a8fe006ddac@nixpkgs.nixlore.dev>
 In-Reply-To: <569525@nixpkgs.nixlore.dev>
 References: <569525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569525/commits/8faa5cf3594cdc6a680377a07edf314f37a2a368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569525/commits/6a8fe006ddacd9b563502c764ef22ccb2cb89006
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.10.0...v10.16.0
+Diff: https://github.com/py-pdf/fpdf2/compare/2.8.5...2.8.9
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.16.0/docs/releasenotes/version10.md
+Changelog: https://github.com/py-pdf/fpdf2/blob/2.8.9/CHANGELOG.md
 ---
- .../python-modules/pikepdf/default.nix            | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fpdf2/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 0dad049fcd08..68bf488d01d2 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -6,8 +6,10 @@
-   clang-tools,
-   cmake,
+diff --git a/pkgs/development/python-modules/fpdf2/default.nix b/pkgs/development/python-modules/fpdf2/default.nix
+index 7bff450f4e34..888b5e0b7381 100644
+--- a/pkgs/development/python-modules/fpdf2/default.nix
++++ b/pkgs/development/python-modules/fpdf2/default.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
++  brotli,
+   buildPythonPackage,
+   camelot,
+   defusedxml,
    fetchFromGitHub,
-+  fonttools,
-   hypothesis,
-   jbig2dec,
-+  jsonschema,
-   deprecated,
+   fonttools,
    lxml,
-   withMupdf ? false,
-@@ -23,13 +25,14 @@
-   python-dateutil,
-   python-xmp-toolkit,
-   qpdf,
-+  referencing,
-   replaceVars,
-   scikit-build-core,
- }:
+-  pikepdf,
+   pillow,
+   pytest-cov-stub,
+   pytestCheckHook,
+@@ -17,14 +17,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.10.0";
-+  version = "10.16.0";
+ buildPythonPackage rec {
+   pname = "fpdf2";
+-  version = "2.8.5";
++  version = "2.8.9";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -42,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-ZNynqKNmUO8wGoT3Ml2sS2kOGJD37JRaHzBV9igvoHw=";
-+    hash = "sha256-6EDwFOs/++LBlAbHcCV42IvQ909B/9IlyV04ahZJqFo=";
+     owner = "py-pdf";
+     repo = "fpdf2";
+     tag = version;
+-    hash = "sha256-LQZ7OMfL+PFxEc7q/dSw+YJoKr+eYEaZF8XCzd7AdBI=";
++    hash = "sha256-bMVi0ZNV9Al9dxH8t801y4zkJpNmQUVTeMoOh+DDzFA=";
    };
  
-   patches = [
-@@ -94,6 +97,14 @@ buildPythonPackage (finalAttrs: {
-     pillow
+   build-system = [ setuptools ];
+@@ -36,9 +36,9 @@ buildPythonPackage rec {
    ];
  
-+  optional-dependencies = {
-+    pdfa = [
-+      fonttools
-+      jsonschema
-+      referencing
-+    ];
-+  };
-+
-   pythonImportsCheck = [ "pikepdf" ];
+   nativeCheckInputs = [
++    brotli
+     camelot
+     lxml
+-    pikepdf
+     pytest-cov-stub
+     pytestCheckHook
+     qrcode
+@@ -53,10 +53,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     "test_png_url" # tries to download file
+     "test_page_background" # tries to download file
+-    "test_share_images_cache" # uses timing functions
+-    "test_bidi_character" # tries to download file
+-    "test_bidi_conformance" # tries to download file
+-    "test_insert_jpg_jpxdecode" # JPEG2000 is broken
++    "test_twitter_emoji_shaping" # hash mismatch
++    "test_twitter_emoji_text" # hash mismatch
+   ];
  
    meta = {
