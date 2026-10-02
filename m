@@ -1,15 +1,26 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 154.0.8037.92 -> 154.0.8037.97
-Date: Fri, 02 Oct 2026 17:06:13 +0000
-Message-ID: <569470.merged.1790960773@nixpkgs.nixlore.dev>
-In-Reply-To: <569470@nixpkgs.nixlore.dev>
-References: <569470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lk-jwt-service: 0.4.4 -> 0.8.0
+Date: Fri, 02 Oct 2026 17:06:24 +0000
+Message-ID: <569498.r5394574931@nixpkgs.nixlore.dev>
+In-Reply-To: <569498@nixpkgs.nixlore.dev>
+References: <569498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569470
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569498#pullrequestreview-5394574931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a95b0de7735e8181edae102c23b0857d453d2d3.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
