@@ -1,81 +1,57 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [staging-26.05] poppler: 26.06.0 -> 26.10.0
-Date: Fri, 02 Oct 2026 17:59:01 +0000
-Message-ID: <569531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Fri, 02 Oct 2026 17:59:02 +0000
+Message-ID: <569531.patch.ca5dc746ce64@nixpkgs.nixlore.dev>
+In-Reply-To: <569531@nixpkgs.nixlore.dev>
+References: <569531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531/commits/ca5dc746ce642999ddb7bfdf6c828a58de369efd
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [26.07.0](https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.06.0...poppler-26.07.0)
-- [26.08.0](https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.07.0...poppler-26.08.0)
-- [26.09.0](https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.08.0...poppler-26.09.0)
-- [26.10.0](https://gitlab.freedesktop.org/poppler/poppler/-/compare/poppler-26.09.0...poppler-26.10.0)
-
-Gdal needs some manual patching since master is already on `3.13+`.
-
-Backports: #546126
-Backports: #548228
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-    - [x] `cups-filters`
-    - [x] `inkscape`
-    - [x] `scribus`
-    - [x] `gegl`
-    - [x] `vips`
-    - [x] `gdal`
-    - [x] `python-poppler-qt5`
-    - [x] `pkg-config`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Successfully built the following dependencies:
-  - [x] `atril`
-  - [x] `diffpdf`
-  - [x] `enlightenment.efl`
-  - [x] `gimp`
-  - [x] `kdePackages.calligra`
-  - [x] `kdePackages.poppler`
-  - [x] `libreoffice-collabora`
-  - [x] `libreoffice-fresh`
-  - [x]  `libreoffice-still`
-  - [x] `miktex`
-  - [x] `qpdfview`
-  - [x] `python3Packages.python-poppler`
-  - [x] `tumbler`
-  - [x] `zathuraPkgs.zathura_pdf_poppler`
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit aeac5f8550eee870bfce858ab9b5a717571bad1b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569531
-base-commit: f275619679c0870e89923b04bc60947fccb1e16b
+ pkgs/development/libraries/poppler/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 5e5d94f2aa34..988fadb886cd 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchFromGitLab,
++  fetchpatch,
+   cairo,
+   clang-tools,
+   cmake,
+@@ -62,7 +63,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "poppler-${suffix}";
+-  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
++  version = "26.06.0";
+ 
+   outputs = [
+     "out"
+@@ -74,6 +75,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-TLTlo9yMte7HUciiPIuhn2H5be3AzQfSruawyOLPa6Q=";
+   };
+ 
++  patches = [
++    # Backports Darwin crash fix from upstream
++    # https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1743
++    (fetchpatch {
++      name = "darwin-mutex-lock-crash.patch";
++      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/08f4bca6a669f9fce75dbab743db559a86591738.patch";
++      hash = "sha256-+eWqVK/v3Ys9k2+z/dCoS2o82m039UER1StMUW4PIgM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja
