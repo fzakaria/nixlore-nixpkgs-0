@@ -1,24 +1,23 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add ornicar
-Date: Fri, 02 Oct 2026 14:14:29 +0000
-Message-ID: <569428.rc4166550920@nixpkgs.nixlore.dev>
-In-Reply-To: <569428.rc4166520117@nixpkgs.nixlore.dev>
-References: <569428@nixpkgs.nixlore.dev> <569428.rc4166520117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engelsystem: 3.7.0 -> 3.7.1
+Date: Fri, 02 Oct 2026 14:15:52 +0000
+Message-ID: <569211.r5392859195@nixpkgs.nixlore.dev>
+In-Reply-To: <569211@nixpkgs.nixlore.dev>
+References: <569211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569428#discussion_r4166550920
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569211#pullrequestreview-5392859195
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -29249,12 +29249,6 @@
->      name = "Thiago K. Okada";
+Approved.
 
-It seems the GitHub review comment is not pointing to the intended diff because of this large file.
-I reviewed about.
+Ok, the NixOS test failure seems to be a preexisting issue, not sure when that broke. The relevant lines mangle a CSRF token somehow and HTTP 419 would indicate that somehow the token ended up invalid, perhaps the token format changed in some way that broke the processing code in the test?
 
-```diff
--    githubId = 140370;
-```
+Considering the security implications, I'd say we go ahead with the update anyways and try to fix the NixOS test independently.
+
+Thanks for the PR!
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
