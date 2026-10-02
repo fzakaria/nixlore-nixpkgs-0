@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: 0.19.1 -> 0.20.0
-Date: Fri, 02 Oct 2026 03:40:42 +0000
-Message-ID: <569263.c5945180326@nixpkgs.nixlore.dev>
-In-Reply-To: <569263@nixpkgs.nixlore.dev>
-References: <569263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 2.4.1 -> 2.4.2
+Date: Fri, 02 Oct 2026 03:41:18 +0000
+Message-ID: <569275.c5945185441@nixpkgs.nixlore.dev>
+In-Reply-To: <569275@nixpkgs.nixlore.dev>
+References: <569275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569263#issuecomment-5945180326
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569275#issuecomment-5945185441
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: genga898 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 569275`
+Commit: [`2a8fbb33d56a088eac8d7bf71154fb7bf1ba236e`](https://github.com/NixOS/nixpkgs/commit/2a8fbb33d56a088eac8d7bf71154fb7bf1ba236e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a8fbb33d56a088eac8d7bf71154fb7bf1ba236e..pull/569275/head))
+Merge: [`11646159eea8377ed2b0d6372491493ad00ec1d4`](https://github.com/NixOS/nixpkgs/commit/11646159eea8377ed2b0d6372491493ad00ec1d4)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/36960824377/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
