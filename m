@@ -1,34 +1,17 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croaring: Add `shymega` as maintainer of package
-Date: Fri, 02 Oct 2026 15:03:48 +0000
-Message-ID: <569479.patch.4aca0e91fa44@nixpkgs.nixlore.dev>
-In-Reply-To: <569479@nixpkgs.nixlore.dev>
-References: <569479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python313: 3.13.15 -> 3.13.16; python314: 3.14.7 -> 3.14.8
+Date: Fri, 02 Oct 2026 15:04:11 +0000
+Message-ID: <569174.r5393363445@nixpkgs.nixlore.dev>
+In-Reply-To: <569174@nixpkgs.nixlore.dev>
+References: <569174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569479/commits/4aca0e91fa44c648ec4217237da4606acde8a3db
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569174#pullrequestreview-5393363445
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croaring/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
-index 7bde08508c2e..3816795127e8 100644
---- a/pkgs/by-name/cr/croaring/package.nix
-+++ b/pkgs/by-name/cr/croaring/package.nix
-@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
-       asl20
-       mit
-     ];
--    maintainers = with lib.maintainers; [ hythera ];
-+    maintainers = with lib.maintainers; [
-+      hythera
-+      shymega
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
