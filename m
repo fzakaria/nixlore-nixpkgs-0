@@ -1,29 +1,15 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cline: init at 3.0.65
-Date: Fri, 02 Oct 2026 10:45:22 +0000
-Message-ID: <568905.rc4165010398@nixpkgs.nixlore.dev>
-In-Reply-To: <568905.patch.d6b380c5cf7a@nixpkgs.nixlore.dev>
-References: <568905@nixpkgs.nixlore.dev> <568905.patch.d6b380c5cf7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] subtitleedit: re-add at 5.2.0
+Date: Fri, 02 Oct 2026 10:53:19 +0000
+Message-ID: <568903.c5950817008@nixpkgs.nixlore.dev>
+In-Reply-To: <568903@nixpkgs.nixlore.dev>
+References: <568903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568905#discussion_r4165010398
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568903#issuecomment-5950817008
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cline/package.nix b/pkgs/by-name/cl/cline/package.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +    longDescription = ''
-> +      Cline is an open-source autonomous AI coding agent that runs inside
-> +      your editor or terminal. It reads files, writes code, runs terminal
-> +      commands, and fixes errors while keeping you in control through structured
-> +      plan-and-act steps.
-> +    '';
-> +    homepage = "https://cline.bot";
-> +    changelog = "https://github.com/cline/cline/blob/main/apps/cli/CHANGELOG.md";
-
-```suggestion
-    changelog = "https://github.com/cline/cline/blob/${finalAttrs.src.tag}/apps/cli/CHANGELOG.md";
-```
+with regards to my use of libxcursor specifically, that just happened to be the library that was very obviously missing. it's entirely possible and quite likely some others are needed.
