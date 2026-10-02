@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-data: 0.38.20231116 -> 0-unstable-2026-10-08
-Date: Fri, 02 Oct 2026 02:32:37 +0000
-Message-ID: <567367.c5944523740@nixpkgs.nixlore.dev>
-In-Reply-To: <567367@nixpkgs.nixlore.dev>
-References: <567367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-verge-rev: 2.5.2 -> 2.5.10
+Date: Fri, 02 Oct 2026 03:22:31 +0000
+Message-ID: <567454.rc4162594115@nixpkgs.nixlore.dev>
+In-Reply-To: <567454.rc4120349143@nixpkgs.nixlore.dev>
+References: <567454@nixpkgs.nixlore.dev> <567454.rc4120349143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567367#issuecomment-5944523740
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567454#discussion_r4162594115
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+> @@ -83,10 +83,16 @@
+>  
+>        networking.firewall.checkReversePath = lib.mkIf cfg.tunMode (lib.mkDefault "loose");
+>  
+> -      systemd.services.clash-verge = lib.mkIf cfg.serviceMode {
+> +      systemd.services.clash-verge-service = lib.mkIf cfg.serviceMode {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3363
+This matches upstream’s unit name. The Linux installer creates `${SERVICE_SLUG}.service`, resulting in clash-verge-service.service. https://github.com/clash-verge-rev/clash-verge-service-ipc/blob/f4fdade4bbdb9a0007341651d96a3921286c2a8d/src/channel.rs#L14
