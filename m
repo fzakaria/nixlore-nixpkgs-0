@@ -1,36 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: 3.9.16 -> 3.10.0
-Date: Fri, 02 Oct 2026 01:42:27 +0000
-Message-ID: <569260.patch.ad97bd774c63@nixpkgs.nixlore.dev>
-In-Reply-To: <569260@nixpkgs.nixlore.dev>
-References: <569260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xapp: 3.2.2 -> 3.2.3
+Date: Fri, 02 Oct 2026 01:50:53 +0000
+Message-ID: <569257.c5944099196@nixpkgs.nixlore.dev>
+In-Reply-To: <569257@nixpkgs.nixlore.dev>
+References: <569257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569260/commits/ad97bd774c630085e096b8158f916df05a1b3df6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569257#issuecomment-5944099196
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maven/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 1532cf179cffe35d1cb25b9c1eedcd0396145b29 → 7e860623f62e4a10fdb4df922ec084b8b26b6603
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index 43c4799a1254..e8b3d3f9c7ad 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "maven";
--  version = "3.9.16";
-+  version = "3.10.0";
- 
-   src = fetchurl {
-     url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/apache-maven-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-gP/KIq7Z6LlxOiMvM5T9gdfyAyLfde/bKwR9vT46I7s=";
-+    hash = "sha256-pGzFG8dPoj/SZ8eguRMrFG3PUm2mDTGqUXTlZWMung4=";
-   };
- 
-   sourceRoot = ".";
+Expand this for a reproducible command.
+```sh
+npb --base 1532cf179cffe35d1cb25b9c1eedcd0396145b29 --head 1532cf179cffe35d1cb25b9c1eedcd0396145b29 --patch 1532cf179cffe35d1cb25b9c1eedcd0396145b29...7e860623f62e4a10fdb4df922ec084b8b26b6603 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 27 packages
+- `cinnamon-gsettings-overrides`
+- `cinnamon-screensaver`
+- `cinnamon-session`
+- `cinnamon`
+- `hypnotix`
+- `nemo-fileroller`
+- `nemo-preview`
+- `nemo-python`
+- `nemo-seahorse`
+- `nemo-with-extensions`
+- `nemo`
+- `pix`
+- `python313Packages.python-xapp`
+- `python314Packages.python-xapp`
+- `sticky`
+- `themechanger`
+- `timeshift-minimal`
+- `timeshift-unwrapped`
+- `timeshift`
+- `warpinator`
+- `xapp-thumbnailers`
+- `xapp`
+- `xdg-desktop-portal-xapp`
+- `xed-editor`
+- `xfce4-settings`
+- `xreader`
+- `xviewer`
+
+### `aarch64-linux`
+
+✅ → ✅ · 27 packages
+- `cinnamon-gsettings-overrides`
+- `cinnamon-screensaver`
+- `cinnamon-session`
+- `cinnamon`
+- `hypnotix`
+- `nemo-fileroller`
+- `nemo-preview`
+- `nemo-python`
+- `nemo-seahorse`
+- `nemo-with-extensions`
+- `nemo`
+- `pix`
+- `python313Packages.python-xapp`
+- `python314Packages.python-xapp`
+- `sticky`
+- `themechanger`
+- `timeshift-minimal`
+- `timeshift-unwrapped`
+- `timeshift`
+- `warpinator`
+- `xapp-thumbnailers`
+- `xapp`
+- `xdg-desktop-portal-xapp`
+- `xed-editor`
+- `xfce4-settings`
+- `xreader`
+- `xviewer`
+
+### `aarch64-darwin`
+
+No changes.
