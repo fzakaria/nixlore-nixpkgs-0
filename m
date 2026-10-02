@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
-Date: Fri, 02 Oct 2026 21:37:17 +0000
-Message-ID: <563993.c5961873263@nixpkgs.nixlore.dev>
-In-Reply-To: <563993@nixpkgs.nixlore.dev>
-References: <563993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: 9.11 -> 9.12
+Date: Fri, 02 Oct 2026 21:42:16 +0000
+Message-ID: <564032.merged.1790977336@nixpkgs.nixlore.dev>
+In-Reply-To: <564032@nixpkgs.nixlore.dev>
+References: <564032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5961873263
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564032
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot think of why we shouldn’t backport releases of LTS branches.
-
-@Kiskae can you elaborate on how driver updates for LTS branches are disruptive? Especially for people who are doing frequent updates, who I would expect to be exactly those most familiar with rebuilds?
+Merged into staging as 61e5855af40ac08cd17844e193851b4c4f15caf4.
