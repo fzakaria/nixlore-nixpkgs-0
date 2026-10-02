@@ -1,43 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.textual-textarea: 0.18.4 -> 0.18.5
-Date: Fri, 02 Oct 2026 11:03:46 +0000
-Message-ID: <569399.patch.6272e3b3c6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.textual-fastdatatable: 0.19.2 -> 0.19.3
+Date: Fri, 02 Oct 2026 11:03:47 +0000
+Message-ID: <569399.patch.9dc8dbcf045f@nixpkgs.nixlore.dev>
 In-Reply-To: <569399@nixpkgs.nixlore.dev>
 References: <569399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569399/commits/6272e3b3c6ae7653ad7d8cffe2ee610403921c94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569399/commits/9dc8dbcf045f375404e8402aed90a7e5f1852ec6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/textual-textarea/compare/v0.18.4...v0.18.5
+Diff: https://github.com/tconbeer/textual-fastdatatable/compare/v0.19.2...v0.19.3
 
-Changelog: https://github.com/tconbeer/textual-textarea/releases/tag/v0.18.5
+Changelog: https://github.com/tconbeer/textual-fastdatatable/releases/tag/v0.19.3
 ---
- pkgs/development/python-modules/textual-textarea/default.nix | 4 ++--
+ .../python-modules/textual-fastdatatable/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual-textarea/default.nix b/pkgs/development/python-modules/textual-textarea/default.nix
-index f51a136caeb5..9eab850cb4dd 100644
---- a/pkgs/development/python-modules/textual-textarea/default.nix
-+++ b/pkgs/development/python-modules/textual-textarea/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/textual-fastdatatable/default.nix b/pkgs/development/python-modules/textual-fastdatatable/default.nix
+index 9a6d11953bde..5526251e06e6 100644
+--- a/pkgs/development/python-modules/textual-fastdatatable/default.nix
++++ b/pkgs/development/python-modules/textual-fastdatatable/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "textual-textarea";
--  version = "0.18.4";
-+  version = "0.18.5";
+   pname = "textual-fastdatatable";
+-  version = "0.19.2";
++  version = "0.19.3";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
+@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
      owner = "tconbeer";
-     repo = "textual-textarea";
+     repo = "textual-fastdatatable";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-gZHxIvN3jDVWchctI6P/gv9qG3A0McGfeaI1AaeW2X0=";
-+    hash = "sha256-Te4CJHRavdaQuSPhmR2KhuLJL1dASC30b2r0MiiCy0g=";
+-    hash = "sha256-buOgvDFzK6wRrzm7AvT7BFFzHbCNEqX3OVsFS1FyJio=";
++    hash = "sha256-7joocouG80vyGvGMOw09vgvzex0+38PBZA+6kDrORIY=";
    };
  
    build-system = [ hatchling ];
