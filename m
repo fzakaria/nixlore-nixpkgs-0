@@ -1,36 +1,27 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{k3s,rke2}: avoid IFD when generating auto-deploy chart manifests
-Date: Fri, 02 Oct 2026 13:03:14 +0000
-Message-ID: <561842.r5392104618@nixpkgs.nixlore.dev>
-In-Reply-To: <561842@nixpkgs.nixlore.dev>
-References: <561842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccase: init at 0.5.1
+Date: Fri, 02 Oct 2026 14:25:47 +0000
+Message-ID: <561703.c5954604181@nixpkgs.nixlore.dev>
+In-Reply-To: <561703@nixpkgs.nixlore.dev>
+References: <561703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561842#pullrequestreview-5392104618
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561703#issuecomment-5954604181
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 561842 --package k3s.tests`
-Commit: `011c1bdb102b0191d091f747cbefff1539f3a96d`
+Command: `nixpkgs-review pr 561703`
+Commit: `9670cbfb0d7794b5919de5d0d3c95c12723bf9af`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  ✅ 1 package built:
 
-- k3s.tests.auto-deploy
-- k3s.tests.configuration
-- k3s.tests.etcd
-- k3s.tests.image-upgrade
-- k3s.tests.multi-node
-- k3s.tests.single-node
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+- ccase
