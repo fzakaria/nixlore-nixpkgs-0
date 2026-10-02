@@ -1,39 +1,15 @@
-From: "Karolis Stasaitis" <contact@carlossless.io>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty-bin: 0.49.1 -> 0.49.2
-Date: Fri, 02 Oct 2026 10:10:10 +0000
-Message-ID: <569387.patch.9c081c7b8676@nixpkgs.nixlore.dev>
-In-Reply-To: <569387@nixpkgs.nixlore.dev>
-References: <569387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] signal-desktop: 8.25.0 -> 8.26.0
+Date: Fri, 02 Oct 2026 10:10:51 +0000
+Message-ID: <569086.merged.1790935851@nixpkgs.nixlore.dev>
+In-Reply-To: <569086@nixpkgs.nixlore.dev>
+References: <569086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569387/commits/9c081c7b8676953aacf43d4226dd755f52056fe7
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569086
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ki/kitty-bin/package.nix b/pkgs/by-name/ki/kitty-bin/package.nix
-index d6f54515c06f..4613e18acd8a 100644
---- a/pkgs/by-name/ki/kitty-bin/package.nix
-+++ b/pkgs/by-name/ki/kitty-bin/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "kitty-bin";
--  version = "0.49.1";
-+  version = "0.49.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/kovidgoyal/kitty/releases/download/v${finalAttrs.version}/kitty-${finalAttrs.version}.dmg";
--    hash = "sha256-0li23KsYZqm8RWxVs3VMbN9qemqT0DhHUnVnW7nyBTo=";
-+    hash = "sha256-5SS4lBRdict2tYTjqWkRlq5Wv6MdUThKRKp3QlK3zvc=";
-   };
- 
-   nativeBuildInputs = [ _7zz ];
+Merged into release-26.05 as 817bf21a3d6d20cd036ded1ebb385eb353971971.
