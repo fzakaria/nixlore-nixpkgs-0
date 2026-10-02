@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "backuitist" <backuitist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elk: init at 1.0.1; nixos/elk: init
-Date: Fri, 02 Oct 2026 13:58:58 +0000
-Message-ID: <557977.r5392679499@nixpkgs.nixlore.dev>
-In-Reply-To: <557977@nixpkgs.nixlore.dev>
-References: <557977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ente-desktop: 1.7.24 -> 1.7.27
+Date: Fri, 02 Oct 2026 20:22:50 +0000
+Message-ID: <557792.c5960852869@nixpkgs.nixlore.dev>
+In-Reply-To: <557792@nixpkgs.nixlore.dev>
+References: <557792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557977#pullrequestreview-5392679499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557792#issuecomment-5960852869
+X-GitHub-Login: backuitist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+See https://github.com/NixOS/nixpkgs/pull/569544
