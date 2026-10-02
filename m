@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apidog: 2.8.48 -> 2.8.49
-Date: Fri, 02 Oct 2026 16:03:22 +0000
-Message-ID: <569493.patch.69d8f87a9a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <569493@nixpkgs.nixlore.dev>
-References: <569493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zlib: fix shared library with modern llvm bintools
+Date: Fri, 02 Oct 2026 16:05:44 +0000
+Message-ID: <569494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569493/commits/69d8f87a9a8b9feb49317f1440c1ce1327d8178a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569494
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apidog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On FreeBSD and other platforms using modern bintools, the linker will fail if given undefined versions in the version map.
 
-diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-index 078aefe7f3b4..125017415a1e 100644
---- a/pkgs/by-name/ap/apidog/package.nix
-+++ b/pkgs/by-name/ap/apidog/package.nix
-@@ -7,11 +7,11 @@
- 
- let
-   pname = "apidog";
--  version = "2.8.48";
-+  version = "2.8.49";
- 
-   src = fetchurl {
-     url = "https://file-assets.apidog.com/download/${version}/Apidog-${version}.AppImage";
--    hash = "sha256-wBpJ8GuJg0sOjrbf/dRyOes/6SUJig9JA7YU5spHoP4=";
-+    hash = "sha256-FLngkXkwo3oiDNbB0wVJFoJKs60wWCNB5wVjieq3tgQ=";
-   };
- 
-   appimageContents = appimageTools.extract {
+The zlib configure script in its infinite wisdom uses an incorrect version script during its test compile to determine if shared libraries work, so always fails.
+
+## Things done
+Add a `--undefined-flag` linker flag when needed.
+
+This change is necessary to cross-build bootstrap tarballs for FreeBSD.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569494
+base-commit: c068c41e59c474a1f2b5f0533af4e621f0b5fa91
