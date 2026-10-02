@@ -1,27 +1,29 @@
 From: "kabiroberai" <kabiroberai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
-Date: Fri, 02 Oct 2026 01:10:09 +0000
-Message-ID: <548520.rc4161996515@nixpkgs.nixlore.dev>
-In-Reply-To: <548520.rc4161869305@nixpkgs.nixlore.dev>
-References: <548520@nixpkgs.nixlore.dev> <548520.rc4161869305@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 01:18:14 +0000
+Message-ID: <548520.rc4162033395@nixpkgs.nixlore.dev>
+In-Reply-To: <548520.patch.3f59d3e721f7@nixpkgs.nixlore.dev>
+References: <548520@nixpkgs.nixlore.dev> <548520.patch.3f59d3e721f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#discussion_r4161996515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#discussion_r4162033395
 X-GitHub-Login: kabiroberai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xadi/package.nix b/pkgs/by-name/xa/xadi/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/xt/xtool/package.nix b/pkgs/by-name/xt/xtool/package.nix
+> @@ -0,0 +1,142 @@
 > [...]
+> +      --replace-fail '#if os(Linux) || os(Windows) || os(Android)' '#if os(Linux) || os(Windows) || os(Android) || os(macOS)'
+> +  '';
 > +
-> +    patchShebangs ${dirOf buildScript} ArtifactBundle
-> +  ''
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    # TODO: https://github.com/xtool-org/xadi/pull/3
-> +    # use stdenv's deployment target, which ldc's runtime is built for
-> +    substituteInPlace macOS/build.sh --replace-fail 'export MACOSX_DEPLOYMENT_TARGET=11.0' ""
-> +    substituteInPlace macOS/build.sh --replace-fail /usr/bin/libtool libtool
+> +  # swift test needs Xcode's XCTest on macOS
+> +  doCheck = !stdenv.hostPlatform.isDarwin;
+> +
+> +  postInstall = ''
+> +    # libXADI comes from the xadi dependency, which swiftpmInstallPhase doesn't install
 
-okay did it https://github.com/xtool-org/xadi/commit/e8f19022f8500eb4cee62145e114041d7ec8afc6
+> which swiftpmInstallPhase doesn't install
+
+tangential but is this a bug with `swiftpmInstallPhase`? presumably it should be installing any dynamic libraries in the dependency closure that don't come from an external nix-vendored library?
