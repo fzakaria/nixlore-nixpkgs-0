@@ -1,64 +1,51 @@
-From: "toonn" <toonn@toonn.io>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] joypixels: 9.0.0 -> 11.0.0
-Date: Fri, 02 Oct 2026 12:39:43 +0000
-Message-ID: <569431.patch.29a9f533d084@nixpkgs.nixlore.dev>
-In-Reply-To: <569431@nixpkgs.nixlore.dev>
-References: <569431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] kanidm_1_9: mark as unsupported; kanidm_1_10: mark as unsupported
+Date: Fri, 02 Oct 2026 12:40:36 +0000
+Message-ID: <569432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569431/commits/29a9f533d0844c829bebc9c63442e8dc9a3bac51
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569432
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joypixels/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Manual Backport of #569179
 
-diff --git a/pkgs/by-name/jo/joypixels/package.nix b/pkgs/by-name/jo/joypixels/package.nix
-index caf74efdda80..4630cbb39ff7 100644
---- a/pkgs/by-name/jo/joypixels/package.nix
-+++ b/pkgs/by-name/jo/joypixels/package.nix
-@@ -14,7 +14,7 @@ let
-       darwin = rec {
-         systemTag = "nix-darwin";
-         capitalized = systemTag;
--        fontFile = "JoyPixels-SBIX.ttf";
-+        fontFile = "joypixels-sbix.ttf";
-       };
-     }
-     .${kernel.name} or {
-@@ -78,7 +78,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "joypixels";
--  version = "9.0.0";
-+  version = "11.0.0";
- 
-   src =
-     assert !acceptLicense -> throwLicense;
-@@ -88,9 +88,9 @@ stdenv.mkDerivation rec {
-       url = "https://cdn.joypixels.com/distributions/${systemTag}/font/${version}/${fontFile}";
-       sha256 =
-         {
--          darwin = "sha256-muUxXzz8BePyPsiZocYvM0ebM1H+u84ysN5YUvsMLiU=";
-+          darwin = "sha256-NDxhHgnHDenHict39V4W8mLJIqpmBfmDYfsRx7Es06s=";
-         }
--        .${kernel.name} or "sha256-pmGsVgYSK/c5OlhOXhNlRBs/XppMXmsHcZeSmIkuED4=";
-+        .${kernel.name} or "sha256-taHKy2rin1SE24BKnB8LZ662U8MO9HL5if3+mHQ38Io=";
-     };
- 
-   dontUnpack = true;
-@@ -106,10 +106,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Finest emoji you can use legally (formerly EmojiOne)";
-     longDescription = ''
--      Updated for 2024! JoyPixels 9.0 includes 3,820 originally crafted icon
--      designs and is 100% Unicode 15.1 compatible. We offer the largest
--      selection of files ranging from png, svg, iconjar, and fonts (sprites
--      available upon request).
-+      Updated for 2026! 3,991 originally-crafted emoji, Unicode 17 compatible.
-     '';
-     homepage = "https://www.joypixels.com/fonts";
-     hydraPlatforms = [ ]; # Just a binary file download, nothing to cache.
+Not sure why the Backport failed. Manually it worked without any problems.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569432
+base-commit: 9d18fec86670fd58aba6cc4720162d249a25eb12
