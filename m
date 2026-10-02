@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
-Date: Mon, 28 Sep 2026 09:37:23 +0000
-Message-ID: <532141.c5867332977@nixpkgs.nixlore.dev>
-In-Reply-To: <532141@nixpkgs.nixlore.dev>
-References: <532141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
+Date: Fri, 02 Oct 2026 18:38:56 +0000
+Message-ID: <532402.c5958921417@nixpkgs.nixlore.dev>
+In-Reply-To: <532402@nixpkgs.nixlore.dev>
+References: <532402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532141#issuecomment-5867332977
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402#issuecomment-5958921417
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #567810
+Hi, it seems this PR no longer include any bump. Is that intentional?
