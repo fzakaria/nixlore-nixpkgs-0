@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatten-references-graph: add reorder DSL primitive for explicit flatten order
-Date: Fri, 02 Oct 2026 14:30:04 +0000
-Message-ID: <544325.merged.1790951404@nixpkgs.nixlore.dev>
-In-Reply-To: <544325@nixpkgs.nixlore.dev>
-References: <544325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] geoserver: 2.28.4 -> 3.0.0
+Date: Fri, 02 Oct 2026 21:34:56 +0000
+Message-ID: <544111.c5961841251@nixpkgs.nixlore.dev>
+In-Reply-To: <544111@nixpkgs.nixlore.dev>
+References: <544111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544111#issuecomment-5961841251
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92dbc7bac4e3440cb65d489c9ba2b0ad96b8f1b8.
+@NixOS/geospatial rebased. I think it'd be nice to have this for the next release.
