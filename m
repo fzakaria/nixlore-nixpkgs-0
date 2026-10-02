@@ -1,48 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greed: 4.5 -> 5.2
-Date: Fri, 02 Oct 2026 23:05:51 +0000
-Message-ID: <569610.c5962858912@nixpkgs.nixlore.dev>
-In-Reply-To: <569610@nixpkgs.nixlore.dev>
-References: <569610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.26 -> 1.4.27
+Date: Fri, 02 Oct 2026 23:13:20 +0000
+Message-ID: <569612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569610#issuecomment-5962858912
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #569602.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 569610`
-Commit: [`5a3513697a8eea35924ee06d28a4956857d5ec3c`](https://github.com/NixOS/nixpkgs/commit/5a3513697a8eea35924ee06d28a4956857d5ec3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a3513697a8eea35924ee06d28a4956857d5ec3c..pull/569610/head))
-Merge: [`3d5d6207d9f3fc5af305eabff63c90a6008bef67`](https://github.com/NixOS/nixpkgs/commit/3d5d6207d9f3fc5af305eabff63c90a6008bef67)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/37075445053/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greed
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greed
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- greed
+GitHub: https://github.com/NixOS/nixpkgs/pull/569612
+base-commit: daa225bcc784c18af26224ca497d0177459b802b
