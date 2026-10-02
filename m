@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ruben-C7" <Ruben-C7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: 5.8 -> 5.9
-Date: Fri, 02 Oct 2026 12:57:16 +0000
-Message-ID: <569439.patch.04b51535b83f@nixpkgs.nixlore.dev>
-In-Reply-To: <569439@nixpkgs.nixlore.dev>
-References: <569439@nixpkgs.nixlore.dev>
+Subject: rustdesk: hash mismatch in source.drv on nixos-unstable
+Date: Fri, 02 Oct 2026 12:57:43 +0000
+Message-ID: <569440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569439/commits/04b51535b83ff0e69642b0030b4a5246ba36629f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569440
+X-GitHub-Login: Ruben-C7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/entr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/by-name/en/entr/package.nix b/pkgs/by-name/en/entr/package.nix
-index cb687415995e..a0f85fd6b963 100644
---- a/pkgs/by-name/en/entr/package.nix
-+++ b/pkgs/by-name/en/entr/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "entr";
--  version = "5.8";
-+  version = "5.9";
- 
-   src = fetchurl {
-     url = "https://eradman.com/entrproject/code/entr-${finalAttrs.version}.tar.gz";
--    hash = "sha256-3Jor3FVrK+kAwdjN9DLeJkkt5a8/+t4ADUv9l/MSK/s=";
-+    hash = "sha256-DvLOfbcoFnhEqRkElEzQfHzMb9MEG4ScrYYSJNEGqEU=";
-   };
- 
-   postPatch = ''
+When building `rustdesk` (version 1.5.0) on `nixos-unstable`, the build fails due to a fixed-output derivation hash mismatch in `source.drv` (specifically after checking out the `libs/hbb_common` submodule).
+
+### Steps to reproduce
+
+```bash
+nix build nixpkgs#rustdesk
+```
+
+### Error message
+
+```text
+source> Submodule path 'libs/hbb_common': checked out '229b904508364c8997aad0fb5af57effac859f60'
+source> removing '.git'...
+error: hash mismatch in fixed-output derivation '/nix/store/...-source.drv':
+       specified: sha256-xuIUWxicsqCJoKRvIDy0YISCHK3qolf1nWS3XMAM3PM=
+          got:    sha256-1xa7X+swBIb8Lz3c6m8SeNZAiJWNCUpw+UbdSsMkeSk=
+error: Cannot build '...-rustdesk-1.5.0.drv'.
+       Reason: 1 dependency failed.
+```
+
+### Metadata
+
+- system: `"x86_64-linux"`
+- channel: `nixos-unstable`
+- package: `pkgs.rustdesk` (1.5.0)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569440
