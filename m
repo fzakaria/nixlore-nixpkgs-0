@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yle-dl: 20260716 -> 20261002
-Date: Fri, 02 Oct 2026 19:35:45 +0000
-Message-ID: <569552.patch.24ee8b576cda@nixpkgs.nixlore.dev>
-In-Reply-To: <569552@nixpkgs.nixlore.dev>
-References: <569552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] simplex-chat-desktop: 7.0.2 -> 7.0.3
+Date: Fri, 02 Oct 2026 19:36:12 +0000
+Message-ID: <569553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569552/commits/24ee8b576cda98dfd328d2a3ddddde76b1b76b2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yl/yle-dl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #569419.
 
-diff --git a/pkgs/by-name/yl/yle-dl/package.nix b/pkgs/by-name/yl/yle-dl/package.nix
-index fba634b54c33..9288a4e41b61 100644
---- a/pkgs/by-name/yl/yle-dl/package.nix
-+++ b/pkgs/by-name/yl/yle-dl/package.nix
-@@ -8,13 +8,13 @@
- }:
- 
- let
--  version = "20260716";
-+  version = "20261002";
- 
-   src = fetchFromGitHub {
-     owner = "aajanki";
-     repo = "yle-dl";
-     tag = "releases/${version}";
--    hash = "sha256-UU1IWvg6uwsjnnBcv1WgQMxcraBZQwDYVAQ+58DrzFo=";
-+    hash = "sha256-1dbj7SEqiwmc52Y3xmyoeOshVUOB33xD/7wQHsfpmX8=";
-   };
- in
- python3Packages.buildPythonApplication {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569553
+base-commit: 217609880bfa1c95dde23df8119852126ebd597b
