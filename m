@@ -1,42 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.astropy-helpers: add pkg-resources-backport
-Date: Fri, 02 Oct 2026 22:30:24 +0000
-Message-ID: <569606.patch.cf9fd2c4b035@nixpkgs.nixlore.dev>
-In-Reply-To: <569606@nixpkgs.nixlore.dev>
-References: <569606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.optim: Fix build
+Date: Fri, 02 Oct 2026 22:30:29 +0000
+Message-ID: <569594.c5962492894@nixpkgs.nixlore.dev>
+In-Reply-To: <569594@nixpkgs.nixlore.dev>
+References: <569594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569606/commits/cf9fd2c4b03582d77164b1f59688d5b132254a44
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569594#issuecomment-5962492894
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/astropy-helpers/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/astropy-helpers/default.nix b/pkgs/development/python-modules/astropy-helpers/default.nix
-index f0938e83a7ab..2b0539e5cf73 100644
---- a/pkgs/development/python-modules/astropy-helpers/default.nix
-+++ b/pkgs/development/python-modules/astropy-helpers/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  pkg-resources-backport,
- }:
- 
- buildPythonPackage rec {
-@@ -22,7 +23,10 @@ buildPythonPackage rec {
-     ./python-imp.patch
-   ];
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    pkg-resources-backport
-+  ];
- 
-   pythonImportsCheck = [ "astropy_helpers" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569594 --additional-package octavePackages.optim.tests`
+Commit: `0fc96fdb97a1c8a48edfff53675364f8df4b394d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- octavePackages.optim.tests.testOctaveBuildEnv
+- octavePackages.optim.tests.testOctavePkgTests
+
+  ✅ 1 package built:
+
+- octavePackages.optim
