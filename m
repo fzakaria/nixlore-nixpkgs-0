@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lua5_5: 5.5.0 -> 5.5.1
-Date: Fri, 02 Oct 2026 03:03:25 +0000
-Message-ID: <569199.closed.1790910205@nixpkgs.nixlore.dev>
+Date: Fri, 02 Oct 2026 03:03:27 +0000
+Message-ID: <569199.reopened.1790910207@nixpkgs.nixlore.dev>
 In-Reply-To: <569199@nixpkgs.nixlore.dev>
 References: <569199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
