@@ -1,57 +1,52 @@
 From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] poppler: fix mat2 build on Darwin by backporting upstream bugfix
-Date: Fri, 02 Oct 2026 17:59:02 +0000
-Message-ID: <569531.patch.ca5dc746ce64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] poppler: add gtk3 to test closure for unit tests
+Date: Fri, 02 Oct 2026 17:59:03 +0000
+Message-ID: <569531.patch.a8c7f83b23c1@nixpkgs.nixlore.dev>
 In-Reply-To: <569531@nixpkgs.nixlore.dev>
 References: <569531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531/commits/ca5dc746ce642999ddb7bfdf6c828a58de369efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569531/commits/a8c7f83b23c1261e79a1dee8b3e281e51173934b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aeac5f8550eee870bfce858ab9b5a717571bad1b)
+(cherry picked from commit 0d6d1e535f58b354b262bc56c96a365bcbb21d2c)
 ---
- pkgs/development/libraries/poppler/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/poppler/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 5e5d94f2aa34..988fadb886cd 100644
+index 988fadb886cd..b04dcd0e1dd0 100644
 --- a/pkgs/development/libraries/poppler/default.nix
 +++ b/pkgs/development/libraries/poppler/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchFromGitLab,
-+  fetchpatch,
-   cairo,
-   clang-tools,
-   cmake,
-@@ -62,7 +63,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poppler-${suffix}";
--  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
-+  version = "26.06.0";
+@@ -40,6 +40,7 @@
+   cups-filters,
+   gdal,
+   gegl,
++  gtk3,
+   inkscape,
+   scribus,
+   vips,
+@@ -195,9 +196,17 @@ stdenv.mkDerivation (finalAttrs: {
+       gdal = gdal.override { usePoppler = true; };
+       python-poppler-qt5 = python3.pkgs.poppler-qt5;
  
-   outputs = [
-     "out"
-@@ -74,6 +75,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-TLTlo9yMte7HUciiPIuhn2H5be3AzQfSruawyOLPa6Q=";
+-      pkg-config = testers.hasPkgConfigModules {
+-        package = finalAttrs.finalPackage;
+-      };
++      pkg-config =
++        testers.hasPkgConfigModules {
++          package = finalAttrs.finalPackage;
++        }
++        // lib.optionalAttrs (!minimal) {
++          # Poppler skips tests unless GTK3 is detected; add to closure
++          poppler-with-gtk-tests = finalAttrs.finalPackage.overrideAttrs (old: {
++            pname = "${old.pname}-gtk-tests";
++            buildInputs = old.buildInputs ++ [ gtk3 ];
++          });
++        };
+     };
    };
  
-+  patches = [
-+    # Backports Darwin crash fix from upstream
-+    # https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1743
-+    (fetchpatch {
-+      name = "darwin-mutex-lock-crash.patch";
-+      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/08f4bca6a669f9fce75dbab743db559a86591738.patch";
-+      hash = "sha256-+eWqVK/v3Ys9k2+z/dCoS2o82m039UER1StMUW4PIgM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     ninja
