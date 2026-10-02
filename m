@@ -1,48 +1,90 @@
 From: "Romain Delhommais" <romain@delhommais.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wealthfolio-server: add updateScript
-Date: Fri, 02 Oct 2026 10:11:42 +0000
-Message-ID: <569389.patch.3894b553b047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wealthfolio-server: 3.8.0 -> 3.9.1
+Date: Fri, 02 Oct 2026 10:11:43 +0000
+Message-ID: <569389.patch.e5d0b8a4a931@nixpkgs.nixlore.dev>
 In-Reply-To: <569389@nixpkgs.nixlore.dev>
 References: <569389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569389/commits/3894b553b04789754222168d72eabe8e428e560c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569389/commits/e5d0b8a4a9312e237bd091cb1b4edc056b43a4a8
 X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Bumps version and hashes
+- Adds `pkg-config`, `openssl`, `cacert` to fix the new optional
+  database encryption dependencies
+- Patches test environment to preserve `SSL_CERT_FILE` injection in the
+  sandbox
 ---
- pkgs/by-name/we/wealthfolio-server/package.nix | 5 +++++
- pkgs/by-name/we/wealthfolio-server/update.sh   | 6 ++++++
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/by-name/we/wealthfolio-server/update.sh
+ .../by-name/we/wealthfolio-server/package.nix | 32 ++++++++++++++++---
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
-index 406c0cc7f896..a0f94eb7ecab 100644
+index a0f94eb7ecab..b2266801dda9 100644
 --- a/pkgs/by-name/we/wealthfolio-server/package.nix
 +++ b/pkgs/by-name/we/wealthfolio-server/package.nix
-@@ -78,6 +78,11 @@ rustPlatform.buildRustPackage (
-         --set WF_STATIC_DIR "$out/share/wealthfolio/dist"
-     '';
+@@ -8,6 +8,9 @@
+   pnpmConfigHook,
+   nodejs,
+   makeWrapper,
++  pkg-config,
++  openssl,
++  cacert,
+ }:
  
-+    passthru = {
-+      inherit frontend;
-+      updateScript = ./update.sh;
+ rustPlatform.buildRustPackage (
+@@ -28,7 +31,7 @@ rustPlatform.buildRustPackage (
+ 
+         pnpm = pnpm_10;
+         fetcherVersion = 3;
+-        hash = "sha256-P7N2Y41W467PxEcg6EGBuEB1s6n7wfQh4Rg2Mv8z8bs=";
++        hash = "sha256-1Oz+A+afc2AxSHKfVzMRAGrQvoYpa5TSTrMQjNiK/kw=";
+       };
+ 
+       nativeBuildInputs = [
+@@ -54,20 +57,39 @@ rustPlatform.buildRustPackage (
+     __structuredAttrs = true;
+ 
+     pname = "wealthfolio-server";
+-    version = "3.8.0";
++    version = "3.9.1";
+ 
+     src = fetchFromGitHub {
+       owner = "wealthfolio";
+       repo = "wealthfolio";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-5CqLHnwBzqA+yf/sQM2ie3xuO+5aM5EDA0bhZ6r1VIM=";
++      hash = "sha256-ozdNgUytQMWzPf7N+8x2boNC/GgxMmzGzAnioGW20VA=";
+     };
+ 
+     cargoRoot = ".";
+     buildAndTestSubdir = "apps/server";
+-    cargoHash = "sha256-PFMmpQhQubMzomvLWMJZrriH9emwEzO/rTFCovzFt6w=";
++    cargoHash = "sha256-skElXNXFcTwPv+rLKY90He8XLZfVrOJ8jYC4kL2vj9c=";
+ 
+-    nativeBuildInputs = [ makeWrapper ];
++    env = {
++      OPENSSL_NO_VENDOR = 1;
++      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 +    };
 +
-     meta = {
-       description = "Self-hosted web app for Wealthfolio";
-       homepage = "https://wealthfolio.app/";
-diff --git a/pkgs/by-name/we/wealthfolio-server/update.sh b/pkgs/by-name/we/wealthfolio-server/update.sh
-new file mode 100644
-index 000000000000..c3916f8f8012
---- /dev/null
-+++ b/pkgs/by-name/we/wealthfolio-server/update.sh
-@@ -0,0 +1,6 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash
-+#!nix-shell -p nix-update
++    nativeBuildInputs = [
++      makeWrapper
++      pkg-config
++    ];
 +
-+nix-update wealthfolio-server
-+nix-update --version=skip wealthfolio-server.frontend
++    buildInputs = [ openssl ];
++
++    postPatch = ''
++      # The configuration tests intentionally wipe the environment to simulate a blank slate.
++      # This strips Nix's injected SSL_CERT_FILE. We use sed to patch the test files
++      # so that whenever they clear the environment, they immediately re-inject the cert path.
++      find apps/server/tests -type f -name "*.rs" -exec sed -i \
++        -e 's/\.env_clear()/.env_clear().env("SSL_CERT_FILE", std::env::var("SSL_CERT_FILE").unwrap_or_default())/g' \
++        {} +
++    '';
+ 
+     postInstall = ''
+       mkdir -p $out/share/wealthfolio/dist
