@@ -1,50 +1,244 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: 8.28.0 -> 8.29.0
-Date: Fri, 02 Oct 2026 15:32:48 +0000
-Message-ID: <569483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 8.28.0 -> 8.29.0
+Date: Fri, 02 Oct 2026 15:32:49 +0000
+Message-ID: <569483.patch.c1dee2b80125@nixpkgs.nixlore.dev>
+In-Reply-To: <569483@nixpkgs.nixlore.dev>
+References: <569483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569483/commits/c1dee2b801253e97c88f82900d6a5cbecc48f7fe
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/signalapp/Signal-Desktop/releases/tag/v8.29.0
-https://github.com/signalapp/Signal-Desktop/compare/v8.28.0...v8.29.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: GPT-5.6 Sol
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569483
-base-commit: 5e16fdca86123d1b3c01a8f859f6decfa570663f
+ .../guard-clang-only-warning-flags.patch      | 24 +++++++++++++++++++
+ .../si/signal-desktop/libsignal-node.nix      |  8 +++----
+ pkgs/by-name/si/signal-desktop/package.nix    | 10 ++++----
+ .../replace-apple-emoji-with-noto-emoji.patch | 10 ++++----
+ pkgs/by-name/si/signal-desktop/ringrtc.nix    |  6 ++---
+ .../si/signal-desktop/webrtc-sources.json     |  8 +++----
+ pkgs/by-name/si/signal-desktop/webrtc.nix     |  4 ++++
+ 7 files changed, 50 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/by-name/si/signal-desktop/guard-clang-only-warning-flags.patch
+
+diff --git a/pkgs/by-name/si/signal-desktop/guard-clang-only-warning-flags.patch b/pkgs/by-name/si/signal-desktop/guard-clang-only-warning-flags.patch
+new file mode 100644
+index 000000000000..6d78b56042b8
+--- /dev/null
++++ b/pkgs/by-name/si/signal-desktop/guard-clang-only-warning-flags.patch
+@@ -0,0 +1,24 @@
++diff --git a/ringrtc/rffi/BUILD.gn b/ringrtc/rffi/BUILD.gn
++index 0419237ad109deb88a2d73afd3e7db72da51d05e..4bca6ecb323a10bbbc4cafa3660d6548660e23a5 100644
++--- a/ringrtc/rffi/BUILD.gn
+++++ b/ringrtc/rffi/BUILD.gn
++@@ -25,11 +25,14 @@
++ config("ringrtc_rffi_config") {
++   include_dirs = [ ".." ]
++   defines = [ "ENABLE_RINGRTC" ]
++-  cflags = [
++-    "-Wmissing-prototypes",
++-    "--warning-suppression-mappings=" +
++-      rebase_path("suppression_mappings.txt", root_build_dir)
++-  ]
+++  cflags = [ "-Wmissing-prototypes" ]
+++
+++  if (is_clang) {
+++    cflags += [
+++      "--warning-suppression-mappings=" +
+++        rebase_path("suppression_mappings.txt", root_build_dir)
+++    ]
+++  }
++ }
++ 
++ if (is_android) {
+diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+index dc2b57925a34..e343c0c04026 100644
+--- a/pkgs/by-name/si/signal-desktop/libsignal-node.nix
++++ b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+@@ -15,23 +15,23 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "libsignal-node";
+-  version = "0.100.0";
++  version = "0.101.2";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "libsignal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ATK0wnTbT3b8lFAwXSm5j31LXywCh70iOTgUL6Pfd+Q=";
++    hash = "sha256-VlvuzKchc4BrD+PEtm6CJSOtXPYAYbB34fRtICPZQoc=";
+   };
+ 
+-  cargoHash = "sha256-OuJdAi2TbtpQlXSr7PpLuBqeHYx0l2ax5byoEZ5PGj8=";
++  cargoHash = "sha256-LJx0g6WOP0U/YcEKaH1VCzO8shb83MH3ZbFTOpDU2dU=";
+ 
+   npmRoot = "node";
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-npm-deps";
+     inherit (finalAttrs) version src;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
+-    hash = "sha256-MCiZpADREPVqqkaLh/lf3vIDQOOyGZ5oWZ/FxaZA+KQ=";
++    hash = "sha256-kecRAOGh+XvfjGTnHbF+kZ3MPsranDSEIU3bPP+UXwE=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 8d34feb31297..a08832bcbc93 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -45,13 +45,13 @@ let
+   webrtc = callPackage ./webrtc.nix { };
+   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
+ 
+-  version = "8.28.0";
++  version = "8.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "Signal-Desktop";
+     tag = "v${version}";
+-    hash = "sha256-zQQ5z9abHoVSYt9d/buN7G9gsG+JhaBW1xgcja98iZI=";
++    hash = "sha256-QwI3OzZc1octWZZ7G4SNlG1Ohi7w2BManPFFN5gTorQ=";
+     # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
+     # are fetched separately below.
+     postFetch = ''
+@@ -84,7 +84,7 @@ let
+         pnpm config set fetch-timeout 300000
+       '';
+       fetcherVersion = 4;
+-      hash = "sha256-vYMT1yBAZ+ABQN9KXfBX4j08i3xKw5BUfpG2kYqs8MY=";
++      hash = "sha256-tDyhLzyG5Vo00nH/WAdVABLFn+SZVPs/WRjqReNDIZM=";
+     };
+ 
+     strictDeps = true;
+@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pnpm config set fetch-timeout 300000
+     '';
+     fetcherVersion = 4;
+-    hash = "sha256-vYMT1yBAZ+ABQN9KXfBX4j08i3xKw5BUfpG2kYqs8MY=";
++    hash = "sha256-tDyhLzyG5Vo00nH/WAdVABLFn+SZVPs/WRjqReNDIZM=";
+   };
+ 
+   env = {
+@@ -199,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
+     SIGNAL_ENV = "production";
+     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
+     # We set the source-changed date to match the corresponding upstream release date.
+-    SOURCE_DATE_EPOCH = 1790198139;
++    SOURCE_DATE_EPOCH = 1790889255;
+   };
+ 
+   preBuild = ''
+diff --git a/pkgs/by-name/si/signal-desktop/replace-apple-emoji-with-noto-emoji.patch b/pkgs/by-name/si/signal-desktop/replace-apple-emoji-with-noto-emoji.patch
+index 71e0b5bd0167..6e28651ce34d 100644
+--- a/pkgs/by-name/si/signal-desktop/replace-apple-emoji-with-noto-emoji.patch
++++ b/pkgs/by-name/si/signal-desktop/replace-apple-emoji-with-noto-emoji.patch
+@@ -55,18 +55,19 @@ index bb1464cd6..efbeca91e 100644
+    vertical-align: top;
+    letter-spacing: inherit;
+    font-style: normal;
+-@@ -25,15 +23,6 @@
++@@ -25,16 +23,9 @@
+    color: hsl(from currentColor h s l / 100%);
+  }
+  
+--.FunStaticEmoji__Text {
++ .FunStaticEmoji__Text {
+ -  padding-top: 1px;
++   font-variant-emoji: emoji;
+ -
+ -  // Emoji font images are slightly higher than optical center
+ -  @media (resolution >= 2x) {
+ -    padding-top: 0.5px;
+ -  }
+--}
++ }
+ -
+  .FunStaticEmoji--Blot {
+    display: inline-flex;
+@@ -89,10 +90,11 @@ index bb1464cd6..efbeca91e 100644
+    font-style: normal;
+    color: hsl(from currentColor h s l / 100%);
+  }
+-@@ -169,26 +156,6 @@ $inline-emoji-container-name: inline-emoji;
++@@ -170,27 +157,7 @@ $inline-emoji-container-name: inline-emoji;
+    // Inline-block so copying multiple emoji does not insert newlines around
+    // each one in the clipboard plain-text serialization.
+    display: inline-block;
++   font-variant-emoji: emoji;
+ -
+ -  // Emoji font images are slightly higher than optical center
+ -  @container #{$inline-emoji-container-name} (width > 16px) {
+diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
+index 6ed3a4e08334..ea6e9848811c 100644
+--- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
++++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
+@@ -19,16 +19,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ringrtc";
+-  version = "2.71.0";
++  version = "2.72.0";
+ 
+   src = fetchFromGitHub {
+     owner = "signalapp";
+     repo = "ringrtc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MIDdQ23W+IozPoQpycI1xaBwgugCbRtP3HTZMdxUjBU=";
++    hash = "sha256-OXLC+5DH9WGsT0Ow6AWpJ56szqjVGHKg1e3/yfGWqh8=";
+   };
+ 
+-  cargoHash = "sha256-VqBm9szPsO6uIpjMSvjV5sWL+amF+lGdDLkOieT7diQ=";
++  cargoHash = "sha256-JRCU8cEVzkmLMjqBnKFmfrpkLcDuleZk9J8CRh8rVi4=";
+ 
+   preConfigure = ''
+     # Check for matching webrtc version
+diff --git a/pkgs/by-name/si/signal-desktop/webrtc-sources.json b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
+index 0c2bc8f670f2..5acb4705ee51 100644
+--- a/pkgs/by-name/si/signal-desktop/webrtc-sources.json
++++ b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
+@@ -1,10 +1,10 @@
+ {
+     "src": {
+         "args": {
+-            "hash": "sha256-nWgSnz6M0+SUGSd2mUnp43enRIVJ5EzmCBdQ0xFGn1k=",
++            "hash": "sha256-FGLXf19mX81NLbDKQk3MjFuZsOX4VwAIsG2heM590W8=",
+             "owner": "signalapp",
+             "repo": "webrtc",
+-            "tag": "7871f"
++            "tag": "7871k"
+         },
+         "fetcher": "fetchFromGitHub"
+     },
+@@ -26,10 +26,10 @@
+     },
+     "src/ringrtc/opus/src": {
+         "args": {
+-            "hash": "sha256-VdJhdy9ZwWP0oxoz6OfjCpgYaEkrEH2Y78/TT2VNPYU=",
++            "hash": "sha256-ploFgxhd7SiA/o/d8cH8SuoX4PVDtlGPzHvh3UrYbcw=",
+             "owner": "xiph",
+             "repo": "opus",
+-            "rev": "3da9f7a6db1c05c3996cb363a9d1931a978bf1be"
++            "rev": "212d66c20944d0a0db91132f826a27dd0d5edd5d"
+         },
+         "fetcher": "fetchFromGitHub"
+     },
+diff --git a/pkgs/by-name/si/signal-desktop/webrtc.nix b/pkgs/by-name/si/signal-desktop/webrtc.nix
+index 4fb2a9066d3c..fa31785fd0e3 100644
+--- a/pkgs/by-name/si/signal-desktop/webrtc.nix
++++ b/pkgs/by-name/si/signal-desktop/webrtc.nix
+@@ -95,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # --warning-suppression-mappings is a Clang-only option.
++    # https://github.com/signalapp/webrtc/pull/180
++    ./guard-clang-only-warning-flags.patch
++
+     # clang++: error: unknown argument: '-fno-lifetime-dse'
+     ./chromium-147-llvm-22.patch
+ 
