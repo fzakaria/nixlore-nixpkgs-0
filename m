@@ -1,15 +1,17 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {h,ste}elix: Haskell grammar causes heap corruption
-Date: Fri, 02 Oct 2026 07:40:16 +0000
-Message-ID: <569011.c5947554550@nixpkgs.nixlore.dev>
-In-Reply-To: <569011@nixpkgs.nixlore.dev>
-References: <569011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kelivo: 1.2.3 -> 1.3.0
+Date: Fri, 02 Oct 2026 07:55:21 +0000
+Message-ID: <568980.c5947752796@nixpkgs.nixlore.dev>
+In-Reply-To: <568980@nixpkgs.nixlore.dev>
+References: <568980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569011#issuecomment-5947554550
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568980#issuecomment-5947752796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, otherwise we may also apply the patches in the `update.sh` script. I plan to open a PR later today anyway, I'll tag you there.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7673
