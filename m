@@ -1,66 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arti: 2.6.0 -> 2.7.0
-Date: Fri, 02 Oct 2026 05:07:11 +0000
-Message-ID: <569296.patch.dcc96468d8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <569296@nixpkgs.nixlore.dev>
-References: <569296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.286 -> 2.1.287
+Date: Fri, 02 Oct 2026 05:08:50 +0000
+Message-ID: <569297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569296/commits/dcc96468d8e5b55719e2b73c886530d9e31070f7
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569297
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.torproject.org/arti_2_7_0_released/
-changelog: https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.7.0/CHANGELOG.md
-diff: https://gitlab.torproject.org/tpo/core/arti/-/compare/arti-v2.6.0...arti-v2.7.0
-trove: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE/2026
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-this release fixes 1 high, 5 medium, and 6 low severity security vulnerabilities.
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.287.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ar/arti/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 34b9366e2a5d..8e69f3e6c3db 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arti";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "core";
-     repo = "arti";
-     tag = "arti-v${finalAttrs.version}";
--    hash = "sha256-ukGplnZz1O1Djh12COKk8FL/3rLmmWGyl0b816wRWBE=";
-+    hash = "sha256-28s2BnesadPGm1gQDxzIqSgGaUd8ZgoTpKK3WXBRU9Q=";
-   };
- 
-   # Working around a bug in cargo that appears with cargo-auditable, see
-@@ -29,15 +29,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace crates/arti/Cargo.toml \
-       --replace-fail '"http"' '"dep:http"' \
--      --replace-fail '"tokio-util"' '"dep:tokio-util"'
-+      --replace-fail '"tokio-util"' '"dep:tokio-util"' \
-+      --replace-fail '"opentelemetry-appender-tracing",' ""
-   '';
- 
-   buildAndTestSubdir = "crates/arti";
--  cargoHash = "sha256-/7sWTLeVolqliggn1Qw+kxqAeWENHgbCR6hK5Th2z+g=";
-+  cargoHash = "sha256-g+t5X1t0koUzqoHpY8+lncqRobdDuZggXtD3HRk9ryE=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
- 
-   buildInputs = [ sqlite ] ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-+
-   # `full` includes all stable and non-conflicting feature flags. the primary
-   # downsides are increased binary size and memory usage for building, but
-   # those are acceptable for nixpkgs
+GitHub: https://github.com/NixOS/nixpkgs/pull/569297
+base-commit: 0651276228e0b9d5d3ca008bd7e06b801dd61d4f
