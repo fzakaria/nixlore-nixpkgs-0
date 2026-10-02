@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.selectel_selectel: 8.3.1 -> 8.6.0
-Date: Fri, 02 Oct 2026 22:13:18 +0000
-Message-ID: <569535.merged.1790979198@nixpkgs.nixlore.dev>
-In-Reply-To: <569535@nixpkgs.nixlore.dev>
-References: <569535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove CXX_STANDARD pin for systemc
+Date: Fri, 02 Oct 2026 22:16:39 +0000
+Message-ID: <569405.r5397371782@nixpkgs.nixlore.dev>
+In-Reply-To: <569405@nixpkgs.nixlore.dev>
+References: <569405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569535
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569405#pullrequestreview-5397371782
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffb7538760b9ac0a7e0426491c9ca5276833e19e.
+Approved.
+
+looks great, thanks for the fix! tested building `systemc` and `verilator` on x86_64-linux, and the latter indeed looks better. welcome to nixpkgs :3
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
