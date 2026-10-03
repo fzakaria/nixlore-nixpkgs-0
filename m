@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textpieces: 4.3.1 -> 4.3.2
-Date: Sat, 03 Oct 2026 16:42:00 +0000
-Message-ID: <569748.c5971193759@nixpkgs.nixlore.dev>
-In-Reply-To: <569748@nixpkgs.nixlore.dev>
-References: <569748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicle: use `cfg.package` to check config
+Date: Sat, 03 Oct 2026 16:42:47 +0000
+Message-ID: <569876.c5971200212@nixpkgs.nixlore.dev>
+In-Reply-To: <569876@nixpkgs.nixlore.dev>
+References: <569876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569748#issuecomment-5971193759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569876#issuecomment-5971200212
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569890
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569876 --additional-package nixosTests.radicle`
+Commit: `db531914e580afd58326f9efde90b3b20d6e0d4f`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.radicle
