@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] panoply: 5.10.1 -> 5.10.2
-Date: Sat, 03 Oct 2026 18:07:44 +0000
-Message-ID: <569913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] panoply: 5.10.1 -> 5.10.2
+Date: Sat, 03 Oct 2026 18:07:45 +0000
+Message-ID: <569913.patch.05f2019114c8@nixpkgs.nixlore.dev>
+In-Reply-To: <569913@nixpkgs.nixlore.dev>
+References: <569913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569913/commits/05f2019114c8116072e00d42965b8a120771e754
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569251.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca7d548def2c3bb9fb5774fde13940ae261ad9c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569913
-base-commit: 406394c578bfc322eb677b6a8025b3e98bb053ac
+ pkgs/by-name/pa/panoply/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/panoply/package.nix b/pkgs/by-name/pa/panoply/package.nix
+index b795b3200c78..0479e209d34c 100644
+--- a/pkgs/by-name/pa/panoply/package.nix
++++ b/pkgs/by-name/pa/panoply/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "panoply";
+-  version = "5.10.1";
++  version = "5.10.2";
+ 
+   src = fetchurl {
+     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
+-    hash = "sha256-xSvzYD7Bk3SC0WUhQVKRhkCZTiB1vAATM7qSGw9U7Lo=";
++    hash = "sha256-prO8DSyGrnQRJQHXwbynPOcZEQZOZGPGk0MnLC2uHNg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
