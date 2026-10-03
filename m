@@ -1,63 +1,47 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: use systemdLibs for Lomiri
-Date: Sat, 03 Oct 2026 13:43:00 +0000
-Message-ID: <569806.patch.f80d6e482605@nixpkgs.nixlore.dev>
-In-Reply-To: <569806@nixpkgs.nixlore.dev>
-References: <569806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use systemdLibs for Pantheon
+Date: Sat, 03 Oct 2026 13:43:04 +0000
+Message-ID: <569807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569806/commits/f80d6e482605a11696921a1a765f325e912172b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569807
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/lomiri/development/lomiri-app-launch/default.nix | 4 ++--
- .../lomiri/services/lomiri-url-dispatcher/default.nix         | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+These packages only link `libsystemd`/`libudev` or use the systemd pkg-config
+metadata (mostly unit installation directories). None of them invoke a systemd
+binary, so depending on the full `systemd` only adds the entire systemd build
+closure (`cryptsetup`, `lvm2`, …) and, outside of NixOS, a second systemd to the
+closure.
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-index bfec47a37e61..1fd5fbfebe0a 100644
---- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-@@ -19,7 +19,7 @@
-   pkg-config,
-   properties-cpp,
-   python3,
--  systemd,
-+  systemdLibs,
-   ubports-click,
-   validatePkgConfig,
-   zeitgeist,
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     lomiri-api
-     lttng-ust
-     properties-cpp
--    systemd
-+    systemdLibs
-     ubports-click
-     zeitgeist
-   ];
-diff --git a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-index 786dbeac64fb..57c0cdea8996 100644
---- a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-@@ -24,7 +24,7 @@
-   qtwayland,
-   runtimeShell,
-   sqlite,
--  systemd,
-+  systemdLibs,
-   wrapQtAppsHook,
- }:
- 
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-     lomiri-app-launch
-     lomiri-ui-toolkit
-     sqlite
--    systemd
-+    systemdLibs
-     libxkbcommon
-   ];
- 
+`systemdLibs` is built from the same source and ships the same libraries,
+headers and `.pc` files, without the binaries.
+
+This is one commit of a treewide series. Each PR covers one subsystem.
+Due to limitations to GitHub, it is not possible to render all these commits
+together in a proper chain.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569807
+base-commit: 0ce79c8cdee228b51ed61c35765c46403f20819b
