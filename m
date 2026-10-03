@@ -1,61 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] stirling-pdf: 2.14.3 -> 3.1.0
-Date: Sat, 03 Oct 2026 08:05:59 +0000
-Message-ID: <568090.c5967020921@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 08:57:10 +0000
+Message-ID: <568090.c5967410766@nixpkgs.nixlore.dev>
 In-Reply-To: <568090@nixpkgs.nixlore.dev>
 References: <568090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568090#issuecomment-5967020921
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568090#issuecomment-5967410766
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@staticdev I updated this PR to 3.0.2 and ran the cross-architecture review you suggested on the current head (`fe0bdfc`). The missing JPDFium ARM native that broke the earlier review is now in the Gradle lock.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+- [Hosted `nixpkgs-review-gha` run](https://github.com/IanHollow/nixpkgs-review-gha/actions/runs/37106155046): `stirling-pdf`, `stirling-pdf-free`, and `stirling-pdf-desktop` all built on x86_64-linux and aarch64-linux, with no failed packages in either report.
+- [Hosted aarch64-darwin run with sandboxing disabled](https://github.com/IanHollow/nixpkgs-review-gha/actions/runs/37107810185): all three packages built, with no failed packages in the report.
+- Local aarch64-darwin: I invoked `nix shell nixpkgs#nixpkgs-review -c nixpkgs-review pr 568090 --systems aarch64-darwin --extra-nixpkgs-config '{ allowUnfree = true; }' --no-shell --print-result` with `sandbox = true`. The review reported all three packages built. I also smoke tested the free server's status endpoint and native and image PDF redaction on the exact PR merge commit.
+- [NixOS VM test](https://github.com/IanHollow/nixpkgs-review-gha/actions/runs/37109471910): passed on x86_64-linux, including native and image redaction.
 
-Command: `nixpkgs-review pr 568090 --extra-nixpkgs-config '{ allowUnfree = true; }'`
-Commit: [`fe0bdfc76696f12b357d2dc391bcee5b21aed7e9`](https://github.com/NixOS/nixpkgs/commit/fe0bdfc76696f12b357d2dc391bcee5b21aed7e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe0bdfc76696f12b357d2dc391bcee5b21aed7e9..pull/568090/head))
-Merge: [`be5b1134bd2493de77ae4c89da243c991d573e76`](https://github.com/NixOS/nixpkgs/commit/be5b1134bd2493de77ae4c89da243c991d573e76)
+The earlier bot :x: is from the hosted Darwin `sandbox = relaxed` run: its Gradle build could not resolve the locked `foojay-resolver-convention` plugin. A [hosted `sandbox = true` comparison](https://github.com/IanHollow/nixpkgs-review-gha/actions/runs/37109711889) stopped at the same lookup. The package has `__darwinAllowLocalNetworking = true`; the same derivations built in the local sandbox and in the hosted unsandboxed run. The PR description records this runner difference and the remaining desktop GUI test gap.
 
-Triggered by @IanHollow (72767437)
-Logs: https://github.com/IanHollow/nixpkgs-review-gha/actions/runs/37106155046/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 4 packages built:
-
-- nixpkgs-manual
-- stirling-pdf
-- stirling-pdf-free
-- stirling-pdf-desktop
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 4 packages built:
-
-- stirling-pdf
-- nixpkgs-manual
-- stirling-pdf-free
-- stirling-pdf-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages failed to build:
-
-- stirling-pdf
-- stirling-pdf-desktop
-- stirling-pdf-free
-:white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Could you take another look at the updated PR? This comment was drafted with Codex (GPT-6).
