@@ -1,49 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 1.5.2 -> 1.7.1
-Date: Sat, 03 Oct 2026 04:00:27 +0000
-Message-ID: <569660.patch.8bd10beeffe2@nixpkgs.nixlore.dev>
-In-Reply-To: <569660@nixpkgs.nixlore.dev>
-References: <569660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] victoriametrics: enable cgo to fix zstd decompression crash
+Date: Sat, 03 Oct 2026 04:03:59 +0000
+Message-ID: <569661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569660/commits/8bd10beeffe2974d36b8eb17119080b32da78c7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569661
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index f488c823fbaf..6753e994a974 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "1.5.2";
-+  version = "1.7.1";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HMAyzISP/q+eBAPPg/8FHa6eQ4xbA8sHne1dm+veUyo=";
-+    hash = "sha256-eeBtmMrkDWOADw7FMLLD8hYq5WYg/aFyATtYIMFYFk0=";
-   };
- 
-   # Tests relies on the presence of network
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--package"
-     "tombi-cli"
-   ];
--  cargoHash = "sha256-9x7Qesl6OsiN79b1MqP5BMF/0VOymER57ijwHzs0Taw=";
-+  cargoHash = "sha256-YJLhWIwB3Y8836Rq4ahRzBSnhp7bH8w2/oXfRVTOPXg=";
- 
-   postPatch = ''
-     substituteInPlace Cargo.toml \
+Work around for https://github.com/VictoriaMetrics/VictoriaMetrics/issues/11683 reported by @NyCodeGHG
+
+I hit this on my install and lost 24 hours of (non-critical) ingestion.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569661
+base-commit: 624a0c72b2b25e1c99a068cdc608eef9f4eb231d
