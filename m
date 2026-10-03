@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiec61850: 1.6.2 -> 1.6.2.1
-Date: Sat, 03 Oct 2026 07:02:56 +0000
-Message-ID: <569688.patch.07c77283cc13@nixpkgs.nixlore.dev>
-In-Reply-To: <569688@nixpkgs.nixlore.dev>
-References: <569688@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quartus-prime-lite
+Date: Sat, 03 Oct 2026 07:07:59 +0000
+Message-ID: <569588.c5966625959@nixpkgs.nixlore.dev>
+In-Reply-To: <569588@nixpkgs.nixlore.dev>
+References: <569588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569688/commits/07c77283cc132226d6be152b612315e0cb8e3518
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569588#issuecomment-5966625959
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libiec61850/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like all the device file URLs return a new, but same across devices, hash (`sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=`):
 
-diff --git a/pkgs/by-name/li/libiec61850/package.nix b/pkgs/by-name/li/libiec61850/package.nix
-index b36482aa91de..b432893954df 100644
---- a/pkgs/by-name/li/libiec61850/package.nix
-+++ b/pkgs/by-name/li/libiec61850/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libiec61850";
--  version = "1.6.2";
-+  version = "1.6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mz-automation";
-     repo = "libiec61850";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KqgQxy/4vwFDkr9tVCVWDmbNuGivN6knf7rNHS+DTxc=";
-+    hash = "sha256-jahJ08qOfw3V57gxRSK5fX5MszgKXQVjtDvBPGf776E=";
-   };
- 
-   separateDebugInfo = true;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/2zpn948kaxgg09g2x490c1fw3sya3nhf-max10-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-gFeESwuRwrp+8rN7GYbRmOxPGDHMm+ClLRjl/rTBnOk=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/mgnk7hb41ckxkp41qr8yjdaqlwn2003p-max10-25.1std.0.1129.qdz
+             got path: /nix/store/7qjj6wlw709sh7ywk4jx56z266jb72y6-max10-25.1std.0.1129.qdz
+error: hash mismatch in fixed-output derivation '/nix/store/jzhjrq4l0sylkndddxdxrnfzwi2i5ckn-max10-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-gFeESwuRwrp+8rN7GYbRmOxPGDHMm+ClLRjl/rTBnOk=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/mgnk7hb41ckxkp41qr8yjdaqlwn2003p-max10-25.1std.0.1129.qdz
+             got path: /nix/store/7qjj6wlw709sh7ywk4jx56z266jb72y6-max10-25.1std.0.1129.qdz
+error: hash mismatch in fixed-output derivation '/nix/store/hpj38dpgcmh8gycgyzd2mk04c9l2glp4-cyclone-25.1std.0.1129.qdz.drv':
+           likely URL: (unknown)
+            specified: sha256-lKOYy61BHxY4OyonxADg6d7IGwckGX8zu0x6dpGB5Lo=
+                  got: sha256-xu9EDctO4yQd/crA6pTCfpvlGKllSEK58c7ZPvDmBN0=
+        expected path: /nix/store/rgx2z0risaz6jgp6qqpzi3651mpjnwbx-cyclone-25.1std.0.1129.qdz
+             got path: /nix/store/c9iwqs2bmgc0hf65r4x6sldj3mbjkciz-cyclone-25.1std.0.1129.qdz
+```
