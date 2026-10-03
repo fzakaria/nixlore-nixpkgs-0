@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lua 5.4 is end of life
-Date: Sat, 03 Oct 2026 11:23:44 +0000
-Message-ID: <569726.c5968690209@nixpkgs.nixlore.dev>
-In-Reply-To: <569726@nixpkgs.nixlore.dev>
-References: <569726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kibot: 1.9.1 -> 2_k10_1_9_0
+Date: Sat, 03 Oct 2026 11:24:55 +0000
+Message-ID: <569759.r5400517294@nixpkgs.nixlore.dev>
+In-Reply-To: <569759@nixpkgs.nixlore.dev>
+References: <569759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569726#issuecomment-5968690209
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569759#pullrequestreview-5400517294
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version of Lua that LuaJIT supports is a complicated question, honestly (it is in-between 5.1 and 5.2 but 5.1-targeting code should work, I would say)
+Changes requested.
 
-If we end up dropping `lua` and `lua5` unversioned, maybe it is for the better. Package changes should presumably be no-rebuild if the dependents are pinned to what they use anyway.
+Is this not a downgrade?
