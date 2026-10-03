@@ -1,32 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vikunja: 2.6.0 -> 2.7.0
-Date: Sat, 03 Oct 2026 04:47:22 +0000
-Message-ID: <569665.c5965650907@nixpkgs.nixlore.dev>
-In-Reply-To: <569665@nixpkgs.nixlore.dev>
-References: <569665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libx11: add patch for CVE-2026-88806
+Date: Sat, 03 Oct 2026 04:47:47 +0000
+Message-ID: <569668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569665#issuecomment-5965650907
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #565975.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 569665 --additional-package vikunja.tests`
-Commit: `95aef137c635c244c5dc19366d53e4235149381c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- vikunja.tests.vikunja
-
-  ✅ 2 packages built:
-
-- vikunja
-- vikunja-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/569668
+base-commit: 200f2ff02678229a65f7c0cc89949b2583d464bc
