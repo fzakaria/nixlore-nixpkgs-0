@@ -1,42 +1,26 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.lm-eval: add updateScript
-Date: Sat, 03 Oct 2026 02:58:07 +0000
-Message-ID: <569652.patch.3378a47942d1@nixpkgs.nixlore.dev>
-In-Reply-To: <569652@nixpkgs.nixlore.dev>
-References: <569652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redshift: drop and rename service to gammastep
+Date: Sat, 03 Oct 2026 02:58:21 +0000
+Message-ID: <569651.r5398696777@nixpkgs.nixlore.dev>
+In-Reply-To: <569651@nixpkgs.nixlore.dev>
+References: <569651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569652/commits/3378a47942d133eb16aa7c6bbd54bf4a1579e2f5
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569651#pullrequestreview-5398696777
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lm-eval/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/lm-eval/default.nix b/pkgs/development/python-modules/lm-eval/default.nix
-index 59fc968fcccb..fff62682bd97 100644
---- a/pkgs/development/python-modules/lm-eval/default.nix
-+++ b/pkgs/development/python-modules/lm-eval/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  gitUpdater,
- 
-   # build-system
-   setuptools,
-@@ -190,6 +191,11 @@ buildPythonPackage (finalAttrs: {
-     "tests/scripts/test_zeno_visualize.py"
-   ];
- 
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+    allowedVersions = "^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?$";
-+  };
-+
-   meta = {
-     changelog = "https://github.com/EleutherAI/lm-evaluation-harness/releases/tag/${finalAttrs.src.tag}";
-     description = "Framework for few-shot evaluation of language models";
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
