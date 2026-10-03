@@ -1,93 +1,54 @@
-From: "Matthew Wilding" <mbwilding@gmail.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cfn-lint: 1.43.3 -> 1.57.1
-Date: Sat, 03 Oct 2026 11:00:20 +0000
-Message-ID: <569751.patch.cf66f7cc03d6@nixpkgs.nixlore.dev>
-In-Reply-To: <569751@nixpkgs.nixlore.dev>
-References: <569751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: add speech-dispatcher to the wrapper's library path
+Date: Sat, 03 Oct 2026 11:01:06 +0000
+Message-ID: <569752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569751/commits/cf66f7cc03d6b62bda4d90ed3175337a11fa1aa4
-X-GitHub-Login: mbwilding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569752
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aws-cloudformation/cfn-lint/releases/tag/v1.57.1
+Chromium loads `libspeechd.so.2` for Web Speech synthesis when started with `--enable-speech-dispatcher`, but the wrapper does not provide it. Voice enumeration stays empty even with a speech-dispatcher service running.
 
-Assisted-by: Claude Code:claude-sonnet-5-5
+Add speechd-minimal to the existing runtime library path, as Chrome and Edge do. This also covers ungoogled-chromium without rebuilding either browser.
+
+Built both wrappers on x86_64-linux. With the same private speech-dispatcher service and opt-in flag, `speechSynthesis.getVoices()` changes from an empty list to the available voices. Without the flag, it remains empty.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+AI-assisted investigation and review.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/cfn-lint/default.nix       | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index a14902531efa..81dd2a18c4f1 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  aws-sam-translator,
-+  boto3,
-   buildPythonPackage,
-   defusedxml,
-   fetchFromGitHub,
-@@ -21,20 +21,19 @@
- 
- buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "1.43.3";
-+  version = "1.57.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = "cfn-lint";
-     tag = "v${version}";
--    hash = "sha256-tolQ7O6J/pfmtw29t8SGBDEDGiTOsJdc/mI3ulUseKo=";
-+    hash = "sha256-rk7CZOg7i/hgMZFk2hoMrTc6JR5dDRZyR5pMk7wcP1A=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    aws-sam-translator
-     jsonpatch
-     networkx
-     pyyaml
-@@ -54,6 +53,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeCheckInputs = [
-+    boto3
-     defusedxml
-     mock
-     pytestCheckHook
-@@ -67,15 +67,13 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Requires git directory
-     "test_update_docs"
-+    # Requires network access
-+    "test_update_force"
-   ];
- 
-   disabledTestPaths = [
--    # unexpected exit code afer nodejs_24 24.16.0 update
--    "test/integration/test_quickstart_templates.py::TestQuickStartTemplates::test_templates"
--    "test/integration/test_quickstart_templates_non_strict.py::TestQuickStartTemplates::test_module_integration"
--    "test/integration/test_quickstart_templates_non_strict.py::TestQuickStartTemplates::test_templates"
--    "test/integration/test_good_templates.py::TestQuickStartTemplates::test_module_integration"
--    "test/integration/test_good_templates.py::TestQuickStartTemplates::test_templates"
-+    # Requires full schemas downloaded with `cfn-lint -u`
-+    "test/integration"
-   ];
- 
-   pythonImportsCheck = [ "cfnlint" ];
-@@ -85,7 +83,7 @@ buildPythonPackage rec {
-     mainProgram = "cfn-lint";
-     homepage = "https://github.com/aws-cloudformation/cfn-lint";
-     changelog = "https://github.com/aws-cloudformation/cfn-lint/blob/${src.tag}/CHANGELOG.md";
--    license = lib.licenses.mit;
-+    license = lib.licenses.mit0;
-     maintainers = [ ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/569752
+base-commit: 6c005fd390683ee0e704988a687b82010cb67e5b
