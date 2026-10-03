@@ -1,89 +1,50 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] linuxPackages.ebpf-headers: init
-Date: Sat, 03 Oct 2026 15:08:03 +0000
-Message-ID: <569868.patch.ce4bc5bcf8ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] systemd: add a vmlinux-btf argument
+Date: Sat, 03 Oct 2026 15:08:04 +0000
+Message-ID: <569868.patch.407fd1da34cc@nixpkgs.nixlore.dev>
 In-Reply-To: <569868@nixpkgs.nixlore.dev>
 References: <569868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/ce4bc5bcf8babd5eef2c0805484dd892f70bf067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/407fd1da34ccf50a8be69cc015ed42d7e93ef4e3
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose, per kernel package set, a vmlinux.h extracted from that kernel's
-BTF (bpftool btf dump on $dev/vmlinux). This is the pure equivalent of
-systemd's vmlinux-h=generated, which reads /sys/kernel/btf/vmlinux, and
-it lets BPF CO-RE consumers compile against the kernel they run on
-instead of a synthetic one.
+When set, systemd is configured with -Dvmlinux-h=provided pointing at
+the given vmlinux.h, which enables the BPF programs that need kernel
+internal types (userns-restrict for nsresourced, sysctl-monitor, and
+restrict-fsaccess for mountfsd).
 
-More on this: BPF CO-RE is not yet a complete solution for a stable BPF
-ABI. At the time of writing, CO-RE is only about offset/type relocation.
-The history of the kernel private ABI evolution has shown this is not
-enough, e.g. task_struct->utime/stime jiffies → nsecs after 4.6.
-Operational expertise of BPF CO-RE is not great at the moment as well:
-BPF verifier bugs can lead to rejection of valid programs, see
-https://ebpfchirp.substack.com/p/why-does-my-ebpf-program-work-on.
-
-For reminders, BTF is arch independent, so cross builds are fine.
+Defaults to null, i.e. today's behaviour of skipping these features.
 ---
- .../os-specific/linux/kernel/ebpf-headers.nix | 28 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  9 ++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel/ebpf-headers.nix
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/ebpf-headers.nix b/pkgs/os-specific/linux/kernel/ebpf-headers.nix
-new file mode 100644
-index 000000000000..dde507f5fbc7
---- /dev/null
-+++ b/pkgs/os-specific/linux/kernel/ebpf-headers.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  bpftools,
-+  kernel,
-+  runCommand,
-+}:
-+
-+# BTF is architecture-independent, so the extraction can run on the build
-+# machine even when the kernel targets another architecture.
-+runCommand "linux-${kernel.version}-ebpf-headers"
-+  {
-+    nativeBuildInputs = [ bpftools ];
-+
-+    passthru = {
-+      inherit kernel;
-+    };
-+
-+    meta = {
-+      description = "vmlinux.h (kernel BTF) for BPF programs, from Linux ${kernel.version}";
-+      homepage = "https://docs.kernel.org/bpf/btf.html";
-+      license = lib.licenses.gpl2Only;
-+      platforms = lib.platforms.linux;
-+    };
-+  }
-+  ''
-+    mkdir -p $out
-+    bpftool btf dump file ${kernel.dev}/vmlinux format c > $out/vmlinux.h
-+  ''
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index c710cc74b62b..ddbbfcd5eace 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -220,6 +220,15 @@ in
-       {
-         inherit callPackage;
-         kernel = kernel_;
-+
-+        # vmlinux.h derived from this kernel's BTF, for BPF consumers such as
-+        # systemd's nsresourced/mountfsd.
-+        # This derivation requires CONFIG_DEBUG_INFO_BTF-built kernel (this is
-+        # the case in nixpkgs), otherwise it will fail.
-+        ebpf-headers = callPackage ../os-specific/linux/kernel/ebpf-headers.nix {
-+          inherit kernel;
-+        };
-+
-         inherit (kernel) stdenv; # in particular, use the same compiler by default
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 958c424ba30e..55f3c44f631f 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -80,6 +80,10 @@
+   bpftools,
+   libbpf,
  
-         # to help determine module compatibility
++  # vmlinux.h (kernel BTF) for the systemd BPF programs.
++  # This is used for the linuxPackages*.systemd packages.
++  vmlinux-btf ? null,
++
+   # Needed to produce a ukify that works for cross compiling UKIs.
+   targetPackages,
+ 
+@@ -559,6 +563,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "smack" true)
+     (lib.mesonBool "b_pie" true)
+   ]
++  ++ lib.optionals (withLibBPF && vmlinux-btf != null) [
++    (lib.mesonOption "vmlinux-h" "provided")
++    (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
++  ]
+   ++ lib.optionals withVConsole [
+     (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
+     (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
