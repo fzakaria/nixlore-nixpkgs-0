@@ -1,26 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeDash: check using dash -n
-Date: Sat, 03 Oct 2026 08:26:44 +0000
-Message-ID: <569694.r5399714593@nixpkgs.nixlore.dev>
-In-Reply-To: <569694@nixpkgs.nixlore.dev>
-References: <569694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: fix darwin
+Date: Sat, 03 Oct 2026 08:26:46 +0000
+Message-ID: <569692.c5967170106@nixpkgs.nixlore.dev>
+In-Reply-To: <569692@nixpkgs.nixlore.dev>
+References: <569692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569694#pullrequestreview-5399714593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569692#issuecomment-5967170106
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 569692 -a servo.tests`
+Commit: [`4681f4ad4e7e74b4935e85b1bf9fd6dc8092487c`](https://github.com/NixOS/nixpkgs/commit/4681f4ad4e7e74b4935e85b1bf9fd6dc8092487c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4681f4ad4e7e74b4935e85b1bf9fd6dc8092487c..pull/569692/head))
+Merge: [`37fcb907242dc2f4fe236626e634e76afadb1d3b`](https://github.com/NixOS/nixpkgs/commit/37fcb907242dc2f4fe236626e634e76afadb1d3b)
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/37107289675/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- servo
+- servo.tests.servo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- servo
+- servo.tests.servo
