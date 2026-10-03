@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "tioan" <tioan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amf-headers: 1.5.2 -> 1.5.3
-Date: Sat, 03 Oct 2026 11:25:36 +0000
-Message-ID: <568350.c5968703274@nixpkgs.nixlore.dev>
-In-Reply-To: <568350@nixpkgs.nixlore.dev>
-References: <568350@nixpkgs.nixlore.dev>
+Subject: Re: grist-core: file imports fail (missing plugins/ dir, gVisor uid under -rootless)
+Date: Sat, 03 Oct 2026 11:47:47 +0000
+Message-ID: <568407.c5968861183@nixpkgs.nixlore.dev>
+In-Reply-To: <568407@nixpkgs.nixlore.dev>
+References: <568407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568350#issuecomment-5968703274
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568407#issuecomment-5968861183
+X-GitHub-Login: tioan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Fix with #568446
