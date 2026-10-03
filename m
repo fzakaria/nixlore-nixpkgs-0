@@ -1,26 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: enable types doc-comments rendering for the nixpkgs manual
-Date: Sat, 03 Oct 2026 14:30:01 +0000
-Message-ID: <569842.rc4173542519@nixpkgs.nixlore.dev>
-In-Reply-To: <569842.r5401233176@nixpkgs.nixlore.dev>
-References: <569842@nixpkgs.nixlore.dev> <569842.r5401233176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadps4: 0.18.0 -> 0.19.0
+Date: Sat, 03 Oct 2026 14:30:19 +0000
+Message-ID: <569675.c5970110494@nixpkgs.nixlore.dev>
+In-Reply-To: <569675@nixpkgs.nixlore.dev>
+References: <569675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842#discussion_r4173542519
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569675#issuecomment-5970110494
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-> @@ -12,8 +16,7 @@ merging is handled.
->  
->  `types.bool`
->  
-> -:   A boolean, its values can be `true` or `false`.
-> -    All definitions must have the same value, after priorities. An error is thrown in case of a conflict.
+## `nixpkgs-review` result
 
-I wonder if we should keep the existing docs in place until everything in the `types` section has been moved?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Pro: users still have a section with complete documentation, instead of bouncing back and forth. \
-Con: it is harder to keep track of what has already been moved.
+Command: `nixpkgs-review pr 569675`
+Commit: `18c3792f5e282c63ab42bb59fba6bb8e899033ec`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- shadps4
+- shadps4-qtlauncher
