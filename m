@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcx: 1.3.1 -> 1.4.0
-Date: Sat, 03 Oct 2026 22:19:36 +0000
-Message-ID: <569955.c5974060872@nixpkgs.nixlore.dev>
-In-Reply-To: <569955@nixpkgs.nixlore.dev>
-References: <569955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 3.6.0 -> 4.0.1
+Date: Sat, 03 Oct 2026 22:21:27 +0000
+Message-ID: <569978.c5974079540@nixpkgs.nixlore.dev>
+In-Reply-To: <569978@nixpkgs.nixlore.dev>
+References: <569978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569955#issuecomment-5974060872
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569978#issuecomment-5974079540
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asimpson wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: asimpson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: asimpson is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 569978`
+Commit: [`e287fd053279fdee138c0b1bbf1ca0520be16ec8`](https://github.com/NixOS/nixpkgs/commit/e287fd053279fdee138c0b1bbf1ca0520be16ec8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e287fd053279fdee138c0b1bbf1ca0520be16ec8..pull/569978/head))
+Merge: [`9f3c46ed6a056f394435e3e9993699da606e6c16`](https://github.com/NixOS/nixpkgs/commit/9f3c46ed6a056f394435e3e9993699da606e6c16)
+
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/37157998846/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-lotus
