@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] webkitgtk_6_0: 2.54.0 -> 2.54.1
-Date: Sat, 03 Oct 2026 13:35:21 +0000
-Message-ID: <569779.merged.1791034521@nixpkgs.nixlore.dev>
-In-Reply-To: <569779@nixpkgs.nixlore.dev>
-References: <569779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-umd: 0.9.6 -> 0.9.12
+Date: Sat, 03 Oct 2026 13:36:45 +0000
+Message-ID: <569742.c5969692917@nixpkgs.nixlore.dev>
+In-Reply-To: <569742@nixpkgs.nixlore.dev>
+References: <569742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569779
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569742#issuecomment-5969692917
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5fec7825298ea533e8cf6de22152c8a60c7d53bc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3370
