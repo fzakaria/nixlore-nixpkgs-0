@@ -1,49 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260925 -> 1.0.2.20261002
-Date: Sat, 03 Oct 2026 07:45:59 +0000
-Message-ID: <569699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20260925 -> 1.0.2.20261002
+Date: Sat, 03 Oct 2026 07:46:00 +0000
+Message-ID: <569699.patch.e2fcc424f4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <569699@nixpkgs.nixlore.dev>
+References: <569699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569699/commits/e2fcc424f4ce4914461b91cf04605b30143fbc84
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20261002-gha/CHANGES.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569699
-base-commit: a7e0db0080ef901363d7258b963d295638418709
+ pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
+index bc4ed18d6ac1..7ae28c1a1797 100644
+--- a/pkgs/development/python-modules/publicsuffixlist/default.nix
++++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
+@@ -11,12 +11,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "publicsuffixlist";
+-  version = "1.0.2.20260925";
++  version = "1.0.2.20261002";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-K6zWHIs2H/P6oR+YSjVU8qMEcyeQlGfLnL06Ep2AZfg=";
++    hash = "sha256-PYFP9esMpLuKLJ1+n9ApSFqc12EQp/N9rTm1k26HZMw=";
+   };
+ 
+   postPatch = ''
