@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustdesk: hash mismatch in source.drv on nixos-unstable
-Date: Sat, 03 Oct 2026 03:02:26 +0000
-Message-ID: <569440.closed.1790996546@nixpkgs.nixlore.dev>
-In-Reply-To: <569440@nixpkgs.nixlore.dev>
-References: <569440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pegasus-frontend: 0-unstable-2026-07-18 -> 0-unstable-2026-10-02
+Date: Sat, 03 Oct 2026 04:01:19 +0000
+Message-ID: <569225.c5965331648@nixpkgs.nixlore.dev>
+In-Reply-To: <569225@nixpkgs.nixlore.dev>
+References: <569225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569440
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569225#issuecomment-5965331648
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569225`
+Commit: `08bc14374d90ccb839ecb51e8b039d44a3e2b0d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pegasus-frontend
