@@ -1,19 +1,24 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quartus-prime-lite
-Date: Sat, 03 Oct 2026 19:15:52 +0000
-Message-ID: <569588.c5972616141@nixpkgs.nixlore.dev>
-In-Reply-To: <569588@nixpkgs.nixlore.dev>
-References: <569588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.25.1 -> 1.26.0
+Date: Sat, 03 Oct 2026 19:17:12 +0000
+Message-ID: <569622.c5972626579@nixpkgs.nixlore.dev>
+In-Reply-To: <569622@nixpkgs.nixlore.dev>
+References: <569622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569588#issuecomment-5972616141
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569622#issuecomment-5972626579
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I go to one of the device file URLs (e.g. https://downloads.intel.com/akdlm/software/acdsinst/25.1std/1129/ib_installers/arria_lite-25.1std.0.1129.qdz) I no longer get a file back but instead get redirected to a generic "Download Drivers & Software" page, that has a small sign with this message:
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-> Please [sign in](https://www.intel.com/content/www/us/en/download-center/home.html#signin) or [register](https://www.intel.com/content/www/us/en/download-center/home.html#signin) for an Intel account.
-
-So I guess we need an account now... sigh.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-569622-to-release-26.05 origin/release-26.05
+cd .worktree/backport-569622-to-release-26.05
+git switch --create backport-569622-to-release-26.05
+git cherry-pick -x 64ac110d63df7667e1b275ef03a79a607040c7de
+```
