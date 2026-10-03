@@ -1,56 +1,46 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftformat: 0.63.0 -> 0.63.1
-Date: Sat, 03 Oct 2026 18:41:51 +0000
-Message-ID: <569923.patch.8d5577e60aa3@nixpkgs.nixlore.dev>
-In-Reply-To: <569923@nixpkgs.nixlore.dev>
-References: <569923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] evil-winrm: 3.7 -> 4.1
+Date: Sat, 03 Oct 2026 18:46:50 +0000
+Message-ID: <569920.c5972336722@nixpkgs.nixlore.dev>
+In-Reply-To: <569920@nixpkgs.nixlore.dev>
+References: <569920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569923/commits/8d5577e60aa3015f1f01c0d4e143ba2b36ae04d1
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569920#issuecomment-5972336722
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swiftformat/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/swiftformat/package.nix b/pkgs/by-name/sw/swiftformat/package.nix
-index f1fafb8043c9..3bf901ddeaed 100644
---- a/pkgs/by-name/sw/swiftformat/package.nix
-+++ b/pkgs/by-name/sw/swiftformat/package.nix
-@@ -10,13 +10,13 @@
- 
- swift.stdenv.mkDerivation (finalAttrs: {
-   pname = "swiftformat";
--  version = "0.63.0";
-+  version = "0.63.1";
- 
-   src = fetchFromGitHub {
-     owner = "nicklockwood";
-     repo = "SwiftFormat";
-     rev = finalAttrs.version;
--    sha256 = "sha256-fFvF52MIX3cl1+LVbdUjASQ/kw77d48vOewAfu4VgNA=";
-+    sha256 = "sha256-NW/JESkyBziEVk59QRn3hnYBapSodB4cjttS8IIU9tg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ swift.stdenv.mkDerivation (finalAttrs: {
-         ''
-           export CACHE_DIR=$(mktemp -d)
-           printf "class Test{\nvar a:Int=1;;\n}" > test.swift
--          swiftformat --cache $CACHE_DIR --swiftversion 5.8 --indent 2 test.swift 2> stderr.txt
-+          swiftformat --cache $CACHE_DIR --swiftversion 5.8 --indent 2 --locale system test.swift 2> stderr.txt
- 
-           grep -Fxq "Running SwiftFormat..." stderr.txt
-           grep -Fxq "1/1 files formatted." stderr.txt
-@@ -57,7 +57,7 @@ swift.stdenv.mkDerivation (finalAttrs: {
- 
-           cmp expected.swift test.swift
- 
--          swiftformat --cache $CACHE_DIR --swiftversion 5.8 --indent 2 test.swift 2> stderr.txt
-+          swiftformat --cache $CACHE_DIR --swiftversion 5.8 --indent 2 --locale system test.swift 2> stderr.txt
- 
-           grep -Fxq "Running SwiftFormat..." stderr.txt
-           grep -Fxq "0/1 files formatted." stderr.txt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569920`
+Commit: [`abc890bed55e37d9a8564c4bff0d24e4771b2ba3`](https://github.com/NixOS/nixpkgs/commit/abc890bed55e37d9a8564c4bff0d24e4771b2ba3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abc890bed55e37d9a8564c4bff0d24e4771b2ba3..pull/569920/head))
+Merge: [`968eeb052400a71f0d1853ea4f759aa9b11cb318`](https://github.com/NixOS/nixpkgs/commit/968eeb052400a71f0d1853ea4f759aa9b11cb318)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/37145209888/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- evil-winrm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- evil-winrm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- evil-winrm
