@@ -1,22 +1,26 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lua 5.4 is end of life
-Date: Sat, 03 Oct 2026 14:11:16 +0000
-Message-ID: <569726.c5969963555@nixpkgs.nixlore.dev>
-In-Reply-To: <569726@nixpkgs.nixlore.dev>
-References: <569726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: enable types doc-comments rendering for the nixpkgs manual
+Date: Sat, 03 Oct 2026 14:11:22 +0000
+Message-ID: <569842.r5401167682@nixpkgs.nixlore.dev>
+In-Reply-To: <569842@nixpkgs.nixlore.dev>
+References: <569842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569726#issuecomment-5969963555
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842#pullrequestreview-5401167682
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think a compromise could be to ship 5.4 with an entry in `meta.knownVulnerabilities`?
+Thanks for contributing to the documentation
 
-Based on what I know about the Lua community, doing so would probably require a "`pcre` -> `pcre2`"-level effort.
-Though that's probably overdue.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-I have a draft PR to make `lua`, `lua5`, `luaPackages` into aliases here: https://github.com/NixOS/nixpkgs/pull/569839; I'll make a follow-up PR to bump those aliases to 5.5 since that change should probably go into staging instead of master.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
-Edit: Actually, a lua -> lua5_5 change wouldn’t trigger any rebuilds (after my PR to make it an alias) so I guess that follow-up could also target master.
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
