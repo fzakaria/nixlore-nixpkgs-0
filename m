@@ -1,43 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free5gc-udm: 1.4.5 -> 1.4.6
-Date: Sat, 03 Oct 2026 10:11:45 +0000
-Message-ID: <569736.patch.2105c1dc4f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <569736@nixpkgs.nixlore.dev>
-References: <569736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] electron: add libva and libkrb5 to the runtime path
+Date: Sat, 03 Oct 2026 10:11:49 +0000
+Message-ID: <569737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569736/commits/2105c1dc4f0c59e3bcce57c4d32e918dd63fa068
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569737
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/free5gc-udm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Source-built Electron reuses Chromium's unwrapped build but not its browser wrapper. The runtime therefore cannot find `libva.so.2` and `libva-drm.so.2` for VA-API, or `libgssapi_krb5.so.2` for HTTP Negotiate authentication, when loading them by name.
 
-diff --git a/pkgs/by-name/fr/free5gc-udm/package.nix b/pkgs/by-name/fr/free5gc-udm/package.nix
-index 56e3901cb7ab..25108d6b70c3 100644
---- a/pkgs/by-name/fr/free5gc-udm/package.nix
-+++ b/pkgs/by-name/fr/free5gc-udm/package.nix
-@@ -7,17 +7,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "free5gc-udm";
--  version = "1.4.5";
-+  version = "1.4.6";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "free5gc";
-     repo = "udm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FwuKpZ8nrPnZMWqUJE/FRdx0yGA+MWC4VqhSZWFc0Fo=";
-+    hash = "sha256-MTPSBNka9kB+lghDs0HTmjNveVIcHr2FR63XQntA6SY=";
-   };
- 
--  vendorHash = "sha256-BY//bZHISOsfN+ji5PK/bZ7zQkEXVUEdav11L/V0NW0=";
-+  vendorHash = "sha256-RYTiRhKWZ7popBqRE3dvjBxLvRVY9Zwwt1zkrY7KAOw=";
- 
-   ldflags = [
-     "-X github.com/free5gc/util/version.VERSION=v${finalAttrs.version}"
+Add libva and libkrb5 to Electron's existing postFixup runtime path. Chromium's wrapper already supplies both. This makes the libraries available without changing applications' GPU flags or integrated-authentication policies.
+
+Evaluated electron_42, electron_43 and electron_44. With cached Electron 42.11.3, supplying libva changed H.264 decoder selection from FFmpegVideoDecoder to VaapiVideoDecoder; a local Negotiate challenge confirmed GSSAPI library loading. Signal Desktop 8.26.0, using Electron 43.6.0, also fails to load libva at startup and loads both VA-API libraries when supplied.
+
+Remove Bilibili’s redundant libva wrapper path in a separate cleanup commit, retaining its video-decoding feature flags.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+AI-assisted investigation and review.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569737
+base-commit: 9d6f93faa3b0f51e7556db954c9828c2d03bbc8b
