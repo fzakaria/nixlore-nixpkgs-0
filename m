@@ -1,49 +1,34 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "djmaze" <7229+djmaze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add microsandbox package
-Date: Sat, 03 Oct 2026 23:30:37 +0000
-Message-ID: <569991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add djmaze
+Date: Sat, 03 Oct 2026 23:30:38 +0000
+Message-ID: <569991.patch.48cfe47b4ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <569991@nixpkgs.nixlore.dev>
+References: <569991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569991/commits/48cfe47b4ff51bc3fc1879bbebb19bb5337e01f8
 X-GitHub-Login: djmaze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new package for [microsandbox](https://microsandbox.dev/). This packages the upstream release bundles, since a source build would need a musl-static agentd plus a compiled kernel firmware from superradcompany/libkrunfw 5.6.1 while nixpkgs only has 5.5.0.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569991
-base-commit: 7d25234b22f8e72b2ebd7f02f37fdc8054964e53
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 11a9fb02773b..437c4787b6bc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7422,6 +7422,11 @@
+     githubId = 10913120;
+     name = "Dje4321";
+   };
++  djmaze = {
++    github = "djmaze";
++    githubId = 7229;
++    name = "Martin Honermeyer";
++  };
+   djwf = {
+     email = "dave@weller-fahy.com";
+     github = "djwf";
