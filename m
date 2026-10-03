@@ -1,15 +1,15 @@
-From: "elisaado" <elisaado@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
-Date: Sat, 03 Oct 2026 12:52:45 +0000
-Message-ID: <569341.c5969351171@nixpkgs.nixlore.dev>
-In-Reply-To: <569341@nixpkgs.nixlore.dev>
-References: <569341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: 0.9.1 -> 0.9.3
+Date: Sat, 03 Oct 2026 13:20:43 +0000
+Message-ID: <569162.merged.1791033643@nixpkgs.nixlore.dev>
+In-Reply-To: <569162@nixpkgs.nixlore.dev>
+References: <569162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-5969351171
-X-GitHub-Login: elisaado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569162
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An `env.NIX_CFLAGS_COMPILE = "-Wno-error=free-nonheap-object -Wno-error=maybe-uninitialized";` to fix the gdbuspp build would work but would still leave the openvpn build failing
+Merged into master as f3dbb67202dc9bf01c8b7f9daec95def7f01a649.
