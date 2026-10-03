@@ -1,27 +1,15 @@
-From: "plant99" <plant99@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydicom: Add stripExclude for data files in pydicom
-Date: Sat, 03 Oct 2026 16:15:17 +0000
-Message-ID: <569797.rc4173883733@nixpkgs.nixlore.dev>
-In-Reply-To: <569797.rc4173632411@nixpkgs.nixlore.dev>
-References: <569797@nixpkgs.nixlore.dev> <569797.rc4173632411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khard: 0.20.1 -> 0.22.0
+Date: Sat, 03 Oct 2026 16:15:46 +0000
+Message-ID: <569580.merged.1791044146@nixpkgs.nixlore.dev>
+In-Reply-To: <569580@nixpkgs.nixlore.dev>
+References: <569580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569797#discussion_r4173883733
-X-GitHub-Login: plant99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569580
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-> @@ -27,88 +27,97 @@ let
-> [...]
-> +      mainProgram = "pydicom";
-> +      homepage = "https://pydicom.github.io";
-> +      changelog = "https://github.com/pydicom/pydicom/releases/tag/${finalAttrs.src.tag}";
-> +      license = lib.licenses.mit;
-> +      maintainers = with lib.maintainers; [ bcdarwin ];
-> +    };
-> +  }
-> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-
-true, I'll change it.
+Merged into master as bfd3262f337986dcc1651fe45f9ec62c511f61e2.
