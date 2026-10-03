@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chenxin-yan" <chenxin-yan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_awscc: 1.102.0 -> 1.104.0
-Date: Sat, 03 Oct 2026 23:49:28 +0000
-Message-ID: <569996.patch.639c3fd683dc@nixpkgs.nixlore.dev>
-In-Reply-To: <569996@nixpkgs.nixlore.dev>
-References: <569996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/dhcpcd: enable polkit with systemd-resolved
+Date: Sat, 03 Oct 2026 23:52:47 +0000
+Message-ID: <569997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569996/commits/639c3fd683dcb21ebea664291284176563fc7fa1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569997
+X-GitHub-Login: chenxin-yan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+dhcpcd runs as the unprivileged `dhcpcd` user and passes DNS servers to systemd-resolved over D-Bus. #370971 added polkit rules to allow that, but the module never enables polkit, which is off by default. On hosts where nothing else enables it (headless servers, for example), every lease logs `Failed to set DNS configuration: Access denied` and resolved receives no DNS servers from DHCP or router advertisements.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2428d59343d2..746b5c529e0c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -526,13 +526,13 @@
-     "vendorHash": "sha256-qRX2liR1MQy8JuOuUknV70dibU4mgih3nJOy7/raBug="
-   },
-   "hashicorp_awscc": {
--    "hash": "sha256-K2F3+jf1kTbduP87bxsy00Z1bJSMsNENTjCLMCYGtiA=",
-+    "hash": "sha256-b4fSBncrRLPhMtt50U3IRzW5Gcpfg1XiRiqa6j4yJO4=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-awscc",
--    "rev": "v1.102.0",
-+    "rev": "v1.104.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-JEPUJRuVkvZe6XEQWAe++4eUGE8/q3kMzr85LLR9qsE="
-+    "vendorHash": "sha256-8z/XGR79doYlj/2LWzm5B6EItf1SIg9MtpmGtSgJ4jw="
-   },
-   "hashicorp_azuread": {
-     "hash": "sha256-dS5MlFTNQ1vMbOK5bW7VgeU+dPLONnN7jTobWMKwtw8=",
+This enables polkit with `mkDefault` when dhcpcd and resolved are both in use. `security.polkit.enable = false` still opts out. Hostname-only setups (`networking.dhcpcd.setHostname`) are unchanged; they already document that they need polkit.
+
+The new `dhcpResolved` test runs a client with DHCP and resolved, without enabling polkit, and waits for the router's DNS server to reach resolved. dhcpcd replaces the DHCPv4 server with the router-advertised IPv6 server about 80 ms later, so the test accepts either one. Both reach resolved only through polkit.
+
+- Without the module change: the test times out after 900 s, and dhcpcd logs `Access denied`.
+- With it: the test passes in about 20 s. It passes in both the `scripted` and `networkd` variants, and `scripted.dhcpHostname` still passes.
+
+Fixes #569970
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.networking.{scripted,networkd}.dhcpResolved`, `nixosTests.networking.scripted.dhcpHostname`.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Disclosure: an AI assistant wrote the code, the test and this description (pi, claude-opus-5-5; the review pass used gpt-6-astra). The test was checked to fail without the fix and pass with it. This is a draft until I have reviewed it myself; I will mark it ready after that. I hit the original bug on an aarch64 Raspberry Pi 5 running NixOS 26.11, and enabling polkit there fixed it.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569997
+base-commit: 7d25234b22f8e72b2ebd7f02f37fdc8054964e53
