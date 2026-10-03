@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-facts: init at 0.1.1
-Date: Sat, 03 Oct 2026 18:46:28 +0000
-Message-ID: <564665.merged.1791053188@nixpkgs.nixlore.dev>
-In-Reply-To: <564665@nixpkgs.nixlore.dev>
-References: <564665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ags, astal: drop
+Date: Sat, 03 Oct 2026 18:57:15 +0000
+Message-ID: <564635.c5972435977@nixpkgs.nixlore.dev>
+In-Reply-To: <564635@nixpkgs.nixlore.dev>
+References: <564635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564665
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564635#issuecomment-5972435977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d01e82bc6e68fd570c88bfa1e4f3c611fef924b1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7684
