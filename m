@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzip: 1.14 -> 1.15
-Date: Sat, 03 Oct 2026 21:16:37 +0000
-Message-ID: <565552.c5973562431@nixpkgs.nixlore.dev>
-In-Reply-To: <565552@nixpkgs.nixlore.dev>
-References: <565552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {samply, jotdown, typical, skate, python-launcher}: adopt
+Date: Sat, 03 Oct 2026 22:02:49 +0000
+Message-ID: <565527.c5973922520@nixpkgs.nixlore.dev>
+In-Reply-To: <565527@nixpkgs.nixlore.dev>
+References: <565527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565552#issuecomment-5973562431
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527#issuecomment-5973922520
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's anything written down, but I generally try to wait a week-ish.
+Please make one commit per package
