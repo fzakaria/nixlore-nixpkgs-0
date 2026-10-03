@@ -1,31 +1,32 @@
-From: "Anund" <anundm@gmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocmPackages.migraphx: update to accept clr.localGpuTargets
-Date: Sat, 03 Oct 2026 11:54:41 +0000
-Message-ID: <569774.patch.83e48913807a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.migraphx and rocmPackages.rocProfiler: respect localGpuTargets
+Date: Sat, 03 Oct 2026 11:55:21 +0000
+Message-ID: <569774.c5968913265@nixpkgs.nixlore.dev>
 In-Reply-To: <569774@nixpkgs.nixlore.dev>
 References: <569774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569774/commits/83e48913807a176ff3cf825d5d257d6af32b1add
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569774#issuecomment-5968913265
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocm-modules/migraphx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`nixpkgs-review` when building with `clr.localGpuTargets` set.
 
-diff --git a/pkgs/development/rocm-modules/migraphx/default.nix b/pkgs/development/rocm-modules/migraphx/default.nix
-index 1949418bca41..46a10236f816 100644
---- a/pkgs/development/rocm-modules/migraphx/default.nix
-+++ b/pkgs/development/rocm-modules/migraphx/default.nix
-@@ -35,7 +35,7 @@
-   writableTmpDirAsHomeHook,
-   buildDocs ? false,
-   buildTests ? false,
--  gpuTargets ? clr.gpuTargets,
-+  gpuTargets ? clr.localGpuTargets or clr.gpuTargets,
- }:
- 
- let
+---
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --package pkgs.pkgsRocm.rocmPackages.migraphx --package pkgs.pkgsRocm.rocmPackages.rocprofiler`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- pkgs.pkgsRocm.rocmPackages.migraphx
+- pkgs.pkgsRocm.rocmPackages.rocprofiler
+
+cc @NixOS/rocm
