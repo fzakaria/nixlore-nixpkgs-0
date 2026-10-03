@@ -1,33 +1,52 @@
-From: "Anund" <anundm@gmail.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisper-cpp: update to accept clr.localGpuTargets alongside clr.gpuTargets
-Date: Sat, 03 Oct 2026 12:47:25 +0000
-Message-ID: <569788.patch.8005b8868050@nixpkgs.nixlore.dev>
-In-Reply-To: <569788@nixpkgs.nixlore.dev>
-References: <569788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] proton-vpn: 4.16.5 -> 4.18.5
+Date: Sat, 03 Oct 2026 12:47:31 +0000
+Message-ID: <569789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569788/commits/8005b88680507c3f7068baf628d576f2a520fd31
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569789
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whisper-cpp/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-index 49f548adef2d..7712a11bf861 100644
---- a/pkgs/by-name/wh/whisper-cpp/package.nix
-+++ b/pkgs/by-name/wh/whisper-cpp/package.nix
-@@ -22,7 +22,9 @@
- 
-   rocmSupport ? config.rocmSupport,
-   rocmPackages ? { },
--  rocmGpuTargets ? builtins.concatStringsSep ";" rocmPackages.clr.gpuTargets,
-+  rocmGpuTargets ? builtins.concatStringsSep ";" (
-+    rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets or [ ]
-+  ),
- 
-   vulkanSupport ? false,
-   shaderc,
+Updated the Proton VPN GTK app to 4.18.5 and kept the functional compatibility fix in the same update commit. This upstream release still contains the retired FreeRescope gate logic in the controller, so the package applies a small postPatch to remove the stale `FREE_RESCOPE_FLAG` dependency and restore the correct free-tier check `(self.user_tier == TierEnum.FREE)`. The upstream controller tests that still assert the old behavior are excluded as they are no longer valid for this release. 
+
+- Added @staticdev as a package maintainer.
+- This PR separates upgrade of `proton-vpn` from https://github.com/NixOS/nixpkgs/pull/551532 see [comments](https://github.com/NixOS/nixpkgs/pull/551532#issuecomment-5970416693).
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569789
+base-commit: fda9cbf346133ba454e8be6dac15feb64e1ef003
