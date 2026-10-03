@@ -1,204 +1,47 @@
-From: "imTHAI" <36070606+imTHAI@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeron: init at 0.2.102
-Date: Sat, 03 Oct 2026 08:05:35 +0000
-Message-ID: <569703.patch.a68450d7550b@nixpkgs.nixlore.dev>
-In-Reply-To: <569703@nixpkgs.nixlore.dev>
-References: <569703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.exhale: init at 0.3.7, rosdoc2: init at 0.2.1
+Date: Sat, 03 Oct 2026 08:05:57 +0000
+Message-ID: <569704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569703/commits/a68450d7550b7679701d8f7a7d8e5c78202751fa
-X-GitHub-Login: imTHAI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569704
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeron/package.nix | 179 ++++++++++++++++++++++++++++++
- 1 file changed, 179 insertions(+)
- create mode 100644 pkgs/by-name/ze/zeron/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ze/zeron/package.nix b/pkgs/by-name/ze/zeron/package.nix
-new file mode 100644
-index 000000000000..00b511b1f23a
---- /dev/null
-+++ b/pkgs/by-name/ze/zeron/package.nix
-@@ -0,0 +1,179 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  imagemagick,
-+  libicns,
-+  lld,
-+  versionCheckHook,
-+  nix-update-script,
-+  onnxruntime,
-+  oniguruma,
-+  openssl,
-+  alsa-lib,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  gtk3,
-+  json-glib,
-+  libsoup_3,
-+  webkitgtk_4_1,
-+  libxkbcommon,
-+  wayland,
-+  libxcb,
-+  libx11,
-+  vulkan-loader,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "zeron";
-+  version = "0.2.102";
-+
-+  src = fetchFromGitHub {
-+    owner = "zeronsh";
-+    repo = "zeron";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Ulvb5mFF6AvKl5UWhZ9+2tXXGUe91hgblSJKJU1QkJ4=";
-+  };
-+
-+  cargoHash = "sha256-wcptalzdLxlimrVoEej8jRoyieMLevBp637t3Y1tKZA=";
-+
-+  __structuredAttrs = true;
-+
-+  postPatch = ''
-+    # The in-app updater swaps the binary or the .app bundle in place, which
-+    # cannot work from the read-only store. Treating every install as
-+    # "Unmanaged" keeps it report-only, the same path upstream uses for
-+    # source builds.
-+    substituteInPlace crates/update/src/lib.rs \
-+      --replace-fail \
-+        'pub fn detect_install() -> InstallKind {' \
-+        'pub fn detect_install() -> InstallKind {
-+    #[allow(unreachable_code)]
-+    return InstallKind::Unmanaged;'
-+  '';
-+
-+  # No buildFeatures for the Metal shaders: the workspace already enables
-+  # gpui_platform/runtime_shaders, so the build never reaches for the
-+  # proprietary Metal compiler that zed-editor has to opt out of.
-+  cargoBuildFlags = [ "--package=zeron" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    imagemagick
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    libicns
-+    lld
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    oniguruma
-+    openssl
-+    onnxruntime
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    fontconfig
-+    freetype
-+    glib
-+    gtk3
-+    # crates/ui/build.rs compiles a WebKitGTK helper embedded in the binary.
-+    json-glib
-+    libsoup_3
-+    webkitgtk_4_1
-+    libxkbcommon
-+    wayland
-+    libxcb
-+    libx11
-+  ];
-+
-+  env = {
-+    # Installed binaries are stripped during fixup anyway.
-+    CARGO_PROFILE_RELEASE_DEBUG = "false";
-+    OPENSSL_NO_VENDOR = true;
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+    # ort-sys downloads a prebuilt onnxruntime unless pointed at a local one.
-+    ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
-+    ORT_PREFER_DYNAMIC_LINK = true;
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Same as zed-editor: nixpkgs' ld64 fails to insert ARM64 branch thunks
-+    # for a gpui binary this size ("branch out of range").
-+    NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+  };
-+
-+  # Most tests need a GPU, a display server, or network access.
-+  doCheck = false;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    release_target="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Mirrors scripts/package-macos.sh, minus code signing and notarization.
-+    app="$out/Applications/Zeron.app"
-+    install -Dm755 $release_target/zeron "$app/Contents/MacOS/zeron"
-+    sed "s/__VERSION__/${finalAttrs.version}/" dist/macos/Info.plist > "$app/Contents/Info.plist"
-+
-+    # sips/iconutil are unavailable in the sandbox; png2icns builds the same
-+    # icns from the pre-masked macOS artwork.
-+    iconset=$(mktemp -d)
-+    for size in 16 32 128 256 512; do
-+      magick dist/macos/icon-1024.png -resize ''${size}x''${size} "$iconset/icon_$size.png"
-+    done
-+    mkdir -p "$app/Contents/Resources"
-+    png2icns "$app/Contents/Resources/zeron.icns" "$iconset"/icon_*.png
-+
-+    mkdir -p $out/bin
-+    ln -s "$app/Contents/MacOS/zeron" $out/bin/zeron
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm755 $release_target/zeron $out/bin/zeron
-+    install -Dm644 dist/zeron.desktop $out/share/applications/zeron.desktop
-+    install -Dm644 dist/zeron.svg $out/share/icons/hicolor/scalable/apps/zeron.svg
-+    for size in 128 256 512; do
-+      mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps
-+      magick dist/zeron.png -resize ''${size}x''${size} \
-+        $out/share/icons/hicolor/''${size}x''${size}/apps/zeron.png
-+    done
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  # gpui and wgpu dlopen these at runtime, so they never land in DT_NEEDED.
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    patchelf $out/bin/zeron --add-rpath ${
-+      lib.makeLibraryPath [
-+        vulkan-loader
-+        wayland
-+        libxkbcommon
-+      ]
-+    }
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Native control plane for Claude Code, Codex, Cursor and other coding agents";
-+    homepage = "https://zeron.sh";
-+    downloadPage = "https://github.com/zeronsh/zeron/releases";
-+    changelog = "https://github.com/zeronsh/zeron/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ imTHAI ];
-+    mainProgram = "zeron";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569704
+base-commit: 81a209969e8689060328e3d7c35c508d73d8d61c
