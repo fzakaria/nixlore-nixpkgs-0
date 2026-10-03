@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pnpm: Virtual store linker path traversal via unvalidated depPath name in lockfileToDepGraph
-Date: Sat, 03 Oct 2026 00:42:43 +0000
-Message-ID: <558807.closed.1790988163@nixpkgs.nixlore.dev>
-In-Reply-To: <558807@nixpkgs.nixlore.dev>
-References: <558807@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_pnpm:_A_tarball_dependency's_manifest_`name`_escapes_node?= =?utf-8?q?=5Fmodules_=E2=86=92_arbitrary_file_write/overwrite_on_install?=
+Date: Sat, 03 Oct 2026 00:43:00 +0000
+Message-ID: <558809.closed.1790988180@nixpkgs.nixlore.dev>
+In-Reply-To: <558809@nixpkgs.nixlore.dev>
+References: <558809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558809
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
