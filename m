@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: remove unnecessary versionAtLeast after postgresql_13 removal
-Date: Sat, 03 Oct 2026 10:44:09 +0000
-Message-ID: <567562.r5400365566@nixpkgs.nixlore.dev>
-In-Reply-To: <567562@nixpkgs.nixlore.dev>
-References: <567562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butterfly: 2.5.5 -> 2.6.3
+Date: Sat, 03 Oct 2026 10:50:20 +0000
+Message-ID: <567861.c5968447469@nixpkgs.nixlore.dev>
+In-Reply-To: <567861@nixpkgs.nixlore.dev>
+References: <567861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567562#pullrequestreview-5400365566
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567861#issuecomment-5968447469
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@kyehn as you made a few version updates in the past maybe add yourself as maintainer for the package.
