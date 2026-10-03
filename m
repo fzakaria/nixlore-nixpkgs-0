@@ -1,78 +1,49 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] evil-winrm: add readline-ext dependency for remote path completion
-Date: Sat, 03 Oct 2026 18:31:00 +0000
-Message-ID: <569920.patch.abc890bed55e@nixpkgs.nixlore.dev>
-In-Reply-To: <569920@nixpkgs.nixlore.dev>
-References: <569920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xcode-build-server: init at 1.3.0
+Date: Sat, 03 Oct 2026 18:31:22 +0000
+Message-ID: <569921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569920/commits/abc890bed55e37d9a8564c4bff0d24e4771b2ba3
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569921
+X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/evil-winrm/Gemfile      |  1 +
- pkgs/by-name/ev/evil-winrm/Gemfile.lock |  4 +++-
- pkgs/by-name/ev/evil-winrm/gemset.nix   | 10 ++++++++++
- 3 files changed, 14 insertions(+), 1 deletion(-)
+Created a package for [xcode-build-server](https://github.com/SolaWing/xcode-build-server/).
 
-diff --git a/pkgs/by-name/ev/evil-winrm/Gemfile b/pkgs/by-name/ev/evil-winrm/Gemfile
-index 2105c75d7aaa..7b54219f188b 100644
---- a/pkgs/by-name/ev/evil-winrm/Gemfile
-+++ b/pkgs/by-name/ev/evil-winrm/Gemfile
-@@ -5,6 +5,7 @@ gem 'csv'
- gem 'fileutils'
- gem 'logger'
- gem 'readline'
-+gem 'readline-ext'
- gem 'stringio'
- gem 'syslog'
- gem 'winrm'
-diff --git a/pkgs/by-name/ev/evil-winrm/Gemfile.lock b/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-index ed156fecffc3..11deee570414 100644
---- a/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-+++ b/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-@@ -28,6 +28,7 @@ GEM
-       bigdecimal
-     readline (0.0.4)
-       reline
-+    readline-ext (0.2.0)
-     reline (0.7.0)
-       io-console (~> 0.5)
-     rexml (3.4.4)
-@@ -62,10 +63,11 @@ DEPENDENCIES
-   fileutils
-   logger
-   readline
-+  readline-ext
-   stringio
-   syslog
-   winrm
-   winrm-fs
- 
- BUNDLED WITH
--   2.6.9
-+   2.7.2
-diff --git a/pkgs/by-name/ev/evil-winrm/gemset.nix b/pkgs/by-name/ev/evil-winrm/gemset.nix
-index f72aefb0a5a7..fb5aad362f81 100644
---- a/pkgs/by-name/ev/evil-winrm/gemset.nix
-+++ b/pkgs/by-name/ev/evil-winrm/gemset.nix
-@@ -201,6 +201,16 @@
-     };
-     version = "0.0.4";
-   };
-+  readline-ext = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1a7aqd7cgrd5j8v639wzfnjawqac6vfz5djxn1acahs2afjx82j9";
-+      type = "gem";
-+    };
-+    version = "0.2.0";
-+  };
-   reline = {
-     dependencies = [ "io-console" ];
-     groups = [ "default" ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569921
+base-commit: aac8f9c77503ec932e8b39ea0616400907415100
