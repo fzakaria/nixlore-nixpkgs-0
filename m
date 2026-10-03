@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport staging-26.05] cpython: 3.11.16 -> 3.11.17, 3.12.14 -> 3.12.15, 3.13.15 -> 3.13.16, 3.14.7 -> 3.14.8
-Date: Sat, 03 Oct 2026 10:38:11 +0000
-Message-ID: <569137.reopened.1791023891@nixpkgs.nixlore.dev>
-In-Reply-To: <569137@nixpkgs.nixlore.dev>
-References: <569137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boringssl: 0.20260803.0 -> 0.20260929.0
+Date: Sat, 03 Oct 2026 10:41:06 +0000
+Message-ID: <569339.c5968385267@nixpkgs.nixlore.dev>
+In-Reply-To: <569339@nixpkgs.nixlore.dev>
+References: <569339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569339#issuecomment-5968385267
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@K900 If you could give a confirmation on whether the trusttunnel changes work, that would be great :)
+
+There is no NixOS module (and thus no NixOS tests) so my confidence is only based on upstream's unit tests passing.
