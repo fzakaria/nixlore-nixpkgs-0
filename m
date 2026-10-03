@@ -1,12 +1,12 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cec: init at 0.2.8, cecdaemon: init at 1.0.0-unstable-2025-11-12
-Date: Sat, 03 Oct 2026 18:53:45 +0000
-Message-ID: <464399.rc4174416455@nixpkgs.nixlore.dev>
-In-Reply-To: <464399.rc4174095382@nixpkgs.nixlore.dev>
-References: <464399@nixpkgs.nixlore.dev> <464399.rc4174095382@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 19:02:51 +0000
+Message-ID: <464399.rc4174449540@nixpkgs.nixlore.dev>
+In-Reply-To: <464399.rc4174097213@nixpkgs.nixlore.dev>
+References: <464399@nixpkgs.nixlore.dev> <464399.rc4174097213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464399#discussion_r4174416455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464399#discussion_r4174449540
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ce/cecdaemon/package.nix b/pkgs/by-name/ce/cecdaemon/package.nix
 > @@ -0,0 +1,62 @@
 > [...]
-> +      url = "https://github.com/simons-public/cecdaemon/commit/06c467827da0e50922be6de87440eee0540140ed.diff";
-> +      hash = "sha256-knUZ9iNvkucEkOyvB14A4q5Ggv7KZkwmNMPc1lWt1Dw=";
-> +    })
-> +  ];
+> +    owner = "simons-public";
+> +    repo = "cecdaemon";
+> +    rev = "ac6d1d9edeca4a79dfdfdad1edc8976f3f14c4dd";
+> +    hash = "sha256-WGKtOvmWWqKbulCA8hSmNoL/NwJqE6VW8JbcOiKWG04=";
+> +  };
 > +
-> +  build-system = [
-> +    python3.pkgs.setuptools
-> +    python3.pkgs.wheel
+> +  patches = [
+> +    (fetchpatch {
 
-Not sure where that came from, sorry. Removed.
+Wow, sorry, I have no idea why I didn't even include links to the relevant PRs. Thank you for checking this!
