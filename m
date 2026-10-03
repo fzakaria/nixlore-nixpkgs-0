@@ -1,21 +1,26 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.nvidiaPackages.legacy_580: 580.173.02 -> 580.178.04
-Date: Fri, 02 Oct 2026 21:52:36 +0000
-Message-ID: <563993.c5962065476@nixpkgs.nixlore.dev>
-In-Reply-To: <563993@nixpkgs.nixlore.dev>
-References: <563993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
+Date: Sat, 03 Oct 2026 13:27:38 +0000
+Message-ID: <563797.r5401010541@nixpkgs.nixlore.dev>
+In-Reply-To: <563797@nixpkgs.nixlore.dev>
+References: <563797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563993#issuecomment-5962065476
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#pullrequestreview-5401010541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ConnorBaker the userspace libraries actively verify the version of the kernel module in use and switching the driver doesn't (usually) update the active kernel module. But it does immediately update the userspace libraries.
+Thanks for contributing to the documentation
 
-So after switching any use of the libraries in /run/hardware-driver will be unreliable. This check can be suppressed with an environment variable but presumably the API is unstable and this is why the check exists.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Functionally we'd need to decouple the userspace libraries from the current-system and instead couple it to the active module version to make this work.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
-The only (limited) exception is libcuda for the purposes of forward compatibility.
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
