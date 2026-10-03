@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kata-runtime: make the package updateable by nixpkgs-update
-Date: Sat, 03 Oct 2026 18:13:27 +0000
-Message-ID: <565277.merged.1791051207@nixpkgs.nixlore.dev>
-In-Reply-To: <565277@nixpkgs.nixlore.dev>
-References: <565277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
+Date: Sat, 03 Oct 2026 18:38:33 +0000
+Message-ID: <565236.r5402150087@nixpkgs.nixlore.dev>
+In-Reply-To: <565236@nixpkgs.nixlore.dev>
+References: <565236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#pullrequestreview-5402150087
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be157a9cda0e733013cdf933981a25080f342cef.
+Approved.
+
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
