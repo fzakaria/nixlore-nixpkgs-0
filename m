@@ -1,44 +1,52 @@
-From: "Kamil Monicz" <kamil@monicz.dev>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: add pciutils to the runtime libraries
-Date: Sat, 03 Oct 2026 11:42:32 +0000
-Message-ID: <569766.patch.a0d01c75b142@nixpkgs.nixlore.dev>
-In-Reply-To: <569766@nixpkgs.nixlore.dev>
-References: <569766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
+Date: Sat, 03 Oct 2026 11:42:55 +0000
+Message-ID: <569767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569766/commits/a0d01c75b142db2dc5e6a61c0dea00ba8e0c3bf0
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discord's embedded Chromium loads libpci.so.3 to enumerate PCI devices
-for GPU identification. Neither the FHS environment nor the non-FHS
-runtime path provides it.
+Tenstorrent backend plugin for vLLM.
+https://github.com/tenstorrent/vllm-tt-plugin
 
-Add pciutils to their shared dependency list, covering Discord, PTB and
-Canary without duplicating the dependency in each wrapper.
+Related to : [569761](https://github.com/NixOS/nixpkgs/pull/569761/) & https://github.com/NixOS/nixpkgs/pull/570513
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/di/discord/linux.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
-index 3f9782c147e2..392fc60771e6 100644
---- a/pkgs/by-name/di/discord/linux.nix
-+++ b/pkgs/by-name/di/discord/linux.nix
-@@ -75,6 +75,7 @@
-   libxrender,
-   libxkbcommon,
-   pango,
-+  pciutils,
-   pipewire,
-   libappindicator,
-   libdbusmenu,
-@@ -132,6 +133,7 @@ let
-         libxcb
-         libxkbcommon
-         pango
-+        pciutils
-         pipewire
-         libxscrnsaver
-         libappindicator
+GitHub: https://github.com/NixOS/nixpkgs/pull/569767
+base-commit: 557e7565673cc7208aeb8c5085a04e3905b6dce9
