@@ -1,49 +1,52 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc: enable types doc-comments rendering for the nixpkgs manual
-Date: Sat, 03 Oct 2026 14:10:43 +0000
-Message-ID: <569842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/types: enable lib.types doc-comment rendering
+Date: Sat, 03 Oct 2026 14:10:44 +0000
+Message-ID: <569842.patch.d3b47458b1a0@nixpkgs.nixlore.dev>
+In-Reply-To: <569842@nixpkgs.nixlore.dev>
+References: <569842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842/commits/d3b47458b1a04c4e4d333703188f2a1d58e6a38a
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable types rendering in the nixpkgs manual.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569842
-base-commit: 7082809eedd5cdde459449c29c6a54bd33827844
+ doc/function-catalog.json | 5 +++++
+ doc/redirects.json        | 3 +++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/doc/function-catalog.json b/doc/function-catalog.json
+index c8e419a285cd..7a896eeb20de 100644
+--- a/doc/function-catalog.json
++++ b/doc/function-catalog.json
+@@ -35,9 +35,14 @@
+     {
+       "id": "derivations",
+       "description": "miscellaneous derivation-specific functions"
++    },
++    {
++      "id": "types",
++      "description": "module system types"
+     }
+   ],
+   "sources": [
++    { "path": "lib.types", "file": "lib/types.nix", "groups": ["types"] },
+     { "path": "lib.trivial", "file": "lib/trivial.nix", "groups": ["trivial"] },
+     {
+       "path": "lib.fixedPoints",
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 6e62c5579315..6fb066812def 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -783,6 +783,9 @@
+   "sec-functions-library-derivations": [
+     "index.html#sec-functions-library-derivations"
+   ],
++  "sec-functions-library-types": [
++    "index.html#sec-functions-library-types"
++  ],
+   "sec-generators": [
+     "index.html#sec-generators"
+   ],
