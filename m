@@ -1,47 +1,171 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: use systemdLibs for desktop service daemons
-Date: Sat, 03 Oct 2026 13:44:02 +0000
-Message-ID: <569817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: use systemdLibs for desktop service daemons
+Date: Sat, 03 Oct 2026 13:44:03 +0000
+Message-ID: <569817.patch.bdcaebd1b07b@nixpkgs.nixlore.dev>
+In-Reply-To: <569817@nixpkgs.nixlore.dev>
+References: <569817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569817/commits/bdcaebd1b07be7bfa88d9e6dc187e981dd3415b8
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages only link `libsystemd`/`libudev` or use the systemd pkg-config
-metadata (mostly unit installation directories). None of them invoke a systemd
-binary, so depending on the full `systemd` only adds the entire systemd build
-closure (`cryptsetup`, `lvm2`, …) and, outside of NixOS, a second systemd to the
-closure.
-
-`systemdLibs` is built from the same source and ships the same libraries,
-headers and `.pc` files, without the binaries.
-
-This is one commit of a treewide series. Each PR covers one subsystem.
-Due to limitations to GitHub, it is not possible to render all these commits
-together in a proper chain.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569817
-base-commit: 0ce79c8cdee228b51ed61c35765c46403f20819b
+ pkgs/applications/display-managers/sddm/unwrapped.nix | 4 ++--
+ pkgs/by-name/co/colord/package.nix                    | 6 +++---
+ pkgs/by-name/du/dunst/package.nix                     | 4 ++--
+ pkgs/by-name/fl/flatpak/package.nix                   | 6 +++---
+ pkgs/by-name/vt/vte/package.nix                       | 6 +++---
+ pkgs/by-name/xs/xscreensaver/package.nix              | 6 +++---
+ 6 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/display-managers/sddm/unwrapped.nix b/pkgs/applications/display-managers/sddm/unwrapped.nix
+index f8638fccd149..62f882735efe 100644
+--- a/pkgs/applications/display-managers/sddm/unwrapped.nix
++++ b/pkgs/applications/display-managers/sddm/unwrapped.nix
+@@ -12,7 +12,7 @@
+   qtbase,
+   qtdeclarative,
+   qtquickcontrols2 ? null,
+-  systemd,
++  systemdLibs,
+   xkeyboard-config,
+   nixosTests,
+   docutils,
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtbase
+     qtdeclarative
+     qtquickcontrols2
+-    systemd
++    systemdLibs
+   ];
+ 
+   # We will wrap manually later
+diff --git a/pkgs/by-name/co/colord/package.nix b/pkgs/by-name/co/colord/package.nix
+index d7f21b18bff0..b240c457e964 100644
+--- a/pkgs/by-name/co/colord/package.nix
++++ b/pkgs/by-name/co/colord/package.nix
+@@ -12,8 +12,8 @@
+   lcms2,
+   sqlite,
+   udev,
+-  systemd,
+-  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  systemdLibs,
++  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   dbus,
+   gobject-introspection,
+   argyllcms,
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+     udev
+   ]
+   ++ lib.optionals enableSystemd [
+-    systemd
++    systemdLibs
+   ]
+   ++ lib.optionals enableDaemon [
+     polkit
+diff --git a/pkgs/by-name/du/dunst/package.nix b/pkgs/by-name/du/dunst/package.nix
+index b180e243947b..6bb409fbec2f 100644
+--- a/pkgs/by-name/du/dunst/package.nix
++++ b/pkgs/by-name/du/dunst/package.nix
+@@ -11,7 +11,7 @@
+   coreutils,
+   cairo,
+   dbus,
+-  systemd,
++  systemdLibs,
+   gdk-pixbuf,
+   glib,
+   libx11,
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+     pkg-config
+     which
+-    systemd
++    systemdLibs
+     makeWrapper
+   ];
+ 
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index 4c91deefc4cd..1aed7d57a3aa 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -46,7 +46,7 @@
+   shared-mime-info,
+   socat,
+   replaceVars,
+-  systemd,
++  systemdLibs,
+   testers,
+   valgrind,
+   validatePkgConfig,
+@@ -75,7 +75,7 @@
+   withP11Kit ? lib.meta.availableOn stdenv.hostPlatform p11-kit,
+   withPolkit ? lib.meta.availableOn stdenv.hostPlatform polkit,
+   withSELinuxModule ? false,
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -226,7 +226,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withGlibNetworking glib-networking
+   ++ lib.optional withMalcontent malcontent
+   ++ lib.optional withPolkit polkit
+-  ++ lib.optional withSystemd systemd;
++  ++ lib.optional withSystemd systemdLibs;
+ 
+   # Required by flatpak.pc
+   propagatedBuildInputs = [
+diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
+index b31a5c683e22..83d610078ce5 100644
+--- a/pkgs/by-name/vt/vte/package.nix
++++ b/pkgs/by-name/vt/vte/package.nix
+@@ -28,8 +28,8 @@
+   lz4,
+   icu,
+   simdutf,
+-  systemd,
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  systemdLibs,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   fast-float,
+   nixosTests,
+   blackbox-terminal,
+@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+     simdutf
+   ]
+   ++ lib.optionals systemdSupport [
+-    systemd
++    systemdLibs
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (darwinMinVersionHook "13.3")
+diff --git a/pkgs/by-name/xs/xscreensaver/package.nix b/pkgs/by-name/xs/xscreensaver/package.nix
+index 85d73acc5058..1a5d19899eb5 100644
+--- a/pkgs/by-name/xs/xscreensaver/package.nix
++++ b/pkgs/by-name/xs/xscreensaver/package.nix
+@@ -25,9 +25,9 @@
+   perlPackages,
+   appres,
+   pkg-config,
+-  systemd,
++  systemdLibs,
+   forceInstallAllHacks ? true,
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
++  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   nixosTests,
+   replaceVars,
+   wrapperPrefix ? "/run/wrappers/bin",
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     perlPackages.MozillaCA
+     perlPackages.perl
+   ]
+-  ++ lib.optionals withSystemd [ systemd ];
++  ++ lib.optionals withSystemd [ systemdLibs ];
+ 
+   postPatch = ''
+     pushd hacks
