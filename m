@@ -1,17 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tabnine: drop
-Date: Sat, 03 Oct 2026 16:12:30 +0000
-Message-ID: <569768.r5401598703@nixpkgs.nixlore.dev>
-In-Reply-To: <569768@nixpkgs.nixlore.dev>
-References: <569768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/cosmic: reword intro and first example
+Date: Sat, 03 Oct 2026 16:13:14 +0000
+Message-ID: <569864.r5401602605@nixpkgs.nixlore.dev>
+In-Reply-To: <569864@nixpkgs.nixlore.dev>
+References: <569864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569768#pullrequestreview-5401598703
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569864#pullrequestreview-5401602605
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+LGTM, also makes it less likely that the documentation will get stale.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
