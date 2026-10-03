@@ -1,36 +1,41 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-netlogd: drop redundant systemd dependency
-Date: Sat, 03 Oct 2026 12:29:33 +0000
-Message-ID: <569782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-netlogd: drop redundant systemd dependency
+Date: Sat, 03 Oct 2026 12:29:34 +0000
+Message-ID: <569782.patch.0e5783c9b76b@nixpkgs.nixlore.dev>
+In-Reply-To: <569782@nixpkgs.nixlore.dev>
+References: <569782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569782/commits/0e5783c9b76b702d7777efb6b4bac26690b3eb3d
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package already builds against systemdLibs; it only kept the full systemd around to read meta.platforms, which pulls the whole systemd closure for no reason.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The package already builds against systemdLibs; it only kept the full
+systemd around to read meta.platforms, which pulls the whole systemd
+closure for no reason.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569782
-base-commit: fee08844c0f87f851ae0d55b12d6631ad3e94fcb
+ pkgs/by-name/sy/systemd-netlogd/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sy/systemd-netlogd/package.nix b/pkgs/by-name/sy/systemd-netlogd/package.nix
+index 4f54345f0d52..a95fc5b90861 100644
+--- a/pkgs/by-name/sy/systemd-netlogd/package.nix
++++ b/pkgs/by-name/sy/systemd-netlogd/package.nix
+@@ -11,7 +11,6 @@
+   pkg-config,
+   pkgsCross,
+   sphinx,
+-  systemd,
+   systemdLibs,
+   testers,
+   opensslSupport ? true,
+@@ -88,6 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ getchoo ];
+     mainProgram = "systemd-netlogd";
+-    inherit (systemd.meta) platforms;
++    inherit (systemdLibs.meta) platforms;
+   };
+ })
