@@ -1,49 +1,98 @@
-From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
+From: "lylythechosenone" <code@lysandermealy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xcode-build-server: init at 1.3.0
-Date: Sat, 03 Oct 2026 18:31:22 +0000
-Message-ID: <569921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xcode-build-server: init at 1.3.0
+Date: Sat, 03 Oct 2026 18:31:23 +0000
+Message-ID: <569921.patch.28d46bff0bc2@nixpkgs.nixlore.dev>
+In-Reply-To: <569921@nixpkgs.nixlore.dev>
+References: <569921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569921/commits/28d46bff0bc2238c613afa7689443f3a5da17d75
 X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a package for [xcode-build-server](https://github.com/SolaWing/xcode-build-server/).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569921
-base-commit: aac8f9c77503ec932e8b39ea0616400907415100
+ maintainers/maintainer-list.nix               | 10 ++++
+ .../by-name/xc/xcode-build-server/package.nix | 51 +++++++++++++++++++
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/xc/xcode-build-server/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 11a9fb02773b..932506a58dbc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17453,6 +17453,16 @@
+       }
+     ];
+   };
++  lylythechosenone = {
++    name = "Lysander Prieto-Mealy";
++    github = "lylythechosenone";
++    githubId = 19551513;
++    keys = [
++      {
++        fingerprint = "865F A492 A4E4 0CE7 1391  9288 1002 0604 1679 33D4";
++      }
++    ];
++  };
+   lyn = {
+     name = "Lyn";
+     matrix = "@lynatic:catgirl.cloud";
+diff --git a/pkgs/by-name/xc/xcode-build-server/package.nix b/pkgs/by-name/xc/xcode-build-server/package.nix
+new file mode 100644
+index 000000000000..d5d9c4aee030
+--- /dev/null
++++ b/pkgs/by-name/xc/xcode-build-server/package.nix
+@@ -0,0 +1,51 @@
++{
++  stdenvNoCC,
++  python3,
++  fetchFromGitHub,
++  lib,
++  makeWrapper,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "xcode-build-server";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "SolaWing";
++    repo = "xcode-build-server";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-AUGDoMeW/FSMJLG7uR580cMpytYQBFV2PXE3LBNaiFQ=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ (python3.withPackages (_: [ ])) ];
++
++  dontPatchShebangs = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/libexec/xcode-build-server
++    cp -r * $out/libexec/xcode-build-server
++
++    # The main binary has a shebang that needs patching. Nothing else has a
++    # shebang, except xcode/build.js, whose shebang has to remain as is (it
++    # points to osascript, which can't be packaged in nix).
++    patchShebangs --host $out/libexec/xcode-build-server/xcode-build-server
++
++    makeWrapper $out/libexec/xcode-build-server/xcode-build-server $out/bin/xcode-build-server \
++      --prefix PATH : ${lib.makeBinPath [ python3 ]}:/usr/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Build server protocol implementation for integrating Xcode with sourcekit-lsp";
++    homepage = "https://github.com/SolaWing/xcode-build-server";
++    license = licenses.mit;
++    platforms = platforms.darwin;
++    maintainers = with maintainers; [ lylythechosenone ];
++    mainProgram = "xcode-build-server";
++  };
++})
