@@ -1,51 +1,36 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.9.0 -> 26.10.0
-Date: Sat, 03 Oct 2026 01:32:54 +0000
-Message-ID: <569583.c5964142878@nixpkgs.nixlore.dev>
-In-Reply-To: <569583@nixpkgs.nixlore.dev>
-References: <569583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buzz-cli: add kleinbem as co-maintainer
+Date: Sat, 03 Oct 2026 01:35:57 +0000
+Message-ID: <569636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569583#issuecomment-5964142878
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569636
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds @kleinbem as co-maintainer of `buzz-cli`, alongside @sebfried. I'm packaging the other Buzz components from the same source tree (relay with its NixOS module, desktop, agent, dev-mcp, git-credential-nostr, git-sign-nostr), and they'll share `buzz-cli`'s source.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Two commits, per the maintainer conventions: `maintainers: add kleinbem`, then the `buzz-cli` change.
 
-Command: `nixpkgs-review pr 569583 --additional-package actual-server.tests`
-Commit: `869e24ae96f1e74d0e00e3c0836e8854e1cd95ee`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`./result/bin/buzz`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  ✅ 1 test built:
+*Prepared with Claude Code (claude-opus-5-5); the commits carry `Assisted-by:` trailers.*
 
-- actual-server.tests
-
-  ✅ 2 packages built:
-
-- actual-server
-- actual-client
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- actual-server.tests
-
-  ✅ 2 packages built:
-
-- actual-server
-- actual-client
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- actual-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/569636
+base-commit: d4431df21970a4043bebb94bd46fca0f518d1fda
