@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-cdk-cli: 2.1142.0 -> 2.1146.1
-Date: Sat, 03 Oct 2026 06:58:13 +0000
-Message-ID: <569687.patch.ce0ec93f4f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <569687@nixpkgs.nixlore.dev>
-References: <569687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] signal-desktop: 8.26.0 -> 8.28.0
+Date: Sat, 03 Oct 2026 06:59:34 +0000
+Message-ID: <569561.c5966564111@nixpkgs.nixlore.dev>
+In-Reply-To: <569561@nixpkgs.nixlore.dev>
+References: <569561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569687/commits/ce0ec93f4f9bf2e347950db974e145f5dd9b1dff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569561#issuecomment-5966564111
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-cdk-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#569561](https://github.com/NixOS/nixpkgs/pull/569561)
 
-diff --git a/pkgs/by-name/aw/aws-cdk-cli/package.nix b/pkgs/by-name/aw/aws-cdk-cli/package.nix
-index 1665cea03159..313aeaf8c7ed 100644
---- a/pkgs/by-name/aw/aws-cdk-cli/package.nix
-+++ b/pkgs/by-name/aw/aws-cdk-cli/package.nix
-@@ -17,19 +17,19 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-cdk-cli";
--  version = "2.1142.0";
-+  version = "2.1146.1";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cdk-cli";
-     tag = "cdk@v${finalAttrs.version}";
--    hash = "sha256-6CYUcMXwP2yNsIix+2ECTX1k9nMZ3R3JeIsIjTNoYvk=";
-+    hash = "sha256-ewU0oT9Vfh/oNgiZremOSv16PUEYNMj7HMM6Cm/GRhg=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
-   offlineCache = yarn-berry.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-lTT7hO0dZxrUlmah7d9UQEIAt/STLoH0xZ3oxx2Vh5I=";
-+    hash = "sha256-+QqiJrlyLDUfMMgEMMv0QCJFX2fqWgspaVU0NNbrzY4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569561`
+Commit: [`a12348bf9486b5b064dec9af9cd19dd3991daa5a`](https://github.com/NixOS/nixpkgs/commit/a12348bf9486b5b064dec9af9cd19dd3991daa5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a12348bf9486b5b064dec9af9cd19dd3991daa5a..pull/569561/head))
+Merge: [`97d9b26930e64c628f64f5ef794b686ee0310473`](https://github.com/NixOS/nixpkgs/commit/97d9b26930e64c628f64f5ef794b686ee0310473)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/37057401727/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
