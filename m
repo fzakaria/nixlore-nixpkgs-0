@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Sat, 03 Oct 2026 16:59:14 +0000
-Message-ID: <560397.rc4174028292@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 16:59:52 +0000
+Message-ID: <560397.rc4174030155@nixpkgs.nixlore.dev>
 In-Reply-To: <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
 References: <560397@nixpkgs.nixlore.dev> <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r4174028292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r4174030155
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/su/suwayomi-webui/package.nix b/pkgs/by-name/su/suwayomi-webui/package.nix
 > @@ -0,0 +1,82 @@
 > [...]
-> +  fetchFromGitHub,
-> +  nodejs_24,
-> +  pnpm_12,
-> +  fetchPnpmDeps,
-> +  pnpmConfigHook,
-> +  nix-update-script,
 > +
-> +  nodejs ? nodejs_24,
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "The default client for Suwayomi-Server";
+> +    homepage = "https://github.com/Suwayomi/Suwayomi-WebUI";
+> +    downloadPage = "https://github.com/Suwayomi/Suwayomi-WebUI/releases/";
+> +    changelog = "https://github.com/Suwayomi/Suwayomi-WebUI/releases/tag/v${finalAttrs.version}";
 
-Those two are noops, are nodejs and pnpm are defined.
+```suggestion
+    changelog = "https://github.com/Suwayomi/Suwayomi-WebUI/releases/tag/${finalAttrs.src.tag}";
+```
