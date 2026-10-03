@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 11.1.1 -> 11.1.2
-Date: Sat, 03 Oct 2026 09:44:32 +0000
-Message-ID: <568777.c5967899833@nixpkgs.nixlore.dev>
-In-Reply-To: <568777@nixpkgs.nixlore.dev>
-References: <568777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 156.0.1-1 -> 157.0-1
+Date: Sat, 03 Oct 2026 10:09:19 +0000
+Message-ID: <568602.r5400195292@nixpkgs.nixlore.dev>
+In-Reply-To: <568602@nixpkgs.nixlore.dev>
+References: <568602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568777#issuecomment-5967899833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568602#pullrequestreview-5400195292
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi can we ignore the cloud unit test about emitting no warnings at all?
+Approved.
+
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
