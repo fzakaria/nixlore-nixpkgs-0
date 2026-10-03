@@ -1,17 +1,15 @@
-From: "akirak" <akirak@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handlr: fix build with shared-mime-info 2.5
-Date: Sat, 03 Oct 2026 02:58:44 +0000
-Message-ID: <569391.c5964863854@nixpkgs.nixlore.dev>
-In-Reply-To: <569391@nixpkgs.nixlore.dev>
-References: <569391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: fix src hash for re-tagged 1.5.0
+Date: Sat, 03 Oct 2026 03:02:25 +0000
+Message-ID: <569507.merged.1790996545@nixpkgs.nixlore.dev>
+In-Reply-To: <569507@nixpkgs.nixlore.dev>
+References: <569507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569391#issuecomment-5964863854
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569507
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a new PR #569649 to fix handlr-regex's build with the latest shared-mime-info through patching. I don't believe it's recommended to disable tests.
-
-Regarding the original `handlr`, perhaps it's better to mark the package as broken? It would be possible to patch the source in a similar way, but I don't know if it's worth the effort.
+Merged into master as aa1d7542c5725940ed811307ec0f082a185cea07.
