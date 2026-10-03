@@ -1,35 +1,50 @@
 From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add emp
-Date: Sat, 03 Oct 2026 11:28:35 +0000
-Message-ID: <569762.patch.bcbcda327caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ddnet: 20.0 -> 20.1.1
+Date: Sat, 03 Oct 2026 11:28:36 +0000
+Message-ID: <569762.patch.602483c48d52@nixpkgs.nixlore.dev>
 In-Reply-To: <569762@nixpkgs.nixlore.dev>
 References: <569762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569762/commits/bcbcda327caad7bc5189778c1d02936bfe69233f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569762/commits/602483c48d525c777ccf634a74b53f3e3e9a6971
 X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+https://ddnet.org/downloads/#20.1.1
+https://github.com/ddnet/ddnet/compare/20.0...20.1.1
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b80c106e184c..93d78fffd0bf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8523,6 +8523,12 @@
-     githubId = 13485450;
-     name = "Emmanuel Rosa";
+also add myself as maintainer as offered in https://github.com/NixOS/nixpkgs/pull/557747#issuecomment-5464310186
+---
+ pkgs/by-name/dd/ddnet/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
+index 843c71ed2cc3..cc721735a461 100644
+--- a/pkgs/by-name/dd/ddnet/package.nix
++++ b/pkgs/by-name/dd/ddnet/package.nix
+@@ -31,13 +31,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "20.0";
++  version = "20.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = "ddnet";
+     tag = version;
+-    hash = "sha256-xFz4F7Gh8H3qxe6axjDHg0lg9aDbmLjNpzRHqdJyXUs=";
++    hash = "sha256-C9N0l8wdPduHGHDWtHiTFc634r/6Qz3fT+G963V6iso=";
    };
-+  emp = {
-+    name = "Heinz Deinhart";
-+    email = "dev_nixpkgs@a.nix.at";
-+    github = "atemp";
-+    githubId = 4732807;
-+  };
-   emptyflask = {
-     email = "jon@emptyflask.dev";
-     github = "emptyflask";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -130,6 +130,7 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [
+       Scrumplex
+       sirseruju
++      emp
+     ];
+     mainProgram = "DDNet${lib.optionalString (!buildClient) "-Server"}";
+   };
