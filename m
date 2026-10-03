@@ -1,17 +1,15 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: fix invalid unstable version scheme
-Date: Fri, 02 Oct 2026 07:25:59 +0000
-Message-ID: <558068.r5389244233@nixpkgs.nixlore.dev>
-In-Reply-To: <558068@nixpkgs.nixlore.dev>
-References: <558068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airlock: init at 1.3.0, nixos/airlock: init module
+Date: Sat, 03 Oct 2026 18:15:30 +0000
+Message-ID: <558423.merged.1791051330@nixpkgs.nixlore.dev>
+In-Reply-To: <558423@nixpkgs.nixlore.dev>
+References: <558423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558068#pullrequestreview-5389244233
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+Merged into master as 67ade05ceea9f6f355d08133e0f0b803763881e1.
