@@ -1,51 +1,43 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] webkitgtk_6_0: 2.54.0 -> 2.54.1
-Date: Sat, 03 Oct 2026 12:16:13 +0000
-Message-ID: <569779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] webkitgtk_6_0: add update script
+Date: Sat, 03 Oct 2026 12:16:14 +0000
+Message-ID: <569779.patch.9872dc2d93b1@nixpkgs.nixlore.dev>
+In-Reply-To: <569779@nixpkgs.nixlore.dev>
+References: <569779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569779/commits/9872dc2d93b19461b57e4d005e84eb22707061d0
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/569723.
-
-Diff: https://github.com/WebKit/WebKit/compare/webkitgtk-2.54.0...webkitgtk-2.54.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `webkitgtk_{6_0,4_1}`, `epiphany` (revdep of `webkitgtk_6_0`), `devhelp` (revdep of `webkitgtk_4_1`)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`. — `webkitgtk_{6_0,4_1}.passthru.tests` on `x86_64-linux`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. — `epiphany` and `devhelp` on `x86_64-linux`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 6184046353357233a1bfa23168d09eef5c7caea6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569779
-base-commit: c274260167c287150e3b992a6066ca9dfb07b055
+ pkgs/development/libraries/webkitgtk/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index bd649de233b5..a153a63a84ce 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -74,6 +74,7 @@
+   withLibsecret ? true,
+   systemdSupport ? lib.meta.availableOn clangStdenv.hostPlatform systemdLibs,
+   testers,
++  directoryListingUpdater,
+   fetchpatch,
+ }:
+ 
+@@ -264,7 +265,10 @@ clangStdenv.mkDerivation (finalAttrs: {
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = directoryListingUpdater { };
++  };
+ 
+   meta = {
+     description = "Web content rendering engine, GTK port";
