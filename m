@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jarl: 0.5.0 -> 0.6.0-unstable-2026-08-30
-Date: Fri, 02 Oct 2026 22:39:12 +0000
-Message-ID: <561991.rc4170408823@nixpkgs.nixlore.dev>
-In-Reply-To: <561991.patch.466eea70787e@nixpkgs.nixlore.dev>
-References: <561991@nixpkgs.nixlore.dev> <561991.patch.466eea70787e@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 07:00:56 +0000
+Message-ID: <561991.rc4172087655@nixpkgs.nixlore.dev>
+In-Reply-To: <561991.rc4170408823@nixpkgs.nixlore.dev>
+References: <561991@nixpkgs.nixlore.dev> <561991.rc4170408823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991#discussion_r4170408823
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991#discussion_r4172087655
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --zsh <(COMPLETE=zsh $out/bin/jarl) \
 > +
 
-The line below is now also gated by the condition, consider:
-```suggestion
-  '' + ''
-```
+:man_facepalming:
