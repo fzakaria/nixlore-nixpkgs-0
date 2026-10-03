@@ -1,27 +1,38 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildgrid: init at 0.8.11
-Date: Mon, 28 Sep 2026 18:02:06 +0000
-Message-ID: <528618.rc4125440859@nixpkgs.nixlore.dev>
-In-Reply-To: <528618.rc4122532093@nixpkgs.nixlore.dev>
-References: <528618@nixpkgs.nixlore.dev> <528618.rc4122532093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singularity: 4.4.1 -> 4.4.2
+Date: Sat, 03 Oct 2026 00:13:21 +0000
+Message-ID: <528612.c5963484789@nixpkgs.nixlore.dev>
+In-Reply-To: <528612@nixpkgs.nixlore.dev>
+References: <528612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528618#discussion_r4125440859
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528612#issuecomment-5963484789
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buildgrid/package.nix b/pkgs/by-name/bu/buildgrid/package.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +  doCheck = true;
-> +  doInstallCheck = false;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A remote execution service, implementing Google's REAPI and RWAPI.";
-> +    homepage = "https://gitlab.com/BuildGrid/buildgrid";
+## `nixpkgs-review` result
 
-Fixed, thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528612`
+Commit: `23f6a0a6ddecc91d789a366cf00d863efa4a1a94`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- singularity
+- udocker
+- singularity-overriden-nixos
