@@ -1,27 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurral: 2.9.1 -> 2.10.0
-Date: Sat, 03 Oct 2026 02:03:20 +0000
-Message-ID: <566932.rc4171259118@nixpkgs.nixlore.dev>
-In-Reply-To: <566932.rc4171063636@nixpkgs.nixlore.dev>
-References: <566932@nixpkgs.nixlore.dev> <566932.rc4171063636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] sunshine: 2026.516.143833 -> 2026.914.233613
+Date: Sat, 03 Oct 2026 03:26:08 +0000
+Message-ID: <566972.c5965051611@nixpkgs.nixlore.dev>
+In-Reply-To: <566972@nixpkgs.nixlore.dev>
+References: <566972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566932#discussion_r4171259118
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566972#issuecomment-5965051611
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
-> @@ -16,37 +17,47 @@
-> [...]
-> -  # Remove engine constraint not matching upstream dockerfile.
->    patches = [
->      ./package.json.patch
->    ];
->  
-> -  # https://github.com/lklynet/aurral/pull/873
-> +  # patch needed for upstream test issues and pinned Beets version that is being deprecated see https://github.com/lklynet/aurral/pull/937
-> +  # TODO: remove recovery test patch after merging https://github.com/lklynet/aurral/pull/951
+> Just pointing out that this backport is the security fix for [GHSA-fp6g-27w5-489j](https://github.com/LizardByte/Sunshine/security/advisories/GHSA-fp6g-27w5-489j).
+> 
+> Happy to help test or sort out the Darwin and coredump bits if that gets it moving.
 
-Not sure I follow: that is why we have `fetchpatch` - so we can backport relevant fixes instead of vendorizing / reimplementing them.
+That would be very appreciated! I tested the darwin PR and it seems to be working, so we're just waiting on it getting merged. I have no clue about the coredump though
