@@ -1,54 +1,48 @@
-From: "Nikolaos Karaolidis" <nick@karaolidis.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] nixos/rpcbind: drop with lib
-Date: Sat, 03 Oct 2026 11:52:38 +0000
-Message-ID: <569772.patch.90c69965db78@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/44] ruff: 0.16.8 -> 0.16.9
+Date: Sat, 03 Oct 2026 11:52:39 +0000
+Message-ID: <569772.patch.6b47e6f6e40a@nixpkgs.nixlore.dev>
 In-Reply-To: <569772@nixpkgs.nixlore.dev>
 References: <569772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569772/commits/90c69965db7886edfe52a80ca6e8f92b7de115ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569772/commits/6b47e6f6e40a555f9dcefe4a72c4b4931e6cd369
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Nikolaos Karaolidis <nick@karaolidis.com>
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.9
+Diff: https://github.com/astral-sh/ruff/compare/0.16.8...0.16.9
 ---
- nixos/modules/services/networking/rpcbind.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/rpcbind.nix b/nixos/modules/services/networking/rpcbind.nix
-index 2a742aec7f50..f16d44af4816 100644
---- a/nixos/modules/services/networking/rpcbind.nix
-+++ b/nixos/modules/services/networking/rpcbind.nix
-@@ -5,8 +5,6 @@
-   ...
- }:
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 427a3adacaae..19f4e3781a39 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
  
--with lib;
--
- {
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.16.8";
++  version = "0.16.9";
  
-   ###### interface
-@@ -15,8 +13,8 @@ with lib;
+   __structuredAttrs = true;
  
-     services.rpcbind = {
+@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-vfyEulokZqx5VyQA3jlKhQhgr/flLIGHcgC7CeegGl0=";
++    hash = "sha256-gxQXIlle9LGs1HcPiJn7KW0p21xsr62/FGypyqEfnSI=";
+   };
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable `rpcbind`, an ONC RPC directory service
-@@ -32,8 +30,8 @@ with lib;
+   cargoBuildFlags = [ "--package=ruff" ];
  
-   ###### implementation
+-  cargoHash = "sha256-aX9Vu1egtvloe9dspXHR0Amc0mEuWG67EAOQU2b3oM0=";
++  cargoHash = "sha256-5ZolzeBEj6dolhObhWS/jMyB7KJPRSIbN0+zcG+0AGY=";
  
--  config = mkMerge [
--    (mkIf config.services.rpcbind.enable {
-+  config = lib.mkMerge [
-+    (lib.mkIf config.services.rpcbind.enable {
-       environment.systemPackages = [ pkgs.rpcbind ];
+   nativeBuildInputs = [ installShellFiles ];
  
-       systemd.packages = [ pkgs.rpcbind ];
