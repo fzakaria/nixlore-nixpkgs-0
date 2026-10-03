@@ -1,15 +1,15 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: 1.25.0 -> 1.26.0
-Date: Sat, 03 Oct 2026 15:44:59 +0000
-Message-ID: <569870.c5970712605@nixpkgs.nixlore.dev>
-In-Reply-To: <569870@nixpkgs.nixlore.dev>
-References: <569870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autenticacao-gov-pt-bin: 3.14.0 -> 3.15.0; cleanup
+Date: Sat, 03 Oct 2026 15:45:10 +0000
+Message-ID: <569608.c5970714214@nixpkgs.nixlore.dev>
+In-Reply-To: <569608@nixpkgs.nixlore.dev>
+References: <569608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569870#issuecomment-5970712605
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569608#issuecomment-5970714214
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+could be because of https://github.com/NixOS/org/issues/250
