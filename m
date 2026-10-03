@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-nssf: 1.4.5 -> 1.4.6
-Date: Sat, 03 Oct 2026 17:08:17 +0000
-Message-ID: <569728.c5971460743@nixpkgs.nixlore.dev>
-In-Reply-To: <569728@nixpkgs.nixlore.dev>
-References: <569728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free5gc-chf: 1.2.5 -> 1.2.6
+Date: Sat, 03 Oct 2026 17:08:20 +0000
+Message-ID: <569729.c5971461745@nixpkgs.nixlore.dev>
+In-Reply-To: <569729@nixpkgs.nixlore.dev>
+References: <569729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569728#issuecomment-5971460743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569729#issuecomment-5971461745
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
