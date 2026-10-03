@@ -1,97 +1,77 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: fix homepages [9/10]
-Date: Sat, 03 Oct 2026 01:57:14 +0000
-Message-ID: <567137.rc4171242527@nixpkgs.nixlore.dev>
-In-Reply-To: <567137.rc4170130442@nixpkgs.nixlore.dev>
-References: <567137@nixpkgs.nixlore.dev> <567137.rc4170130442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] paperclip: init at 0.3.1, nixos/paperclip: init
+Date: Sat, 03 Oct 2026 08:33:16 +0000
+Message-ID: <567242.c5967218760@nixpkgs.nixlore.dev>
+In-Reply-To: <567242@nixpkgs.nixlore.dev>
+References: <567242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567137#discussion_r4171242527
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567242#issuecomment-5967218760
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/migu/package.nix b/pkgs/by-name/mi/migu/package.nix
-> @@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    meta = {
->      description = "High-quality Japanese font based on modified M+ fonts and IPA fonts";
-> -    homepage = "http://mix-mplus-ipa.osdn.jp/migu/";
-> +    homepage = "https://itouhiro.github.io/mixfont-mplus-ipa/migu/";
+## `nixpkgs-review` result
 
-The README from the first source lists itouhiro as the author
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 567242 --additional-package nixosTests.paperclip`
+Commit: [`3a2c68e5bba912145d637bd67ca591e41866f190`](https://github.com/NixOS/nixpkgs/commit/3a2c68e5bba912145d637bd67ca591e41866f190) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a2c68e5bba912145d637bd67ca591e41866f190..pull/567242/head))
+Merge: [`22af2c665d80587506ec7d4cf79bb210ca76e66e`](https://github.com/NixOS/nixpkgs/commit/22af2c665d80587506ec7d4cf79bb210ca76e66e)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37108159873
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-567242-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/liqdw89knhkx1k41h19qykgdf31kk059-paperclip-0.3.1-unstable-2026-10-03
 ```
-﻿Miguフォント
-      Copyright (C) 2002-2015 M+ FONTS PROJECT
-      Copyright(c) Information-technology Promotion Agency, Japan (IPA), 2003-2011.
+---
+### `x86_64-linux`
 
+  :fast_forward: 2 packages blacklisted:
 
-概要
-----
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-Migu（ミグ）フォントは、以下の2種類を
-合成したTrueTypeフォントです。
+  :x: 1 package failed to build:
 
-* M+（エムプラス）フォント
-* IPA（アイピーエー）ゴシック
+- nixosTests.paperclip
 
-M+のすべての文字を含み、
-不足する漢字をIPAゴシックで補いました。
+  :white_check_mark: 1 package built:
 
+- paperclip
 
+---
 
-特徴
-----
+Error logs: `x86_64-linux`
 
-・太字（ボールド体）を用意しました。
-　太字に、自動生成（擬似ボールド）ではなく、用意された字形が使われます。
-
-・半濁点（ぱぴぷぺぽパピプペポの右上の円）を拡大しました。
-　濁点と半濁点の区別がしやすくなります。
-
-・Migu 1M, Migu 2M の行間を狭めました。
-　等幅フォントで一画面に表示することのできる行数を増加します。
-
-・Migu 1C の全角ひらがな・カタカナを可変幅にしました。
-　人によっては、より文章が読みやすくなります。
-
-
-
-ライセンス
-----------
-
-このフォントのライセンスは、
-IPAフォントのライセンスに準じます。
-
-IPAフォントのライセンスは、配布物に含まれる
-IPA_Font_License_Agreement_v1.0.txt
-をご覧ください。
-
-このフォントをIPAフォントに置き換える場合は、
-以下のWebサイトで「IPAゴシック（Ver.003.03）」を
-入手してください。
-http://ossipedia.ipa.go.jp/ipafont/
-
-派生プログラム（Miguフォント）を作成する過程で
-フォント開発プログラム（FontForge）によって作成された追加のファイルであって
-派生プログラムをさらに加工するにあたって利用できるファイル（*.sfdファイル）
-は、以下の配布サイトから入手できます。
-https://osdn.jp/cvs/view/mix-mplus-ipa/mixfont-mplus-ipa/mplus_outline_fonts/mig.d/sfd.d/
-
-
-
-詳細
-----
-
-Miguフォントの詳細、お問い合わせなどは以下の URL からお願いします。
-
-M+とIPAの合成フォント
-http://mix-mplus-ipa.osdn.jp/
-
-mixfont-mplus-ipa フォーラム
-http://osdn.jp/projects/mix-mplus-ipa/forums/9259/
-
--- 
-Itou Hiroki <itouhiro at users dot osdn dot me>
-```
+nixosTests.paperclip
+<pre>controller # [  261.951428] paperclip-deployment[1996]: {&quot;level&quot;:30,&quot;time&quot;:1791016103352,&quot;pid&quot;:1996,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:112,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;localhost:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;,&quot;cookie&quot;:&quot;[Redacted]&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:57022},&quot;res&quot;:{&quot;statusCode&quot;:200,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;8486&quot;,&quot;etag&quot;:&quot;W/\&quot;2126-w2/lHmlpRxSnLrBbhqqPUTT8fxM\&quot;&quot;}},&quot;responseTime&quot;:20,&quot;msg&quot;:&quot;GET /heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8 200&quot;}
+controller # [  263.095695] paperclip-deployment[1996]: {&quot;level&quot;:30,&quot;time&quot;:1791016104495,&quot;pid&quot;:1996,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:113,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;localhost:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;,&quot;cookie&quot;:&quot;[Redacted]&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:57028},&quot;res&quot;:{&quot;statusCode&quot;:200,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;8486&quot;,&quot;etag&quot;:&quot;W/\&quot;2126-w2/lHmlpRxSnLrBbhqqPUTT8fxM\&quot;&quot;}},&quot;responseTime&quot;:46,&quot;msg&quot;:&quot;GET /heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8 200&quot;}
+controller # [  264.200219] paperclip-deployment[1996]: {&quot;level&quot;:30,&quot;time&quot;:1791016105600,&quot;pid&quot;:1996,&quot;hostname&quot;:&quot;controller&quot;,&quot;req&quot;:{&quot;id&quot;:114,&quot;method&quot;:&quot;GET&quot;,&quot;url&quot;:&quot;/api/heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8&quot;,&quot;params&quot;:{},&quot;headers&quot;:{&quot;host&quot;:&quot;localhost:3115&quot;,&quot;user-agent&quot;:&quot;curl/8.22.0&quot;,&quot;accept&quot;:&quot;*/*&quot;,&quot;cookie&quot;:&quot;[Redacted]&quot;},&quot;remoteAddress&quot;:&quot;127.0.0.1&quot;,&quot;remotePort&quot;:38778},&quot;res&quot;:{&quot;statusCode&quot;:200,&quot;headers&quot;:{&quot;x-powered-by&quot;:&quot;Express&quot;,&quot;content-type&quot;:&quot;application/json; charset=utf-8&quot;,&quot;content-length&quot;:&quot;8486&quot;,&quot;etag&quot;:&quot;W/\&quot;2126-w2/lHmlpRxSnLrBbhqqPUTT8fxM\&quot;&quot;}},&quot;responseTime&quot;:20,&quot;msg&quot;:&quot;GET /heartbeat-runs/1749fa7e-b92f-4257-a9a8-ec1ab165f9c8 200&quot;}
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 81, in &lt;module&gt;
+!!!     controller.wait_until_succeeds(f&quot;curl -fsS -b /run/board-cookies {board_url}/api/heartbeat-runs/{crash_id} | jq -e &#x27;.status == \&quot;running\&quot; and .errorCode == \&quot;remote_owner_unverified\&quot;&#x27;&quot;, timeout=120)
+!!!
+!!! RequestedAssertionFailed: action timed out after 120.47 seconds (timeout=120.0)
+cleanup
+kill QemuMachine (pid 86)
+controller # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/lb41b0anx1f98y9y5s9mdv97gjgsq740-python3-3.14.7/bin/python3.14)
+controller # [2026-10-03T08:28:25Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-10-03T08:28:25Z INFO  virtiofsd] Client disconnected, shutting down
+controller # [2026-10-03T08:28:25Z INFO  virtiofsd] Client disconnected, shutting down
+kill QemuMachine (pid 45)
+worker # qemu-system-x86_64: terminating on signal 15 from pid 39 (/nix/store/lb41b0anx1f98y9y5s9mdv97gjgsq740-python3-3.14.7/bin/python3.14)
+worker # [2026-10-03T08:28:26Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-10-03T08:28:26Z INFO  virtiofsd] Client disconnected, shutting down
+worker # [2026-10-03T08:28:26Z INFO  virtiofsd] Client disconnected, shutting down
+(finished: cleanup, in 0.60 seconds)</pre>
