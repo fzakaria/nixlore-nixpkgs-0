@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Zetetic_SQLCipher_before_4.15.0_allows_SQL_injection._The_sqlci?= =?utf-8?q?pher=5Fexport_convenience_=E2=80=A6?=
-Date: Sat, 03 Oct 2026 14:04:04 +0000
-Message-ID: <569833@nixpkgs.nixlore.dev>
+Subject: LimeSurvey Community Edition 7.4.0 - Stored XSS through the Date/Time date_min question attribute
+Date: Sat, 03 Oct 2026 14:04:10 +0000
+Message-ID: <569834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569834
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2890)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2891)
 
-## [CVE-2026-51936](https://tracker.security.nixos.org/suggestions/by-id/47759) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-51936))
+## [CVE-2026-102626](https://tracker.security.nixos.org/suggestions/by-id/47940) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-102626))
 
-**2.1 LOW** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:L
+**7.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): Low (L)
-- Modified Attack Vector (MAV): Local (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,21 +49,18 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Zetetic SQLCipher before 4.15.0 allows SQL injection. The sqlcipher_export convenience …**
-Zetetic SQLCipher before 4.15.0 allows SQL injection. The sqlcipher_export convenience function can be used to copy the contents of one attached database into another. It is most often used to convert between plaintext and encrypted databases. It needs to do dynamic schema manipulation, and thus the function temporarily clears defensive restrictions during operation. A vulnerability in the handling of the source database name parameter made it possible for a caller to supply a crafted source name, which could execute statements that defensive mode would otherwise block. This could allow direct modifications to the sqlite_schema table and database corruption. SQLCipher 4.15.0 now strictly validates the source database name and prevents the bypass.
+**LimeSurvey Community Edition 7.4.0 - Stored XSS through the Date/Time date_min question attribute**
+An authenticated LimeSurvey Community Edition 7.4.0 user with the global Surveys: create permission can store a JavaScript-breaking value in the date_min attribute of a Date/Time question. When another user renders the affected question, LimeSurvey inserts the stored value into a single-quoted inline JavaScript literal without JavaScript-context encoding.
 
 ### References
 
-- https://www.zetetic.net/blog/2026/04/28/sqlcipher-4.15.0-release/
-- https://github.com/sqlcipher/sqlcipher/commit/30842cda35c88cdfc7a8adba1c9b20821d2c08d1
+- https://fluidattacks.com/advisories/golden (`third-party-advisory`)
+- https://github.com/LimeSurvey/LimeSurvey/ (`product`)
+- https://github.com/LimeSurvey/LimeSurvey/commit/32e54f14f0b4ddc2d8144daaabf7e23c3bbfb8e8 (`patch`)
 
-### Additional comment
-```
-Needs a backport
-```
 ## Affected packages
 
-- `sqlcipher` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sqlcipher+in%3Atitle+-%3E+in%3Atitle))
+- `limesurvey` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+limesurvey+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -71,4 +68,4 @@ Needs a backport
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569833
+GitHub: https://github.com/NixOS/nixpkgs/issues/569834
