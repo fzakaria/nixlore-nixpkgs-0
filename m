@@ -1,60 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Tracking issue] nsresourced/mountfsd enablement
-Date: Sat, 03 Oct 2026 14:31:51 +0000
-Message-ID: <569856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.20.2 -> 0.21.6
+Date: Sat, 03 Oct 2026 14:31:58 +0000
+Message-ID: <569857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569856
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nsresourced/mountfsd enablement relies on making systemd dependent on the Linux kernel.
+Bot-based backport to `release-26.05`, triggered by a label in #565444.
 
-Making systemd dependent on the Linux kernel requires ensuring that dependents of systemd migrates to systemdLibs and use late binding as much as possible to avoid taking regular mass rebuilds as the kernel upgrades.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-This tracks all the work to achieve this:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-## Migrating to `systemdLibs`
-
-- #569782
-- https://github.com/NixOS/nixpkgs/pull/569805
-- https://github.com/NixOS/nixpkgs/pull/569806
-- https://github.com/NixOS/nixpkgs/pull/569807
-- https://github.com/NixOS/nixpkgs/pull/569808
-- https://github.com/NixOS/nixpkgs/pull/569809
-- https://github.com/NixOS/nixpkgs/pull/569810
-- https://github.com/NixOS/nixpkgs/pull/569811
-- https://github.com/NixOS/nixpkgs/pull/569812
-- https://github.com/NixOS/nixpkgs/pull/569813
-- https://github.com/NixOS/nixpkgs/pull/569814
-- https://github.com/NixOS/nixpkgs/pull/569815
-- https://github.com/NixOS/nixpkgs/pull/569816
-- https://github.com/NixOS/nixpkgs/pull/569817
-- https://github.com/NixOS/nixpkgs/pull/569818
-- https://github.com/NixOS/nixpkgs/pull/569819
-- https://github.com/NixOS/nixpkgs/pull/569820
-- https://github.com/NixOS/nixpkgs/pull/569821
-
-Missing: pdns*, unifi and ds4u and staging dependencies. (upcoming)
-
-## Migrating to late-binding as much as possible
-
-An upcoming treewide.
-
-## Migrating to `systemdBuildTools` / `systemd`
-
-An upcoming treewide.
-
-## Enabling `nsresourced` / `mountfsd` via `linuxPackages.systemd`
-
-- https://github.com/NixOS/nixpkgs/pull/569786
-- https://github.com/NixOS/nixpkgs/pull/569853
-
-## Enabling `nsresourced` / `mountfsd` by default in NixOS
-
-- https://github.com/NixOS/nixpkgs/pull/569868
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569856
+GitHub: https://github.com/NixOS/nixpkgs/pull/569857
+base-commit: 5fec7825298ea533e8cf6de22152c8a60c7d53bc
