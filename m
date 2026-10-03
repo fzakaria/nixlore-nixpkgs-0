@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "marcelmanz" <marcelmanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 26.06.0 -> 26.09.0
-Date: Fri, 02 Oct 2026 14:01:05 +0000
-Message-ID: <548228.c5954108161@nixpkgs.nixlore.dev>
-In-Reply-To: <548228@nixpkgs.nixlore.dev>
-References: <548228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pi-coding-agent: pin jiti cache to a persistent directory
+Date: Sat, 03 Oct 2026 15:09:46 +0000
+Message-ID: <548202.c5970429905@nixpkgs.nixlore.dev>
+In-Reply-To: <548202@nixpkgs.nixlore.dev>
+References: <548202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548228#issuecomment-5954108161
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548202#issuecomment-5970429905
+X-GitHub-Login: marcelmanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There more security fixes coming and picking the patches isn't as straight-forward for everything so I'll look into backporting this.
+I rebased the branch with the latest changes and requested approves again from you @bryanhonof @Munksgaard
