@@ -1,40 +1,42 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/guix: add `~/.config` as a fallback if XDG_CONFIG_HOME is unset
-Date: Sat, 03 Oct 2026 15:55:07 +0000
-Message-ID: <569880.patch.e859e0d7e139@nixpkgs.nixlore.dev>
-In-Reply-To: <569880@nixpkgs.nixlore.dev>
-References: <569880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: fix node-pty C++ runtime lookup on Linux
+Date: Sat, 03 Oct 2026 15:56:19 +0000
+Message-ID: <569702.c5970809693@nixpkgs.nixlore.dev>
+In-Reply-To: <569702@nixpkgs.nixlore.dev>
+References: <569702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569880/commits/e859e0d7e13988b6adfdd1317b5c81c89cb4bff9
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569702#issuecomment-5970809693
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise only `/guix/current/bin` gets added to PATH
+## :white_check_mark: `nixpkgs-review` result
 
-before:
-    export PATH="${XDG_CONFIG_HOME}/guix/current/bin:$HOME/.guix-home/profile/bin:$HOME/.guix-profile/bin: ...
-    # empty string if unset
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-after:
-    export PATH="${XDG_CONFIG_HOME:-$HOME/.config}/guix/current/bin:$HOME/.guix-home/profile/bin:$HOME/.guix-profile/bin: ...
-    # has ~/.config as fallback
+Command: `nixpkgs-review pr 569702`
+Commit: [`d93d1f72d7dacdb3634761369a58f07d577580ef`](https://github.com/NixOS/nixpkgs/commit/d93d1f72d7dacdb3634761369a58f07d577580ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d93d1f72d7dacdb3634761369a58f07d577580ef..pull/569702/head))
+Merge: [`ffe89eecfe4c4a3513e83256c093e3759e942db2`](https://github.com/NixOS/nixpkgs/commit/ffe89eecfe4c4a3513e83256c093e3759e942db2)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/37133969545/attempts/1
+
 ---
- nixos/modules/services/misc/guix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/modules/services/misc/guix/default.nix b/nixos/modules/services/misc/guix/default.nix
-index 28b4f7fd54bd..cc72b8323187 100644
---- a/nixos/modules/services/misc/guix/default.nix
-+++ b/nixos/modules/services/misc/guix/default.nix
-@@ -35,7 +35,7 @@ let
-     # The default Guix profile managed by `guix pull`. Take note this should be
-     # the profile with the most precedence in `PATH` env to let users use their
-     # updated versions of `guix` CLI.
--    "current-guix" = "\${XDG_CONFIG_HOME}/guix/current";
-+    "current-guix" = "\${XDG_CONFIG_HOME:-$HOME/.config}/guix/current";
- 
-     # The default Guix home profile. This profile contains more than exports
-     # such as an activation script at `$GUIX_HOME_PROFILE/activate`.
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- t3code
