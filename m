@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscache: Introduce "package" option
-Date: Sat, 03 Oct 2026 16:41:16 +0000
-Message-ID: <568782.merged.1791045676@nixpkgs.nixlore.dev>
-In-Reply-To: <568782@nixpkgs.nixlore.dev>
-References: <568782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] openimageio: 3.1.13.1 -> 3.1.17.0
+Date: Sat, 03 Oct 2026 17:10:57 +0000
+Message-ID: <568623.r5401811060@nixpkgs.nixlore.dev>
+In-Reply-To: <568623@nixpkgs.nixlore.dev>
+References: <568623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568623#pullrequestreview-5401811060
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e9fa63c81490ce6fbc1a837b5e98cd6659b7b9c.
+Approved.
+
+I rebuilt a good chunk of the dependencies, seems good.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
