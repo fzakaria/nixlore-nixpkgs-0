@@ -1,28 +1,27 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 2.3.5 -> 2.4.1
-Date: Sat, 03 Oct 2026 14:58:09 +0000
-Message-ID: <569847.c5970334806@nixpkgs.nixlore.dev>
-In-Reply-To: <569847@nixpkgs.nixlore.dev>
-References: <569847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: Add stripExclude for data files in pydicom
+Date: Sat, 03 Oct 2026 14:58:22 +0000
+Message-ID: <569797.rc4173632411@nixpkgs.nixlore.dev>
+In-Reply-To: <569797.patch.3d8c093c74b9@nixpkgs.nixlore.dev>
+References: <569797@nixpkgs.nixlore.dev> <569797.patch.3d8c093c74b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569847#issuecomment-5970334806
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569797#discussion_r4173632411
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+> @@ -27,88 +27,97 @@ let
+> [...]
+> +      mainProgram = "pydicom";
+> +      homepage = "https://pydicom.github.io";
+> +      changelog = "https://github.com/pydicom/pydicom/releases/tag/${finalAttrs.src.tag}";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ bcdarwin ];
+> +    };
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569847`
-Commit: `ae89506a32540127585a38f6e2f15938ed77e675`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- beads
-- dolt
+Wouldn't we want to exclude stripping data files unconditionally? I.e., just because GNU strip doesn't truncate these files for whatever reason doesn't mean we shouldn't stop it from running?
