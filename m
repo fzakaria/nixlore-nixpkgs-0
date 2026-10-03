@@ -1,45 +1,51 @@
-From: "glyph" <mail@apophenic.net>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] fluxer-server: make update.py respect --stdout
-Date: Sat, 03 Oct 2026 14:19:33 +0000
-Message-ID: <569846.patch.5eb5365a5281@nixpkgs.nixlore.dev>
-In-Reply-To: <569846@nixpkgs.nixlore.dev>
-References: <569846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dolt: 2.3.5 -> 2.4.1
+Date: Sat, 03 Oct 2026 14:19:38 +0000
+Message-ID: <569847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846/commits/5eb5365a5281811385efa7445523889aaf48839b
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569847
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxer-server/update.py | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+dolt: 2.3.5 -> 2.4.1
+Diff: https://github.com/dolthub/dolt/compare/v2.3.5...v2.4.1
+Changelog: https://github.com/dolthub/dolt/releases/tag/v2.4.1
 
-diff --git a/pkgs/by-name/fl/fluxer-server/update.py b/pkgs/by-name/fl/fluxer-server/update.py
-index e6db4d9792c5..da754c3beb19 100755
---- a/pkgs/by-name/fl/fluxer-server/update.py
-+++ b/pkgs/by-name/fl/fluxer-server/update.py
-@@ -56,6 +56,13 @@ class Pin:
-             json.dump(pin, fd, indent=2)
-             fd.write("\n")
- 
-+    def print(self):
-+        pin = dataclasses.asdict(self)
-+        del pin["filename"]
-+        del pin["owner"]
-+        del pin["repo"]
-+        json.dump(pin, sys.stdout, indent=2)
-+
-     def get_fod_hash_from_expr(self, expr):
-         """
-         Builds `expr` and scans the output for the fod hash mismatch,
-@@ -232,4 +239,7 @@ if __name__ == "__main__":
- 
-     pin.rebar = pin.get_fod_hash_rebar("fluxer_gateway")
- 
--    pin.write()
-+    if results.stdout:
-+        pin.print()
-+    else:
-+        pin.write()
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569847
+base-commit: 295b84dd4761932816f1f2e97313ebe37bc0d935
