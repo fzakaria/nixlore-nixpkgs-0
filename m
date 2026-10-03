@@ -1,110 +1,98 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shadps4: 0.18.0 -> 0.19.0
-Date: Sat, 03 Oct 2026 05:41:58 +0000
-Message-ID: <569675.patch.bfd354c23b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shadps4-qtlauncher: 0-unstable-2026-08-18 -> 0-unstable-2026-10-05
+Date: Sat, 03 Oct 2026 05:41:59 +0000
+Message-ID: <569675.patch.9c0ac0785d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <569675@nixpkgs.nixlore.dev>
 References: <569675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569675/commits/bfd354c23b62959f921e9eb859ee89113a707733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569675/commits/9c0ac0785d7d603494c5175151b386f6acd8516e
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.19.0
-Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.18.0...v.0.19.0
+Diff: https://github.com/shadps4-emu/shadps4-qtlauncher/compare/a30486c3e0a17460c44cf1caf15559c6f3331e57...29de8facf2348a1ffd461aa52b25cc23a488e255
 ---
- pkgs/by-name/sh/shadps4/package.nix | 31 ++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ .../by-name/sh/shadps4-qtlauncher/package.nix | 12 ++----
+ .../version-directory.patch                   | 37 -------------------
+ 2 files changed, 4 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
 
-diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
-index b6b941b65faa..c0e08547aea2 100644
---- a/pkgs/by-name/sh/shadps4/package.nix
-+++ b/pkgs/by-name/sh/shadps4/package.nix
-@@ -26,6 +26,7 @@
-   miniupnpc,
-   miniz,
-   nlohmann_json,
-+  python3,
-   libgbm,
-   libx11,
-   libxcb,
-@@ -60,29 +61,22 @@
-   withRpc ? true,
+diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
+index 1e85e03905de..1a8fd2221841 100644
+--- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
++++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
+@@ -17,13 +17,13 @@
  }:
- 
--let
--  abseilCppSrc = fetchFromGitHub {
--    owner = "abseil";
--    repo = "abseil-cpp";
--    tag = "20250512.1";
--    hash = "sha256-eB7OqTO9Vwts9nYQ/Mdq0Ds4T1KgmmpYdzU09VPWOhk=";
--  };
--in
  clangStdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4";
--  version = "0.18.0";
-+  version = "0.19.0";
+   pname = "shadps4-qtlauncher";
+-  version = "0-unstable-2026-08-18";
++  version = "0-unstable-2026-10-05";
  
    src = fetchFromGitHub {
      owner = "shadps4-emu";
-     repo = "shadPS4";
-     tag = "v.${finalAttrs.version}";
--    hash = "sha256-n2q4qmbknkT6kb6I5aeu6tU6EzSIfdrV+ptzQvhUJ/Q=";
-+    hash = "sha256-idlvgqiM+aBtAKRqcmQ1TnhnU2EPJYO9CPvAnKc6pMM=";
+     repo = "shadps4-qtlauncher";
+-    rev = "a30486c3e0a17460c44cf1caf15559c6f3331e57";
+-    hash = "sha256-uVTy+0JvJUREY0qt+hkggSjyN1swGdG9aAYQvWNiNs4=";
++    rev = "29de8facf2348a1ffd461aa52b25cc23a488e255";
++    hash = "sha256-my3nLALEDIDNVu9qahxI+9E6aVBsAufAp4m+Uv8HNb0=";
  
      postCheckout = ''
        git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
-       date -u -d "@$(git -C "$out" log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
+@@ -40,11 +40,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
  
-       git -C "$out/externals" submodule update --init --recursive \
-+        abseil-cpp \
-         glslang \
-         zydis \
-         sirit \
-@@ -91,7 +85,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-         discord-rpc \
-         hwinfo \
-         openal-soft \
--        dear_imgui \
-+        imgui \
-         LibAtrac9 \
-         aacdec/fdk-aac \
-         spdlog \
-@@ -111,15 +105,25 @@ clangStdenv.mkDerivation (finalAttrs: {
-       --replace-fail @GIT_BRANCH@ ${finalAttrs.version} \
-       --replace-fail @GIT_DESC@ nixpkgs \
-       --replace-fail @BUILD_DATE@ $(cat SOURCE_DATE_EPOCH)
-+
-+    sed -i '3i #include <fmt/format.h>' src/core/loader/elf.cpp
-+
-+    sed -i '3i #include <cstring>' src/video_core/amdgpu/regs.cpp
-+    sed -i '/#pragma once/a #include <cstring>' src/video_core/amdgpu/resource.h
-   '';
+-  patches = [
+-    ./qt-paths.patch
+-    # https://github.com/shadps4-emu/shadps4-qtlauncher/pull/335
+-    ./version-directory.patch
+-  ];
++  patches = [ ./qt-paths.patch ];
  
--  # System Zstd is not linked by default
--  env.NIX_LDFLAGS = "-lzstd";
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
-+
-+    # System Zstd is not linked by default
-+    NIX_LDFLAGS = "-lzstd";
-+  };
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     makeBinaryWrapper
-+    python3
-   ];
- 
-   buildInputs = [
-@@ -178,7 +182,6 @@ clangStdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "ENABLE_TESTS" false)
-     (lib.cmakeBool "ENABLE_UPDATER" false)
-     (lib.cmakeBool "ENABLE_SYSTEM_LIBRARIES" true)
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSL" "${abseilCppSrc}")
-   ];
- 
-   # Still in development, help with debugging
+   postPatch = ''
+     substituteInPlace src/common/scm_rev.cpp.in \
+diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch b/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
+deleted file mode 100644
+index d3976b585f97..000000000000
+--- a/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/src/qt_gui/game_install_dialog.cpp b/src/qt_gui/game_install_dialog.cpp
+-index 8a9b94d..919d4a5 100644
+---- a/src/qt_gui/game_install_dialog.cpp
+-+++ b/src/qt_gui/game_install_dialog.cpp
+-@@ -148,7 +148,9 @@ void GameInstallDialog::Save() {
+-     // Check games directory.
+-     auto gamesDirectory = m_gamesDirectory->text();
+-     auto addonsDirectory = m_addonsDirectory->text();
+-+#ifndef HIDE_VERSION_MANAGER
+-     auto versionDirectory = m_versionDirectory->text();
+-+#endif
+- 
+-     if (gamesDirectory.isEmpty() || !QDir(gamesDirectory).exists() ||
+-         !QDir::isAbsolutePath(gamesDirectory)) {
+-@@ -171,6 +171,7 @@ void GameInstallDialog::Save() {
+-         }
+-     }
+- 
+-+#ifndef HIDE_VERSION_MANAGER
+-     if (versionDirectory.isEmpty() || !QDir::isAbsolutePath(versionDirectory)) {
+-         QMessageBox::critical(this, tr("Error"),
+-                               "The value for location to install emulator versions is not valid.");
+-@@ -185,11 +188,14 @@ void GameInstallDialog::Save() {
+-             return;
+-         }
+-     }
+-+#endif
+- 
+-     // Save the directories
+-     EmulatorSettings.AddGameInstallDir(Common::FS::PathFromQString(gamesDirectory));
+-     EmulatorSettings.SetAddonInstallDir(Common::FS::PathFromQString(addonsDirectory));
+-+#ifndef HIDE_VERSION_MANAGER
+-     m_gui_settings->SetValue(gui::vm_versionPath, versionDirectory);
+-+#endif
+- 
+-     const auto config_dir = Common::FS::GetUserPath(Common::FS::PathType::UserDir);
+-     Config::save(config_dir / "config.toml");
