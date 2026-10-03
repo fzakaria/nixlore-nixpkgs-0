@@ -1,98 +1,169 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vimPlugins.completion-tabnine: drop
-Date: Sat, 03 Oct 2026 11:44:05 +0000
-Message-ID: <569768.patch.b27e4eda719a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tabnine: drop
+Date: Sat, 03 Oct 2026 11:44:06 +0000
+Message-ID: <569768.patch.6a90ff0f14e5@nixpkgs.nixlore.dev>
 In-Reply-To: <569768@nixpkgs.nixlore.dev>
 References: <569768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569768/commits/b27e4eda719a48f43557c3b1a127889f893ae98e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569768/commits/6a90ff0f14e561af5c86b8259a5880f772fe0cf6
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/aliases.nix  |  1 +
- .../applications/editors/vim/plugins/generated.nix | 14 --------------
- .../applications/editors/vim/plugins/overrides.nix | 10 ----------
- .../editors/vim/plugins/vim-plugin-names           |  1 -
- 4 files changed, 1 insertion(+), 25 deletions(-)
+ pkgs/by-name/ta/tabnine/package.nix  | 53 ----------------------------
+ pkgs/by-name/ta/tabnine/sources.json | 13 -------
+ pkgs/by-name/ta/tabnine/update.sh    | 49 -------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 4 files changed, 1 insertion(+), 115 deletions(-)
+ delete mode 100644 pkgs/by-name/ta/tabnine/package.nix
+ delete mode 100644 pkgs/by-name/ta/tabnine/sources.json
+ delete mode 100755 pkgs/by-name/ta/tabnine/update.sh
 
-diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
-index 339f06e37519..c9687eae6b29 100644
---- a/pkgs/applications/editors/vim/plugins/aliases.nix
-+++ b/pkgs/applications/editors/vim/plugins/aliases.nix
-@@ -39,6 +39,7 @@ mapAliases (
-     coc-sumneko-lua = throw "'vimPlugins.coc-sumneko-lua' was removed, as it is unmaintained and broken. You should switch to lua_ls"; # Added 2026-02-04
-     coc-tsserver = throw "'vimPlugins.coc-tsserver' was removed, as it was unmaintained"; # Added 2026-02-12
-     coc-vetur = throw "'vimPlugins.coc-vetur' was removed, as vetur is unmaintained by Vue. You should switch to Volar, which supports Vue 3"; # Added 2025-10-01
-+    completion-tabnine = throw "'vimPlugins.completion-tabnine' has been removed, as tabnine has been dropped"; # Added 2026-10-03
-     completion-treesitter = throw "'vimPlugins.completion-treesitter' has been archived since 2024-01"; # Added 2025-12-18
-     ctags-lsp-nvim = throw "'vimPlugins.ctags-lsp-nvim' has been removed, upstream deleted the repository"; # Added 2026-02-14
-     feline-nvim = throw "'vimPlugins.feline-nvim' has been removed: upstream deleted repository. Consider using lualine"; # Added 2025-02-09
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 58df3f80a2b4..31e2e68341db 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3945,20 +3945,6 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
--  completion-tabnine = buildVimPlugin {
--    pname = "completion-tabnine";
--    version = "0-unstable-2021-09-27";
--    src = fetchFromGitHub {
--      owner = "aca";
--      repo = "completion-tabnine";
--      rev = "5d2c49aee5b5443d58cceb0c8411429d5fae1b6f";
--      hash = "sha256-0/LsJnPOIjEH/hD1Mb2+OWHuVGW0uOA6imMDv2jgbbE=";
--    };
--    meta.homepage = "https://github.com/aca/completion-tabnine/";
--    meta.license = unfree;
--    meta.hydraPlatforms = [ ];
+diff --git a/pkgs/by-name/ta/tabnine/package.nix b/pkgs/by-name/ta/tabnine/package.nix
+deleted file mode 100644
+index 0d95b9d19724..000000000000
+--- a/pkgs/by-name/ta/tabnine/package.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchurl,
+-  unzip,
+-}:
+-let
+-  sources = lib.importJSON ./sources.json;
+-  platform =
+-    if (builtins.hasAttr stdenv.hostPlatform.system sources.platforms) then
+-      builtins.getAttr (stdenv.hostPlatform.system) sources.platforms
+-    else
+-      throw "Not supported on ${stdenv.hostPlatform.system}";
+-in
+-stdenv.mkDerivation {
+-  pname = "tabnine";
+-  inherit (sources) version;
+-
+-  src = fetchurl {
+-    url = "https://update.tabnine.com/bundles/${sources.version}/${platform.name}/TabNine.zip";
+-    inherit (platform) hash;
 -  };
 -
-   concealedyank-vim = buildVimPlugin {
-     pname = "concealedyank.vim";
-     version = "0-unstable-2013-03-24";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 2f427218e0cf..9dc038f7af46 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -52,7 +52,6 @@
-   sshfs,
-   sops,
-   stylish-haskell,
--  tabnine,
-   tmux,
-   typescript_7,
-   typescript-language-server,
-@@ -978,15 +977,6 @@ assertNoAdditions {
-     dependencies = [ self.completion-nvim ];
-   };
- 
--  completion-tabnine = super.completion-tabnine.overrideAttrs {
--    dependencies = [ self.completion-nvim ];
--    buildInputs = [ tabnine ];
--    postFixup = ''
--      mkdir -p $target/binaries
--      ln -s ${tabnine}/bin/TabNine $target/binaries/TabNine_$(uname -s)
--    '';
+-  dontBuild = true;
+-
+-  # Work around the "unpacker appears to have produced no directories"
+-  # case that happens when the archive doesn't have a subdirectory.
+-  sourceRoot = ".";
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 TabNine $out/bin/TabNine
+-    install -Dm755 TabNine-deep-cloud $out/bin/TabNine-deep-cloud
+-    install -Dm755 TabNine-deep-local $out/bin/TabNine-deep-local
+-    install -Dm755 WD-TabNine $out/bin/WD-TabNine
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    platform = platform.name;
+-    updateScript = ./update.sh;
 -  };
 -
-   conflict-marker-vim = super.conflict-marker-vim.overrideAttrs (old: {
-     meta = old.meta // {
-       license = lib.licenses.mit;
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1dea0f542c9f..b11557364843 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -280,7 +280,6 @@ https://github.com/krady21/compiler-explorer.nvim/,,
- https://github.com/Zeioth/compiler.nvim/,,
- https://github.com/steelsojka/completion-buffers/,,
- https://github.com/nvim-lua/completion-nvim/,,
--https://github.com/aca/completion-tabnine/,,
- https://github.com/chikatoike/concealedyank.vim/,,
- https://github.com/rhysd/conflict-marker.vim/,,
- https://github.com/niekdomi/conflict.nvim/,,
+-  meta = {
+-    homepage = "https://tabnine.com";
+-    description = "Smart Compose for code that uses deep learning to help you write code faster";
+-    license = lib.licenses.unfree;
+-    platforms = lib.attrNames sources.platforms;
+-    maintainers = with lib.maintainers; [ lovesegfault ];
+-  };
+-}
+diff --git a/pkgs/by-name/ta/tabnine/sources.json b/pkgs/by-name/ta/tabnine/sources.json
+deleted file mode 100644
+index 47c98df25987..000000000000
+--- a/pkgs/by-name/ta/tabnine/sources.json
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{
+-  "version": "4.154.0",
+-  "platforms": {
+-    "x86_64-linux": {
+-      "name": "x86_64-unknown-linux-musl",
+-      "hash": "sha256-FGhe3ih8WEOW/jfT7t+9IK7f17b4JwCXuQfwxZyOUNU="
+-    },
+-    "aarch64-darwin": {
+-      "name": "aarch64-apple-darwin",
+-      "hash": "sha256-8bwrbMQJkBMLgWt0n6R6uc+s6SxZr8JiGM+2ni5lgqY="
+-    }
+-  }
+-}
+diff --git a/pkgs/by-name/ta/tabnine/update.sh b/pkgs/by-name/ta/tabnine/update.sh
+deleted file mode 100755
+index 928899327139..000000000000
+--- a/pkgs/by-name/ta/tabnine/update.sh
++++ /dev/null
+@@ -1,49 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq git
+-#shellcheck shell=bash
+-
+-set -euo pipefail
+-
+-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+-
+-function prefetch-sri() {
+-    nix-prefetch-url "$1" 2>/dev/null |
+-        xargs nix --experimental-features nix-command hash to-sri --type sha256
+-}
+-
+-declare -A platforms=(
+-    [x86_64-unknown-linux-musl]="x86_64-linux"
+-    [aarch64-apple-darwin]="aarch64-darwin"
+-)
+-
+-old_version="$(jq -r '.version' "$SCRIPT_DIR/sources.json")"
+-new_version="$(curl -sS https://update.tabnine.com/bundles/version)"
+-
+-echo "Updating $old_version -> $new_version"
+-
+-sources_tmp="$(mktemp)"
+-trap 'rm -f "$sources_tmp"' EXIT
+-
+-cat <<EOF >"$sources_tmp"
+-{
+-  "version": "$new_version",
+-  "platforms": {}
+-}
+-EOF
+-
+-for platform in "${!platforms[@]}"; do
+-    url="https://update.tabnine.com/bundles/${new_version}/${platform}/TabNine.zip"
+-    hash="$(prefetch-sri "$url")"
+-    nix_platform="${platforms[$platform]}"
+-    cat <<<"$(jq --arg nix_platform "$nix_platform" --arg platform "$platform" --arg hash "$hash" '.platforms += {($nix_platform): {name: $platform, hash: $hash}}' "$sources_tmp")" >"$sources_tmp"
+-done
+-
+-cp "$sources_tmp" "$SCRIPT_DIR/sources.json"
+-
+-if [[ `git status --porcelain "$SCRIPT_DIR/sources.json"` ]]; then
+-    git add "$SCRIPT_DIR/sources.json"
+-    git commit -m "tabnine: $old_version -> $new_version"
+-else
+-    echo "No changes made to $SCRIPT_DIR/sources.json, skipping commit"
+-fi
+-
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 97024b898b30..792c866b945a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2524,6 +2524,7 @@ mapAliases {
+   synth = throw "'synth' has been removed because it is unmaintained"; # Added 2025-11-15
+   system = warnAlias "'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'" stdenv.hostPlatform.system; # Converted to warning 2025-10-28
+   t1lib = throw "'t1lib' has been removed as it was broken and unmaintained upstream."; # Added 2025-06-11
++  tabnine = throw "'tabnine' has been removed as its source is unavailable"; # Added 2026-10-03
+   tamgamp.lv2 = tamgamp-lv2; # Added 2025-09-27
+   taplo-cli = throw "'taplo-cli' has been renamed to/replaced by 'taplo'"; # Converted to throw 2025-10-27
+   taplo-lsp = throw "'taplo-lsp' has been renamed to/replaced by 'taplo'"; # Converted to throw 2025-10-27
