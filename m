@@ -1,76 +1,62 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kener 4.0.0 before 4.1.6 Hidden Monitor Data Disclosure via Dashboard API
-Date: Sat, 03 Oct 2026 14:04:15 +0000
-Message-ID: <569835@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_kanidm_1.11_=E2=86=92_1.12?=
+Date: Sat, 03 Oct 2026 14:04:28 +0000
+Message-ID: <569836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569835
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569836
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2892)
+### Nixpkgs version
 
-## [CVE-2026-105030](https://tracker.security.nixos.org/suggestions/by-id/47782) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105030))
+- Unstable (26.11)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Package name
 
-**Kener 4.0.0 before 4.1.6 Hidden Monitor Data Disclosure via Dashboard API**
-Kener 4.0.0 before 4.1.6 contains an information disclosure vulnerability that allows unauthenticated attackers to retrieve hidden or inactive monitor data by querying dashboard API handlers lacking visibility filters. Attackers can supply a known or guessed monitor tag to endpoints such as monitor-bar and monitor-latency-chart to obtain names, descriptions, status, uptime history and latency.
+kanidm
 
-### References
+### Upstream version
 
-- [GitHub Issue #848](https://github.com/rajnandan1/kener/issues/848) (`issue-tracking`)
-- https://github.com/rajnandan1/kener/commit/e8ce31898bf73ffe6be07c9b299da2a7330ddba5 (`patch`)
-- https://github.com/rajnandan1/kener (`product`)
-- [VulnCheck Advisory: Kener 4.0.0 before 4.1.6 Hidden Monitor Data Disclosure via Dashboard API](https://www.vulncheck.com/advisories/kener-4.0.0-before-4.1.6-hidden-monitor-data-disclosure-via-dashboard-api) (`third-party-advisory`)
+1.12
 
-## Affected packages
+### Nixpkgs version
 
-- `kener` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kener+in%3Atitle+-%3E+in%3Atitle))
+1,.11
 
-## Affected package maintainers
+### Changelog
 
-@albertlarsan68
+https://github.com/kanidm/kanidm/releases/tag/v1.11.2
 
-# Next steps
+### Additional context
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+security update!
+
+### Notify maintainers
+
+@adamcstephens
+@Flakebi 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/569835
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569836
