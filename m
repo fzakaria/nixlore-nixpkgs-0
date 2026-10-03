@@ -1,28 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shadps4: 0.18.0 -> 0.19.0
-Date: Sat, 03 Oct 2026 14:30:19 +0000
-Message-ID: <569675.c5970110494@nixpkgs.nixlore.dev>
-In-Reply-To: <569675@nixpkgs.nixlore.dev>
-References: <569675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages.systemd: init
+Date: Sat, 03 Oct 2026 14:30:22 +0000
+Message-ID: <569853.r5401234156@nixpkgs.nixlore.dev>
+In-Reply-To: <569853@nixpkgs.nixlore.dev>
+References: <569853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569675#issuecomment-5970110494
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569853#pullrequestreview-5401234156
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569675`
-Commit: `18c3792f5e282c63ab42bb59fba6bb8e899033ec`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- shadps4
-- shadps4-qtlauncher
+The PR's base branch is set to `staging-nixos`, but this PR causes 26604 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
