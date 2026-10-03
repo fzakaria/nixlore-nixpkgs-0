@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.semgrep: 1.172.0 -> 1.179.0, relax pyjwt dependency
-Date: Sat, 03 Oct 2026 17:54:55 +0000
-Message-ID: <569851.c5971878484@nixpkgs.nixlore.dev>
-In-Reply-To: <569851@nixpkgs.nixlore.dev>
-References: <569851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fetchFromGitea -> fetchFromCodeberg
+Date: Sat, 03 Oct 2026 17:55:09 +0000
+Message-ID: <569892.merged.1791050109@nixpkgs.nixlore.dev>
+In-Reply-To: <569892@nixpkgs.nixlore.dev>
+References: <569892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569851#issuecomment-5971878484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569892
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend to try to relax the version constraint.
+Merged into master as 898642e9c8be35e23f5637532f2facf871e844b2.
