@@ -1,156 +1,109 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.selectolax: 0.4.12 -> 1.0.0
-Date: Sat, 03 Oct 2026 17:45:45 +0000
-Message-ID: <569907.patch.859ddcc91025@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] modest: drop
+Date: Sat, 03 Oct 2026 17:45:46 +0000
+Message-ID: <569907.patch.579166472466@nixpkgs.nixlore.dev>
 In-Reply-To: <569907@nixpkgs.nixlore.dev>
 References: <569907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569907/commits/859ddcc91025cb9368db57ffc59d1af9314cdb6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569907/commits/579166472466a77cfe28621d19e8328ef75ae583
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rushter/selectolax/compare/v0.4.12...v1.0.0
+- its not used by selectolax anymore
+- its unmaintained upstream
+- its not used within nixpkgs
 
-Changelog: https://github.com/rushter/selectolax/blob/v1.0.0/CHANGES.md
+    ❯ rg modest
+    pkgs/by-name/vk/vkd3d/package.nix
+    60:      replacement at build-time with some modest source modifications.
+
+    pkgs/by-name/fs/fsv/package.nix
+    55:      and analysis. fsv can visualize a modest home directory, a workstation's
+
+    pkgs/by-name/ca/caps/package.nix
+    30:      considerations are latency-free realtime operation, modesty of
+
+    pkgs/development/lisp-modules/imported.nix
+    74571:  modest-config = (
+    74573:      pname = "modest-config";
+    74575:      asds = [ "modest-config" ];
+    74578:          url = "https://beta.quicklisp.org/archive/modest-config/2018-02-28/modest-config-20180228-git.tgz";
+    74580:          system = "modest-config";
+    74581:          asd = "modest-config";
+    74584:      systems = [ "modest-config" ];
+    74591:  modest-config-test = (
+    74593:      pname = "modest-config-test";
+    74595:      asds = [ "modest-config-test" ];
+    74598:          url = "https://beta.quicklisp.org/archive/modest-config/2018-02-28/modest-config-20180228-git.tgz";
+    74600:          system = "modest-config-test";
+    74601:          asd = "modest-config-test";
+    74604:      systems = [ "modest-config-test" ];
+    74606:        (getAttr "modest-config" self)
+
+    pkgs/development/r-modules/cran-packages.json
+    97078:    "modest": {
+    97079:      "name": "modest",
+    97084:    "modesto": {
+    97085:      "name": "modesto",
 ---
- .../0001-setup.py-devendor-lexbor.patch       | 28 +++++++++++++
- ...-setup.py-devendor-modest-and-lexbor.patch | 40 -------------------
- .../python-modules/selectolax/default.nix     | 11 ++---
- 3 files changed, 32 insertions(+), 47 deletions(-)
- create mode 100644 pkgs/development/python-modules/selectolax/0001-setup.py-devendor-lexbor.patch
- delete mode 100644 pkgs/development/python-modules/selectolax/0001-setup.py-devendor-modest-and-lexbor.patch
+ pkgs/by-name/mo/modest/package.nix | 35 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/mo/modest/package.nix
 
-diff --git a/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-lexbor.patch b/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-lexbor.patch
-new file mode 100644
-index 000000000000..0ae72fdcca42
---- /dev/null
-+++ b/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-lexbor.patch
-@@ -0,0 +1,28 @@
-+From cf3051c1251c21d65344c953730111941fa7125e Mon Sep 17 00:00:00 2001
-+From: Marcel <me@m4rc3l.de>
-+Date: Sat, 3 Oct 2026 19:38:58 +0200
-+Subject: [PATCH] setup.py: devendor lexbor
-+
-+---
-+ setup.py | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/setup.py b/setup.py
-+index 60f71bd..d821d41 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -122,9 +122,9 @@ def make_extensions():
-+             files_to_compile_lxb,
-+             language="c",
-+             include_dirs=[
-+-                "lexbor/source/",
-++                "@lexbor@/include/",
-+             ],
-+-            extra_objects=extra_objects_lxb,
-++            libraries=["lexbor"],
-+             extra_compile_args=compile_arguments_lxb,
-+         )
-+     )
-+-- 
-+2.54.0
-+
-diff --git a/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-modest-and-lexbor.patch b/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-modest-and-lexbor.patch
+diff --git a/pkgs/by-name/mo/modest/package.nix b/pkgs/by-name/mo/modest/package.nix
 deleted file mode 100644
-index 0e51e5527bf3..000000000000
---- a/pkgs/development/python-modules/selectolax/0001-setup.py-devendor-modest-and-lexbor.patch
+index 553640707bde..000000000000
+--- a/pkgs/by-name/mo/modest/package.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--From f0e18a73f15f9cf0d60a25304e212e10bc206c53 Mon Sep 17 00:00:00 2001
--From: Marcel <me@m4rc3l.de>
--Date: Fri, 21 Nov 2025 03:29:50 +0100
--Subject: [PATCH] setup.py: devendor modest and lexbor
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-}:
 -
-----
-- setup.py | 8 ++++----
-- 1 file changed, 4 insertions(+), 4 deletions(-)
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "modest";
+-  version = "0-unstable-2021-08-03";
 -
--diff --git a/setup.py b/setup.py
--index 618e989..bf7028e 100644
----- a/setup.py
--+++ b/setup.py
--@@ -163,9 +163,9 @@ def make_extensions():
--                 files_to_compile,
--                 language="c",
--                 include_dirs=[
---                    "modest/include/",
--+                    "@modest@/include/",
--                 ],
---                extra_objects=extra_objects,
--+                libraries=["modest"],
--                 extra_compile_args=compile_arguments,
--             )
--         )
--@@ -177,9 +177,9 @@ def make_extensions():
--                 files_to_compile_lxb,
--                 language="c",
--                 include_dirs=[
---                    "lexbor/source/",
--+                    "@lexbor@/include/",
--                 ],
---                extra_objects=extra_objects_lxb,
--+                libraries=["lexbor"],
--                 extra_compile_args=compile_arguments_lxb,
--             )
--         )
---- 
--2.50.1
+-  src = fetchFromGitHub {
+-    owner = "lexborisov";
+-    repo = "modest";
+-    rev = "2540a03259fc62fe15f47e85c20b2eedd5af66de";
+-    hash = "sha256-o3asVErtc9CYRb3ZZFE5DYyT/Pjr7TZ79BLPnh6CCT0=";
+-  };
 -
-diff --git a/pkgs/development/python-modules/selectolax/default.nix b/pkgs/development/python-modules/selectolax/default.nix
-index cdce3effe69a..6d7ffc0c091e 100644
---- a/pkgs/development/python-modules/selectolax/default.nix
-+++ b/pkgs/development/python-modules/selectolax/default.nix
-@@ -5,26 +5,24 @@
-   replaceVars,
-   setuptools,
-   cython,
--  modest,
-   lexbor,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "selectolax";
--  version = "0.4.12";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rushter";
-     repo = "selectolax";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t3kw1KM+wFZU0BNhEcCgnv/J6S2erXGKYd68bV1/uew=";
-+    hash = "sha256-VIlPjfH5shtxwZcw7JsMsNSxLibYmeHAUyy5AZPqYx8=";
-   };
- 
-   patches = [
--    (replaceVars ./0001-setup.py-devendor-modest-and-lexbor.patch {
--      modest = lib.getDev modest;
-+    (replaceVars ./0001-setup.py-devendor-lexbor.patch {
-       lexbor = lib.getDev lexbor;
-     })
-   ];
-@@ -35,7 +33,6 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    modest
-     lexbor
-   ];
- 
-@@ -53,7 +50,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   meta = {
--    description = "Python binding to Modest and Lexbor engines. Fast HTML5 parser with CSS selectors for Python";
-+    description = "Python binding to Lexbor engine. Fast HTML5 parser with CSS selectors for Python";
-     homepage = "https://github.com/rushter/selectolax";
-     changelog = "https://github.com/rushter/selectolax/blob/${finalAttrs.src.tag}/CHANGES.md";
-     license = lib.licenses.mit;
+-  nativeBuildInputs = [
+-    cmake
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-Wno-void-pointer-to-enum-cast"
+-    "-Wno-unused-but-set-variable"
+-  ];
+-
+-  meta = {
+-    description = "Fast HTML renderer implemented as a pure C99 library with no outside dependencies";
+-    homepage = "https://github.com/lexborisov/Modest";
+-    license = lib.licenses.lgpl21;
+-    maintainers = [ lib.maintainers.drupol ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4d652df3ba29..0850eac5a26f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1761,6 +1761,7 @@ mapAliases {
+   mmsd = throw "'mmsd' has been removed due to being unmaintained upstream. Consider using 'mmsd-tng' instead"; # Added 2025-06-07
+   mmutils = throw "'mmutils' has been removed due to being unmaintained upstream"; # Added 2025-08-29
+   moar = warnAlias "`moar` has been renamed to `moor` by upstream in v2.0.0. See https://github.com/walles/moor/pull/305 for more." pkgs.moor; # Added 2025-09-02
++  modest = throw "'modest' has been removed due to being unmaintained upstream"; # Added 2026-10-03
+   mojave-gtk-theme = throw "'mojave-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   mold-wrapped = warnAlias "'mold-wrapped' has been renamed to 'mold'" pkgs.mold; # Added 2025-11-12
+   mongodb-6_0 = throw "mongodb-6_0 has been removed, it's end of life since July 2025"; # Added 2025-07-23
