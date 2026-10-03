@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashcards: 0.1.3 -> 0.2.0
-Date: Sat, 03 Oct 2026 17:37:40 +0000
-Message-ID: <567054.merged.1791049060@nixpkgs.nixlore.dev>
-In-Reply-To: <567054@nixpkgs.nixlore.dev>
-References: <567054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doomseeker: 2023-08-09 -> 1.5.3, modernize
+Date: Sat, 03 Oct 2026 17:54:44 +0000
+Message-ID: <566707.c5971876690@nixpkgs.nixlore.dev>
+In-Reply-To: <566707@nixpkgs.nixlore.dev>
+References: <566707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567054
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566707#issuecomment-5971876690
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb36e661262f9c829cc819cc2fc96f55436bbd8a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566707`
+Commit: `f505b1c246174fce6434096dc3395a3c3731d5e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- doomseeker
