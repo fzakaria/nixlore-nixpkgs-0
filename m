@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-vcl: 0.4.0 -> 0.4.1
-Date: Sat, 03 Oct 2026 19:28:17 +0000
-Message-ID: <561979.r5402395430@nixpkgs.nixlore.dev>
-In-Reply-To: <561979@nixpkgs.nixlore.dev>
-References: <561979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jarl: 0.5.0 -> 0.6.0-unstable-2026-08-30
+Date: Sat, 03 Oct 2026 19:39:29 +0000
+Message-ID: <561991.c5972797006@nixpkgs.nixlore.dev>
+In-Reply-To: <561991@nixpkgs.nixlore.dev>
+References: <561991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561979#pullrequestreview-5402395430
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991#issuecomment-5972797006
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+@pbsds looks OK now. Thanks for the useful suggestion, I really wouldn't have thought about it.
