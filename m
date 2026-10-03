@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitMinimal: enable rust support
-Date: Sat, 03 Oct 2026 00:33:32 +0000
-Message-ID: <567405.rc4170927985@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 00:54:40 +0000
+Message-ID: <567405.rc4171001193@nixpkgs.nixlore.dev>
 In-Reply-To: <567405.rc4170817593@nixpkgs.nixlore.dev>
 References: <567405@nixpkgs.nixlore.dev> <567405.rc4170817593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567405#discussion_r4170927985
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567405#discussion_r4171001193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  doCheck ? false, # `gitMinimal` for tests depends on Rust, which depends on LLVM, which depends on `hatch-vcs`. So, disable tests by default to easily break the cycle.
 > +  hatch-vcs,
 
-I forgot that this was a thing I could do. Feel free to submit a follow-up.
+https://github.com/NixOS/nixpkgs/pull/569631
