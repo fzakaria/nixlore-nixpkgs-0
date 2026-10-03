@@ -1,22 +1,29 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/doc-support: Add official styleguide rendered for documentation
-Date: Sat, 03 Oct 2026 15:54:26 +0000
-Message-ID: <567515.rc4173819874@nixpkgs.nixlore.dev>
-In-Reply-To: <567515.rc4173195895@nixpkgs.nixlore.dev>
-References: <567515@nixpkgs.nixlore.dev> <567515.rc4173195895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare-lsp: init at 0.2.1
+Date: Sat, 03 Oct 2026 16:52:18 +0000
+Message-ID: <567177.rc4174008126@nixpkgs.nixlore.dev>
+In-Reply-To: <567177.patch.7d7d39e6c717@nixpkgs.nixlore.dev>
+References: <567177@nixpkgs.nixlore.dev> <567177.patch.7d7d39e6c717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515#discussion_r4173819874
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567177#discussion_r4174008126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
-> @@ -106,6 +107,7 @@ stdenvNoCC.mkDerivation (
->          ${documentation-highlighter}/loader.js
->  
->        cp -t out ./style.css ./anchor.min.js ./anchor-use.js
-> +      ${pandoc}/bin/pandoc --include-in-header=${./style-guide-style.html} --include-before-body=${./header-styleguide.html} ${../styleguide.md}  > out/styleguide.html
+> diff --git a/pkgs/by-name/ha/hare-lsp/package.nix b/pkgs/by-name/ha/hare-lsp/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  src = fetchFromSourcehut {
+> +    owner = "~whynothugo";
+> +    repo = "hare-lsp";
+> +    rev = "v${finalAttrs.version}";
 
-Its another renderer with subtle differences to the current one. If there are specific gfm features missing report them. Right now i would rather accept slightly broken rendering to avoid more complexity creeping in. docs.nixos.org will have native gfm support as well.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
