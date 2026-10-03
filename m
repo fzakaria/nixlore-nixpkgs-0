@@ -1,18 +1,33 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] umami: 3.3.1 -> 3.4.0
-Date: Sat, 03 Oct 2026 07:43:06 +0000
-Message-ID: <569579.c5966871105@nixpkgs.nixlore.dev>
-In-Reply-To: <569579@nixpkgs.nixlore.dev>
-References: <569579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.astropy-helpers: add pkg-resources-backport
+Date: Sat, 03 Oct 2026 07:43:46 +0000
+Message-ID: <569606.c5966875576@nixpkgs.nixlore.dev>
+In-Reply-To: <569606@nixpkgs.nixlore.dev>
+References: <569606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569579#issuecomment-5966871105
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569606#issuecomment-5966875576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on unstable are failing again because of tests: https://hydra.nixos.org/build/347848285
+## `nixpkgs-review` result
 
-I was hoping that would have been fixed with the version bump. Once again they pass on my machine but not Hydra.
-Will keep as draft until I find a solution
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569606`
+Commit: `cf9fd2c4b03582d77164b1f59688d5b132254a44`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.astroquery
+- python313Packages.astroquery
+
+  ✅ 2 packages built:
+
+- python314Packages.astropy-helpers
+- python313Packages.astropy-helpers
