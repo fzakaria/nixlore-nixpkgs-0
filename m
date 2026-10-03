@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] engelsystem: 3.7.0 -> 3.7.1
-Date: Sat, 03 Oct 2026 22:24:37 +0000
-Message-ID: <569861.merged.1791066277@nixpkgs.nixlore.dev>
-In-Reply-To: <569861@nixpkgs.nixlore.dev>
-References: <569861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.5.0 -> 2.0.0
+Date: Sat, 03 Oct 2026 22:25:13 +0000
+Message-ID: <569656.merged.1791066313@nixpkgs.nixlore.dev>
+In-Reply-To: <569656@nixpkgs.nixlore.dev>
+References: <569656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569656
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dc14afabc917669803421b466794eec92fbfbd5d.
+Merged into master as f1d6c9b26d8ab86ba67e376287bdd1890c8c28d5.
