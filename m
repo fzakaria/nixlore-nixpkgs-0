@@ -1,17 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpid-cpp: fix build by adding -std=gcc++17
-Date: Sat, 03 Oct 2026 20:29:24 +0000
-Message-ID: <569433.c5973198650@nixpkgs.nixlore.dev>
-In-Reply-To: <569433@nixpkgs.nixlore.dev>
-References: <569433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaka-packager: pin abseil-cpp to 202601
+Date: Sat, 03 Oct 2026 20:59:40 +0000
+Message-ID: <569302.r5402715909@nixpkgs.nixlore.dev>
+In-Reply-To: <569302@nixpkgs.nixlore.dev>
+References: <569302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569433#issuecomment-5973198650
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569302#pullrequestreview-5402715909
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pinning gcc becomes an obstacle when time comes to drop that version of gcc 👍
+Approved.
 
-I mean gcc++17 vs c++17?
+Thanks!
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
