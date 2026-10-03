@@ -1,15 +1,50 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sat, 03 Oct 2026 09:53:32 +0000
-Message-ID: <567960.c5967961403@nixpkgs.nixlore.dev>
-In-Reply-To: <567960@nixpkgs.nixlore.dev>
-References: <567960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-docprovider: 3.0.3 -> 3.0.4
+Date: Sat, 03 Oct 2026 10:32:54 +0000
+Message-ID: <567981.c5968326608@nixpkgs.nixlore.dev>
+In-Reply-To: <567981@nixpkgs.nixlore.dev>
+References: <567981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5967961403
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567981#issuecomment-5968326608
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lua 5.4 needs to be dropped before feature freeze. It's tracked here: #569726
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567981`
+Commit: `3efabaf222168c30deaf850e650595d60da3e9fe`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.jupyter-docprovider
+- python313Packages.jupyter-docprovider
+- python313Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.jupyter-docprovider
+- python313Packages.jupyter-docprovider
+- python313Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.jupyter-docprovider
+- python314Packages.jupyter-docprovider
+- python314Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration
