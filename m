@@ -1,15 +1,15 @@
-From: "BohdanTkachenko" <BohdanTkachenko@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: add darwin support
-Date: Sat, 03 Oct 2026 22:02:27 +0000
-Message-ID: <566473.c5973919615@nixpkgs.nixlore.dev>
-In-Reply-To: <566473@nixpkgs.nixlore.dev>
-References: <566473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: regenerate gui pubspec.lock.json in updateScript
+Date: Sat, 03 Oct 2026 22:07:09 +0000
+Message-ID: <566391.merged.1791065229@nixpkgs.nixlore.dev>
+In-Reply-To: <566391@nixpkgs.nixlore.dev>
+References: <566391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566473#issuecomment-5973919615
-X-GitHub-Login: BohdanTkachenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Malix-Labs FYI
+Merged into master as bfd52ddb620ef63afc854afcb13c460d2f7e9c79.
