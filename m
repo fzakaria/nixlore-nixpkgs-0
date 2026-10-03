@@ -1,51 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use systemdLibs for miscellaneous tools
+Subject: Re: [PATCH 0/1] openmeters: 1.15.1 -> 1.15.2-2
 Date: Sat, 03 Oct 2026 18:23:40 +0000
-Message-ID: <569821.c5972139708@nixpkgs.nixlore.dev>
-In-Reply-To: <569821@nixpkgs.nixlore.dev>
-References: <569821@nixpkgs.nixlore.dev>
+Message-ID: <569877.c5972139683@nixpkgs.nixlore.dev>
+In-Reply-To: <569877@nixpkgs.nixlore.dev>
+References: <569877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569821#issuecomment-5972139708
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569877#issuecomment-5972139683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@bitbloxhub wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 569821`
-Commit: [`9a87471cca0e8f39985d03307e7be1e9bb024255`](https://github.com/NixOS/nixpkgs/commit/9a87471cca0e8f39985d03307e7be1e9bb024255) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9a87471cca0e8f39985d03307e7be1e9bb024255..pull/569821/head))
-Merge: [`3cf59c36e580abd61ec27521221942a72f984507`](https://github.com/NixOS/nixpkgs/commit/3cf59c36e580abd61ec27521221942a72f984507)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/37143002193/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- ciel
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-playerone
-- indi-full-nonfree
-- ip2unix
-- jai-jail
-- igir
-- CuboCore.coretoppings
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- ciel
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-playerone
-- igir
-- ip2unix
-- jai-jail
-- indi-full-nonfree
-- CuboCore.coretoppings
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
