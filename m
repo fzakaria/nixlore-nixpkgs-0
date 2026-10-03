@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacvim: fix unstable version scheme, modernize, adopt
-Date: Sat, 03 Oct 2026 16:11:50 +0000
-Message-ID: <569662.merged.1791043910@nixpkgs.nixlore.dev>
-In-Reply-To: <569662@nixpkgs.nixlore.dev>
-References: <569662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tabnine: drop
+Date: Sat, 03 Oct 2026 16:12:30 +0000
+Message-ID: <569768.r5401598703@nixpkgs.nixlore.dev>
+In-Reply-To: <569768@nixpkgs.nixlore.dev>
+References: <569768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569662
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569768#pullrequestreview-5401598703
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d429d7ff3529c6f0266517d21d3966ae4c13907.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
