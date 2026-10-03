@@ -1,15 +1,24 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: turn lua, lua5, luaPackages into aliases
-Date: Sat, 03 Oct 2026 14:42:12 +0000
-Message-ID: <569839.c5970204791@nixpkgs.nixlore.dev>
-In-Reply-To: <569839@nixpkgs.nixlore.dev>
-References: <569839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] engelsystem: 3.7.0 -> 3.7.1
+Date: Sat, 03 Oct 2026 14:42:15 +0000
+Message-ID: <569861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569839#issuecomment-5970204791
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto do you have an opinion on creating a tracking issue for the modified packages to encourage them to bump their lua dependency?
+Bot-based backport to `release-26.05`, triggered by a label in #569211.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569861
+base-commit: 5fec7825298ea533e8cf6de22152c8a60c7d53bc
