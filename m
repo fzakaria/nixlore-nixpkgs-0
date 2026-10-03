@@ -1,27 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lasuite-messages: init at 0.10.0; nixos/lasuite-messages: init
-Date: Sat, 03 Oct 2026 15:43:00 +0000
-Message-ID: <569727.rc4173775954@nixpkgs.nixlore.dev>
-In-Reply-To: <569727.rc4173769704@nixpkgs.nixlore.dev>
-References: <569727@nixpkgs.nixlore.dev> <569727.rc4173769704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: enable types doc-comments rendering for the nixpkgs manual
+Date: Sat, 03 Oct 2026 15:43:03 +0000
+Message-ID: <569842.rc4173776147@nixpkgs.nixlore.dev>
+In-Reply-To: <569842.rc4173542519@nixpkgs.nixlore.dev>
+References: <569842@nixpkgs.nixlore.dev> <569842.rc4173542519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569727#discussion_r4173775954
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569842#discussion_r4173776147
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libpff-python/default.nix b/pkgs/development/python-modules/libpff-python/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +      owner = "libyal";
-> +      repo = "testdata";
-> +      rev = "f018eb7c91c8356123b021ecd28ae894dd500210";
-> +      hash = "sha256-YiEw0JZxFnKJGEsu+qZZnisHjafUA2HFloPlDH8j0d4=";
-> +    })
-> +  ];
-> +
-> +  sourceRoot = ".";
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -12,8 +16,7 @@ merging is handled.
+>  
+>  `types.bool`
+>  
+> -:   A boolean, its values can be `true` or `false`.
+> -    All definitions must have the same value, after priorities. An error is thrown in case of a conflict.
 
-I think so
+I'd prefer to keep the docs in one place to not risk drift that comes with reconciling work later.
+Once this PR is merged we should be able to move the rest very soon. So hopefully this state shouldn't last long. If progress becomes stale we can add the docs back in case.
