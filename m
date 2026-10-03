@@ -1,68 +1,52 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpm_12: 12.3.4 -> 12.9.0
-Date: Sat, 03 Oct 2026 11:53:26 +0000
-Message-ID: <569773.patch.cad5641946de@nixpkgs.nixlore.dev>
-In-Reply-To: <569773@nixpkgs.nixlore.dev>
-References: <569773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rocmPackages.migraphx and rocmPackages.rocProfiler: respect localGpuTargets
+Date: Sat, 03 Oct 2026 11:54:39 +0000
+Message-ID: <569774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569773/commits/cad5641946de022699a23f8337887ab94c9cbb25
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569774
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/pnpm/pnpm/releases/tag/v12.4.0
-- https://github.com/pnpm/pnpm/releases/tag/v12.4.1
-- https://github.com/pnpm/pnpm/releases/tag/v12.4.2
-- https://github.com/pnpm/pnpm/releases/tag/v12.5.0
-- https://github.com/pnpm/pnpm/releases/tag/v12.5.1
-- https://github.com/pnpm/pnpm/releases/tag/v12.6.0
-- https://github.com/pnpm/pnpm/releases/tag/v12.7.0
-- https://github.com/pnpm/pnpm/releases/tag/v12.8.0
-- https://github.com/pnpm/pnpm/releases/tag/v12.8.1
-- https://github.com/pnpm/pnpm/releases/tag/v12.8.2
-- https://github.com/pnpm/pnpm/releases/tag/v12.9.0
+These two rocm packages do not currently reference `clr.localGpuTargets` while accepting restricted gpu targets. Both changes result in empty `nixpkgs-reviews` when `clr.localPacakges` is not set.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 214068de1f050f96e947f508135eb67589d67185)
+`migraphx` has dependencies that change based on `clr.localGpuTargets` so it already changes if that is set.
+`rocProfiler` has no dependencies which change based on `clr.localGpuTargets`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/tools/pnpm/default.nix      | 6 +++---
- pkgs/development/tools/pnpm/generic-rust.nix | 6 ++++++
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 6c3f27c7294c..f1ef44c7924a 100644
---- a/pkgs/development/tools/pnpm/default.nix
-+++ b/pkgs/development/tools/pnpm/default.nix
-@@ -91,9 +91,9 @@ let
-       hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
-     };
-     "12" = {
--      version = "12.3.4";
--      srcHash = "sha256-EAF5ZeABBX4Wdn08OVria9zKcTIJ8i9EIjb9gsaCAo4=";
--      cargoHash = "sha256-I54W1Ig6mn3/BsBiL5qc8aUZmSY2IGEY2QSXG0V1W1w=";
-+      version = "12.9.0";
-+      srcHash = "sha256-lcs9nh9GIKfy5QYabUCj/pIpePAjLeeKBlu4UKm8zgM=";
-+      cargoHash = "sha256-NGefDu4dGMC2RGrTPeYBuRrG+Gb8jnx9+SbyK8WPd9E=";
-     };
-   };
- 
-diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
-index 48870af49b05..dcf236cf9230 100644
---- a/pkgs/development/tools/pnpm/generic-rust.nix
-+++ b/pkgs/development/tools/pnpm/generic-rust.nix
-@@ -34,6 +34,12 @@ rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
-     makeWrapper
-   ];
- 
-+  postPatch = ''
-+    # upstream duplicates some sources in .cargo/config.toml
-+    # that's also defined in Cargo.toml, cargo fails with duplicate definitions
-+    sed -i '/# >>> pnpm-managed cargo sources >>>/,/# <<< pnpm-managed cargo sources <<</d' .cargo/config.toml
-+  '';
-+
-   cargoBuildFlags = [
-     "--bin=pnpm"
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/569774
+base-commit: 816261e48dd7edd26b4bb53cc06de2d701acf3d4
