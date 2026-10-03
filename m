@@ -1,50 +1,225 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.60.0 -> 2.61.0
-Date: Sat, 03 Oct 2026 14:13:57 +0000
-Message-ID: <569616.r5401176298@nixpkgs.nixlore.dev>
-In-Reply-To: <569616@nixpkgs.nixlore.dev>
-References: <569616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: turn lua, lua5, luaPackages into aliases
+Date: Sat, 03 Oct 2026 14:14:25 +0000
+Message-ID: <569839.c5969988087@nixpkgs.nixlore.dev>
+In-Reply-To: <569839@nixpkgs.nixlore.dev>
+References: <569839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569616#pullrequestreview-5401176298
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569839#issuecomment-5969988087
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
----
-## :white_check_mark: `nixpkgs-review` result for [#569616](https://github.com/NixOS/nixpkgs/pull/569616)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
-
-Command: `nixpkgs-review pr 569616`
-Commit: [`d56858c4d3993f8f6847335009e7bcbc9bfd3142`](https://github.com/NixOS/nixpkgs/commit/d56858c4d3993f8f6847335009e7bcbc9bfd3142) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d56858c4d3993f8f6847335009e7bcbc9bfd3142..pull/569616/head))
-Merge: [`ef1402c46e45316cbe2f4730fba4320f58bffae5`](https://github.com/NixOS/nixpkgs/commit/ef1402c46e45316cbe2f4730fba4320f58bffae5)
-
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/37128285760/attempts/1
+Command: `nixpkgs-review pr 569839`
+Commit: `11e682d9b8fb2ea7a7a9b8364ffa551b02f5d826`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ⏩ 191 packages present in ofBorg's evaluation, but not found in the checkout:
 
-- zennotes-desktop
+- lua
+- lua5
+- luaPackages.alt-getopt
+- luaPackages.ansicolors
+- luaPackages.argparse
+- luaPackages.awesome-wm-widgets
+- luaPackages.basexx
+- luaPackages.bcrypt
+- luaPackages.binaryheap
+- luaPackages.bit32
+- luaPackages.busted
+- luaPackages.busted-htest
+- luaPackages.bustedCheckHook
+- luaPackages.canola-nvim
+- luaPackages.cassowary
+- luaPackages.cjson
+- luaPackages.cldr
+- luaPackages.commons-nvim
+- luaPackages.compat53
+- luaPackages.coop-nvim
+- luaPackages.cosmo
+- luaPackages.coxpcall
+- luaPackages.cqueues
+- luaPackages.cyan
+- luaPackages.datafile
+- luaPackages.dkjson
+- luaPackages.enet
+- luaPackages.etlua
+- luaPackages.fallo
+- luaPackages.fennel
+- luaPackages.fidget-nvim
+- luaPackages.fifo
+- luaPackages.fluent
+- luaPackages.funnyfiles-nvim
+- luaPackages.fzf-lua
+- luaPackages.fzy
+- luaPackages.gitsigns-nvim
+- luaPackages.grug-far-nvim
+- luaPackages.http
+- luaPackages.image-nvim
+- luaPackages.inspect
+- luaPackages.json
+- luaPackages.jsregexp
+- luaPackages.kulala-nvim
+- luaPackages.ldbus
+- luaPackages.ldoc
+- luaPackages.lgi
+- luaPackages.libluv
+- luaPackages.linenoise
+- luaPackages.ljsyscall
+- luaPackages.llscheck
+- luaPackages.lmathx
+- luaPackages.loadkit
+- luaPackages.lpeg
+- luaPackages.lpeg_patterns
+- luaPackages.lpeglabel
+- luaPackages.lrexlib-gnu
+- luaPackages.lrexlib-oniguruma
+- luaPackages.lrexlib-pcre2
+- luaPackages.lrexlib-posix
+- luaPackages.lsp-progress-nvim
+- luaPackages.lsqlite3
+- luaPackages.ltreesitter
+- luaPackages.ltreesitter-ts
+- luaPackages.lua
+- luaPackages.lua-cjson
+- luaPackages.lua-cmsgpack
+- luaPackages.lua-curl
+- luaPackages.lua-ffi-zlib
+- luaPackages.lua-https
+- luaPackages.lua-iconv
+- luaPackages.lua-lsp
+- luaPackages.lua-messagepack
+- luaPackages.lua-pam
+- luaPackages.lua-protobuf
+- luaPackages.lua-resty-core
+- luaPackages.lua-resty-http
+- luaPackages.lua-resty-jwt
+- luaPackages.lua-resty-lrucache
+- luaPackages.lua-resty-openidc
+- luaPackages.lua-resty-openssl
+- luaPackages.lua-resty-session
+- luaPackages.lua-rtoml
+- luaPackages.lua-subprocess
+- luaPackages.lua-term
+- luaPackages.lua-toml
+- luaPackages.lua-utils-nvim
+- luaPackages.lua-yajl
+- luaPackages.lua-zlib
+- luaPackages.lua_cliargs
+- luaPackages.luabitop
+- luaPackages.luacheck
+- luaPackages.luacov
+- luaPackages.luacov-reporter-lcov
+- luaPackages.luadbi
+- luaPackages.luadbi-mysql
+- luaPackages.luadbi-postgresql
+- luaPackages.luadbi-sqlite3
+- luaPackages.luaepnf
+- luaPackages.luaevent
+- luaPackages.luaexpat
+- luaPackages.luaffi
+- luaPackages.luafilesystem
+- luaPackages.lualdap
+- luaPackages.lualine-nvim
+- luaPackages.lualogging
+- luaPackages.luaossl
+- luaPackages.luaposix
+- luaPackages.luaprompt
+- luaPackages.luarepl
+- luaPackages.luarocks
+- luaPackages.luarocks-build-rust-mlua
+- luaPackages.luarocks-build-tree-sitter-cli
+- luaPackages.luarocks-build-treesitter-parser
+- luaPackages.luarocks-build-treesitter-parser-cpp
+- luaPackages.luarocks-nix
+- luaPackages.luarocksCheckHook
+- luaPackages.luarocksMoveDataFolder
+- luaPackages.luarocks_bootstrap
+- luaPackages.luasec
+- luaPackages.luasnip
+- luaPackages.luasocket
+- luaPackages.luasql-sqlite3
+- luaPackages.luassert
+- luaPackages.luasystem
+- luaPackages.luatext
+- luaPackages.luaunbound
+- luaPackages.luaunit
+- luaPackages.luautf8
+- luaPackages.luazip
+- luaPackages.lusc_luv
+- luaPackages.lush-nvim
+- luaPackages.luuid
+- luaPackages.luv
+- luaPackages.lux-lua
+- luaPackages.luxio
+- luaPackages.lyaml
+- luaPackages.lze
+- luaPackages.lzextras
+- luaPackages.markdown
+- luaPackages.md5
+- luaPackages.mediator_lua
+- luaPackages.mega-cmdparse
+- luaPackages.mega-logging
+- luaPackages.middleclass
+- luaPackages.mimetypes
+- luaPackages.mini-test
+- luaPackages.moonscript
+- luaPackages.mpack
+- luaPackages.neotest
+- luaPackages.neotest-nix
+- luaPackages.nginx-lua-prometheus
+- luaPackages.nlua
+- luaPackages.nui-nvim
+- luaPackages.nvim-cmp
+- luaPackages.nvim-nio
+- luaPackages.nvim-web-devicons
+- luaPackages.oil-nvim
+- luaPackages.papis-nvim
+- luaPackages.pathlib-nvim
+- luaPackages.penlight
+- luaPackages.plenary-nvim
+- luaPackages.psl
+- luaPackages.rapidjson
+- luaPackages.readline
+- luaPackages.rest-nvim
+- luaPackages.rtp-nvim
+- luaPackages.say
+- luaPackages.serpent
+- luaPackages.sofa
+- luaPackages.sqlite
+- luaPackages.std-_debug
+- luaPackages.std-normalize
+- luaPackages.stdlib
+- luaPackages.teal-language-server
+- luaPackages.tiktoken_core
+- luaPackages.tl
+- luaPackages.toml-edit
+- luaPackages.tomlua
+- luaPackages.tree-sitter-cli
+- luaPackages.tree-sitter-http
+- luaPackages.tree-sitter-kulala_http
+- luaPackages.tree-sitter-norg-meta
+- luaPackages.tree-sitter-teal
+- luaPackages.utf8
+- luaPackages.vicious
+- luaPackages.vstruct
+- luaPackages.vusted
+- luaPackages.warna
+- luaPackages.wrapLua
+- luaPackages.xml2lua
 
----
-### `aarch64-linux`
+  ⏩ 1 package blacklisted:
 
-  :white_check_mark: 1 package built:
+- tests.nixos-functions.nixos-test
 
-- zennotes-desktop
+  ✅ 1 package built:
 
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- zennotes-desktop
-
-Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
+- nixpkgs-manual
