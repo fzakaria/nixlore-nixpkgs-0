@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaka-packager: pin abseil-cpp to 202601
-Date: Sat, 03 Oct 2026 21:06:07 +0000
-Message-ID: <569302.merged.1791061567@nixpkgs.nixlore.dev>
-In-Reply-To: <569302@nixpkgs.nixlore.dev>
-References: <569302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpid-cpp: fix build by adding -std=gcc++17
+Date: Sat, 03 Oct 2026 21:07:15 +0000
+Message-ID: <569433.c5973487959@nixpkgs.nixlore.dev>
+In-Reply-To: <569433@nixpkgs.nixlore.dev>
+References: <569433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569302
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569433#issuecomment-5973487959
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de79163bfe2649d1796b7c5f24a72ec66c2b996.
+ah, that i do not know.
