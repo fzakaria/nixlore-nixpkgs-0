@@ -1,56 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailspring: 1.25.0 -> 1.26.0
-Date: Sat, 03 Oct 2026 15:15:21 +0000
-Message-ID: <569870.patch.f6b8d64129be@nixpkgs.nixlore.dev>
-In-Reply-To: <569870@nixpkgs.nixlore.dev>
-References: <569870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/treewide: drop 'allows you to' filler words
+Date: Sat, 03 Oct 2026 15:15:41 +0000
+Message-ID: <569871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569870/commits/f6b8d64129beab3893e424f8897dbb4069fe44e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569871
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailspring/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+As per styleguide just state the verb directly.
 
-diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
-index 0ac6ee16af2c..0347978b6283 100644
---- a/pkgs/by-name/ma/mailspring/package.nix
-+++ b/pkgs/by-name/ma/mailspring/package.nix
-@@ -19,13 +19,13 @@
-   commandLineArgs ? "",
- }:
- let
--  version = "1.25.0";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "Foundry376";
-     repo = "Mailspring";
-     tag = version;
--    hash = "sha256-gY8ySpGKTNtQzgtZZTQJ3t6Bq8eWRjNoztUqxDLTI5c=";
-+    hash = "sha256-kyiHxhhsQFXggjeiHq6f/PAyOd+l/Kk+tkLY4/aC7GM=";
-     fetchSubmodules = true;
-   };
- 
-@@ -41,7 +41,7 @@ let
-     pname = "mailspring-app";
-     inherit version src patches;
-     postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
--    npmDepsHash = "sha256-COYGpnxMK+ID7+5I5bkhD/6SvxJxHc3uCKAH74PiFKw=";
-+    npmDepsHash = "sha256-Bj41bbICX8mHw0DqzGekjDnain0HGJ3Y5B3aADPV8+0=";
-     dontNpmBuild = true;
-     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-@@ -67,7 +67,7 @@ buildNpmPackage (finalAttrs: {
-   pname = "mailspring";
-   inherit version src patches;
- 
--  npmDepsHash = "sha256-a4ElX/MIuLcyypgiDDb9pyPjeVJdFMagKN/+ucTkQJs=";
-+  npmDepsHash = "sha256-EWXLOGKWPvE42PvpzJL47i0FojoZeVcMkUctuf3/Hnw=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Less words, same value.
+
+Some sentences like the FHS environment instructions are a bit hard to read before and after. This needs a seperate PR.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569871
+base-commit: 6162fb15f4d03133802a373fc819bec0b4b40421
