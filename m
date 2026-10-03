@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.34.4 -> 0.35.1
-Date: Sat, 03 Oct 2026 22:35:02 +0000
-Message-ID: <569984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.34.4 -> 0.35.1
+Date: Sat, 03 Oct 2026 22:35:03 +0000
+Message-ID: <569984.patch.82305a1ae45c@nixpkgs.nixlore.dev>
+In-Reply-To: <569984@nixpkgs.nixlore.dev>
+References: <569984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569984/commits/82305a1ae45c4d652c02be76ef06c4efe12f5873
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,42 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/ollama/ollama/releases/tag/v0.35.0
 Changelog: https://github.com/ollama/ollama/releases/tag/v0.35.1
 Diff: https://github.com/ollama/ollama/compare/v0.34.4...v0.35.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569984
-base-commit: 8f82e7486c44d25420a6bedb0faeabf3d5ad6a54
+ pkgs/by-name/ol/ollama/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 5b69b5e67bdf..3884ff685e18 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -111,12 +111,12 @@ let
+   # vendored in-tree. Pre-stage the pin (tracks upstream's
+   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
+   # instead of trying to clone over the network in the sandbox.
+-  llamaCppVersion = "b11081";
++  llamaCppVersion = "b11232";
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = llamaCppVersion;
+-    hash = "sha256-yI/oNTMzOO9Cu0xVp0YYbbgvlwTggJAPJMooDfVnMvU=";
++    hash = "sha256-2+yobqi5pOI8FyMK2StFIWAOLR2JgQGh/7gX6o4k8JU=";
+   };
+ 
+   wrapperOptions = [
+@@ -152,13 +152,13 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.34.4";
++  version = "0.35.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wg1lVSJjN67TSIX75Xp/QyiuCW+HirpdJZIm92J0j6o=";
++    hash = "sha256-5qJyJhqL/Zhfq2s/Z3x5Sq0GFgBai812cQkgNq82nm4=";
+   };
+ 
+   vendorHash = "sha256-45FfI47tNHBPYOBLRrwuhADCUtkjAhlFrExlEy9piMI=";
