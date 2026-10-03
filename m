@@ -1,87 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.8.7 -> 5.8.8
-Date: Sat, 03 Oct 2026 18:55:43 +0000
-Message-ID: <569903.c5972420198@nixpkgs.nixlore.dev>
-In-Reply-To: <569903@nixpkgs.nixlore.dev>
-References: <569903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duckdb: prevent excessive log spam exceeding hydra limits
+Date: Sat, 03 Oct 2026 18:57:05 +0000
+Message-ID: <569926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569903#issuecomment-5972420198
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569926
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+duckdb has been regularly hitting "log limit exceeded" on hydra for some platforms: https://hydra.nixos.org/build/347100928. this seems to be due to excessive appearance of "-Wsfinae-incomplete", potentially as a result of the upgrade to gcc 16. while these warnings are probably worth fixing, they are simply warnings and should not cause builds on hydra to fail, so let's silence them as a short-term solution.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+## Things done
 
-Command: `nixpkgs-review pr 569903`
-Commit: [`790be6af31aa795a8e861f6c25af181d53df72d2`](https://github.com/NixOS/nixpkgs/commit/790be6af31aa795a8e861f6c25af181d53df72d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/790be6af31aa795a8e861f6c25af181d53df72d2..pull/569903/head))
-Merge: [`5432ee02b50c2933eaa3f8befd8fbeb88669d374`](https://github.com/NixOS/nixpkgs/commit/5432ee02b50c2933eaa3f8befd8fbeb88669d374)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/37142920704/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- glances
-
-  :white_check_mark: 12 packages built:
-
-- apx
-- ansible-builder
-- ansible-navigator
-- apx-gui
-- podman
-- out-of-tree
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-- snouty
-- python313Packages.ansible-builder
-- podman-desktop
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- glances
-- snouty
-- ramalama
-- podman-desktop
-
-  :white_check_mark: 9 packages built:
-
-- apx
-- ansible-builder
-- apx-gui
-- ansible-navigator
-- podman
-- out-of-tree
-- python313Packages.ansible-builder
-- python314Packages.ansible-builder
-- sh4d0wup
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 10 packages built:
-
-- ansible-builder
-- ansible-navigator
-- out-of-tree
-- podman
-- podman-desktop
-- python313Packages.ansible-builder
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-- snouty
+GitHub: https://github.com/NixOS/nixpkgs/pull/569926
+base-commit: af0a2d6e1cefd70a929e21ed6ea3afedcb67942b
