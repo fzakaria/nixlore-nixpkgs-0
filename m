@@ -1,71 +1,90 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.amazon-ion: fix crash
-Date: Sat, 03 Oct 2026 09:17:34 +0000
-Message-ID: <569724.patch.aa7445efe409@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.kestra: 1.3.0 -> 2.0.0
+Date: Sat, 03 Oct 2026 09:17:35 +0000
+Message-ID: <569724.patch.5277c5214777@nixpkgs.nixlore.dev>
 In-Reply-To: <569724@nixpkgs.nixlore.dev>
 References: <569724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569724/commits/aa7445efe40989e945e5fc576d683a5d3270829c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569724/commits/5277c5214777446b9d8a3aaae396e503a20c4daa
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amazon-ion/default.nix     |  6 ++++
- .../fix-annotations-double-decref.patch       | 28 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
+ .../python-modules/kestra/default.nix         | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-index 4912e0fdc097..96c07ff28a2c 100644
---- a/pkgs/development/python-modules/amazon-ion/default.nix
-+++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -42,6 +42,12 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
+diff --git a/pkgs/development/python-modules/kestra/default.nix b/pkgs/development/python-modules/kestra/default.nix
+index 9b3d0f252cbb..af45426c2f2d 100644
+--- a/pkgs/development/python-modules/kestra/default.nix
++++ b/pkgs/development/python-modules/kestra/default.nix
+@@ -2,49 +2,59 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
+-  requests,
++
++  # dependencies
+   amazon-ion,
+   python-dateutil,
+-  pytestCheckHook,
++  requests,
++
++  # tests
+   pytest-mock,
++  pytestCheckHook,
+   requests-mock,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "kestra";
+-  version = "1.3.0";
++  version = "2.0.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kestra-io";
+     repo = "libs";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-Z03wLcu0tDe0UJgY9bLX+ozACpgGBPg99W67m3MsStc=";
++    # No tags for 2.0.0. This is the commit corresponding to 2.0.0 on PyPI
++    rev = "b21cb7bde0ab77755d617cccc46dab4db631fdcf";
++    hash = "sha256-TdlztAih/SZdl3UWa/+SLwFGJ9lbQYcHC7moiUIcaOU=";
    };
  
-+  patches = [
-+    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
-+    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
-+    ./fix-annotations-double-decref.patch
-+  ];
+   sourceRoot = "${finalAttrs.src.name}/python";
+ 
++  # setup.py reads the version from the environment (defaults to 0.0.0)
++  env.VERSION = finalAttrs.version;
 +
-   postPatch =
-     # Ion-C infers version based on Git. But there are issues with making .git folders deterministic.
-     # See https://github.com/NixOS/nixpkgs/issues/8567
-diff --git a/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch b/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-new file mode 100644
-index 000000000000..488f3236a1c0
---- /dev/null
-+++ b/pkgs/development/python-modules/amazon-ion/fix-annotations-double-decref.patch
-@@ -0,0 +1,28 @@
-+diff --git a/src/ioncmodule.c b/src/ioncmodule.c
-+index b53258d..747d6f9 100644
-+--- a/src/ioncmodule.c
-++++ b/src/ioncmodule.c
-+@@ -315,8 +315,13 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
-+         SUCCEED();
-+     }
-+ 
-+-    annotations = PySequence_Fast(annotations, "expected sequence");
-+-    Py_ssize_t len = PySequence_Size(annotations);
-++    PyObject* annotations_seq = PySequence_Fast(annotations, "expected sequence");
-++    Py_DECREF(annotations);
-++    annotations = annotations_seq;
-++    if (annotations == NULL) {
-++        _FAILWITH_PENDING_PYERR();
-++    }
-++    Py_ssize_t len = PySequence_Fast_GET_SIZE(annotations);
-+     Py_ssize_t i;
-+ 
-+     for (i = 0; i < len; i++) {
-+@@ -333,7 +338,6 @@ static iERR ionc_write_annotations(hWRITER writer, PyObject* obj) {
-+         Py_DECREF(pyAnnotation);
-+         if (err) break;
-+     }
-+-    Py_XDECREF(annotations);
-+ fail:
-+     Py_XDECREF(annotations);
-+     cRETURN;
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    requests
+     amazon-ion
+     python-dateutil
++    requests
+   ];
+ 
+   pythonImportsCheck = [ "kestra" ];
+ 
+   nativeCheckInputs = [
++    pytest-mock
+     pytestCheckHook
+     requests-mock
+-    pytest-mock
+   ];
+ 
+   meta = {
+     description = "Infinitely scalable orchestration and scheduling platform, creating, running, scheduling, and monitoring millions of complex pipelines";
+     homepage = "https://github.com/kestra-io/libs";
+-    changelog = "https://github.com/kestra-io/libs/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ DataHearth ];
+   };
