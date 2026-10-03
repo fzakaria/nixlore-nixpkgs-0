@@ -1,17 +1,67 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "MonsterDruide1" <MonsterDruide1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] textpieces: 4.3.1 -> 4.3.2
-Date: Sat, 03 Oct 2026 20:17:00 +0000
-Message-ID: <569890.c5973092053@nixpkgs.nixlore.dev>
-In-Reply-To: <569890@nixpkgs.nixlore.dev>
-References: <569890@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python314Packages.plotly_6.8.0_=E2=86=92_7.1.0?=
+Date: Sat, 03 Oct 2026 20:17:11 +0000
+Message-ID: <569952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569890#issuecomment-5973092053
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569952
+X-GitHub-Login: MonsterDruide1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks sane.
+### Nixpkgs version
 
-@NixOS/nixpkgs-merge-bot merge
+- Unstable (26.11)
+
+### Package name
+
+python314Packages.plotly
+
+### Upstream version
+
+7.1.0
+
+### Nixpkgs version
+
+6.8.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Changelogs:
+- https://github.com/plotly/plotly.py/releases/tag/v6.9.0
+- https://github.com/plotly/plotly.py/releases/tag/v7.0.0
+- https://github.com/plotly/plotly.py/releases/tag/v7.1.0
+
+Please also backport to stable afterwards.
+
+### Notify maintainers
+
+@Pandapip1 
+@sarahec 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569952
