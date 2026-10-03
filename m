@@ -1,65 +1,118 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hydrascale: init at 1.8.2; nixos/hydrascale: init
-Date: Sat, 03 Oct 2026 08:30:38 +0000
-Message-ID: <569707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hydrascale: init at 1.8.2
+Date: Sat, 03 Oct 2026 08:30:39 +0000
+Message-ID: <569707.patch.af52b662f833@nixpkgs.nixlore.dev>
+In-Reply-To: <569707@nixpkgs.nixlore.dev>
+References: <569707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707/commits/af52b662f833254c0f279ab9fe1db3175bab27af
 X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydrascale runs several Tailscale tailnets on one Linux host at the same time. It starts one `tailscaled` per tailnet, each in its own network namespace, and reconciles the host toward a YAML config: host routes, MagicDNS for each tailnet, local reachability rules (iptables), and Headscale control servers.
-
-Homepage: https://github.com/Crank-Git/Hydrascale
-
-The binary calls `ip`, `ss`, `iptables`, `sysctl`, `tailscale` and `tailscaled`. They are added with `--suffix PATH`, so a system tailscale takes precedence when one is installed.
-
-Since `hydrascale install` writes a systemd unit that cannot work on NixOS, this PR also adds a module, `services.hydrascale`:
-
-- `settings` is freeform YAML, written to `/etc/hydrascale/config.yaml`. That is the default path, so the CLI (`hydrascale status`, `hydrascale tailscale <id> -- ...`) uses the same file as the daemon. The file is a writable copy (mode 0644), not a store symlink, because the daemon and its web console rewrite it. Every activation resets it.
-- `tailscalePackage` defaults to `services.tailscale.package`.
-- The module sets up a systemd service with reload on config change, enables IPv4 forwarding, and marks the host-side veths unmanaged in NetworkManager.
-
-`nixosTests.hydrascale` (also `passthru.tests`) starts a headscale server, a plain tailscale peer, and a hydrascale node. It checks that the node joins the tailnet from inside its namespace, that the host reaches the peer through the namespace, and that the peer reaches the node.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-The package runs on a NixOS x86_64-linux host as a systemd service, with a Headscale tailnet in its own netns next to the host's regular tailscaled. The module's VM test passes on x86_64-linux, and `nixpkgs-vet` passes. The nixpkgs-review result above covers the first revision, which contained only the package.
-
-This PR was drafted with Claude Code (claude-opus-5-5). I reviewed the change and tested it myself.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: OpenCode (glm-5.3-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569707
-base-commit: c992d57b3e6fd448353f8d03bd1b75adad5321b0
+ pkgs/by-name/hy/hydrascale/package.nix | 91 ++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hydrascale/package.nix
+
+diff --git a/pkgs/by-name/hy/hydrascale/package.nix b/pkgs/by-name/hy/hydrascale/package.nix
+new file mode 100644
+index 000000000000..4ae8b95a5a03
+--- /dev/null
++++ b/pkgs/by-name/hy/hydrascale/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  makeWrapper,
++  iproute2,
++  iptables,
++  procps,
++  tailscale,
++  versionCheckHook,
++  nix-update-script,
++  nixosTests,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "hydrascale";
++  version = "1.8.2";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Crank-Git";
++    repo = "Hydrascale";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-t+8Z/QkcG33GQxA/tpGjkMB3I4RsnIsIRPjgmdwnUcQ=";
++  };
++
++  vendorHash = "sha256-eQHU0tkhWIAqVMp9mAsD8Se53QOGdUA9rbk4QdpvpnQ=";
++
++  env.CGO_ENABLED = "0";
++
++  subPackages = [ "cmd/hydrascale" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  # the daemon shells out to ip, ss, iptables, sysctl, tailscale and tailscaled; suffix so
++  # the system's own tailscale wins when there is one
++  postInstall = ''
++    wrapProgram $out/bin/hydrascale \
++      --suffix PATH : ${
++        lib.makeBinPath [
++          iproute2
++          iptables
++          procps
++          tailscale
++        ]
++      }
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd hydrascale \
++      --bash <($out/bin/hydrascale completion bash) \
++      --fish <($out/bin/hydrascale completion fish) \
++      --zsh <($out/bin/hydrascale completion zsh)
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru = {
++    tests = { inherit (nixosTests) hydrascale; };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Run multiple Tailscale tailnets simultaneously on one Linux host";
++    longDescription = ''
++      Hydrascale runs one tailscaled per tailnet, each inside its own network
++      namespace, and reconciles the host toward a declarative YAML config. It
++      handles host routes, per-tailnet MagicDNS, local reachability rules and
++      Headscale control servers.
++    '';
++    homepage = "https://github.com/Crank-Git/Hydrascale";
++    changelog = "https://github.com/Crank-Git/Hydrascale/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sophronesis ];
++    platforms = lib.platforms.linux;
++    mainProgram = "hydrascale";
++  };
++})
