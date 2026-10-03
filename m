@@ -1,19 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: multiple fixes
-Date: Sat, 03 Oct 2026 12:41:48 +0000
-Message-ID: <569264.c5969266480@nixpkgs.nixlore.dev>
-In-Reply-To: <569264@nixpkgs.nixlore.dev>
-References: <569264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.71.1683 -> 2.73.1696
+Date: Sat, 03 Oct 2026 12:42:19 +0000
+Message-ID: <569177.c5969270396@nixpkgs.nixlore.dev>
+In-Reply-To: <569177@nixpkgs.nixlore.dev>
+References: <569177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569264#issuecomment-5969266480
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569177#issuecomment-5969270396
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+@Ramblurr wants to merge this PR.
 
-[ceph-multi-node-bluestore-cephfs](https://hydra.cloud.bsocat.net/build/1270171) is the only one that fails, but doesn't show the logs.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Ramblurr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Ramblurr is a maintainer of all touched packages on the master branch.
 
-I'm starting a build to see if I can get it locally.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
