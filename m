@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.290 -> 0.0.295
-Date: Fri, 02 Oct 2026 18:55:20 +0000
-Message-ID: <556536.merged.1790967320@nixpkgs.nixlore.dev>
-In-Reply-To: <556536@nixpkgs.nixlore.dev>
-References: <556536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segger-jlink: 952 -> 970
+Date: Sat, 03 Oct 2026 18:28:52 +0000
+Message-ID: <556357.merged.1791052132@nixpkgs.nixlore.dev>
+In-Reply-To: <556357@nixpkgs.nixlore.dev>
+References: <556357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556357
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4276dd28388455cfa109fd9a412ae867a6d5f1d9.
+Merged into master as deaef0c66c24f60d21074812059c39f9ffb42a54.
