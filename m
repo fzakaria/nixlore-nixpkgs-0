@@ -1,51 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] grafanaPlugin.tempo: init at 13.2.2
-Date: Sat, 03 Oct 2026 15:45:23 +0000
-Message-ID: <569875.patch.00dd543fa910@nixpkgs.nixlore.dev>
-In-Reply-To: <569875@nixpkgs.nixlore.dev>
-References: <569875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/radicle: use `cfg.package` to check config
+Date: Sat, 03 Oct 2026 15:46:14 +0000
+Message-ID: <569876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569875/commits/00dd543fa910605b4d0a3250b7c0ac443230d766
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569876
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
- .../monitoring/grafana/plugins/tempo/default.nix    | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/tempo/default.nix
+## Things done
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index 9a7429cb6b20..07bba3430900 100644
---- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -36,6 +36,7 @@
-   redis-app = callPackage ./redis-app { };
-   redis-datasource = callPackage ./redis-datasource { };
-   redis-explorer-app = callPackage ./redis-explorer-app { };
-+  tempo = callPackage ./tempo { };
-   ventura-psychrometric-panel = callPackage ./ventura-psychrometric-panel { };
-   victoriametrics-logs-datasource = callPackage ./victoriametrics-logs-datasource { };
-   victoriametrics-metrics-datasource = callPackage ./victoriametrics-metrics-datasource { };
-diff --git a/pkgs/servers/monitoring/grafana/plugins/tempo/default.nix b/pkgs/servers/monitoring/grafana/plugins/tempo/default.nix
-new file mode 100644
-index 000000000000..9e86b8c0f250
---- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/tempo/default.nix
-@@ -0,0 +1,13 @@
-+{ grafanaPlugin, lib }:
-+
-+grafanaPlugin {
-+  pname = "tempo";
-+  version = "13.2.2";
-+  zipHash = "sha256-Wa6ngZuxVAglTK6vvyYR/IxOz85Vno9fapJyiUoCYMI=";
-+  meta = {
-+    description = "Support for tempo data-source";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ma27 ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569876
+base-commit: 0d6a8805a6491dc0b4a8a1bc3b44caa71c12f809
