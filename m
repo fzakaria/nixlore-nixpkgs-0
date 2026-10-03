@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.53.0 -> 0.54.0
-Date: Sat, 03 Oct 2026 19:43:43 +0000
-Message-ID: <566283.c5972828844@nixpkgs.nixlore.dev>
-In-Reply-To: <566283@nixpkgs.nixlore.dev>
-References: <566283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-cli: 0.4.33 -> 0.4.35
+Date: Sat, 03 Oct 2026 19:45:54 +0000
+Message-ID: <566370.c5972845249@nixpkgs.nixlore.dev>
+In-Reply-To: <566370@nixpkgs.nixlore.dev>
+References: <566370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566283#issuecomment-5972828844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566370#issuecomment-5972845249
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566283 --checkout commit`
-Commit: `eea5fb1256bdcb73c52827acd9f2652a4a33fb46`
+Command: `nixpkgs-review pr 566370 --checkout commit`
+Commit: `39e0fa2ffc8f15430c0e04f43f59da8fa2c6b7ef`
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 4 packages built:
+  ✅ 3 packages built:
 
-- python314Packages.datadog
-- python314Packages.gradient-statsd
-- python313Packages.datadog
-- python313Packages.gradient-statsd
+- python314Packages.langgraph-cli
+- langgraph-cli
+- python313Packages.langgraph-cli
