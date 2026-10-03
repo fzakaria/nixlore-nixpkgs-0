@@ -1,85 +1,43 @@
 From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] brave{,-origin}: fix libraries Chromium loads at runtime
-Date: Sat, 03 Oct 2026 09:01:12 +0000
-Message-ID: <569716.patch.f8152b7809e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brave{,-origin}: remove the Vulkan driver path workaround
+Date: Sat, 03 Oct 2026 09:01:13 +0000
+Message-ID: <569716.patch.70671975bc6b@nixpkgs.nixlore.dev>
 In-Reply-To: <569716@nixpkgs.nixlore.dev>
 References: <569716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569716/commits/f8152b7809e2a77ec28617ad82b531eafa8eb7fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569716/commits/70671975bc6b121ecd8deb2f24e155f8384d29e0
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Brave's Chromium dlopens several libraries the package never provided,
-and each failure silently disables a feature:
-
-- libpci: ANGLE reads the GPU's PCI vendor and device IDs through it.
-  Without it they are 0, VA-API matches no DRM render node, and video
-  decoding falls back to the CPU.
-- libvulkan: the bundled upstream loader cannot find the ICDs under
-  /run/opengl-driver, and Chromium's own Vulkan init and Dawn open
-  libvulkan.so.1 by name. With Vulkan enabled, WebGPU ran on SwiftShader.
-  Replace the bundled copy, as google-chrome, microsoft-edge and vivaldi
-  do, and add vulkan-loader to the search path.
-- libspeechd: Web Speech synthesis with --enable-speech-dispatcher
-  returned no voices.
-
-On an RX 9070 XT, both variants now report 1002:7550 and use
-VaapiVideoDecoder for H.264, WebGPU uses the RADV adapter, and
-speech-dispatcher voices are listed.
+The nixpkgs Vulkan loader now supplies its own NixOS driver-manifest
+search directory. Drop the XDG_DATA_DIRS prefix needed by the bundled
+loader, along with its unused argument. Keep the Vulkan feature option.
 ---
- .../networking/browsers/brave/make-brave.nix          | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/networking/browsers/brave/make-brave.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/brave/make-brave.nix b/pkgs/applications/networking/browsers/brave/make-brave.nix
-index 520cbc83999f..a666b3fb090c 100644
+index a666b3fb090c..50cfb1f515a8 100644
 --- a/pkgs/applications/networking/browsers/brave/make-brave.nix
 +++ b/pkgs/applications/networking/browsers/brave/make-brave.nix
-@@ -62,13 +62,16 @@
-   nspr,
-   nss,
-   pango,
-+  pciutils,
-   pipewire,
-   snappy,
-+  speechd-minimal,
-   udev,
-   wayland,
-   xdg-utils,
-   coreutils,
-   libxcb,
-+  vulkan-loader,
-   zlib,
-   # Darwin dependencies
-   undmg,
-@@ -150,13 +153,16 @@ let
-     nspr
-     nss
-     pango
-+    pciutils # ANGLE dlopens libpci to identify GPUs, including for VA-API device selection.
-     pipewire
-     udev
-     wayland
-     libxcb
-     zlib
-     snappy
-+    speechd-minimal # Text-to-speech through speech-dispatcher (--enable-speech-dispatcher).
-     libkrb5
-+    vulkan-loader # Chromium and Dawn dlopen libvulkan.so.1 by name.
-     qt6.qtbase
-   ]
-   ++ optional pulseSupport libpulseaudio
-@@ -263,6 +269,11 @@ stdenv.mkDerivation {
-           ln -s $out/opt/brave.com/${optName}/product_logo_''${icon}.png $out/share/icons/hicolor/''${icon}x''${icon}/apps/${fileBase}.png
-       done
+@@ -89,7 +89,6 @@
+   enableVideoAcceleration ? libvaSupport,
+   # For Vulkan support (--enable-features=Vulkan); disabled by default as it seems to break VA-API
+   vulkanSupport ? false,
+-  addDriverRunpath,
+   enableVulkan ? vulkanSupport,
+ }:
  
-+      # ANGLE loads this copy by absolute path; the NixOS-patched loader finds ICDs
-+      # under /run/opengl-driver, the bundled one does not.
-+      rm $out/opt/brave.com/${optName}/libvulkan.so.1
-+      ln -s ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 $out/opt/brave.com/${optName}/libvulkan.so.1
-+
-       # Replace xdg-settings and xdg-mime
-       ln -sf ${xdg-utils}/bin/xdg-settings $out/opt/brave.com/${optName}/xdg-settings
-       ln -sf ${xdg-utils}/bin/xdg-mime $out/opt/brave.com/${optName}/xdg-mime
+@@ -311,9 +310,6 @@ stdenv.mkDerivation {
+         --add-flags "--disable-features=${strings.concatStringsSep "," disableFeatures}"
+       ''}
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"
+-      ${optionalString vulkanSupport ''
+-        --prefix XDG_DATA_DIRS  : "${addDriverRunpath.driverLink}/share"
+-      ''}
+       --add-flags ${escapeShellArg commandLineArgs}
+     )
+   '';
