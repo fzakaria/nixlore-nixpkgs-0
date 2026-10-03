@@ -1,50 +1,40 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] systemd: add a vmlinux-btf argument
-Date: Sat, 03 Oct 2026 15:08:04 +0000
-Message-ID: <569868.patch.407fd1da34cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] linuxPackages.systemd: build against the kernel's BTF
+Date: Sat, 03 Oct 2026 15:08:05 +0000
+Message-ID: <569868.patch.29b577fb8dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <569868@nixpkgs.nixlore.dev>
 References: <569868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/407fd1da34ccf50a8be69cc015ed42d7e93ef4e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/29b577fb8dfe26648ddef9df80cc108c306e5ad6
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When set, systemd is configured with -Dvmlinux-h=provided pointing at
-the given vmlinux.h, which enables the BPF programs that need kernel
-internal types (userns-restrict for nsresourced, sysctl-monitor, and
-restrict-fsaccess for mountfsd).
+Expose a systemd per kernel package set, compiled with that kernel's
+ebpf-headers, so it observes the kernel it will run on.
 
-Defaults to null, i.e. today's behaviour of skipping these features.
+This choice has been discussed on the NixOS systemd Matrix chat for
+months, taking feedback also from the systemd team on the question.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/linux-kernels.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 958c424ba30e..55f3c44f631f 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -80,6 +80,10 @@
-   bpftools,
-   libbpf,
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index ddbbfcd5eace..58411c8d7c34 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -229,6 +229,12 @@ in
+           inherit kernel;
+         };
  
-+  # vmlinux.h (kernel BTF) for the systemd BPF programs.
-+  # This is used for the linuxPackages*.systemd packages.
-+  vmlinux-btf ? null,
++        # systemd compiled against this kernel's BTF, so its BPF programs
++        # (nsresourced/mountfsd, networkd) match the kernel that will run.
++        systemd = pkgs.systemd.override {
++          vmlinux-btf = self.ebpf-headers;
++        };
 +
-   # Needed to produce a ukify that works for cross compiling UKIs.
-   targetPackages,
+         inherit (kernel) stdenv; # in particular, use the same compiler by default
  
-@@ -559,6 +563,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.mesonBool "smack" true)
-     (lib.mesonBool "b_pie" true)
-   ]
-+  ++ lib.optionals (withLibBPF && vmlinux-btf != null) [
-+    (lib.mesonOption "vmlinux-h" "provided")
-+    (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
-+  ]
-   ++ lib.optionals withVConsole [
-     (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
-     (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
+         # to help determine module compatibility
