@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
-Date: Sat, 03 Oct 2026 07:11:49 +0000
-Message-ID: <566282.r5399493106@nixpkgs.nixlore.dev>
-In-Reply-To: <566282@nixpkgs.nixlore.dev>
-References: <566282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.30.0 -> 1.30.1
+Date: Sat, 03 Oct 2026 11:26:15 +0000
+Message-ID: <566215.r5400521236@nixpkgs.nixlore.dev>
+In-Reply-To: <566215@nixpkgs.nixlore.dev>
+References: <566215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#pullrequestreview-5399493106
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566215#pullrequestreview-5400521236
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems fine to me, but I'm not the domain expert on DMARC or search services so this likely won't make it to 26.11 before further reviews come in.
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>
