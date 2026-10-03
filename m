@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gzip: 1.14 -> 1.15
-Date: Sat, 03 Oct 2026 20:50:24 +0000
-Message-ID: <565552.c5973359314@nixpkgs.nixlore.dev>
-In-Reply-To: <565552@nixpkgs.nixlore.dev>
-References: <565552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] evil-winrm: fix startup with ruby 3.4
+Date: Sat, 03 Oct 2026 20:50:34 +0000
+Message-ID: <565331.merged.1791060634@nixpkgs.nixlore.dev>
+In-Reply-To: <565331@nixpkgs.nixlore.dev>
+References: <565331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565552#issuecomment-5973359314
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565331
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, fair! ive never been entirely certain whether that's intended to be blocking for merge (it would make sense for it to be given that it's explicitly preventative, but i don't know about the team's review bandwidth), though i probably should know :p
+Merged into release-26.05 as 0309f67fc80730edc73733af0f84c240eed3f017.
