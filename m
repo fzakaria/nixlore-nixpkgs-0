@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chuck: fix license
-Date: Sat, 03 Oct 2026 15:48:27 +0000
-Message-ID: <569528.merged.1791042507@nixpkgs.nixlore.dev>
-In-Reply-To: <569528@nixpkgs.nixlore.dev>
-References: <569528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: gnome-circle 2026-10-01 updates
+Date: Sat, 03 Oct 2026 15:50:41 +0000
+Message-ID: <569148.r5401518613@nixpkgs.nixlore.dev>
+In-Reply-To: <569148@nixpkgs.nixlore.dev>
+References: <569148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569528
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569148#pullrequestreview-5401518613
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d65545dc3b5d520c2a48ea7866d35dc6134f73.
+Approved.
+
+deja-dup upstream diff looks okay at a glance
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
