@@ -1,54 +1,78 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "Nguyen Hong Hiep" <syaorancode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-lotus: 3.6.0 -> 4.0.1
-Date: Sat, 03 Oct 2026 22:00:31 +0000
-Message-ID: <569978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-lotus: 3.6.0 -> 4.0.1
+Date: Sat, 03 Oct 2026 22:00:32 +0000
+Message-ID: <569978.patch.e287fd053279@nixpkgs.nixlore.dev>
+In-Reply-To: <569978@nixpkgs.nixlore.dev>
+References: <569978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569978/commits/e287fd053279fdee138c0b1bbf1ca0520be16ec8
 X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Update hashes
-- Remove go modules
-- Remove `lgpl21Plus` license
-
-Changelog: https://github.com/LotusInputMethod/fcitx5-lotus/compare/v3.6.0...v4.0.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569978
-base-commit: a68b01a032cb82f56d8532db87c9c6791ec2d84e
+ pkgs/by-name/fc/fcitx5-lotus/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-lotus/package.nix b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+index 5d028783ee65..029417884727 100644
+--- a/pkgs/by-name/fc/fcitx5-lotus/package.nix
++++ b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   acl,
+-  buildGoModule,
+   cmake,
+   fcitx5,
+   fetchFromGitHub,
+@@ -30,27 +29,16 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-lotus";
+-  version = "3.6.0";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "LotusInputMethod";
+     repo = "fcitx5-lotus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-q0NT54HFH3grCppiWR00taATOSUv7t3PEaTlbcIehlg=";
+-    fetchSubmodules = true;
++    hash = "sha256-dUJO/iemfSUiSgqgdl5tsjnjIy1mKyOzqhK9H4IJXK4=";
+   };
+ 
+-  vendorDir = finalAttrs.passthru."go-modules";
+-
+   passthru = {
+-    "go-modules" =
+-      (buildGoModule {
+-        pname = "fcitx5-lotus-go-modules";
+-        inherit (finalAttrs) version src;
+-        modRoot = "bamboo";
+-        vendorHash = "sha256-p9YpDSRtOkYa6cZHzWOfcYKaFb5LXXfXXnQo9xTEnWI=";
+-      }).goModules;
+-
+     updateScript = nix-update-script { };
+   };
+ 
+@@ -85,9 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+   preConfigure = ''
+     export GOCACHE=$TMPDIR/go-cache
+     export GOPATH=$TMPDIR/go
+-
+-    rm -rf bamboo/vendor
+-    cp -r $vendorDir bamboo/vendor
+   '';
+ 
+   postPatch = ''
+@@ -125,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/LotusInputMethod/fcitx5-lotus";
+     license = with lib.licenses; [
+       gpl3Plus
+-      lgpl21Plus
+     ];
+     maintainers = with lib.maintainers; [
+       imcvampire
