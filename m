@@ -1,46 +1,50 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] linuxPackages.systemd: init
-Date: Sat, 03 Oct 2026 14:24:39 +0000
-Message-ID: <569853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] systemd: add a vmlinux-btf argument
+Date: Sat, 03 Oct 2026 14:24:40 +0000
+Message-ID: <569853.patch.63b2abad261d@nixpkgs.nixlore.dev>
+In-Reply-To: <569853@nixpkgs.nixlore.dev>
+References: <569853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569853/commits/63b2abad261d5b0174c66ca6a7a239f34da193bc
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+When set, systemd is configured with -Dvmlinux-h=provided pointing at
+the given vmlinux.h, which enables the BPF programs that need kernel
+internal types (userns-restrict for nsresourced, sysctl-monitor, and
+restrict-fsaccess for mountfsd).
 
-Depends on #569786.
-
-This introduces a kernel-bound systemd compilation target that can be used to unblock nsresourced/mountfsd feature. Its usage is illustrated in a NixOS test in the last commit.
-
-This is part 2. Next part will involve switching this systemd as the default one and enabling nsresourced/mountfsd by default.
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-Previously vmlinux (and therefore its .BTF section) was only copied to the
-dev output for modular kernels. BPF CO-RE consumers need the kernel's BTF
-regardless of whether modules are enabled, so always populate $dev.
-
+Defaults to null, i.e. today's behaviour of skipping these features.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569853
-base-commit: a1c11192d5d55b6ac2e9824eab3d41a8bd7259e9
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 958c424ba30e..55f3c44f631f 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -80,6 +80,10 @@
+   bpftools,
+   libbpf,
+ 
++  # vmlinux.h (kernel BTF) for the systemd BPF programs.
++  # This is used for the linuxPackages*.systemd packages.
++  vmlinux-btf ? null,
++
+   # Needed to produce a ukify that works for cross compiling UKIs.
+   targetPackages,
+ 
+@@ -559,6 +563,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "smack" true)
+     (lib.mesonBool "b_pie" true)
+   ]
++  ++ lib.optionals (withLibBPF && vmlinux-btf != null) [
++    (lib.mesonOption "vmlinux-h" "provided")
++    (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
++  ]
+   ++ lib.optionals withVConsole [
+     (lib.mesonOption "loadkeys-path" "${kbd}/bin/loadkeys")
+     (lib.mesonOption "setfont-path" "${kbd}/bin/setfont")
