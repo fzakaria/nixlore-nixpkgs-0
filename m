@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] ddnet: 20.0 -> 20.1.1
-Date: Sat, 03 Oct 2026 18:13:09 +0000
-Message-ID: <569915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add emp
+Date: Sat, 03 Oct 2026 18:13:10 +0000
+Message-ID: <569915.patch.374c5725f8c4@nixpkgs.nixlore.dev>
+In-Reply-To: <569915@nixpkgs.nixlore.dev>
+References: <569915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569915/commits/374c5725f8c4146469921581369b063abf3190ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569762.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bcbcda327caad7bc5189778c1d02936bfe69233f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569915
-base-commit: 406394c578bfc322eb677b6a8025b3e98bb053ac
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f0859c5b4d03..8f16558d316c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8080,6 +8080,12 @@
+     githubId = 13485450;
+     name = "Emmanuel Rosa";
+   };
++  emp = {
++    name = "Heinz Deinhart";
++    email = "dev_nixpkgs@a.nix.at";
++    github = "atemp";
++    githubId = 4732807;
++  };
+   emptyflask = {
+     email = "jon@emptyflask.dev";
+     github = "emptyflask";
