@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tobias Frischmann" <tobias.frischmann@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pangolin-cli: 0.16.0 -> 0.18.0
-Date: Sat, 03 Oct 2026 15:31:46 +0000
-Message-ID: <569873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pangolin-cli: 0.16.0 -> 0.18.0
+Date: Sat, 03 Oct 2026 15:31:47 +0000
+Message-ID: <569873.patch.e26d6e56e274@nixpkgs.nixlore.dev>
+In-Reply-To: <569873@nixpkgs.nixlore.dev>
+References: <569873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569873/commits/e26d6e56e274737464de93b129fd346db42a1616
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #568512.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7ef1b96a69be39b86cf927d55f88f1d7cb65859b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569873
-base-commit: 5fec7825298ea533e8cf6de22152c8a60c7d53bc
+ pkgs/by-name/pa/pangolin-cli/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
+index c27cdb3be96b..d29aa0d1160b 100644
+--- a/pkgs/by-name/pa/pangolin-cli/package.nix
++++ b/pkgs/by-name/pa/pangolin-cli/package.nix
+@@ -6,24 +6,27 @@
+   installShellFiles,
+   versionCheckHook,
+   nix-update-script,
++  fosrl-newt,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pangolin-cli";
+-  version = "0.16.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fosrl";
+     repo = "cli";
+     tag = finalAttrs.version;
+-    hash = "sha256-lde0hkXJVZnv8rQrqy/FNNw96iMjMvzwAdZHl/vruMA=";
++    hash = "sha256-lf5fV+uAXl3GmFoBF9u5MsGENWAc83sA/TzmkuvUjNQ=";
+   };
+ 
+   ldflags = [
+     "-X github.com/fosrl/cli/internal/version.Version=${finalAttrs.version}"
++    "-X github.com/fosrl/cli/internal/version.NewtVersionOverride=${fosrl-newt.version}"
++    "-X github.com/fosrl/cli/internal/config.ManagedBy=nix"
+   ];
+ 
+-  vendorHash = "sha256-Qp0fSkbjxGTo2FHq31oCH2JD13aCZdMwf/rS4lDygio=";
++  vendorHash = "sha256-2kspX9UE7qHF6CfJxILkUfjWohQSmIkKRe7JuYKq3WQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
