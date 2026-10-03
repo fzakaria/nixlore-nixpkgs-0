@@ -1,54 +1,45 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "Kamil Monicz" <kamil@monicz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: add speech-dispatcher to the wrapper's library path
-Date: Sat, 03 Oct 2026 11:01:06 +0000
-Message-ID: <569752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: add speech-dispatcher to the wrapper's library path
+Date: Sat, 03 Oct 2026 11:01:07 +0000
+Message-ID: <569752.patch.6db5425fe6a3@nixpkgs.nixlore.dev>
+In-Reply-To: <569752@nixpkgs.nixlore.dev>
+References: <569752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569752/commits/6db5425fe6a3c63f2fde8aca5a1e61d6be79a1cb
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium loads `libspeechd.so.2` for Web Speech synthesis when started with `--enable-speech-dispatcher`, but the wrapper does not provide it. Voice enumeration stays empty even with a speech-dispatcher service running.
+With --enable-speech-dispatcher, Chromium loads libspeechd.so.2 for
+Web Speech synthesis. The wrapper does not provide it, so voice
+enumeration stays empty even when a speech-dispatcher service is running.
 
-Add speechd-minimal to the existing runtime library path, as Chrome and Edge do. This also covers ungoogled-chromium without rebuilding either browser.
-
-Built both wrappers on x86_64-linux. With the same private speech-dispatcher service and opt-in flag, `speechSynthesis.getVoices()` changes from an empty list to the available voices. Without the flag, it remains empty.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-AI-assisted investigation and review.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add the client library to the existing runtime path, as Chrome and Edge
+do. The shared wrapper also covers ungoogled-chromium, without rebuilding
+the browser or changing the upstream opt-in flag.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569752
-base-commit: 6c005fd390683ee0e704988a687b82010cb67e5b
+ pkgs/applications/networking/browsers/chromium/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 25a2463a2ec0..f2795d31ff43 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -21,6 +21,7 @@
+   runCommand,
+   lib,
+   libkrb5,
++  speechd-minimal,
+   widevine-cdm,
+ 
+   # package customization
+@@ -131,6 +132,7 @@ stdenv.mkDerivation {
+         gtk3
+         gtk4
+         libkrb5
++        speechd-minimal
+       ];
+ 
+     in
