@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.mkTmuxPlugin: support finalAttrs
-Date: Sat, 03 Oct 2026 16:10:43 +0000
-Message-ID: <554924.rc4173867549@nixpkgs.nixlore.dev>
-In-Reply-To: <554924.rc3895691765@nixpkgs.nixlore.dev>
-References: <554924@nixpkgs.nixlore.dev> <554924.rc3895691765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmines: init at 1.0.2
+Date: Sat, 03 Oct 2026 16:57:13 +0000
+Message-ID: <554797.c5971321860@nixpkgs.nixlore.dev>
+In-Reply-To: <554797@nixpkgs.nixlore.dev>
+References: <554797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924#discussion_r4173867549
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554797#issuecomment-5971321860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -10,70 +10,61 @@
-> [...]
-> +        namePrefix ? "tmuxplugin-",
-> +        src,
-> +        unpackPhase ? "",
-> +        configurePhase ? ":",
-> +        buildPhase ? ":",
-> +        addonInfo ? null,
-> +        preInstall ? "",
-> +        postInstall ? "",
-
-Yeah if we change these then we get rebuilds. I'm happy to fix this in a follow up PR, but for now, I'd prefer to leave as is?
+The project has 0 stars, so we need to decline it, to keep nixpkgs maintainable.
