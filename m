@@ -1,42 +1,47 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: make libraries available at runtime
-Date: Sat, 03 Oct 2026 13:07:26 +0000
-Message-ID: <569793.patch.508b820bdc40@nixpkgs.nixlore.dev>
-In-Reply-To: <569793@nixpkgs.nixlore.dev>
-References: <569793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-metal: 0.62.2 -> 0.79.0
+Date: Sat, 03 Oct 2026 13:08:07 +0000
+Message-ID: <569794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569793/commits/508b820bdc40d2c8262e2a0b45f15858f412635e
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569794
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kitty loads certain libraries dynamically via dlopen, so we need to make
-sure it finds them.
+## Things done
 
-`libxi` in particular is required for the `pixel_scroll` feature to work.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ki/kitty/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index bbcf968e2eaf..8a57d88ec989 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -151,6 +151,15 @@ buildPythonApplication rec {
-     })
-   ];
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    substituteInPlace glfw/x11_init.c \
-+      --replace-fail 'libXi.so.6'       '${lib.getLib libxi}/lib/libXi.so.6' \
-+      --replace-fail 'libXrandr.so.2'   '${lib.getLib libxrandr}/lib/libXrandr.so.2' \
-+      --replace-fail 'libXcursor.so.1'  '${lib.getLib libxcursor}/lib/libXcursor.so.1' \
-+      --replace-fail 'libXinerama.so.1' '${lib.getLib libxinerama}/lib/libXinerama.so.1' \
-+      --replace-fail 'libXext.so.6'     '${lib.getLib libxext}/lib/libXext.so.6'
-+  '';
-+
-   hardeningDisable = [
-     # causes redefinition of _FORTIFY_SOURCE
-     "fortify3"
+GitHub: https://github.com/NixOS/nixpkgs/pull/569794
+base-commit: 955b66f5b01fc94893f6dcc054b48cfc3dcf885c
