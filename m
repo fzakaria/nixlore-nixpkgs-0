@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 10.3.6 -> 10.5.1
-Date: Sat, 03 Oct 2026 05:05:39 +0000
-Message-ID: <569672.patch.17f79a8c7207@nixpkgs.nixlore.dev>
-In-Reply-To: <569672@nixpkgs.nixlore.dev>
-References: <569672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: add libnotify dependency
+Date: Sat, 03 Oct 2026 05:12:24 +0000
+Message-ID: <569595.c5965843702@nixpkgs.nixlore.dev>
+In-Reply-To: <569595@nixpkgs.nixlore.dev>
+References: <569595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569672/commits/17f79a8c720790f8f15532fe9be855f575236a31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569595#issuecomment-5965843702
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqlite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
-index 23f2e2227a5d..87a50140c2ef 100644
---- a/pkgs/by-name/rq/rqlite/package.nix
-+++ b/pkgs/by-name/rq/rqlite/package.nix
-@@ -12,13 +12,13 @@ buildGoModule (
-   in
-   {
-     pname = "rqlite";
--    version = "10.3.6";
-+    version = "10.5.1";
- 
-     src = fetchFromGitHub {
-       owner = "rqlite";
-       repo = "rqlite";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-ePOEmCXlkaAzWI8pWUohhnf5/1UAOqvAwfNZZ6UyXPI=";
-+      hash = "sha256-XVAhhYhnRebtkJWqrXGRIPa0W5A36M92nSKGITnPt1s=";
-     };
- 
-     vendorHash = "sha256-TgmFYhUUC391JA2Na7k+fUlhSIABMmBQjyJsB5326VI=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569595`
+Commit: `5da5b3b7141139a0ffb23b7a8aa7a09b80cfceb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- solaar (logitech-udev-rules)
