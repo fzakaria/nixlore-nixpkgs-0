@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphify: 0.9.66 -> 0.9.74
-Date: Sat, 03 Oct 2026 21:58:36 +0000
-Message-ID: <569977.patch.966fe6df5b55@nixpkgs.nixlore.dev>
-In-Reply-To: <569977@nixpkgs.nixlore.dev>
-References: <569977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: Fix build with GCC 16 by patching libdeflate version
+Date: Sat, 03 Oct 2026 22:00:08 +0000
+Message-ID: <569964.r5402945948@nixpkgs.nixlore.dev>
+In-Reply-To: <569964@nixpkgs.nixlore.dev>
+References: <569964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569977/commits/966fe6df5b55ff1e305f49abc3fa799f3a264190
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569964#pullrequestreview-5402945948
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
-index 20408f84b8bd..3cd5ea217752 100644
---- a/pkgs/by-name/gr/graphify/package.nix
-+++ b/pkgs/by-name/gr/graphify/package.nix
-@@ -8,14 +8,14 @@
- python3Packages.buildPythonApplication rec {
-   __structuredAttrs = true;
-   pname = "graphify";
--  version = "0.9.66";
-+  version = "0.9.74";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Graphify-Labs";
-     repo = "graphify";
-     tag = "v${version}";
--    hash = "sha256-u6LCj74qI7x0TS972VOL2sYTyhRVBkFy7R+pIycCI4U=";
-+    hash = "sha256-AdQhEYKDHc9oaE9tr/YNx6EMM552gb9PlO3TvlKWgog=";
-   };
- 
-   build-system = [
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569964`
+Commit: `2f8e847d935ebfddb6fbe9b3814061ffca969705`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- tuliprox
+
+  ✅ 2 packages built:
+
+- trunk
+- stalwart-webadmin
+
+---
+
+tuliprox
+<pre>
+warning: struct `PlaylistAssistantContext` is never constructed
+ --&gt; frontend/src/app/components/playlist/assistant/playlist_assistant_context.rs:4:12
+  |
+4 | pub struct PlaylistAssistantContext {
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `frontend` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 1m 12s
+[parse exception: duplicate export name (at 0:23366)]
+Fatal: error parsing wasm (try --debug for more info)
+2026-10-03T21:53:51.756700Z ERROR error
+error from build pipeline
+
+Caused by:
+    0: HTML build pipeline failed (1 errors), showing first
+    1: error from asset pipeline
+    2: running wasm-opt
+    3: wasm-opt call to executable &#x27;/nix/store/vkw6p1xnh7xxyp0byk9888ln68rzqnkq-binaryen-132/bin/wasm-opt&#x27; with args: &#x27;[&quot;--output=/build/source/target/wasm-opt/release/frontend_bg.wasm&quot;, &quot;-O&quot;, &quot;/build/source/frontend/dist/.stage/frontend-7ca7451630ae03bd_bg.wasm&quot;, &quot;--all-features&quot;]&#x27; returned a bad status: exit status: 1
+2026-10-03T21:53:51.757413Z ERROR error from build pipeline</pre>
+
+Reviewed-by: ipetkov <ipetkov@users.noreply.github.com>
