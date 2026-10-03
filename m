@@ -1,32 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/radicle: use `cfg.package` to check config
-Date: Sat, 03 Oct 2026 16:42:47 +0000
-Message-ID: <569876.c5971200212@nixpkgs.nixlore.dev>
-In-Reply-To: <569876@nixpkgs.nixlore.dev>
-References: <569876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] contour: 0.6.3.8249 -> 0.7.0.8982, libunicode: 0.9.0 -> 0.9.3
+Date: Sat, 03 Oct 2026 16:43:13 +0000
+Message-ID: <569719.c5971203948@nixpkgs.nixlore.dev>
+In-Reply-To: <569719@nixpkgs.nixlore.dev>
+References: <569719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569876#issuecomment-5971200212
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569719#issuecomment-5971203948
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`contour` doesn't build on darwin rn anyway due to the patch, so I'm not too worried about fixing it in this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569876 --additional-package nixosTests.radicle`
-Commit: `db531914e580afd58326f9efde90b3b20d6e0d4f`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.radicle
+New error is below:
+```
+-- Performing Test CONTOUR_HAS_STOP_TOKEN - Failed
+-- Performing Test CONTOUR_HAS_STOP_TOKEN_WHEN_EXPERIMENTAL
+-- Performing Test CONTOUR_HAS_STOP_TOKEN_WHEN_EXPERIMENTAL - Failed
+CMake Error at CMakeLists.txt:127 (message):
+  coro requires C++20 <stop_token> (__cpp_lib_jthread), which this standard
+  library does not provide even with -fexperimental-library.  Use libstdc++
+  11+, libc++ 18+, or MSVC STL -- or add the minimal fallback that
+  src/coro/Cancellation.hpp describes.
+```
