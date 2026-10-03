@@ -1,49 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libbsd: enable strictDeps, enable structuredAttrs
-Date: Sat, 03 Oct 2026 19:06:08 +0000
-Message-ID: <569929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libbsd: enable strictDeps
+Date: Sat, 03 Oct 2026 19:06:09 +0000
+Message-ID: <569929.patch.1d905655d6da@nixpkgs.nixlore.dev>
+In-Reply-To: <569929@nixpkgs.nixlore.dev>
+References: <569929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569929/commits/1d905655d6da72c4f30ca4ac4d5ee686016bd23b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs (when tested on top of master).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569929
-base-commit: af0a2d6e1cefd70a929e21ed6ea3afedcb67942b
+ pkgs/by-name/li/libbsd/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/li/libbsd/package.nix b/pkgs/by-name/li/libbsd/package.nix
+index e4e7af96ce99..a8b37e3aa285 100644
+--- a/pkgs/by-name/li/libbsd/package.nix
++++ b/pkgs/by-name/li/libbsd/package.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ autoreconfHook ];
+   propagatedBuildInputs = [ libmd ];
+ 
++  strictDeps = true;
++
+   patches = [
+     # `strtonum(3)` is not available on our default SDK version.
+     # https://gitlab.freedesktop.org/libbsd/libbsd/-/issues/30
