@@ -1,15 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lua 5.4 is end of life
-Date: Sat, 03 Oct 2026 13:41:18 +0000
-Message-ID: <569726.c5969727088@nixpkgs.nixlore.dev>
-In-Reply-To: <569726@nixpkgs.nixlore.dev>
-References: <569726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
+Date: Sat, 03 Oct 2026 13:41:49 +0000
+Message-ID: <569784.c5969731003@nixpkgs.nixlore.dev>
+In-Reply-To: <569784@nixpkgs.nixlore.dev>
+References: <569784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569726#issuecomment-5969727088
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-5969731003
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a compromise could be to ship 5.4 with an entry in `meta.knownVulnerabilities`? Alternatively we do have `meta.problems` nowadays though I am not sure if we have standardized on a `unmaintained` problem yet.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569784`
+Commit: `80ccc90ee8812ed9e1fc2ad8a118d5c81b8f00dd`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.headroom-ai
+- headroom
+- python313Packages.headroom-ai
