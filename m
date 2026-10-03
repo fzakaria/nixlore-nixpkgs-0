@@ -1,32 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use systemdLibs for DNS, VPN and network servers
-Date: Sat, 03 Oct 2026 15:41:10 +0000
-Message-ID: <569812.rc4173770422@nixpkgs.nixlore.dev>
-In-Reply-To: <569812.r5401466443@nixpkgs.nixlore.dev>
-References: <569812@nixpkgs.nixlore.dev> <569812.r5401466443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lasuite-messages: init at 0.10.0; nixos/lasuite-messages: init
+Date: Sat, 03 Oct 2026 15:41:20 +0000
+Message-ID: <569727.rc4173771049@nixpkgs.nixlore.dev>
+In-Reply-To: <569727.patch.51a08e25a52d@nixpkgs.nixlore.dev>
+References: <569727@nixpkgs.nixlore.dev> <569727.patch.51a08e25a52d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569812#discussion_r4173770422
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569727#discussion_r4173771049
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dn/dnsdist/package.nix b/pkgs/by-name/dn/dnsdist/package.nix
-> @@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
->      nghttp2
->      openssl
->      re2
-> -    systemd
-> +    systemdLibs
+> diff --git a/pkgs/by-name/la/lasuite-messages/package.nix b/pkgs/by-name/la/lasuite-messages/package.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail 'uv_build>=0.12.0,<0.13.0' 'uv_build' \
+> +      --replace-fail 'name = "messages-backend"' 'name = "messages"'
+> +  ''
+> +  + (lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    substituteInPlace impress/settings.py \
 
-fails to configure. they have a `--disable-systemd` flag but i don't know how that changes usage of libraries.
-
-```
-checking for systemd/sd-daemon.h... yes
-checking for sd_listen_fds in -lsystemd-daemon... no
-checking for sd_listen_fds in -lsystemd... yes
-checking for libsystemd... yes
-checking for systemctl... no
-configure: error: systemctl not found
-```
+You forgot to drop this code.
