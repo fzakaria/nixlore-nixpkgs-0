@@ -1,19 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: fix darwin
-Date: Sat, 03 Oct 2026 08:26:48 +0000
-Message-ID: <569692.r5399714952@nixpkgs.nixlore.dev>
-In-Reply-To: <569692@nixpkgs.nixlore.dev>
-References: <569692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.writeDash: check using dash -n
+Date: Sat, 03 Oct 2026 08:26:54 +0000
+Message-ID: <569694.closed.1791016014@nixpkgs.nixlore.dev>
+In-Reply-To: <569694@nixpkgs.nixlore.dev>
+References: <569694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569692#pullrequestreview-5399714952
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569694
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Closed without merging.
