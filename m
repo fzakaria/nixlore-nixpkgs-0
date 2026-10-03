@@ -1,19 +1,15 @@
-From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ly: add kmscon support
-Date: Sat, 03 Oct 2026 10:21:10 +0000
-Message-ID: <565314.r5400266251@nixpkgs.nixlore.dev>
-In-Reply-To: <565314@nixpkgs.nixlore.dev>
-References: <565314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.20.2 -> 0.21.6
+Date: Sat, 03 Oct 2026 12:58:34 +0000
+Message-ID: <565444.c5969394781@nixpkgs.nixlore.dev>
+In-Reply-To: <565444@nixpkgs.nixlore.dev>
+References: <565444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565314#pullrequestreview-5400266251
-X-GitHub-Login: zacharyarnaise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565444#issuecomment-5969394781
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on my system and saw no issues
-
-Reviewed-by: zacharyarnaise <zacharyarnaise@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
