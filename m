@@ -1,47 +1,182 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: 2.42.3 -> 2.42.4
-Date: Sat, 03 Oct 2026 23:47:25 +0000
-Message-ID: <569995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: 2.42.3 -> 2.42.4
+Date: Sat, 03 Oct 2026 23:47:26 +0000
+Message-ID: <569995.patch.2146785a8a99@nixpkgs.nixlore.dev>
+In-Reply-To: <569995@nixpkgs.nixlore.dev>
+References: <569995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569995/commits/2146785a8a99727dd2e0dfb87a651556a177b186
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569995
-base-commit: 36ef396ddee386efe284995874c8217b5a232112
+ .../ut/util-linux/CVE-2026-78408.patch        | 80 -------------------
+ .../ut/util-linux/libmount-build-fix.patch    | 35 --------
+ pkgs/by-name/ut/util-linux/package.nix        | 12 +--
+ 3 files changed, 2 insertions(+), 125 deletions(-)
+ delete mode 100644 pkgs/by-name/ut/util-linux/CVE-2026-78408.patch
+ delete mode 100644 pkgs/by-name/ut/util-linux/libmount-build-fix.patch
+
+diff --git a/pkgs/by-name/ut/util-linux/CVE-2026-78408.patch b/pkgs/by-name/ut/util-linux/CVE-2026-78408.patch
+deleted file mode 100644
+index f2a2d4a1b43e..000000000000
+--- a/pkgs/by-name/ut/util-linux/CVE-2026-78408.patch
++++ /dev/null
+@@ -1,80 +0,0 @@
+-From 286dd3ff41526b582ef48830de239dffbaa61f90 Mon Sep 17 00:00:00 2001
+-From: Karel Zak <kzak@redhat.com>
+-Date: Thu, 3 Sep 2026 12:17:14 +0200
+-Subject: [PATCH] nsenter: close cgroup.procs fd after join to prevent
+- authority leak [CVE-2026-78408]
+-
+-The --join-cgroup option opens the target's cgroup.procs while running
+-as root and writes nsenter's own PID to migrate itself. The descriptor
+-was left open across subsequent namespace transitions, credential drops
+-(setgroups/setgid/setuid) and execve().
+-
+-The kernel performs cgroup migration permission checks using the
+-credentials captured at open time (file->f_cred). An open cgroup.procs
+-descriptor therefore carries the opener's migration authority regardless
+-of later privilege changes. A program executed inside the target
+-namespace inherits root's cgroup migration capability even when running
+-as an unprivileged user with no capabilities.
+-
+-Fix this by:
+-
+- - closing the temporary /proc/PID/cgroup fd after reading the path
+- - adding O_CLOEXEC to the cgroup.procs open as defense in depth
+- - closing cgroup_procs_fd immediately after the self-migration write
+- - initializing the temporary cgroup fd to -1 instead of 0 to avoid
+-   accidentally closing stdin via open_target_fd()
+-
+-The descriptor has no legitimate use after the single migration write.
+-
+-Introduced-by: b40650b71a74 ("nsenter: add option -c to join the cgroup of target process")
+-References: b0cf1cf0d255 ("nsenter: close cgroup.procs fd after join to prevent authority leak")
+-Signed-off-by: Karel Zak <kzak@redhat.com>
+-(cherry picked from commit afe067c979b9ba2cbe856f7c6411210120ea62aa)
+----
+- sys-utils/nsenter.c | 11 ++++++++---
+- 1 file changed, 8 insertions(+), 3 deletions(-)
+-
+-diff --git a/sys-utils/nsenter.c b/sys-utils/nsenter.c
+-index 62ef366d430..f449c65d2b4 100644
+---- a/sys-utils/nsenter.c
+-+++ b/sys-utils/nsenter.c
+-@@ -466,7 +466,7 @@ static int get_ns_ino(const char *path, ino_t *ino)
+- static void open_cgroup_procs(void)
+- {
+- 	char *buf = NULL, *path = NULL, *p;
+--	int cgroup_fd = 0;
+-+	int cgroup_fd = -1;
+- 	char fdpath[PATH_MAX];
+- 
+- 	open_target_fd(&cgroup_fd, "cgroup", optarg);
+-@@ -474,6 +474,8 @@ static void open_cgroup_procs(void)
+- 	if (read_all_alloc(cgroup_fd, &buf) < 1)
+- 		err(EXIT_FAILURE, _("failed to get cgroup path"));
+- 
+-+	close(cgroup_fd);
+-+
+- 	p = strtok(buf, "\n");
+- 	if (p)
+- 		path = strrchr(p, ':');
+-@@ -483,7 +485,7 @@ static void open_cgroup_procs(void)
+- 
+- 	snprintf(fdpath, sizeof(fdpath), _PATH_SYS_CGROUP "/%s/cgroup.procs", path);
+- 
+--	if ((cgroup_procs_fd = open(fdpath, O_WRONLY | O_APPEND)) < 0)
+-+	if ((cgroup_procs_fd = open(fdpath, O_WRONLY | O_APPEND | O_CLOEXEC)) < 0)
+- 		err(EXIT_FAILURE, _("failed to open cgroup.procs"));
+- 
+- 	free(buf);
+-@@ -923,8 +925,11 @@ int main(int argc, char *argv[])
+- 	}
+- 
+- 	// Join into the target cgroup
+--	if (cgroup_procs_fd >= 0)
+-+	if (cgroup_procs_fd >= 0) {
+- 		join_into_cgroup();
+-+		close(cgroup_procs_fd);
+-+		cgroup_procs_fd = -1;
+-+	}
+- 
+- 	if (uid_gid_fd >= 0) {
+- 		struct stat st;
+diff --git a/pkgs/by-name/ut/util-linux/libmount-build-fix.patch b/pkgs/by-name/ut/util-linux/libmount-build-fix.patch
+deleted file mode 100644
+index 36d6f968bc35..000000000000
+--- a/pkgs/by-name/ut/util-linux/libmount-build-fix.patch
++++ /dev/null
+@@ -1,35 +0,0 @@
+-From a323dddbcd1ed05a10e7e870b3e1a48b4ed44a43 Mon Sep 17 00:00:00 2001
+-From: Karel Zak <kzak@redhat.com>
+-Date: Wed, 2 Sep 2026 13:32:27 +0200
+-Subject: [PATCH] libmount: add missing fileutils.h include to hook_idmap.c
+-
+-The hook_idmap.c uses RESOLVE_NO_SYMLINKS (added by commit fb8e26535)
+-but does not include fileutils.h, which provides the fallback #define
+-for this constant.
+-
+-On Fedora (glibc 2.40+), this is masked because glibc's
+-<bits/fcntl-linux.h> transitively includes <linux/openat2.h>, which
+-defines RESOLVE_NO_SYMLINKS. On Ubuntu (and other distros with older
+-glibc), <fcntl.h> does not pull in openat2.h, so the build fails:
+-
+-  hook_idmap.c:335:33: error: 'RESOLVE_NO_SYMLINKS' undeclared
+-
+-Fixes: fb8e26535 ("libmount: pin source path with openat2() for restricted users")
+-Signed-off-by: Karel Zak <kzak@redhat.com>
+-(cherry picked from commit 7e2e010874b10b3aabdc3c4c844c9ffc46a4a374)
+----
+- libmount/src/hook_idmap.c | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/libmount/src/hook_idmap.c b/libmount/src/hook_idmap.c
+-index 77494e29810..2c697b17154 100644
+---- a/libmount/src/hook_idmap.c
+-+++ b/libmount/src/hook_idmap.c
+-@@ -23,6 +23,7 @@
+- 
+- #include "strutils.h"
+- #include "all-io.h"
+-+#include "fileutils.h"
+- #include "namespace.h"
+- 
+- #include "mountP.h"
+diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+index 6daa0d3f3ca6..c1c5d7b306b0 100644
+--- a/pkgs/by-name/ut/util-linux/package.nix
++++ b/pkgs/by-name/ut/util-linux/package.nix
+@@ -41,11 +41,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
+-  version = "2.42.3";
++  version = "2.42.4";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Zqx8DnJSeOsrA54xBPLJERk0HZQbQbrHooXGlflAvVc=";
++    hash = "sha256-+9YqEAq3u4dGugZhJVw8SBhbHpAhUHxiTaAfvGljMOw=";
+   };
+ 
+   # Note: fetchpatch/fetchpatch2 cause infinite recursion with util-linuxMinimal.
+@@ -55,14 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # which isn't valid on NixOS (and a compatibility link on most other modern
+     # distros anyway).
+     ./rtcwake-search-PATH-for-shutdown.patch
+-
+-    # Build fix. Can be removed in 2.42.4 (or newer).
+-    # https://github.com/util-linux/util-linux/commit/a323dddbcd1ed05a10e7e870b3e1a48b4ed44a43
+-    ./libmount-build-fix.patch
+-
+-    # Fixes incomplete security fix in 2.42.3:
+-    # https://github.com/util-linux/util-linux/commit/286dd3ff41526b582ef48830de239dffbaa61f90
+-    ./CVE-2026-78408.patch
+   ];
+ 
+   # We separate some of the utilities into their own outputs. This
