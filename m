@@ -1,51 +1,43 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sview: fix license
-Date: Sat, 03 Oct 2026 19:58:31 +0000
-Message-ID: <569948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sview: fix license
+Date: Sat, 03 Oct 2026 19:58:32 +0000
+Message-ID: <569948.patch.090f7f08d0ff@nixpkgs.nixlore.dev>
+In-Reply-To: <569948@nixpkgs.nixlore.dev>
+References: <569948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569948/commits/090f7f08d0ff81bedfdfe0b4e00e10e69cc68394
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gkv311/sview/blob/26_09/docs/LICENSE.md
-
-Related to https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569948
-base-commit: af85260533b7ebd61fc685a1fb65cbbfe0feb758
+ pkgs/by-name/sv/sview/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
+index 40db919232f5..8d5ed171bb3c 100644
+--- a/pkgs/by-name/sv/sview/package.nix
++++ b/pkgs/by-name/sv/sview/package.nix
+@@ -92,11 +92,14 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Viewer for 3D stereoscopic videos and images";
+     homepage = "https://www.sview.ru/en/";
+-    license = with lib.licenses; [
+-      cc-by-40
+-      gpl3Only
+-      asl20
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        cc-by-40
++        mit
++        gpl3Only
++        asl20
++      ];
+     maintainers = with lib.maintainers; [ mx2uller ];
+     mainProgram = "sView";
+     platforms = lib.platforms.linux;
