@@ -1,34 +1,49 @@
-From: "TadeasDitte" <tadeas.ditte@gmail.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add TadeasDitte
-Date: Sat, 03 Oct 2026 12:46:51 +0000
-Message-ID: <569787.patch.c1289dc8f3f6@nixpkgs.nixlore.dev>
-In-Reply-To: <569787@nixpkgs.nixlore.dev>
-References: <569787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whisper-cpp: update to accept clr.localGpuTargets alongside clr.gpuTargets
+Date: Sat, 03 Oct 2026 12:47:24 +0000
+Message-ID: <569788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569787/commits/c1289dc8f3f640b4317f9da45ce0908debc7e558
-X-GitHub-Login: TadeasDitte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569788
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Following [nixpkgs rocm usage](https://lunnova.dev/articles/nixos-nixpkgs-rocm-usage/) update the gpuTargets parameter to respect `clr.localGpuTargets`. When `clr.localGpuTargets` is not set nothing is rebuilt.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b80c106e184c..e54c62ba0a54 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28486,6 +28486,11 @@
-     githubId = 92754843;
-     name = "Kieran Klukas";
-   };
-+  TadeasDitte = {
-+    github = "TadeasDitte";
-+    githubId = 128937317;
-+    name = "TadeasDitte";
-+  };
-   tadfisher = {
-     email = "tadfisher@gmail.com";
-     github = "tadfisher";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569788
+base-commit: c62c656217b52fb4b0640c374ffe77d13c2cc205
