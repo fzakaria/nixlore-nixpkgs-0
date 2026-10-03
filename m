@@ -1,53 +1,35 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "glyph" <mail@apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
-Date: Sat, 03 Oct 2026 14:18:55 +0000
-Message-ID: <569846@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/38] maintainers: add strangeglyph
+Date: Sat, 03 Oct 2026 14:18:56 +0000
+Message-ID: <569846.patch.d468f300d1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <569846@nixpkgs.nixlore.dev>
+References: <569846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846/commits/d468f300d1d9bac666c8941c4aeee8164c016d06
 X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fluxer is a self-hostable Discord-like open source instant messaging and VoIP chat app.
-
-The versioning of the upstream is a bit weird (different tags for each individual project, with sometimes several releases per day, but no clear major releases to target). Right now I picked the latest tag for each project, but it may make more sense to just target one revision?
-
-## Things done
-Package the fluxer-server binaries, following the structure of the upstream project
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-  - LLM used for debugging/troubleshooting but not for code generation
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569846
-base-commit: 8a741a93ef1d4c6146298c8a1c3ee140ccb88cf9
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1ef1df672596..466557e26424 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28440,6 +28440,12 @@
+     githubId = 62220780;
+     email = "git@murphy.science";
+   };
++  strangeglyph = {
++    email = "github@mail.apophenic.net";
++    github = "strangeglyph";
++    githubId = 974869;
++    name = "strangeglyph";
++  };
+   strawbee = {
+     email = "henigingames@gmail.com";
+     github = "StillToad";
