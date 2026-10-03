@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut2004: init at OldUnreal patch 3374-preview-23
-Date: Sat, 03 Oct 2026 09:55:45 +0000
-Message-ID: <519077.c5967976505@nixpkgs.nixlore.dev>
-In-Reply-To: <519077@nixpkgs.nixlore.dev>
-References: <519077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: fix finalAttrs compatibility
+Date: Sat, 03 Oct 2026 23:23:14 +0000
+Message-ID: <519440.c5974562566@nixpkgs.nixlore.dev>
+In-Reply-To: <519440@nixpkgs.nixlore.dev>
+References: <519440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519077#issuecomment-5967976505
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519440#issuecomment-5974562566
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution !
+Thanks for the work here, @abathur and @ShamrockLee. :)
+
+@ShamrockLee This interface seems to have a bit of a weird issue:
+
+```nix
+nix-direnv.overrideAttrs (prev: {
+  version = "3.2.0-unstable-2026-09-26";
+  src = prev.passthru.originalSrc.overrideAttrs {
+    rev = "b0557d237b0194958d2666c5ee82c20b41d1c9da";
+    hash = "sha256-qBJSo5OgjGM7EBpJ2unVwi4B6hNmhjyp+ERstoCSIPI=";
+  };
+});
+```
+
+This overrides the `src` of the *`transformDrv`'d derivation*, and not the inner one, like I naively expected. Is there some escape hatch to override the `src`?
+
+(I'll write some documentation if it's spooky and nonobvious enough, or maybe even if it's not.)
