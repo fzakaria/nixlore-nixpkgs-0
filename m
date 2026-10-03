@@ -1,12 +1,12 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-nssf: 1.4.5 -> 1.4.6
-Date: Sat, 03 Oct 2026 16:35:49 +0000
-Message-ID: <569728.c5971142855@nixpkgs.nixlore.dev>
-In-Reply-To: <569728@nixpkgs.nixlore.dev>
-References: <569728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free5gc-chf: 1.2.5 -> 1.2.6
+Date: Sat, 03 Oct 2026 16:35:52 +0000
+Message-ID: <569729.c5971143141@nixpkgs.nixlore.dev>
+In-Reply-To: <569729@nixpkgs.nixlore.dev>
+References: <569729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569728#issuecomment-5971142855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569729#issuecomment-5971143141
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
