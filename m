@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.14.0 -> 2.14.1
-Date: Thu, 01 Oct 2026 21:12:04 +0000
-Message-ID: <559625.c5940672217@nixpkgs.nixlore.dev>
-In-Reply-To: <559625@nixpkgs.nixlore.dev>
-References: <559625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/comfyui: add declarative model management
+Date: Sat, 03 Oct 2026 00:17:09 +0000
+Message-ID: <559742.merged.1790986629@nixpkgs.nixlore.dev>
+In-Reply-To: <559742@nixpkgs.nixlore.dev>
+References: <559742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559625#issuecomment-5940672217
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569181
+Merged into master as 945b7d6ca21d481e735743658de6e4bb376f96cc.
