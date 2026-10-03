@@ -1,74 +1,164 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc: document lua changes
-Date: Sat, 03 Oct 2026 14:06:16 +0000
-Message-ID: <569839.patch.b83fb490d2fc@nixpkgs.nixlore.dev>
-In-Reply-To: <569839@nixpkgs.nixlore.dev>
-References: <569839@nixpkgs.nixlore.dev>
+Subject: siyuan: security issues < 3.8.5
+Date: Sat, 03 Oct 2026 14:06:36 +0000
+Message-ID: <569840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569839/commits/b83fb490d2fc5498bfe8ca9e805fe2217fbf98bb
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569840
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lua, lua5, and luaPackages are now aliases and resolve to Lua 5.5: add a
-comment in the Lua documentation and in the 26.11 release notes.
----
- doc/languages-frameworks/lua.section.md | 18 +++++++++++-------
- doc/release-notes/rl-2611.section.md    |  5 +++++
- 2 files changed, 16 insertions(+), 7 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2895)
 
-diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
-index f26ba801f8a1..f942d258e821 100644
---- a/doc/languages-frameworks/lua.section.md
-+++ b/doc/languages-frameworks/lua.section.md
-@@ -5,17 +5,20 @@
- ### Overview of Lua {#lua-overview}
- 
- Several versions of the Lua interpreter are available: luajit, lua 5.1, 5.2, 5.3.
--The attribute `lua` refers to the default interpreter, it is also possible to refer to specific versions, e.g. `lua5_2` refers to Lua 5.2.
--
-+Each interpreter is specified with a versioned identifier, e.g. `lua5_2` refers
-+to Lua 5.2.
- Lua libraries are in separate sets, with one set per interpreter version.
- 
- The interpreters have several common attributes. One of these attributes is
- `pkgs`, which is a package set of Lua libraries for this specific
--interpreter. E.g., the `busted` package corresponding to the default interpreter
--is `lua.pkgs.busted`, and the lua 5.2 version is `lua5_2.pkgs.busted`.
--The main package set contains aliases to these package sets, e.g.
--`luaPackages` refers to `lua5_1.pkgs` and `lua52Packages` to
--`lua5_2.pkgs`.
-+interpreter. E.g., the `busted` package corresponding to Lua 5.2 is
-+is `lua5_2.pkgs.busted`, and the Lua 5.5 version is `lua5_5.pkgs.busted`.
-+The main package set contains attributes for these package sets, e.g.
-+`lua52Packages` refers to `lua5_2.pkgs` and `lua55Packages` to
-+`lua5_5.pkgs`.
-+
-+`lua`, `lua5` and `luaPackages` are convenience aliases for use outside of
-+nixpkgs and are currently assigned to `lua5_5` and `lua55Packages`.
- 
- Note that nixpkgs patches the non-luajit interpreters to avoid referring to
- `/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
-@@ -298,3 +301,4 @@ Now, `ps` is set to `lua5_1.pkgs`, matching the version of the interpreter.
- Following rules should be respected:
- 
- * Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
-+* Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases. Depend on an explicit version instead, e.g. `lua5_4` or `lua54Packages`.
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 9ecb6f82c950..28300ed680d5 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -217,6 +217,11 @@
-   against the new `libsecretspec` library and pkg-config module. The separate
-   `libsecretspec-resolver` package provides a C client for `secretspec serve`.
- 
-+- `lua`, `lua5` and `luaPackages` are now aliases.
-+  Packages in Nixpkgs that used them now depend on `lua5_2_compat` or `lua52Packages` directly, so overriding `lua`, `lua5` or `luaPackages` in an overlay no longer changes which Lua they are built with.
-+
-+- `lua`, `lua5` and `luaPackages` now resolve to Lua 5.5.
-+
- - `luaPackages.lrexlib-pcre` has been removed as part of the process to fully migrate from the end-of-life PRCE library to PCRE2. `luaPackages.lrexlib-pcre2` and multiple other versions of lrexlib can be used instead.
- 
- - `hostapd` was upgraded to version 2.12+, which moves move supported, basic, and beacon transmission rate configuration to be at BSS level instead of per-radio for all BSSs. Refer to the [upstream example config](https://git.w1.fi/cgit/hostap/plain/hostapd/hostapd.conf) for details.
+## [CVE-2026-103763](https://tracker.security.nixos.org/suggestions/by-id/47965) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-103763))
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**SiYuan before v3.8.5 Information Disclosure via /api/notebook/getNotebookInfo**
+SiYuan before v3.8.5 contains an information disclosure vulnerability that allows read-only publish readers to learn metadata of publish-excluded documents through the getNotebookInfo endpoint. Attackers, including anonymous visitors when no reader password is set, can query publish-visible notebooks to obtain document count, size and modification timestamps of hidden documents.
+
+### References
+
+- [GitHub Security Advisory (GHSA-ccxp-q3vg-jvgj)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-ccxp-q3vg-jvgj) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: SiYuan before v3.8.5 Information Disclosure via /api/notebook/getNotebookInfo](https://www.vulncheck.com/advisories/siyuan-before-3.8.5-information-disclosure-via-api-notebook-getnotebookinfo) (`third-party-advisory`)
+
+## [CVE-2026-104410](https://tracker.security.nixos.org/suggestions/by-id/47970) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-104410))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**SiYuan before 3.8.5 Information Disclosure via /api/export/preview**
+SiYuan before 3.8.5 contains an information disclosure vulnerability that allows publish readers to read password-protected and publish-disabled database rows via the /api/export/preview endpoint. Attackers can request an export preview of a public document embedding a database view to obtain protected rows' primary-key text and cell values.
+
+### References
+
+- [GitHub Security Advisory (GHSA-778g-gq49-fxxj)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-778g-gq49-fxxj) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: SiYuan before 3.8.5 Information Disclosure via /api/export/preview](https://www.vulncheck.com/advisories/siyuan-before-3.8.5-information-disclosure-via-api-export-preview) (`third-party-advisory`)
+
+## [CVE-2026-103762](https://tracker.security.nixos.org/suggestions/by-id/47779) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-103762))
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**SiYuan before v3.8.5 Missing Authorization in Save-Path Resolver Endpoints**
+SiYuan before v3.8.5 contains a missing authorization vulnerability in the getRefCreateSavePath, getShorthandSavePath, and getDocCreateSavePath endpoints that allows read-only publish visitors to learn unpublished notebook box IDs. Attackers with read-only or anonymous publish access can POST any open notebook ID to receive the global save-box ID and save-path template, revealing a hidden notebook's existence and creation time.
+
+### References
+
+- [GitHub Security Advisory (GHSA-2mrf-mx66-vv6g)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-2mrf-mx66-vv6g) (`vendor-advisory`)
+- [VulnCheck Advisory: SiYuan before v3.8.5 Missing Authorization in Save-Path Resolver Endpoints](https://www.vulncheck.com/advisories/siyuan-before-3.8.5-missing-authorization-in-save-path-resolver-endpoints) (`third-party-advisory`)
+
+## Affected packages
+
+- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
+
+## Affected package maintainers
+
+@TomaSajt, @L-Trump, @mtul0729
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/569840
