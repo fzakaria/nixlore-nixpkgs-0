@@ -1,15 +1,33 @@
 From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Sat, 03 Oct 2026 17:42:50 +0000
-Message-ID: <560397.c5971775149@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 18:15:44 +0000
+Message-ID: <560397.c5972069618@nixpkgs.nixlore.dev>
 In-Reply-To: <560397@nixpkgs.nixlore.dev>
 References: <560397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#issuecomment-5971775149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#issuecomment-5972069618
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed all the comments
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560397`
+Commit: `9d38ecd7b5805c526c95e206c6e23d34e84dc02c`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- suwayomi-webui
+- suwayomi-server
