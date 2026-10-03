@@ -1,15 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.28.0 -> 1.29.0, opentelemetry-proto: 1.10.0 -> 1.11.0
-Date: Sat, 03 Oct 2026 19:50:32 +0000
-Message-ID: <564717.merged.1791057032@nixpkgs.nixlore.dev>
-In-Reply-To: <564717@nixpkgs.nixlore.dev>
-References: <564717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfyui: compose python packageOverrides with the caller's
+Date: Sat, 03 Oct 2026 21:08:46 +0000
+Message-ID: <564687.rc4174867168@nixpkgs.nixlore.dev>
+In-Reply-To: <564687.patch.d94ac82717d1@nixpkgs.nixlore.dev>
+References: <564687@nixpkgs.nixlore.dev> <564687.patch.d94ac82717d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564717
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564687#discussion_r4174867168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14339af91b55617027d6046a639320dd182fd5e7.
+> diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
+> @@ -6,25 +6,37 @@
+> [...]
+> -      };
+> -    };
+> -  };
+> +    # Compose with the caller's overrides rather than replacing them, so a
+> +    # `python3` passed in from outside (one providing torch-bin, say) survives.
+> +    # The caller runs first and supplies the base package; the CUDA pin below
+> +    # is applied on top of it and stays in effect unless torchCudaPackages is
+> +    # overridden too.
+
+```suggestion
+```
