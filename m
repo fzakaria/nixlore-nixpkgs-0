@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.{clang,lldb,llvm}-manpages: fix broken build
-Date: Sat, 03 Oct 2026 18:01:26 +0000
-Message-ID: <567728.merged.1791050486@nixpkgs.nixlore.dev>
-In-Reply-To: <567728@nixpkgs.nixlore.dev>
-References: <567728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltspice: 26.0.2 -> 26.1.1
+Date: Sat, 03 Oct 2026 18:25:00 +0000
+Message-ID: <567842.c5972150262@nixpkgs.nixlore.dev>
+In-Reply-To: <567842@nixpkgs.nixlore.dev>
+References: <567842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567728
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567842#issuecomment-5972150262
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a77a4aa03c3c7944bf6e91673589e044f02e154a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567842`
+Commit: `51539257bde755a8bd027b2cbbd7f3b3cec70032`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ltspice
