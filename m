@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pangolin-cli: 0.16.0 -> 0.18.0
-Date: Sat, 03 Oct 2026 17:09:10 +0000
-Message-ID: <569873.c5971477468@nixpkgs.nixlore.dev>
-In-Reply-To: <569873@nixpkgs.nixlore.dev>
-References: <569873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 5.3.9 -> 5.3.10
+Date: Sat, 03 Oct 2026 17:12:20 +0000
+Message-ID: <569895.c5971521409@nixpkgs.nixlore.dev>
+In-Reply-To: <569895@nixpkgs.nixlore.dev>
+References: <569895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569873#issuecomment-5971477468
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569895#issuecomment-5971521409
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackrosenberg wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 569895`
+Commit: [`4dd63b27c9d54fcbad1833fa40751ac26e708ac7`](https://github.com/NixOS/nixpkgs/commit/4dd63b27c9d54fcbad1833fa40751ac26e708ac7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4dd63b27c9d54fcbad1833fa40751ac26e708ac7..pull/569895/head))
+Merge: [`f58d69250cb3d1eed1bfc231b1adfbbafab42a33`](https://github.com/NixOS/nixpkgs/commit/f58d69250cb3d1eed1bfc231b1adfbbafab42a33)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/37139091140/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- electron-mail
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- electron-mail
