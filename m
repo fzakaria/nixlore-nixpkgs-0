@@ -1,31 +1,24 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] findent: correct homepage
-Date: Sat, 03 Oct 2026 12:24:43 +0000
-Message-ID: <569780.patch.e93122e9c7ee@nixpkgs.nixlore.dev>
-In-Reply-To: <569780@nixpkgs.nixlore.dev>
-References: <569780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jenkins: 2.568.3 -> 2.580.1
+Date: Sat, 03 Oct 2026 12:27:02 +0000
+Message-ID: <569781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569780/commits/e93122e9c7eea15baa5d4adbff3cf9e359329dec
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569781
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/findent/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #568771.
 
-diff --git a/pkgs/by-name/fi/findent/package.nix b/pkgs/by-name/fi/findent/package.nix
-index 08e5327aa3eb..b78ee6bf4029 100644
---- a/pkgs/by-name/fi/findent/package.nix
-+++ b/pkgs/by-name/fi/findent/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Fortran source code formatter";
--    homepage = "https://sourceforge.net/findent/";
-+    homepage = "https://sourceforge.net/projects/findent/";
-     license = lib.licenses.bsd3;
-     mainProgram = "findent";
-     maintainers = with lib.maintainers; [ sheepforce ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569781
+base-commit: c274260167c287150e3b992a6066ca9dfb07b055
