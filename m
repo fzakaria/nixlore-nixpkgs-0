@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.mongodb_mongodbatlas: 2.18.0 -> 2.19.0
-Date: Sat, 03 Oct 2026 22:27:18 +0000
-Message-ID: <569980.merged.1791066438@nixpkgs.nixlore.dev>
-In-Reply-To: <569980@nixpkgs.nixlore.dev>
-References: <569980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infracost: 0.10.45 -> 0.10.46
+Date: Sat, 03 Oct 2026 22:28:53 +0000
+Message-ID: <569627.c5974146585@nixpkgs.nixlore.dev>
+In-Reply-To: <569627@nixpkgs.nixlore.dev>
+References: <569627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569980
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569627#issuecomment-5974146585
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f82e7486c44d25420a6bedb0faeabf3d5ad6a54.
+@NixOS/nixpkgs-merge-bot merge
