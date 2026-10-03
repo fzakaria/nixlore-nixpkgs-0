@@ -1,71 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatch-vcs: use finalAttrs
-Date: Sat, 03 Oct 2026 00:54:31 +0000
-Message-ID: <569631.patch.8e47db2f938b@nixpkgs.nixlore.dev>
-In-Reply-To: <569631@nixpkgs.nixlore.dev>
-References: <569631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.3.7 -> 1.3.8
+Date: Sat, 03 Oct 2026 00:56:42 +0000
+Message-ID: <569611.c5963855599@nixpkgs.nixlore.dev>
+In-Reply-To: <569611@nixpkgs.nixlore.dev>
+References: <569611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569631/commits/8e47db2f938b703b2250c5719f63b06e49dfd07e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569611#issuecomment-5963855599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hatch-vcs/default.nix         | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/hatch-vcs/default.nix b/pkgs/development/python-modules/hatch-vcs/default.nix
-index 8e96371db704..39a57da5bc90 100644
---- a/pkgs/development/python-modules/hatch-vcs/default.nix
-+++ b/pkgs/development/python-modules/hatch-vcs/default.nix
-@@ -6,19 +6,16 @@
-   gitMinimal,
-   hatchling,
-   setuptools-scm,
--
--  doCheck ? false, # `gitMinimal` for tests depends on Rust, which depends on LLVM, which depends on `hatch-vcs`. So, disable tests by default to easily break the cycle.
--  hatch-vcs,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hatch-vcs";
-   version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "hatch_vcs";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-A5X6EmlANAIVCQw0Siv04qd7y+faqxb0Gze5jJWAn/k=";
-   };
- 
-@@ -29,7 +26,8 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--  inherit doCheck;
-+  # `gitMinimal` for tests depends on Rust, which depends on LLVM, which depends on `hatch-vcs`. So, disable tests by default to easily break the cycle.
-+  doCheck = false;
- 
-   nativeCheckInputs = [
-     gitMinimal
-@@ -43,13 +41,13 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "hatch_vcs" ];
- 
--  passthru.tests.withChecks = hatch-vcs.override { doCheck = true; };
-+  passthru.tests.withChecks = finalAttrs.finalPackage.overrideAttrs { doInstallCheck = true; };
- 
-   meta = {
--    changelog = "https://github.com/ofek/hatch-vcs/releases/tag/v${version}";
-+    changelog = "https://github.com/ofek/hatch-vcs/releases/tag/v${finalAttrs.version}";
-     description = "Plugin for Hatch that uses your preferred version control system (like Git) to determine project versions";
-     homepage = "https://github.com/ofek/hatch-vcs";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cpcloud ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
