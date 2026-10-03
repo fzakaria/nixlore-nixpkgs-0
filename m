@@ -1,88 +1,47 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: use systemdLibs for 3D printing applications
-Date: Sat, 03 Oct 2026 13:44:14 +0000
-Message-ID: <569819.patch.3e6084d77248@nixpkgs.nixlore.dev>
-In-Reply-To: <569819@nixpkgs.nixlore.dev>
-References: <569819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: use systemdLibs for desktop and administration tools
+Date: Sat, 03 Oct 2026 13:44:19 +0000
+Message-ID: <569820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569819/commits/3e6084d77248b0aedba12f5f60d5958dbe69908d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569820
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bambu-studio/package.nix | 4 ++--
- pkgs/by-name/or/orca-slicer/package.nix  | 4 ++--
- pkgs/by-name/pr/prusa-slicer/package.nix | 6 +++---
- 3 files changed, 7 insertions(+), 7 deletions(-)
+These packages only link `libsystemd`/`libudev` or use the systemd pkg-config
+metadata (mostly unit installation directories). None of them invoke a systemd
+binary, so depending on the full `systemd` only adds the entire systemd build
+closure (`cryptsetup`, `lvm2`, …) and, outside of NixOS, a second systemd to the
+closure.
 
-diff --git a/pkgs/by-name/ba/bambu-studio/package.nix b/pkgs/by-name/ba/bambu-studio/package.nix
-index a1ecd28f0552..83bd5fcbc75b 100644
---- a/pkgs/by-name/ba/bambu-studio/package.nix
-+++ b/pkgs/by-name/ba/bambu-studio/package.nix
-@@ -36,7 +36,7 @@
-   openvdb,
-   openexr,
-   opencv,
--  systemd,
-+  systemdLibs,
-   onetbb,
-   webkitgtk_4_1,
-   wxwidgets_3_1,
-@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libharu
-     opencv
-   ]
--  ++ lib.optionals withSystemd [ systemd ]
-+  ++ lib.optionals withSystemd [ systemdLibs ]
-   ++ finalAttrs.checkInputs;
- 
-   patches = [
-diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
-index 50cbdeffc260..3137dadd4922 100644
---- a/pkgs/by-name/or/orca-slicer/package.nix
-+++ b/pkgs/by-name/or/orca-slicer/package.nix
-@@ -33,7 +33,7 @@
-   opencascade-occt_7_6,
-   openvdb,
-   opencv,
--  systemd,
-+  systemdLibs,
-   onetbb,
-   webkitgtk_4_1,
-   wxwidgets_3_3,
-@@ -127,7 +127,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     opencv.cxxdev
-     libnoise
-   ]
--  ++ lib.optionals withSystemd [ systemd ]
-+  ++ lib.optionals withSystemd [ systemdLibs ]
-   ++ finalAttrs.checkInputs;
- 
-   patches = [
-diff --git a/pkgs/by-name/pr/prusa-slicer/package.nix b/pkgs/by-name/pr/prusa-slicer/package.nix
-index be48844582c6..5a693b0d909e 100644
---- a/pkgs/by-name/pr/prusa-slicer/package.nix
-+++ b/pkgs/by-name/pr/prusa-slicer/package.nix
-@@ -36,8 +36,8 @@
-   catch2_3,
-   webkitgtk_4_1,
-   ctestCheckHook,
--  withSystemd ? lib.meta.availableOn clangStdenv.hostPlatform systemd,
--  systemd,
-+  withSystemd ? lib.meta.availableOn clangStdenv.hostPlatform systemdLibs,
-+  systemdLibs,
-   udevCheckHook,
-   z3,
-   nix-update-script,
-@@ -155,7 +155,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     nlohmann_json
-   ]
-   ++ lib.optionals withSystemd [
--    systemd
-+    systemdLibs
-   ];
- 
-   strictDeps = true;
+`systemdLibs` is built from the same source and ships the same libraries,
+headers and `.pc` files, without the binaries.
+
+This is one commit of a treewide series. Each PR covers one subsystem.
+Due to limitations to GitHub, it is not possible to render all these commits
+together in a proper chain.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569820
+base-commit: f504cdda41760b967517173b90393a1e08d1ed06
