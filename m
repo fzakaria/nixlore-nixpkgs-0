@@ -1,17 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] azure-cli-extensions.confcom: 2.1.1 -> 2.3.0
-Date: Sat, 03 Oct 2026 11:54:37 +0000
-Message-ID: <569468.r5400611359@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 12:01:19 +0000
+Message-ID: <569468.merged.1791028879@nixpkgs.nixlore.dev>
 In-Reply-To: <569468@nixpkgs.nixlore.dev>
 References: <569468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569468#pullrequestreview-5400611359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569468
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Merged into master as 5dd07657ab47d121764e2d8d5ca498c73892a8c6.
