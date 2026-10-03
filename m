@@ -1,35 +1,61 @@
 From: "cubewhy" <qby140326@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add cubewhy
-Date: Sat, 03 Oct 2026 02:21:42 +0000
-Message-ID: <569644.patch.748b64578f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fcitx5-ori: init at v0.1
+Date: Sat, 03 Oct 2026 02:21:43 +0000
+Message-ID: <569644.patch.3018633ed665@nixpkgs.nixlore.dev>
 In-Reply-To: <569644@nixpkgs.nixlore.dev>
 References: <569644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569644/commits/748b64578f10541a497a1bb0b9b36108b383d159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569644/commits/3018633ed6658d5e11a3173a97a7eab2a37e0e44
 X-GitHub-Login: cubewhy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/fc/fcitx5-ori/package.nix | 36 ++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcitx5-ori/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b80c106e184c..36ca8c3a77d0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6101,6 +6101,12 @@
-     githubId = 202474;
-     name = "Jens Reimann";
-   };
-+  cubewhy = {
-+    email = "qby140326@gmail.com";
-+    github = "cubewhy";
-+    githubId = 61075476;
-+    name = "Mingyou Chen";
+diff --git a/pkgs/by-name/fc/fcitx5-ori/package.nix b/pkgs/by-name/fc/fcitx5-ori/package.nix
+new file mode 100644
+index 000000000000..1236e149bdbe
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5-ori/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "fcitx5-ori";
++  version = "0.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "Reverier-Xu";
++    repo = "Ori-fcitx5";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wspAM/LM7v4VWWhD+Jf+IyAziUoPEXk84X2ZqxGiSoI=";
 +  };
-   cupcakearmy = {
-     name = "Niccolo Borgioli";
-     email = "nix@nicco.io";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fcitx5/themes
++    cp -r OriDark OriLight $out/share/fcitx5/themes
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Theme with round corners for fcitx5";
++    homepage = "https://github.com/Reverier-Xu/Ori-fcitx5";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ cubewhy ];
++  };
++})
