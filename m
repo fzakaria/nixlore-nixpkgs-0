@@ -1,26 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisper-cpp: update to accept clr.localGpuTargets alongside clr.gpuTargets
-Date: Sat, 03 Oct 2026 12:47:44 +0000
-Message-ID: <569788.c5969311709@nixpkgs.nixlore.dev>
-In-Reply-To: <569788@nixpkgs.nixlore.dev>
-References: <569788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.ebpf-headers: init
+Date: Sat, 03 Oct 2026 12:50:42 +0000
+Message-ID: <569786.r5400858588@nixpkgs.nixlore.dev>
+In-Reply-To: <569786@nixpkgs.nixlore.dev>
+References: <569786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569788#issuecomment-5969311709
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786#pullrequestreview-5400858588
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package pkgs.pkgsRocm.whisper-cpp`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pkgs.pkgsRocm.whisper-cpp
+The PR's base branch is set to `staging-nixos`, but this PR causes 1924 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
