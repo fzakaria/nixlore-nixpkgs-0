@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ags, astal: drop
-Date: Sat, 03 Oct 2026 18:57:15 +0000
-Message-ID: <564635.c5972435977@nixpkgs.nixlore.dev>
-In-Reply-To: <564635@nixpkgs.nixlore.dev>
-References: <564635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: 1.28.0 -> 1.29.0, opentelemetry-proto: 1.10.0 -> 1.11.0
+Date: Sat, 03 Oct 2026 19:44:15 +0000
+Message-ID: <564717.c5972832994@nixpkgs.nixlore.dev>
+In-Reply-To: <564717@nixpkgs.nixlore.dev>
+References: <564717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564635#issuecomment-5972435977
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564717#issuecomment-5972832994
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7684
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564717`
+Commit: `8e008d0cf808e239713117b492e7922707276b5d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- azure-sdk-for-cpp.core-tracing-opentelemetry
+- opentelemetry-cpp
+- python313Packages.pluto
+- python313Packages.pytango
+- python313Packages.quango
+- python314Packages.pluto
+- python314Packages.pytango
+- python314Packages.quango
+- tango-cpp
+- tango-database
