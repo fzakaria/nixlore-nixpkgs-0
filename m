@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kibot: 1.9.1 -> 2_k10_1_9_0
-Date: Sat, 03 Oct 2026 11:17:59 +0000
-Message-ID: <569759.patch.6ab49dc39e18@nixpkgs.nixlore.dev>
-In-Reply-To: <569759@nixpkgs.nixlore.dev>
-References: <569759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orioledb: 1.10-beta18 -> 1.10-beta19
+Date: Sat, 03 Oct 2026 11:18:56 +0000
+Message-ID: <569760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569759/commits/6ab49dc39e180e0ae02ecdcdf0217b91b4836d05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569760
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kibot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release Notes:
+https://github.com/orioledb/orioledb/releases/tag/beta19
 
-diff --git a/pkgs/by-name/ki/kibot/package.nix b/pkgs/by-name/ki/kibot/package.nix
-index e4fbc778276b..00f16d565037 100644
---- a/pkgs/by-name/ki/kibot/package.nix
-+++ b/pkgs/by-name/ki/kibot/package.nix
-@@ -25,14 +25,14 @@ in
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "kibot";
--  version = "1.9.1";
-+  version = "2_k10_1_9_0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "INTI-CMNB";
-     repo = "KiBot";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-aXlo2Mv9X6pxYo2gmI3zfHVDddeDLBISeo+bu4moBts=";
-+    hash = "sha256-8nQLkpFYH69iOLsO+IIrXrk6WB4K4CKO5qt510DsG3w=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+> Extension SQL version stays at 1.10.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569760
+base-commit: 21bf35fa963f09a104965820cff4954a2d9d9e75
