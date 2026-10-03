@@ -1,27 +1,32 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
-Date: Sat, 03 Oct 2026 05:14:12 +0000
-Message-ID: <566996.rc4171805030@nixpkgs.nixlore.dev>
-In-Reply-To: <566996.patch.6f1d70d86612@nixpkgs.nixlore.dev>
-References: <566996@nixpkgs.nixlore.dev> <566996.patch.6f1d70d86612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_12: 12.3.4 -> 12.9.0
+Date: Sat, 03 Oct 2026 08:45:10 +0000
+Message-ID: <566850.c5967302194@nixpkgs.nixlore.dev>
+In-Reply-To: <566850@nixpkgs.nixlore.dev>
+References: <566850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#discussion_r4171805030
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566850#issuecomment-5967302194
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crossover/package.nix b/pkgs/by-name/cr/crossover/package.nix
-> @@ -1,73 +1,402 @@
-> [...]
-> +        # convention for this variable and upstream Wine's wrapper
-> +        # (pkgs/applications/emulators/wine/base.nix).
-> +        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${lib.concatStringsSep ":" gstPluginDirs32}"
-> +      )
-> +    '';
-> +
-> +    __structuredAttrs = true;
-> +    strictDeps = true;
+## `nixpkgs-review` result
 
-(Detail) And these are usually, right after `src` (in the darwin derivation as well).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566850`
+Commit: `79f27d2fedd6807746beac89266fde8ca675da38`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- pnpm (pnpm_12)
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_12_v4
+- tests.pnpm.pnpm-workspaces.legacy
+- authelia
+- zulip
