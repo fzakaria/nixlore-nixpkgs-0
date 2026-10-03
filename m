@@ -1,15 +1,26 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: Adjust disabled tests on big-endian
-Date: Sat, 03 Oct 2026 17:12:53 +0000
-Message-ID: <564910.merged.1791047573@nixpkgs.nixlore.dev>
-In-Reply-To: <564910@nixpkgs.nixlore.dev>
-References: <564910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ags, astal: drop
+Date: Sat, 03 Oct 2026 17:17:24 +0000
+Message-ID: <564635.r5401830705@nixpkgs.nixlore.dev>
+In-Reply-To: <564635@nixpkgs.nixlore.dev>
+References: <564635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564910
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564635#pullrequestreview-5401830705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b92f8260b3a5b4e7409ecfc4c1d80d9b99fc7b.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
