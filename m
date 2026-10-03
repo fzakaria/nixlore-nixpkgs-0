@@ -1,8 +1,8 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] batman-adv, kanidm, garage: add herbetom as maintainer
-Date: Sat, 03 Oct 2026 22:06:27 +0000
-Message-ID: <569975.closed.1791065187@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 22:06:33 +0000
+Message-ID: <569975.reopened.1791065193@nixpkgs.nixlore.dev>
 In-Reply-To: <569975@nixpkgs.nixlore.dev>
 References: <569975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
