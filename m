@@ -1,27 +1,17 @@
-From: "liferooter" <liferooter@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textpieces: 4.3.1 -> 4.3.2
-Date: Sat, 03 Oct 2026 11:01:58 +0000
-Message-ID: <569748.c5968525315@nixpkgs.nixlore.dev>
-In-Reply-To: <569748@nixpkgs.nixlore.dev>
-References: <569748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: 1.43.3 -> 1.57.1
+Date: Sat, 03 Oct 2026 11:06:08 +0000
+Message-ID: <569751.r5400443422@nixpkgs.nixlore.dev>
+In-Reply-To: <569751@nixpkgs.nixlore.dev>
+References: <569751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569748#issuecomment-5968525315
-X-GitHub-Login: liferooter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569751#pullrequestreview-5400443422
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569748`
-Commit: `47fa5458feeba605cff08b9cf631ddcec7296172`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- textpieces
+The PR's base branch is set to `master`, but this PR causes 1003 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
