@@ -1,15 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] electron-mail: 5.3.8 -> 5.3.9
-Date: Sat, 03 Oct 2026 16:55:46 +0000
-Message-ID: <565949.c5971308948@nixpkgs.nixlore.dev>
-In-Reply-To: <565949@nixpkgs.nixlore.dev>
-References: <565949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.12.8 -> 0.12.10
+Date: Sat, 03 Oct 2026 17:02:34 +0000
+Message-ID: <565952.merged.1791046954@nixpkgs.nixlore.dev>
+In-Reply-To: <565952@nixpkgs.nixlore.dev>
+References: <565952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565949#issuecomment-5971308948
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565952
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3d9188bbdc6a7b949233bf9429c033618207b0ca.
