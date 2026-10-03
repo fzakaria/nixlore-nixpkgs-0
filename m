@@ -1,15 +1,16 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] libnvme: refactor package
-Date: Sat, 03 Oct 2026 16:55:21 +0000
-Message-ID: <567637.c5971305862@nixpkgs.nixlore.dev>
-In-Reply-To: <567637@nixpkgs.nixlore.dev>
-References: <567637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-{office,nx}: 2024.1234 -> 2026.1504
+Date: Sat, 03 Oct 2026 17:45:33 +0000
+Message-ID: <567623.c5971797074@nixpkgs.nixlore.dev>
+In-Reply-To: <567623@nixpkgs.nixlore.dev>
+References: <567623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567637#issuecomment-5971305862
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567623#issuecomment-5971797074
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks reasonable, but please target staging, given the whole 100+ dependency chain.
+* please use PR template
+* is this tested?
