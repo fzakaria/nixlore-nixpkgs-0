@@ -1,48 +1,24 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libx11: add patch for CVE-2026-88806
-Date: Sat, 03 Oct 2026 04:47:48 +0000
-Message-ID: <569668.patch.8a12c4acf372@nixpkgs.nixlore.dev>
-In-Reply-To: <569668@nixpkgs.nixlore.dev>
-References: <569668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] [Backport staging-26.05] libpng: 1.6.58 -> 1.6.59
+Date: Sat, 03 Oct 2026 04:49:30 +0000
+Message-ID: <569669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569668/commits/8a12c4acf372dd445ca4180b09a6e3352f845d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569669
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/565742
+Bot-based backport to `staging-26.05`, triggered by a label in #569056.
 
-(cherry picked from commit 646296bcb7d753bd7f8a961860e7d03d6eb37e6e)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/li/libx11/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/li/libx11/package.nix b/pkgs/by-name/li/libx11/package.nix
-index 1099666b8094..aaf77bf3a701 100644
---- a/pkgs/by-name/li/libx11/package.nix
-+++ b/pkgs/by-name/li/libx11/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   buildPackages,
-   pkg-config,
-   xorgproto,
-@@ -26,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-aWBvSFwsB8FO9k91t7sybUhYevM3ldmrPmB8C1+U8Rw=";
-   };
- 
-+  patches = [
-+    # fixes CVE-2026-88806
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/6d4432b13c0b3b6a644c13de9c793a14db48d545.patch";
-+      hash = "sha256-ahsf/DYeaOjkd9TcH9ZkfzB9qAaj4jRNi1AGyjoIycY=";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/569669
+base-commit: 7a0075fd2c494b94f8d8b37a3d899f7f6d947df6
