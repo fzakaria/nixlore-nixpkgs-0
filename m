@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use systemdLibs for Lomiri
-Date: Sat, 03 Oct 2026 15:40:53 +0000
-Message-ID: <569806.merged.1791042053@nixpkgs.nixlore.dev>
-In-Reply-To: <569806@nixpkgs.nixlore.dev>
-References: <569806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lasuite-messages: init at 0.10.0; nixos/lasuite-messages: init
+Date: Sat, 03 Oct 2026 15:40:54 +0000
+Message-ID: <569727.rc4173769704@nixpkgs.nixlore.dev>
+In-Reply-To: <569727.patch.a8caac948659@nixpkgs.nixlore.dev>
+References: <569727@nixpkgs.nixlore.dev> <569727.patch.a8caac948659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569806
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569727#discussion_r4173769704
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b563761f9c95753e1b301c8c66aac4d716abb2e8.
+> diff --git a/pkgs/development/python-modules/libpff-python/default.nix b/pkgs/development/python-modules/libpff-python/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +      owner = "libyal";
+> +      repo = "testdata";
+> +      rev = "f018eb7c91c8356123b021ecd28ae894dd500210";
+> +      hash = "sha256-YiEw0JZxFnKJGEsu+qZZnisHjafUA2HFloPlDH8j0d4=";
+> +    })
+> +  ];
+> +
+> +  sourceRoot = ".";
+
+`sourceRoot = "libpff-release";` and copy the testdata in `postUnpack` looks better to me, what do you think?
