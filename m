@@ -1,44 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrok: 2.0.4 -> 2.0.11
-Date: Sat, 03 Oct 2026 15:02:48 +0000
-Message-ID: <569865.patch.567b75cdce95@nixpkgs.nixlore.dev>
-In-Reply-To: <569865@nixpkgs.nixlore.dev>
-References: <569865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/cosmic: reword intro and first example
+Date: Sat, 03 Oct 2026 15:03:15 +0000
+Message-ID: <569864.r5401352615@nixpkgs.nixlore.dev>
+In-Reply-To: <569864@nixpkgs.nixlore.dev>
+References: <569864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569865/commits/567b75cdce9588b7397c6803611629c50e306b98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569864#pullrequestreview-5401352615
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zr/zrok/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/zr/zrok/package.nix b/pkgs/by-name/zr/zrok/package.nix
-index 8e961cef7420..d652d96e556f 100644
---- a/pkgs/by-name/zr/zrok/package.nix
-+++ b/pkgs/by-name/zr/zrok/package.nix
-@@ -23,16 +23,16 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-eO+Pg2ndcs56871NrFOPWy9gFoKZ9poDcDX/IKpIDuw=";
--      aarch64-linux = "sha256-wTQVPXIegws7xXiWELbvwawKraQeEwD6g7ZgmaKaouw=";
--      armv7l-linux = "sha256-JJh5GttKnkIbafl0IoiMcQeEbjIBX2IRB9+jq9c+deE=";
--      aarch64-darwin = "sha256-8X1mVkD4stRy9AFHc9h0HUz07WQ48zL+IXk2i9dFjKQ=";
-+      x86_64-linux = "sha256-o36qBIZKBvIysK6+1POGAbWAmCfo3LPe9lDh+S2XOnw=";
-+      aarch64-linux = "sha256-9EnyYtFcsmnykdwpVFUujD0cRZ1blQv9Fp0HdxL4rS8=";
-+      armv7l-linux = "sha256-Px4CHfCMAqKS7m9C4sphohhnxIJgpXFgu8hZWwhjk34=";
-+      aarch64-darwin = "sha256-GXv+wLKfMt83TUkyqhNG8Y8B73M6vcrd7tsWIBtTYjg=";
-     }
-     .${system} or throwSystem;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zrok";
--  version = "2.0.4";
-+  version = "2.0.11";
- 
-   src = fetchzip {
-     url = "https://github.com/openziti/zrok/releases/download/v${finalAttrs.version}/zrok_${finalAttrs.version}_${plat}.tar.gz";
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
