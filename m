@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elisaado" <elisaado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.71.1683 -> 2.73.1696
-Date: Sat, 03 Oct 2026 12:49:58 +0000
-Message-ID: <569177.merged.1791031798@nixpkgs.nixlore.dev>
-In-Reply-To: <569177@nixpkgs.nixlore.dev>
-References: <569177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
+Date: Sat, 03 Oct 2026 12:52:45 +0000
+Message-ID: <569341.c5969351171@nixpkgs.nixlore.dev>
+In-Reply-To: <569341@nixpkgs.nixlore.dev>
+References: <569341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569177
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-5969351171
+X-GitHub-Login: elisaado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 777af8065726141f36a9d59a769729e212de7694.
+An `env.NIX_CFLAGS_COMPILE = "-Wno-error=free-nonheap-object -Wno-error=maybe-uninitialized";` to fix the gdbuspp build would work but would still leave the openvpn build failing
