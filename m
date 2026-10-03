@@ -1,12 +1,12 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
-Date: Sat, 03 Oct 2026 22:13:29 +0000
-Message-ID: <534652.rc4175075190@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 22:16:13 +0000
+Message-ID: <534652.rc4175088701@nixpkgs.nixlore.dev>
 In-Reply-To: <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
 References: <534652@nixpkgs.nixlore.dev> <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r4175075190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r4175088701
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/ci/github-script/stale-conflict.ts b/ci/github-script/stale-conflict.ts
 
-I would post the nudge message even on non-stale PRs, because to get the `stale` label, you need to wait 180 days. I'd prefer to get notified about a merge conflict much much earlier. I'd even consider dropping `MERGE_CONFLICT_DAYS` to 14
+> Also I think we should have special case for r-ryantm prs, but i'll postpone it to separate pr where we'll implement some form of auto-close behavior
 
-There is also another issue: stale PRs will never be checked for conflicts again. So, for a PR that is stale and had merge conflicts that were somehow resolved (e.g., by reverting another PR that caused those conflicts), the bot would still post a nudge comment.
+Please implement an exemption for r-ryantm now; it doesn't make sense to ping a bot. Auto-close behavior is debatable, but let's keep it for another PR
