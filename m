@@ -1,24 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: make libraries available at runtime
-Date: Sat, 03 Oct 2026 17:57:40 +0000
-Message-ID: <569793.rc4174219531@nixpkgs.nixlore.dev>
-In-Reply-To: <569793.rc4174006218@nixpkgs.nixlore.dev>
-References: <569793@nixpkgs.nixlore.dev> <569793.rc4174006218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.4 -> 2.0.5
+Date: Sat, 03 Oct 2026 18:00:55 +0000
+Message-ID: <569906.merged.1791050455@nixpkgs.nixlore.dev>
+In-Reply-To: <569906@nixpkgs.nixlore.dev>
+References: <569906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569793#discussion_r4174219531
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-> @@ -299,7 +299,21 @@ buildPythonApplication rec {
->          ncurses.dev
->          shader-slang
->        ]
-> -    }"
-> +    }" \
-> +      --suffix LD_LIBRARY_PATH : "${
-
-True, is better to patch the path in kitty's code, the same way it's done with libxkbcommon now.
+Merged into master as 0d2e5d09a3145003cad931e7d7fccca7f5c759e6.
