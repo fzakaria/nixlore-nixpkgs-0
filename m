@@ -1,29 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kestra: 1.3.0 -> 2.0.0
-Date: Sat, 03 Oct 2026 21:31:43 +0000
-Message-ID: <569724.rc4174950230@nixpkgs.nixlore.dev>
-In-Reply-To: <569724.patch.aa7445efe409@nixpkgs.nixlore.dev>
-References: <569724@nixpkgs.nixlore.dev> <569724.patch.aa7445efe409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.5.0 -> 2.0.0
+Date: Sat, 03 Oct 2026 21:33:40 +0000
+Message-ID: <569656.c5973699059@nixpkgs.nixlore.dev>
+In-Reply-To: <569656@nixpkgs.nixlore.dev>
+References: <569656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569724#discussion_r4174950230
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569656#issuecomment-5973699059
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-> @@ -22,25 +29,35 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
->    };
->  
-> -  postPatch = ''
-> +  patches = [
-> +    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
-> +    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
-> +    ./fix-annotations-double-decref.patch
+## `nixpkgs-review` result
 
-should this be upstreamed ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-also is crash darwin specific ?
+Command: `nixpkgs-review pr 569656`
+Commit: `d76af1a46145bde3b661b99b96227dc0bcadfc4d`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- paq
