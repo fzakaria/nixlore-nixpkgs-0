@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-docprovider: 3.0.3 -> 3.0.4
-Date: Sat, 03 Oct 2026 10:40:21 +0000
-Message-ID: <567981.merged.1791024021@nixpkgs.nixlore.dev>
-In-Reply-To: <567981@nixpkgs.nixlore.dev>
-References: <567981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: remove unnecessary versionAtLeast after postgresql_13 removal
+Date: Sat, 03 Oct 2026 10:42:23 +0000
+Message-ID: <567562.c5968393954@nixpkgs.nixlore.dev>
+In-Reply-To: <567562@nixpkgs.nixlore.dev>
+References: <567562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567981
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567562#issuecomment-5968393954
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a81356a3cf6518fe4b1dc94b2326a076f52dc1c.
+> > I couldn't find any references to v13 of postgres in the extensions, maybe I have overlooked something, maybe they're gone.
+> 
+> Found a few:
+
+Added a commit to remove these.
