@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima-full: 2.2.0 -> 2.3.0
-Date: Sat, 03 Oct 2026 14:14:53 +0000
-Message-ID: <569844.patch.85671f492427@nixpkgs.nixlore.dev>
-In-Reply-To: <569844@nixpkgs.nixlore.dev>
-References: <569844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: fix build
+Date: Sat, 03 Oct 2026 14:14:56 +0000
+Message-ID: <569689.c5969991906@nixpkgs.nixlore.dev>
+In-Reply-To: <569689@nixpkgs.nixlore.dev>
+References: <569689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569844/commits/85671f49242707b16d5529401274d5197741267b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569689#issuecomment-5969991906
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lima/source.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/lima/source.nix b/pkgs/by-name/li/lima/source.nix
-index 00d144eb5dc2..3b96b7152a2e 100644
---- a/pkgs/by-name/li/lima/source.nix
-+++ b/pkgs/by-name/li/lima/source.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "2.2.0";
-+  version = "2.3.0";
- in
- {
-   inherit version;
-@@ -13,10 +13,10 @@ in
-     owner = "lima-vm";
-     repo = "lima";
-     tag = "v${version}";
--    hash = "sha256-4Wi+YzMdEN263jeBefEvizlF2k+nLVq3+AHyqagUeHw=";
-+    hash = "sha256-SZweWHyzBL1A0ouvNzGFyYYp465f1/4GT6lBNmIH9MM=";
-   };
- 
--  vendorHash = "sha256-gD9C0kupcEWCsU0nYOg+VcBCWR0oRf6Gaw0DDn0xits=";
-+  vendorHash = "sha256-eDw0ouubM0EqKXq6977fx61kTT9P4zSmRBnmkpMQAXI=";
- 
-   meta = {
-     homepage = "https://github.com/lima-vm/lima";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569689`
+Commit: [`7007c751a2ae9bfb522d01122375faa4f3292f42`](https://github.com/NixOS/nixpkgs/commit/7007c751a2ae9bfb522d01122375faa4f3292f42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7007c751a2ae9bfb522d01122375faa4f3292f42..pull/569689/head))
+Merge: [`a21312dbd484b9778c6ec7b88d816a3008f08d02`](https://github.com/NixOS/nixpkgs/commit/a21312dbd484b9778c6ec7b88d816a3008f08d02)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/37128593627/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- regbot (regclient, regsync, regctl)
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- regbot (regctl, regclient, regsync)
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- regbot (regclient, regctl, regsync)
