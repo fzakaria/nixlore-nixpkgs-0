@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xr-hardware: 1.1.1 -> 1.1.2
-Date: Sat, 03 Oct 2026 10:03:24 +0000
-Message-ID: <569569.c5968055125@nixpkgs.nixlore.dev>
-In-Reply-To: <569569@nixpkgs.nixlore.dev>
-References: <569569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] prismlauncher: 11.1.0 -> 11.1.1
+Date: Sat, 03 Oct 2026 10:03:32 +0000
+Message-ID: <569584.c5968056251@nixpkgs.nixlore.dev>
+In-Reply-To: <569584@nixpkgs.nixlore.dev>
+References: <569584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569569#issuecomment-5968055125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569584#issuecomment-5968056251
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569569`
-Commit: `4d41e2aacaa39704c3dba282e3d0ed248f861f5a`
+Command: `nixpkgs-review pr 569584`
+Commit: `07905e748f9eb87e402a63c380f661aea2bbf118`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- xr-hardware
+- prismlauncher-unwrapped
+- prismlauncher
