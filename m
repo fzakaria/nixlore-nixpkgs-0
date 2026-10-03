@@ -1,17 +1,17 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stirling-pdf: 2.14.3 -> 3.1.0
-Date: Sat, 03 Oct 2026 10:17:28 +0000
-Message-ID: <568090.r5400241348@nixpkgs.nixlore.dev>
-In-Reply-To: <568090@nixpkgs.nixlore.dev>
-References: <568090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.ogr_fdw: init at 1.1.9
+Date: Sat, 03 Oct 2026 10:26:22 +0000
+Message-ID: <568163.rc4172780597@nixpkgs.nixlore.dev>
+In-Reply-To: <568163.r5400292787@nixpkgs.nixlore.dev>
+References: <568163@nixpkgs.nixlore.dev> <568163.r5400292787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568090#pullrequestreview-5400241348
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4172780597
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/sql/postgresql/ext/ogr_fdw.nix b/pkgs/servers/sql/postgresql/ext/ogr_fdw.nix
 
-Reviewed-by: timhae <timhae@users.noreply.github.com>
+Entirely optional nit: Move the comment before the `postInstall` to make it a Nix comment. Avoids rebuilds when the comment needs to be rewritten/changed.
