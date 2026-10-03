@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-udm: 1.4.5 -> 1.4.6
-Date: Sat, 03 Oct 2026 17:24:25 +0000
-Message-ID: <569736.merged.1791048265@nixpkgs.nixlore.dev>
-In-Reply-To: <569736@nixpkgs.nixlore.dev>
-References: <569736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-ori: init at 0.1
+Date: Sat, 03 Oct 2026 17:24:31 +0000
+Message-ID: <569644.r5401798913@nixpkgs.nixlore.dev>
+In-Reply-To: <569644@nixpkgs.nixlore.dev>
+References: <569644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569644#pullrequestreview-5401798913
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63980d099f1739b89530b988e9aa852bb50b5693.
+Welcome to nixpkgs! Looks good overall, just a few small things.
