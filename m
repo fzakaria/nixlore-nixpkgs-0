@@ -1,30 +1,30 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] batman-adv: add herbetom as maintainer
-Date: Sat, 03 Oct 2026 21:56:21 +0000
-Message-ID: <569975.patch.1f0cf6c7e042@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kanidm: add herbetom as maintainer
+Date: Sat, 03 Oct 2026 21:56:22 +0000
+Message-ID: <569975.patch.5b1b9d82150a@nixpkgs.nixlore.dev>
 In-Reply-To: <569975@nixpkgs.nixlore.dev>
 References: <569975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569975/commits/1f0cf6c7e042cac93b393028732e6cb926630596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569975/commits/5b1b9d82150a736d8fc4bf3c283ac79306f49a51
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/batman-adv/default.nix | 1 +
+ pkgs/servers/kanidm/generic.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
-index 97bd265fb667..974b4f81dbc8 100644
---- a/pkgs/os-specific/linux/batman-adv/default.nix
-+++ b/pkgs/os-specific/linux/batman-adv/default.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Only;
+diff --git a/pkgs/servers/kanidm/generic.nix b/pkgs/servers/kanidm/generic.nix
+index 9c5ee6266aa0..957720b433bd 100644
+--- a/pkgs/servers/kanidm/generic.nix
++++ b/pkgs/servers/kanidm/generic.nix
+@@ -204,6 +204,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
      maintainers = with lib.maintainers; [
-       fpletz
+       adamcstephens
+       Flakebi
 +      herbetom
-       philiptaron
      ];
-     platforms = with lib.platforms; linux;
+     knownVulnerabilities = lib.optionals unsupported [
+       ''
