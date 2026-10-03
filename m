@@ -1,19 +1,15 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmx: add integration tests and versionCheckHook
-Date: Fri, 02 Oct 2026 23:00:31 +0000
-Message-ID: <562659.c5962806212@nixpkgs.nixlore.dev>
-In-Reply-To: <562659@nixpkgs.nixlore.dev>
-References: <562659@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sat, 03 Oct 2026 00:30:39 +0000
+Message-ID: <562905.c5963636798@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562659#issuecomment-5962806212
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-5963636798
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @pbsds and @GabrielDougherty !
-> 
-> Did i do something wrong?
-
-I think he just meant thanks
+Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/37082175598).
