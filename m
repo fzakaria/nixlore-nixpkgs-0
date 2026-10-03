@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymatreader: 1.0.0 -> 1.3.1
-Date: Fri, 02 Oct 2026 21:46:58 +0000
-Message-ID: <564839.merged.1790977618@nixpkgs.nixlore.dev>
-In-Reply-To: <564839@nixpkgs.nixlore.dev>
-References: <564839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: fix auto_connect failures
+Date: Sat, 03 Oct 2026 07:12:55 +0000
+Message-ID: <564824.rc4172117774@nixpkgs.nixlore.dev>
+In-Reply-To: <564824.patch.08db0d94eca8@nixpkgs.nixlore.dev>
+References: <564824@nixpkgs.nixlore.dev> <564824.patch.08db0d94eca8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564839
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564824#discussion_r4172117774
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59b9949629ca5698c1e6f89bb27f6715f4a026e7.
+> diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
+> @@ -94,6 +96,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        --fish $compdir/mullvad.fish
+>    '';
+>  
+> +  fixupPhase = ''
+
+This can be in `preFixup` instead. No need to override the entire phase.
