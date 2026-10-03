@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL: 1.2.76 -> 1.2.78
-Date: Sat, 03 Oct 2026 03:27:01 +0000
-Message-ID: <569657.patch.e609f636ecd7@nixpkgs.nixlore.dev>
-In-Reply-To: <569657@nixpkgs.nixlore.dev>
-References: <569657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lm-eval: 0.4.11 -> 0.4.13
+Date: Sat, 03 Oct 2026 03:29:34 +0000
+Message-ID: <569652.c5965075616@nixpkgs.nixlore.dev>
+In-Reply-To: <569652@nixpkgs.nixlore.dev>
+References: <569652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569657/commits/e609f636ecd7826c298fd5217c7c5e4f3cbd183d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569652#issuecomment-5965075616
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl12-compat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sd/sdl12-compat/package.nix b/pkgs/by-name/sd/sdl12-compat/package.nix
-index d6916bee7b86..636e2641ca83 100644
---- a/pkgs/by-name/sd/sdl12-compat/package.nix
-+++ b/pkgs/by-name/sd/sdl12-compat/package.nix
-@@ -27,13 +27,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl12-compat";
--  version = "1.2.76";
-+  version = "1.2.78";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "sdl12-compat";
-     rev = "release-" + finalAttrs.version;
--    hash = "sha256-hSHtYFn4gr8Y9cNyLBT6frDgidNCRENPtTrtGfgH3po=";
-+    hash = "sha256-vq7ZzcBl8zh4KugNPcI5dVL7pg7g5KcC+6hlcHEmcLo=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569652`
+Commit: `3378a47942d133eb16aa7c6bbd54bf4a1579e2f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.lm-eval
+- python313Packages.mlx-lm
+- python314Packages.heretic-llm
+- python314Packages.lm-eval
+- python314Packages.mlx-lm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.lm-eval
+- python313Packages.mlx-lm
+- python314Packages.heretic-llm
+- python314Packages.lm-eval
+- python314Packages.mlx-lm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.lm-eval
+- python313Packages.mlx-lm
+- python314Packages.heretic-llm
+- python314Packages.lm-eval
+- python314Packages.mlx-lm
+- ramalama
