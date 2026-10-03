@@ -1,39 +1,61 @@
-From: "GalaxAI" <92019780+GalaxAI@users.noreply.github.com>
+From: "imTHAI" <imTHAI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: fix node-pty C++ runtime lookup on Linux
-Date: Sat, 03 Oct 2026 07:53:16 +0000
-Message-ID: <569702.patch.dda9051cc8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <569702@nixpkgs.nixlore.dev>
-References: <569702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zeron: init at 0.2.102
+Date: Sat, 03 Oct 2026 08:05:33 +0000
+Message-ID: <569703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569702/commits/dda9051cc8e52e4f71cf5252e9f0c14e96244b40
-X-GitHub-Login: galaxai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569703
+X-GitHub-Login: imTHAI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the host node-pty prebuild C++ runtime search path explicitly, since the vendored tree skips ELF patching and Electron cannot otherwise load libstdc++.so.6.
+Adds [Zeron](https://github.com/zeronsh/zeron), a native control plane for coding agents (Claude Code, Codex, Cursor, Devin...). Rust/gpui desktop app with a headless engine, MIT licensed.
 
-Assisted-by: Codex (GPT-6-Astra)
+Notes on the derivation:
+- The in-app updater is forced into its "unmanaged" (report-only) mode, since it would otherwise try to replace the binary or `.app` bundle in the store.
+- On-device dictation uses `ort` linked against nixpkgs' `onnxruntime` (`ORT_LIB_LOCATION` + `ORT_PREFER_DYNAMIC_LINK`), instead of the prebuilt binaries ort-sys downloads.
+- Linux: Vulkan, Wayland and xkbcommon are added to the rpath since gpui/wgpu dlopen them.
+- Darwin: builds a `.app` bundle (Info.plist and icns from upstream sources), linked with lld like zed-editor.
+
+Depends on #569116: zeron's `ort` needs the onnxruntime 1.28+ C API, nixpkgs currently ships 1.27.1. With 1.27.1 the package builds but dictation fails at runtime, so this stays a draft until that lands.
+
+Known limitation on NixOS: Zeron's in-app "Install" buttons for agents run the vendors' generic installers (e.g. `curl -fsSL https://claude.ai/install.sh | bash`), which download binaries NixOS can't run. Installing the agents through Nix (`claude-code`, `codex`, ...) works, Zeron picks them up from `PATH`. A `zeron.fhs` variant built with `buildFHSEnv` (like `zed-editor.fhs`) could make the in-app installers work; I left it out to keep this PR small.
+
+AI disclosure: this PR (derivation, commit messages and this description) was prepared with Claude Code (Claude Opus 5.5), see the `Assisted-by:` trailers. I reviewed the changes and tested the package myself: on aarch64-darwin (app, agent conversation, dictation) and on an x86_64-linux NixOS VM (GNOME/Wayland, Claude Code from nixpkgs detected and working, sidebar browser).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/t3/t3code/unwrapped.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index bff05329d469..b75cc852fae2 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -202,6 +202,13 @@ stdenv.mkDerivation (
-       done
-     '';
- 
-+    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Electron's Node runtime does not provide libstdc++ for the bundled node-pty prebuild
-+      for module in "$out"/libexec/t3code/node_modules/.pnpm/node-pty@*/node_modules/node-pty/prebuilds/linux-${stdenv.hostPlatform.node.arch}/pty.node; do
-+        patchelf --add-rpath ${lib.makeLibraryPath [ stdenv.cc.cc.lib ]} "$module"
-+      done
-+    '';
-+
-     desktopItems = [
-       (makeDesktopItem {
-         name = "t3code";
+GitHub: https://github.com/NixOS/nixpkgs/pull/569703
+base-commit: 81a209969e8689060328e3d7c35c508d73d8d61c
