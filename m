@@ -1,18 +1,30 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] fluxer-server: init at 0-unstable-2026-10-25
-Date: Sat, 03 Oct 2026 17:50:09 +0000
-Message-ID: <569846.c5971834341@nixpkgs.nixlore.dev>
-In-Reply-To: <569846@nixpkgs.nixlore.dev>
-References: <569846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: 2.0.4 -> 2.0.5
+Date: Sat, 03 Oct 2026 17:51:14 +0000
+Message-ID: <569906.c5971842908@nixpkgs.nixlore.dev>
+In-Reply-To: <569906@nixpkgs.nixlore.dev>
+References: <569906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569846#issuecomment-5971834341
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569906#issuecomment-5971842908
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the licensing, there are two things where I am not sure how they're usually resolved in nixpkgs:
+@UlyssesZh wants to merge this PR.
 
-- fluxer_app_proxy: mostly under agpl3plus, but contains some assets under different licenses. I have used the AND combinator for now, but I'm not sure if that's the right option when different files are under different licenses
-- fluxer_static: similar situation but also the list of extra licenses is pretty long (lots of different language dictionaries under different licenses) and they might change a lot upstream as i18n progresses; do we just manually keep the list in sync?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
