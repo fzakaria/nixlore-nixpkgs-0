@@ -1,23 +1,57 @@
-From: "linusemr618" <linusemr618@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Fri, 02 Oct 2026 22:57:41 +0000
-Message-ID: <557198.c5962776944@nixpkgs.nixlore.dev>
-In-Reply-To: <557198@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.snakemake: update dependencies to what upstream uses
+Date: Sat, 03 Oct 2026 15:26:43 +0000
+Message-ID: <557487.c5970565414@nixpkgs.nixlore.dev>
+In-Reply-To: <557487@nixpkgs.nixlore.dev>
+References: <557487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-5962776944
-X-GitHub-Login: linusemr618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487#issuecomment-5970565414
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news: I found out that the missing dependencies weren't a bun limitation. The real problem is that `cli/bun.lock` at `cli/v0.8.0` is stale and lacks the `optionalDependencies` of `client/js`. Upstream has already fixed this on `main`, so the patch can probably be dropped with the next CLI release.
+## `nixpkgs-review` result
 
-Changes:
-- The patch now only touches `cli/bun.lock`.
-- One `node_modules` symlink at the source root replaces the two per-directory ones (same build output).
-- `CLI_APP_VERSION_NAME = "cli-drive-nixos"`, as `cli/README.md` suggests for distro packages.
-- Added `update.sh` (LLM-assisted) for `version`, `jsVersion` and the `nodeModules` hashes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Only tested on x86_64-linux but the hash has still been the same.
+Command: `nixpkgs-review pr 557487`
+Commit: `738932478804e48eef5b82d4d4934c0e182ee960`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- python313Packages.fsspec-xrootd
+- python313Packages.snakemake
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.xrootd
+- python314Packages.fsspec-xrootd
+- python314Packages.snakemake
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-interface-common
+- python314Packages.snakemake-interface-executor-plugins
+- python314Packages.snakemake-interface-logger-plugins
+- python314Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake-interface-scheduler-plugins
+- python314Packages.snakemake-interface-storage-plugins
+- python314Packages.snakemake-logger-plugin-rich
+- python314Packages.snakemake-storage-plugin-fs
+- python314Packages.snakemake-storage-plugin-http
+- python314Packages.snakemake-storage-plugin-s3
+- python314Packages.snakemake-storage-plugin-xrootd
+- python314Packages.xrootd
+- snakemake
