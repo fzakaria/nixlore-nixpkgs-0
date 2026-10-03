@@ -1,25 +1,45 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "shamil2" <shamil2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tabnine: drop
-Date: Sat, 03 Oct 2026 11:48:55 +0000
-Message-ID: <569768.rc4173018788@nixpkgs.nixlore.dev>
-In-Reply-To: <569768.patch.6a90ff0f14e5@nixpkgs.nixlore.dev>
-References: <569768@nixpkgs.nixlore.dev> <569768.patch.6a90ff0f14e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Sat, 03 Oct 2026 11:50:14 +0000
+Message-ID: <569770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569768#discussion_r4173018788
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770
+X-GitHub-Login: shamil2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2523,6 +2523,7 @@ mapAliases {
->    synth = throw "'synth' has been removed because it is unmaintained"; # Added 2025-11-15
->    system = warnAlias "'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'" stdenv.hostPlatform.system; # Converted to warning 2025-10-28
->    t1lib = throw "'t1lib' has been removed as it was broken and unmaintained upstream."; # Added 2025-06-11
-> +  tabnine = throw "'skeu' has been removed as its source is unavailable"; # Added 2026-10-03
+Update `opencode` and `opencode-desktop` from `1.19.0` to `2.0.32`.
 
-```suggestion
-  tabnine = throw "'tabnine' has been removed as its source is unavailable"; # Added 2026-10-03
-```
-My review comment is limited to this singular aspect.
+### Summary of changes:
+- `opencode`:
+  - 1.19.0 -> 2.0.32
+  - Single `node_modules` outputHash using `--cpu=* --os=*` and stripping Windows `.exe` binaries
+  - Export JSON schemas via `passthru.jsonschema` (`cli.json`, `config.json`, `theme.json`). Since 2.0.30 the general config schema is generated from `packages/schema/script/config-schema.ts` instead of being a static file.
+  - Wrap with `wayland` on Linux for clipboard image paste support
+  - Fix `wrapProgram` arg ordering for Darwin compatibility
+  - Remove legacy `opencode-stable.db` wrapper script
+- `opencode-desktop`:
+  - 1.19.0 -> 2.0.32
+  - Upgrade to `electron_44`
+  - Bundle `opencode` v2 CLI backend
+
+Release tag: https://github.com/anomalyco/opencode/releases/tag/v2.0.32
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+cc @delafthi @DuskyElf @graham33 @xiaoxiangmoe @staticdev @MattSturgeon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569770
+base-commit: cde8761548448d2abdd7e3e265179a7dbd364f16
