@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain: 1.4.0 -> 1.4.2
-Date: Sat, 03 Oct 2026 20:56:23 +0000
-Message-ID: <567057.c5973405917@nixpkgs.nixlore.dev>
-In-Reply-To: <567057@nixpkgs.nixlore.dev>
-References: <567057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gh: enable separateDebugInfo, use generic buildPhase, enable tests
+Date: Sat, 03 Oct 2026 20:59:36 +0000
+Message-ID: <567443.c5973429780@nixpkgs.nixlore.dev>
+In-Reply-To: <567443@nixpkgs.nixlore.dev>
+References: <567443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567057#issuecomment-5973405917
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567443#issuecomment-5973429780
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,60 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567057 --checkout commit`
-Commit: `4e4f309e67a432074248464223691808e0d8be0f`
+Command: `nixpkgs-review pr 567443 --additional-package gh.tests`
+Commit: `6cce0807744eed2cc3038a1733314e82ffc17502`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ❌ 2 packages failed to build:
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
 
-- python313Packages.daft
-- python314Packages.daft
+- gh.tests
 
-  ✅ 44 packages built:
+  ✅ 12 packages built:
 
-- mlflow-server
-- python313Packages.databricks-sdk
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-aws
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-classic
-- python313Packages.langchain-community
-- python313Packages.langchain-deepseek
-- python313Packages.langchain
-- python313Packages.langchain-openai
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-xai
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langchain-sail
-- python313Packages.langgraph-store-mongodb
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow
-- python313Packages.nemo-relay
-- python313Packages.sagemaker-mlflow
-- python313Packages.mmengine
-- python314Packages.databricks-sdk
-- python314Packages.langchain
-- python313Packages.mmcv
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-classic
-- python314Packages.langchain-community
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-openai
-- python314Packages.langchain-sail
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langchain-xai
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langchain-aws
-- python314Packages.nemo-relay
-- python314Packages.mmcv
-- python314Packages.mmengine
-- open-webui
-- python314Packages.sagemaker-mlflow
+- gh (github-cli)
+- gh-signoff
+- gh-f
+- gh-gonest
+- ghui
+- gh-notify
+- glab-tui
+- gsd
+- gh-contribs
+- octorus
+- gitfetch
+- t3code
