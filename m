@@ -1,85 +1,25 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libron: init at 0.25
-Date: Sat, 03 Oct 2026 18:03:03 +0000
-Message-ID: <569912.patch.f5eae8614f7f@nixpkgs.nixlore.dev>
-In-Reply-To: <569912@nixpkgs.nixlore.dev>
-References: <569912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/radicle: use `cfg.package` to check config
+Date: Sat, 03 Oct 2026 18:05:57 +0000
+Message-ID: <569876.rc4174249197@nixpkgs.nixlore.dev>
+In-Reply-To: <569876.rc4174141782@nixpkgs.nixlore.dev>
+References: <569876@nixpkgs.nixlore.dev> <569876.rc4174141782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569912/commits/f5eae8614f7fb02402ab66225f91a3162c6fe2f8
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569876#discussion_r4174249197
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nicoverbruggen/libron
+> diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+> @@ -208,7 +203,7 @@ in
+>                ln -s $out config.json
+>                install -D -m 644 /dev/stdin keys/radicle.pub <<<"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBgFMhajUng+Rjj/sCFXI9PzG8BQjru2n7JgUVF1Kbv5 snakeoil"
+>                export RAD_HOME=$PWD
+> -              ${lib.getExe' pkgs.buildPackages.radicle-node "rad"} config >/dev/null || {
+> +              ${lib.getExe' cfg.package "rad"} config >/dev/null || {
 
-Assisted-by: nix-init
----
- pkgs/by-name/li/libron/package.nix | 57 ++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/li/libron/package.nix
+That's true, but in my experience it's unrealistic to cross-compile an entire nixos system (at least for me this never worked). But overriding a package for a module is fairly common (which is why we have this option in the first place), and as a user I would expect the package I set here to be used everywhere in this module. Also, the default package and the override might disagree on whether the config file is valid when using a different radicle version, so I don't think we should use different packages for checking the config and running the service. 
 
-diff --git a/pkgs/by-name/li/libron/package.nix b/pkgs/by-name/li/libron/package.nix
-new file mode 100644
-index 000000000000..f550a69c7bce
---- /dev/null
-+++ b/pkgs/by-name/li/libron/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  installFonts,
-+  python3,
-+  ttfautohint,
-+  fontforge,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libron";
-+  version = "0.25";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nicoverbruggen";
-+    repo = "libron";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lvPlEWz/D6Ldmo29xp9e1eQIyHaLXa5c7Y+aP5e3F6Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    installFonts
-+    ttfautohint
-+    fontforge
-+    (python3.withPackages (
-+      ps: with ps; [
-+        fonttools
-+        brotli
-+      ]
-+    ))
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  buildPhase = ''
-+    python3 ./build.py
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-+  meta = {
-+    description = "A manually tuned font revision of Readerly, with reduced and altered serifs, optimized for digital reading and e-readers. OFL licensed";
-+    homepage = "https://github.com/nicoverbruggen/libron";
-+    changelog = "https://github.com/nicoverbruggen/libron/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.ofl;
-+    maintainers = with lib.maintainers; [ iogamaster ];
-+    mainProgram = "libron";
-+    platforms = lib.platforms.all;
-+  };
-+})
+If someone is actually cross-compiling their nixos config, I guess we could just add a separate package option which is then only used at build time, so please let me know if that's the case.
