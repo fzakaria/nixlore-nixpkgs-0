@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enumer: 1.6.3 -> 1.6.4
-Date: Sat, 03 Oct 2026 13:48:12 +0000
-Message-ID: <569693.merged.1791035292@nixpkgs.nixlore.dev>
-In-Reply-To: <569693@nixpkgs.nixlore.dev>
-References: <569693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatch-vcs: use finalAttrs
+Date: Sat, 03 Oct 2026 13:48:25 +0000
+Message-ID: <569631.r5401078475@nixpkgs.nixlore.dev>
+In-Reply-To: <569631@nixpkgs.nixlore.dev>
+References: <569631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569693
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569631#pullrequestreview-5401078475
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71ceab65af1bb06ec9a4f027046bdf3993ae0fdb.
+Changes requested.
+
+Happy to replace `rec` with `finalAttrs`, but, quoting https://github.com/NixOS/nixpkgs-vet/issues/205#issuecomment-4509655350, we shouldn't be adding new uses of `overrideAttrs` or `overridePythonAttrs` and that "absolutely was intended to be a rule". That comment also has some more context about why it's a blanket rule rather than providing exceptions in circumstances such as this one.
