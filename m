@@ -1,53 +1,75 @@
-From: "mbwilding" <mbwilding@users.noreply.github.com>
+From: "Matthew Wilding" <mbwilding@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.rogalmic.bash-debug: init at 0.3.9
-Date: Sat, 03 Oct 2026 11:01:20 +0000
-Message-ID: <569754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.rogalmic.bash-debug: init at 0.3.9
+Date: Sat, 03 Oct 2026 11:01:21 +0000
+Message-ID: <569754.patch.c2d7fa8ef69c@nixpkgs.nixlore.dev>
+In-Reply-To: <569754@nixpkgs.nixlore.dev>
+References: <569754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569754/commits/c2d7fa8ef69c7e0532867a82e7aaaebd873e4525
 X-GitHub-Login: mbwilding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Bash Debug extension for Visual Studio Code: https://github.com/rogalmic/vscode-bash-debug
-
-The extension bundles its own copy of bashdb and tries to chmod it at runtime, which fails in the Nix store. It is removed, and the default paths to bashdb, cat, mkfifo and pkill are patched to the Nixpkgs ones.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-This change was prepared with the assistance of Claude Code (claude-sonnet-5-5).
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code:claude-sonnet-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569754
-base-commit: 6c005fd390683ee0e704988a687b82010cb67e5b
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../rogalmic.bash-debug/default.nix           | 35 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/rogalmic.bash-debug/default.nix
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 2c73a208877f..77b5f9a3f6b6 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4061,6 +4061,8 @@ let
+         };
+       };
+ 
++      rogalmic.bash-debug = callPackage ./rogalmic.bash-debug { };
++
+       roman.ayu-next = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "ayu-next";
+diff --git a/pkgs/applications/editors/vscode/extensions/rogalmic.bash-debug/default.nix b/pkgs/applications/editors/vscode/extensions/rogalmic.bash-debug/default.nix
+new file mode 100644
+index 000000000000..b622db2fcfd0
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/rogalmic.bash-debug/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  vscode-utils,
++  bashdb,
++  coreutils,
++  procps,
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "bash-debug";
++    publisher = "rogalmic";
++    version = "0.3.9";
++    hash = "sha256-f8FUZCvz/PonqQP9RCNbyQLZPnN5Oce0Eezm/hD19Fg=";
++  };
++
++  postPatch = ''
++    rm -r bashdb_dir
++
++    substituteInPlace out/extension.js \
++      --replace-fail 'path_1.normalize(path_1.join(__dirname, "..", "bashdb_dir", "bashdb"))' '"${lib.getExe bashdb}"' \
++      --replace-fail 'path_1.normalize(path_1.join(__dirname, "..", "bashdb_dir"))' '"${bashdb}/share/bashdb"' \
++      --replace-fail 'config.pathCat = "cat"' 'config.pathCat = "${lib.getExe' coreutils "cat"}"' \
++      --replace-fail 'config.pathMkfifo = "mkfifo"' 'config.pathMkfifo = "${lib.getExe' coreutils "mkfifo"}"' \
++      --replace-fail 'config.pathPkill = "pkill"' 'config.pathPkill = "${lib.getExe' procps "pkill"}"'
++  '';
++
++  meta = {
++    description = "Visual Studio Code extension for debugging bash scripts using bashdb";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=rogalmic.bash-debug";
++    homepage = "https://github.com/rogalmic/vscode-bash-debug";
++    changelog = "https://github.com/rogalmic/vscode-bash-debug/blob/master/CHANGELOG.md";
++    license = lib.licenses.mit;
++  };
++}
