@@ -1,89 +1,63 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zxtune: 5101 -> 5112
-Date: Sat, 03 Oct 2026 21:11:28 +0000
-Message-ID: <569966.patch.ca41f7637529@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zxtune: make overrideable via config
+Date: Sat, 03 Oct 2026 21:11:29 +0000
+Message-ID: <569966.patch.b3cb0c069031@nixpkgs.nixlore.dev>
 In-Reply-To: <569966@nixpkgs.nixlore.dev>
 References: <569966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569966/commits/ca41f7637529e3cf926e4bb3ae89098abdce52f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569966/commits/b3cb0c06903149bec6c5e59e9558825091067127
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zx/zxtune/package.nix | 29 ++++++++---------------------
- 1 file changed, 8 insertions(+), 21 deletions(-)
+ pkgs/by-name/zx/zxtune/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/zx/zxtune/package.nix b/pkgs/by-name/zx/zxtune/package.nix
-index aadf3e7b7541..ad701c518a8c 100644
+index ad701c518a8c..a7a13cd6953b 100644
 --- a/pkgs/by-name/zx/zxtune/package.nix
 +++ b/pkgs/by-name/zx/zxtune/package.nix
-@@ -2,9 +2,8 @@
+@@ -1,30 +1,31 @@
+ {
    lib,
    stdenv,
++  config,
    fetchFromBitbucket,
--  fetchpatch2,
    dos2unix,
--  nix-update-script,
-+  gitUpdater,
+   gitUpdater,
    boost,
    zlib,
    # File backends (for decoding and encoding)
-@@ -51,7 +50,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "zxtune";
--  version = "5101";
-+  version = "5112";
- 
-   outputs = [ "out" ];
- 
-@@ -59,15 +58,10 @@ stdenv.mkDerivation rec {
-     owner = "zxtune";
-     repo = "zxtune";
-     rev = "r${version}";
--    hash = "sha256-C+1tmQ8cKGpigWDh5p0mqv9B7/Tv8iJ4JVc835Q4y40=";
-+    hash = "sha256-903dvy7XegZzoP/+0ZTWQDg3nWib6k1g+05vGRfcenI=";
-   };
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "r([0-9]+)"
--    ];
--  };
-+  passthru.updateScript = gitUpdater { rev-prefix = "r"; };
- 
-   strictDeps = true;
- 
-@@ -85,16 +79,6 @@ stdenv.mkDerivation rec {
-   '';
-   patches = [
-     # fix https://hydra.nixos.org/build/317966891
--    (fetchpatch2 {
--      name = "xmp-fix-for-gcc-15.patch";
--      url = "https://github.com/vitamin-caig/zxtune/commit/7f853a38924f78a25b86ac674b41e2f0fd2524a5.patch?full_index=1";
--      hash = "sha256-F6gD+w4lFymSRHXgDngYX/dZI26f7onOmYFlHkPKms8=";
--    })
--    (fetchpatch2 {
--      name = "update-vgm.patch";
--      url = "https://github.com/vitamin-caig/zxtune/commit/31e3ff7a8d13b72e6f72caecd15ae87cefca0465.patch?full_index=1";
--      hash = "sha256-uEa2LY/r/jVWHHEpFtsQba66YdIjA82fDlm+StKp/EI=";
--    })
-     ./disable_updates.patch
-   ];
- 
-@@ -185,7 +169,10 @@ stdenv.mkDerivation rec {
-       desktopName = "ZXTune";
-       genericName = "ZXTune";
-       comment = meta.description;
--      categories = [ "Audio" ];
-+      categories = [
-+        "Audio"
-+        "AudioVideo"
-+      ];
-       type = "Application";
-     })
-   ];
+-  withMp3 ? true,
++  withMp3 ? config.zxtune.withMp3 or true,
+   lame,
+-  withOgg ? true,
++  withOgg ? config.zxtune.withOgg or true,
+   libvorbis,
+-  withFlac ? true,
++  withFlac ? config.zxtune.withFlac or true,
+   flac,
+   # Audio backends (for playback)
+-  withOpenal ? false,
++  withOpenal ? config.zxtune.withOpenal or false,
+   openal,
+-  withSDL ? false,
++  withSDL ? config.zxtune.withSDL or false,
+   SDL,
+-  withOss ? false,
+-  withAlsa ? stdenv.hostPlatform.isLinux,
++  withOss ? config.zxtune.withOss or false,
++  withAlsa ? config.zxtune.withAlsa or stdenv.hostPlatform.isLinux,
+   alsa-lib,
+-  withPulse ? stdenv.hostPlatform.isLinux,
++  withPulse ? config.zxtune.withPulse or stdenv.hostPlatform.isLinux,
+   libpulseaudio,
+   # GUI audio player
+-  withQt ? true,
++  withQt ? config.zxtune.withQt or true,
+   qt5,
+   zip,
+   makeDesktopItem,
