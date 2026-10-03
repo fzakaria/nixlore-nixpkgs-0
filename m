@@ -1,124 +1,82 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] systemd: add a NixOS test for nsresourced and mountfsd
-Date: Sat, 03 Oct 2026 15:08:08 +0000
-Message-ID: <569868.patch.ca4d1ee089f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/systemd: default to the kernel's systemd package
+Date: Sat, 03 Oct 2026 15:08:09 +0000
+Message-ID: <569868.patch.2e6d0f31866c@nixpkgs.nixlore.dev>
 In-Reply-To: <569868@nixpkgs.nixlore.dev>
 References: <569868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/ca4d1ee089f6a6ad79cbc5bf11f28ebd1ee75fdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569868/commits/2e6d0f31866c1ba1935e4b3a445a385a56d6df28
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boot a VM with the default (kernel-BTF-backed) systemd and verify that the
-BPF LSM is active, both sockets come up, nsresourced delegates a user
-namespace, and mountfsd mounts a DDI via systemd-dissect. This is the runtime
-counterpart to compiling the userns-restrict/restrict-fsaccess BPF programs
-against the kernel's vmlinux.h.
----
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/systemd-nsresourced-mountfsd.nix | 68 ++++++++++++++++++++
- pkgs/os-specific/linux/systemd/default.nix   |  1 +
- 3 files changed, 70 insertions(+)
- create mode 100644 nixos/tests/systemd-nsresourced-mountfsd.nix
+Take systemd.package from boot.kernelPackages so the BPF programs
+(nsresourced, mountfsd, networkd) are built against the kernel that runs.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a446bad2b517..6c606110ce18 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1857,6 +1857,7 @@ in
-   systemd-no-tainted = runTest ./systemd-no-tainted.nix;
-   systemd-nspawn = runTest ./systemd-nspawn.nix;
-   systemd-nspawn-configfile = runTest ./systemd-nspawn-configfile.nix;
-+  systemd-nsresourced-mountfsd = runTest ./systemd-nsresourced-mountfsd.nix;
-   systemd-oomd = runTest ./systemd-oomd.nix;
-   systemd-portabled = runTest ./systemd-portabled.nix;
-   systemd-pstore = runTest ./systemd-pstore.nix;
-diff --git a/nixos/tests/systemd-nsresourced-mountfsd.nix b/nixos/tests/systemd-nsresourced-mountfsd.nix
-new file mode 100644
-index 000000000000..e8afb3aced17
---- /dev/null
-+++ b/nixos/tests/systemd-nsresourced-mountfsd.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  pkgs,
-+  ...
-+}:
+Enable the nsresourced/mountfsd units when the package provides them.
+
+If the kernel package set has no systemd, it fallbacks to pkgs.systemd.
+---
+ .../manual/release-notes/rl-2611.section.md   |  8 ++++++++
+ nixos/modules/system/boot/systemd.nix         | 20 ++++++++++++++++++-
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 8bc0d52dcaf5..1c2fada195d4 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -150,6 +150,14 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- The default {option}`systemd.package` is now taken from
++  {option}`boot.kernelPackages` (`config.boot.kernelPackages.systemd`), so that
++  systemd's BPF programs are compiled against the kernel they will run on. This
++  enables `systemd-nsresourced` and `systemd-mountfsd`. Kernel package sets
++  without a `systemd` attribute still fall back to `pkgs.systemd`.
++  Overriding {option}`systemd.package` keeps working and is still the way to pin
++  a specific systemd.
 +
-+{
-+  name = "systemd-nsresourced-mountfsd";
-+
-+  meta.maintainers = with lib.maintainers; [ raitobezarius ];
-+
-+  nodes.machine = { config, ... }: {
-+    # Currently, kernel BTF enabled systemd is not the default yet.
-+    systemd.package = config.boot.kernelPackages.systemd;
-+    systemd.additionalUpstreamSystemUnits = [
-+      "systemd-nsresourced.socket"
-+      "systemd-nsresourced.service"
-+      "systemd-mountfsd.socket"
-+      "systemd-mountfsd.service"
-+    ];
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+
-+    with subtest("BPF LSM is active"):
-+        lsm = machine.succeed("cat /sys/kernel/security/lsm")
-+        assert "bpf" in lsm, f"BPF LSM is not active: {lsm}"
-+
-+    with subtest("nsresourced and mountfsd sockets are available"):
-+        machine.systemctl("start systemd-nsresourced.socket systemd-mountfsd.socket")
-+        machine.wait_for_unit("systemd-nsresourced.socket")
-+        machine.wait_for_unit("systemd-mountfsd.socket")
-+
-+    with subtest("nsresourced serves its varlink interface and delegates a user namespace"):
-+        machine.succeed("varlinkctl introspect /run/systemd/userdb/io.systemd.NamespaceResource")
-+        machine.succeed(
-+            "unshare --user varlinkctl --exec call "
-+            "--push-fd=/proc/self/ns/user "
-+            "/run/systemd/userdb/io.systemd.NamespaceResource "
-+            "io.systemd.NamespaceResource.AllocateUserRange "
-+            "'{\"name\":\"nixos-test\",\"size\":65536,\"userNamespaceFileDescriptor\":0}' "
-+            "-- cat /proc/self/uid_map"
-+        )
-+
-+    with subtest("mountfsd serves its varlink interface"):
-+        machine.succeed("varlinkctl introspect /run/systemd/io.systemd.MountFileSystem")
-+
-+    with subtest("mountfsd mounts a DDI on behalf of a client"):
-+        machine.succeed("mkdir -p /tmp/ddi-defs")
-+        machine.succeed("echo '[Partition]' > /tmp/ddi-defs/10-root.conf")
-+        machine.succeed("echo 'Type=root' >> /tmp/ddi-defs/10-root.conf")
-+        machine.succeed("echo 'Format=ext4' >> /tmp/ddi-defs/10-root.conf")
-+        machine.succeed(
-+            "PATH=${pkgs.e2fsprogs}/bin:$PATH "
-+            "systemd-repart --empty=create --size=64M "
-+            "--definitions=/tmp/ddi-defs --offline=yes /var/tmp/ddi.raw"
-+        )
-+        # SYSTEMD_USE_MOUNTFSD forces systemd-dissect to go through
-+        # systemd-mountfsd (and systemd-nsresourced) instead of mounting the
-+        # image locally.
-+        # NOTE: image-policy should be restricted but I failed to do so.
-+        machine.succeed(
-+            "SYSTEMD_USE_MOUNTFSD=1 systemd-dissect "
-+            "--image-policy='*' --mtree /var/tmp/ddi.raw"
-+        )
-+  '';
-+}
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 4f52e3cf5e67..16b3be82a8f0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -822,6 +822,7 @@ stdenv.mkDerivation (finalAttrs: {
-           systemd
-           systemd-analyze
-           systemd-bpf
-+          systemd-nsresourced-mountfsd
-           systemd-confinement
-           systemd-coredump
-           systemd-cryptenroll
+ - Artalk has been updated to 2.10.0. Its default configuration and data
+   directory discovery changed; see the [upstream migration
+   guide](https://artalk.js.org/en/guide/releases/v2.10.0.html) when invoking
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a2078f1ce456..177b5098d7d3 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -222,6 +222,14 @@ let
+     "systemd-repart@.service"
+     "systemd-repart.socket"
+   ]
++  ++ optionals cfg.package.withNsresourced [
++    "systemd-nsresourced.service"
++    "systemd-nsresourced.socket"
++  ]
++  ++ optionals cfg.package.withMountfsd [
++    "systemd-mountfsd.service"
++    "systemd-mountfsd.socket"
++  ]
+   ++ [
+     "systemd-exit.service"
+     "systemd-update-done.service"
+@@ -259,7 +267,17 @@ in
+ 
+   options.systemd = {
+ 
+-    package = mkPackageOption pkgs "systemd" { };
++    package = mkOption {
++      type = types.package;
++      default = config.boot.kernelPackages.systemd or pkgs.systemd;
++      defaultText = literalExpression "config.boot.kernelPackages.systemd";
++      description = ''
++        systemd package to use. Defaults to the one built against
++        {option}`boot.kernelPackages`, so that its BPF programs are compiled
++        against the running kernel; falls back to `pkgs.systemd` when the
++        kernel package set has no `systemd`.
++      '';
++    };
+ 
+     enableStrictShellChecks = mkEnableOption "" // {
+       description = ''
