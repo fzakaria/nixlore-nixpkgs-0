@@ -1,15 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 48.0.1 -> 49.0.2
-Date: Sat, 03 Oct 2026 10:51:29 +0000
-Message-ID: <569720.closed.1791024689@nixpkgs.nixlore.dev>
-In-Reply-To: <569720@nixpkgs.nixlore.dev>
-References: <569720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: 0.12.0 -> 0.13.0
+Date: Sat, 03 Oct 2026 10:52:28 +0000
+Message-ID: <569746.r5400393278@nixpkgs.nixlore.dev>
+In-Reply-To: <569746@nixpkgs.nixlore.dev>
+References: <569746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569720
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569746#pullrequestreview-5400393278
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
