@@ -1,432 +1,504 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] lasuite-messages: init at 0.10.0
-Date: Sat, 03 Oct 2026 09:52:43 +0000
-Message-ID: <569727.patch.51a08e25a52d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/lasuite-messages: init
+Date: Sat, 03 Oct 2026 09:52:44 +0000
+Message-ID: <569727.patch.5b96e08222e2@nixpkgs.nixlore.dev>
 In-Reply-To: <569727@nixpkgs.nixlore.dev>
 References: <569727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569727/commits/51a08e25a52d4adb7cb3929857b52f86fc236b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569727/commits/5b96e08222e2231ddf01652ce6905dd1d641a868
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/lasuite-messages/frontend.nix |  45 ++++
- pkgs/by-name/la/lasuite-messages/package.nix  | 147 +++++++++++++
- .../by-name/la/lasuite-messages/secrets.patch | 199 ++++++++++++++++++
- 3 files changed, 391 insertions(+)
- create mode 100644 pkgs/by-name/la/lasuite-messages/frontend.nix
- create mode 100644 pkgs/by-name/la/lasuite-messages/package.nix
- create mode 100644 pkgs/by-name/la/lasuite-messages/secrets.patch
+ .../services/web-apps/lasuite-messages.nix    | 479 ++++++++++++++++++
+ 1 file changed, 479 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/lasuite-messages.nix
 
-diff --git a/pkgs/by-name/la/lasuite-messages/frontend.nix b/pkgs/by-name/la/lasuite-messages/frontend.nix
+diff --git a/nixos/modules/services/web-apps/lasuite-messages.nix b/nixos/modules/services/web-apps/lasuite-messages.nix
 new file mode 100644
-index 000000000000..86272d2f7c76
+index 000000000000..08c65afbe36a
 --- /dev/null
-+++ b/pkgs/by-name/la/lasuite-messages/frontend.nix
-@@ -0,0 +1,45 @@
++++ b/nixos/modules/services/web-apps/lasuite-messages.nix
+@@ -0,0 +1,479 @@
 +{
-+  src,
-+  version,
-+  meta,
-+  fetchNpmDeps,
-+  buildNpmPackage,
-+}:
-+buildNpmPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "lasuite-messages-frontend";
-+  inherit src version;
-+
-+  sourceRoot = "${finalAttrs.src.name}/src/frontend";
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs)
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    fetcherVersion = 2;
-+
-+    hash = "sha256-C1dIeWDMdkFWZfSq+zl0CVIxrrD5C8klrDoYSnI6BK4=";
-+  };
-+
-+  npmDepsFetcherVersion = 2;
-+  npmBuildScript = "build";
-+
-+  postPatch = ''
-+    substituteInPlace package.json \
-+      --replace-fail '"node": "24.18.0"' '"node": "^24.18.0"'
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r dist/ $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = meta // {
-+    description = "Messages is a full communication platform enabling teams to collaborate on emails through shared or personal mailboxes";
-+  };
-+})
-diff --git a/pkgs/by-name/la/lasuite-messages/package.nix b/pkgs/by-name/la/lasuite-messages/package.nix
-new file mode 100644
-index 000000000000..3de8fce3b64c
---- /dev/null
-+++ b/pkgs/by-name/la/lasuite-messages/package.nix
-@@ -0,0 +1,147 @@
-+{
-+  callPackage,
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  python3,
++  pkgs,
++  utils,
++  ...
 +}:
 +let
-+  version = "0.10.0";
++  inherit (lib)
++    concatMapStringsSep
++    concatStringsSep
++    escapeShellArg
++    getExe
++    hasSuffix
++    mapAttrs
++    match
++    mkEnableOption
++    mkIf
++    mkPackageOption
++    mkOption
++    types
++    optional
++    optionalString
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "suitenumerique";
-+    repo = "messages";
-+    tag = "v${version}";
-+    hash = "sha256-E2XD5+rZldA7TFYFBnUleWRqCshu0oP+aG7VIfQUKUo=";
++  cfg = config.services.lasuite-messages;
++
++  pythonEnvironment = mapAttrs (
++    _: value:
++    if value == null then
++      "None"
++    else if value == true then
++      "True"
++    else if value == false then
++      "False"
++    else
++      toString value
++  ) cfg.settings;
++
++  commonServiceConfig = {
++    RuntimeDirectory = "lasuite-messages";
++    StateDirectory = "lasuite-messages";
++    WorkingDirectory = "/var/lib/lasuite-messages";
++
++    User = "lasuite-messages";
++    DynamicUser = true;
++    SupplementaryGroups = mkIf cfg.redis.createLocally [
++      config.services.redis.servers.lasuite-messages.group
++    ];
++    # hardening
++    AmbientCapabilities = "";
++    CapabilityBoundingSet = [ "" ];
++    DevicePolicy = "closed";
++    LockPersonality = true;
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProcSubset = "pid";
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProtectSystem = "strict";
++    RemoveIPC = true;
++    MemoryDenyWriteExecute = true;
++    RestrictAddressFamilies = [
++      "AF_INET"
++      "AF_INET6"
++      "AF_UNIX"
++    ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallArchitectures = "native";
++    UMask = "0077";
++    EnvironmentFile = cfg.environmentFiles;
++  };
++
++  # Convert environment variables to be used as systemd-run arguments
++  envArgs = lib.concatStringsSep " " (
++    lib.mapAttrsToList (name: value: "-E ${escapeShellArg "${name}=${value}"}") pythonEnvironment
++  );
++
++  # Easier usage of django manage.py stuff
++  manage = pkgs.writeShellScriptBin "lasuite-messages-manage" ''
++    exec ${lib.getExe' config.systemd.package "systemd-run"} \
++      -p User=${commonServiceConfig.User} \
++      -p DynamicUser=yes \
++      -p StateDirectory=${commonServiceConfig.StateDirectory} \
++      ${optionalString cfg.redis.createLocally "-p SupplementaryGroups=${config.services.redis.servers.lasuite-messages.group} \\"}
++      ${concatMapStringsSep "\n" (envFile: "-p EnvironmentFile=${envFile} \\") cfg.environmentFiles}
++      --working-directory=${commonServiceConfig.WorkingDirectory} \
++      --quiet --collect --pipe --pty \
++      ${envArgs} ${lib.getExe cfg.package} "$@"
++  '';
++in
++{
++  options.services.lasuite-messages = {
++    enable = mkEnableOption "SuiteNumérique Messages";
++
++    package = mkPackageOption pkgs "lasuite-messages" { };
++
++    bind = mkOption {
++      type = types.str;
++      default = "unix:/run/lasuite-messages/gunicorn.sock";
++      example = "127.0.0.1:8000";
++      description = ''
++        The path, host/port or file descriptior to bind the gunicorn socket to.
++
++        See  <https://docs.gunicorn.org/en/stable/settings.html#bind> for possible options.
++      '';
++    };
++
++    enableNginx = mkEnableOption "enable and configure Nginx for reverse proxying" // {
++      default = true;
++    };
++
++    secretKeyPath = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      description = ''
++        Path to the Django secret key.
++
++        The key can be generated using:
++        ```
++        python3 -c 'import secrets; print(secrets.token_hex())'
++        ```
++
++        :::{.note}
++        If not specified, a secret key is automatically generated and stored in the state directory.
++        :::
++      '';
++    };
++
++    postgresql = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Configure local PostgreSQL database server for messages.
++        '';
++      };
++    };
++
++    redis = {
++      createLocally = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Configure local Redis cache server for messages.
++        '';
++      };
++    };
++
++    gunicorn = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [
++          "--name=messages"
++          "--workers=3"
++        ];
++        description = ''
++          Extra arguments to pass to the gunicorn process.
++        '';
++      };
++    };
++
++    celery = {
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          Extra arguments to pass to the celery process.
++        '';
++      };
++    };
++
++    domain = mkOption {
++      type = types.str;
++      description = ''
++        Domain name of the messages instance.
++      '';
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf (
++          types.nullOr (
++            types.oneOf [
++              types.str
++              types.bool
++              types.path
++              types.int
++            ]
++          )
++        );
++
++        options = {
++          DJANGO_CONFIGURATION = mkOption {
++            type = types.str;
++            internal = true;
++            default = "Production";
++            description = "The configuration that Django will use";
++          };
++
++          DJANGO_SETTINGS_MODULE = mkOption {
++            type = types.str;
++            internal = true;
++            default = "messages.settings";
++            description = "The configuration module that Django will use";
++          };
++
++          DJANGO_SECRET_KEY_FILE = mkOption {
++            type = types.path;
++            default =
++              if cfg.secretKeyPath == null then
++                "/var/lib/lasuite-messages/django_secret_key"
++              else
++                cfg.secretKeyPath;
++            description = "The path to the file containing Django's secret key";
++          };
++
++          DJANGO_DATA_DIR = mkOption {
++            type = types.path;
++            default = "/var/lib/lasuite-messages";
++            description = "Path to the data directory";
++            readOnly = true;
++          };
++
++          DJANGO_ALLOWED_HOSTS = mkOption {
++            type = types.listOf types.str;
++            default =
++              if cfg.enableNginx then
++                [
++                  "localhost"
++                  "127.0.0.1"
++                  cfg.domain
++                ]
++              else
++                [ ];
++            defaultText = lib.literalExpression ''
++              if cfg.enableNginx then [ "localhost" "127.0.0.1" cfg.domain ] else [ ]
++            '';
++            apply = list: concatStringsSep "," list;
++            description = "Comma-separated list of hosts that are able to connect to the server";
++          };
++
++          DB_NAME = mkOption {
++            type = types.str;
++            default = "lasuite-messages";
++            description = "Name of the database";
++          };
++
++          DB_USER = mkOption {
++            type = types.str;
++            default = "lasuite-messages";
++            description = "User of the database";
++          };
++
++          DB_HOST = mkOption {
++            type = types.nullOr types.str;
++            default = if cfg.postgresql.createLocally then "/run/postgresql" else null;
++            description = "Host of the database";
++          };
++
++          REDIS_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "unix://${config.services.redis.servers.lasuite-messages.unixSocket}?db=0"
++              else
++                null;
++            description = "URL of the redis backend";
++          };
++
++          CELERY_BROKER_URL = mkOption {
++            type = types.nullOr types.str;
++            default =
++              if cfg.redis.createLocally then
++                "redis+socket://${config.services.redis.servers.lasuite-messages.unixSocket}?db=1"
++              else
++                null;
++            description = "URL of the redis backend for celery";
++          };
++        };
++      };
++      default = { };
++      example = ''
++        {
++          AWS_S3_ENDPOINT_URL = "https://s3.us-west.amazonaws.com";
++        }
++      '';
++      description = ''
++        Configuration options of messages.
++
++        See <https://github.com/suitenumerique/messages/blob/v${cfg.package.version}/docs/env.md>
++
++        `REDIS_URL` and `CELERY_BROKER_URL` are set if `services.lasuite-messages.redis.createLocally` is true.
++        `DB_HOST` is set if `services.lasuite-messages.postgresql.createLocally` is true.
++      '';
++    };
++
++    environmentFiles = mkOption {
++      type = types.listOf types.path;
++      default = [ ];
++      description = ''
++        Path to environment files.
++
++        This can be useful to pass secrets to messages via tools like `agenix` or `sops`.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ manage ];
++
++    systemd.services.lasuite-messages = {
++      description = "Messages from SuiteNumérique";
++      after = [
++        "network-online.target"
++      ]
++      ++ (optional cfg.postgresql.createLocally "postgresql.service")
++      ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wantedBy = [ "multi-user.target" ];
++
++      preStart = ''
++        if [ ! -f .version ]; then
++          touch .version
++        fi
++
++        ${optionalString (cfg.secretKeyPath == null) ''
++          if [[ ! -f /var/lib/lasuite-messages/django_secret_key ]]; then
++            (
++              umask 0377
++              tr -dc A-Za-z0-9 < /dev/urandom | head -c64 | ${pkgs.moreutils}/bin/sponge /var/lib/lasuite-messages/django_secret_key
++            )
++          fi
++        ''}
++        if [ "${cfg.package.version}" != "$(cat .version)" ]; then
++          ${getExe cfg.package} migrate
++          echo -n "${cfg.package.version}" > .version
++        fi
++      '';
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        BindReadOnlyPaths = "${cfg.package}/share/static:/var/lib/lasuite-messages/static";
++
++        ExecStart = utils.escapeSystemdExecArgs (
++          [
++            (lib.getExe' cfg.package "gunicorn")
++            "--bind=${cfg.bind}"
++          ]
++          ++ cfg.gunicorn.extraArgs
++          ++ [ "messages.wsgi:application" ]
++        );
++      }
++      // commonServiceConfig;
++    };
++
++    systemd.services.lasuite-messages-celery = {
++      description = "Messages Celery broker from SuiteNumérique";
++      after = [
++        "network-online.target"
++      ]
++      ++ (optional cfg.postgresql.createLocally "postgresql.service")
++      ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wantedBy = [ "multi-user.target" ];
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [ (lib.getExe' cfg.package "celery") ]
++          ++ cfg.celery.extraArgs
++          ++ [
++            "--app=messages.celery_app"
++            "worker"
++          ]
++        );
++      }
++      // commonServiceConfig;
++    };
++
++    systemd.services.lasuite-messages-beat = {
++      description = "Messages Celery beat from SuiteNumérique";
++      after = [
++        "network-online.target"
++      ]
++      ++ (optional cfg.postgresql.createLocally "postgresql.service")
++      ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wants =
++        (optional cfg.postgresql.createLocally "postgresql.service")
++        ++ (optional cfg.redis.createLocally "redis-lasuite-messages.service");
++      wantedBy = [ "multi-user.target" ];
++
++      environment = pythonEnvironment;
++
++      serviceConfig = {
++        ExecStart = utils.escapeSystemdExecArgs (
++          [ (lib.getExe' cfg.package "celery") ]
++          ++ cfg.celery.extraArgs
++          ++ [
++            "--app=messages.celery_app"
++            "beat"
++          ]
++        );
++      }
++      // commonServiceConfig;
++    };
++
++    services.postgresql = mkIf cfg.postgresql.createLocally {
++      enable = true;
++      ensureDatabases = [ "lasuite-messages" ];
++      ensureUsers = [
++        {
++          name = "lasuite-messages";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
++    services.redis.servers.lasuite-messages = mkIf cfg.redis.createLocally { enable = true; };
++
++    # from https://github.com/suitenumerique/messages/blob/9a04a37b06ef9adce710986b7da78546cb119a55/src/frontend/caddy/Caddyfile
++    services.nginx = mkIf cfg.enableNginx {
++      enable = true;
++
++      virtualHosts.${cfg.domain} = {
++        extraConfig = ''
++          error_page 404 /index.html;
++        '';
++
++        root = cfg.package.frontend;
++
++        locations."/" = {
++          tryFiles = "$uri $uri.html index.html $uri/ =404";
++        };
++
++        locations."/assets/" = {
++          extraConfig = ''
++            add_header Cache-Control "public, max-age=31536000, immutable";
++          '';
++        };
++
++        locations."/static/" = {
++          alias = "${cfg.package}/share/static/";
++        };
++
++        locations."/api" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++
++        locations."/admin" = {
++          proxyPass = "http://${cfg.bind}";
++          recommendedProxySettings = true;
++        };
++      };
++    };
 +  };
 +
 +  meta = {
-+    homepage = "https://github.com/suitenumerique/messages";
-+    changelog = "https://github.com/suitenumerique/messages/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+    platforms = lib.platforms.linux;
++    buildDocsInSandbox = false;
++    maintainers = [ lib.maintainers.soyouzpanda ];
 +  };
-+
-+  frontend = callPackage ./frontend.nix { inherit src version meta; };
-+
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = (self: super: { django = super.django_5; });
-+  };
-+in
-+python.pkgs.buildPythonApplication (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "lasuite-messages";
-+  pyproject = true;
-+  inherit src version;
-+
-+  sourceRoot = "${finalAttrs.src.name}/src/backend";
-+
-+  patches = [
-+    # Allow not to leak secrets into the nix store.
-+    # https://github.com/suitenumerique/messages/pull/814
-+    ./secrets.patch
-+  ];
-+
-+  build-system = with python.pkgs; [ uv-build ];
-+
-+  dependencies =
-+    with python.pkgs;
-+    [
-+      boto3
-+      botocore
-+      celery
-+      cryptography
-+      defusedxml
-+      dj-database-url
-+      django
-+      django-celery-beat
-+      django-celery-results
-+      django-configurations
-+      django-cors-headers
-+      django-countries
-+      django-extensions
-+      django-fernet-encrypted-fields
-+      django-filter
-+      django-lasuite
-+      django-prometheus
-+      django-redis
-+      django-storages
-+      django-timezone-field
-+      djangorestframework
-+      dkimpy
-+      dnspython
-+      drf-spectacular
-+      drf-spectacular-sidecar
-+      google-auth
-+      httpx
-+      opensearch-py
-+      factory-boy
-+      gunicorn
-+      icalendar
-+      jmap-email
-+      jsonschema
-+      nested-multipart-parser
-+      openai
-+      psycopg
-+      pyjwt
-+      pysocks
-+      python-keycloak
-+      python-magic
-+      pyzstd
-+      redis
-+      requests
-+      sentry-sdk
-+      libpff-python
-+      url-normalize
-+      whitenoise
-+      prometheus-client
-+      py-vapid
-+      http-ece
-+    ]
-+    ++ celery.optional-dependencies.redis
-+    ++ django-lasuite.optional-dependencies.all
-+    ++ httpx.optional-dependencies.http2
-+    ++ sentry-sdk.optional-dependencies.django;
-+
-+  pythonRelaxDeps = true;
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.12.0,<0.13.0' 'uv_build' \
-+      --replace-fail 'name = "messages-backend"' 'name = "messages"'
-+  '';
-+
-+  postBuild = ''
-+    export DJANGO_DATA_DIR=$(pwd)/data
-+    ${python.pythonOnBuildForHost.interpreter} manage.py collectstatic --no-input --clear
-+  '';
-+
-+  postInstall =
-+    let
-+      pythonPath = python.pkgs.makePythonPath finalAttrs.passthru.dependencies;
-+    in
-+    ''
-+      mkdir -p $out/{bin,share}
-+      cp ./manage.py $out/bin/.manage.py
-+      cp -r data/static $out/share
-+      chmod +x $out/bin/.manage.py
-+      makeWrapper $out/bin/.manage.py $out/bin/messages \
-+        --prefix PYTHONPATH : "${pythonPath}"
-+      makeWrapper ${lib.getExe python.pkgs.celery} $out/bin/celery \
-+        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
-+      makeWrapper ${lib.getExe python.pkgs.gunicorn} $out/bin/gunicorn \
-+        --prefix PYTHONPATH : "${pythonPath}:$out/${python.sitePackages}"
-+    '';
-+
-+  passthru = {
-+    inherit frontend;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = meta // {
-+    description = "Messages is a full communication platform enabling teams to collaborate on emails through shared or personal mailboxes";
-+    mainProgram = "messages";
-+  };
-+})
-diff --git a/pkgs/by-name/la/lasuite-messages/secrets.patch b/pkgs/by-name/la/lasuite-messages/secrets.patch
-new file mode 100644
-index 000000000000..66488a3e14c8
---- /dev/null
-+++ b/pkgs/by-name/la/lasuite-messages/secrets.patch
-@@ -0,0 +1,199 @@
-+From 03443e4545404ceb7256fb1fe77bfbd34229e1ba Mon Sep 17 00:00:00 2001
-+From: soyouzpanda <soyouzpanda@soyouzpanda.fr>
-+Date: Sat, 3 Oct 2026 12:12:14 +0200
-+Subject: [PATCH] =?UTF-8?q?=E2=9C=A8(backend):=20use=20SecretFileValue=20f?=
-+ =?UTF-8?q?or=20settings=20with=20sensitive=20data?=
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+---
-+ messages/settings.py | 43 ++++++++++++++++----------------
-+ 1 file changed, 22 insertions(+), 21 deletions(-)
-+
-+diff --git a/messages/settings.py b/messages/settings.py
-+index 7d7d0dd8..b7682de3 100644
-+--- a/messages/settings.py
-++++ b/messages/settings.py
-+@@ -19,6 +19,7 @@ from socket import gethostbyname, gethostname
-+ import dj_database_url
-+ import sentry_sdk
-+ from configurations import Configuration, values
-++from lasuite.configuration.values import SecretFileValue
-+ from sentry_sdk.integrations.django import DjangoIntegration
-+ 
-+ from core.utils import JSONValue, OptionalBooleanValue, ThrottleRateValue
-+@@ -309,7 +310,7 @@ class Base(Configuration):
-+     # the public key (and note that rotating it orphans every existing web
-+     # subscription — clients must re-subscribe). Run
-+     # ``derive_vapid_public_key --verify`` to check the configured pair matches.
-+-    PUSH_VAPID_PRIVATE_KEY = values.Value(
-++    PUSH_VAPID_PRIVATE_KEY = SecretFileValue(
-+         None,
-+         environ_name="PUSH_VAPID_PRIVATE_KEY",
-+         environ_prefix=None,
-+@@ -321,7 +322,7 @@ class Base(Configuration):
-+     # Required for Web Push: /config serves it verbatim and never derives it (so
-+     # the web worker need not import the push graph). Obtain it once from the
-+     # private key with the ``derive_vapid_public_key`` management command.
-+-    PUSH_VAPID_PUBLIC_KEY = values.Value(
-++    PUSH_VAPID_PUBLIC_KEY = SecretFileValue(
-+         None,
-+         environ_name="PUSH_VAPID_PUBLIC_KEY",
-+         environ_prefix=None,
-+@@ -344,7 +345,7 @@ class Base(Configuration):
-+ 
-+     # Security
-+     ALLOWED_HOSTS = values.ListValue([])
-+-    SECRET_KEY = values.Value(None)
-++    SECRET_KEY = SecretFileValue(None)
-+     SERVER_TO_SERVER_API_TOKENS = values.ListValue([])
-+ 
-+     # SSRF allowlist: hostnames that bypass the private/internal-IP checks in
-+@@ -380,7 +381,7 @@ class Base(Configuration):
-+                 "messages", environ_name="DB_NAME", environ_prefix=None
-+             ),
-+             "USER": values.Value("dbuser", environ_name="DB_USER", environ_prefix=None),
-+-            "PASSWORD": values.Value(
-++            "PASSWORD": SecretFileValue(
-+                 "dbpass", environ_name="DB_PASSWORD", environ_prefix=None
-+             ),
-+             "HOST": values.Value(
-+@@ -441,11 +442,11 @@ class Base(Configuration):
-+                     environ_name="STORAGE_MESSAGE_IMPORTS_BUCKET_NAME",
-+                     environ_prefix=None,
-+                 ),
-+-                "access_key": values.Value(
-++                "access_key": SecretFileValue(
-+                     environ_name="STORAGE_MESSAGE_IMPORTS_ACCESS_KEY",
-+                     environ_prefix=None,
-+                 ),
-+-                "secret_key": values.Value(
-++                "secret_key": SecretFileValue(
-+                     environ_name="STORAGE_MESSAGE_IMPORTS_SECRET_KEY",
-+                     environ_prefix=None,
-+                 ),
-+@@ -470,11 +471,11 @@ class Base(Configuration):
-+                     environ_name="STORAGE_MESSAGE_BLOBS_BUCKET_NAME",
-+                     environ_prefix=None,
-+                 ),
-+-                "access_key": values.Value(
-++                "access_key": SecretFileValue(
-+                     environ_name="STORAGE_MESSAGE_BLOBS_ACCESS_KEY",
-+                     environ_prefix=None,
-+                 ),
-+-                "secret_key": values.Value(
-++                "secret_key": SecretFileValue(
-+                     environ_name="STORAGE_MESSAGE_BLOBS_SECRET_KEY",
-+                     environ_prefix=None,
-+                 ),
-+@@ -492,7 +493,7 @@ class Base(Configuration):
-+     # deploy/env/backend.defaults (and the matching mta-in.defaults), the
-+     # same way DJANGO_SECRET_KEY is handled. Unset → None → all MTA auth fails
-+     # closed.
-+-    MDA_API_SECRET = values.Value(
-++    MDA_API_SECRET = SecretFileValue(
-+         None, environ_name="MDA_API_SECRET", environ_prefix=None
-+     )
-+ 
-+@@ -528,7 +529,7 @@ class Base(Configuration):
-+     CALDAV_DEFAULT_URL = values.Value(
-+         None, environ_name="CALDAV_DEFAULT_URL", environ_prefix=None
-+     )
-+-    CALDAV_DEFAULT_PASSWORD = values.Value(
-++    CALDAV_DEFAULT_PASSWORD = SecretFileValue(
-+         None, environ_name="CALDAV_DEFAULT_PASSWORD", environ_prefix=None
-+     )
-+     # Public URL of the default calendar web UI (e.g. a hosted Calendars
-+@@ -594,7 +595,7 @@ class Base(Configuration):
-+     MTA_OUT_RELAY_USERNAME = values.Value(
-+         None, environ_name="MTA_OUT_RELAY_USERNAME", environ_prefix=None
-+     )
-+-    MTA_OUT_RELAY_PASSWORD = values.Value(
-++    MTA_OUT_RELAY_PASSWORD = SecretFileValue(
-+         None, environ_name="MTA_OUT_RELAY_PASSWORD", environ_prefix=None
-+     )
-+ 
-+@@ -629,7 +630,7 @@ class Base(Configuration):
-+         environ_name="MESSAGES_SELFCHECK_TO",
-+         environ_prefix=None,
-+     )
-+-    MESSAGES_SELFCHECK_SECRET = values.Value(
-++    MESSAGES_SELFCHECK_SECRET = SecretFileValue(
-+         "self-check-secret-for-dev",
-+         environ_name="MESSAGES_SELFCHECK_SECRET",
-+         environ_prefix=None,
-+@@ -843,7 +844,7 @@ class Base(Configuration):
-+     )
-+ 
-+     # DNS Provider settings
-+-    DNS_SCALEWAY_API_TOKEN = values.Value(
-++    DNS_SCALEWAY_API_TOKEN = SecretFileValue(
-+         None, environ_name="DNS_SCALEWAY_API_TOKEN", environ_prefix=None
-+     )
-+     DNS_SCALEWAY_PROJECT_ID = values.Value(
-+@@ -863,10 +864,10 @@ class Base(Configuration):
-+     AWS_S3_ENDPOINT_URL = values.Value(
-+         environ_name="AWS_S3_ENDPOINT_URL", environ_prefix=None
-+     )
-+-    AWS_S3_ACCESS_KEY_ID = values.Value(
-++    AWS_S3_ACCESS_KEY_ID = SecretFileValue(
-+         environ_name="AWS_S3_ACCESS_KEY_ID", environ_prefix=None
-+     )
-+-    AWS_S3_SECRET_ACCESS_KEY = values.Value(
-++    AWS_S3_SECRET_ACCESS_KEY = SecretFileValue(
-+         environ_name="AWS_S3_SECRET_ACCESS_KEY", environ_prefix=None
-+     )
-+     AWS_S3_REGION_NAME = values.Value(
-+@@ -1201,7 +1202,7 @@ class Base(Configuration):
-+     OIDC_RP_CLIENT_ID = values.Value(
-+         "st_messages", environ_name="OIDC_RP_CLIENT_ID", environ_prefix=None
-+     )
-+-    OIDC_RP_CLIENT_SECRET = values.Value(
-++    OIDC_RP_CLIENT_SECRET = SecretFileValue(
-+         None,
-+         environ_name="OIDC_RP_CLIENT_SECRET",
-+         environ_prefix=None,
-+@@ -1330,7 +1331,7 @@ class Base(Configuration):
-+     KEYCLOAK_CLIENT_ID = values.Value(
-+         None, environ_name="KEYCLOAK_CLIENT_ID", environ_prefix=None
-+     )
-+-    KEYCLOAK_CLIENT_SECRET = values.Value(
-++    KEYCLOAK_CLIENT_SECRET = SecretFileValue(
-+         None,
-+         environ_name="KEYCLOAK_CLIENT_SECRET",
-+         environ_prefix=None,
-+@@ -1345,18 +1346,18 @@ class Base(Configuration):
-+         default=False, environ_name="ENABLE_PROMETHEUS", environ_prefix=None
-+     )
-+ 
-+-    PROMETHEUS_API_KEY = values.Value(
-++    PROMETHEUS_API_KEY = SecretFileValue(
-+         None, environ_name="PROMETHEUS_API_KEY", environ_prefix=None
-+     )
-+ 
-+     # DEPRECATED: ignored since global api_key Channels landed.
-+     # Kept only so AppConfig.ready() can emit a deprecation warning when
-+     # either env var is set. Migrate to a global api_key Channel.
-+-    METRICS_API_KEY = values.Value(
-++    METRICS_API_KEY = SecretFileValue(
-+         None, environ_name="METRICS_API_KEY", environ_prefix=None
-+     )
-+ 
-+-    PROVISIONING_API_KEY = values.Value(
-++    PROVISIONING_API_KEY = SecretFileValue(
-+         None, environ_name="PROVISIONING_API_KEY", environ_prefix=None
-+     )
-+ 
-+@@ -1367,7 +1368,7 @@ class Base(Configuration):
-+     )
-+ 
-+     # AI
-+-    AI_API_KEY = values.Value(None, environ_name="AI_API_KEY", environ_prefix=None)
-++    AI_API_KEY = SecretFileValue(None, environ_name="AI_API_KEY", environ_prefix=None)
-+     AI_BASE_URL = values.Value(None, environ_name="AI_BASE_URL", environ_prefix=None)
-+     AI_MODEL = values.Value(None, environ_name="AI_MODEL", environ_prefix=None)
-+ 
-+-- 
-+2.54.0
-+
++}
