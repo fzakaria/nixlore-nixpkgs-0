@@ -1,15 +1,19 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugin.audiomuseai: v8 -> v10
-Date: Sat, 03 Oct 2026 19:11:45 +0000
-Message-ID: <566599.c5972583240@nixpkgs.nixlore.dev>
-In-Reply-To: <566599@nixpkgs.nixlore.dev>
-References: <566599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pakcs: 3.7.2 -> 3.9.0
+Date: Sat, 03 Oct 2026 21:55:29 +0000
+Message-ID: <566635.c5973849546@nixpkgs.nixlore.dev>
+In-Reply-To: <566635@nixpkgs.nixlore.dev>
+References: <566635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566599#issuecomment-5972583240
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566635#issuecomment-5973849546
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-welp, I don't know, my previous hypothesis about the "package" just being a file with nothing to "build" must be the correct interpretation? it's weird because when it was added a rebuild was triggered : https://github.com/NixOS/nixpkgs/pull/522214#issuecomment-4498249761
+> how can i verify this is the correct upstream?
+
+In the new homepage, the "University of Kiel" link points to Michael Hanus's page (https://www.michaelhanus.de/), where he talks about developing PAKCS, with a link back to the project's new homepage.
+
+Michael Hanus's page is also linked to by the University of Kiel - the original source - itself (https://www.uni-kiel.de/en/person/hanus-michael-3188), which mentions his "leading role in the design of the declarative programming language Curry".
