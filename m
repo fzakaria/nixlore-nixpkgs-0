@@ -1,48 +1,53 @@
-From: "Steven Merino" <115487425+yuuhikaze@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] structurizr-cli: set JAVA_HOME in wrapper
-Date: Sat, 03 Oct 2026 17:41:03 +0000
-Message-ID: <569902.patch.d1f1d4fc149e@nixpkgs.nixlore.dev>
-In-Reply-To: <569902@nixpkgs.nixlore.dev>
-References: <569902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 5.8.7 -> 5.8.8
+Date: Sat, 03 Oct 2026 17:41:04 +0000
+Message-ID: <569903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569902/commits/d1f1d4fc149eac90cc44bb9a9a1ce3e57d159021
-X-GitHub-Login: yuuhikaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569903
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Gradle-generated launcher script prefers $JAVA_HOME over PATH when
-selecting a JVM, so the wrapper's `--prefix PATH` is ignored whenever the
-user's environment already sets JAVA_HOME. If that points at a JDK older than
-21, structurizr-cli fails to start:
+Diff: https://github.com/podman-container-tools/podman/compare/v5.8.7...v5.8.8
 
-  Error: LinkageError occurred while loading main class com.structurizr.cli.StructurizrCliApplication
-          java.lang.UnsupportedClassVersionError: com/structurizr/cli/StructurizrCliApplication
-          has been compiled by a more recent version of the Java Runtime
-          (class file version 65.0), this version of the Java Runtime only
-          recognizes class file versions up to 61.0
+Changelog: https://github.com/podman-container-tools/podman/blob/v5.8.8/RELEASE_NOTES.md
 
-Nix builds do not inherit the user's environment, so versionCheckHook never
-sees an ambient JAVA_HOME and the breakage does not surface at build time.
+Fixes [CVE-2026-94603](https://github.com/podman-container-tools/podman/security/advisories/GHSA-2cvf-wqm6-wr9g)
 
-Setting JAVA_HOME explicitly makes the wrapper independent of the ambient
-environment, as done for other JVM applications in Nixpkgs.
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/st/structurizr-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
-index 5db3e8af4252..56aae51b8796 100644
---- a/pkgs/by-name/st/structurizr-cli/package.nix
-+++ b/pkgs/by-name/st/structurizr-cli/package.nix
-@@ -93,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r build/install/structurizr-cli $out/lib/structurizr-cli
- 
-     makeBinaryWrapper $out/lib/structurizr-cli/bin/structurizr-cli $out/bin/structurizr-cli \
-+      --set JAVA_HOME "${jre.home}" \
-       --prefix PATH : "${
-         lib.makeBinPath [
-           coreutils
+GitHub: https://github.com/NixOS/nixpkgs/pull/569903
+base-commit: ddd9de6e512699ca27f4956dc74b48618d91c3c9
