@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.32.0 -> 0.32.1
-Date: Sat, 03 Oct 2026 09:56:44 +0000
-Message-ID: <553803.c5967986167@nixpkgs.nixlore.dev>
-In-Reply-To: <553803@nixpkgs.nixlore.dev>
-References: <553803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-08-18
+Date: Sat, 03 Oct 2026 11:36:13 +0000
+Message-ID: <554025.c5968777454@nixpkgs.nixlore.dev>
+In-Reply-To: <554025@nixpkgs.nixlore.dev>
+References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553803#issuecomment-5967986167
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025#issuecomment-5968777454
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking over @booxter! I was struggling to find time for it.
+OK. Will do a rebase and start an eval. Please no changes until I push the rebase, the situation is messy enough as it is.
