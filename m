@@ -1,34 +1,48 @@
-From: "Mikael Brockman" <mikael@brockman.se>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket-minimal: enable Darwin again
-Date: Sat, 03 Oct 2026 18:40:43 +0000
-Message-ID: <569922.patch.d5739cd3c552@nixpkgs.nixlore.dev>
-In-Reply-To: <569922@nixpkgs.nixlore.dev>
-References: <569922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-09-22 -> 0-unstable-2026-10-02
+Date: Sat, 03 Oct 2026 18:40:45 +0000
+Message-ID: <569690.c5972278554@nixpkgs.nixlore.dev>
+In-Reply-To: <569690@nixpkgs.nixlore.dev>
+References: <569690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569922/commits/d5739cd3c5528783cfbb20ac755cb508185a34ed
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569690#issuecomment-5972278554
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pointer-size configure probe failed at runtime because libz used /libz.1.dylib as its Darwin install name. This was fixed by 2059f74acd03767be9bd0149b904c6585146bb8f. Remove the now-obsolete platform exclusion.
----
- pkgs/by-name/ra/racket/minimal.nix | 5 -----
- 1 file changed, 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/racket/minimal.nix b/pkgs/by-name/ra/racket/minimal.nix
-index 6b047e3e8f06..05d203da2750 100644
---- a/pkgs/by-name/ra/racket/minimal.nix
-+++ b/pkgs/by-name/ra/racket/minimal.nix
-@@ -160,10 +160,5 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ rc-zb ];
-     mainProgram = "racket";
-     platforms = lib.platforms.all;
--    /*
--      > checking size of void *... 0
--      > Something has gone wrong getting the pointer size; see config.log
--    */
--    badPlatforms = lib.platforms.darwin;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569690`
+Commit: [`26b2b0d65d0436694f3b3c1a15adbbafbb8802f8`](https://github.com/NixOS/nixpkgs/commit/26b2b0d65d0436694f3b3c1a15adbbafbb8802f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26b2b0d65d0436694f3b3c1a15adbbafbb8802f8..pull/569690/head))
+Merge: [`5a662790462da10aa5ad6ec317a7dad457916abc`](https://github.com/NixOS/nixpkgs/commit/5a662790462da10aa5ad6ec317a7dad457916abc)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/37144871222/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searxng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searxng
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- searxng
