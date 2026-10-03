@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "plant99" <plant99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave{,-origin}: 1.96.59 -> 1.96.61
-Date: Sat, 03 Oct 2026 16:14:32 +0000
-Message-ID: <569664.merged.1791044072@nixpkgs.nixlore.dev>
-In-Reply-To: <569664@nixpkgs.nixlore.dev>
-References: <569664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: Add stripExclude for data files in pydicom
+Date: Sat, 03 Oct 2026 16:15:17 +0000
+Message-ID: <569797.rc4173883733@nixpkgs.nixlore.dev>
+In-Reply-To: <569797.rc4173632411@nixpkgs.nixlore.dev>
+References: <569797@nixpkgs.nixlore.dev> <569797.rc4173632411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569664
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569797#discussion_r4173883733
+X-GitHub-Login: plant99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93387463df92a371a74aa42e48765a087468b8ba.
+> diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
+> @@ -27,88 +27,97 @@ let
+> [...]
+> +      mainProgram = "pydicom";
+> +      homepage = "https://pydicom.github.io";
+> +      changelog = "https://github.com/pydicom/pydicom/releases/tag/${finalAttrs.src.tag}";
+> +      license = lib.licenses.mit;
+> +      maintainers = with lib.maintainers; [ bcdarwin ];
+> +    };
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+
+true, I'll change it.
