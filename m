@@ -1,19 +1,15 @@
-From: "mmclinton" <mmclinton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fetchFromGitea -> fetchFromCodeberg
-Date: Sat, 03 Oct 2026 17:22:00 +0000
-Message-ID: <569892.r5401846794@nixpkgs.nixlore.dev>
-In-Reply-To: <569892@nixpkgs.nixlore.dev>
-References: <569892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free5gc-udm: 1.4.5 -> 1.4.6
+Date: Sat, 03 Oct 2026 17:24:25 +0000
+Message-ID: <569736.merged.1791048265@nixpkgs.nixlore.dev>
+In-Reply-To: <569736@nixpkgs.nixlore.dev>
+References: <569736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569892#pullrequestreview-5401846794
-X-GitHub-Login: mmclinton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-spectral-mic change LGTM. I evaluated the parent and the head: src and package drvPaths are unchanged for all 13 packages.
-
-Reviewed-by: mmclinton <mmclinton@users.noreply.github.com>
+Merged into master as 63980d099f1739b89530b988e9aa852bb50b5693.
