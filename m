@@ -1,60 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.justbases: 0.15.2 -> 0.15.3
-Date: Sat, 03 Oct 2026 00:09:15 +0000
-Message-ID: <569625.patch.4a385f032ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <569625@nixpkgs.nixlore.dev>
-References: <569625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.justbytes: 0.15.2 -> 0.15.3
+Date: Sat, 03 Oct 2026 00:11:01 +0000
+Message-ID: <569626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569625/commits/4a385f032ccb0b9bbc2e72086f2d042180ae657c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569626
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mulkieran/justbases/compare/v0.15.2...v0.15.3
+Diff: https://github.com/mulkieran/justbytes/compare/v0.15.2...v0.15.3
 
-Changelog: https://github.com/mulkieran/justbases/blob/v0.15.3/CHANGES.txt
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/justbases/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/justbases/default.nix b/pkgs/development/python-modules/justbases/default.nix
-index 3a863a5de1e7..b7778ccfa8d6 100644
---- a/pkgs/development/python-modules/justbases/default.nix
-+++ b/pkgs/development/python-modules/justbases/default.nix
-@@ -2,24 +2,29 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  unittestCheckHook,
-+  setuptools,
-+  pytestCheckHook,
-   hypothesis,
- }:
- 
- buildPythonPackage rec {
-   pname = "justbases";
--  version = "0.15.2";
--  format = "setuptools";
-+  version = "0.15.3";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mulkieran";
-     repo = "justbases";
-     tag = "v${version}";
--    hash = "sha256-XraUh3beI2JqKPRHYN5W3Tn3gg0GJCwhnhHIOFdzh6U=";
-+    hash = "sha256-5BiX6TD528PP+4fxHC73dmnQIZFRJmO+oH3kBs8TqVw=";
-   };
- 
-+  build-system = [
-+    setuptools
-+  ];
-+
-   nativeCheckInputs = [
--    unittestCheckHook
-+    pytestCheckHook
-     hypothesis
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/569626
+base-commit: 4379d026b3ff838d5a8655451280c4fdf2e3e96a
