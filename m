@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/doc-support: Add official styleguide rendered for documentation
-Date: Sat, 03 Oct 2026 14:46:52 +0000
-Message-ID: <567515.rc4173593216@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 15:54:26 +0000
+Message-ID: <567515.rc4173819874@nixpkgs.nixlore.dev>
 In-Reply-To: <567515.rc4173195895@nixpkgs.nixlore.dev>
 References: <567515@nixpkgs.nixlore.dev> <567515.rc4173195895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515#discussion_r4173593216
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567515#discussion_r4173819874
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,13 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        cp -t out ./style.css ./anchor.min.js ./anchor-use.js
 > +      ${pandoc}/bin/pandoc --include-in-header=${./style-guide-style.html} --include-before-body=${./header-styleguide.html} ${../styleguide.md}  > out/styleguide.html
 
-One argument I could see for using pandoc to render in-tree "readme"-style documents (originally intended to be rendered as GitHub Flavoured Markdown) is that pandoc natively supports GFM, and even supports transcoding to other markdown formats.
-
-If we use that argument, I'd expect to see:
-- A pandoc lua filter to fixup relative links ([prior art](https://github.com/nix-community/nixvim/tree/1cdfef1a6eb583d65b606b04fc97687491479d62/docs/fix-links))
-- Explicit  `-f --from` and `-t --to` flags (see [pandoc manual](https://pandoc.org/MANUAL.html#option--from)).
-
-
-E.g., `--from gfm --to commonmark_x`, or better yet, explicitly list the supported "to" extensions.
-
-> Extensions can be individually enabled or disabled by appending `+EXTENSION` or `-EXTENSION` to the format name. See [Extensions](https://pandoc.org/MANUAL.html#extensions)
+Its another renderer with subtle differences to the current one. If there are specific gfm features missing report them. Right now i would rather accept slightly broken rendering to avoid more complexity creeping in. docs.nixos.org will have native gfm support as well.
