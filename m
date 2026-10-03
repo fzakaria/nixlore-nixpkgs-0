@@ -1,15 +1,24 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: enable cgo to fix zstd decompression crash
-Date: Sat, 03 Oct 2026 07:25:37 +0000
-Message-ID: <569661.merged.1791012337@nixpkgs.nixlore.dev>
-In-Reply-To: <569661@nixpkgs.nixlore.dev>
-References: <569661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: enable cgo to fix zstd decompression crash
+Date: Sat, 03 Oct 2026 07:26:01 +0000
+Message-ID: <569691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569661
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569691
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fec6a6b25ad70c0c7e36ad1c0c3604b8675a56dd.
+Bot-based backport to `release-26.05`, triggered by a label in #569661.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/569691
+base-commit: d01b2422772931db2474ccad36b5ac05b53e8582
