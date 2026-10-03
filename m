@@ -1,41 +1,56 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.ebpf-headers: init
-Date: Sat, 03 Oct 2026 12:44:59 +0000
-Message-ID: <569786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux: install vmlinux in the dev output for all kernels
+Date: Sat, 03 Oct 2026 12:45:00 +0000
+Message-ID: <569786.patch.429ac51fa88e@nixpkgs.nixlore.dev>
+In-Reply-To: <569786@nixpkgs.nixlore.dev>
+References: <569786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786/commits/429ac51fa88e5480e1abadacd0f75d2f93ede443
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This adds `vmlinux.h` extracted from BTF for downstream consumers such as systemd. Discussed multiple times in #404715 #404864.
-
-This is part 1.
-Next part is to introduce `linuxPackages.systemd` (part 2), after that: enable nsresourced/mountfsd with a test (part 3), finally: NixOS can default to the current kernel's systemd (part 4).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Tested basic functionality in a further chain
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Previously vmlinux (and therefore its .BTF section) was only copied to the
+dev output for modular kernels. BPF CO-RE consumers need the kernel's BTF
+regardless of whether modules are enabled, so always populate $dev.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/569786
-base-commit: 85125d2682af00cfe17e4f94a9d18ea0a1de5419
+ pkgs/os-specific/linux/kernel/build.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index 390238c89ba0..21e8b11290c8 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -188,11 +188,13 @@ lib.makeOverridable (
+       "pic"
+     ];
+ 
+-    ${if isModular then "outputs" else null} = [
++    # `dev` carries `vmlinux` (with its .BTF section) so that BPF consumers
++    # (e.g. systemd's nsresourced/mountfsd) can derive a matching vmlinux.h.
++    outputs = [
+       "out"
+       "dev"
+-      "modules"
+-    ];
++    ]
++    ++ lib.optional isModular "modules";
+ 
+     # We remove a bunch of stuff that is symlinked from other places to save space,
+     # which trips the broken symlink check. So, just skip it. We'll know if it explodes.
+@@ -357,10 +359,11 @@ lib.makeOverridable (
+       cd $buildRoot
+     '';
+ 
+-    postInstall = optionalString isModular ''
++    postInstall = ''
+       mkdir -p $dev
+       cp vmlinux $dev/
+-
++    ''
++    + optionalString isModular ''
+       mkdir -p $dev/lib/modules/${modDirVersion}/build/scripts
+       # Installing from source dir instead of $buildRoot so as to omit intermediate artifacts.
+       cp -rL ../scripts/gdb/ $dev/lib/modules/${modDirVersion}/build/scripts
