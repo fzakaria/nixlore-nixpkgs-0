@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] batman-adv, kanidm, garage: add herbetom as maintainer
-Date: Sat, 03 Oct 2026 22:06:33 +0000
-Message-ID: <569975.reopened.1791065193@nixpkgs.nixlore.dev>
-In-Reply-To: <569975@nixpkgs.nixlore.dev>
-References: <569975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: fix runtime packaging
+Date: Sat, 03 Oct 2026 22:08:09 +0000
+Message-ID: <569937.c5973968514@nixpkgs.nixlore.dev>
+In-Reply-To: <569937@nixpkgs.nixlore.dev>
+References: <569937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569975
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569937#issuecomment-5973968514
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Also, if you're using LLMs you need to disclose https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
