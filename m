@@ -1,44 +1,39 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma-admin-fe: fix node-sass related build failure
-Date: Sat, 03 Oct 2026 20:47:01 +0000
-Message-ID: <569953.c5973333554@nixpkgs.nixlore.dev>
-In-Reply-To: <569953@nixpkgs.nixlore.dev>
-References: <569953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_12: 12.3.4 -> 12.9.0
+Date: Sat, 03 Oct 2026 20:47:07 +0000
+Message-ID: <569773.c5973334329@nixpkgs.nixlore.dev>
+In-Reply-To: <569773@nixpkgs.nixlore.dev>
+References: <569773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569953#issuecomment-5973333554
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569773#issuecomment-5973334329
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 569953`
-Commit: [`7632faaa78602bc842ed702d0787f089a1733124`](https://github.com/NixOS/nixpkgs/commit/7632faaa78602bc842ed702d0787f089a1733124) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7632faaa78602bc842ed702d0787f089a1733124..pull/569953/head))
-Merge: [`9be230f2275324df8101bc59ef96c855df8cec11`](https://github.com/NixOS/nixpkgs/commit/9be230f2275324df8101bc59ef96c855df8cec11)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/37152182272/attempts/1
+Command: `nixpkgs-review pr 569773 --additional-package pnpm.tests`
+Commit: `cad5641946de022699a23f8337887ab94c9cbb25`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 7 tests built:
 
-- akkoma-admin-fe
+- pnpm.tests.pnpm.pnpm-empty-lockfile
+- pnpm.tests.pnpm.pnpm_11_v4
+- pnpm.tests.version
+- pnpm.tests.pnpm.pnpm-fixup-state-db
+- pnpm.tests.pnpm.pnpm-workspaces.structured
+- pnpm.tests.pnpm.pnpm-workspaces.legacy
+- pnpm.tests.pnpm.pnpm_11_v3
 
----
-### `aarch64-linux`
+  ✅ 3 packages built:
 
-  :white_check_mark: 1 package built:
-
-- akkoma-admin-fe
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- akkoma-admin-fe
+- tests.pnpm.pnpm_12_v4 (pnpm.tests.pnpm.pnpm_12_v4)
+- pnpm_12
+- zulip
