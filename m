@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lukaswrz" <lukaswrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.568.3 -> 2.580.1
-Date: Sat, 03 Oct 2026 12:27:04 +0000
-Message-ID: <568771.c5969152587@nixpkgs.nixlore.dev>
-In-Reply-To: <568771@nixpkgs.nixlore.dev>
-References: <568771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscache: Introduce "package" option
+Date: Sat, 03 Oct 2026 12:53:30 +0000
+Message-ID: <568782.r5400869156@nixpkgs.nixlore.dev>
+In-Reply-To: <568782@nixpkgs.nixlore.dev>
+References: <568782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568771#issuecomment-5969152587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568782#pullrequestreview-5400869156
+X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #569781
+Approved.
+
+Reviewed-by: lukaswrz <lukaswrz@users.noreply.github.com>
