@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: 1.43.3 -> 1.57.1
-Date: Sat, 03 Oct 2026 11:21:48 +0000
-Message-ID: <569751.closed.1791026508@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 11:21:50 +0000
+Message-ID: <569751.reopened.1791026510@nixpkgs.nixlore.dev>
 In-Reply-To: <569751@nixpkgs.nixlore.dev>
 References: <569751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
