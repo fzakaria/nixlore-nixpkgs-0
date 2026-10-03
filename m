@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.30.0 -> 4.34.1
-Date: Sat, 03 Oct 2026 17:35:19 +0000
-Message-ID: <566690.merged.1791048919@nixpkgs.nixlore.dev>
-In-Reply-To: <566690@nixpkgs.nixlore.dev>
-References: <566690@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_COSMIC_Desktop_1.8.0_=E2=86=92_1.9.0?=
+Date: Sat, 03 Oct 2026 17:53:05 +0000
+Message-ID: <566668.closed.1791049985@nixpkgs.nixlore.dev>
+In-Reply-To: <566668@nixpkgs.nixlore.dev>
+References: <566668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566690
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566668
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f59cea6bd3fd4a8d3161f439cf311e1cbf941e5.
+Closed.
