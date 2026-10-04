@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: fix darwin build
-Date: Sun, 04 Oct 2026 15:14:37 +0000
-Message-ID: <566242.merged.1791126877@nixpkgs.nixlore.dev>
-In-Reply-To: <566242@nixpkgs.nixlore.dev>
-References: <566242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{22,23,git}.compiler-rt: fix no-libc build on aarch64-linux
+Date: Sun, 04 Oct 2026 15:21:12 +0000
+Message-ID: <566346.merged.1791127272@nixpkgs.nixlore.dev>
+In-Reply-To: <566346@nixpkgs.nixlore.dev>
+References: <566346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566242
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566346
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b49caca0a16a6d2851af4da599f32e1aaace3f4.
+Merged into master as 8addc2a0f3c927e9153a90ce38e8005b48c68899.
