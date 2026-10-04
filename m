@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiovodafone: 3.3.4 -> 3.3.5
-Date: Sun, 04 Oct 2026 14:44:39 +0000
-Message-ID: <570167.c5981206071@nixpkgs.nixlore.dev>
-In-Reply-To: <570167@nixpkgs.nixlore.dev>
-References: <570167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.zeroconf: 0.151.3 -> 0.151.5
+Date: Sun, 04 Oct 2026 14:46:13 +0000
+Message-ID: <570170.r5406713892@nixpkgs.nixlore.dev>
+In-Reply-To: <570170@nixpkgs.nixlore.dev>
+References: <570170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570167#issuecomment-5981206071
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570170#pullrequestreview-5406713892
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570167`
-Commit: `f9f328b2719ef9eed3419830d7c719c785b147e9`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.aiovodafone
-- python313Packages.aiovodafone
-- tests.home-assistant-components.vodafone_station
+The PR's base branch is set to `master`, but this PR causes 1342 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
