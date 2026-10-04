@@ -1,48 +1,50 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-optical-flow-sdk: modernize
-Date: Sun, 04 Oct 2026 16:01:34 +0000
-Message-ID: <570209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-optical-flow-sdk: modernize
+Date: Sun, 04 Oct 2026 16:01:35 +0000
+Message-ID: <570209.patch.e7610283d95f@nixpkgs.nixlore.dev>
+In-Reply-To: <570209@nixpkgs.nixlore.dev>
+References: <570209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570209/commits/e7610283d95f0c9dfd7a81bd9a063fe5e2e767ac
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570209
-base-commit: 2f45e44cc987ef65a0fad53b519c2052e2f97fe8
+ pkgs/by-name/nv/nvidia-optical-flow-sdk/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/nv/nvidia-optical-flow-sdk/package.nix b/pkgs/by-name/nv/nvidia-optical-flow-sdk/package.nix
+index b347142c62a5..18ca469cee41 100644
+--- a/pkgs/by-name/nv/nvidia-optical-flow-sdk/package.nix
++++ b/pkgs/by-name/nv/nvidia-optical-flow-sdk/package.nix
+@@ -9,18 +9,25 @@ stdenv.mkDerivation {
+   pname = "nvidia-optical-flow-sdk";
+   version = "2.0";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "NVIDIAOpticalFlowSDK";
+     rev = "edb50da3cf849840d680249aa6dbef248ebce2ca";
+-    sha256 = "0hv0m0k9wl2wjhhl886j7ymngnf2xz7851nfh57s1gy5bv9lgdgz";
++    hash = "sha256-/7VH017Fv6BPgc6Ggs7vwtlnqz/SIEQhlFxQniaoYEM=";
+   };
+ 
+   # # We only need the header files. The library files are
+   # # in the nvidia_x11 driver.
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/include
+     cp -R * $out/include
++
++    runHook postInstall
+   '';
+ 
+   # Makes setupCudaHook propagate nvidia-optical-flow-sdk together with cuda
