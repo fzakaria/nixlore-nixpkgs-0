@@ -1,49 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-cloud-webrisk: 1.22.0 -> 1.23.0
-Date: Sun, 04 Oct 2026 15:11:53 +0000
-Message-ID: <570183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-cloud-webrisk: 1.22.0 -> 1.23.0
+Date: Sun, 04 Oct 2026 15:11:54 +0000
+Message-ID: <570183.patch.2482c3e8b640@nixpkgs.nixlore.dev>
+In-Reply-To: <570183@nixpkgs.nixlore.dev>
+References: <570183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570183/commits/2482c3e8b64046c6f9f91029f8d67233ec92090f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-webrisk-v1.23.0/packages/google-cloud-webrisk/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570183
-base-commit: 859f96b823f7f3d861a322fbbbd885cba056f73f
+ .../python-modules/google-cloud-webrisk/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-webrisk/default.nix b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
+index b1bd9f39a93e..7314459a84b8 100644
+--- a/pkgs/development/python-modules/google-cloud-webrisk/default.nix
++++ b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-webrisk";
+-  version = "1.22.0";
++  version = "1.23.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "google_cloud_webrisk";
+     inherit (finalAttrs) version;
+-    hash = "sha256-OjJcQDXpbtq4RB8Cev6UgCqvDByOXmoJ306oFlQtryQ=";
++    hash = "sha256-jowNu8MYpDCZyavpD2RUSm5HkkuxUrDO3NOOYO8y5rM=";
+   };
+ 
+   build-system = [ setuptools ];
