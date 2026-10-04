@@ -1,36 +1,47 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio: 0.87.0 -> 0.88.0
-Date: Sun, 04 Oct 2026 21:02:41 +0000
-Message-ID: <570286.patch.80443ee6890a@nixpkgs.nixlore.dev>
-In-Reply-To: <570286@nixpkgs.nixlore.dev>
-References: <570286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-qube-heatpump: 1.14.0 -> 1.15.0
+Date: Sun, 04 Oct 2026 21:02:51 +0000
+Message-ID: <570244.c5984353470@nixpkgs.nixlore.dev>
+In-Reply-To: <570244@nixpkgs.nixlore.dev>
+References: <570244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570286/commits/80443ee6890a88b5915bd1276e56460c520fd41d
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570244#issuecomment-5984353470
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/portfolio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 8ea8500f1608e031f0a5d87f469d5c6421dd15a2 → 0c41c297576e3c58ecdbb8fa8f034a05316336e4
 
-diff --git a/pkgs/by-name/po/portfolio/package.nix b/pkgs/by-name/po/portfolio/package.nix
-index adcd3005eff7..ed443cca1c8e 100644
---- a/pkgs/by-name/po/portfolio/package.nix
-+++ b/pkgs/by-name/po/portfolio/package.nix
-@@ -48,11 +48,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "PortfolioPerformance";
--  version = "0.87.0";
-+  version = "0.88.0";
- 
-   src = fetchurl {
-     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
--    hash = "sha256-HCgMc8w7rT2vkM1PglsR8CaAOTqpe/KMZg90vC+R55I=";
-+    hash = "sha256-F3DZVIijg/O5fl56GzD5/RIiAKFviAeMqkgjlR6a6sI=";
-   };
- 
-   nativeBuildInputs = [
+Expand this for a reproducible command.
+```sh
+npb --base 8ea8500f1608e031f0a5d87f469d5c6421dd15a2 --head 2872e79c7b40eeab21503ae19437a8581d90df84 --patch 2872e79c7b40eeab21503ae19437a8581d90df84...0c41c297576e3c58ecdbb8fa8f034a05316336e4 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 3 packages
+- `python313Packages.python-qube-heatpump`
+- `python314Packages.python-qube-heatpump`
+- `tests.home-assistant-components.hr_energy_qube`
+
+### `aarch64-linux`
+
+✅ → ✅ · 3 packages
+- `python313Packages.python-qube-heatpump`
+- `python314Packages.python-qube-heatpump`
+- `tests.home-assistant-components.hr_energy_qube`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 2 packages
+- `python313Packages.python-qube-heatpump`
+- `python314Packages.python-qube-heatpump`
