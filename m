@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rmsd: 1.6.5 -> 1.7.0
-Date: Sun, 04 Oct 2026 12:10:14 +0000
-Message-ID: <569990.merged.1791115814@nixpkgs.nixlore.dev>
-In-Reply-To: <569990@nixpkgs.nixlore.dev>
-References: <569990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mint-l-icons: 1.8.3 -> 1.8.4
+Date: Sun, 04 Oct 2026 12:27:45 +0000
+Message-ID: <569632.merged.1791116865@nixpkgs.nixlore.dev>
+In-Reply-To: <569632@nixpkgs.nixlore.dev>
+References: <569632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569990
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569632
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60cc17f37aabe54892a229d55442e8e78bb4935f.
+Merged into master as 92b25956429c167b7843d627dad5c02e016b9c8b.
