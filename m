@@ -1,51 +1,51 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages.clang: remove Perl and Python from out and lib for the Darwin bootstrap
-Date: Sun, 04 Oct 2026 23:50:05 +0000
-Message-ID: <570320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages.clang: drop the Perl version of scan-build
+Date: Sun, 04 Oct 2026 23:50:06 +0000
+Message-ID: <570320.patch.3129b95d7d23@nixpkgs.nixlore.dev>
+In-Reply-To: <570320@nixpkgs.nixlore.dev>
+References: <570320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570320/commits/3129b95d7d2374454ee4cdf13557bc6148083b76
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/ca474301078806847f2408ed4c7664ae34ed259c broke the Darwin stdenv bootstrap by adding Perl and Python to Clang, which are not in the stdenv’s list of allowed requisites. The fix is to delete the Perl script and move the remaining Python scripts to the `python` output.
-
-I tested by building the Darwin stdenv and Clang on Linux. All scripts in the `python` output have patched shebangs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Aside from causing problems with the Darwin bootstrap due to not being
+in allowed requisites, the Perl implementation expects to find some of
+its commands in `libexec` relative to its location, but `libexec` is in
+the lib output of Clang. It probably doesn’t even work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570320
-base-commit: 60e406c80c94ce04ee48613bc84cbd858d02e8f9
+ pkgs/development/compilers/llvm/common/clang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index fd2e4e6ec81b..21c6f7f17c54 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -12,7 +12,6 @@
+   release_version,
+   version,
+   python3,
+-  perl,
+   buildLlvmPackages,
+   fixDarwinDylibNames,
+   enableManpages ? false,
+@@ -114,7 +113,6 @@ stdenv.mkDerivation (
+       libxml2
+       libllvm
+       python3
+-      perl
+     ];
+ 
+     strictDeps = true;
+@@ -188,6 +186,8 @@ stdenv.mkDerivation (
+         mv $out/bin/set-xcode-analyzer $python/bin
+       fi
+       mv $out/share/clang/*.py $python/share/clang
++      # Delete the Perl implementation of scan-build. It doesn’t even work when libexec is in a separate output.
++      rm -rf $out/bin/scan-build $lib/libexec
+     ''
+     + lib.optionalString (lib.versionOlder release_version "22") ''
+       rm $out/bin/c-index-test
