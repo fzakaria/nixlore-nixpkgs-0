@@ -1,21 +1,21 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
-Date: Fri, 02 Oct 2026 23:26:35 +0000
-Message-ID: <519655.r5397743638@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 03:44:26 +0000
+Message-ID: <519655.c5976258985@nixpkgs.nixlore.dev>
 In-Reply-To: <519655@nixpkgs.nixlore.dev>
 References: <519655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#pullrequestreview-5397743638
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#issuecomment-5976258985
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't run it interactively, but I ran the tests and verified the resulting systemd configuration. LGTM
+Thanks!
 
-There is a small thing, which is that list elements aren't escaped (e.g., if the API key contains `"` then it breaks I think). Doesn't seem like a big problem considering it's only for that field and I don't think `"` is part of the allowed chars for gemini api keys, so we can leave it as-is.
+I added the `_secret` list example, and I went ahead and fixed the shell escaping bug while I was at it. No reason to leave that gap.
 
-Left another nitpick regarding the example, but once that's fixed I'll merge 🎉 
+I was having some trouble getting it to work with the previous method. It's working now by using `jq` for formatting, and sending everything uniformly through dynaconf's `@json` converter. No more big stack of converters for each type.
 
-Thanks for all the work, this PR is awesome!
+As a nice side effect, floats don't get truncated any more at 6 decimals. Also, subjectively, the code is a bit easier to read if anyone wants to modify it in the future. Both shell escaping and the float truncation are now exercised in the test too.
