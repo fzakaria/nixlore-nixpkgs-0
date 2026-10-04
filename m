@@ -1,78 +1,48 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers.writeNu: fix scripts given as a file
-Date: Sun, 04 Oct 2026 19:54:42 +0000
-Message-ID: <570257.patch.b1b6be49fec8@nixpkgs.nixlore.dev>
-In-Reply-To: <570257@nixpkgs.nixlore.dev>
-References: <570257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.87.0 -> 1.88.0
+Date: Sun, 04 Oct 2026 19:54:45 +0000
+Message-ID: <570084.c5983795853@nixpkgs.nixlore.dev>
+In-Reply-To: <570084@nixpkgs.nixlore.dev>
+References: <570084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570257/commits/b1b6be49fec861e082fb4d8cb5cf60fa8f98797b
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570084#issuecomment-5983795853
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: hectorgray <194114763+hectorgray@users.noreply.github.com>
----
- pkgs/build-support/writers/scripts.nix | 14 +++++++-------
- pkgs/build-support/writers/test.nix    | 19 +++++++++++++++++++
- 2 files changed, 26 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index c27938f78b1e..9f2bbd7a8076 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -877,16 +877,16 @@ rec {
-   */
-   writeNu =
-     name: argsOrScript:
--    # Separate the shebang from doc comments attached to `main`.
-     if lib.isAttrs argsOrScript && !lib.isDerivation argsOrScript then
--      script:
-       makeScriptWriter (
--        argsOrScript // { interpreter = "${lib.getExe pkgs.nushell} --no-config-file"; }
--      ) name "\n${script}"
-+        argsOrScript
-+        // {
-+          # Separate the shebang from doc comments attached to `main`.
-+          interpreter = "${lib.getExe pkgs.nushell} --no-config-file\n";
-+        }
-+      ) name
-     else
--      makeScriptWriter {
--        interpreter = "${lib.getExe pkgs.nushell} --no-config-file";
--      } name "\n${argsOrScript}";
-+      writeNu name { } argsOrScript;
- 
-   /**
-     Like writeScriptBin but the first line is a shebang to nu
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 63623f8ba236..7ec0d359719d 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -473,6 +473,25 @@ recurseIntoAttrs {
-         ''
-       )
-     );
-+
-+    nuDocComment =
-+      let
-+        script = writeNu "test-writers-nushell-path-doc-comment" (
-+          writeText "test" ''
-+            # Doc comment example
-+            def main [] {}
-+          ''
-+        );
-+      in
-+      runCommand "test-writers-nushell-path-doc-comment" { } ''
-+        ${script} --help > help
-+        grep -F "Doc comment example" help
-+        if grep -F "#!" help; then
-+          echo "shebang included in Nushell doc comment" >&2
-+          exit 1
-+        fi
-+        touch $out
-+      '';
-   };
- 
-   data = recurseIntoAttrs {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c7551a4`](https://github.com/Defelo/nixpkgs-review-gha/commit/c7551a465d9ea64e0dbeb49dda8df0b516df16f7))
+
+Command: `nixpkgs-review pr 570084`
+Commit: [`c80976d787c5ff177a06c93d0f8f3d5e9ec1199a`](https://github.com/NixOS/nixpkgs/commit/c80976d787c5ff177a06c93d0f8f3d5e9ec1199a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c80976d787c5ff177a06c93d0f8f3d5e9ec1199a..pull/570084/head))
+Merge: [`ec0b36b4c33e56c32ba98e5c762568e5b97e44e0`](https://github.com/NixOS/nixpkgs/commit/ec0b36b4c33e56c32ba98e5c762568e5b97e44e0)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/37229566175/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lakectl
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lakectl
