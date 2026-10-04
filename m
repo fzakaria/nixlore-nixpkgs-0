@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.31.2 -> 1.31.4
-Date: Sun, 04 Oct 2026 19:55:21 +0000
-Message-ID: <570258.patch.b0f48d487015@nixpkgs.nixlore.dev>
-In-Reply-To: <570258@nixpkgs.nixlore.dev>
-References: <570258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.87.0 -> 1.88.0
+Date: Sun, 04 Oct 2026 19:56:27 +0000
+Message-ID: <570084.r5407901225@nixpkgs.nixlore.dev>
+In-Reply-To: <570084@nixpkgs.nixlore.dev>
+References: <570084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570258/commits/b0f48d487015ad634085070e16c2dd0f2b22c446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570084#pullrequestreview-5407901225
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 02e3b3559568..88b5c3e011f5 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.31.2";
--  hash = "sha256-NQ3p5uSS6T7Lt2fKu9oBISzx2QCkZmf5oREplrJhAwQ=";
--  npmDepsHash = "sha256-ygWPlouxmkfHntxBz8QgjU5Or/aPZIqct9n9VRpV6lI=";
--  vendorHash = "sha256-SKTMCjtVL6lGRm7xNF1ZDDRTgKVYzCgfLHjiSlIxtvE=";
-+  version = "1.31.4";
-+  hash = "sha256-39zLKLLLa/PvVth3QyxylZd3ZLiuzk/QWLDi2NMD1G8=";
-+  npmDepsHash = "sha256-2DyhtKKGLx+6BQI7XpPhWibipdaK4izV3oOgIKZiMTc=";
-+  vendorHash = "sha256-6XbYOO/W0ytuDtOxxQpi/mosvjDSmdErAPZVZFwio1o=";
- }
+Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
