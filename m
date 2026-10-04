@@ -1,26 +1,29 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: remove refs to LLVM static libs that bloated closure
-Date: Sun, 04 Oct 2026 10:50:46 +0000
-Message-ID: <562660.c5979181419@nixpkgs.nixlore.dev>
-In-Reply-To: <562660@nixpkgs.nixlore.dev>
-References: <562660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.comfy-kitchen: add rocm build support
+Date: Sun, 04 Oct 2026 12:43:46 +0000
+Message-ID: <562637.c5980049597@nixpkgs.nixlore.dev>
+In-Reply-To: <562637@nixpkgs.nixlore.dev>
+References: <562637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562660#issuecomment-5979181419
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562637#issuecomment-5980049597
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swapping it to dynamic and eating the cost again is ok, don't want to block that, sorry. pkgsStatic.bcc as a simple end user option with no ref to llvm.lib would be good to keep working.
+## `nixpkgs-review` result
 
-prior issues / PRs: 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- #164141
-- #230616
-- #178007
-- #162607
-- #229758
-- #12085
+Command: `nixpkgs-review --extra-nixpkgs-config '{ rocmSupport = true; }'`
+Commit: `9f12044dcbd957fbfa9bfd0e24994bf2409914f3`
 
-here be dragons
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.comfy-kitchen
+- python313Packages.comfy-kitchen
+- comfyui
