@@ -1,15 +1,25 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome{38,40,41,42,43,44,45,46,47}Extensions: drop
-Date: Sun, 04 Oct 2026 14:13:39 +0000
-Message-ID: <567532.c5980919020@nixpkgs.nixlore.dev>
-In-Reply-To: <567532@nixpkgs.nixlore.dev>
-References: <567532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/treewide: use `lib.getExe` or `lib.getExe'` when possible
+Date: Sun, 04 Oct 2026 14:36:42 +0000
+Message-ID: <567511.rc4178086284@nixpkgs.nixlore.dev>
+In-Reply-To: <567511.rc4174786818@nixpkgs.nixlore.dev>
+References: <567511@nixpkgs.nixlore.dev> <567511.rc4174786818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567532#issuecomment-5980919020
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567511#discussion_r4178086284
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll personally find a way to work around this, of course, but I'd still like to call for more nuance here: there are some very specific LTS distro versions in wide corporate use. So, say, support for shell version 42 would be valuable, 43-to-45 probably not, 46 would be valuable again, etc. So there's no call to retain support for every historic shell version, just a small handful of specific ones, with eventual expiry
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -29,7 +29,7 @@ merging is handled.
+>  `types.pathInStore`
+>  
+>  :   A path that is contained in the Nix store. This can be a top-level store
+> -    path like `pkgs.hello` or a descendant like `"${pkgs.hello}/bin/hello"`.
+> +    path like `pkgs.hello` or a descendant like `lib.getExe pkgs.hello`.
+
+I agree with your comments, and it was one of my concerns when making these changes. I have clarified a bit in both of these places.
+
+In this one specifically, I'm torn between having `lib.getExe` come first or second tho, but I followed your suggestion for now.
