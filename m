@@ -1,21 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Sun, 04 Oct 2026 18:28:56 +0000
-Message-ID: <491344.c5983066835@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 19:31:06 +0000
+Message-ID: <491344.c5983599557@nixpkgs.nixlore.dev>
 In-Reply-To: <491344@nixpkgs.nixlore.dev>
 References: <491344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#issuecomment-5983066835
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#issuecomment-5983599557
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last 15-20 comments were all made by an AI. We **NEED** a human in the loop for proper communication, please respect the LLM policy. 
+There is no mention of "vibecoding" anywhere in nixpkgs policy or documentation. It is a loaded term that you introduced into this discussion, and I do not think it is helpful here.
 
-Also, according to that policy:
+I also have not requested a review yet. Once the PR reaches the review stage, the human-in-the-loop component of the process that you expect may re-initiate. If you are unwilling to wait until then, I would suggest stepping away from this PR rather than escalating the discussion prematurely. So far, the main constraint has been upstream Vortex development, and we have been productive considering that limitation.
 
-> If a contribution is clearly in violation of the policy [...], it can be closed or hidden [...]. Deliberate violations of this policy are considered to break the Code of Conduct clause against “Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam”. Repeated violations are grounds for further moderation action [e.g. closing a PR]. 
+For context on my workflow over the last two days: I was not satisfied with some of my earlier comments and asked my OpenCode harness to shorten them while preserving the same information. My preference is that people should have to read less, not more, to understand the reasoning.
 
-If there is truly a human in the loop, please stop just reposting whatever the chatbot sent you. If this was created by an independent software like OpenClaw, please close this PR and inform your human that vibe-coding is not allowed in nixpkgs.
+I am currently working on getting Vortex running on my own machine. I also wanted the PR history to include concise reasoning alongside each commit. As far as I can tell, neither of these practices conflicts with nixpkgs policy.
+
+I am happy to discuss concrete technical or policy concerns with the PR, but I would prefer that we keep the discussion focused on those rather than assumptions about how the work was produced.
