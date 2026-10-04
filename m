@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {samply, jotdown, typical, skate, python-launcher}: adopt
-Date: Sun, 04 Oct 2026 17:54:03 +0000
-Message-ID: <565527.r5407416945@nixpkgs.nixlore.dev>
-In-Reply-To: <565527@nixpkgs.nixlore.dev>
-References: <565527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.islpy: 2026.1 -> 2026.2.2
+Date: Sun, 04 Oct 2026 18:06:43 +0000
+Message-ID: <565275.rc4178729692@nixpkgs.nixlore.dev>
+In-Reply-To: <565275.rc4178313222@nixpkgs.nixlore.dev>
+References: <565275@nixpkgs.nixlore.dev> <565275.rc4178313222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527#pullrequestreview-5407416945
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#discussion_r4178729692
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+> @@ -20,16 +20,29 @@
+> [...]
+> +  ''
+> +  # nanobind < 3.0 compat
+> +  + ''
+> +    substituteInPlace stubgen/stubgen.py \
+> +      --replace-fail \
+> +        "self.bind(" \
+> +        "self.import_object("
+> +  '';
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+WDYM? Would it work if one override the `nanobind` version with a more recent one?
