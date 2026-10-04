@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig 2.18: breaks Chromium font selection
-Date: Sat, 03 Oct 2026 23:58:35 +0000
-Message-ID: <541553.closed.1791071915@nixpkgs.nixlore.dev>
-In-Reply-To: <541553@nixpkgs.nixlore.dev>
-References: <541553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phosh: migrate to services.desktopManager namespace
+Date: Sun, 04 Oct 2026 19:09:45 +0000
+Message-ID: <541498.c5983403711@nixpkgs.nixlore.dev>
+In-Reply-To: <541498@nixpkgs.nixlore.dev>
+References: <541498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541553
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541498#issuecomment-5983403711
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@yzx9 I'd really like to get this in before next freeze, and seems @ArmelClo has gone MIA - Any chance you could rebase this PR against master and reopen it?
