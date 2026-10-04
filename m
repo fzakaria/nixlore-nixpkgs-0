@@ -1,48 +1,56 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.llama-cpp-python: modernize
-Date: Sun, 04 Oct 2026 16:09:58 +0000
-Message-ID: <570212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.llama-cpp-python: modernize
+Date: Sun, 04 Oct 2026 16:09:59 +0000
+Message-ID: <570212.patch.dad04114ebf5@nixpkgs.nixlore.dev>
+In-Reply-To: <570212@nixpkgs.nixlore.dev>
+References: <570212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570212/commits/dad04114ebf5f4ba7d8acba3fbb368e0966efe13
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570212
-base-commit: 147ca5929ebdbb307bd022ee99eceb1a354b8944
+ .../python-modules/llama-cpp-python/default.nix          | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+index 0f997b0c55c7..e653fe0c5e36 100644
+--- a/pkgs/development/python-modules/llama-cpp-python/default.nix
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -34,15 +34,16 @@
+   cudaPackages ? { },
+ 
+ }:
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "llama-cpp-python";
+   version = "0.3.23";
++  __structuredAttrs = true;
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "abetlen";
+     repo = "llama-cpp-python";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LqSgohfTv02RNZGMjKG0Pq2vHuIX+446uI2Q3KRmnzI=";
+     fetchSubmodules = true;
+   };
+@@ -132,11 +133,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python bindings for llama.cpp";
+     homepage = "https://github.com/abetlen/llama-cpp-python";
+-    changelog = "https://github.com/abetlen/llama-cpp-python/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/abetlen/llama-cpp-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       booxter
+       kirillrdy
+     ];
+   };
+-}
++})
