@@ -1,30 +1,19 @@
-From: "nemonical" <admin@nemonical.art>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add `isSystemUser = true`
-Date: Sun, 04 Oct 2026 10:36:20 +0000
-Message-ID: <570121.patch.594ed52471ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyphanet: add `isSystemUser = true`
+Date: Sun, 04 Oct 2026 10:36:37 +0000
+Message-ID: <570121.r5405540218@nixpkgs.nixlore.dev>
 In-Reply-To: <570121@nixpkgs.nixlore.dev>
 References: <570121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570121/commits/594ed52471ff0bded094e1ed9a410420056ec3c6
-X-GitHub-Login: nemonical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570121#pullrequestreview-5405540218
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/hyphanet.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/nixos/modules/services/networking/hyphanet.nix b/nixos/modules/services/networking/hyphanet.nix
-index 5ba93439c1a1..1343ff07d0aa 100644
---- a/nixos/modules/services/networking/hyphanet.nix
-+++ b/nixos/modules/services/networking/hyphanet.nix
-@@ -43,6 +43,7 @@ in
-     };
- 
-     users.users.${userName} = {
-+      isSystemUser = true;
-       group = userName;
-       description = "Hyphanet daemon user";
-       home = varDir;
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
