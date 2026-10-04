@@ -1,27 +1,51 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.323 -> 1.5.324
-Date: Sun, 04 Oct 2026 19:49:42 +0000
-Message-ID: <570100.c5983754472@nixpkgs.nixlore.dev>
-In-Reply-To: <570100@nixpkgs.nixlore.dev>
-References: <570100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paseo: fix runtime closure size and daemon start
+Date: Sun, 04 Oct 2026 19:52:48 +0000
+Message-ID: <570256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570100#issuecomment-5983754472
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570256
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The \`librelane\` build failure reported here is unrelated to this \`netgen-vlsi\` bump — \`netgen-vlsi\` itself built fine. It's a pre-existing breakage on master: \`librelane\` depends on \`openroad\`, and \`openroad\`'s \`dbSta\` test suite segfaults inside Boost.JSON's array allocator when built with the current default \`gcc16\` + \`boost\` 1.91 (a GCC 16 miscompilation of Boost.JSON 1.91's internal array code, triggered by \`dbSta::reportCellUsage()\`'s JSON report). Reproduced and bisected with a standalone test case:
+closes #570078
 
-| Boost | GCC | Result |
-|---|---|---|
-| 1.91 | 15 | pass |
-| 1.91 | 16 | **segfault** |
-| 1.92 | 16 | pass |
+LLM assisted.
 
-Fix is upstream in two PRs: #570254 (add Boost 1.92.0) and #570255 (bump default boost to 1.92). Once those land, this \`netgen-vlsi\` bump should be safe to merge as-is.
+## Things done
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570256
+base-commit: 466eaf945dddfd32abd006bd94cc55660fdb56c8
