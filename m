@@ -1,31 +1,30 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] phpExtensions.uv: switch rev to tag
-Date: Sun, 04 Oct 2026 21:36:33 +0000
-Message-ID: <570295.patch.2c1cff812821@nixpkgs.nixlore.dev>
-In-Reply-To: <570295@nixpkgs.nixlore.dev>
-References: <570295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: skip hanging tests
+Date: Sun, 04 Oct 2026 21:36:36 +0000
+Message-ID: <570292.c5984643105@nixpkgs.nixlore.dev>
+In-Reply-To: <570292@nixpkgs.nixlore.dev>
+References: <570292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570295/commits/2c1cff812821d2a9b53f87b812b9ecd27d3dd368
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570292#issuecomment-5984643105
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/uv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/uv/default.nix b/pkgs/development/php-packages/uv/default.nix
-index c9ef4f37d9d8..6df152012adb 100644
---- a/pkgs/development/php-packages/uv/default.nix
-+++ b/pkgs/development/php-packages/uv/default.nix
-@@ -12,7 +12,7 @@ buildPecl rec {
-   src = fetchFromGitHub {
-     owner = "amphp";
-     repo = "ext-uv";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-CM81dStUgQpLIb7s6jlWkP3v4WyyxjZ+3EX80tdSPc0=";
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570292`
+Commit: `737541ca56ecfe02dd7ff5a92f01d313cce13d1f`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.credsweeper
+- credsweeper
+- python313Packages.credsweeper
+- adscan
