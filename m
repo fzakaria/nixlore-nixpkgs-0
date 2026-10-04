@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 5.2.0 -> 5.2.1
-Date: Sun, 04 Oct 2026 13:33:02 +0000
-Message-ID: <559210.merged.1791120782@nixpkgs.nixlore.dev>
-In-Reply-To: <559210@nixpkgs.nixlore.dev>
-References: <559210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gnome: 50.4 -> 51.0
+Date: Sun, 04 Oct 2026 14:12:30 +0000
+Message-ID: <559510.c5980903976@nixpkgs.nixlore.dev>
+In-Reply-To: <559510@nixpkgs.nixlore.dev>
+References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559210
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510#issuecomment-5980903976
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88c454aa251498744f5b6b602147eb7ae48cea2e.
+That would be bad for rebuilds.  We have all x86_64-linux binaries for this branch in cache.nixos.org currently...
