@@ -1,15 +1,17 @@
-From: "pkel" <pkel@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: fix runtime packaging
-Date: Sun, 04 Oct 2026 06:11:34 +0000
-Message-ID: <569937.closed.1791094294@nixpkgs.nixlore.dev>
-In-Reply-To: <569937@nixpkgs.nixlore.dev>
-References: <569937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redshift: drop and rename service to gammastep
+Date: Sun, 04 Oct 2026 06:20:28 +0000
+Message-ID: <569651.rc4176403593@nixpkgs.nixlore.dev>
+In-Reply-To: <569651.patch.2d71acae3f1e@nixpkgs.nixlore.dev>
+References: <569651@nixpkgs.nixlore.dev> <569651.patch.2d71acae3f1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569937
-X-GitHub-Login: pkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569651#discussion_r4176403593
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/desktops/gammastep.nix b/nixos/modules/services/desktops/gammastep.nix
+
+yknow, let's also move this to `services/desktops` instead, because Gammastep works on Wayland as well, and there are a couple X-agnostic services in that tree (like Dunst)
