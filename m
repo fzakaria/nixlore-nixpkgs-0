@@ -1,32 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keym: fix invalid unstable version scheme
-Date: Sun, 04 Oct 2026 15:04:46 +0000
-Message-ID: <570180.patch.e6c60b8b2a65@nixpkgs.nixlore.dev>
-In-Reply-To: <570180@nixpkgs.nixlore.dev>
-References: <570180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: 2026.09.01 -> 2026.10.01
+Date: Sun, 04 Oct 2026 15:07:31 +0000
+Message-ID: <570098.merged.1791126451@nixpkgs.nixlore.dev>
+In-Reply-To: <570098@nixpkgs.nixlore.dev>
+References: <570098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570180/commits/e6c60b8b2a65bc6c6bf5b8c92a4425f40a6ec85d
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570098
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/ke/keym/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ke/keym/package.nix b/pkgs/by-name/ke/keym/package.nix
-index 4e9c12b4b39f..35027b138b5e 100644
---- a/pkgs/by-name/ke/keym/package.nix
-+++ b/pkgs/by-name/ke/keym/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation {
-   pname = "keym";
--  version = "unstable-2022-07-10";
-+  version = "0-unstable-2022-06-10";
- 
-   src = fetchFromGitHub {
-     owner = "cwkx";
+Merged into master as 4dd1904e348de9e32990d1591a4d918553def909.
