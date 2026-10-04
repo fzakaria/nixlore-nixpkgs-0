@@ -1,38 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: replace assert_has_calls with plain pytest asserts
-Date: Sun, 04 Oct 2026 09:16:48 +0000
-Message-ID: <569973.c5978440840@nixpkgs.nixlore.dev>
-In-Reply-To: <569973@nixpkgs.nixlore.dev>
-References: <569973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-burnin: 0.4.0 -> 0.4.4
+Date: Sun, 04 Oct 2026 09:17:43 +0000
+Message-ID: <569942.rc4176906973@nixpkgs.nixlore.dev>
+In-Reply-To: <569942.rc4176876432@nixpkgs.nixlore.dev>
+References: <569942@nixpkgs.nixlore.dev> <569942.rc4176876432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569973#issuecomment-5978440840
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569942#discussion_r4176906973
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/tt/tt-burnin/package.nix b/pkgs/by-name/tt/tt-burnin/package.nix
+> @@ -1,27 +1,27 @@
+> [...]
+>    lib,
+>    fetchFromGitHub,
+> -  python3Packages,
+> +  python313Packages,
+>    versionCheckHook,
+>  }:
+> -python3Packages.buildPythonApplication (finalAttrs: {
+> +python313Packages.buildPythonApplication (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hi,
 
-Command: `nixpkgs-review pr 569973`
-Commit: `f393260b36bcf3c3637454e2d060375099b6ec9d`
+This is not related to this package only to `python3Packages.jsons` & `python3Packages.typish`
 
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 8 packages built:
-
-- lixPackageSets.git.nixos-rebuild-ng
-- lixPackageSets.stable.nixos-rebuild-ng (lixPackageSets.lix_2_95.nixos-rebuild-ng, lixPackageSets.latest.nixos-rebuild-ng)
-- nixos-rebuild-ng
-- lixPackageSets.lix_2_94.nixos-rebuild-ng
-- tests.testers.lycheeLinkCheck.network
-- tests.trivial-builders.references
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+Best Regards
