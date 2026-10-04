@@ -1,19 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] dawarich: fix for GHSA-x483-3xv3-vp52
-Date: Sun, 04 Oct 2026 14:26:17 +0000
-Message-ID: <567878.r5406649521@nixpkgs.nixlore.dev>
-In-Reply-To: <567878@nixpkgs.nixlore.dev>
-References: <567878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdisplays: 1.1.3 -> 1.3.0
+Date: Sun, 04 Oct 2026 14:26:27 +0000
+Message-ID: <567876.r5406650325@nixpkgs.nixlore.dev>
+In-Reply-To: <567876@nixpkgs.nixlore.dev>
+References: <567876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567878#pullrequestreview-5406649521
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567876#pullrequestreview-5406650325
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I don't really have time to test this extensively atm, but from a cursory glance it looks good
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
