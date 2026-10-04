@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tau-radio: unvendor openssl
-Date: Sun, 04 Oct 2026 22:15:53 +0000
-Message-ID: <570282.c5985034456@nixpkgs.nixlore.dev>
-In-Reply-To: <570282@nixpkgs.nixlore.dev>
-References: <570282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: increase NR_CPUS from 384 -> 512
+Date: Sun, 04 Oct 2026 22:17:51 +0000
+Message-ID: <570302.r5408517224@nixpkgs.nixlore.dev>
+In-Reply-To: <570302@nixpkgs.nixlore.dev>
+References: <570302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570282#issuecomment-5985034456
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570302#pullrequestreview-5408517224
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 1907 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
