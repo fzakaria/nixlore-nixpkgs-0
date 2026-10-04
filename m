@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markpad: init at 2.7.6
-Date: Sun, 04 Oct 2026 00:06:09 +0000
-Message-ID: <566384.c5974845846@nixpkgs.nixlore.dev>
-In-Reply-To: <566384@nixpkgs.nixlore.dev>
-References: <566384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: add darwin support
+Date: Sun, 04 Oct 2026 00:28:59 +0000
+Message-ID: <566473.c5974996305@nixpkgs.nixlore.dev>
+In-Reply-To: <566473@nixpkgs.nixlore.dev>
+References: <566473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566384#issuecomment-5974845846
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566473#issuecomment-5974996305
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7685
+@BohdanTkachenko please see https://github.com/NixOS/nixpkgs/pull/566473#pullrequestreview-5402991988
