@@ -1,15 +1,30 @@
-From: "cmm" <cmm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome{38,40,41,42,43,44,45,46,47}Extensions: drop
-Date: Sun, 04 Oct 2026 10:51:49 +0000
-Message-ID: <567532.c5979191035@nixpkgs.nixlore.dev>
-In-Reply-To: <567532@nixpkgs.nixlore.dev>
-References: <567532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcslib: 8.9 -> 8.10
+Date: Sun, 04 Oct 2026 11:18:48 +0000
+Message-ID: <567492.c5979386903@nixpkgs.nixlore.dev>
+In-Reply-To: <567492@nixpkgs.nixlore.dev>
+References: <567492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567532#issuecomment-5979191035
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567492#issuecomment-5979386903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thunze @jtojnar I realize keeping extension catalogs for old shell versions indefinitely would not be a good idea, but expiry should take into account non-NixOS users.  Ubuntu LTS versions, for example, are LTS, and now people who use home-manager-atop-nixpkgs-unstable on top of the still-totally-supported Ubuntu 22.04 (and which the corporate IT will not let them upgrade, natch) are screwed for no apparent good reason.  like, what exact problem does this removal solve?
+@returntoreality wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: returntoreality is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
