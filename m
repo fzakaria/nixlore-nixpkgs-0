@@ -1,15 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grafana: 13.1.6 -> 13.2.3
-Date: Sun, 04 Oct 2026 13:18:45 +0000
-Message-ID: <569875.c5980378747@nixpkgs.nixlore.dev>
-In-Reply-To: <569875@nixpkgs.nixlore.dev>
-References: <569875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: 26.09.12 -> 26.10.01
+Date: Sun, 04 Oct 2026 13:20:58 +0000
+Message-ID: <569938.r5406224032@nixpkgs.nixlore.dev>
+In-Reply-To: <569938@nixpkgs.nixlore.dev>
+References: <569938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569875#issuecomment-5980378747
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569938#pullrequestreview-5406224032
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What sort of error messages might pop up if these plugins go missing from an existing installation? Prometheus looks like the most likely plugin to generate surprise failures on updates.
+Changes requested.
+
+The update script could be cleaned up, but otherwise looks good to me
