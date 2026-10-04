@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgtcalc: 0.2.0-unstable-2026-08-07 -> 0.1.0-unstable-2026-08-07
-Date: Sun, 04 Oct 2026 18:02:09 +0000
-Message-ID: <570219.c5982846644@nixpkgs.nixlore.dev>
-In-Reply-To: <570219@nixpkgs.nixlore.dev>
-References: <570219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.6 -> 0.10.7
+Date: Sun, 04 Oct 2026 18:03:35 +0000
+Message-ID: <570205.r5407443581@nixpkgs.nixlore.dev>
+In-Reply-To: <570205@nixpkgs.nixlore.dev>
+References: <570205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570219#issuecomment-5982846644
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570205#pullrequestreview-5407443581
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dwoffinden wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dwoffinden is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: dwoffinden is a maintainer of all touched packages on the master branch.
+[diff](https://github.com/zxcalc/pyzx/compare/v0.10.6...v0.10.7)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
