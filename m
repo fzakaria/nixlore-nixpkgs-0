@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 16.1.1 -> 16.1.2
-Date: Sun, 04 Oct 2026 02:03:58 +0000
-Message-ID: <570020.patch.b69675c864f8@nixpkgs.nixlore.dev>
-In-Reply-To: <570020@nixpkgs.nixlore.dev>
-References: <570020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uzdoom: 5.0.2 -> 5.0.3
+Date: Sun, 04 Oct 2026 02:04:20 +0000
+Message-ID: <569976.c5975622048@nixpkgs.nixlore.dev>
+In-Reply-To: <569976@nixpkgs.nixlore.dev>
+References: <569976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570020/commits/b69675c864f877fe386a110825c84022e1986684
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569976#issuecomment-5975622048
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/groonga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/groonga/package.nix b/pkgs/by-name/gr/groonga/package.nix
-index 521c923b8da7..74ff5b5934e7 100644
---- a/pkgs/by-name/gr/groonga/package.nix
-+++ b/pkgs/by-name/gr/groonga/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "groonga";
--  version = "16.1.1";
-+  version = "16.1.2";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
--    hash = "sha256-94u5rLxaW0xued2W++xQ2YvYB/+bqV3JMfD43zDhzI8=";
-+    hash = "sha256-MxM6806HcFIsXoAJbrbZTsiMUwIBrsga1DCtcHP5Mgo=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 569976`
+Commit: [`87a5b565f0799a2fd3f25da50a36406562bbb666`](https://github.com/NixOS/nixpkgs/commit/87a5b565f0799a2fd3f25da50a36406562bbb666) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87a5b565f0799a2fd3f25da50a36406562bbb666..pull/569976/head))
+Merge: [`9d09a74a3a34165f646d1e8e5d30371e7574dba0`](https://github.com/NixOS/nixpkgs/commit/9d09a74a3a34165f646d1e8e5d30371e7574dba0)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/37169368417/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uzdoom
