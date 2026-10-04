@@ -1,19 +1,15 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatten-references-graph: split_paths always returns all three keys
-Date: Sun, 04 Oct 2026 11:36:35 +0000
-Message-ID: <570081.r5405777419@nixpkgs.nixlore.dev>
-In-Reply-To: <570081@nixpkgs.nixlore.dev>
-References: <570081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.28.28 -> 1.28.37
+Date: Sun, 04 Oct 2026 11:42:04 +0000
+Message-ID: <570068.c5979562312@nixpkgs.nixlore.dev>
+In-Reply-To: <570068@nixpkgs.nixlore.dev>
+References: <570068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570081#pullrequestreview-5405777419
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570068#issuecomment-5979562312
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense.
-
-Reviewed-by: adrian-gierakowski <adrian-gierakowski@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
