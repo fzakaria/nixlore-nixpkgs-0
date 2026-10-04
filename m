@@ -1,57 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.oci8: 3.4.0 -> 3.4.1
-Date: Sun, 04 Oct 2026 20:50:59 +0000
-Message-ID: <570277.c5984258930@nixpkgs.nixlore.dev>
-In-Reply-To: <570277@nixpkgs.nixlore.dev>
-References: <570277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.paddlepaddle: remove cudatoolkit
+Date: Sun, 04 Oct 2026 20:52:30 +0000
+Message-ID: <570269.c5984271179@nixpkgs.nixlore.dev>
+In-Reply-To: <570269@nixpkgs.nixlore.dev>
+References: <570269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570277#issuecomment-5984258930
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570269#issuecomment-5984271179
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 570277`
-Commit: [`fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88`](https://github.com/NixOS/nixpkgs/commit/fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88..pull/570277/head))
-Merge: [`b7efec0163e475493902b32c62907f7320cf7c5b`](https://github.com/NixOS/nixpkgs/commit/b7efec0163e475493902b32c62907f7320cf7c5b)
-
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/37233252817
+Command: `nixpkgs-review pr 570269 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --tests`
+Commit: `657f3163a5a6da7ab0481f85578e8587d27d5687`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  ✅ 1 package built:
 
-- php82Extensions.oci8
-- php83Extensions.oci8
-- phpExtensions.oci8 (php84Extensions.oci8)
-- php85Extensions.oci8
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.oci8
-- php83Extensions.oci8
-- phpExtensions.oci8 (php84Extensions.oci8)
-- php85Extensions.oci8
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.oci8
-- php83Extensions.oci8
-- phpExtensions.oci8 (php84Extensions.oci8)
-- php85Extensions.oci8
+- python313Packages.paddlepaddle
