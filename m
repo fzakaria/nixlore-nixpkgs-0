@@ -1,27 +1,17 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.31.0 -> 2.32.0
-Date: Sun, 04 Oct 2026 22:47:38 +0000
-Message-ID: <570173.c5985291093@nixpkgs.nixlore.dev>
-In-Reply-To: <570173@nixpkgs.nixlore.dev>
-References: <570173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.1.2-11 -> 1.1.7-7
+Date: Sun, 04 Oct 2026 22:47:54 +0000
+Message-ID: <570214.r5408611205@nixpkgs.nixlore.dev>
+In-Reply-To: <570214@nixpkgs.nixlore.dev>
+References: <570214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570173#issuecomment-5985291093
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570214#pullrequestreview-5408611205
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570173`
-Commit: `86b7294a17c399b15462131fcce328b294704f68`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- sesh
+Reviewed-by: crertel <crertel@users.noreply.github.com>
