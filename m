@@ -1,22 +1,15 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad: fix auto_connect failures
-Date: Sun, 04 Oct 2026 07:50:10 +0000
-Message-ID: <564824.rc4176630551@nixpkgs.nixlore.dev>
-In-Reply-To: <564824.rc4172117774@nixpkgs.nixlore.dev>
-References: <564824@nixpkgs.nixlore.dev> <564824.rc4172117774@nixpkgs.nixlore.dev>
+Subject: Re: openimageio: security issues < 3.1.16.0
+Date: Sun, 04 Oct 2026 14:39:05 +0000
+Message-ID: <564867.closed.1791124745@nixpkgs.nixlore.dev>
+In-Reply-To: <564867@nixpkgs.nixlore.dev>
+References: <564867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564824#discussion_r4176630551
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564867
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
-> @@ -94,6 +96,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        --fish $compdir/mullvad.fish
->    '';
->  
-> +  fixupPhase = ''
-
-Switched to `preFixup`.
+Closed.
