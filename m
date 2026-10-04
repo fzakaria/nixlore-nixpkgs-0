@@ -1,67 +1,154 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] cudaPackages.cudnn: only ignore libcuda for releases which need it
-Date: Sun, 04 Oct 2026 14:24:47 +0000
-Message-ID: <570160.patch.79c9525c3b9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] cudaPackages.libcublasmp: assert supported capabilities and NCCL version
+Date: Sun, 04 Oct 2026 14:24:48 +0000
+Message-ID: <570160.patch.4c09dda315a1@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/79c9525c3b9b19146020ffc31347e75ff6d2566c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/4c09dda315a10c90595d066a449eb7efcdfeb893
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libcudnn_engines_runtime_compiled links directly against libcuda.so.1
-from 9.27.0.
-
-Document the 9.23+ change to static-linking compatibility, the CUDA 13
-driver requirement since 9.26, and the CUDA_HOME requirement of the
-causal Conv1d engines since 9.24.
+cuBLASMp supports compute capability 7.5+ with CUDA 13 and 7.0+ with
+CUDA 12, and requires NCCL 2.29.2 or newer since 0.8.0.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../cuda-modules/packages/cudnn.nix           | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/development/cuda-modules/README.md       |   2 -
+ .../cuda-modules/packages/libcublasmp.nix     | 103 ++++++++++++------
+ 2 files changed, 70 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/cudnn.nix b/pkgs/development/cuda-modules/packages/cudnn.nix
-index 33b870f7097a..f7a68876382a 100644
---- a/pkgs/development/cuda-modules/packages/cudnn.nix
-+++ b/pkgs/development/cuda-modules/packages/cudnn.nix
-@@ -43,8 +43,9 @@ buildRedist (
-       ${lib.getExe patchelf} ''${!outputLib:?}/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
-     '';
+diff --git a/pkgs/development/cuda-modules/README.md b/pkgs/development/cuda-modules/README.md
+index 7f89552ea13c..e4cf737e9f9c 100644
+--- a/pkgs/development/cuda-modules/README.md
++++ b/pkgs/development/cuda-modules/README.md
+@@ -38,8 +38,6 @@ not straightforward to include. These packages are:
+   - `mft_oem`: unsure of purpose; contains FHS paths.
+   - `mft`: unsure of purpose; contains FHS paths.
+   - `nvidia_driver`: we don't use the drivers from the CUDA releases; irrelevant.
+-- `cublasmp`:
+-  - `libcublasmp`: `nvshmem` isn't packaged.
+ - `cudnn`:
+   - `cudnn_samples`: requires FreeImage, which is abandoned and not packaged.
  
--    # libcudnn_engines_runtime_compiled links directly against the driver library, which is provided at runtime.
--    autoPatchelfIgnoreMissingDeps = [ "libcuda.so.1" ];
-+    # From 9.27.0, libcudnn_engines_runtime_compiled links directly against the driver library, which is provided at
-+    # runtime.
-+    autoPatchelfIgnoreMissingDeps = lib.optionals (cudnnAtLeast "9.27") [ "libcuda.so.1" ];
+diff --git a/pkgs/development/cuda-modules/packages/libcublasmp.nix b/pkgs/development/cuda-modules/packages/libcublasmp.nix
+index 6e51b76cd48c..fb171c29d039 100644
+--- a/pkgs/development/cuda-modules/packages/libcublasmp.nix
++++ b/pkgs/development/cuda-modules/packages/libcublasmp.nix
+@@ -1,43 +1,80 @@
+ {
+-  lib,
++  backendStdenv,
+   buildRedist,
++  cudaAtLeast,
++  cudaMajorVersion,
++  lib,
+   libcublas,
+   nccl,
+ }:
+-buildRedist {
+-  redistName = "cublasmp";
+-  pname = "libcublasmp";
++buildRedist (
++  finalAttrs:
++  let
++    inherit (backendStdenv) cudaCapabilities;
++    cublasmpAtLeast = lib.versionAtLeast finalAttrs.version;
++  in
++  {
++    redistName = "cublasmp";
++    pname = "libcublasmp";
++
++    outputs = [
++      "out"
++      "dev"
++      "include"
++      "lib"
++    ];
++
++    # NOTE: cuBLASMp has not depended on NVSHMEM since 0.8.0:
++    # https://docs.nvidia.com/cuda/cublasmp/release_notes/index.html
++    buildInputs = [
++      libcublas
++      nccl
++    ];
  
-     # CuDNN depends on libnvrtc.so at runtime, as mentioned here in one small error description
-     # https://docs.nvidia.com/deeplearning/cudnn/backend/latest/api/cudnn-graph-library.html
-@@ -73,6 +74,24 @@ buildRedist (
-     #   We don't need to check the CUDA version to see if it falls within some supported range -- if a user decides
-     #   to do static linking against some odd combination of CUDA 11 and cuDNN, that's on them.
-     #
-+    #   From 9.23.0, the forward compatibility promise covers only the dynamic build: the static build supports linking
-+    #   only against the CUDA release it was built with (12.9 and 13.4.1 for 9.27.0).
-+    #
-+    # NOTE:
-+    #
-+    #   From 9.26.0, the build for CUDA 13 requires Linux driver 615.71.09 or newer (9.25.1 and earlier required
-+    #   580.65.06 or newer, matching the CUDA 13 minor version compatibility requirement; the 9.25.0 preview release
-+    #   required 615 or newer). The driver is not known at evaluation time, so we cannot assert on it.
-+    #
-+    # NOTE:
-+    #
-+    #   From 9.24.0, the causal Conv1d engines are compiled at runtime with NVRTC and locate the CUDA headers they need
-+    #   through the CUDA_HOME, CUDA_PATH, or CUDA_ROOT environment variables, which must point to a CUDA Toolkit
-+    #   installation (e.g., cudaPackages.cudatoolkit).
-+    #
-+    #   https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html
-+    #   https://docs.nvidia.com/deeplearning/cudnn/backend/latest/release-notes.html
-+    #
-     platformAssertions =
-       let
-         # Create variables and use logical OR to allow short-circuiting.
+-  outputs = [
+-    "out"
+-    "dev"
+-    "include"
+-    "lib"
+-  ];
++    autoPatchelfIgnoreMissingDeps = [
++      "libcuda.so.1"
++    ];
+ 
+-  # TODO: Looks like the minimum supported capability is 7.0 as of the latest:
+-  # https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
+-  # NOTE: cuBLASMp has not depended on NVSHMEM since 0.8.0:
+-  # https://docs.nvidia.com/cuda/cublasmp/release_notes/index.html
+-  buildInputs = [
+-    libcublas
+-    nccl
+-  ];
++    # https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html#hardware-and-software-requirements
++    platformAssertions =
++      let
++        minCudaCapability = if cudaAtLeast "13.0" then "7.5" else "7.0";
++      in
++      [
++        {
++          message =
++            "cuBLASMp for CUDA ${cudaMajorVersion} supports CUDA compute capabilities ${minCudaCapability} and newer"
++            + " (found ${builtins.toJSON cudaCapabilities})";
++          assertion = lib.all (lib.flip lib.versionAtLeast minCudaCapability) cudaCapabilities;
++        }
++        {
++          message = "cuBLASMp requires NCCL, which is unavailable for this platform";
++          assertion = nccl.meta.available;
++        }
++      ];
+ 
+-  autoPatchelfIgnoreMissingDeps = [
+-    "libcuda.so.1"
+-  ];
++    # NOTE: The requirement was raised to NCCL 2.29.2 when cuBLASMp 0.8.0 replaced NVSHMEM with NCCL symmetric memory:
++    # https://web.archive.org/web/20260215220513/https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
++    brokenAssertions = [
++      {
++        message =
++          "cuBLASMp releases since 0.8.0 (found ${finalAttrs.version})"
++          + " require NCCL 2.29.2 or newer (found ${nccl.version})";
++        assertion = cublasmpAtLeast "0.8" -> lib.versionAtLeast nccl.version "2.29.2";
++      }
++    ];
+ 
+-  meta = {
+-    description = "High-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra";
+-    longDescription = ''
+-      NVIDIA cuBLASMp is a high-performance, multi-process, GPU-accelerated library for distributed basic dense linear
+-      algebra.
++    meta = {
++      description = "High-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra";
++      longDescription = ''
++        NVIDIA cuBLASMp is a high-performance, multi-process, GPU-accelerated library for distributed basic dense linear
++        algebra.
+ 
+-      cuBLASMp is compatible with 2D block-cyclic data layout and provides PBLAS-like C APIs.
+-    '';
+-    homepage = "https://docs.nvidia.com/cuda/cublasmp";
+-    changelog = "https://docs.nvidia.com/cuda/cublasmp/release_notes";
+-    license = lib.licenses.nvidiaMath_sdk_sla;
+-  };
+-}
++        cuBLASMp is compatible with 2D block-cyclic data layout and provides PBLAS-like C APIs.
++      '';
++      homepage = "https://docs.nvidia.com/cuda/cublasmp";
++      changelog = "https://docs.nvidia.com/cuda/cublasmp/release_notes";
++      license = lib.licenses.nvidiaMath_sdk_sla;
++    };
++  }
++)
