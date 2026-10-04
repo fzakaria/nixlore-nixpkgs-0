@@ -1,18 +1,18 @@
 From: "sia" <sia@nixos>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.carderne-pi-nvim: init at 0.2.5
-Date: Sun, 04 Oct 2026 04:11:35 +0000
-Message-ID: <570050.patch.47d830db3fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.toggable-term-nvim: init at 0-unstable-2026-10-04
+Date: Sun, 04 Oct 2026 04:11:36 +0000
+Message-ID: <570050.patch.25435917ecbf@nixpkgs.nixlore.dev>
 In-Reply-To: <570050@nixpkgs.nixlore.dev>
 References: <570050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570050/commits/47d830db3fca6d975170e43fecc89c5593629690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570050/commits/25435917ecbf3a835f920256e70ac8f50ca0647d
 X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/carderne/pi-nvim
+https://github.com/sergioia-dev/toggable-term-nvim
 
 Assisted-by: Pi 0.86.1 (deepseek-flash)
 ---
@@ -21,39 +21,39 @@ Assisted-by: Pi 0.86.1 (deepseek-flash)
  2 files changed, 15 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ae106d4c359c..ff5479391377 100644
+index ff5479391377..f96ce7b19b8a 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2323,6 +2323,20 @@ final: prev: {
+@@ -18402,6 +18402,20 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  carderne-pi-nvim = buildVimPlugin {
-+    pname = "carderne-pi-nvim";
-+    version = "0.2.5";
++  toggable-term-nvim = buildVimPlugin {
++    pname = "toggable-term-nvim";
++    version = "0-unstable-2026-10-04";
 +    src = fetchFromGitHub {
-+      owner = "carderne";
-+      repo = "pi-nvim";
-+      tag = "v0.2.5";
-+      hash = "sha256-1ZpHYfpgdezwM5go5KAPhjPeKDIgKgmVSCVGgbPv63o=";
++      owner = "sergioia-dev";
++      repo = "toggable-term-nvim";
++      rev = "c61ddbcad7484b1306d643bd2a41699fbf0239d6";
++      hash = "sha256-ellFepBoskQ6iIV5lU7OSSyD7StOHsUgQFRoG+wbNDE=";
 +    };
-+    meta.homepage = "https://github.com/carderne/pi-nvim/";
++    meta.homepage = "https://github.com/sergioia-dev/toggable-term-nvim/";
 +    meta.license = getLicenseFromSpdxId "MIT";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   catppuccin-nvim = buildVimPlugin {
-     pname = "catppuccin-nvim";
-     version = "2.0.0";
+   toggleterm-nvim = buildVimPlugin {
+     pname = "toggleterm.nvim";
+     version = "2.13.1-unstable-2025-03-09";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index df6b7cf01803..a6e2b9e093b9 100644
+index a6e2b9e093b9..2e756d412a75 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -164,6 +164,7 @@ https://github.com/kwkarlwang/bufresize.nvim/,,
- https://github.com/bullets-vim/bullets.vim/,,
- https://github.com/itchyny/calendar.vim/,,
- https://github.com/bkad/camelcasemotion/,,
-+https://github.com/carderne/pi-nvim/,,carderne-pi-nvim
- https://github.com/catppuccin/nvim/,,catppuccin-nvim
- https://github.com/catppuccin/vim/,,catppuccin-vim
- https://github.com/tyru/caw.vim/,,
+@@ -1312,6 +1312,7 @@ https://github.com/aserowy/tmux.nvim/,,
+ https://github.com/edkolev/tmuxline.vim/,,
+ https://github.com/folke/todo-comments.nvim/,,
+ https://github.com/freitass/todo.txt-vim/,,
++https://github.com/sergioia-dev/toggable-term-nvim/,,
+ https://github.com/akinsho/toggleterm.nvim/,,
+ https://github.com/tiagovla/tokyodark.nvim/,,
+ https://github.com/folke/tokyonight.nvim/,,
