@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.2.1.6 -> 2026.2.1.7
-Date: Sun, 04 Oct 2026 02:34:53 +0000
-Message-ID: <569983.merged.1791081293@nixpkgs.nixlore.dev>
-In-Reply-To: <569983@nixpkgs.nixlore.dev>
-References: <569983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNavidromeGoPlugin: fix: pass args properly
+Date: Sun, 04 Oct 2026 02:37:38 +0000
+Message-ID: <569965.c5975845355@nixpkgs.nixlore.dev>
+In-Reply-To: <569965@nixpkgs.nixlore.dev>
+References: <569965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569983
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569965#issuecomment-5975845355
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f7259365fd5ccfda3e1c456c86f7b5ea780fb01.
+Looks good should this be done to the rust builder as well or is rust sufficiently different to make this not needed?
