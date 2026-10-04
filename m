@@ -1,27 +1,21 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sebfried" <sebfried@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Sun, 04 Oct 2026 18:38:03 +0000
-Message-ID: <569968.c5983142440@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buzz-cli: add kleinbem as co-maintainer
+Date: Sun, 04 Oct 2026 18:49:51 +0000
+Message-ID: <569636.r5407660384@nixpkgs.nixlore.dev>
+In-Reply-To: <569636@nixpkgs.nixlore.dev>
+References: <569636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-5983142440
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569636#pullrequestreview-5407660384
+X-GitHub-Login: sebfried
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pnpm_11 can't update past 11.27.0 :/
+Approved.
 
-11.27.1 somehow makes pnpm reinstall deps, bypassing the local store (trying to fetch crap from the npm registry)
+Reviewed the narrow co-maintainer change. GitHub confirms that `kleinbem` is Martin Kleinberger (ID `1173376`), and both the maintainer entry and `buzz-cli` metadata use that identity. The checks pass, so I approve this PR.
 
-After some later version, it just fails with the following instead:
+Automation/AI disclosure: OpenAI Codex (gpt-5.6-sol) assisted with checking the public diff and drafting this review. Sebastian W. Friedrich authorized its publication.
 
-```
-misskey> Running phase: buildPhase
-misskey> [WARN] The "pnpm" field in package.json is no longer read by pnpm. The following keys were ignored: "pnpm.packageExtensions". See https://pnpm.io/settings for the new home of each setting.
-misskey> [ERR_PNPM_VERIFY_DEPS_BEFORE_RUN] Your node_modules are out of sync with your lockfile, and installing would drop "pnpm.packageExtensions" from the lockfile, because the "pnpm" field in package.json is no longer read by pnpm
-misskey> 
-misskey> Move these settings to pnpm-workspace.yaml (see https://pnpm.io/settings), then run "pnpm install".
-```
+Reviewed-by: sebfried <sebfried@users.noreply.github.com>
