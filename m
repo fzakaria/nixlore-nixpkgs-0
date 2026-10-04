@@ -1,27 +1,15 @@
-From: "jbiel" <jbiel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libddwaf: init at 2.0.1
-Date: Sun, 04 Oct 2026 00:55:23 +0000
-Message-ID: <566330.rc4175600082@nixpkgs.nixlore.dev>
-In-Reply-To: <566330.rc4174221257@nixpkgs.nixlore.dev>
-References: <566330@nixpkgs.nixlore.dev> <566330.rc4174221257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: 5.6.0 -> 6.0.0
+Date: Sun, 04 Oct 2026 01:39:11 +0000
+Message-ID: <566490.merged.1791077951@nixpkgs.nixlore.dev>
+In-Reply-To: <566490@nixpkgs.nixlore.dev>
+References: <566490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566330#discussion_r4175600082
-X-GitHub-Login: jbiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566490
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libddwaf/package.nix b/pkgs/by-name/li/libddwaf/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    EOF
-> +    substituteInPlace cmake/shared.cmake --replace-fail '-static-libstdc++' '-lstdc++'
-> +  '';
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "LIBDDWAF_TESTING" false)
-> +    (lib.cmakeBool "LIBDDWAF_BUILD_STATIC" false)
-> +    (lib.cmakeFeature "GIT_COMMIT" "affa1897d1613e36258ce0e68d7eb0fbd5ffa4bf")
-
-Thanks, this has been addressed.
+Merged into master as 58f5596b92099a8c445a602e03af027120b319b5.
