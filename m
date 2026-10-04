@@ -1,31 +1,39 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/38] php86Extensions.grpc: mark broken
-Date: Sun, 04 Oct 2026 22:07:55 +0000
-Message-ID: <570303.patch.df71966a0495@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/38] php86Extensions.pdlib: mark broken
+Date: Sun, 04 Oct 2026 22:07:56 +0000
+Message-ID: <570303.patch.2a9ec6eab465@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/df71966a0495ea0d0b5a1f3ffc047e1072eafc4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/2a9ec6eab465737827bf06fc92c3b4651382201c
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 626f5e66d7883d6e9240f2d4821d47a4f5f351da)
+(cherry picked from commit 1bf6babb146d9fcc030d620673eff2f5066d1543)
 ---
- pkgs/development/php-packages/grpc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/php-packages/pdlib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
-index 25b9b57057e4..fc6994bb6b75 100644
---- a/pkgs/development/php-packages/grpc/default.nix
-+++ b/pkgs/development/php-packages/grpc/default.nix
-@@ -23,6 +23,7 @@ buildPecl {
-   doCheck = true;
+diff --git a/pkgs/development/php-packages/pdlib/default.nix b/pkgs/development/php-packages/pdlib/default.nix
+index faa1d792b016..ce7c820bb800 100644
+--- a/pkgs/development/php-packages/pdlib/default.nix
++++ b/pkgs/development/php-packages/pdlib/default.nix
+@@ -2,6 +2,7 @@
+   buildPecl,
+   fetchFromGitHub,
+   lib,
++  php,
+   pkg-config,
+   dlib,
+ }:
+@@ -23,6 +24,7 @@ buildPecl {
+   buildInputs = [ (dlib.override { guiSupport = true; }) ];
  
    meta = {
 +    broken = lib.versionAtLeast php.version "8.6";
-     description = "High performance, open source, general RPC framework that puts mobile and HTTP/2 first";
-     homepage = "https://github.com/grpc/grpc/tree/master/src/php/ext/grpc";
-     license = lib.licenses.asl20;
+     description = "PHP extension for Dlib";
+     license = lib.licenses.mit;
+     homepage = "https://github.com/goodspb/pdlib";
