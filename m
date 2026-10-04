@@ -1,48 +1,93 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.hipfort: modernize
-Date: Sun, 04 Oct 2026 17:42:12 +0000
-Message-ID: <570228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.hipfort: modernize
+Date: Sun, 04 Oct 2026 17:42:13 +0000
+Message-ID: <570228.patch.a927f56778c0@nixpkgs.nixlore.dev>
+In-Reply-To: <570228@nixpkgs.nixlore.dev>
+References: <570228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570228/commits/a927f56778c0f3398cca345d6005f207e29c6a02
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570228
-base-commit: f1e81396cc78e6e3297bc13440e2f46e5203a82d
+ .../rocm-modules/hipfort/default.nix          | 36 +++++++++++--------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/hipfort/default.nix b/pkgs/development/rocm-modules/hipfort/default.nix
+index e167ce3a09e5..086b4696dd0b 100644
+--- a/pkgs/development/rocm-modules/hipfort/default.nix
++++ b/pkgs/development/rocm-modules/hipfort/default.nix
+@@ -15,39 +15,45 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "ROCm";
+     repo = "hipfort";
+-    rev = "rocm-${finalAttrs.version}";
++    tag = "rocm-${finalAttrs.version}";
+     hash = "sha256-XaB4jauCN41tgD1YHHA2td/yckwfMBemBe/iL0SCxQo=";
+   };
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+-    rocm-cmake
+     gfortran
+   ];
+ 
++  buildInputs = [
++    rocm-cmake
++  ];
++
+   cmakeFlags = [
+-    "-DHIPFORT_COMPILER=${gfortran}/bin/gfortran"
+-    "-DHIPFORT_AR=${gfortran.cc}/bin/gcc-ar"
+-    "-DHIPFORT_RANLIB=${gfortran.cc}/bin/gcc-ranlib"
++    (lib.cmakeFeature "HIPFORT_COMPILER" "${gfortran}/bin/gfortran")
++    (lib.cmakeFeature "HIPFORT_AR" "${gfortran.cc}/bin/gcc-ar")
++    (lib.cmakeFeature "HIPFORT_RANLIB" "${gfortran.cc}/bin/gcc-ranlib")
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
+-    "-DCMAKE_INSTALL_BINDIR=bin"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+   ];
+ 
+   postPatch = ''
+     patchShebangs bin
+ 
+     substituteInPlace bin/hipfc bin/mymcpu \
+-      --replace "/bin/cat" "cat"
++      --replace-fail "/bin/cat" "cat"
+ 
+     substituteInPlace bin/CMakeLists.txt \
+-      --replace "/bin/mkdir" "mkdir" \
+-      --replace "/bin/cp" "cp" \
+-      --replace "/bin/sed" "sed" \
+-      --replace "/bin/chmod" "chmod" \
+-      --replace "/bin/ln" "ln"
++      --replace-fail "/bin/mkdir" "mkdir" \
++      --replace-fail "/bin/cp" "cp" \
++      --replace-fail "/bin/sed" "sed" \
++      --replace-fail "/bin/chmod" "chmod" \
++      --replace-fail "/bin/ln" "ln"
+   '';
+ 
+   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+@@ -55,7 +61,9 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Fortran interfaces for ROCm libraries";
+     homepage = "https://github.com/ROCm/hipfort";
++    changelog = "https://github.com/ROCm/hipfort/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit; # mitx11
++    mainProgram = "hipfc";
+     teams = [ lib.teams.rocm ];
+     platforms = lib.platforms.linux;
+   };
