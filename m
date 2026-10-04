@@ -1,49 +1,33 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.oci8: 3.4.0 -> 3.4.1
-Date: Sun, 04 Oct 2026 20:43:44 +0000
-Message-ID: <570277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.oci8: 3.4.0 -> 3.4.1
+Date: Sun, 04 Oct 2026 20:43:45 +0000
+Message-ID: <570277.patch.fa25b4a7db9a@nixpkgs.nixlore.dev>
+In-Reply-To: <570277@nixpkgs.nixlore.dev>
+References: <570277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570277/commits/fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pecl.php.net/package-info.php?package=oci8&version=3.4.1
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570277
-base-commit: 0467b79a6c8982aaaf4922af44a54d77b108f3f9
+ pkgs/development/php-packages/oci8/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/oci8/default.nix b/pkgs/development/php-packages/oci8/default.nix
+index 9fe4dc9e7809..6c749443822d 100644
+--- a/pkgs/development/php-packages/oci8/default.nix
++++ b/pkgs/development/php-packages/oci8/default.nix
+@@ -19,8 +19,8 @@ let
+       }
+     else
+       {
+-        version = "3.4.0";
+-        sha256 = "sha256-YPXDijyQxGHZbWHFEpx4xTq3hCJU3ANVIi5t0OqMEag=";
++        version = "3.4.1";
++        sha256 = "sha256-xtYSvHUNVR38FblpNG9qZxZ/REHwiUOtqj5/2l2Q3Ss=";
+       };
+ in
+ buildPecl {
