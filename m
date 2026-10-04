@@ -1,35 +1,15 @@
-From: "Abdurrahman Hussain" <2321000+abuibrahim@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update abuibrahim
-Date: Sun, 04 Oct 2026 21:07:35 +0000
-Message-ID: <570287.patch.a5fd2c765e22@nixpkgs.nixlore.dev>
-In-Reply-To: <570287@nixpkgs.nixlore.dev>
-References: <570287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-qube-heatpump: 1.14.0 -> 1.15.0
+Date: Sun, 04 Oct 2026 21:08:41 +0000
+Message-ID: <570244.merged.1791148121@nixpkgs.nixlore.dev>
+In-Reply-To: <570244@nixpkgs.nixlore.dev>
+References: <570244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570287/commits/a5fd2c765e229ffba388e79e1fd036954d7e79dd
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570244
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f3254c6d38d6..7accdbfabb4c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -568,10 +568,10 @@
-     name = "Andrea Bueide";
-   };
-   abuibrahim = {
--    email = "ruslan@babayev.com";
-+    email = "abdurrahman@hussain.house";
-     github = "abuibrahim";
-     githubId = 2321000;
--    name = "Ruslan Babayev";
-+    name = "Abdurrahman Hussain";
-   };
-   abustany = {
-     email = "adrien@bustany.org";
+Merged into master as ec9649a0ad72a3690747a942bc0358dc84da001c.
