@@ -1,31 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Myzel394" <Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 5.4.0 -> 5.7.3
-Date: Sun, 04 Oct 2026 09:41:53 +0000
-Message-ID: <569909.c5978611477@nixpkgs.nixlore.dev>
-In-Reply-To: <569909@nixpkgs.nixlore.dev>
-References: <569909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNavidromeGoPlugin: fix: pass args properly
+Date: Sun, 04 Oct 2026 09:43:41 +0000
+Message-ID: <569965.c5978623649@nixpkgs.nixlore.dev>
+In-Reply-To: <569965@nixpkgs.nixlore.dev>
+References: <569965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569909#issuecomment-5978611477
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569965#issuecomment-5978623649
+X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> Looks good should this be done to the rust builder as well or is rust sufficiently different to make this not needed?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
-
-Command: `nixpkgs-review pr 569909`
-Commit: [`edde9c8dcf084542e42a4a1fec85db38124b3580`](https://github.com/NixOS/nixpkgs/commit/edde9c8dcf084542e42a4a1fec85db38124b3580) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edde9c8dcf084542e42a4a1fec85db38124b3580..pull/569909/head))
-Merge: [`a20a073c368b287070689d28a9aaa82178f69e2b`](https://github.com/NixOS/nixpkgs/commit/a20a073c368b287070689d28a9aaa82178f69e2b)
-
-Triggered by @cohei (3477497)
-Logs: https://github.com/cohei/nixpkgs-review-gha/actions/runs/37192011350/attempts/1
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- skim
-- vimPlugins.skim
+I don't really know Rust, I don't wanna break anything :P
