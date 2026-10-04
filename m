@@ -1,51 +1,49 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazysql: modernize
-Date: Sun, 04 Oct 2026 03:54:58 +0000
-Message-ID: <570040.c5976323002@nixpkgs.nixlore.dev>
-In-Reply-To: <570040@nixpkgs.nixlore.dev>
-References: <570040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magma: update to accept clr.localGpuTargets alongside clr.gpuTargets
+Date: Sun, 04 Oct 2026 03:56:34 +0000
+Message-ID: <570044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570040#issuecomment-5976323002
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570044
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Following [nixpkgs rocm usage](https://lunnova.dev/articles/nixos-nixpkgs-rocm-usage/) update the gpuTargets parameter to respect `clr.localGpuTargets`. When `clr.localGpuTargets` is not set nothing is rebuilt.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 570040 --tests`
-Commit: `a5748d56b6ec43a81a6ab73abce37ae82ae773aa`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]. (not the cuda tests)
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- lazysql
-
----
-
-lazysql
-<pre>ok  	github.com/jorgerojas26/lazysql/helpers/logger	0.003s
-ok  	github.com/jorgerojas26/lazysql/internal	0.004s
-ok  	github.com/jorgerojas26/lazysql/internal/benchmarks	0.494s
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-Running phase: fixupPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
-shrinking RPATHs of ELF executables and libraries in /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9
-shrinking /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9/bin/lazysql
-shrinking /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9/bin/lazysql-benchmark
-checking for references to /build/ in /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9...
-patching script interpreter paths in /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9
-stripping (with command strip and flags -S -p) in /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9/bin
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-Executing versionCheckPhase
-Did not find version 0.5.9 in the output of the command /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9/bin/lazysql --version
-2026/10/04 03:54:57 Error getting default config file: neither $XDG_CONFIG_HOME nor $HOME are defined
-Did not find version 0.5.9 in the output of the command /nix/store/zgkdhd2b6yvzz3jry93kplxsy4issfrm-lazysql-0.5.9/bin/lazysql --help
-2026/10/04 03:54:57 Error getting default config file: neither $XDG_CONFIG_HOME nor $HOME are defined</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/570044
+base-commit: 575941f57ac6308dd39abef7803410b8c0d2a67b
