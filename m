@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libpng: 1.6.58 -> 1.6.59
-Date: Sun, 04 Oct 2026 02:24:43 +0000
-Message-ID: <570027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpng: 1.6.58 -> 1.6.59
+Date: Sun, 04 Oct 2026 02:24:44 +0000
+Message-ID: <570027.patch.ae33207afaf1@nixpkgs.nixlore.dev>
+In-Reply-To: <570027@nixpkgs.nixlore.dev>
+References: <570027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570027/commits/ae33207afaf1284c59502769228f8410909b7e73
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #569056.
+changelog: https://github.com/pnggroup/libpng/blob/v1.6.59/ANNOUNCE
+diff: https://github.com/pnggroup/libpng/compare/v1.6.58...v1.6.59
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+there doesn't appear to be an update to the apng patch, but it applies
+fine.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-46675
+(cherry picked from commit 4833f81f676da1536656c05cb6a770b2af0dca7d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570027
-base-commit: 7a0075fd2c494b94f8d8b37a3d899f7f6d947df6
+ pkgs/by-name/li/libpng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libpng/package.nix b/pkgs/by-name/li/libpng/package.nix
+index 7d52bcffb378..fe8d634ac301 100644
+--- a/pkgs/by-name/li/libpng/package.nix
++++ b/pkgs/by-name/li/libpng/package.nix
+@@ -24,11 +24,11 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "libpng" + whenPatched "-apng";
+-  version = "1.6.58";
++  version = "1.6.59";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KOtAP1Hw90BSSRMs7P6C6lwO+X8bMsWmWCiBSuDTR3U=";
++    hash = "sha256-2A3So4o3+APLm2rHsUvW503cO2VHgKg4C9+TUj/bQ4k=";
+   };
+   postPatch =
+     whenPatched "gunzip < ${patch_src} | patch -Np1"
