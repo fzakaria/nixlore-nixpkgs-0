@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 3.0.3 -> 3.0.4
-Date: Sun, 04 Oct 2026 15:20:13 +0000
-Message-ID: <566970.merged.1791127213@nixpkgs.nixlore.dev>
-In-Reply-To: <566970@nixpkgs.nixlore.dev>
-References: <566970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysusers: fix group membership for non-static UIDs
+Date: Sun, 04 Oct 2026 15:42:13 +0000
+Message-ID: <566883.c5981714042@nixpkgs.nixlore.dev>
+In-Reply-To: <566883@nixpkgs.nixlore.dev>
+References: <566883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566970
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566883#issuecomment-5981714042
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d539fb90324d27986a7cda8a5cb57947fd0eb1f9.
+@nikstur anything you'd like to see changed here?
