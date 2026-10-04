@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal-termfilepickers: init at 1.0.1
-Date: Sun, 04 Oct 2026 22:48:46 +0000
-Message-ID: <570308.r5408613501@nixpkgs.nixlore.dev>
-In-Reply-To: <570308@nixpkgs.nixlore.dev>
-References: <570308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linux_testing: 7.3-rc5 -> 7.3-rc6
+Date: Sun, 04 Oct 2026 22:51:07 +0000
+Message-ID: <570305.merged.1791154267@nixpkgs.nixlore.dev>
+In-Reply-To: <570305@nixpkgs.nixlore.dev>
+References: <570305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570308#pullrequestreview-5408613501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570305
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into release-26.05 as e06679b1ac0f65eb5afc3f13a9e3d0e8d4e5076a.
