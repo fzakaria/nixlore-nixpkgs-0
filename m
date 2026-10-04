@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.46 -> 0.3.47
-Date: Sun, 04 Oct 2026 15:57:49 +0000
-Message-ID: <570201.c5981840899@nixpkgs.nixlore.dev>
-In-Reply-To: <570201@nixpkgs.nixlore.dev>
-References: <570201@nixpkgs.nixlore.dev>
+Subject: Re: paseo: package size and failing daemon command
+Date: Sun, 04 Oct 2026 15:58:09 +0000
+Message-ID: <570078.c5981843513@nixpkgs.nixlore.dev>
+In-Reply-To: <570078@nixpkgs.nixlore.dev>
+References: <570078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570201#issuecomment-5981840899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570078#issuecomment-5981843513
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I’ll look into fixing the subcommand, but again this is following upstream’s nix stuff. https://github.com/getpaseo/paseo/blob/97083dd73634b6cf331b1b5e237bbf56bccd2cfd/nix/module.nix#L276
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/getpaseo/paseo/blob/97083dd73634b6cf331b1b5e237bbf56bccd2cfd/nix/package.nix#L133
 
-Command: `nixpkgs-review pr 570201`
-Commit: `916b70fc51b43f1a7c443a123f2d42673aa85375`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+The interface is the nix package, so it’s as stable as we make it.
