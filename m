@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-language-server: 0.25.2 -> 0.26.0
-Date: Sun, 04 Oct 2026 21:36:01 +0000
-Message-ID: <569218.c5984638248@nixpkgs.nixlore.dev>
-In-Reply-To: <569218@nixpkgs.nixlore.dev>
-References: <569218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buzz-agent: init at 0.1.0-unstable-2026-10-03
+Date: Sun, 04 Oct 2026 22:59:42 +0000
+Message-ID: <569247.c5985377904@nixpkgs.nixlore.dev>
+In-Reply-To: <569247@nixpkgs.nixlore.dev>
+References: <569247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569218#issuecomment-5984638248
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569247#issuecomment-5985377904
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem that only `nixpkgs-update` and `passthru.updateScript` is described in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md, and not [`nix-update`](https://github.com/Mic92/nix-update/). :thinking: 
-
-> It's my first nixpkgs package update contribution.
-
-:tada:
+Fixed: githubId corrected to 1173376. Will rebase and drop the maintainer-list hunk once #569636 lands.
