@@ -1,107 +1,114 @@
-From: "nemonical" <nemonical@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/hyphanet: build failure
-Date: Sun, 04 Oct 2026 10:16:19 +0000
-Message-ID: <570114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra: 0-unstable-2026-09-09 -> 0-unstable-2026-10-04
+Date: Sun, 04 Oct 2026 10:17:30 +0000
+Message-ID: <570103.c5978951169@nixpkgs.nixlore.dev>
+In-Reply-To: <570103@nixpkgs.nixlore.dev>
+References: <570103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570114
-X-GitHub-Login: nemonical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570103#issuecomment-5978951169
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-when trying to build a nixos configuration with `services.hyphanet.enable = true;` i get this error:
-
-```
-building the system configuration...
-error:
-       … while calling the 'head' builtin
-         at «github:nixos/nixpkgs/e94cb152ed51bd6e24eb4a41f1460252beb52cd2?narHash=sha256-VVTPf%2BHyd5ebpjBMHmrLMSBIeW6ls48Bqtosj7CNKLA%3D»/lib/attrsets.nix:1729:13:
-         1728|           if length values == 1 || pred here (elemAt values 1) (head values) then
-         1729|             head values
-             |             ^
-         1730|           else
-
-       … while evaluating the attribute 'value'
-         at «github:nixos/nixpkgs/e94cb152ed51bd6e24eb4a41f1460252beb52cd2?narHash=sha256-VVTPf%2BHyd5ebpjBMHmrLMSBIeW6ls48Bqtosj7CNKLA%3D»/lib/modules.nix:1181:7:
-         1180|     // {
-         1181|       value = addErrorContext "while evaluating the option `${showOption loc}':" (
-             |       ^
-         1182|         # Apply the 'apply' function to the merged value. This allows options to
-
-       … while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/2s013d7g7sna6rls7nk0yy8343h6mdiw-source/nixos/modules/system/activation/top-level.nix':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error:
-       Failed assertions:
-       - Exactly one of users.users.freenet.isSystemUser and users.users.freenet.isNormalUser must be set.
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."over-the-rainbow".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
-
-```
-
-### Steps to reproduce
-
--  add `services.hyphanet.enable = true` to nixos config
-- run `sudo nixos-rebuild switch`
-
-### Expected behaviour
-
-it should build the hyphanet module the way it used to before it was renamed to `freenet`
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.7, NixOS, 26.11 (Zokor), 26.11.20260925.e94cb15`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/2s013d7g7sna6rls7nk0yy8343h6mdiw-source`
-
-### Notify maintainers
-
-@nagy 
+Command: `nixpkgs-review pr 570103 --tests`
+Commit: `692d5616358d10acd40be2ec1b2073bdbe1af598`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ⏩ 2 packages marked as broken and skipped:
 
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
 
-### I assert that this issue is relevant for Nixpkgs
+  ⏩ 39 packages blacklisted:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.swraid
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.zfsroot
 
-### Is this issue important to you?
+  ✅ 1 test built:
 
-Add a :+1: [reaction] to [issues you find important].
+- hydra.tests.hydra (hydra-evaluator.tests.hydra, hydra-ws.tests.hydra, hydra-queue-runner.tests.hydra)
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+  ✅ 5 packages built:
+
+- hydra-evaluator
+- hydra-builder
+- hydra
+- hydra-queue-runner
+- hydra-ws
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570114
+### `aarch64-linux`
+
+  ⏩ 7 packages blacklisted:
+
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+
+  ✅ 1 test built:
+
+- hydra.tests.hydra (hydra-ws.tests.hydra)
+
+  ✅ 5 packages built:
+
+- hydra
+- hydra-evaluator
+- hydra-builder
+- hydra-queue-runner
+- hydra-ws
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hydra-builder
