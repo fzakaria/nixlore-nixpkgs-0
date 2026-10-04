@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.46 -> 0.3.47
-Date: Sun, 04 Oct 2026 16:28:32 +0000
-Message-ID: <570201.merged.1791131312@nixpkgs.nixlore.dev>
-In-Reply-To: <570201@nixpkgs.nixlore.dev>
-References: <570201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rocmPackages: rev -> tag
+Date: Sun, 04 Oct 2026 16:29:29 +0000
+Message-ID: <570215.closed.1791131369@nixpkgs.nixlore.dev>
+In-Reply-To: <570215@nixpkgs.nixlore.dev>
+References: <570215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570201
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570215
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 265a77b5c3d4d61b581725309589a78be055607b.
+Closed without merging.
