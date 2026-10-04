@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Add missing "runHook" into installPhase
-Date: Sun, 04 Oct 2026 15:54:57 +0000
-Message-ID: <570188.c5981818309@nixpkgs.nixlore.dev>
-In-Reply-To: <570188@nixpkgs.nixlore.dev>
-References: <570188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: run pre/post hooks automatically
+Date: Sun, 04 Oct 2026 15:54:58 +0000
+Message-ID: <570194.c5981818514@nixpkgs.nixlore.dev>
+In-Reply-To: <570194@nixpkgs.nixlore.dev>
+References: <570194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570188#issuecomment-5981818309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570194#issuecomment-5981818514
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
