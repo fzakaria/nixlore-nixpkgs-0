@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] havn: 0.3.9 -> 0.3.10
-Date: Sun, 04 Oct 2026 09:40:42 +0000
-Message-ID: <569992.c5978603529@nixpkgs.nixlore.dev>
-In-Reply-To: <569992@nixpkgs.nixlore.dev>
-References: <569992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 5.4.0 -> 5.7.3
+Date: Sun, 04 Oct 2026 09:41:53 +0000
+Message-ID: <569909.c5978611477@nixpkgs.nixlore.dev>
+In-Reply-To: <569909@nixpkgs.nixlore.dev>
+References: <569909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569992#issuecomment-5978603529
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569909#issuecomment-5978611477
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luftmensch-luftmensch wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: luftmensch-luftmensch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: luftmensch-luftmensch is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 569909`
+Commit: [`edde9c8dcf084542e42a4a1fec85db38124b3580`](https://github.com/NixOS/nixpkgs/commit/edde9c8dcf084542e42a4a1fec85db38124b3580) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edde9c8dcf084542e42a4a1fec85db38124b3580..pull/569909/head))
+Merge: [`a20a073c368b287070689d28a9aaa82178f69e2b`](https://github.com/NixOS/nixpkgs/commit/a20a073c368b287070689d28a9aaa82178f69e2b)
+
+Triggered by @cohei (3477497)
+Logs: https://github.com/cohei/nixpkgs-review-gha/actions/runs/37192011350/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- skim
+- vimPlugins.skim
