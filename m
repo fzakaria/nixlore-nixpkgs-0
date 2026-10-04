@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] armv7: enable mediatek and clocks for bpi-r2
-Date: Sun, 04 Oct 2026 15:33:37 +0000
-Message-ID: <570109.rc4178270253@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 15:33:47 +0000
+Message-ID: <570109.rc4178270774@nixpkgs.nixlore.dev>
 In-Reply-To: <570109.patch.fae929af288e@nixpkgs.nixlore.dev>
 References: <570109@nixpkgs.nixlore.dev> <570109.patch.fae929af288e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570109#discussion_r4178270253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570109#discussion_r4178270774
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    // lib.optionalAttrs (stdenv.hostPlatform.system == "armv7l-linux") {
 > +      # MT7623 (BPI-R2): ethernet hidden behind vendor gate; eth/USB3/PCIe clocks live in ethsys/hifsys
 > +      NET_VENDOR_MEDIATEK = yes;
+> +      COMMON_CLK_MT2701_ETHSYS = yes;
 
-This should probably go to toplevel unless there's a good reason for it to only be armv7l?
+And these could probably just be `option yes`.
