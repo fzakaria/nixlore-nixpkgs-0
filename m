@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: azahar
-Date: Sun, 04 Oct 2026 15:14:39 +0000
-Message-ID: <565316.closed.1791126879@nixpkgs.nixlore.dev>
-In-Reply-To: <565316@nixpkgs.nixlore.dev>
-References: <565316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext: 1.236.0.5 -> 1.237.1.0
+Date: Sun, 04 Oct 2026 15:39:35 +0000
+Message-ID: <565387.r5406911819@nixpkgs.nixlore.dev>
+In-Reply-To: <565387@nixpkgs.nixlore.dev>
+References: <565387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565316
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565387#pullrequestreview-5406911819
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
