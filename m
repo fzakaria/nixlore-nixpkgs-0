@@ -1,38 +1,39 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/38] php86Extensions.wikidiff2: mark broken
-Date: Sun, 04 Oct 2026 22:07:46 +0000
-Message-ID: <570303.patch.1b181c33b43a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/38] php86Extensions.imap: mark broken
+Date: Sun, 04 Oct 2026 22:07:47 +0000
+Message-ID: <570303.patch.8e4f0711a0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/1b181c33b43a1611087e5b4b352545409f7f27fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/8e4f0711a0faac5391ec2135ae4c69e8433ae78c
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52ec6ee6330abd2715c3ece72ec9c674514dc1d2)
+(cherry picked from commit 2dfc5ff1753f742aca3e998fb76667a350e41885)
 ---
- pkgs/development/php-packages/wikidiff2/default.nix | 2 ++
+ pkgs/development/php-packages/imap/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/php-packages/wikidiff2/default.nix b/pkgs/development/php-packages/wikidiff2/default.nix
-index 295e68783a7f..f06f76657895 100644
---- a/pkgs/development/php-packages/wikidiff2/default.nix
-+++ b/pkgs/development/php-packages/wikidiff2/default.nix
-@@ -1,5 +1,6 @@
- {
+diff --git a/pkgs/development/php-packages/imap/default.nix b/pkgs/development/php-packages/imap/default.nix
+index 522e751dfd56..7c8e1715d250 100644
+--- a/pkgs/development/php-packages/imap/default.nix
++++ b/pkgs/development/php-packages/imap/default.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   fetchpatch,
    lib,
 +  php,
-   buildPecl,
-   fetchFromGitHub,
-   pkg-config,
-@@ -21,6 +22,7 @@ buildPecl rec {
-   buildInputs = [ libthai ];
+   libkrb5,
+   openssl,
+   pam,
+@@ -44,6 +45,7 @@ buildPecl {
+   doCheck = true;
  
    meta = {
 +    broken = lib.versionAtLeast php.version "8.6";
-     description = "PHP extension which formats changes between two input texts, producing HTML or JSON";
-     license = lib.licenses.gpl2;
-     homepage = "https://www.mediawiki.org/wiki/Wikidiff2";
+     description = "PHP extension for checking the spelling of a word";
+     homepage = "https://pecl.php.net/package/imap";
+     license = lib.licenses.php301;
