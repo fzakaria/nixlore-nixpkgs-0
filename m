@@ -1,21 +1,35 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "Abdurrahman Hussain" <2321000+abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update abuibrahim
-Date: Sun, 04 Oct 2026 21:07:34 +0000
-Message-ID: <570287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update abuibrahim
+Date: Sun, 04 Oct 2026 21:07:35 +0000
+Message-ID: <570287.patch.a5fd2c765e22@nixpkgs.nixlore.dev>
+In-Reply-To: <570287@nixpkgs.nixlore.dev>
+References: <570287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570287/commits/a5fd2c765e229ffba388e79e1fd036954d7e79dd
 X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update name and email for the `abuibrahim` maintainer entry.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570287
-base-commit: 6462c83fa55f6cdb678f0ea087218335d132f093
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f3254c6d38d6..7accdbfabb4c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -568,10 +568,10 @@
+     name = "Andrea Bueide";
+   };
+   abuibrahim = {
+-    email = "ruslan@babayev.com";
++    email = "abdurrahman@hussain.house";
+     github = "abuibrahim";
+     githubId = 2321000;
+-    name = "Ruslan Babayev";
++    name = "Abdurrahman Hussain";
+   };
+   abustany = {
+     email = "adrien@bustany.org";
