@@ -1,50 +1,57 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tau-tower: unvendor openssl
-Date: Sun, 04 Oct 2026 20:50:00 +0000
-Message-ID: <570283.patch.255a4d670445@nixpkgs.nixlore.dev>
-In-Reply-To: <570283@nixpkgs.nixlore.dev>
-References: <570283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.oci8: 3.4.0 -> 3.4.1
+Date: Sun, 04 Oct 2026 20:50:59 +0000
+Message-ID: <570277.c5984258930@nixpkgs.nixlore.dev>
+In-Reply-To: <570277@nixpkgs.nixlore.dev>
+References: <570277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570283/commits/255a4d6704451a339193aadb44c57070c8d693c9
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570277#issuecomment-5984258930
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tau-tower/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tau-tower/package.nix b/pkgs/by-name/ta/tau-tower/package.nix
-index 8aae671f4cec..97d649c8f395 100644
---- a/pkgs/by-name/ta/tau-tower/package.nix
-+++ b/pkgs/by-name/ta/tau-tower/package.nix
-@@ -3,8 +3,8 @@
-   rustPlatform,
-   fetchFromGitHub,
- 
--  perl,
-   pkg-config,
-+  openssl,
- 
-   nix-update-script,
- }:
-@@ -23,10 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Qv97FTiccfQSBI2OBfl31p3oF/JCL/+UXkK+owuByDY=";
- 
--  nativeBuildInputs = [
--    perl
--    pkg-config
--  ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ];
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = true;
-+  };
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 570277`
+Commit: [`fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88`](https://github.com/NixOS/nixpkgs/commit/fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa25b4a7db9a8dd97b337ec0efb1b5aca6f3cf88..pull/570277/head))
+Merge: [`b7efec0163e475493902b32c62907f7320cf7c5b`](https://github.com/NixOS/nixpkgs/commit/b7efec0163e475493902b32c62907f7320cf7c5b)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/37233252817
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.oci8
+- php83Extensions.oci8
+- phpExtensions.oci8 (php84Extensions.oci8)
+- php85Extensions.oci8
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.oci8
+- php83Extensions.oci8
+- phpExtensions.oci8 (php84Extensions.oci8)
+- php85Extensions.oci8
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- php82Extensions.oci8
+- php83Extensions.oci8
+- phpExtensions.oci8 (php84Extensions.oci8)
+- php85Extensions.oci8
