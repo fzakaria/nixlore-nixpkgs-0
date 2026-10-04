@@ -1,15 +1,17 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt-unicode: fix build
-Date: Sun, 04 Oct 2026 06:17:23 +0000
-Message-ID: <568978.c5977243560@nixpkgs.nixlore.dev>
-In-Reply-To: <568978@nixpkgs.nixlore.dev>
-References: <568978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fresh-editor: 0.4.10 -> 0.5.2; update meta
+Date: Sun, 04 Oct 2026 06:17:31 +0000
+Message-ID: <568892.c5977244423@nixpkgs.nixlore.dev>
+In-Reply-To: <568892@nixpkgs.nixlore.dev>
+References: <568892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568978#issuecomment-5977243560
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568892#issuecomment-5977244423
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but for people getting outputs from cache this is not the case.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3371
