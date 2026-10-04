@@ -1,15 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] [Backport staging-26.05] libpng: 1.6.58 -> 1.6.59
-Date: Sun, 04 Oct 2026 02:21:51 +0000
-Message-ID: <569669.closed.1791080511@nixpkgs.nixlore.dev>
-In-Reply-To: <569669@nixpkgs.nixlore.dev>
-References: <569669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] acme-proxy: init at 0.6.0
+Date: Sun, 04 Oct 2026 02:22:03 +0000
+Message-ID: <570017.c5975740413@nixpkgs.nixlore.dev>
+In-Reply-To: <570017@nixpkgs.nixlore.dev>
+References: <570017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569669
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570017#issuecomment-5975740413
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570017`
+Commit: `ab1c5c60968d98b2070773074c17aa5bf8883dbb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- acme-proxy
