@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porn-vault: 0.30.0-rc.11 -> 0.40.7
-Date: Sun, 04 Oct 2026 18:39:37 +0000
-Message-ID: <570237.r5407611866@nixpkgs.nixlore.dev>
-In-Reply-To: <570237@nixpkgs.nixlore.dev>
-References: <570237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armv7: enable mediatek and clocks for bpi-r2
+Date: Sun, 04 Oct 2026 18:40:23 +0000
+Message-ID: <570109.c5983161513@nixpkgs.nixlore.dev>
+In-Reply-To: <570109@nixpkgs.nixlore.dev>
+References: <570109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570237#pullrequestreview-5407611866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570109#issuecomment-5983161513
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Thank you! I believe I've addressed your comments, let me know if I misunderstood @K900
