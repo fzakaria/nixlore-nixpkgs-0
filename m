@@ -1,19 +1,26 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webcord: enable darwin support
-Date: Sun, 04 Oct 2026 11:19:09 +0000
-Message-ID: <570058.r5405668854@nixpkgs.nixlore.dev>
-In-Reply-To: <570058@nixpkgs.nixlore.dev>
-References: <570058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {docs,pkgs}: add required ids for documentation nodes
+Date: Sun, 04 Oct 2026 11:19:10 +0000
+Message-ID: <570128.r5405668916@nixpkgs.nixlore.dev>
+In-Reply-To: <570128@nixpkgs.nixlore.dev>
+References: <570128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570058#pullrequestreview-5405668854
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570128#pullrequestreview-5405668916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation
 
-I don't have a Darwin machine to test, but the diff LGTM.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
