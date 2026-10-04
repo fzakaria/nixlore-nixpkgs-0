@@ -1,13 +1,13 @@
-From: "efficacy38" <efficacy38@users.noreply.github.com>
+From: "no-mood" <no-mood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Sun, 04 Oct 2026 12:23:59 +0000
-Message-ID: <494870.rc4177552368@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 12:40:07 +0000
+Message-ID: <494870.rc4177625300@nixpkgs.nixlore.dev>
 In-Reply-To: <494870.rc4132919621@nixpkgs.nixlore.dev>
 References: <494870@nixpkgs.nixlore.dev> <494870.rc4132919621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r4177552368
-X-GitHub-Login: efficacy38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r4177625300
+X-GitHub-Login: no-mood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,27 @@ Content-Transfer-Encoding: 8bit
 > +                source = {
 > +                  user = lib.mkOption {
 
-@no-mood, thanks for your help and feedback.
+I agree, I'd also like to see this merged soon, and we can address the user model in a future PR. Maybe we could leave a short TODO in the source so the issue doesn't get lost.
 
-Allowing the user to specify what they want is what we want. And "each distinct user needs its own Kopia connection and private directories" may be the suitable way to handle this complexity. However some Kopia or systemd mechanisms may help us handle those permissions much more cleanly, so we can discuss them further. 
+For passing secrets to services running as different users, while I was addressing a way to share the credentials (since a unix file has only one owner, and we would've to rely on groups or an ACL), I found that systemd offers `LoadCredential`. For example:
 
-And currently, I would be conscripted into military service, so there is almost no time to handle discussions in the next four months. So I might want to defer discussion of this potential problem after this MR. And this potential problem can resolved in a follow-up~
+```nix
+serviceConfig = {
+  # Existing effective snapshot user.
+  User = user;
+  LoadCredential = [
+    "repository-password:${backup.passwordFile}"
+  ];
+  # ...
+};
+
+script = ''
+  set -euo pipefail
+  export KOPIA_PASSWORD="$(cat "$CREDENTIALS_DIRECTORY/repository-password")"
+  ${kopiaExe} snapshot create ${lib.escapeShellArg snapshot.path} ${extraArgs}
+'';
+```
+Each service could load the same source secret this way. The original file could remain root-owned and root-only, and systemd would provide a private copy accessible to the service user, without requiring shared ownership or broader permissions on the original file.
+That would cover passing the secrets to each user, while keeping separate Kopia connection files and state/cache/log directories. We can work out the details later.
+
+Thanks again for working on the module, and all the best for the next months
