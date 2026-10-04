@@ -1,31 +1,23 @@
 From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] metube: init at 2026.04.09
-Date: Sun, 04 Oct 2026 12:37:45 +0000
-Message-ID: <508774.rc4177614459@nixpkgs.nixlore.dev>
-In-Reply-To: <508774.patch.5219d337a133@nixpkgs.nixlore.dev>
-References: <508774@nixpkgs.nixlore.dev> <508774.patch.5219d337a133@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 13:31:14 +0000
+Message-ID: <508774.r5406434965@nixpkgs.nixlore.dev>
+In-Reply-To: <508774@nixpkgs.nixlore.dev>
+References: <508774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508774#discussion_r4177614459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508774#pullrequestreview-5406434965
 X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/metube.nix b/nixos/modules/services/web-apps/metube.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +
-> +      group = lib.mkOption {
-> +        type = lib.types.str;
-> +        default = "metube";
-> +        description = "Group with will own the downloaded files";
-> +      };
-> +
-> +      openPorts = lib.mkOption {
+Approved.
 
-Any reason you don't call this `openFirewall`? It's way more common:
-https://search.nixos.org/options?channel=26.05&query=openports&type=options
-https://search.nixos.org/options?channel=26.05&query=openfirewall&type=options
+Works nicely!
 
-Other than that, LGTM. Will test this in a bit.
+I tested the package without rebasing/updating, so with yt-dlp version `2026.03.17`, which is unable to download from YouTube. But other sources work, so I assume this is only due to the old nixpkgs/yt-dlp. I can retry with later deps if needed.
+
+I had to create the downloads folder manually when not using the default `/var/lib/metube`, but the systemd.tmpfiles looks fine, so I guess it was some issue with permissions on my side.
+
+Reviewed-by: NicoWeio <NicoWeio@users.noreply.github.com>
