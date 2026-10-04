@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hunterwilkins2" <hunterwilkins2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] metube: init at 2026.04.09
-Date: Sun, 04 Oct 2026 23:58:16 +0000
-Message-ID: <508774.r5408880542@nixpkgs.nixlore.dev>
-In-Reply-To: <508774@nixpkgs.nixlore.dev>
-References: <508774@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 23:58:17 +0000
+Message-ID: <508774.rc4179849736@nixpkgs.nixlore.dev>
+In-Reply-To: <508774.rc4177614459@nixpkgs.nixlore.dev>
+References: <508774@nixpkgs.nixlore.dev> <508774.rc4177614459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508774#pullrequestreview-5408880542
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508774#discussion_r4179849736
+X-GitHub-Login: hunterwilkins2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/web-apps/metube.nix b/nixos/modules/services/web-apps/metube.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +      group = lib.mkOption {
+> +        type = lib.types.str;
+> +        default = "metube";
+> +        description = "Group with will own the downloaded files";
+> +      };
+> +
+> +      openPorts = lib.mkOption {
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+renamed to `openFirewall`
