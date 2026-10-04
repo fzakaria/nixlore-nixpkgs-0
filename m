@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd.localedef: mark building on Linux
-Date: Sun, 04 Oct 2026 00:40:16 +0000
-Message-ID: <569487.merged.1791074416@nixpkgs.nixlore.dev>
-In-Reply-To: <569487@nixpkgs.nixlore.dev>
-References: <569487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.filterSource: remove rsync
+Date: Sun, 04 Oct 2026 00:41:17 +0000
+Message-ID: <569157.merged.1791074477@nixpkgs.nixlore.dev>
+In-Reply-To: <569157@nixpkgs.nixlore.dev>
+References: <569157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569157
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09a75651508ea7324e15d83fb9ea418965aecc73.
+Merged into master as b410d718f9dc9d6260fa29421aec07c887908171.
