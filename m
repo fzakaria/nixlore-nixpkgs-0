@@ -1,40 +1,61 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vicinae: 0.29.0 -> 0.29.1
-Date: Sun, 04 Oct 2026 10:05:56 +0000
-Message-ID: <570111.patch.131b153f4d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vicinae: enable __structuredAttrs
+Date: Sun, 04 Oct 2026 10:05:57 +0000
+Message-ID: <570111.patch.194d66e43792@nixpkgs.nixlore.dev>
 In-Reply-To: <570111@nixpkgs.nixlore.dev>
 References: <570111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570111/commits/131b153f4d163459473bd7085072442f5d7cf86b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570111/commits/194d66e43792326152a6218ed89cbff209fb85fb
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/vicinaehq/vicinae/releases/tag/v0.29.1
-Diff: https://github.com/vicinaehq/vicinae/compare/v0.29.0...v0.29.1
 ---
- pkgs/by-name/vi/vicinae/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vicinae/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
-index d8c540935690..c3ca403472f6 100644
+index c3ca403472f6..a4b4d0e03a0f 100644
 --- a/pkgs/by-name/vi/vicinae/package.nix
 +++ b/pkgs/by-name/vi/vicinae/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
    pname = "vicinae";
--  version = "0.29.0";
-+  version = "0.29.1";
+   version = "0.29.1";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "vicinaehq";
      repo = "vicinae";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+Ti1hcYdjgdAZWu5f6myDckjp7ox0mtux7q8U1t44jo=";
-+    hash = "sha256-HuBu9NU+L2H/BW07H85E9A5/sT2ctOpGSBtB4IfteTk=";
+@@ -60,8 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "CMAKE_INSTALL_LIBDIR" = "lib";
    };
  
-   apiDeps = fetchNpmDeps {
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -111,12 +112,13 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   qtWrapperArgs = [
+-    "--prefix PATH :  ${
+-      lib.makeBinPath [
+-        nodejs
+-        (placeholder "out")
+-      ]
+-    }"
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      nodejs
++      (placeholder "out")
++    ])
+   ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
