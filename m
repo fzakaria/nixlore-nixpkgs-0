@@ -1,15 +1,15 @@
-From: "pan93412" <pan93412@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubebuilder: 4.15.0 -> 4.16.0
-Date: Sun, 04 Oct 2026 07:17:19 +0000
-Message-ID: <561931.c5977633884@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 19:30:11 +0000
+Message-ID: <561931.c5983591603@nixpkgs.nixlore.dev>
 In-Reply-To: <561931@nixpkgs.nixlore.dev>
 References: <561931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561931#issuecomment-5977633884
-X-GitHub-Login: pan93412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561931#issuecomment-5983591603
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera how's the progress of this PR?
+I haven't gotten around reviewing this PR yet (it got lost in my back-log). Will try to do soon. Thanks!
