@@ -1,17 +1,30 @@
-From: "asiantuntija" <asiantuntija@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
-Date: Sun, 04 Oct 2026 04:48:38 +0000
-Message-ID: <569940.c5976692608@nixpkgs.nixlore.dev>
-In-Reply-To: <569940@nixpkgs.nixlore.dev>
-References: <569940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-vault: 1.3.5 -> 1.3.6
+Date: Sun, 04 Oct 2026 05:18:25 +0000
+Message-ID: <569650.c5976872890@nixpkgs.nixlore.dev>
+In-Reply-To: <569650@nixpkgs.nixlore.dev>
+References: <569650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-5976692608
-X-GitHub-Login: asiantuntija
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569650#issuecomment-5976872890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not build for me, the expected hash for `goose-cli` src I get is `sha256-NoJFwEd4kNGASEo7+E/jRG192oV0hZs3PISi5hG3Q4Q=`. I wonder if either the v1.53.0 tag was force-pushed over, or if my system has a bigger problem
+@yzhou216 wants to merge this PR.
 
-What you have there is right, compiling works with that hash for me too, and both binaries run. Agent actually pushed this out too soon, I didn't have a chance to run whole testing pipeline myself. I'm in a process of creating a tool for quickly building PRs and having problems running nixpkgs-review with that sha256-NoJFwEd4kNGASEo7+E/jRG192oV0hZs3PISi5hG3Q4Q= hash, the one in the PR works for the review, I assume it's some sort of caching problem on my PC. This should not be merged before I figure it out.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yzhou216 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: yzhou216 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
