@@ -1,59 +1,62 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] home-assistant-custom-components.philips-sonicare-ble: init at 0.31.0
-Date: Sun, 04 Oct 2026 23:45:45 +0000
-Message-ID: <570319.patch.be430a7fec54@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-lovelace-modules.toothbrush-card: init at 0.37.0
+Date: Sun, 04 Oct 2026 23:45:46 +0000
+Message-ID: <570319.patch.08f7b325f322@nixpkgs.nixlore.dev>
 In-Reply-To: <570319@nixpkgs.nixlore.dev>
 References: <570319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570319/commits/be430a7fec549b56516871937a0816452fe3591f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570319/commits/08f7b325f32282d18e6c86080e0409861b9f092b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../philips-sonicare-ble/package.nix          | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
+ .../toothbrush-card/package.nix               | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
 new file mode 100644
-index 000000000000..1c69c0dd82a7
+index 000000000000..215ec4ea5fc6
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/philips-sonicare-ble/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/toothbrush-card/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
-+  buildHomeAssistantComponent,
++  buildNpmPackage,
 +  fetchFromGitHub,
-+  homeassistant,
-+  pytest-homeassistant-custom-component,
-+  pytestCheckHook,
 +}:
 +
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "mtheli";
-+  domain = "philips_sonicare_ble";
-+  version = "0.31.0";
++buildNpmPackage (finalAttrs: {
++  pname = "toothbrush-card";
++  version = "0.37.0";
 +
 +  src = fetchFromGitHub {
-+    inherit (finalAttrs) owner;
-+    repo = "philips_sonicare_ble";
++    owner = "mtheli";
++    repo = "toothbrush-card";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MzNa2ZNAqlCD6o4c1Gy8B8B1tdrfeoZevREB0Q91GFM=";
++    hash = "sha256-W4/Ns/PkO4cNTQATNCAqVihSPfTsEm4Uuc0GLxT3C5g=";
 +  };
 +
-+  nativeCheckInputs = [
-+    pytest-homeassistant-custom-component
-+    pytestCheckHook
-+  ]
-+  ++ (homeassistant.getPackages "bluetooth" homeassistant.python3Packages);
++  npmDepsHash = "sha256-kZRFsH2Lu16T5zsRYe51nt3Exq3zPHfTtan4IfoNBy4=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    install -m0644 dist/toothbrush-card.js $out
++
++    runHook postInstall
++  '';
++
++  passthru.entrypoint = "toothbrush-card.js";
 +
 +  meta = {
-+    changelog = "https://github.com/mtheli/philips_sonicare_ble/releases/tag/${finalAttrs.src.tag}";
-+    description = "Philips Sonicare BLE integration for Home Assistant";
-+    homepage = "https://github.com/mtheli/philips_sonicare_ble";
++    changelog = "https://github.com/mtheli/toothbrush-card/releases/tag/${finalAttrs.src.tag}";
++    description = "Custom Lovelace card for electric toothbrushes supporting Oral-B, Philips Sonicare, Xiaomi and Laifen";
++    homepage = "https://github.com/mtheli/toothbrush-card";
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +    license = lib.licenses.mit;
 +  };
