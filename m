@@ -1,87 +1,59 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] treefmt: sha256 -> hash for fetchFromBitbucket
-Date: Sun, 04 Oct 2026 02:18:35 +0000
-Message-ID: <570023.patch.26da32d06af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] treefmt: sha256 -> hash for fetchFromCodeberg
+Date: Sun, 04 Oct 2026 02:18:36 +0000
+Message-ID: <570023.patch.71cbcd0f119e@nixpkgs.nixlore.dev>
 In-Reply-To: <570023@nixpkgs.nixlore.dev>
 References: <570023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/26da32d06af2b10f0462485843e9ed75fb933b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/71cbcd0f119e677815b03c60d2dfecd5d78ddbaa
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bore/package.nix                    | 2 +-
- pkgs/by-name/lr/lrcalc/package.nix                  | 2 +-
- pkgs/by-name/u9/u9fs/package.nix                    | 2 +-
- pkgs/development/octave-modules/octclip/default.nix | 2 +-
- pkgs/development/octave-modules/octproj/default.nix | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/captive-browser/package.nix | 2 +-
+ pkgs/by-name/vp/vpv/package.nix             | 2 +-
+ pkgs/by-name/xm/xmppc/package.nix           | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bore/package.nix b/pkgs/by-name/bo/bore/package.nix
-index 69926bd69aa2..09eef10efb56 100644
---- a/pkgs/by-name/bo/bore/package.nix
-+++ b/pkgs/by-name/bo/bore/package.nix
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "delan";
-     repo = "nonymous";
-     rev = "${pname}-${version}";
--    sha256 = "1fdnnx7d18gj4rkv1dc6q379dqabl66zks9i0rjarjwcci8m30d9";
-+    hash = "sha256-qYFRUWSMy6xkBjHp+Y2hS+GWzsCGtbBnJvKh0E63trk=";
+diff --git a/pkgs/by-name/ca/captive-browser/package.nix b/pkgs/by-name/ca/captive-browser/package.nix
+index 5ecf8753ced0..0b17575e6a67 100644
+--- a/pkgs/by-name/ca/captive-browser/package.nix
++++ b/pkgs/by-name/ca/captive-browser/package.nix
+@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
+     owner = "pakus";
+     repo = "captive-browser";
+     rev = "ca6f74e132ecf298c87936d4c946fd551aefbbf7";
+-    sha256 = "sha256-wojx28GFg9whfkNxUbOVDVNHp8M7SLsmRBTP/Jh8nLQ=";
++    hash = "sha256-wojx28GFg9whfkNxUbOVDVNHp8M7SLsmRBTP/Jh8nLQ=";
    };
  
-   cargoHash = "sha256-6uIqvX50XoWCPQ8u38rUdi4LwtMTBcNuefNmzGY+vLU=";
-diff --git a/pkgs/by-name/lr/lrcalc/package.nix b/pkgs/by-name/lr/lrcalc/package.nix
-index a3c0429f4a7a..52a8f9a8ba1f 100644
---- a/pkgs/by-name/lr/lrcalc/package.nix
-+++ b/pkgs/by-name/lr/lrcalc/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "asbuch";
-     repo = "lrcalc";
-     rev = "lrcalc-${finalAttrs.version}";
--    sha256 = "0s3amf3z75hnrjyszdndrvk4wp5p630dcgyj341i6l57h43d1p4k";
-+    hash = "sha256-k9zQBoGnUBMDGdI/1sAwt1xO5s7Ntq+9zBaW84eramg=";
+   vendorHash = "sha256-8FMFgCJUTalJ45GR5UnyXqN6s0gVFtiy6zjugbngDYQ=";
+diff --git a/pkgs/by-name/vp/vpv/package.nix b/pkgs/by-name/vp/vpv/package.nix
+index 17e9c0172cde..309312552bbe 100644
+--- a/pkgs/by-name/vp/vpv/package.nix
++++ b/pkgs/by-name/vp/vpv/package.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "kidanger";
+     repo = "vpv";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-S7+o2tPo5jvSHqm4S3wIzF2eRNZmMEZJcYV2tNLNPko=";
++    hash = "sha256-S7+o2tPo5jvSHqm4S3wIzF2eRNZmMEZJcYV2tNLNPko=";
    };
  
-   doCheck = true;
-diff --git a/pkgs/by-name/u9/u9fs/package.nix b/pkgs/by-name/u9/u9fs/package.nix
-index dc9f8ee159d8..0a9f42ac2f9a 100644
---- a/pkgs/by-name/u9/u9fs/package.nix
-+++ b/pkgs/by-name/u9/u9fs/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-     owner = "plan9-from-bell-labs";
-     repo = "u9fs";
-     rev = "d65923fd17e8b158350d3ccd6a4e32b89b15014a";
--    sha256 = "0h06l7ciikp3gzrr550z0fyrfp3y2067dfd3rxxw0q95z4l6vhy1";
-+    hash = "sha256-wcNtKPklYcB7z6O5dgwQflyXvQMflJLzf+POGNmhBkA=";
+   cargoRoot = "src/fuzzy-finder";
+diff --git a/pkgs/by-name/xm/xmppc/package.nix b/pkgs/by-name/xm/xmppc/package.nix
+index 5778b311e236..588a0633ff7d 100644
+--- a/pkgs/by-name/xm/xmppc/package.nix
++++ b/pkgs/by-name/xm/xmppc/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Anoxinon_e.V.";
+     repo = "xmppc";
+     rev = finalAttrs.version;
+-    sha256 = "07cy3j4g7vycagdiva3dqb59361lw7s5f2yydpczmyih29v7hkm8";
++    hash = "sha256-qE54dhIw+vrZbd4LV/ThNJiRysJtqB3bU8zv84gcnh0=";
    };
  
-   installPhase = ''
-diff --git a/pkgs/development/octave-modules/octclip/default.nix b/pkgs/development/octave-modules/octclip/default.nix
-index d5bd62f5f5fb..953d9f5694c1 100644
---- a/pkgs/development/octave-modules/octclip/default.nix
-+++ b/pkgs/development/octave-modules/octclip/default.nix
-@@ -12,7 +12,7 @@ buildOctavePackage rec {
-     owner = "jgpallero";
-     repo = pname;
-     rev = "OctCLIP-${version}";
--    sha256 = "sha256-gG2b8Ix6bzO6O7GRACE81JCVxfXW/+ZdfoniigAEq3g=";
-+    hash = "sha256-gG2b8Ix6bzO6O7GRACE81JCVxfXW/+ZdfoniigAEq3g=";
-   };
- 
-   # The only compilation problem is that no formatting specifier was provided
-diff --git a/pkgs/development/octave-modules/octproj/default.nix b/pkgs/development/octave-modules/octproj/default.nix
-index d08115321128..83e520c04ea1 100644
---- a/pkgs/development/octave-modules/octproj/default.nix
-+++ b/pkgs/development/octave-modules/octproj/default.nix
-@@ -14,7 +14,7 @@ buildOctavePackage rec {
-     owner = "jgpallero";
-     repo = "octproj";
-     rev = "OctPROJ-${version}";
--    sha256 = "sha256-0QDlpfqFTSndUPkOslugDBM0UBKiusZwKGFuDrco7X4=";
-+    hash = "sha256-0QDlpfqFTSndUPkOslugDBM0UBKiusZwKGFuDrco7X4=";
-   };
- 
-   # The sed changes below allow for the package to be compiled.
+   nativeBuildInputs = [
