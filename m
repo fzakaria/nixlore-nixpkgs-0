@@ -1,31 +1,39 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/38] php86Extensions.snuffleupagus: mark broken
-Date: Sun, 04 Oct 2026 22:07:50 +0000
-Message-ID: <570303.patch.d32080da8b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/38] php86Extensions.rrd: mark broken
+Date: Sun, 04 Oct 2026 22:07:51 +0000
+Message-ID: <570303.patch.cc1de4252025@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/d32080da8b540e8cb230cd2c9cd26fb430926039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/cc1de4252025779324427c0e96feafb30e2f270f
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f5b3a6a3e2d4cb9169f12bcdb2221bf17c64037)
+(cherry picked from commit 33f5777b28fd0870c1f958c48bc4201ff2a7ccd1)
 ---
- pkgs/development/php-packages/snuffleupagus/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/php-packages/rrd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index cf1189cedbc7..722bbd7eaff5 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -37,6 +37,7 @@ buildPecl rec {
-   '';
+diff --git a/pkgs/development/php-packages/rrd/default.nix b/pkgs/development/php-packages/rrd/default.nix
+index 9c37fa225543..030d946a5f27 100644
+--- a/pkgs/development/php-packages/rrd/default.nix
++++ b/pkgs/development/php-packages/rrd/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPecl,
+   lib,
++  php,
+   pkg-config,
+   rrdtool,
+   fetchpatch,
+@@ -33,6 +34,7 @@ buildPecl {
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
  
    meta = {
 +    broken = lib.versionAtLeast php.version "8.6";
-     description = "Security module for php7 and php8 - Killing bugclasses and virtual-patching the rest";
-     homepage = "https://github.com/jvoisin/snuffleupagus";
-     license = lib.licenses.lgpl3Only;
+     description = "PHP bindings to RRD tool system";
+     license = lib.licenses.bsd0;
+     homepage = "https://github.com/php/pecl-processing-rrd";
