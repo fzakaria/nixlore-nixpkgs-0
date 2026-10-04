@@ -1,59 +1,30 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscodium: add riscv64 support
-Date: Sun, 04 Oct 2026 22:51:42 +0000
-Message-ID: <570309.patch.fdbde4fa776c@nixpkgs.nixlore.dev>
-In-Reply-To: <570309@nixpkgs.nixlore.dev>
-References: <570309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.1.2-11 -> 1.1.7-7
+Date: Sun, 04 Oct 2026 22:51:59 +0000
+Message-ID: <570214.c5985322639@nixpkgs.nixlore.dev>
+In-Reply-To: <570214@nixpkgs.nixlore.dev>
+References: <570214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570309/commits/fdbde4fa776c6c67982e19d24ef02f364e4f55f7
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570214#issuecomment-5985322639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/update-vscodium.sh | 1 +
- pkgs/applications/editors/vscode/vscodium.nix       | 3 +++
- 2 files changed, 4 insertions(+)
+@crertel wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/update-vscodium.sh b/pkgs/applications/editors/vscode/update-vscodium.sh
-index 49a92b9fb35a..9527099dd307 100755
---- a/pkgs/applications/editors/vscode/update-vscodium.sh
-+++ b/pkgs/applications/editors/vscode/update-vscodium.sh
-@@ -20,6 +20,7 @@ for i in \
-     "x86_64-linux linux-x64 tar.gz" \
-     "aarch64-linux linux-arm64 tar.gz" \
-     "loongarch64-linux linux-loong64 tar.gz" \
-+    "riscv64-linux linux-riscv64 tar.gz" \
-     "aarch64-darwin darwin-arm64 zip"; do
-     set -- $i
-     hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(nix-prefetch-url "https://github.com/VSCodium/vscodium/releases/download/$latestVersion/VSCodium-$2-$latestVersion.$3"))
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index bda4dd79d5e9..cf830ab99fbd 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -18,6 +18,7 @@ let
-       aarch64-linux = "linux-arm64";
-       aarch64-darwin = "darwin-arm64";
-       loongarch64-linux = "linux-loong64";
-+      riscv64-linux = "linux-riscv64";
-     }
-     .${system} or throwSystem;
- 
-@@ -29,6 +30,7 @@ let
-       aarch64-linux = "sha256-c9h9RtTcII/hLASX3GB6qwpuK/My9UoLaCajoaoyvDQ=";
-       aarch64-darwin = "sha256-8h7lJinrXjnAVdrqcBGLemBVxjmuzz2tBeGZeprYOsA=";
-       loongarch64-linux = "sha256-p8hwOg5BbVvJGeQoBrgtd4gHsYmwEhsF/I+bk8gzIo4=";
-+      riscv64-linux = "sha256-sAc24D+ylgYGLBBcGABJv3VXx/d4fQ/5LiKfVAP/SRU=";
-     }
-     .${system} or throwSystem;
- 
-@@ -88,6 +90,7 @@ buildVscode rec {
-       "aarch64-linux"
-       "aarch64-darwin"
-       "loongarch64-linux"
-+      "riscv64-linux"
-     ];
-     # requires libc.so.6 and other glibc specifics
-     broken = stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isGnu;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: crertel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
