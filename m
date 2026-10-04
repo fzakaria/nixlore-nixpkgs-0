@@ -1,30 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.metarocq: fix withPackages
-Date: Sun, 04 Oct 2026 04:37:33 +0000
-Message-ID: <570057.patch.3db2193ed026@nixpkgs.nixlore.dev>
-In-Reply-To: <570057@nixpkgs.nixlore.dev>
-References: <570057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] webcord: enable darwin support
+Date: Sun, 04 Oct 2026 04:53:15 +0000
+Message-ID: <570058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570057/commits/3db2193ed026256d0039b83ce01151b79cbadd71
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570058
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/metarocq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+also adopting to ensure future support
 
-diff --git a/pkgs/development/rocq-modules/metarocq/default.nix b/pkgs/development/rocq-modules/metarocq/default.nix
-index 41fa889901e8..a73f3d392f97 100644
---- a/pkgs/development/rocq-modules/metarocq/default.nix
-+++ b/pkgs/development/rocq-modules/metarocq/default.nix
-@@ -99,6 +99,7 @@ let
-             coq.ocamlPackages.zarith
-             coq.ocamlPackages.stdlib-shims
-           ]
-+          ++ lib.optional (package == "template-rocq") coq
-           ++ metarocq-deps;
- 
-           patchPhase = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570058
+base-commit: a322c65bf7233456788a9ebf03bc067db7dc090a
