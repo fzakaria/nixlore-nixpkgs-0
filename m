@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.islpy: 2026.1 -> 2026.2.2
-Date: Sun, 04 Oct 2026 21:25:17 +0000
-Message-ID: <565275.rc4179383062@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 21:27:16 +0000
+Message-ID: <565275.rc4179391167@nixpkgs.nixlore.dev>
 In-Reply-To: <565275.rc4178313222@nixpkgs.nixlore.dev>
 References: <565275@nixpkgs.nixlore.dev> <565275.rc4178313222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#discussion_r4179383062
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#discussion_r4179391167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "self.import_object("
 > +  '';
 
-Yes, once nanobind does progress to v3+, will this still work?
+No idea X) We'll see I guess
