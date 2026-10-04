@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Sun, 04 Oct 2026 15:01:48 +0000
-Message-ID: <566013.rc4178168427@nixpkgs.nixlore.dev>
-In-Reply-To: <566013.patch.e57f7f9d829e@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev> <566013.patch.e57f7f9d829e@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 15:39:00 +0000
+Message-ID: <566013.rc4178285578@nixpkgs.nixlore.dev>
+In-Reply-To: <566013.rc4178168427@nixpkgs.nixlore.dev>
+References: <566013@nixpkgs.nixlore.dev> <566013.rc4178168427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4178168427
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4178285578
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    large number of small files it is recommended to lower the bytes-per-inode
 > +    ratio with the `-i 8192` option. For example:
 
-It might make sense to document the downside of this such that people can make a judgment call.
+Yes. that's a good idea.
 
-Ideally in some info/warning-box, if our set of markdown/commonmark/whatever-it-is extensions support that.
+https://github.com/user-attachments/assets/79b24cb8-2b54-48d3-95c2-d1397a9986f6
+
+I'm not that happy with the layout of the whole thing but i'm also not sure if and how i could improve it.
