@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
-Date: Sun, 04 Oct 2026 18:56:19 +0000
-Message-ID: <570239.closed.1791140179@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 18:56:20 +0000
+Message-ID: <570239.reopened.1791140180@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
