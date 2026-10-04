@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paseo: fix runtime packaging
-Date: Sun, 04 Oct 2026 19:41:13 +0000
-Message-ID: <569937.c5983683426@nixpkgs.nixlore.dev>
-In-Reply-To: <569937@nixpkgs.nixlore.dev>
-References: <569937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.30.2 -> 15.32.1
+Date: Sun, 04 Oct 2026 19:43:47 +0000
+Message-ID: <570039.c5983704836@nixpkgs.nixlore.dev>
+In-Reply-To: <570039@nixpkgs.nixlore.dev>
+References: <570039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569937#issuecomment-5983683426
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570039#issuecomment-5983704836
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After digging into this, these are indeed the correct fixes. The node-pty change removes the link to the npm-deps package in the runtime closure. The other does fix `paseo daemon start`. I would have accepted this if you could have explained it, but instead you pulled part of it out and then closed this and opened an issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570039 --checkout commit`
+Commit: `5f04d6a5ecda6c1095265a2d46a06b5785f0b459`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- firebase-tools
