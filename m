@@ -1,34 +1,53 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tt-smi: relax pyluwen
-Date: Sun, 04 Oct 2026 07:50:47 +0000
-Message-ID: <570088.patch.1beb2391f346@nixpkgs.nixlore.dev>
-In-Reply-To: <570088@nixpkgs.nixlore.dev>
-References: <570088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.287 -> 2.1.289
+Date: Sun, 04 Oct 2026 08:02:26 +0000
+Message-ID: <570089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570088/commits/1beb2391f346396e79ee70cb28cac608e2eb4c00
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570089
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-smi/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/by-name/tt/tt-smi/package.nix b/pkgs/by-name/tt/tt-smi/package.nix
-index 69e4e2d652da..98a7de43b4ce 100644
---- a/pkgs/by-name/tt/tt-smi/package.nix
-+++ b/pkgs/by-name/tt/tt-smi/package.nix
-@@ -36,7 +36,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     tt-umd
-   ];
- 
--  pythonRelaxDeps = [ "tt-umd" ];
-+  pythonRelaxDeps = [
-+    "tt-umd"
-+    "pyluwen"
-+  ];
- 
-   nativeCheckInputs = [ versionCheckHook ];
- 
+Update claude-code and the VS Code extension from 2.1.287 to 2.1.289. This supersedes #569711 (2.1.287 -> 2.1.288).
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570089
+base-commit: a322c65bf7233456788a9ebf03bc067db7dc090a
