@@ -1,19 +1,31 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
-Date: Fri, 02 Oct 2026 08:31:46 +0000
-Message-ID: <509002.c5948253104@nixpkgs.nixlore.dev>
-In-Reply-To: <509002@nixpkgs.nixlore.dev>
-References: <509002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] metube: init at 2026.04.09
+Date: Sun, 04 Oct 2026 12:37:45 +0000
+Message-ID: <508774.rc4177614459@nixpkgs.nixlore.dev>
+In-Reply-To: <508774.patch.5219d337a133@nixpkgs.nixlore.dev>
+References: <508774@nixpkgs.nixlore.dev> <508774.patch.5219d337a133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-5948253104
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508774#discussion_r4177614459
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think I would prefer `fetchpatch`-ing the patches from [jdkeke142/glfw-wayland-minecraft](https://github.com/jdkeke142/glfw-wayland-minecraft/?rgh-link-date=2026-10-01T21%3A03%3A26Z) over pulling them into nixpkgs.
+> diff --git a/nixos/modules/services/web-apps/metube.nix b/nixos/modules/services/web-apps/metube.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +      group = lib.mkOption {
+> +        type = lib.types.str;
+> +        default = "metube";
+> +        description = "Group with will own the downloaded files";
+> +      };
+> +
+> +      openPorts = lib.mkOption {
 
-Actually, I submitted this PR before that repo existed, but I'm okay with switching to that one.
+Any reason you don't call this `openFirewall`? It's way more common:
+https://search.nixos.org/options?channel=26.05&query=openports&type=options
+https://search.nixos.org/options?channel=26.05&query=openfirewall&type=options
 
-I'll take another look at it later, since things may have changed by now. For example, Minecraft 26.3 has already switched to SDL.
+Other than that, LGTM. Will test this in a bit.
