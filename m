@@ -1,26 +1,27 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] octopus: modernize
-Date: Sun, 04 Oct 2026 17:22:52 +0000
-Message-ID: <570086.rc4178597904@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 17:24:15 +0000
+Message-ID: <570086.rc4178601928@nixpkgs.nixlore.dev>
 In-Reply-To: <570086.patch.d47880b13fe0@nixpkgs.nixlore.dev>
 References: <570086@nixpkgs.nixlore.dev> <570086.patch.d47880b13fe0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570086#discussion_r4178597904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570086#discussion_r4178601928
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/oc/octopus/package.nix b/pkgs/by-name/oc/octopus/package.nix
-> @@ -166,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
->    meta = {
->      description = "Real-space time dependent density-functional theory code";
->      homepage = "https://octopus-code.org";
-> +    changelog = "https://gitlab.com/octopus-code/octopus/-/releases/${finalAttrs.src.tag}";
+> @@ -104,29 +108,29 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ]
+> -  ++ lib.optional enableCuda (lib.cmakeBool "OCTOPUS_CUDA" true)
+> +  ++ lib.optionals enableCuda [ (lib.cmakeBool "OCTOPUS_CUDA" true) ]
+>    ++ lib.optionals enableHip [
+>      (lib.cmakeBool "OCTOPUS_HIP" true)
+> -    "-DHIP_ROOT_DIR=${rocmPackages.clr}"
+> -    "-DCMAKE_MODULE_PATH=${rocmPackages.clr}/lib/cmake/hip"
+> +    (lib.cmakeFeature "HIP_ROOT_DIR" rocmPackages.clr.outPath)
 
-This page just shows the releases on the gitlab page, but does not list any release notes or changes.
-
-```suggestion
-    changelog = "https://www.octopus-code.org/documentation/16/releases/changes/";
-```
+Why is `outPath` needed here? Is that a result of `strictDeps`?
