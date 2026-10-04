@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] wpa_supplicant: 2.11 -> 2.12, hostapd: apply 2026-1 patches
-Date: Sat, 03 Oct 2026 22:04:38 +0000
-Message-ID: <567029.merged.1791065078@nixpkgs.nixlore.dev>
-In-Reply-To: <567029@nixpkgs.nixlore.dev>
-References: <567029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.135.1 -> 1.135.3
+Date: Sun, 04 Oct 2026 01:36:21 +0000
+Message-ID: <566700.merged.1791077781@nixpkgs.nixlore.dev>
+In-Reply-To: <566700@nixpkgs.nixlore.dev>
+References: <566700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567029
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566700
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cc38031ab75f3dfda02553362edbc2f29193adf4.
+Merged into master as 3097c3bd179298aea3ecb0c43ec876c9d8dedc15.
