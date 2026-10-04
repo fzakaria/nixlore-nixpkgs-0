@@ -1,49 +1,38 @@
-From: "Tygo-van-den-Hurk" <Tygo-van-den-Hurk@users.noreply.github.com>
+From: "Tygo van den Hurk" <91738110+Tygo-van-den-Hurk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsie: 5.0.0 -> 6.1.1
-Date: Sun, 04 Oct 2026 20:47:13 +0000
-Message-ID: <570279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whatsie: 5.0.0 -> 6.1.1
+Date: Sun, 04 Oct 2026 20:47:14 +0000
+Message-ID: <570279.patch.78b3d1115c88@nixpkgs.nixlore.dev>
+In-Reply-To: <570279@nixpkgs.nixlore.dev>
+References: <570279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570279/commits/78b3d1115c8875ef2836e0085e22eace7a014d77
 X-GitHub-Login: Tygo-van-den-Hurk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated whatsie from version [v5.0.0](https://github.com/keshavbhatt/whatsie/releases/tag/v5.0.0) to version [v6.1.1](https://github.com/keshavbhatt/whatsie/releases/tag/v6.1.1).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570279
-base-commit: 0467b79a6c8982aaaf4922af44a54d77b108f3f9
+ pkgs/by-name/wh/whatsie/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatsie/package.nix b/pkgs/by-name/wh/whatsie/package.nix
+index 7f2a6f1d8cdc..e7b547669ac4 100644
+--- a/pkgs/by-name/wh/whatsie/package.nix
++++ b/pkgs/by-name/wh/whatsie/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "whatsie";
+-  version = "5.0.0";
++  version = "6.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "keshavbhatt";
+     repo = "whatsie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GVXwZZFfPqAmBrP95zleHc2PpMMBj/8xZdW4JpFdYVs=";
++    hash = "sha256-gQVvNQ/lS2F7AbqoJP1IwGB1BcTtIEID9iJ8pUHV2K4=";
+   };
+ 
+   buildInputs = [
