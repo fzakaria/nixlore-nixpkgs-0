@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: fix build
-Date: Sun, 04 Oct 2026 15:59:40 +0000
-Message-ID: <570142.c5981855871@nixpkgs.nixlore.dev>
-In-Reply-To: <570142@nixpkgs.nixlore.dev>
-References: <570142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyais: 3.2.3 -> 3.3.0
+Date: Sun, 04 Oct 2026 16:00:33 +0000
+Message-ID: <570202.c5981863394@nixpkgs.nixlore.dev>
+In-Reply-To: <570202@nixpkgs.nixlore.dev>
+References: <570202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570142#issuecomment-5981855871
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570202#issuecomment-5981863394
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 570142`
-Commit: `ad35347eae0ba95c684843a06805f32333858986`
+Command: `nixpkgs-review pr 570202`
+Commit: `e5819935e6f634bb1650fc0480a36d18866afb3f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 2 packages built:
 
-- mistral-vibe
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- mistral-vibe
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- mistral-vibe
+- python313Packages.pyais
+- python314Packages.pyais
