@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wcwidth: 0.8.2 -> 0.9.2
-Date: Sun, 04 Oct 2026 15:46:48 +0000
-Message-ID: <569421.merged.1791128808@nixpkgs.nixlore.dev>
-In-Reply-To: <569421@nixpkgs.nixlore.dev>
-References: <569421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport staging-26.05] cpython: 3.11.16 -> 3.11.17, 3.12.14 -> 3.12.15, 3.13.15 -> 3.13.16, 3.14.7 -> 3.14.8
+Date: Sun, 04 Oct 2026 16:07:17 +0000
+Message-ID: <569137.c5981918708@nixpkgs.nixlore.dev>
+In-Reply-To: <569137@nixpkgs.nixlore.dev>
+References: <569137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569421
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569137#issuecomment-5981918708
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9dfa464590f349344c56f434e553a7d2e78de463.
+Still needs work.
