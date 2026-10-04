@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MythbladeStudios" <201421987+MythbladeStudios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tela-circle-icon-theme: 2025-02-10 -> 2026-07-07
-Date: Sun, 04 Oct 2026 19:45:36 +0000
-Message-ID: <570253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tela-circle-icon-theme: 2025-02-10 -> 2026-07-07
+Date: Sun, 04 Oct 2026 19:45:37 +0000
+Message-ID: <570253.patch.229fda7ac11e@nixpkgs.nixlore.dev>
+In-Reply-To: <570253@nixpkgs.nixlore.dev>
+References: <570253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570253/commits/229fda7ac11ea8d39e502555fc44ebb5dcaa766e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569287.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7402f0cabc76de785c77c66c8e909533f810b342)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570253
-base-commit: be2e8541648a335b44c9103d5ee90f6e5053d0db
+ pkgs/by-name/te/tela-circle-icon-theme/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/te/tela-circle-icon-theme/package.nix b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
+index 32e86eb997c9..6095924b6700 100644
+--- a/pkgs/by-name/te/tela-circle-icon-theme/package.nix
++++ b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
+@@ -36,13 +36,13 @@ lib.checkListOfEnum "tela-circle-icon-theme: color variants"
+   stdenvNoCC.mkDerivation
+   rec {
+     pname = "tela-circle-icon-theme";
+-    version = "2025-02-10";
++    version = "2026-07-07";
+ 
+     src = fetchFromGitHub {
+       owner = "vinceliuice";
+       repo = "tela-circle-icon-theme";
+       tag = version;
+-      hash = "sha256-5Kqf6QNM+/JGGp2H3Vcl69Vh1iZYPq3HJxhvSH6k+eQ=";
++      hash = "sha256-0P4KLwrBPsLMaSdaq06dUe8E1qFoGLlMbWxZ89GebKE=";
+     };
+ 
+     nativeBuildInputs = [
