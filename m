@@ -1,17 +1,27 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-firewall-bouncer: 0.0.36 -> 0.0.38
-Date: Sun, 04 Oct 2026 10:28:29 +0000
-Message-ID: <565819.r5405519985@nixpkgs.nixlore.dev>
-In-Reply-To: <565819@nixpkgs.nixlore.dev>
-References: <565819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libselinux: 3.10 -> 3.11; restorecond: init at 3.11
+Date: Sun, 04 Oct 2026 10:42:47 +0000
+Message-ID: <565823.rc4177152604@nixpkgs.nixlore.dev>
+In-Reply-To: <565823.rc4162085965@nixpkgs.nixlore.dev>
+References: <565823@nixpkgs.nixlore.dev> <565823.rc4162085965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565819#pullrequestreview-5405519985
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565823#discussion_r4177152604
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/restorecond/package.nix b/pkgs/by-name/re/restorecond/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "SELinux automatic relabeling daemon";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.gpl2Plus;
+> +    mainProgram = "restorecond";
+> +    maintainers = with lib.maintainers; [
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Done
