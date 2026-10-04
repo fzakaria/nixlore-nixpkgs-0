@@ -1,48 +1,62 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shc: modernize
-Date: Sun, 04 Oct 2026 04:15:10 +0000
-Message-ID: <570053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shc: modernize
+Date: Sun, 04 Oct 2026 04:15:11 +0000
+Message-ID: <570053.patch.e988168bdc15@nixpkgs.nixlore.dev>
+In-Reply-To: <570053@nixpkgs.nixlore.dev>
+References: <570053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570053/commits/e988168bdc1569d3ccafdbdcb2148e0f9e860f33
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570053
-base-commit: 1932ddbdfabc492eb9a1cdc9097d22b594c4be07
+ pkgs/by-name/sh/shc/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shc/package.nix b/pkgs/by-name/sh/shc/package.nix
+index fb4149e86cda..8f3785c6eee4 100644
+--- a/pkgs/by-name/sh/shc/package.nix
++++ b/pkgs/by-name/sh/shc/package.nix
+@@ -2,25 +2,32 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "shc";
+   version = "4.0.3";
+-  rev = version;
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+-    inherit rev;
+     owner = "neurobin";
+     repo = "shc";
+-    sha256 = "0bfn404plsssa14q89k9l3s5lxq3df0sny5lis4j2w75qrkqx694";
++    tag = finalAttrs.version;
++    hash = "sha256-JJmOZ8blcCGJjrR4q4FrA3da9KBpJoRJUFpregkg1i0=";
+   };
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     homepage = "https://github.com/neurobin/shc";
++    changelog = "https://github.com/neurobin/shc/releases/tag/${finalAttrs.src.tag}";
+     description = "Shell Script Compiler";
+     mainProgram = "shc";
+     platforms = lib.platforms.all;
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Plus;
+   };
+-}
++})
