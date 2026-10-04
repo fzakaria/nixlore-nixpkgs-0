@@ -1,33 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kestra: 1.3.0 -> 2.0.0
-Date: Sun, 04 Oct 2026 10:28:42 +0000
-Message-ID: <569724.rc4177117547@nixpkgs.nixlore.dev>
-In-Reply-To: <569724.rc4174950230@nixpkgs.nixlore.dev>
-References: <569724@nixpkgs.nixlore.dev> <569724.rc4174950230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xbyak: 7.42 -> 7.43
+Date: Sun, 04 Oct 2026 10:31:47 +0000
+Message-ID: <569798.r5405528559@nixpkgs.nixlore.dev>
+In-Reply-To: <569798@nixpkgs.nixlore.dev>
+References: <569798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569724#discussion_r4177117547
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569798#pullrequestreview-5405528559
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-> @@ -22,25 +29,35 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
->    };
->  
-> -  postPatch = ''
-> +  patches = [
-> +    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
-> +    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
-> +    ./fix-annotations-double-decref.patch
+Approved.
 
-> should this be upstreamed ?
+Tested and working
 
-Maybe... I'll open a PR.
+## `nixpkgs-review` result
 
-> also is crash darwin specific ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I was only able to trigger it on python3.14+darwin.
+Command: `nixpkgs-review pr 569798 --tests`
+Commit: `840e6b84725cd4044b7d246e90ee0db47fe22a09`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- shadps4.tests.openorbis-example
+
+  ✅ 6 packages built:
+
+- dynarmic
+- shadps4
+- shadps4-qtlauncher
+- xbyak
+- azahar (dynarmic.tests.azahar)
+- eden
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
