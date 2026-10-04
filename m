@@ -1,17 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-burnin: 0.4.0 -> 0.4.4
-Date: Sun, 04 Oct 2026 08:52:39 +0000
-Message-ID: <569942.r5405129827@nixpkgs.nixlore.dev>
-In-Reply-To: <569942@nixpkgs.nixlore.dev>
-References: <569942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-umd: 0.9.6 -> 0.9.12
+Date: Sun, 04 Oct 2026 08:53:03 +0000
+Message-ID: <569742.merged.1791103983@nixpkgs.nixlore.dev>
+In-Reply-To: <569742@nixpkgs.nixlore.dev>
+References: <569742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569942#pullrequestreview-5405129827
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569742
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Merged into master as 85b7122e79ec5c42d456aa2b2c3eb4cd3c2ba3a3.
