@@ -1,48 +1,17 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lakectl: 1.87.0 -> 1.88.0
-Date: Sun, 04 Oct 2026 19:54:45 +0000
-Message-ID: <570084.c5983795853@nixpkgs.nixlore.dev>
-In-Reply-To: <570084@nixpkgs.nixlore.dev>
-References: <570084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: boost191 -> boost192
+Date: Sun, 04 Oct 2026 19:55:20 +0000
+Message-ID: <570255.r5407897711@nixpkgs.nixlore.dev>
+In-Reply-To: <570255@nixpkgs.nixlore.dev>
+References: <570255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570084#issuecomment-5983795853
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570255#pullrequestreview-5407897711
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c7551a4`](https://github.com/Defelo/nixpkgs-review-gha/commit/c7551a465d9ea64e0dbeb49dda8df0b516df16f7))
-
-Command: `nixpkgs-review pr 570084`
-Commit: [`c80976d787c5ff177a06c93d0f8f3d5e9ec1199a`](https://github.com/NixOS/nixpkgs/commit/c80976d787c5ff177a06c93d0f8f3d5e9ec1199a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c80976d787c5ff177a06c93d0f8f3d5e9ec1199a..pull/570084/head))
-Merge: [`ec0b36b4c33e56c32ba98e5c762568e5b97e44e0`](https://github.com/NixOS/nixpkgs/commit/ec0b36b4c33e56c32ba98e5c762568e5b97e44e0)
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/37229566175/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lakectl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lakectl
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- lakectl
+The PR's base branch is set to `master`, but this PR causes 27357 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
