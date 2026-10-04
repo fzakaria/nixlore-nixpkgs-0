@@ -1,159 +1,32 @@
-From: "0xgsvs" <venkat.subrahmanyam.34@gmail.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solana-platform-tools: init at 1.57
-Date: Sun, 04 Oct 2026 12:13:57 +0000
-Message-ID: <570137.patch.77b5ea5966d3@nixpkgs.nixlore.dev>
-In-Reply-To: <570137@nixpkgs.nixlore.dev>
-References: <570137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {docs,pkgs}: add required ids for documentation nodes
+Date: Sun, 04 Oct 2026 12:14:39 +0000
+Message-ID: <570128.rc4177509709@nixpkgs.nixlore.dev>
+In-Reply-To: <570128.patch.09e0ae43ef8f@nixpkgs.nixlore.dev>
+References: <570128@nixpkgs.nixlore.dev> <570128.patch.09e0ae43ef8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570137/commits/77b5ea5966d39385cdffdcd929d40e748159ce8a
-X-GitHub-Login: 0xgsvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570128#discussion_r4177509709
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-versions.nix                      | 102 ++++++++++++++++++
- .../so/solana-platform-tools/package.nix      |   7 ++
- pkgs/top-level/all-packages.nix               |   5 +
- 3 files changed, 114 insertions(+)
- create mode 100644 pkgs/by-name/so/solana-platform-tools/package-versions.nix
- create mode 100644 pkgs/by-name/so/solana-platform-tools/package.nix
+> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+> @@ -748,19 +758,25 @@ def _parse_config_node(self, item: Any, where: str, src: str) -> ConfigNode:
+> [...]
+>                      description=f"{where}: a collection accepts neither 'label' nor 'id-prefix'")
+>              return ConfigCollection(collection=item['collection'], type=typ)
+> +
+> +        nid = item.get('id')
+> +        if not isinstance(nid, str) or not _ID_SEGMENT.fullmatch(nid):
+> +            raise SrcError(
+> +                src=src,
+> +                description=f"{where}: 'id' must be lowercase letters, digits and dashes, got {nid!r}")
 
-diff --git a/pkgs/by-name/so/solana-platform-tools/package-versions.nix b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-new file mode 100644
-index 000000000000..d8d540750aef
---- /dev/null
-+++ b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-@@ -0,0 +1,102 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  openssl,
-+  zlib,
-+  libffi,
-+  ncurses,
-+  xz,
-+}:
-+
-+let
-+  # https://github.com/anza-xyz/platform-tools/releases
-+  hashes = {
-+    "1.54" = {
-+      linux-x86_64 = "sha256-/MQWMcf3dWG/VBIhi/KXUB3M8DBeooDzOPCs4qq58x4=";
-+      linux-aarch64 = "sha256-9igS3Za2scjg4s9ncUaRLFjIPpXXYsMOiSMNZp+cLmo=";
-+      osx-x86_64 = "sha256-0ctxZYkgB9Ea1y/e0Wx2km5d+p/yhv49mZRAwa80p1g=";
-+      osx-aarch64 = "sha256-HIs69ehhThxFk5OpXFsZv7zI7ROCKhy1OfrmhHH5v7s=";
-+    };
-+    "1.57" = {
-+      linux-x86_64 = "sha256-sPevEErfcm//KmoJ6i6y8tKWXJIpX01ziMCNFA4MKwA=";
-+      linux-aarch64 = "sha256-8vMckyXLLQAkTfI7ShoJBOUYGc7EnTkjWj7T7iMgN10=";
-+      osx-x86_64 = "sha256-5vYjGxSeZK1swSYF0PmTQFzlWGKqREBsAjVjFZ+MPK8=";
-+      osx-aarch64 = "sha256-SMMsLsOsNym1yvH91sQUVJYSXt8EOyZisFhr+8kys0o=";
-+    };
-+  };
-+
-+  mkPlatformTools =
-+    version:
-+    stdenv.mkDerivation (finalAttrs: {
-+      pname = "solana-platform-tools";
-+      inherit version;
-+      __structuredAttrs = true;
-+      strictDeps = true;
-+
-+      src =
-+        let
-+          arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x86_64";
-+          platform = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
-+        in
-+        fetchurl {
-+          url = "https://github.com/anza-xyz/platform-tools/releases/download/v${finalAttrs.version}/platform-tools-${platform}-${arch}.tar.bz2";
-+          hash = hashes.${version}."${platform}-${arch}";
-+        };
-+
-+      # The archive extracts several top-level directories (llvm/, rust/, env-vars/).
-+      sourceRoot = ".";
-+
-+      nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
-+      buildInputs = [
-+        stdenv.cc.cc.lib
-+        zlib
-+        libffi
-+        ncurses
-+        xz
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-+
-+      dontConfigure = true;
-+      dontBuild = true;
-+      dontStrip = true;
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p $out
-+        for dir in llvm rust env-vars; do
-+          [ -d "$dir" ] && cp -r "$dir" $out/
-+        done
-+        [ -f version.md ] && cp version.md $out/
-+        runHook postInstall
-+      '';
-+
-+      # python310 is not present in nixpkgs and lldb depend on it.
-+      # do not ship debug related things until this is resolved
-+      # https://github.com/anza-xyz/platform-tools/pull/109
-+      preFixup = ''
-+        find $out/llvm/lib -maxdepth 1 -name 'liblldb*' -delete
-+        find $out/llvm/bin -maxdepth 1 \
-+          \( -name 'lldb*' -o -name 'solana-lldb' -o -name 'solana_commands' \
-+             -o -name 'rust_types.py' -o -name 'solana_*.py' \) -delete
-+        rm -rf $out/llvm/lib/python3.*
-+      '';
-+
-+      meta = {
-+        description = "Solana SBF platform tools (LLVM + Rust toolchain)";
-+        homepage = "https://github.com/anza-xyz/platform-tools";
-+        changelog = "https://github.com/anza-xyz/platform-tools/releases/tag/v${finalAttrs.version}";
-+        license = lib.licenses.asl20;
-+        maintainers = with lib.maintainers; [ _0xgsvs ];
-+        platforms = lib.platforms.unix;
-+        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+      };
-+    });
-+in
-+{
-+  solana-platform-tools_154 = mkPlatformTools "1.54";
-+  solana-platform-tools_157 = mkPlatformTools "1.57";
-+
-+  solana-platform-tools_latest = mkPlatformTools "1.57";
-+}
-diff --git a/pkgs/by-name/so/solana-platform-tools/package.nix b/pkgs/by-name/so/solana-platform-tools/package.nix
-new file mode 100644
-index 000000000000..334d352a0f3c
---- /dev/null
-+++ b/pkgs/by-name/so/solana-platform-tools/package.nix
-@@ -0,0 +1,7 @@
-+{
-+  callPackage,
-+}:
-+
-+# This file only re-exports the newest version by name, so that
-+# `pkgs.solana-platform-tools` points at it.
-+(callPackage ./package-versions.nix { }).solana-platform-tools_latest
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aa34cee341ef..09beb167ae60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1922,6 +1922,11 @@ with pkgs;
-     tracy_0_13
-     ;
- 
-+  inherit (callPackages ../by-name/so/solana-platform-tools/package-versions.nix { })
-+    solana-platform-tools_154
-+    solana-platform-tools_157
-+    ;
-+
-   uusi = haskell.lib.compose.justStaticExecutables haskellPackages.uusi;
- 
-   uutils-coreutils-noprefix = uutils-coreutils.override { prefix = null; };
+Could this include the regex? As written, users could create an id like "-foo", which is not treated as valid but looks like it according to this description. Maybe something like this:
+
+
+```suggestion
+                description=f"{where}: 'id' must be lowercase letters and digits optionally separated by dashes (regex {_ID_SEGMENT!r}), got {nid!r}")
+```
