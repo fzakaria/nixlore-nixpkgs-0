@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quad9: init
-Date: Sun, 04 Oct 2026 04:12:36 +0000
-Message-ID: <570051.r5404294334@nixpkgs.nixlore.dev>
-In-Reply-To: <570051@nixpkgs.nixlore.dev>
-References: <570051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr: 2.8.2 -> 2.8.3
+Date: Sun, 04 Oct 2026 04:12:54 +0000
+Message-ID: <570010.merged.1791087174@nixpkgs.nixlore.dev>
+In-Reply-To: <570010@nixpkgs.nixlore.dev>
+References: <570010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570051#pullrequestreview-5404294334
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570010
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Merged into master as 1932ddbdfabc492eb9a1cdc9097d22b594c4be07.
