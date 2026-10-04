@@ -1,39 +1,40 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] grsync: remove rsync from buildInputs
-Date: Sun, 04 Oct 2026 14:58:18 +0000
-Message-ID: <570175.patch.3a1195114912@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] discord: drop libunity dependency
+Date: Sun, 04 Oct 2026 14:58:19 +0000
+Message-ID: <570175.patch.2a0f88b2587b@nixpkgs.nixlore.dev>
 In-Reply-To: <570175@nixpkgs.nixlore.dev>
 References: <570175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570175/commits/3a11951149125984656e0fab1b2e83aa28f2644b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570175/commits/2a0f88b2587b9dd937495b7baa130e832de63b3b
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rsync is not used by grsync at build time.
+libunity used to be used for notification features until Electron 44.
+See https://github.com/electron/electron/pull/51649 for the upstream removal PR.
 ---
- pkgs/by-name/gr/grsync/package.nix | 2 --
+ pkgs/by-name/di/discord/linux.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grsync/package.nix b/pkgs/by-name/gr/grsync/package.nix
-index 20915e37a877..0435423cafe7 100644
---- a/pkgs/by-name/gr/grsync/package.nix
-+++ b/pkgs/by-name/gr/grsync/package.nix
-@@ -5,7 +5,6 @@
-   gtk3,
-   intltool,
-   pkg-config,
--  rsync,
-   wrapGAppsHook3,
- }:
- 
-@@ -26,7 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     gtk3
--    rsync
-   ];
- 
-   meta = {
+diff --git a/pkgs/by-name/di/discord/linux.nix b/pkgs/by-name/di/discord/linux.nix
+index 3f9782c147e2..1c6fbbe47a68 100644
+--- a/pkgs/by-name/di/discord/linux.nix
++++ b/pkgs/by-name/di/discord/linux.nix
+@@ -65,7 +65,6 @@
+   libglvnd,
+   libnotify,
+   libxcomposite,
+-  libunity,
+   libva,
+   libxcursor,
+   libxext,
+@@ -117,7 +116,6 @@ let
+         libnotify
+         libx11
+         libxcomposite
+-        libunity
+         libuuid
+         libva
+         libxcursor
