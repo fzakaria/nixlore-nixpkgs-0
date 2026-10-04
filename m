@@ -1,32 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemonbar-xft: fix invalid unstable version scheme
-Date: Sun, 04 Oct 2026 14:22:23 +0000
-Message-ID: <570157.patch.9d6188e199dd@nixpkgs.nixlore.dev>
-In-Reply-To: <570157@nixpkgs.nixlore.dev>
-References: <570157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tikz-editor: 0.5.2 -> 0.6.0
+Date: Sun, 04 Oct 2026 14:22:40 +0000
+Message-ID: <570158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570157/commits/9d6188e199dd6a240f21e5d2c427b3e3cf437475
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570158
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/le/lemonbar-xft/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Upstream release: https://github.com/DominikPeters/tikz-editor/releases/tag/app-v0.6.0
 
-diff --git a/pkgs/by-name/le/lemonbar-xft/package.nix b/pkgs/by-name/le/lemonbar-xft/package.nix
-index f288bf4ee0fb..9cf754b87b3f 100644
---- a/pkgs/by-name/le/lemonbar-xft/package.nix
-+++ b/pkgs/by-name/le/lemonbar-xft/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation {
-   pname = "lemonbar-xft";
--  version = "unstable-2020-09-10";
-+  version = "2.0-unstable-2020-09-09";
- 
-   src = fetchFromGitHub {
-     owner = "drscream";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570158
+base-commit: 5d773c6172c284af4ad59a9588956cbd6e800745
