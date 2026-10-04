@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpExtensions.uv: 0.3.0 -> 0.3.1; switch rev to tag
-Date: Sun, 04 Oct 2026 21:48:53 +0000
-Message-ID: <570295.r5408376317@nixpkgs.nixlore.dev>
-In-Reply-To: <570295@nixpkgs.nixlore.dev>
-References: <570295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tau-radio: unvendor openssl
+Date: Sun, 04 Oct 2026 21:48:59 +0000
+Message-ID: <570282.r5408374474@nixpkgs.nixlore.dev>
+In-Reply-To: <570282@nixpkgs.nixlore.dev>
+References: <570282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570295#pullrequestreview-5408376317
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570282#pullrequestreview-5408374474
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
