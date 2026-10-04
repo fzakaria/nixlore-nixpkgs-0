@@ -1,138 +1,64 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/35] cudaPackages.cuquantum: add runtime dependencies and assert supported capabilities
-Date: Sun, 04 Oct 2026 14:24:51 +0000
-Message-ID: <570160.patch.d07da4f59635@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/35] cudaPackages.libcudss: assert supported capabilities and support platforms without NCCL
+Date: Sun, 04 Oct 2026 14:24:52 +0000
+Message-ID: <570160.patch.9e4aa7a02ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/d07da4f5963523b24b834dc563994eab4394c3a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/9e4aa7a02ff8c65a788a0771339618b2acd1f65b
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cuTensorNet dlopens libcusolverMp and libnccl since 26.09.0, which also
-requires cuTENSOR 2.8.0 or newer.
+The communication layers are loaded at runtime only when requested, so
+ignore their missing dependencies when NCCL is unavailable (e.g., Jetson
+Orin with CUDA 13).
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../cuda-modules/packages/cuquantum.nix       | 99 +++++++++++++------
- 1 file changed, 69 insertions(+), 30 deletions(-)
+ .../cuda-modules/packages/libcudss.nix        | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/packages/cuquantum.nix b/pkgs/development/cuda-modules/packages/cuquantum.nix
-index b9fed9c551c0..960a7d59b6e0 100644
---- a/pkgs/development/cuda-modules/packages/cuquantum.nix
-+++ b/pkgs/development/cuda-modules/packages/cuquantum.nix
-@@ -1,42 +1,81 @@
+diff --git a/pkgs/development/cuda-modules/packages/libcudss.nix b/pkgs/development/cuda-modules/packages/libcudss.nix
+index 6dc547d592bd..a74d688caffa 100644
+--- a/pkgs/development/cuda-modules/packages/libcudss.nix
++++ b/pkgs/development/cuda-modules/packages/libcudss.nix
+@@ -1,4 +1,5 @@
  {
 +  backendStdenv,
    buildRedist,
-   cuda_cudart,
-+  lib,
+   lib,
    libcublas,
-   libcurand,
-   libcusolver,
-+  libcusolvermp,
-   libcutensor,
-+  nccl,
- }:
--buildRedist {
--  redistName = "cuquantum";
--  pname = "cuquantum";
-+buildRedist (
-+  finalAttrs:
-+  let
-+    inherit (backendStdenv) cudaCapabilities;
-+    cuquantumAtLeast = lib.versionAtLeast finalAttrs.version;
-+  in
-+  {
-+    redistName = "cuquantum";
-+    pname = "cuquantum";
+@@ -21,11 +22,30 @@ buildRedist {
+     libcublas
+   ]
+   # MPI brings in NCCL dependency by way of UCC/UCX.
++  # NOTE: NVIDIA builds the MPI communication layer against OpenMPI 4.x:
++  # https://docs.nvidia.com/cuda/cudss/index.html
+   ++ lib.optionals nccl.meta.available [
+     mpi
+     nccl
+   ];
  
--  outputs = [
--    "out"
--    "dev"
--    "include"
--    "lib"
--    "static"
--  ];
-+    outputs = [
-+      "out"
-+      "dev"
-+      "include"
-+      "lib"
-+      "static"
-+    ];
- 
--  buildInputs = [
--    cuda_cudart
--    libcublas
--    libcurand
--    libcusolver
--    libcutensor
--  ];
-+    buildInputs = [
-+      cuda_cudart
-+      libcublas
-+      libcurand
-+      libcusolver
-+      libcutensor
-+    ];
- 
--  autoPatchelfIgnoreMissingDeps = [
--    "libnvidia-ml.so.1"
--  ];
-+    # libcutensornet dlopens libcusolverMp and libnccl for its (experimental) distributed tensor decompositions; the
-+    # libcutensorMp it also dlopens is found through libcutensor's entry in the runpath.
-+    # https://docs.nvidia.com/cuda/cuquantum/latest/getting-started/index.html#dependencies
-+    appendRunpaths =
-+      lib.optionals (cuquantumAtLeast "26.09" && libcusolvermp.meta.available) [
-+        "${lib.getLib libcusolvermp}/lib" # libcusolverMp.so.%s
-+      ]
-+      ++ lib.optionals (cuquantumAtLeast "26.09" && nccl.meta.available) [
-+        "${lib.getLib nccl}/lib" # libnccl.so.%s
-+      ];
- 
--  meta = {
--    description = "Set of high-performance libraries and tools for accelerating quantum computing simulations at both the circuit and device level by orders of magnitude";
--    longDescription = ''
--      NVIDIA cuQuantum SDK is a set of high-performance libraries and tools for accelerating quantum computing
--      simulations at both the circuit and device level by orders of magnitude.
--    '';
--    homepage = "https://developer.nvidia.com/cuquantum-sdk";
--    changelog = "https://docs.nvidia.com/cuda/cuquantum/latest/cuquantum-sdk-release-notes.html";
--  };
--}
-+    autoPatchelfIgnoreMissingDeps = [
-+      "libnvidia-ml.so.1"
-+    ];
++  # NCCL is not available on all platforms (e.g., Jetson Orin), and we only provide MPI and NCCL together; the
++  # communication layers which require them are loaded at runtime only when requested.
++  autoPatchelfIgnoreMissingDeps = lib.optionals (!nccl.meta.available) [
++    "libmpi.so.40"
++    "libnccl.so.2"
++  ];
 +
-+    # https://docs.nvidia.com/cuda/cuquantum/latest/getting-started/index.html#dependencies
-+    platformAssertions = [
-+      {
-+        message = "cuQuantum supports CUDA compute capabilities 7.5 and newer (found ${builtins.toJSON cudaCapabilities})";
-+        assertion = lib.all (lib.flip lib.versionAtLeast "7.5") cudaCapabilities;
-+      }
-+    ];
++  # https://docs.nvidia.com/cuda/cudss/index.html
++  platformAssertions = [
++    {
++      message =
++        "cuDSS supports CUDA compute capabilities 6.0 and newer"
++        + " (found ${builtins.toJSON backendStdenv.cudaCapabilities})";
++      assertion = lib.all (lib.flip lib.versionAtLeast "6.0") backendStdenv.cudaCapabilities;
++    }
++  ];
 +
-+    brokenAssertions = [
-+      {
-+        message =
-+          "cuQuantum releases since 26.09.0 (found ${finalAttrs.version})"
-+          + " require cuTENSOR 2.8.0 or newer (found ${libcutensor.version})";
-+        assertion = cuquantumAtLeast "26.09" -> lib.versionAtLeast libcutensor.version "2.8";
-+      }
-+    ];
-+
-+    meta = {
-+      description = "Set of high-performance libraries and tools for accelerating quantum computing simulations at both the circuit and device level by orders of magnitude";
-+      longDescription = ''
-+        NVIDIA cuQuantum SDK is a set of high-performance libraries and tools for accelerating quantum computing
-+        simulations at both the circuit and device level by orders of magnitude.
-+      '';
-+      homepage = "https://developer.nvidia.com/cuquantum-sdk";
-+      changelog = "https://docs.nvidia.com/cuda/cuquantum/latest/cuquantum-sdk-release-notes.html";
-+    };
-+  }
-+)
+   # Update the CMake configurations
+   postFixup = ''
+     pushd "''${!outputDev:?}/lib/cmake/cudss" >/dev/null
