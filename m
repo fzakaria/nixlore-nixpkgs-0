@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
-Date: Sun, 04 Oct 2026 09:15:53 +0000
-Message-ID: <563797.merged.1791105353@nixpkgs.nixlore.dev>
-In-Reply-To: <563797@nixpkgs.nixlore.dev>
-References: <563797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcerf: 3.6 -> 3.8
+Date: Sun, 04 Oct 2026 09:28:02 +0000
+Message-ID: <563749.closed.1791106082@nixpkgs.nixlore.dev>
+In-Reply-To: <563749@nixpkgs.nixlore.dev>
+References: <563749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563749
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1becb0e39d8e9c0fb8168fa575a084128d59584e.
+Closed without merging.
