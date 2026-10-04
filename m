@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.blitzortung: 1.7.1 -> 1.7.2
-Date: Sun, 04 Oct 2026 13:10:20 +0000
-Message-ID: <570144.patch.de9dd2c300e8@nixpkgs.nixlore.dev>
-In-Reply-To: <570144@nixpkgs.nixlore.dev>
-References: <570144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: allow building with SELinux support
+Date: Sun, 04 Oct 2026 13:11:01 +0000
+Message-ID: <570124.merged.1791119461@nixpkgs.nixlore.dev>
+In-Reply-To: <570124@nixpkgs.nixlore.dev>
+References: <570124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570144/commits/de9dd2c300e8debda8fc259c6e88540b34385798
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570124
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/blitzortung/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
-index 3bfaf6033e3d..41b968f9e13c 100644
---- a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "mrk-its";
-   domain = "blitzortung";
--  version = "1.7.1";
-+  version = "1.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "mrk-its";
-     repo = "homeassistant-blitzortung";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CjO1SeArDYMZyHDNxGGhS26leUEgrpRYiXEWKYdeA7o=";
-+    hash = "sha256-tvrHykntBzbMBPmat7Q/NsjraA1/RwAU95C1TJRFupk=";
-   };
- 
-   dependencies = [
+Merged into master as 5274c1a5f01d3e8dfdb362a5678fc3cd0f694ca1.
