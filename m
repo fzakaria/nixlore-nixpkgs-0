@@ -1,40 +1,49 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.ImageExifTool: fix license
-Date: Sun, 04 Oct 2026 09:33:18 +0000
-Message-ID: <570101.patch.5df75d23e68a@nixpkgs.nixlore.dev>
-In-Reply-To: <570101@nixpkgs.nixlore.dev>
-References: <570101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ly: 1.4.1 -> 1.5.0
+Date: Sun, 04 Oct 2026 09:40:37 +0000
+Message-ID: <570102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570101/commits/5df75d23e68aa5b988e838ee7a01adc6f28e2d7a
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570102
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- .../development/perl-modules/ImageExifTool/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Changelog: https://codeberg.org/fairyglade/ly/releases/tag/v1.5.0
+Diff: https://codeberg.org/fairyglade/ly/compare/v1.4.1...v1.5.0
 
-diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index 8564af93ebed..74df5fc7c0a6 100644
---- a/pkgs/development/perl-modules/ImageExifTool/default.nix
-+++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -55,10 +55,12 @@ buildPerlPackage rec {
-     '';
-     homepage = "https://exiftool.org/";
-     changelog = "https://exiftool.org/history.html";
--    license = with lib.licenses; [
--      gpl1Plus # or
--      artistic2
--    ];
-+    license =
-+      with lib.licenses;
-+      OR [
-+        gpl1Plus
-+        artistic2
-+      ];
-     maintainers = with lib.maintainers; [
-       anthonyroussel
-     ];
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570102
+base-commit: c57e5a96b67adb51378ddbf3550084d7742e7bd4
