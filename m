@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: 8.2.2 -> 8.2.3
-Date: Sun, 04 Oct 2026 18:25:14 +0000
-Message-ID: <570204.r5407527276@nixpkgs.nixlore.dev>
-In-Reply-To: <570204@nixpkgs.nixlore.dev>
-References: <570204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foundry: 1.8.3 -> 1.8.4
+Date: Sun, 04 Oct 2026 18:27:01 +0000
+Message-ID: <570231.r5407537774@nixpkgs.nixlore.dev>
+In-Reply-To: <570231@nixpkgs.nixlore.dev>
+References: <570231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570204#pullrequestreview-5407527276
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570231#pullrequestreview-5407537774
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: msanft <msanft@users.noreply.github.com>
