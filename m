@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cogfly: init at 1.2.5
-Date: Sat, 03 Oct 2026 16:16:05 +0000
-Message-ID: <560694.rc4173886432@nixpkgs.nixlore.dev>
-In-Reply-To: <560694.patch.e31a2340212e@nixpkgs.nixlore.dev>
-References: <560694@nixpkgs.nixlore.dev> <560694.patch.e31a2340212e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-t32: 9.0.1 -> 9.0.2
+Date: Sun, 04 Oct 2026 01:30:20 +0000
+Message-ID: <560641.merged.1791077420@nixpkgs.nixlore.dev>
+In-Reply-To: <560641@nixpkgs.nixlore.dev>
+References: <560641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560694#discussion_r4173886432
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560641
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cogfly/package.nix b/pkgs/by-name/co/cogfly/package.nix
-> @@ -0,0 +1,89 @@
-> +{
-> +  makeWrapper,
-> +  runCommand,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  pkgs,
-
-```suggestion
-```
+Merged into master as 9688a7c968ff396c0674a84aef6ffb846c35ca53.
