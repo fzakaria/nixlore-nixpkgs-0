@@ -1,15 +1,17 @@
-From: "MartenBE" <MartenBE@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkslides: init at 2.0.18
-Date: Sat, 03 Oct 2026 18:29:13 +0000
-Message-ID: <532279.c5972182659@nixpkgs.nixlore.dev>
-In-Reply-To: <532279@nixpkgs.nixlore.dev>
-References: <532279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cuda-modules: surface capability-category helpers into _cuda.db and _cuda.lib
+Date: Sun, 04 Oct 2026 14:09:06 +0000
+Message-ID: <532065.r5406598298@nixpkgs.nixlore.dev>
+In-Reply-To: <532065@nixpkgs.nixlore.dev>
+References: <532065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532279#issuecomment-5972182659
-X-GitHub-Login: MartenBE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532065#pullrequestreview-5406598298
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is taken on further in https://github.com/NixOS/nixpkgs/pull/568383
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
