@@ -1,23 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus: modernize
-Date: Sun, 04 Oct 2026 16:21:03 +0000
-Message-ID: <570086.rc4178417348@nixpkgs.nixlore.dev>
-In-Reply-To: <570086.rc4176985061@nixpkgs.nixlore.dev>
-References: <570086@nixpkgs.nixlore.dev> <570086.rc4176985061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610031 -> 0.1.202610041
+Date: Sun, 04 Oct 2026 16:21:53 +0000
+Message-ID: <570154.merged.1791130913@nixpkgs.nixlore.dev>
+In-Reply-To: <570154@nixpkgs.nixlore.dev>
+References: <570154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570086#discussion_r4178417348
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/octopus/package.nix b/pkgs/by-name/oc/octopus/package.nix
-> @@ -89,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
->      metis
->      (python3.withPackages (ps: [ ps.pyyaml ]))
->    ]
-> -  ++ lib.optional enableMpi scalapack
-> +  ++ lib.optionals enableMpi [ scalapack ]
-
-https://github.com/NixOS/nixpkgs/pull/560097
+Merged into master as 6ce1f455d6ecd9258a34367541a550756e3329e8.
