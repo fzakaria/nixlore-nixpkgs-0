@@ -1,47 +1,46 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/38] php86Extensions.blackfire: fix eval
-Date: Sun, 04 Oct 2026 22:07:40 +0000
-Message-ID: <570303.patch.f5e35788cfb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/38] php86Extensions.imagick: fix build
+Date: Sun, 04 Oct 2026 22:07:41 +0000
+Message-ID: <570303.patch.e82178611c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/f5e35788cfb07e9d43d43008ee4ce52b3775fdf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/e82178611c6e55c71a622035af1f27166e3cbc8f
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blackfire/php-probe.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/development/php-packages/imagick/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/bl/blackfire/php-probe.nix b/pkgs/by-name/bl/blackfire/php-probe.nix
-index ed53bfc1ecfe..3d4ac81e7135 100644
---- a/pkgs/by-name/bl/blackfire/php-probe.nix
-+++ b/pkgs/by-name/bl/blackfire/php-probe.nix
-@@ -74,10 +74,6 @@ let
-     };
- in
+diff --git a/pkgs/development/php-packages/imagick/default.nix b/pkgs/development/php-packages/imagick/default.nix
+index 8b1e40cc033c..06270e048d22 100644
+--- a/pkgs/development/php-packages/imagick/default.nix
++++ b/pkgs/development/php-packages/imagick/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPecl,
+   lib,
++  fetchpatch,
+   imagemagick,
+   pkg-config,
+   pcre2,
+@@ -12,6 +13,15 @@ buildPecl {
+   version = "3.8.1";
+   hash = "sha256-OjWHwKUkwX0NrZZzoWC5DNd26DaDhHThc7VJ7YZDUu4=";
  
--assert lib.assertMsg (
--  hashes ? ${system}.hash.${phpMajor}
--) "blackfire does not support PHP version ${phpMajor} on ${system}.";
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "php-blackfire";
-   extensionName = "blackfire";
-@@ -152,12 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://blackfire.io/";
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [ spk ];
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "i686-linux"
--      "aarch64-darwin"
--    ];
-+    platforms = lib.attrNames (lib.filterAttrs (_: v: v.hash ? ${phpMajor}) hashes);
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })
++  patches = [
++    # Support PHP 8.6, backported from upstream master
++    (fetchpatch {
++      name = "php86-offsetof.patch";
++      url = "https://github.com/Imagick/imagick/commit/b580a705e2c879924bfaee2e1ed3a93c9cb3fcfb.patch";
++      hash = "sha256-DOW/HuYJmXrkwHolvIPk3M1ikrCHKhHMeP9gJqanv+s=";
++    })
++  ];
++
+   configureFlags = [ "--with-imagick=${imagemagick.dev}" ];
+ 
+   depsBuildBuild = [ pkg-config ];
