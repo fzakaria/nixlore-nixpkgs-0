@@ -1,23 +1,131 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Sun, 04 Oct 2026 02:34:23 +0000
-Message-ID: <557438.r5403948281@nixpkgs.nixlore.dev>
-In-Reply-To: <557438@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.snakemake: update dependencies to what upstream uses
+Date: Sun, 04 Oct 2026 08:38:03 +0000
+Message-ID: <557487.c5978175001@nixpkgs.nixlore.dev>
+In-Reply-To: <557487@nixpkgs.nixlore.dev>
+References: <557487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#pullrequestreview-5403948281
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487#issuecomment-5978175001
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I've submitted a PR https://github.com/NixOS/nixpkgs/pull/570021 to add the required DVD functionality to `ffmpeg-headless`. Upbrr reports DVD menu functionality as available (in Settings->Application Details) after that patch is applied.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've been using upbrr from this derivation for a few days now and it has been working fine. I've compared against the upstream docker images and this seems to follow what they do fairly closely.
+Command: `nixpkgs-review pr 557487`
+Commit: `738932478804e48eef5b82d4d4934c0e182ee960`
 
-So... I'll say it looks good to me! Thanks @pta2002 for keeping working on this, and @connor-grady for the thorough review.
+---
+### `x86_64-linux`
 
-Reviewed-by: av-gal <av-gal@users.noreply.github.com>
+  ✅ 31 packages built:
+
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-storage-plugins
+- python314Packages.snakemake-interface-common
+- python314Packages.snakemake-interface-scheduler-plugins
+- python313Packages.xrootd
+- python313Packages.fsspec-xrootd
+- python314Packages.snakemake-interface-executor-plugins
+- python314Packages.snakemake-interface-logger-plugins
+- python314Packages.snakemake-interface-storage-plugins
+- python314Packages.xrootd
+- python314Packages.fsspec-xrootd
+- python313Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake
+- python314Packages.snakemake-storage-plugin-http
+- snakemake
+- python314Packages.snakemake-storage-plugin-s3
+- python314Packages.snakemake-logger-plugin-rich
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-xrootd
+- python314Packages.snakemake-storage-plugin-fs
+- python314Packages.snakemake-storage-plugin-xrootd
+
+---
+### `aarch64-linux`
+
+  ✅ 31 packages built:
+
+- python314Packages.snakemake-interface-common
+- python314Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-logger-plugins
+- python314Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake-interface-executor-plugins
+- python314Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.xrootd
+- python313Packages.fsspec-xrootd
+- python314Packages.xrootd
+- python314Packages.fsspec-xrootd
+- python314Packages.snakemake
+- python314Packages.snakemake-storage-plugin-s3
+- python314Packages.snakemake-storage-plugin-http
+- snakemake
+- python314Packages.snakemake-storage-plugin-xrootd
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-logger-plugin-rich
+- python314Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-executor-plugin-cluster-generic
+
+---
+### `aarch64-darwin`
+
+  ✅ 31 packages built:
+
+- python313Packages.snakemake-interface-common
+- python313Packages.snakemake-interface-scheduler-plugins
+- python313Packages.snakemake-interface-report-plugins
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.xrootd
+- python313Packages.fsspec-xrootd
+- python314Packages.snakemake-interface-common
+- python314Packages.snakemake-interface-report-plugins
+- python314Packages.snakemake-interface-logger-plugins
+- python314Packages.snakemake-interface-scheduler-plugins
+- python314Packages.fsspec-xrootd
+- python314Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake
+- python314Packages.xrootd
+- python313Packages.snakemake-storage-plugin-xrootd
+- python314Packages.snakemake-interface-storage-plugins
+- python314Packages.snakemake-storage-plugin-xrootd
+- python314Packages.snakemake
+- python313Packages.snakemake-storage-plugin-http
+- python314Packages.snakemake-storage-plugin-http
+- snakemake
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-storage-plugin-fs
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-s3
+- python314Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-fs
+- python314Packages.snakemake-storage-plugin-s3
