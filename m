@@ -1,17 +1,41 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2026-09-01 -> 0-unstable-2026-10-01
-Date: Sun, 04 Oct 2026 13:54:43 +0000
-Message-ID: <569778.r5406545790@nixpkgs.nixlore.dev>
-In-Reply-To: <569778@nixpkgs.nixlore.dev>
-References: <569778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui: 8.12.36 -> 8.12.38
+Date: Sun, 04 Oct 2026 14:02:07 +0000
+Message-ID: <570033.c5980821235@nixpkgs.nixlore.dev>
+In-Reply-To: <570033@nixpkgs.nixlore.dev>
+References: <570033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569778#pullrequestreview-5406545790
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570033#issuecomment-5980821235
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570033`
+Commit: `7b077110377a93f00a4882a62441fb13a40ef94d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- _1password-gui
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- _1password-gui
