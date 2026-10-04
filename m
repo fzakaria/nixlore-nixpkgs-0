@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mxseev" <mxseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2003-plus: 0-unstable-2026-09-19 -> 0-unstable-2026-10-01
-Date: Sun, 04 Oct 2026 00:08:20 +0000
-Message-ID: <569999.patch.fc1336dccb4a@nixpkgs.nixlore.dev>
-In-Reply-To: <569999@nixpkgs.nixlore.dev>
-References: <569999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kener: actually use environmentFile option
+Date: Sun, 04 Oct 2026 00:09:07 +0000
+Message-ID: <570000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569999/commits/fc1336dccb4ab71ce795a7f7b1bbcf0379272293
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570000
+X-GitHub-Login: mxseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`kener` package defines the `environmentFile` option but didn't actually use it; fixed.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix b/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix
-index 28a07e475d6a..e6b5f7be7436 100644
---- a/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/mame2003-plus.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mame2003-plus";
--  version = "0-unstable-2026-09-19";
-+  version = "0-unstable-2026-10-01";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame2003-plus-libretro";
--    rev = "8393e124afa318e8b4a639e4e66d51d0141278d5";
--    hash = "sha256-0PxShjpNbaafRTc8Li1l56Oq6t3yhyo8WdB8t1HcMgA=";
-+    rev = "f073a5af73503e782ae2e01dc84d7904028e5203";
-+    hash = "sha256-dj/NPGmoM7NFHW+EjKIw+dRPvuUAR7JiAHA3ywsQcik=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] ~Module addition: when adding a new NixOS module.~
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570000
+base-commit: 935dd93624a5351110de9e3df94ba1cfce96f038
