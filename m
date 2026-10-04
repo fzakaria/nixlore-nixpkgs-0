@@ -1,27 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] truecrack: clean up gencode arch flags
-Date: Sun, 04 Oct 2026 18:44:07 +0000
-Message-ID: <570236.c5983192671@nixpkgs.nixlore.dev>
-In-Reply-To: <570236@nixpkgs.nixlore.dev>
-References: <570236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
+Date: Sun, 04 Oct 2026 18:44:29 +0000
+Message-ID: <570239.r5407643968@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570236#issuecomment-5983192671
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-5407643968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Command: `nixpkgs-review pr 570236 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --tests --package truecrack`
-Commit: `fb4c91c1f58a4bf2074d2ed6c612b617f57cb697`
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- truecrack
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
