@@ -1,46 +1,30 @@
-From: "Ryan Yin" <xiaoyin_c@qq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] intel-npu-driver: load compiler from its store path
-Date: Sun, 04 Oct 2026 17:55:07 +0000
-Message-ID: <570230.patch.0839ff003823@nixpkgs.nixlore.dev>
-In-Reply-To: <570230@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: 8.2.2 -> 8.2.3
+Date: Sun, 04 Oct 2026 18:02:07 +0000
+Message-ID: <570204.c5982846386@nixpkgs.nixlore.dev>
+In-Reply-To: <570204@nixpkgs.nixlore.dev>
+References: <570204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230/commits/0839ff0038235af8c4818faec0fb31faff81639e
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570204#issuecomment-5982846386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets the driver find the NPU compiler, which upstream only looks for in
-the driver's own lib directory.
+@philipmw wants to merge this PR.
 
-Assisted-by: OpenCode (GPT-6.1 Sol)
----
- pkgs/by-name/in/intel-npu-driver/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-index ebfe6d18ba25..405f732d8096 100644
---- a/pkgs/by-name/in/intel-npu-driver/package.nix
-+++ b/pkgs/by-name/in/intel-npu-driver/package.nix
-@@ -7,6 +7,7 @@
-   cmake,
-   git,
-   level-zero,
-+  openvino-intel-npu-compiler,
-   pkg-config,
-   fetchFromGitHub,
- }:
-@@ -46,6 +47,11 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     rm third_party/cmake/level-zero.cmake
- 
-+    # Load the compiler from its store path instead of next to the driver.
-+    substituteInPlace umd/level_zero_driver/source/ext/vcl_symbols.hpp \
-+      --replace-fail 'getDriverLibDir() /' \
-+        'std::filesystem::path("${lib.getLib openvino-intel-npu-compiler}/lib") /'
-+
-     substituteInPlace third_party/yaml-cpp/CMakeLists.txt --replace-fail \
-       "cmake_minimum_required" \
-       "# cmake_minimum_required"
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
