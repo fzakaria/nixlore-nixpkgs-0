@@ -1,48 +1,82 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libwbxml: modernize
-Date: Sun, 04 Oct 2026 04:06:18 +0000
-Message-ID: <570048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libwbxml: modernize
+Date: Sun, 04 Oct 2026 04:06:19 +0000
+Message-ID: <570048.patch.7e95ea2bb49a@nixpkgs.nixlore.dev>
+In-Reply-To: <570048@nixpkgs.nixlore.dev>
+References: <570048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570048/commits/7e95ea2bb49a83efd9b0c56068fd2df2835134f3
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570048
-base-commit: e2f9c529d745355177323f9117ab90051ed2e7e9
+ pkgs/by-name/li/libwbxml/package.nix | 32 ++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/libwbxml/package.nix b/pkgs/by-name/li/libwbxml/package.nix
+index 249deb4c5d01..bd4b03479ad4 100644
+--- a/pkgs/by-name/li/libwbxml/package.nix
++++ b/pkgs/by-name/li/libwbxml/package.nix
+@@ -5,32 +5,52 @@
+   cmake,
+   expat,
+   check,
++  perl,
+   pkg-config,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libwbxml";
+   version = "0.11.10";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "libwbxml";
+     repo = "libwbxml";
+-    rev = "${pname}-${version}";
+-    sha256 = "sha256-yy8+CyNKXuttCmxRxH/XptIloDklto4f5Zg0vnwnneY=";
++    tag = "libwbxml-${finalAttrs.version}";
++    hash = "sha256-yy8+CyNKXuttCmxRxH/XptIloDklto4f5Zg0vnwnneY=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    check
+   ];
+-  buildInputs = [ expat ];
++  propagatedBuildInputs = [ expat ];
++
++  nativeCheckInputs = [ perl ];
++  checkInputs = [ check ];
++  doCheck = true;
++
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    cmake-config = testers.hasCmakeConfigModules {
++      moduleNames = [ "libwbxml2" ];
++      package = finalAttrs.finalPackage;
++    };
++  };
+ 
+   meta = {
+     homepage = "https://github.com/libwbxml/libwbxml";
++    changelog = "https://github.com/libwbxml/libwbxml/releases/tag/${finalAttrs.src.tag}";
+     description = "WBXML Library (aka libwbxml) contains a library and its associated tools to Parse, Encode and Handle WBXML documents";
+     maintainers = with lib.maintainers; [ mh ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "libwbxml2" ];
+     license = lib.licenses.lgpl21Plus;
+   };
+-}
++})
