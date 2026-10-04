@@ -1,59 +1,54 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] treefmt: sha256 -> hash for fetchFromCodeberg
-Date: Sun, 04 Oct 2026 02:18:36 +0000
-Message-ID: <570023.patch.71cbcd0f119e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] treefmt: sha256 -> hash for fetchFromForgejo
+Date: Sun, 04 Oct 2026 02:18:37 +0000
+Message-ID: <570023.patch.53a92ec9a2a5@nixpkgs.nixlore.dev>
 In-Reply-To: <570023@nixpkgs.nixlore.dev>
 References: <570023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/71cbcd0f119e677815b03c60d2dfecd5d78ddbaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/53a92ec9a2a512c0526ea5e9da742b61aa17867d
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/captive-browser/package.nix | 2 +-
- pkgs/by-name/vp/vpv/package.nix             | 2 +-
- pkgs/by-name/xm/xmppc/package.nix           | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pl/pleroma/package.nix                     | 4 ++--
+ pkgs/development/python-modules/opensimplex/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/captive-browser/package.nix b/pkgs/by-name/ca/captive-browser/package.nix
-index 5ecf8753ced0..0b17575e6a67 100644
---- a/pkgs/by-name/ca/captive-browser/package.nix
-+++ b/pkgs/by-name/ca/captive-browser/package.nix
-@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
-     owner = "pakus";
-     repo = "captive-browser";
-     rev = "ca6f74e132ecf298c87936d4c946fd551aefbbf7";
--    sha256 = "sha256-wojx28GFg9whfkNxUbOVDVNHp8M7SLsmRBTP/Jh8nLQ=";
-+    hash = "sha256-wojx28GFg9whfkNxUbOVDVNHp8M7SLsmRBTP/Jh8nLQ=";
+diff --git a/pkgs/by-name/pl/pleroma/package.nix b/pkgs/by-name/pl/pleroma/package.nix
+index 5c7bc838f78b..9872b6d1f24b 100644
+--- a/pkgs/by-name/pl/pleroma/package.nix
++++ b/pkgs/by-name/pl/pleroma/package.nix
+@@ -26,7 +26,7 @@ beamPackages.mixRelease rec {
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-5BFzV2alNDjO/bS08+V4idzFaXQLr+4pNlLLXayBqIE=";
++    hash = "sha256-5BFzV2alNDjO/bS08+V4idzFaXQLr+4pNlLLXayBqIE=";
    };
  
-   vendorHash = "sha256-8FMFgCJUTalJ45GR5UnyXqN6s0gVFtiy6zjugbngDYQ=";
-diff --git a/pkgs/by-name/vp/vpv/package.nix b/pkgs/by-name/vp/vpv/package.nix
-index 17e9c0172cde..309312552bbe 100644
---- a/pkgs/by-name/vp/vpv/package.nix
-+++ b/pkgs/by-name/vp/vpv/package.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "kidanger";
-     repo = "vpv";
+   patches = [ ./Revert-Config-Restrict-permissions-of-OTP-config.patch ];
+@@ -77,7 +77,7 @@ beamPackages.mixRelease rec {
+           owner = "pleroma/elixir-libraries";
+           repo = "elixir-captcha";
+           rev = "e7b7cc34cc16b383461b966484c297e4ec9aeef6";
+-          sha256 = "sha256-gcsZ8BzmKfSeX2QsWDxQd34nKxIM0eJKBAaxxYyFSlg=";
++          hash = "sha256-gcsZ8BzmKfSeX2QsWDxQd34nKxIM0eJKBAaxxYyFSlg=";
+         };
+         beamDeps = [ ];
+       };
+diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
+index 19d75b72c789..05406fe0cee5 100644
+--- a/pkgs/development/python-modules/opensimplex/default.nix
++++ b/pkgs/development/python-modules/opensimplex/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "opensimplex";
      rev = "v${finalAttrs.version}";
--    sha256 = "sha256-S7+o2tPo5jvSHqm4S3wIzF2eRNZmMEZJcYV2tNLNPko=";
-+    hash = "sha256-S7+o2tPo5jvSHqm4S3wIzF2eRNZmMEZJcYV2tNLNPko=";
+     forceFetchGit = true;
+-    sha256 = "sha256-pM/vazhFfMip4G31Zj6jv02lEGVYymYCpCVz6sGBwVw=";
++    hash = "sha256-pM/vazhFfMip4G31Zj6jv02lEGVYymYCpCVz6sGBwVw=";
    };
  
-   cargoRoot = "src/fuzzy-finder";
-diff --git a/pkgs/by-name/xm/xmppc/package.nix b/pkgs/by-name/xm/xmppc/package.nix
-index 5778b311e236..588a0633ff7d 100644
---- a/pkgs/by-name/xm/xmppc/package.nix
-+++ b/pkgs/by-name/xm/xmppc/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Anoxinon_e.V.";
-     repo = "xmppc";
-     rev = finalAttrs.version;
--    sha256 = "07cy3j4g7vycagdiva3dqb59361lw7s5f2yydpczmyih29v7hkm8";
-+    hash = "sha256-qE54dhIw+vrZbd4LV/ThNJiRysJtqB3bU8zv84gcnh0=";
-   };
- 
-   nativeBuildInputs = [
+   build-system = [ setuptools ];
