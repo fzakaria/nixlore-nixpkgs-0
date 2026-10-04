@@ -1,31 +1,39 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/38] php86Extensions.ds: mark broken
-Date: Sun, 04 Oct 2026 22:07:59 +0000
-Message-ID: <570303.patch.3a69157dc2d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/38] php86Extensions.excimer: mark broken
+Date: Sun, 04 Oct 2026 22:08:00 +0000
+Message-ID: <570303.patch.06158f0acebc@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/3a69157dc2d144b564eafabe6f67d875f697349a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/06158f0acebc19a7a2be8b3f273031ad8c2850bd
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee757c554aa23d3ed88a5acbbb9867bca30c084d)
+(cherry picked from commit cd83d0f2bce7b16ad45346759e289d33f0150db0)
 ---
- pkgs/development/php-packages/ds/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/php-packages/excimer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/php-packages/ds/default.nix b/pkgs/development/php-packages/ds/default.nix
-index 3cfb2314da93..2b4121fc2063 100644
---- a/pkgs/development/php-packages/ds/default.nix
-+++ b/pkgs/development/php-packages/ds/default.nix
-@@ -23,6 +23,7 @@ buildPecl {
-   buildInputs = [ pcre2 ];
+diff --git a/pkgs/development/php-packages/excimer/default.nix b/pkgs/development/php-packages/excimer/default.nix
+index 1c0346280aed..d22032f698e2 100644
+--- a/pkgs/development/php-packages/excimer/default.nix
++++ b/pkgs/development/php-packages/excimer/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPecl,
+   lib,
++  php,
+   fetchFromGitHub,
+ }:
+ 
+@@ -19,6 +20,7 @@ buildPecl {
+   };
  
    meta = {
 +    broken = lib.versionAtLeast php.version "8.6";
-     changelog = "https://github.com/php-ds/ext-ds/releases/tag/v${version}";
-     description = "Extension providing efficient data structures for PHP";
-     license = lib.licenses.mit;
+     changelog = "https://pecl.php.net/package-changelog.php?package=excimer&release=${version}";
+     description = "PHP extension that provides an interrupting timer and a low-overhead sampling profiler";
+     license = lib.licenses.asl20;
