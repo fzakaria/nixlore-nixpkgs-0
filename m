@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: add darwin support
-Date: Sat, 03 Oct 2026 22:22:03 +0000
-Message-ID: <566473.merged.1791066123@nixpkgs.nixlore.dev>
-In-Reply-To: <566473@nixpkgs.nixlore.dev>
-References: <566473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markpad: init at 2.7.6
+Date: Sun, 04 Oct 2026 00:06:09 +0000
+Message-ID: <566384.c5974845846@nixpkgs.nixlore.dev>
+In-Reply-To: <566384@nixpkgs.nixlore.dev>
+References: <566384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566473
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566384#issuecomment-5974845846
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 115039b1ba33da858426dd1de3a0e0215f0b28a1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7685
