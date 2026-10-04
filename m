@@ -1,19 +1,25 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgtcalc: 0.2.0-unstable-2026-08-07 -> 0.1.0-unstable-2026-08-07
-Date: Sun, 04 Oct 2026 17:18:14 +0000
-Message-ID: <570219.r5407309327@nixpkgs.nixlore.dev>
-In-Reply-To: <570219@nixpkgs.nixlore.dev>
-References: <570219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octopus: modernize
+Date: Sun, 04 Oct 2026 17:21:13 +0000
+Message-ID: <570086.rc4178593013@nixpkgs.nixlore.dev>
+In-Reply-To: <570086.rc4176985061@nixpkgs.nixlore.dev>
+References: <570086@nixpkgs.nixlore.dev> <570086.rc4176985061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570219#pullrequestreview-5407309327
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570086#discussion_r4178593013
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/oc/octopus/package.nix b/pkgs/by-name/oc/octopus/package.nix
+> @@ -89,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      metis
+>      (python3.withPackages (ps: [ ps.pyyaml ]))
+>    ]
+> -  ++ lib.optional enableMpi scalapack
+> +  ++ lib.optionals enableMpi [ scalapack ]
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+The cited issues fix nested lists in the form of `optional cond [ elem ]` to avoid nested lists. However, `optional cond elem`, as used here, is perfectly fine and used as intended.
+Getting rid of `optional` is rather a matter of taste.
+My opinion: such purely stylistic/trivial changes should be done treewide.
