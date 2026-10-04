@@ -1,39 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-webrisk: 1.22.0 -> 1.23.0
-Date: Sun, 04 Oct 2026 15:11:54 +0000
-Message-ID: <570183.patch.2482c3e8b640@nixpkgs.nixlore.dev>
-In-Reply-To: <570183@nixpkgs.nixlore.dev>
-References: <570183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maddy: 0.9.5 -> 0.9.6
+Date: Sun, 04 Oct 2026 15:12:03 +0000
+Message-ID: <570184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570183/commits/2482c3e8b64046c6f9f91029f8d67233ec92090f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-webrisk-v1.23.0/packages/google-cloud-webrisk/CHANGELOG.md
----
- .../python-modules/google-cloud-webrisk/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #569987.
 
-diff --git a/pkgs/development/python-modules/google-cloud-webrisk/default.nix b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-index b1bd9f39a93e..7314459a84b8 100644
---- a/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-webrisk";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_webrisk";
-     inherit (finalAttrs) version;
--    hash = "sha256-OjJcQDXpbtq4RB8Cev6UgCqvDByOXmoJ306oFlQtryQ=";
-+    hash = "sha256-jowNu8MYpDCZyavpD2RUSm5HkkuxUrDO3NOOYO8y5rM=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570184
+base-commit: deb4db1f6941fda36151ccf53a365eeeec4b6bfa
