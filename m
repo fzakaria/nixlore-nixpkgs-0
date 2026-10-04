@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpdf: unmark as vulnerable
-Date: Wed, 30 Sep 2026 12:36:24 +0000
-Message-ID: <488788.merged.1790771784@nixpkgs.nixlore.dev>
-In-Reply-To: <488788@nixpkgs.nixlore.dev>
-References: <488788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: 12.9.2 -> 13.4.2
+Date: Sun, 04 Oct 2026 16:39:18 +0000
+Message-ID: <488766.c5982176204@nixpkgs.nixlore.dev>
+In-Reply-To: <488766@nixpkgs.nixlore.dev>
+References: <488766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488788
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488766#issuecomment-5982176204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef6b6f388c2d256315d8ecba06972c1aa44d666.
+Core jobset: https://hydra.nixos-cuda.org/build/1038444#tabs-constituents
+
+EDIT (2026-10-05 15:49 UTC): updated link
