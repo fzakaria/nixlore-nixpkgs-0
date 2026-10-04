@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-signoff: 0.2.1 -> 0.4.1
-Date: Sun, 04 Oct 2026 09:39:58 +0000
-Message-ID: <556424.c5978598533@nixpkgs.nixlore.dev>
-In-Reply-To: <556424@nixpkgs.nixlore.dev>
-References: <556424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.metal-toolchain: init at 32023.921
+Date: Sun, 04 Oct 2026 16:07:22 +0000
+Message-ID: <556193.rc4178373883@nixpkgs.nixlore.dev>
+In-Reply-To: <556193.rc4160610154@nixpkgs.nixlore.dev>
+References: <556193@nixpkgs.nixlore.dev> <556193.rc4160610154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556424#issuecomment-5978598533
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556193#discussion_r4178373883
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MaikoTan wants to merge this PR.
+> diff --git a/pkgs/os-specific/darwin/metal-toolchain/default.nix b/pkgs/os-specific/darwin/metal-toolchain/default.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    version = "32023.883";
+> +    sha256 = "sha256-7/nR1TOnc3PtQxdjrL+3Trd29sHBhtwCyGkm1ao2IA4=";
+> +  };
+> +
+> +  metal-toolchain =
+> +    self."${attrNameOf (
+> +      if (stdenvNoCC.targetPlatform ? metalToolchainVer) then
+> +        stdenvNoCC.targetPlatform.metalToolchainVer
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :x: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: MaikoTan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: MaikoTan is a maintainer of all touched packages on the master branch.
+It is the same for `darwin.xcode`, `xcodeVer` is not defined anywhere else:
 
-:x: Pull Request could not be merged (#305350)
+https://github.com/NixOS/nixpkgs/blob/2f45e44cc987ef65a0fad53b519c2052e2f97fe8/pkgs/os-specific/darwin/xcode/default.nix#L142
+
+It might be useful for the user to be able to pin their "default" version?
+
+https://github.com/NixOS/nixpkgs/blob/2f45e44cc987ef65a0fad53b519c2052e2f97fe8/lib/systems/examples.nix#L294-L311
