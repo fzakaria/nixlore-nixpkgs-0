@@ -1,49 +1,44 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Brian Leung" <leungbk@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter.grammars.tree-sitter-odoc: init at 0.2.0
-Date: Sun, 04 Oct 2026 22:44:12 +0000
-Message-ID: <570307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter.grammars.tree-sitter-odoc: init at 0.2.0
+Date: Sun, 04 Oct 2026 22:44:13 +0000
+Message-ID: <570307.patch.39faed52ae1d@nixpkgs.nixlore.dev>
+In-Reply-To: <570307@nixpkgs.nixlore.dev>
+References: <570307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570307/commits/39faed52ae1dddfc96e49377e13a0cd8b6bd9b99
 X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-tree-sitter grammar for odoc
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code Opus 5.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570307
-base-commit: 3df46de35be82df3c0e9333f0dfe3fff2069f0bf
+ .../tr/tree-sitter/grammars/grammar-sources.nix    | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 3220b170eed9..2d269cfc80fa 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -2089,6 +2089,20 @@
+     };
+   };
+ 
++  odoc = rec {
++    version = "0.2.0";
++    url = "github:tmcgilchrist/tree-sitter-odoc?ref=${version}";
++    hash = "sha256-hLx5spgka2fW7L2yjdDvNxRcEwcZsGGQ9Xd5bFITg8A=";
++    meta = {
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [
++        leungbk
++      ];
++    };
++    # Missing required `metadata.links`
++    excludeBrokenTreeSitterJson = true;
++  };
++
+   ohm = {
+     version = "0-unstable-2025-12-12";
+     url = "github:novusnota/tree-sitter-ohm";
