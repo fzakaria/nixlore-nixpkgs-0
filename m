@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] koboldcpp: refactor, 1.119 -> 1.124
-Date: Sun, 04 Oct 2026 17:56:24 +0000
-Message-ID: <537338.c5982800428@nixpkgs.nixlore.dev>
-In-Reply-To: <537338@nixpkgs.nixlore.dev>
-References: <537338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lizzieyzy: init at 2.5.3
+Date: Sun, 04 Oct 2026 20:51:55 +0000
+Message-ID: <537115.c5984266457@nixpkgs.nixlore.dev>
+In-Reply-To: <537115@nixpkgs.nixlore.dev>
+References: <537115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537338#issuecomment-5982800428
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537115#issuecomment-5984266457
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Command: `nixpkgs-review pr 537338`
-Commit: [`e1b0127126aa75dd9dde65b23c5a2a85f4c7ec56`](https://github.com/NixOS/nixpkgs/commit/e1b0127126aa75dd9dde65b23c5a2a85f4c7ec56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1b0127126aa75dd9dde65b23c5a2a85f4c7ec56..pull/537338/head))
-Merge: [`3326c7c11c9d68f1817520114c9f8d666e876729`](https://github.com/NixOS/nixpkgs/commit/3326c7c11c9d68f1817520114c9f8d666e876729)
+Command: `nixpkgs-review pr 537115`
+Commit: [`4e45d0e051e78de86d50b73721d7dcc4d594f10a`](https://github.com/NixOS/nixpkgs/commit/4e45d0e051e78de86d50b73721d7dcc4d594f10a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e45d0e051e78de86d50b73721d7dcc4d594f10a..pull/537115/head))
+Merge: [`27f4157b4944a91eea1c6f1550f6bbc36a2b9627`](https://github.com/NixOS/nixpkgs/commit/27f4157b4944a91eea1c6f1550f6bbc36a2b9627)
 
-Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/37211914018/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37233401655/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- koboldcpp
-- koboldcpp-vulkan
-- koboldcpp-cuda
-- koboldcpp-rocm
+- lizzieyzy
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- koboldcpp
-- koboldcpp-cuda
-- koboldcpp-vulkan
+- lizzieyzy
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- koboldcpp
-- koboldcpp-metal
-- koboldcpp-vulkan
+- lizzieyzy
