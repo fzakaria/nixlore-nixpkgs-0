@@ -1,31 +1,49 @@
-From: "mib" <mib@kanp.ai>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualstudiotoolsforunity.vstuc: drop maintainership
-Date: Sun, 04 Oct 2026 20:43:36 +0000
-Message-ID: <570276.patch.ca6044bbf5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <570276@nixpkgs.nixlore.dev>
-References: <570276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.oci8: 3.4.0 -> 3.4.1
+Date: Sun, 04 Oct 2026 20:43:44 +0000
+Message-ID: <570277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570276/commits/ca6044bbf5e2417aa3972d5cb2d41260f8201094
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570277
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://pecl.php.net/package-info.php?package=oci8&version=3.4.1
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 24aa4b465506..7cbfa9ed7132 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5133,7 +5133,7 @@ let
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=visualstudiotoolsforunity.vstuc";
-           homepage = "https://github.com/MicrosoftDocs/vscode-dotnettools";
-           license = lib.licenses.unfree;
--          maintainers = [ lib.maintainers.mib ];
-+          maintainers = [ ];
-         };
-       };
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570277
+base-commit: 0467b79a6c8982aaaf4922af44a54d77b108f3f9
