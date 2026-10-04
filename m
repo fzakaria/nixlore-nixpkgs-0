@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tau-radio: unvendor openssl
-Date: Sun, 04 Oct 2026 22:27:15 +0000
-Message-ID: <570282.c5985137238@nixpkgs.nixlore.dev>
-In-Reply-To: <570282@nixpkgs.nixlore.dev>
-References: <570282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tau-tower: unvendor openssl
+Date: Sun, 04 Oct 2026 22:27:16 +0000
+Message-ID: <570283.c5985137354@nixpkgs.nixlore.dev>
+In-Reply-To: <570283@nixpkgs.nixlore.dev>
+References: <570283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570282#issuecomment-5985137238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570283#issuecomment-5985137354
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
