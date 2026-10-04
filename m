@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfp: properly use cudaCapabilities
-Date: Sun, 04 Oct 2026 19:10:24 +0000
-Message-ID: <570243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfp: properly use cudaCapabilities
+Date: Sun, 04 Oct 2026 19:10:25 +0000
+Message-ID: <570243.patch.fc715bb710a0@nixpkgs.nixlore.dev>
+In-Reply-To: <570243@nixpkgs.nixlore.dev>
+References: <570243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570243/commits/fc715bb710a06d42181a76069347565263651d70
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,43 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Fixes build for cuda 13
 
-CC @GaetanLepage
-related: https://github.com/NixOS/nixpkgs/pull/488766
-
-cc @NixOS/cuda-maintainers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570243
-base-commit: 8ea8500f1608e031f0a5d87f469d5c6421dd15a2
+ pkgs/by-name/zf/zfp/package.nix | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
+index 5ccc3858259c..ed5f50601099 100644
+--- a/pkgs/by-name/zf/zfp/package.nix
++++ b/pkgs/by-name/zf/zfp/package.nix
+@@ -72,21 +72,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_UTILITIES" enableUtilities)
+     (lib.cmakeBool "ZFP_WITH_CUDA" enableCuda)
+   ]
+-  # compile CUDA code for all extant GPUs so the binary will work with any GPU
+-  # and driver combination. to be ultimately solved upstream:
+-  # https://github.com/LLNL/zfp/issues/178
+   ++ lib.optionals enableCuda [
+-    (lib.cmakeFeature "CMAKE_CUDA_FLAGS" (toString [
+-      "-gencode=arch=compute_52,code=sm_52"
+-      "-gencode=arch=compute_60,code=sm_60"
+-      "-gencode=arch=compute_61,code=sm_61"
+-      "-gencode=arch=compute_70,code=sm_70"
+-      "-gencode=arch=compute_75,code=sm_75"
+-      "-gencode=arch=compute_80,code=sm_80"
+-      "-gencode=arch=compute_86,code=sm_86"
+-      "-gencode=arch=compute_87,code=sm_87"
+-      "-gencode=arch=compute_86,code=compute_86"
+-    ]))
++    (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
+   ]
+   ++ lib.optionals (bitStreamWordSize != 64) [
+     (lib.cmakeFeature "ZFP_BIT_STREAM_WORD_SIZE" (toString bitStreamWordSize))
