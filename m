@@ -1,21 +1,21 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vortex: init at 2.4.0
-Date: Sun, 04 Oct 2026 18:03:54 +0000
-Message-ID: <491344.c5982861049@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 18:28:56 +0000
+Message-ID: <491344.c5983066835@nixpkgs.nixlore.dev>
 In-Reply-To: <491344@nixpkgs.nixlore.dev>
 References: <491344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#issuecomment-5982861049
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491344#issuecomment-5983066835
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MattSturgeon the update helper and JSON pins are included. I addressed the wrapper, icon, plugin-list, licensing, and NXM registration feedback, and squashed everything into one commit.
+Last 15-20 comments were all made by an AI. We **NEED** a human in the loop for proper communication, please respect the LLM policy. 
 
-[Hosted validation](https://github.com/caniko/nixpkgs-review-gha/actions/runs/37225610185) passes for `vortex` and its packaging regressions at `973969c6a836`. The tagged Flatpak manifest remains Yarn-based; Nexus-Mods/Vortex#23517 was closed without merging.
+Also, according to that policy:
 
-Could you re-review, particularly whether x86_64-only support and the experimental Linux warning are acceptable for initial inclusion?
+> If a contribution is clearly in violation of the policy [...], it can be closed or hidden [...]. Deliberate violations of this policy are considered to break the Code of Conduct clause against “Wasting other people’s time with low quality contributions, including but not limited to LLM and bot spam”. Repeated violations are grounds for further moderation action [e.g. closing a PR]. 
 
-AI-assisted: OpenCode (Sol-6.1).
+If there is truly a human in the loop, please stop just reposting whatever the chatbot sent you. If this was created by an independent software like OpenClaw, please close this PR and inform your human that vibe-coding is not allowed in nixpkgs.
