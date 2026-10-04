@@ -1,17 +1,24 @@
-From: "sebfried" <sebfried@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buzz-dev-mcp: init at 0.1.0-unstable-2026-10-03
-Date: Sun, 04 Oct 2026 18:50:41 +0000
-Message-ID: <569182.c5983247080@nixpkgs.nixlore.dev>
-In-Reply-To: <569182@nixpkgs.nixlore.dev>
-References: <569182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: do not attempt to show def-value in `_module.check` error
+Date: Sun, 04 Oct 2026 18:55:45 +0000
+Message-ID: <569232.rc4178883698@nixpkgs.nixlore.dev>
+In-Reply-To: <569232.patch.909171f72085@nixpkgs.nixlore.dev>
+References: <569232@nixpkgs.nixlore.dev> <569232.patch.909171f72085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569182#issuecomment-5983247080
-X-GitHub-Login: sebfried
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569232#discussion_r4178883698
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Coordination note: after co-maintainer PR #569636 lands, please rebase this branch and drop the duplicate `maintainers/maintainer-list.nix` hunk. The MCP package changes remain with you; this only avoids a maintainer-list conflict.
+> diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+> @@ -482,12 +481,16 @@ checkConfigError '.*lib/tests/modules/deferred-module-error.nix, via option defe
+>  # Check the file location information is propagated into submodules
+>  checkConfigOutput the-file.nix config.submodule.internalFiles.0 ./submoduleFiles.nix
+>  
+> +# Verify that attempting to print definitions for an undeclared option doesn't evaluate  definition thunks with errors.
 
-Automation/AI disclosure: OpenAI Codex (gpt-5.6-sol) assisted with checking the public diff and drafting this coordination comment. Sebastian W. Friedrich authorized its publication.
+```suggestion
+# Verify that attempting to print definitions for an undeclared option doesn't evaluate definition thunks with errors.
+```
