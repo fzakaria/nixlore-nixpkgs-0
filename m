@@ -1,119 +1,109 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/35] cudaPackages.libcusolvermp: 0.8.0 -> 0.9.1
-Date: Sun, 04 Oct 2026 14:24:34 +0000
-Message-ID: <570160.patch.76e98052f68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/35] cudaPackages.libcudss: 0.6.0 -> 0.8.0
+Date: Sun, 04 Oct 2026 14:24:35 +0000
+Message-ID: <570160.patch.57ee711bfc15@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/76e98052f68b31a48fc5722bd2c92cafeb941658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/57ee711bfc154c2cb096139852751b4b73a7de1e
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cuSOLVERMp links against cuBLASMp from 0.9.0 and requires cuBLASMp 0.9.1 or newer.
+0.7.0 added CUDA 13 builds; 0.8.0 contains breaking API changes (e.g., cudssDataType_t replaces cudaDataType_t).
 
-Changelog: https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html
+Changelog: https://docs.nvidia.com/cuda/cudss/release_notes.html
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../_cuda/manifests/cusolvermp/README.md      |  2 +
- .../manifests/cusolvermp/redistrib_0.8.0.json | 43 -------------------
- .../manifests/cusolvermp/redistrib_0.9.1.json | 43 +++++++++++++++++++
- .../cuda-modules/packages/libcusolvermp.nix   |  3 ++
- pkgs/top-level/cuda-packages.nix              | 16 +++----
- 5 files changed, 56 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.8.0.json
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.9.1.json
+ .../manifests/cudss/redistrib_0.6.0.json      | 46 -------------
+ .../manifests/cudss/redistrib_0.8.0.json      | 65 +++++++++++++++++++
+ pkgs/top-level/cuda-packages.nix              | 16 ++---
+ 3 files changed, 73 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.6.0.json
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.8.0.json
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/README.md
-index a142f245fe06..38341a121bb4 100644
---- a/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/README.md
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/README.md
-@@ -3,3 +3,5 @@
- Link: <https://developer.download.nvidia.com/compute/cusolvermp/redist/>
- 
- Requirements: <https://docs.nvidia.com/cuda/cusolvermp/getting_started/index.html#hardware-and-software-requirements>
-+
-+NOTE: 0.9.0 and later link against cuBLASMp and require cuBLASMp 0.9.1 or newer.
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.8.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.8.0.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.6.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.6.0.json
 deleted file mode 100644
-index a818a170b2b1..000000000000
---- a/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.8.0.json
+index 778d938e3db7..000000000000
+--- a/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.6.0.json
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,46 +0,0 @@
 -{
--    "release_date": "2026-04-13",
--    "release_label": "0.8.0",
--    "release_product": "cusolvermp",
--    "libcusolvermp": {
--        "name": "NVIDIA libcusolvermp library",
--        "license": "libcusolvermp library",
--        "license_path": "libcusolvermp/LICENSE.txt",
--        "version": "0.8.0.3126",
+-    "release_date": "2025-06-16",
+-    "release_label": "0.6.0",
+-    "release_product": "cudss",
+-    "libcudss": {
+-        "name": "NVIDIA cuDSS library",
+-        "license": "cuDSS library",
+-        "license_path": "libcudss/LICENSE.txt",
+-        "version": "0.6.0.5",
 -        "linux-x86_64": {
 -            "cuda12": {
--                "relative_path": "libcusolvermp/linux-x86_64/libcusolvermp-linux-x86_64-0.8.0.3126_cuda12-archive.tar.xz",
--                "sha256": "3215039d5e5ab2a2c47b53e15f0dbc2341bd757a747e5400a049008a3dd65883",
--                "md5": "abb3954160ce2318afbd7dc2fb4fd6fb",
--                "size": "10575328"
--            },
--            "cuda13": {
--                "relative_path": "libcusolvermp/linux-x86_64/libcusolvermp-linux-x86_64-0.8.0.3126_cuda13-archive.tar.xz",
--                "sha256": "9cc471e19cd1593bc5dd95dca3cd0b444c1bb206293550f15e3b3a202d3441f5",
--                "md5": "d9935bc5ad617078a57f80aadd30215b",
--                "size": "10829960"
+-                "relative_path": "libcudss/linux-x86_64/libcudss-linux-x86_64-0.6.0.5_cuda12-archive.tar.xz",
+-                "sha256": "159ce1d4e3e4bba13b0bd15cf943e44b869c53b7a94f9bac980768c927f02e75",
+-                "md5": "4ac17f5b35a4ecc550c4d7c479a5c5b5",
+-                "size": "68957176"
 -            }
 -        },
 -        "cuda_variant": [
--            "12",
--            "13"
+-            "12"
 -        ],
 -        "linux-sbsa": {
 -            "cuda12": {
--                "relative_path": "libcusolvermp/linux-sbsa/libcusolvermp-linux-sbsa-0.8.0.3126_cuda12-archive.tar.xz",
--                "sha256": "e84a24fd6448e97a1d8574bda190aa623c24bddb088f5aab1ab7aecda6297e3f",
--                "md5": "09659b0cac2a50e5cdf541563da65ace",
--                "size": "9736672"
--            },
--            "cuda13": {
--                "relative_path": "libcusolvermp/linux-sbsa/libcusolvermp-linux-sbsa-0.8.0.3126_cuda13-archive.tar.xz",
--                "sha256": "100fa8918b609bf1beb194526a45994b56dde662659dfbc98e183df97be1217f",
--                "md5": "625bc54b050c68c02dd28bff68bfb252",
--                "size": "10690004"
+-                "relative_path": "libcudss/linux-sbsa/libcudss-linux-sbsa-0.6.0.5_cuda12-archive.tar.xz",
+-                "sha256": "b56cd0841c543bb81b2665063967f56cf3a3a22a445ddf1642c7f765f2059b42",
+-                "md5": "490582492aceea286eb6d961d1a55beb",
+-                "size": "68786208"
+-            }
+-        },
+-        "windows-x86_64": {
+-            "cuda12": {
+-                "relative_path": "libcudss/windows-x86_64/libcudss-windows-x86_64-0.6.0.5_cuda12-archive.zip",
+-                "sha256": "45319317d9f67fecc9af7e5cf162cb46111f5d35b06871c147fa8f030d7cecc5",
+-                "md5": "c1036a4cbadc7b201e08acaac13fcac6",
+-                "size": "50807624"
+-            }
+-        },
+-        "linux-aarch64": {
+-            "cuda12": {
+-                "relative_path": "libcudss/linux-aarch64/libcudss-linux-aarch64-0.6.0.5_cuda12-archive.tar.xz",
+-                "sha256": "e6f5d5122d735f9dbfd42c9eaba067a557a5613ee4a6001806935de11aff4b09",
+-                "md5": "34fd4b0843da02ebaa76f5711e1b63de",
+-                "size": "32347256"
 -            }
 -        }
 -    }
 -}
-\ No newline at end of file
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.9.1.json b/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.9.1.json
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.8.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.8.0.json
 new file mode 100644
-index 000000000000..8e14a5a0f0ea
+index 000000000000..6476f41256af
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/cusolvermp/redistrib_0.9.1.json
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/cuda-modules/_cuda/manifests/cudss/redistrib_0.8.0.json
+@@ -0,0 +1,65 @@
 +{
-+    "release_date": "2026-08-11",
-+    "release_label": "0.9.1",
-+    "release_product": "cusolvermp",
-+    "libcusolvermp": {
-+        "name": "NVIDIA libcusolvermp library",
-+        "license": "libcusolvermp library",
-+        "license_path": "libcusolvermp/LICENSE.txt",
-+        "version": "0.9.1.9318",
++    "release_date": "2026-06-01",
++    "release_label": "0.8.0",
++    "release_product": "cudss",
++    "libcudss": {
++        "name": "NVIDIA cuDSS library",
++        "license": "cuDSS library",
++        "license_path": "libcudss/LICENSE.txt",
++        "version": "0.8.0.10",
 +        "linux-x86_64": {
 +            "cuda12": {
-+                "relative_path": "libcusolvermp/linux-x86_64/libcusolvermp-linux-x86_64-0.9.1.9318_cuda12-archive.tar.xz",
-+                "sha256": "aacb2a901ea5987aba8ccc77525dedbec7704319c8de407895efd4e351b219aa",
-+                "md5": "4b42f4c86b011ccb641b89f27fa1ab47",
-+                "size": "9524224"
++                "relative_path": "libcudss/linux-x86_64/libcudss-linux-x86_64-0.8.0.10_cuda12-archive.tar.xz",
++                "sha256": "29716a05c64b28531309afcb7a9dd5044081a43197e72bdd0fbf29e9b4ee4707",
++                "md5": "ffd3f655065615015c22dd595b5fec0c",
++                "size": "174512356"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcusolvermp/linux-x86_64/libcusolvermp-linux-x86_64-0.9.1.9318_cuda13-archive.tar.xz",
-+                "sha256": "e07c06389b760d9f516c1418dfb03569c1c4b2545f72ffd94321f126666ddda9",
-+                "md5": "29ede1e1da71612099293e7b8b6d3223",
-+                "size": "9998440"
++                "relative_path": "libcudss/linux-x86_64/libcudss-linux-x86_64-0.8.0.10_cuda13-archive.tar.xz",
++                "sha256": "ba18f5fd80dcbbe905d158caac5b3061d848442bb5abd477b5f296b4257a4937",
++                "md5": "2df591d4e9a245bb38d11d211d0f9d90",
++                "size": "157058452"
 +            }
 +        },
 +        "cuda_variant": [
@@ -122,114 +112,115 @@ index 000000000000..8e14a5a0f0ea
 +        ],
 +        "linux-sbsa": {
 +            "cuda12": {
-+                "relative_path": "libcusolvermp/linux-sbsa/libcusolvermp-linux-sbsa-0.9.1.9318_cuda12-archive.tar.xz",
-+                "sha256": "f1456c2995949523b1746be8e1e094ed6fd4ff833985e721a33c8b46de672b4a",
-+                "md5": "d4a480cc1ad6b90993561918dbab5e0b",
-+                "size": "10158972"
++                "relative_path": "libcudss/linux-sbsa/libcudss-linux-sbsa-0.8.0.10_cuda12-archive.tar.xz",
++                "sha256": "949426015c986897df7677435b450d2740e8849d16b07cdc13db27ea32ebb18b",
++                "md5": "04295b740a8d64b0945860fb936cf645",
++                "size": "174240460"
 +            },
 +            "cuda13": {
-+                "relative_path": "libcusolvermp/linux-sbsa/libcusolvermp-linux-sbsa-0.9.1.9318_cuda13-archive.tar.xz",
-+                "sha256": "d25ff1dfbb667d039cc4a2d98641923339e8e95866f36847d11e347978ec08c3",
-+                "md5": "b2636bb55325b2259ab40795a92203f3",
-+                "size": "10513436"
++                "relative_path": "libcudss/linux-sbsa/libcudss-linux-sbsa-0.8.0.10_cuda13-archive.tar.xz",
++                "sha256": "c5fe7e5796792e10c3c5971bbb169ab3040ba61fe6fc99bdcbc02cf0f1ed9409",
++                "md5": "a700d4bc1317051bc8fdaea3f222e366",
++                "size": "156677968"
++            }
++        },
++        "windows-x86_64": {
++            "cuda12": {
++                "relative_path": "libcudss/windows-x86_64/libcudss-windows-x86_64-0.8.0.10_cuda12-archive.zip",
++                "sha256": "33815263ee6e75596ba65dc609d57c3140e9eeed67ac1673f3763ec9c00e3e8b",
++                "md5": "43acdecd1e82599310301dfd36fdab3b",
++                "size": "106404838"
++            },
++            "cuda13": {
++                "relative_path": "libcudss/windows-x86_64/libcudss-windows-x86_64-0.8.0.10_cuda13-archive.zip",
++                "sha256": "66d085917ba2aba0c61dd0cfde0ae284df9813709f60c4cd215c47f8929eb780",
++                "md5": "fb873f8ef1f0844cf3c4376bd8822c89",
++                "size": "79193209"
++            }
++        },
++        "linux-aarch64": {
++            "cuda12": {
++                "relative_path": "libcudss/linux-aarch64/libcudss-linux-aarch64-0.8.0.10_cuda12-archive.tar.xz",
++                "sha256": "11cf97c8cecf3a651bab1890894c8b8793666a17ad3002104e573efa564af231",
++                "md5": "8b71ec48327ca9ab0f68e21393f43f48",
++                "size": "73784000"
 +            }
 +        }
 +    }
 +}
-diff --git a/pkgs/development/cuda-modules/packages/libcusolvermp.nix b/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-index 8ece258a3ba1..b35aa88a71ae 100644
---- a/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-+++ b/pkgs/development/cuda-modules/packages/libcusolvermp.nix
-@@ -3,6 +3,7 @@
-   buildRedist,
-   cuda_cudart,
-   libcublas,
-+  libcublasmp,
-   libcusolver,
-   nccl,
- }:
-@@ -20,6 +21,8 @@ buildRedist {
-   buildInputs = [
-     cuda_cudart
-     libcublas
-+    # cuSOLVERMp links against cuBLASMp from 0.9.0.
-+    libcublasmp
-     libcusolver
-     nccl
-   ];
 diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index c95080530416..2fd0c471f734 100644
+index 2fd0c471f734..ce5030932215 100644
 --- a/pkgs/top-level/cuda-packages.nix
 +++ b/pkgs/top-level/cuda-packages.nix
-@@ -33,7 +33,7 @@ let
+@@ -31,7 +31,7 @@ let
+       cublasmp = "0.10.0";
+       cuda = "12.6.3";
        cudnn = if hasJetsonCudaCapability then "9.20.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.6.3";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -60,7 +60,7 @@ let
+@@ -58,7 +58,7 @@ let
+       cublasmp = "0.10.0";
+       cuda = "12.8.2";
        cudnn = if hasJetsonCudaCapability then "9.20.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -87,7 +87,7 @@ let
+@@ -85,7 +85,7 @@ let
+       cublasmp = "0.10.0";
+       cuda = "12.9.2";
        cudnn = if hasJetsonCudaCapability then "9.20.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -118,7 +118,7 @@ let
+@@ -116,7 +116,7 @@ let
+       cuda = "13.0.3";
+       cudnn =
          if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -141,7 +141,7 @@ let
+@@ -139,7 +139,7 @@ let
+       cuda = "13.1.2";
+       cudnn =
          if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -164,7 +164,7 @@ let
+@@ -162,7 +162,7 @@ let
+       cuda = "13.2.2";
+       cudnn =
          if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -187,7 +187,7 @@ let
+@@ -185,7 +185,7 @@ let
+       cuda = "13.3.1";
+       cudnn =
          if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
-@@ -210,7 +210,7 @@ let
+@@ -208,7 +208,7 @@ let
+       cuda = "13.4.2";
+       cudnn =
          if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-       cudss = "0.6.0";
+-      cudss = "0.6.0";
++      cudss = "0.8.0";
        cuquantum = "25.09.0";
--      cusolvermp = "0.8.0";
-+      cusolvermp = "0.9.1";
+       cusolvermp = "0.9.1";
        cusparselt = "0.8.1";
-       cutensor = "2.3.1";
-       nppplus = "0.10.0";
