@@ -1,37 +1,31 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.HTMLForm: 6.11 -> 6.13
-Date: Sun, 04 Oct 2026 14:31:17 +0000
-Message-ID: <570162.patch.d90f469c4951@nixpkgs.nixlore.dev>
-In-Reply-To: <570162@nixpkgs.nixlore.dev>
-References: <570162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202610031 -> 0.1.202610041
+Date: Sun, 04 Oct 2026 14:32:07 +0000
+Message-ID: <570154.c5981086052@nixpkgs.nixlore.dev>
+In-Reply-To: <570154@nixpkgs.nixlore.dev>
+References: <570154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570162/commits/d90f469c49518f3881c31525499bd180a65c70d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570154#issuecomment-5981086052
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc2366b122699000d38f11d8b4e6a91f3f1a84e0)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9ae74d3ab59d..0fa8c43d58f3 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -16215,10 +16215,10 @@ with self;
- 
-   HTMLForm = buildPerlPackage {
-     pname = "HTML-Form";
--    version = "6.11";
-+    version = "6.13";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SI/SIMBABQUE/HTML-Form-6.11.tar.gz";
--      hash = "sha256-Q7+qcIc5NIfS1RJhoap/b4Gpex2P73pI/PbvMrFtZFQ=";
-+      url = "mirror://cpan/authors/id/O/OA/OALDERS/HTML-Form-6.13.tar.gz";
-+      hash = "sha256-rlrQ9v5wsaOCeJ1eg6m2acxUHunUWeG/qJtDrgwBTN0=";
-     };
-     buildInputs = [ TestWarnings ];
-     propagatedBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570154`
+Commit: `8b47ef8d4a7530c56c33a3bfad11f339ead45a20`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- prowler
