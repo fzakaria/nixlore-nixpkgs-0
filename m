@@ -1,47 +1,45 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.{triton,torch}: fix eval on unsupported systems
-Date: Sun, 04 Oct 2026 22:13:18 +0000
-Message-ID: <570304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.{triton,torch}: fix eval on unsupported systems
+Date: Sun, 04 Oct 2026 22:13:19 +0000
+Message-ID: <570304.patch.97120869119a@nixpkgs.nixlore.dev>
+In-Reply-To: <570304@nixpkgs.nixlore.dev>
+References: <570304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570304/commits/97120869119aef835f72083972da389633994785
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570304
-base-commit: 86e0fe78a007a395a07b66018857443f3727040f
+ pkgs/development/python-modules/torch/source/default.nix | 2 +-
+ pkgs/development/python-modules/triton/default.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index 319a2db951cd..d462c1cd428b 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -69,7 +69,7 @@
+   hypothesis,
+   psutil,
+   # ROCm build and `torch.compile` requires `triton`
+-  tritonSupport ? (!stdenv.hostPlatform.isDarwin),
++  tritonSupport ? (lib.meta.availableOn stdenv.hostPlatform triton),
+   triton,
+ 
+   # TODO: 1. callPackage needs to learn to distinguish between the task
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index b162307dd88d..b82dcbe3e6f4 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -410,7 +410,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
+     homepage = "https://github.com/triton-lang/triton";
+     changelog = "https://github.com/triton-lang/triton/releases/tag/${finalAttrs.src.tag}";
+-    platforms = lib.platforms.linux;
++    platforms = lib.intersectLists lib.platforms.linux llvm.meta.platforms;
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       GaetanLepage
