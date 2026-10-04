@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zyris: init at 0.2.1
-Date: Sat, 03 Oct 2026 23:06:30 +0000
-Message-ID: <567553.rc4175310458@nixpkgs.nixlore.dev>
-In-Reply-To: <567553.patch.ac0e0804e97a@nixpkgs.nixlore.dev>
-References: <567553@nixpkgs.nixlore.dev> <567553.patch.ac0e0804e97a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megacmd: 2.5.2 -> 2.6.0
+Date: Sun, 04 Oct 2026 01:32:28 +0000
+Message-ID: <567208.merged.1791077548@nixpkgs.nixlore.dev>
+In-Reply-To: <567208@nixpkgs.nixlore.dev>
+References: <567208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567553#discussion_r4175310458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567208
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zy/zyris/package.nix b/pkgs/by-name/zy/zyris/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "zyris";
-> +  version = "0.2.1";
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  # The upstream build downloads ONNX Runtime at build time, so the released .deb is repackaged.
-
-Why are we not patching that to use our onnxruntime?
+Merged into master as a057d8874f9a8484f90be550be0ae1e7c420c9b9.
