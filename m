@@ -1,31 +1,45 @@
 From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] treefmt: sha256 -> hash for fetchFromBitbucket
-Date: Sun, 04 Oct 2026 02:18:38 +0000
-Message-ID: <570023.patch.c8374f9de7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] treefmt: sha256 -> hash for fetchFromCodeberg
+Date: Sun, 04 Oct 2026 02:18:39 +0000
+Message-ID: <570023.patch.ceac0a8c9b18@nixpkgs.nixlore.dev>
 In-Reply-To: <570023@nixpkgs.nixlore.dev>
 References: <570023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/c8374f9de7c33ca290b41e95a800e06121207232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570023/commits/ceac0a8c9b18dee49621257ee851c9091f0156eb
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/factplusplus/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/colorpanes/package.nix | 2 +-
+ pkgs/by-name/di/didu/package.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/factplusplus/package.nix b/pkgs/by-name/fa/factplusplus/package.nix
-index 7d60792e99da..93a118680489 100644
---- a/pkgs/by-name/fa/factplusplus/package.nix
-+++ b/pkgs/by-name/fa/factplusplus/package.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "dtsarkov";
-     repo = "factplusplus";
-     rev = "Release-${finalAttrs.version}";
--    sha256 = "wzK1QJsNN0Q73NM+vjaE/vLuGf8J1Zu5ZPAkZNiKnME=";
-+    hash = "sha256-wzK1QJsNN0Q73NM+vjaE/vLuGf8J1Zu5ZPAkZNiKnME=";
+diff --git a/pkgs/by-name/co/colorpanes/package.nix b/pkgs/by-name/co/colorpanes/package.nix
+index 7606aac7673f..32cf12da3240 100644
+--- a/pkgs/by-name/co/colorpanes/package.nix
++++ b/pkgs/by-name/co/colorpanes/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "annaaurora";
+     repo = "colorpanes";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "qaOH+LXNDq+utwyI1yzHWNt25AvdAXCTAziGV9ElroU=";
++    hash = "sha256-qaOH+LXNDq+utwyI1yzHWNt25AvdAXCTAziGV9ElroU=";
    };
  
-   buildInputs = [ jdk ];
+   cargoHash = "sha256-+ltcTuLksNwe7KIt8apYNZkMoA2w4EObG5dhJliRb6Y=";
+diff --git a/pkgs/by-name/di/didu/package.nix b/pkgs/by-name/di/didu/package.nix
+index 8bb7998517eb..3302fee980aa 100644
+--- a/pkgs/by-name/di/didu/package.nix
++++ b/pkgs/by-name/di/didu/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "annaaurora";
+     repo = "didu";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "szYWRN1NZbfpshipwMMJSWJw/NG4w7I+aqwtmqpT0R0=";
++    hash = "sha256-szYWRN1NZbfpshipwMMJSWJw/NG4w7I+aqwtmqpT0R0=";
+   };
+ 
+   cargoHash = "sha256-NDri4VuTI/ZsY3ZvpWmu/2I5GpmldQaoUSzyjGlq9lE=";
