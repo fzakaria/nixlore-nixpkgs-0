@@ -1,64 +1,50 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/35] cudaPackages.libcudss: assert supported capabilities and support platforms without NCCL
-Date: Sun, 04 Oct 2026 14:24:52 +0000
-Message-ID: <570160.patch.9e4aa7a02ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/35] cudaPackages.nvcomp: assert supported capabilities
+Date: Sun, 04 Oct 2026 14:24:53 +0000
+Message-ID: <570160.patch.192f47ab5c12@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/9e4aa7a02ff8c65a788a0771339618b2acd1f65b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/192f47ab5c12d6319297899944b38e4703b549d8
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The communication layers are loaded at runtime only when requested, so
-ignore their missing dependencies when NCCL is unavailable (e.g., Jetson
-Orin with CUDA 13).
-
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../cuda-modules/packages/libcudss.nix        | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../development/cuda-modules/packages/nvcomp.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/packages/libcudss.nix b/pkgs/development/cuda-modules/packages/libcudss.nix
-index 6dc547d592bd..a74d688caffa 100644
---- a/pkgs/development/cuda-modules/packages/libcudss.nix
-+++ b/pkgs/development/cuda-modules/packages/libcudss.nix
-@@ -1,4 +1,5 @@
- {
+diff --git a/pkgs/development/cuda-modules/packages/nvcomp.nix b/pkgs/development/cuda-modules/packages/nvcomp.nix
+index eb5889c69d60..fbee0ac1313a 100644
+--- a/pkgs/development/cuda-modules/packages/nvcomp.nix
++++ b/pkgs/development/cuda-modules/packages/nvcomp.nix
+@@ -1,4 +1,8 @@
+-{ buildRedist }:
++{
 +  backendStdenv,
-   buildRedist,
-   lib,
-   libcublas,
-@@ -21,11 +22,30 @@ buildRedist {
-     libcublas
-   ]
-   # MPI brings in NCCL dependency by way of UCC/UCX.
-+  # NOTE: NVIDIA builds the MPI communication layer against OpenMPI 4.x:
-+  # https://docs.nvidia.com/cuda/cudss/index.html
-   ++ lib.optionals nccl.meta.available [
-     mpi
-     nccl
++  buildRedist,
++  lib,
++}:
+ buildRedist {
+   redistName = "nvcomp";
+   pname = "nvcomp";
+@@ -11,6 +15,16 @@ buildRedist {
+     "static"
    ];
  
-+  # NCCL is not available on all platforms (e.g., Jetson Orin), and we only provide MPI and NCCL together; the
-+  # communication layers which require them are loaded at runtime only when requested.
-+  autoPatchelfIgnoreMissingDeps = lib.optionals (!nccl.meta.available) [
-+    "libmpi.so.40"
-+    "libnccl.so.2"
-+  ];
-+
-+  # https://docs.nvidia.com/cuda/cudss/index.html
++  # https://docs.nvidia.com/cuda/nvcomp/installation.html
 +  platformAssertions = [
 +    {
 +      message =
-+        "cuDSS supports CUDA compute capabilities 6.0 and newer"
++        "nvCOMP supports CUDA compute capabilities 7.0 and newer"
 +        + " (found ${builtins.toJSON backendStdenv.cudaCapabilities})";
-+      assertion = lib.all (lib.flip lib.versionAtLeast "6.0") backendStdenv.cudaCapabilities;
++      assertion = lib.all (lib.flip lib.versionAtLeast "7.0") backendStdenv.cudaCapabilities;
 +    }
 +  ];
 +
-   # Update the CMake configurations
-   postFixup = ''
-     pushd "''${!outputDev:?}/lib/cmake/cudss" >/dev/null
+   meta = {
+     description = "High-speed data compression and decompression library optimized for NVIDIA GPUs";
+     longDescription = ''
