@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tau-radio: unvendor openssl
-Date: Sun, 04 Oct 2026 22:21:21 +0000
-Message-ID: <570282.r5408534615@nixpkgs.nixlore.dev>
-In-Reply-To: <570282@nixpkgs.nixlore.dev>
-References: <570282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigscient: init at 0.17.0
+Date: Sun, 04 Oct 2026 22:22:13 +0000
+Message-ID: <570091.c5985099136@nixpkgs.nixlore.dev>
+In-Reply-To: <570091@nixpkgs.nixlore.dev>
+References: <570091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570282#pullrequestreview-5408534615
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570091#issuecomment-5985099136
+X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why the rev instead of the tag?
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+No reason, I switched to the tag now. Thanks for pointing it out!
