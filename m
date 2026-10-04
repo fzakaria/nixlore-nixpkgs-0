@@ -1,80 +1,100 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost192: init at 1.92.0
-Date: Sun, 04 Oct 2026 19:49:15 +0000
-Message-ID: <570254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost192: init at 1.92.0
+Date: Sun, 04 Oct 2026 19:49:16 +0000
+Message-ID: <570254.patch.ef4730e33981@nixpkgs.nixlore.dev>
+In-Reply-To: <570254@nixpkgs.nixlore.dev>
+References: <570254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570254/commits/ef4730e33981bef15d3cff4ba69eeb8464dbb1b5
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Boost 1.92.0.
+Also tighten the upper bound of the context-coroutine backport patch
+in generic.nix to < 1.92.0, since that fix now ships natively in
+1.92.0 and the old range caused a "patch already applied" failure.
 
-Also tightens the upper bound of the context-coroutine backport patch in
-`generic.nix` to `< 1.92.0`, since that fix (boostorg/context#337) now ships
-natively in 1.92.0 — the old `< 1.93.0` range caused a "patch already
-applied" build failure for this version.
+Verified openroad and librelane build and pass their test suites
+against this version (see the follow-up PR bumping the default boost).
 
-Motivation: while investigating why #570100 (a bot PR bumping `netgen-vlsi`)
-reported `librelane` as failing to build, I found that `openroad`'s `dbSta`
-test suite segfaults inside Boost.JSON's array allocator
-(`boost::json::array::table::allocate`) when built with the current default
-`gcc16` + `boost` 1.91 — a GCC 16 miscompilation of Boost.JSON 1.91's
-internal array code, not a bug in OpenROAD's code. Confirmed with a
-standalone reproducer isolating just the `value_from` call pattern used by
-`dbSta::reportCellUsage()`:
-
-| Boost | GCC | Result |
-|---|---|---|
-| 1.91 | 15 | pass |
-| 1.91 | 16 | **segfault** |
-| 1.92 | 16 | pass |
-
-This PR only adds 1.92.0 as an available version; #570255 bumps the default
-`boost` to 1.92, which is what actually fixes `openroad`/`librelane`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - Additionally: built `openroad` and `librelane` against `boost192` and confirmed `openroad`'s full CTest suite (7631/7631) passes, where it previously segfaulted against `boost191` + `gcc16`.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5)
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-This contribution involved substantial use of Claude Code (Claude Sonnet 5): investigation/bisection of the root cause, drafting the patch, and running the verification builds described above. I (gonsolo) reviewed the diff and the build results before submitting.
+ pkgs/development/libraries/boost/1.92.nix    | 25 ++++++++++++++++++++
+ pkgs/development/libraries/boost/default.nix |  1 +
+ pkgs/development/libraries/boost/generic.nix |  3 ++-
+ pkgs/top-level/all-packages.nix              |  1 +
+ 4 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/boost/1.92.nix
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/570254
-base-commit: 1be17d311f01b23bfb59ae5a49c3e6e05f6e0fbf
+diff --git a/pkgs/development/libraries/boost/1.92.nix b/pkgs/development/libraries/boost/1.92.nix
+new file mode 100644
+index 000000000000..a5a2f6cfa9f9
+--- /dev/null
++++ b/pkgs/development/libraries/boost/1.92.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  callPackage,
++  fetchurl,
++  ...
++}@args:
++
++callPackage ./generic.nix (
++  args
++  // rec {
++    version = "1.92.0";
++
++    src =
++      let
++        underVersion = lib.replaceString "." "_" version;
++      in
++      fetchurl {
++        urls = [
++          "https://archives.boost.io/release/${version}/source/boost_${underVersion}.tar.bz2"
++        ];
++        # SHA256 from https://www.boost.org/releases/1.92.0/
++        sha256 = "5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c";
++      };
++  }
++)
+diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
+index c9eb8ec98b63..a1125aa67db5 100644
+--- a/pkgs/development/libraries/boost/default.nix
++++ b/pkgs/development/libraries/boost/default.nix
+@@ -32,4 +32,5 @@ in
+   boost189 = makeBoost ./1.89.nix;
+   boost190 = makeBoost ./1.90.nix;
+   boost191 = makeBoost ./1.91.nix;
++  boost192 = makeBoost ./1.92.nix;
+ }
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 2c43d778f60f..925d9e6bffbd 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -208,8 +208,9 @@ stdenv.mkDerivation {
+     # Backports https://github.com/boostorg/context/pull/337 which fixes a regression that breaks
+     # std::uncaught_exceptions for abandoned coroutines under libstdc++ and fcontext implementation.
+     # This bug also caused subtle breakage in Nix. See https://github.com/NixOS/nix/issues/16174.
++    # Already fixed upstream as of 1.92.0, so the backport no longer applies there.
+     ++
+-      lib.optional (lib.versionAtLeast version "1.88.0" && lib.versionOlder version "1.93.0")
++      lib.optional (lib.versionAtLeast version "1.88.0" && lib.versionOlder version "1.92.0")
+         (fetchpatch {
+           url = "https://github.com/boostorg/context/commit/5883212311535a0046031d74d1568ae173c1e35b.patch";
+           relative = "include";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 374dc64972dd..be4cf9f56fa2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5380,6 +5380,7 @@ with pkgs;
+     boost189
+     boost190
+     boost191
++    boost192
+     ;
+ 
+   boost = boost191;
