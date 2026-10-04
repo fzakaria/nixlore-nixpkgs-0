@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versatiles: 4.14.0 -> 4.15.0
-Date: Sun, 04 Oct 2026 08:56:43 +0000
-Message-ID: <570097.patch.e1ea87dad05c@nixpkgs.nixlore.dev>
-In-Reply-To: <570097@nixpkgs.nixlore.dev>
-References: <570097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpuctypes: modernize
+Date: Sun, 04 Oct 2026 08:56:54 +0000
+Message-ID: <570077.c5978303436@nixpkgs.nixlore.dev>
+In-Reply-To: <570077@nixpkgs.nixlore.dev>
+References: <570077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570097/commits/e1ea87dad05cb44adb2133b05c4ddbc255bc0902
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570077#issuecomment-5978303436
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/versatiles/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
-index caec858de38a..5432179f539c 100644
---- a/pkgs/by-name/ve/versatiles/package.nix
-+++ b/pkgs/by-name/ve/versatiles/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "versatiles";
--  version = "4.14.0";
-+  version = "4.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "versatiles-org";
-     repo = "versatiles-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ae74UekHp8ec8p3oVKMY1++dLM3tv/lN6T32s2LN6+o=";
-+    hash = "sha256-tt8FJuoKPZ34aWVw4yzzUsAf7CyOPos87OCCEoqxd9w=";
-   };
- 
--  cargoHash = "sha256-AhfQWahuxbCp1Ra8OFewQ77bZ3l9OImU+ySsUxNStXo=";
-+  cargoHash = "sha256-YGcYjMUEaQjF2zXvckNQNF0oBkN6rt6qsVhd/JN1BBA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570077 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `97cc754e0d7c584e4fe8856b9256a81cef05f019`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.gpuctypes
+- python314Packages.gpuctypes
