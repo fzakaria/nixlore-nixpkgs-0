@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.135.1 -> 1.135.3
-Date: Sun, 04 Oct 2026 01:36:21 +0000
-Message-ID: <566700.merged.1791077781@nixpkgs.nixlore.dev>
-In-Reply-To: <566700@nixpkgs.nixlore.dev>
-References: <566700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Sun, 04 Oct 2026 02:41:26 +0000
+Message-ID: <566996.r5403963563@nixpkgs.nixlore.dev>
+In-Reply-To: <566996@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566700
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#pullrequestreview-5403963563
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3097c3bd179298aea3ecb0c43ec876c9d8dedc15.
+Approved.
+
+Thanks, LGTM now.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
