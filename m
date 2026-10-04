@@ -1,230 +1,247 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/35] cudaPackages_13.cudnn: use 9.27.0 for Jetson Orin
-Date: Sun, 04 Oct 2026 14:25:04 +0000
-Message-ID: <570160.patch.28ae377aa9ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/35] cudaPackages.tensorrt: add 11.1.0 and use it for Jetson with CUDA 13.2 and newer
+Date: Sun, 04 Oct 2026 14:25:05 +0000
+Message-ID: <570160.patch.b227c7566a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/28ae377aa9addfe866d91279d4f78d34a2dd974e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/b227c7566a6dda104462f10d9223fcbca74acdd0
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jetson Orin uses linux-sbsa with CUDA 13, so the pre-Thor (linux-aarch64)
-9.13.0 pin no longer applies.
+TensorRT 11.1.0 is the latest release which supports Jetson Orin and Thor
+(JetPack 7.2 with CUDA 13.2 and newer); JetPack support was dropped with
+11.2.1.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../_cuda/manifests/cudnn/README.md           |   3 +-
- .../manifests/cudnn/redistrib_9.13.0.json     | 121 ------------------
- pkgs/top-level/cuda-packages.nix              |  21 ++-
- 3 files changed, 10 insertions(+), 135 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.13.0.json
+ .../_cuda/manifests/tensorrt/README.md        |  9 ++-
+ .../manifests/tensorrt/redistrib_11.1.0.json  | 21 +++++++
+ .../packages/tensorrt-samples/package.nix     |  4 ++
+ .../packages/tensorrt-samples/passthru.nix    |  1 +
+ .../cuda-modules/packages/tensorrt.nix        |  2 +
+ pkgs/top-level/cuda-packages.nix              | 62 +++++--------------
+ 6 files changed, 49 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.1.0.json
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
-index c091150e9c5f..fb091d04b78f 100644
---- a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/README.md
-@@ -8,4 +8,5 @@ Requirements: <https://docs.nvidia.com/deeplearning/cudnn/backend/v9.8.0/referen
- 8.9.5 is the latest release from the 8.x series that supports Jetson.
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
+index df64351c4b18..d9019a1d49ff 100644
+--- a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
++++ b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
+@@ -29,6 +29,9 @@ main: storePath: /nix/store/l2hq83ihj3bcm4z836cz2dw3ilkhwrpy-TensorRT-10.2.0.19.
  
- 9.20.0 is the latest release that supports linux-aarch64 (pre-Thor Jetson) with CUDA 12.
--9.14.0 is the latest release that supports linux-aarch64 (pre-Thor Jetson) with CUDA 13.
-+9.14.0 is the latest release with a linux-aarch64 (pre-Thor Jetson) build for CUDA 13, but NVIDIA provides no CUDA 13
-+toolkit for linux-aarch64; Jetson Orin uses linux-sbsa from CUDA 13.2.
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.13.0.json b/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.13.0.json
-deleted file mode 100644
-index 15367f5a3fa6..000000000000
---- a/pkgs/development/cuda-modules/_cuda/manifests/cudnn/redistrib_9.13.0.json
-+++ /dev/null
-@@ -1,121 +0,0 @@
--{
--    "release_date": "2025-09-04",
--    "release_label": "9.13.0",
--    "release_product": "cudnn",
--    "cudnn": {
--        "name": "NVIDIA CUDA Deep Neural Network library",
--        "license": "cudnn",
--        "license_path": "cudnn/LICENSE.txt",
--        "version": "9.13.0.50",
--        "linux-x86_64": {
--            "cuda12": {
--                "relative_path": "cudnn/linux-x86_64/cudnn-linux-x86_64-9.13.0.50_cuda12-archive.tar.xz",
--                "sha256": "28c5c59316464434eb7bafe75fc36285160c28d559a50056ded13394955d1f7d",
--                "md5": "55633b6a710506c4e4d704aef42a5fdd",
--                "size": "873944756"
--            },
--            "cuda13": {
--                "relative_path": "cudnn/linux-x86_64/cudnn-linux-x86_64-9.13.0.50_cuda13-archive.tar.xz",
--                "sha256": "02f47d9456773c80d97ed245efd9eb22bb985dcfdb74559213536035291e7a01",
--                "md5": "ff33c2783f44d10874f93d32d13764ab",
--                "size": "641302680"
--            }
--        },
--        "cuda_variant": [
--            "12",
--            "13"
--        ],
--        "linux-sbsa": {
--            "cuda12": {
--                "relative_path": "cudnn/linux-sbsa/cudnn-linux-sbsa-9.13.0.50_cuda12-archive.tar.xz",
--                "sha256": "28f3f86aa102870c5d6804bca1bb1a0dcc1df69d0235c0a4120ae0aa6d14ffc7",
--                "md5": "9bd5d15c46ccc94e7191e47446f22e62",
--                "size": "873177712"
--            },
--            "cuda13": {
--                "relative_path": "cudnn/linux-sbsa/cudnn-linux-sbsa-9.13.0.50_cuda13-archive.tar.xz",
--                "sha256": "78931057322ab87b72b0a988462568412edfed5bdef1eaf717961351b53cb3d0",
--                "md5": "aadbfef24b136ce2385170c19213c4fa",
--                "size": "766735516"
--            }
--        },
--        "windows-x86_64": {
--            "cuda12": {
--                "relative_path": "cudnn/windows-x86_64/cudnn-windows-x86_64-9.13.0.50_cuda12-archive.zip",
--                "sha256": "827e294e13e352586a5bcf5b2188025fe5cba590df69b8010e97dd30b9a0266f",
--                "md5": "e08c945fd8f570e6779ce9cb216bcf20",
--                "size": "621840857"
--            },
--            "cuda13": {
--                "relative_path": "cudnn/windows-x86_64/cudnn-windows-x86_64-9.13.0.50_cuda13-archive.zip",
--                "sha256": "6314aa4ca21e727bc012fecf2bf7192276ac7b648e1f709f52947496d70808dd",
--                "md5": "d5fa2f7d1596bc6bbabb6888f9139fd4",
--                "size": "337906764"
--            }
--        },
--        "linux-aarch64": {
--            "cuda12": {
--                "relative_path": "cudnn/linux-aarch64/cudnn-linux-aarch64-9.13.0.50_cuda12-archive.tar.xz",
--                "sha256": "c4b47fe8b1f936aa5cbc312f2d0707990fe5f55693fb5640c7141d301aa7db4c",
--                "md5": "4a00c0ae53ad6fdb761d7ab56993863c",
--                "size": "940699120"
--            },
--            "cuda13": {
--                "relative_path": "cudnn/linux-aarch64/cudnn-linux-aarch64-9.13.0.50_cuda13-archive.tar.xz",
--                "sha256": "f18ee7d3fd7b1d136602eb2f5d5d59abe5445db384ad308d22fbeeee11ef151e",
--                "md5": "365f06153492370374e5e7b20d4646eb",
--                "size": "690215112"
--            }
--        }
--    },
--    "cudnn_jit": {
--        "name": "NVIDIA CUDA Deep Neural Network Graph JIT library",
--        "license": "cudnn",
--        "license_path": "cudnn_jit/LICENSE.txt",
--        "version": "9.13.0.50",
--        "linux-x86_64": {
--            "cuda12": {
--                "relative_path": "cudnn_jit/linux-x86_64/cudnn_jit-linux-x86_64-9.13.0.50_cuda12-archive.tar.xz",
--                "sha256": "eb22533f125e4315de501112e2d0f0c001ba50b8f872f2bf7a12d545f609cb59",
--                "md5": "07023563efe85b7aab07b2982e541872",
--                "size": "13417344"
--            },
--            "cuda13": {
--                "relative_path": "cudnn_jit/linux-x86_64/cudnn_jit-linux-x86_64-9.13.0.50_cuda13-archive.tar.xz",
--                "sha256": "cd76ea09574f3a1c07728c15fc794dbeed181b57b25e02768c5918b0353e658d",
--                "md5": "e9cc3e0e19d4c88158ef48193905b94b",
--                "size": "12722420"
--            }
--        },
--        "cuda_variant": [
--            "12",
--            "13"
--        ],
--        "linux-sbsa": {
--            "cuda12": {
--                "relative_path": "cudnn_jit/linux-sbsa/cudnn_jit-linux-sbsa-9.13.0.50_cuda12-archive.tar.xz",
--                "sha256": "f8c91dca056c0128f0ed15296de4b9fcf1cd503241cec02f6e4b3e2965e1be9e",
--                "md5": "adf011a7b7bcbd0c9be0abd546a49e22",
--                "size": "13047884"
--            },
--            "cuda13": {
--                "relative_path": "cudnn_jit/linux-sbsa/cudnn_jit-linux-sbsa-9.13.0.50_cuda13-archive.tar.xz",
--                "sha256": "d5ce2fb281457eddf6319e517a797d009a4f5db55a565a753f0ba53e541163b2",
--                "md5": "d61024f0d19e5bcdad3e969c79f21d62",
--                "size": "12812136"
--            }
--        }
--    },
--    "cudnn_samples": {
--        "name": "NVIDIA cuDNN samples",
--        "license": "cudnn",
--        "license_path": "cudnn_samples/LICENSE.txt",
--        "version": "9.13.0.50",
--        "source": {
--            "relative_path": "cudnn_samples/source/cudnn_samples-source-9.13.0.50-archive.tar.xz",
--            "sha256": "34dd694b6a1de34fca31a89b0b41f1f5edbf2dddb5822dda193332be6a2f508d",
--            "md5": "2750b23e2e468d8f5ff0b429d1e60d32",
--            "size": "1666920"
--        }
--    }
--}
+ I set the `release_date` to the date of the corresponding release on their GitHub: <https://github.com/NVIDIA/TensorRT/releases>.
+ 
+-TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2, so Jetson devices remain on
+-TensorRT 10.x. The 11.x Linux SBSA tarballs are not listed in the GitHub README, but follow the same naming convention as
+-the x86_64 tarballs, with `aarch64` in place of `x86_64` (e.g., `Linux-aarch64-cuda-13.4`).
++TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2.1. 11.1.0 is the latest release
++which supports Jetson Orin and Thor (with CUDA 13.2 Update 1 and later); NVIDIA provides only a linux-sbsa build made
++with CUDA 13.3 for it, which the support matrix lists for both Linux SBSA (CUDA 13.3) and JetPack (CUDA 13.2).
++
++The 11.x Linux SBSA tarballs are not listed in the GitHub README, but follow the same naming convention as the x86_64
++tarballs, with `aarch64` in place of `x86_64` (e.g., `Linux-aarch64-cuda-13.4`).
+diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.1.0.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.1.0.json
+new file mode 100644
+index 000000000000..cef8e2d0841b
+--- /dev/null
++++ b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.1.0.json
+@@ -0,0 +1,21 @@
++{
++    "release_date": "2026-06-24",
++    "release_label": "11.1.0",
++    "release_product": "tensorrt",
++    "tensorrt": {
++        "name": "NVIDIA TensorRT",
++        "license": "TensorRT",
++        "version": "11.1.0.106",
++        "cuda_variant": [
++            "13"
++        ],
++        "linux-sbsa": {
++            "cuda13": {
++                "md5": "4e5ac7771db0e4f880790e6fa9c747b2",
++                "relative_path": "tensorrt/11.1.0/tars/TensorRT-Enterprise-11.1.0.106-Linux-aarch64-cuda-13.3-Release-external.tar.zst",
++                "sha256": "8c9ebf783a23126c9fba9b9cc45321ac2a105abfb969421a1badbc6500d14592",
++                "size": "2495920692"
++            }
++        }
++    }
++}
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
+index 99cae6bd7036..247492ece54c 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
+@@ -127,6 +127,10 @@ backendStdenv.mkDerivation (finalAttrs: {
+         tag = "v11.0";
+         hash = "sha256-xbGMxCSDTixR0fOoOABWyEVE4S9x031L3i5KQwPu24Y=";
+       };
++      "11.1.0" = {
++        tag = "v11.1";
++        hash = "sha256-b+vpN/LTTbE1N/qQ/+1u78YmaVf6vvbg1XtFjQJkwTs=";
++      };
+       "11.3.0" = {
+         tag = "v11.3";
+         hash = "sha256-U52/Pyd+94taV+yhfxseUdyY5lLwOcxBPIwDatjr6gs=";
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+index 3cde92f8b2a2..878f1f9713eb 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+@@ -36,6 +36,7 @@ in
+           "10.14.1" = sample-data_10_14_1;
+           "10.16.1" = sample-data_10_14_1; # Release 10.16 is missing sample data
+           "11.0.0" = sample-data_11_0_0;
++          "11.1.0" = sample-data_11_0_0;
+           "11.3.0" = sample-data_11_0_0; # Releases 11.1 through 11.3 are missing sample data
+         }
+     );
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt.nix b/pkgs/development/cuda-modules/packages/tensorrt.nix
+index ee9083cacc43..560a2ca68d4b 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt.nix
+@@ -195,6 +195,8 @@ buildRedist (
+     # stating that it is compatible with CUDA 13.x; we have tested it with CUDA 13.0 and 13.4.
+     # NOTE: The support matrix lists only CUDA 13.2 Update 1 for the linux-sbsa and JetPack release of 10.16.1, which
+     # supports Jetson Orin (8.7) and Thor (11.0).
++    # NOTE: The support matrix lists CUDA 13.3 for the linux-sbsa release of 11.1.0 (built with CUDA 13.3) and CUDA 13.2
++    # for its JetPack release, which uses the same archive and supports Jetson Orin (8.7) and Thor (11.0).
+     # https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html
+     platformAssertions = [
+       {
 diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index dc0031c85d4d..6ca5d267fe3a 100644
+index 6ca5d267fe3a..0875dfee524d 100644
 --- a/pkgs/top-level/cuda-packages.nix
 +++ b/pkgs/top-level/cuda-packages.nix
-@@ -21,9 +21,9 @@ let
-   #   - TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2, so Jetson devices
-   #     remain on TensorRT 10.x.
+@@ -15,11 +15,12 @@ let
+   # The manifests are largely the same except for:
+   # - TensorRT:
+   #   - linux-x86_64 is generally the best supported and can use the latest release
+-  #   - linux-sbsa (post-Orin Jetson and ARM) comes in second; NVIDIA dropped support for CUDA 12 with 10.13.2 (there is no
+-  #     10.13.1), so we use 10.13.0 for all CUDA 12 releases.
++  #   - linux-sbsa (server ARM, Jetson Thor, and Jetson Orin from CUDA 13.2) comes in second; NVIDIA dropped support for
++  #     CUDA 12 with 10.13.2 (there is no 10.13.1), so we use 10.13.0 for all CUDA 12 releases.
+   #   - linux-aarch64 (pre-Thor Jetson) is historically least supported; we use the latest release available.
+-  #   - TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2, so Jetson devices
+-  #     remain on TensorRT 10.x.
++  #   - TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2.1, so Jetson devices use
++  #     TensorRT 10.x with CUDA 12 and CUDA 13.0 and 13.1, and TensorRT 11.1.0 (which supports Orin and Thor with
++  #     CUDA 13.2 and later) with CUDA 13.2 and later.
    # - cudnn:
--  #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 13 after 9.14.0 and for CUDA 12 after 9.20.0,
--  #     so we keep 9.20.0 for Jetson with CUDA 12, 9.13.0 for pre-Thor Jetson with CUDA 13, and use the latest
--  #     release everywhere else.
-+  #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
-+  #     CUDA 12, and use the latest release everywhere else.
-+  #   - Jetson Orin is supported with CUDA 13 only from CUDA 13.2, when it moved to linux-sbsa.
-   # - cusparselt:
-   #   - 0.7.0 requires CUDA 12.8 or newer, so we keep 0.6.3 for CUDA 12.6.
-   #   - 0.8.x supports CUDA 12.9 and newer, so we keep 0.7.1 for CUDA 12.8.
-@@ -120,8 +120,7 @@ let
+   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
+   #     CUDA 12, and use the latest release everywhere else.
+@@ -110,12 +111,9 @@ let
+           "11.3.0";
+     };
+ 
+-  # NOTE: Thor is supported from CUDA 13.0, so our check needs to capture whether pre-Thor devices were selected.
+-  hasPreThorJetsonCudaCapability = lib.any (lib.flip lib.versionOlder "10.1");
+-
+   cudaPackages_13_0 =
+     let
+-      inherit (cudaPackages_13_0.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
++      inherit (cudaPackages_13_0.backendStdenv) hasJetsonCudaCapability;
+     in
      mkCudaPackages {
        cublasmp = "0.10.0";
-       cuda = "13.0.3";
--      cudnn =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-+      cudnn = "9.27.0";
-       cudss = "0.8.0";
-       cuquantum = "26.09.0";
-       cusolvermp = "0.9.1";
-@@ -148,8 +147,7 @@ let
+@@ -131,18 +129,12 @@ let
+       nvjpeg2000 = "0.11.0";
+       nvpl = "26.5";
+       nvtiff = "0.8.0";
+-      tensorrt =
+-        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
+-          "10.7.0"
+-        else if hasJetsonCudaCapability then
+-          "10.16.1"
+-        else
+-          "11.3.0";
++      tensorrt = if hasJetsonCudaCapability then "10.16.1" else "11.3.0";
+     };
+ 
+   cudaPackages_13_1 =
+     let
+-      inherit (cudaPackages_13_1.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
++      inherit (cudaPackages_13_1.backendStdenv) hasJetsonCudaCapability;
+     in
      mkCudaPackages {
        cublasmp = "0.10.0";
-       cuda = "13.1.2";
--      cudnn =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-+      cudnn = "9.27.0";
-       cudss = "0.8.0";
-       cuquantum = "26.09.0";
-       cusolvermp = "0.9.1";
-@@ -176,8 +174,7 @@ let
+@@ -158,18 +150,12 @@ let
+       nvjpeg2000 = "0.11.0";
+       nvpl = "26.5";
+       nvtiff = "0.8.0";
+-      tensorrt =
+-        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
+-          "10.7.0"
+-        else if hasJetsonCudaCapability then
+-          "10.16.1"
+-        else
+-          "11.3.0";
++      tensorrt = if hasJetsonCudaCapability then "10.16.1" else "11.3.0";
+     };
+ 
+   cudaPackages_13_2 =
+     let
+-      inherit (cudaPackages_13_2.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
++      inherit (cudaPackages_13_2.backendStdenv) hasJetsonCudaCapability;
+     in
      mkCudaPackages {
        cublasmp = "0.10.0";
-       cuda = "13.2.2";
--      cudnn =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-+      cudnn = "9.27.0";
-       cudss = "0.8.0";
-       cuquantum = "26.09.0";
-       cusolvermp = "0.9.1";
-@@ -204,8 +201,7 @@ let
+@@ -185,18 +171,12 @@ let
+       nvjpeg2000 = "0.11.0";
+       nvpl = "26.5";
+       nvtiff = "0.8.0";
+-      tensorrt =
+-        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
+-          "10.7.0"
+-        else if hasJetsonCudaCapability then
+-          "10.16.1"
+-        else
+-          "11.3.0";
++      tensorrt = if hasJetsonCudaCapability then "11.1.0" else "11.3.0";
+     };
+ 
+   cudaPackages_13_3 =
+     let
+-      inherit (cudaPackages_13_3.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
++      inherit (cudaPackages_13_3.backendStdenv) hasJetsonCudaCapability;
+     in
      mkCudaPackages {
        cublasmp = "0.10.0";
-       cuda = "13.3.1";
--      cudnn =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-+      cudnn = "9.27.0";
-       cudss = "0.8.0";
-       cuquantum = "26.09.0";
-       cusolvermp = "0.9.1";
-@@ -232,8 +228,7 @@ let
+@@ -212,18 +192,12 @@ let
+       nvjpeg2000 = "0.11.0";
+       nvpl = "26.5";
+       nvtiff = "0.8.0";
+-      tensorrt =
+-        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
+-          "10.7.0"
+-        else if hasJetsonCudaCapability then
+-          "10.16.1"
+-        else
+-          "11.3.0";
++      tensorrt = if hasJetsonCudaCapability then "11.1.0" else "11.3.0";
+     };
+ 
+   cudaPackages_13_4 =
+     let
+-      inherit (cudaPackages_13_4.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
++      inherit (cudaPackages_13_4.backendStdenv) hasJetsonCudaCapability;
+     in
      mkCudaPackages {
        cublasmp = "0.10.0";
-       cuda = "13.4.2";
--      cudnn =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "9.13.0" else "9.27.0";
-+      cudnn = "9.27.0";
-       cudss = "0.8.0";
-       cuquantum = "26.09.0";
-       cusolvermp = "0.9.1";
+@@ -239,13 +213,7 @@ let
+       nvjpeg2000 = "0.11.0";
+       nvpl = "26.5";
+       nvtiff = "0.8.0";
+-      tensorrt =
+-        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
+-          "10.7.0"
+-        else if hasJetsonCudaCapability then
+-          "10.16.1"
+-        else
+-          "11.3.0";
++      tensorrt = if hasJetsonCudaCapability then "11.1.0" else "11.3.0";
+     };
+ in
+ {
