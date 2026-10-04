@@ -1,15 +1,17 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "shinbunbun" <shinbunbun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.31.0 -> 2.32.0
-Date: Sun, 04 Oct 2026 22:53:48 +0000
-Message-ID: <570173.c5985335770@nixpkgs.nixlore.dev>
-In-Reply-To: <570173@nixpkgs.nixlore.dev>
-References: <570173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20260921 -> 20260928
+Date: Sun, 04 Oct 2026 22:54:39 +0000
+Message-ID: <570150.r5408629616@nixpkgs.nixlore.dev>
+In-Reply-To: <570150@nixpkgs.nixlore.dev>
+References: <570150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570173#issuecomment-5985335770
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570150#pullrequestreview-5408629616
+X-GitHub-Login: shinbunbun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: shinbunbun <shinbunbun@users.noreply.github.com>
