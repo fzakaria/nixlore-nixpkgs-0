@@ -1,39 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.tp_smapi: patch strncpy
-Date: Sun, 04 Oct 2026 18:22:09 +0000
-Message-ID: <565825.c5983011503@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 18:26:15 +0000
+Message-ID: <565825.c5983044996@nixpkgs.nixlore.dev>
 In-Reply-To: <565825@nixpkgs.nixlore.dev>
 References: <565825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565825#issuecomment-5983011503
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565825#issuecomment-5983044996
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Note that it is also broken in the stable 26.05 release; should we backport it after merge?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
-
-Command: `nixpkgs-review pr 565825`
-Commit: [`9d917ede31ef834b6792608bd7e12c77bb24006e`](https://github.com/NixOS/nixpkgs/commit/9d917ede31ef834b6792608bd7e12c77bb24006e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d917ede31ef834b6792608bd7e12c77bb24006e..pull/565825/head))
-Merge: [`33a79b0ab3a7343206c49c555c0a3e5c6bffb3fc`](https://github.com/NixOS/nixpkgs/commit/33a79b0ab3a7343206c49c555c0a3e5c6bffb3fc)
-
-Triggered by @ArtifyCZ (57506608)
-Logs: https://github.com/ArtifyCZ/nixpkgs-review-gha/actions/runs/37223924308/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 10 packages built:
-
-- linuxKernel.packages.linux_5_10.tp_smapi
-- linuxKernel.packages.linux_5_15.tp_smapi
-- linuxKernel.packages.linux_6_1.tp_smapi
-- linuxPackages.tp_smapi (linuxKernel.packages.linux_6_18.tp_smapi)
-- linuxKernel.packages.linux_6_6.tp_smapi
-- linuxKernel.packages.linux_6_12.tp_smapi
-- linuxPackages_latest.tp_smapi (linuxKernel.packages.linux_7_2.tp_smapi)
-- linuxPackages_xanmod_latest.tp_smapi (linuxKernel.packages.linux_xanmod_latest.tp_smapi, linuxPackages_xanmod_stable.tp_smapi)
-- linuxPackages_xanmod.tp_smapi (linuxKernel.packages.linux_xanmod.tp_smapi)
-- linuxPackages_zen.tp_smapi (linuxKernel.packages.linux_zen.tp_smapi)
+https://hydra.nixos.org/jobset/nixos/release-26.05#tabs-jobs
