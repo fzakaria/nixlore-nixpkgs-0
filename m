@@ -1,244 +1,49 @@
-From: "righita" <righita@disroot.org>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cups-brother-dcpt3000: init at 3.0.2-0
-Date: Sun, 04 Oct 2026 21:32:23 +0000
-Message-ID: <570293.patch.ee10d6c4227c@nixpkgs.nixlore.dev>
-In-Reply-To: <570293@nixpkgs.nixlore.dev>
-References: <570293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaper-sws-extension: fix build with GCC 16
+Date: Sun, 04 Oct 2026 21:32:57 +0000
+Message-ID: <570294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570293/commits/ee10d6c4227cbd2d3a50bc6d7dbb5087ab6138d7
-X-GitHub-Login: KoNickss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570294
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cu/cups-brother-dcpt300/package.nix       | 219 ++++++++++++++++++
- 1 file changed, 219 insertions(+)
- create mode 100644 pkgs/by-name/cu/cups-brother-dcpt300/package.nix
+Fixes: #570106
 
-diff --git a/pkgs/by-name/cu/cups-brother-dcpt300/package.nix b/pkgs/by-name/cu/cups-brother-dcpt300/package.nix
-new file mode 100644
-index 000000000000..db69b015da07
---- /dev/null
-+++ b/pkgs/by-name/cu/cups-brother-dcpt300/package.nix
-@@ -0,0 +1,219 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  gnumake,
-+  gnused,
-+  ghostscript,
-+  cups,
-+  dpkg,
-+  patchelf,
-+  file,
-+  pkgsi686Linux,
-+  makeWrapper,
-+  coreutils,
-+  gnugrep,
-+  perl,
-+  gawk,
-+  which,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cups-brother-dcpt300";
-+  version = "3.0.2-0";
-+
-+  src = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf101964/dcpt300_cupswrapper_GPL_source_${finalAttrs.version}.tar.gz";
-+    sha256 = "sha256-wfCTHnmkN2Ft+pI41zh6ncaG2JpaFO7IYD//88WyNPo=";
-+  };
-+
-+  # LPR filter binary blob
-+  srcLpr = fetchurl {
-+    url = "https://download.brother.com/welcome/dlf101960/dcpt300lpr-${finalAttrs.version}.i386.deb";
-+    sha256 = "sha256-+0YjEwkCjAN9hSMYZ3wZ+j/5GyNpAUvmhpG+kQL2V1A=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    gnumake
-+    dpkg
-+    patchelf
-+    file
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    cups
-+  ];
-+
-+  postUnpack = ''
-+    # Extract the proprietary Debian package alongside the source
-+    dpkg-deb -x ${finalAttrs.srcLpr} lpr-extracted
-+  '';
-+
-+  postPatch = ''
-+    cd cupswrapper
-+
-+    sed -n '/cat <<!ENDOFWFILTER!/,/!ENDOFWFILTER!/p' cupswrapperdcpt300 \
-+      | grep -v '!ENDOFWFILTER!' > brother_lpdwrapper_dcpt300
-+    sed -i 's/\\\$/$/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/\\`/\`/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/\\"/"/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/''${printer_model}/dcpt300/g; s/$printer_model/dcpt300/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/''${printer_name}/DCPT300/g; s/$printer_name/DCPT300/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/''${device_model}/Printers/g; s/$device_model/Printers/g' brother_lpdwrapper_dcpt300
-+    sed -i 's/''${device_name}/DCP-T300/g; s/$device_name/DCP-T300/g' brother_lpdwrapper_dcpt300
-+    cd ..
-+    substituteInPlace ../lpr-extracted/opt/brother/Printers/dcpt300/lpd/filterdcpt300 \
-+      --replace "/opt/brother" "$out/opt/brother"
-+    substituteInPlace cupswrapper/brother_lpdwrapper_dcpt300 \
-+      --replace "/opt/brother" "$out/opt/brother" \
-+      --replace "psnup" "${ghostscript}/bin/psnup"
-+    substituteInPlace ../lpr-extracted/opt/brother/Printers/dcpt300/lpd/psconvertij2 \
-+      --replace "/opt/brother" "$out/opt/brother"
-+    # Change default paper size to A4
-+    sed -i -e 's/DefaultPageSize: Letter/DefaultPageSize: A4/g' \
-+           -e 's/DefaultPageRegion: Letter/DefaultPageRegion: A4/g' \
-+           -e 's/DefaultImageableArea: Letter/DefaultImageableArea: A4/g' \
-+           -e 's/DefaultPaperDimension: Letter/DefaultPaperDimension: A4/g' \
-+           PPD/brother_dcpt300_printer_en.ppd
-+    sed -i 's/Letter/A4/g' ../lpr-extracted/opt/brother/Printers/dcpt300/inf/brdcpt300rc
-+    sed -i 's/Letter/A4/g' ../lpr-extracted/opt/brother/Printers/dcpt300/inf/setupPrintcapij
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    cd brcupsconfig
-+    make
-+    cd ..
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/cups/filter
-+    mkdir -p $out/share/cups/model
-+    mkdir -p $out/opt
-+    cp -r ../lpr-extracted/opt/* $out/opt/
-+    mkdir -p $out/opt/brother/Printers/dcpt300/cupswrapper
-+    install -Dm755 brcupsconfig/brcupsconfpt1 $out/opt/brother/Printers/dcpt300/cupswrapper/brcupsconfpt1
-+    install -Dm755 cupswrapper/brother_lpdwrapper_dcpt300 $out/opt/brother/Printers/dcpt300/cupswrapper/brother_lpdwrapper_dcpt300
-+    ln -s ../../../opt/brother/Printers/dcpt300/cupswrapper/brother_lpdwrapper_dcpt300 \
-+      $out/lib/cups/filter/brother_lpdwrapper_dcpt300
-+    install -Dm644 PPD/brother_dcpt300_printer_en.ppd $out/opt/brother/Printers/dcpt300/cupswrapper/brother_dcpt300_printer_en.ppd
-+    ln -s ../../../opt/brother/Printers/dcpt300/cupswrapper/brother_dcpt300_printer_en.ppd \
-+      $out/share/cups/model/brother_dcpt300_printer_en.ppd
-+    mkdir -p $out/bin
-+    ln -s $out/opt/brother/Printers/dcpt300/cupswrapper/brcupsconfpt1 $out/bin/brprintconf_dcpt300
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    # Patching proprietary blob
-+
-+    interpreter=${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2
-+    for bin in $out/opt/brother/Printers/dcpt300/lpd/*; do
-+      if file "$bin" | grep -q "ELF 32-bit"; then
-+        patchelf --set-interpreter "$interpreter" \
-+                 --set-rpath ${
-+                   lib.makeLibraryPath [
-+                     pkgsi686Linux.stdenv.cc.cc
-+                     pkgsi686Linux.glibc
-+                   ]
-+                 } \
-+                 "$bin"
-+      fi
-+    done
-+    wrapProgram $out/opt/brother/Printers/dcpt300/lpd/brdcpt300filter \
-+      --prefix PATH : $out/bin:${
-+        lib.makeBinPath [
-+          coreutils
-+          ghostscript
-+          gnugrep
-+          gnused
-+          file
-+          perl
-+          gawk
-+          which
-+        ]
-+      } \
-+      --set NIX_REDIRECTS "/opt=$out/opt" \
-+      --set LD_PRELOAD "${pkgsi686Linux.libredirect}/lib/libredirect.so"
-+    wrapProgram $out/opt/brother/Printers/dcpt300/cupswrapper/brother_lpdwrapper_dcpt300 \
-+      --prefix PATH : $out/bin:${
-+        lib.makeBinPath [
-+          coreutils
-+          ghostscript
-+          gnugrep
-+          gnused
-+          file
-+          perl
-+          gawk
-+          which
-+        ]
-+      } \
-+      --run "mkdir -p /tmp/brother_inf_dcpt300" \
-+      --run "cp -n $out/opt/brother/Printers/dcpt300/inf/* /tmp/brother_inf_dcpt300/ 2>/dev/null || true" \
-+      --run "chmod 666 /tmp/brother_inf_dcpt300/* 2>/dev/null || true"
-+    wrapProgram $out/opt/brother/Printers/dcpt300/lpd/brdcpt300filter \
-+      --prefix PATH : $out/bin:${
-+        lib.makeBinPath [
-+          coreutils
-+          ghostscript
-+          gnugrep
-+          gnused
-+          file
-+          perl
-+          gawk
-+          which
-+        ]
-+      } \
-+      --set NIX_REDIRECTS "/opt/brother/Printers/dcpt300/inf=/tmp/brother_inf_dcpt300:/opt=$out/opt" \
-+      --set LD_PRELOAD "${pkgsi686Linux.libredirect}/lib/libredirect.so"
-+    for prog in \
-+      $out/opt/brother/Printers/dcpt300/lpd/filterdcpt300 \
-+      $out/opt/brother/Printers/dcpt300/lpd/psconvertij2
-+    do
-+      if [ -x "$prog" ]; then
-+        wrapProgram "$prog" \
-+          --prefix PATH : $out/bin:${
-+            lib.makeBinPath [
-+              coreutils
-+              ghostscript
-+              gnugrep
-+              gnused
-+              file
-+              perl
-+              gawk
-+              which
-+            ]
-+          }
-+      fi
-+    done
-+  '';
-+
-+  meta = {
-+    description = "Brother DCP-T300 printer driver";
-+    license = with lib.licenses; [
-+      unfree
-+      gpl2Plus
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryNativeCode
-+      fromSource
-+    ];
-+    maintainers = with lib.maintainers; [ righita ];
-+    platforms = [
-+      "x86_64-linux"
-+      "i686-linux"
-+    ];
-+    homepage = "https://www.brother.com/";
-+    changelog = "https://support.brother.com/g/b/downloadlist.aspx?c=us_ot&lang=en&prod=dcpt300_all&os=128";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570294
+base-commit: c1266a3a319c72a78e6e78aa6f74240b0ef5bf50
