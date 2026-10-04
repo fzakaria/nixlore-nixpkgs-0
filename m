@@ -1,84 +1,81 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/35] _cuda.db: add Rubin (10.7)
-Date: Sun, 04 Oct 2026 14:25:00 +0000
-Message-ID: <570160.patch.26cb0fe8ddf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/35] python3Packages.transformer-engine: enable NCCL EP only for Hopper and newer
+Date: Sun, 04 Oct 2026 14:25:01 +0000
+Message-ID: <570160.patch.304ee5fdf531@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/26cb0fe8ddf89e7a52415234452efceea1caf62a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/304ee5fdf53158abdf1351184eceee4ef3c2967f
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CUDA 13.4 (PTX ISA 9.4) adds support for sm_107, sm_107a, and sm_107f, which
-correspond to the NVIDIA Rubin GPU architecture.
+NCCL EP requires compute capability 9.0 or newer; the build fails when it is
+requested without such an architecture. Additionally, replace (rather than
+drop) members of the 10.x and 12.x families with the head of their family, so
+requesting only, e.g., 12.1 no longer produces an empty list of architectures.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../cuda-modules/_cuda/db/bootstrap/cuda.nix   | 18 ++++++++++++++++++
- .../cuda-modules/_cuda/db/default.nix          | 14 ++++++++++++++
- 2 files changed, 32 insertions(+)
+ .../transformer-engine/default.nix            | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix b/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
-index 4157dc9ddf65..82e762eff792 100644
---- a/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
-+++ b/pkgs/development/cuda-modules/_cuda/db/bootstrap/cuda.nix
-@@ -286,6 +286,24 @@
-           minCudaMajorMinorVersion = "12.9";
-         };
+diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
+index 150a76674106..a7fbb3cf24c3 100644
+--- a/pkgs/development/python-modules/transformer-engine/default.nix
++++ b/pkgs/development/python-modules/transformer-engine/default.nix
+@@ -48,7 +48,8 @@
+   withJax ? true,
+   withNvshmem ? false,
+   withCusolvermp ? false,
+-  withNcclEp ? true,
++  # NCCL EP requires Hopper (9.0) or newer.
++  withNcclEp ? lib.any (lib.flip lib.versionAtLeast "9.0") cudaCapabilities,
+ }:
  
-+        # NVIDIA Rubin
-+        # https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html
-+        # https://docs.nvidia.com/cuda/parallel-thread-execution/#ptx-isa-version-9-4
-+        "10.7" = {
-+          archName = "Rubin";
-+          minCudaMajorMinorVersion = "13.4";
-+        };
-+
-+        "10.7a" = {
-+          archName = "Rubin";
-+          minCudaMajorMinorVersion = "13.4";
-+        };
-+
-+        "10.7f" = {
-+          archName = "Rubin";
-+          minCudaMajorMinorVersion = "13.4";
-+        };
-+
-         # NVIDIA Jetson Thor Blackwell, T4000, T5000 (CUDA 13.0+)
-         "11.0" = {
-           archName = "Blackwell";
-diff --git a/pkgs/development/cuda-modules/_cuda/db/default.nix b/pkgs/development/cuda-modules/_cuda/db/default.nix
-index e6d404102aab..0b25cf07d54e 100644
---- a/pkgs/development/cuda-modules/_cuda/db/default.nix
-+++ b/pkgs/development/cuda-modules/_cuda/db/default.nix
-@@ -23,6 +23,8 @@ bootstrapData
+ let
+@@ -62,7 +63,7 @@ let
+     optionalString
+     optionals
+     strings
+-    subtractLists
++    unique
+     ;
+   inherit (cudaPackages) backendStdenv flags;
  
-     ```
-     allSortedCudaCapabilities = [
-+      "3.5"
-+      "3.7"
-       "5.0"
-       "5.2"
-       "6.0"
-@@ -45,6 +47,18 @@ bootstrapData
-       "10.3"
-       "10.3a"
-       "10.3f"
-+      "10.7"
-+      "10.7a"
-+      "10.7f"
-+      "11.0"
-+      "11.0a"
-+      "11.0f"
-+      "12.0"
-+      "12.0a"
-+      "12.0f"
-+      "12.1"
-+      "12.1a"
-+      "12.1f"
-     ];
-     ```
-   */
+@@ -72,16 +73,23 @@ let
+     else
+       "none";
+ 
+-  cudaCapabilities' = subtractLists [
+-    # Compilation will fail when providing those architectures:
+-    #   error: static assertion failed with "Compiled for the generic architecture, while utilizing
+-    #   family-specific features.
+-    #   Please compile for smXXXf architecture instead of smXXX architecture."
+-    # Providing 10.0 and 12.0 respectively is enough as the CMake file will automatically add the
+-    # correct compilation flags for supporting those architectures.
+-    "10.3"
+-    "12.1"
+-  ] cudaCapabilities;
++  # Compilation will fail when providing architectures which are members of a family other than its head:
++  #   error: static assertion failed with "Compiled for the generic architecture, while utilizing
++  #   family-specific features.
++  #   Please compile for smXXXf architecture instead of smXXX architecture."
++  # Providing the head of the family (10.0 or 12.0) is enough, as the CMake file automatically adds the family- and
++  # architecture-specific targets (100a, 103a, 107a, and 120f) which support them.
++  cudaCapabilities' = unique (
++    map (
++      cudaCapability:
++      {
++        "10.3" = "10.0";
++        "10.7" = "10.0";
++        "12.1" = "12.0";
++      }
++      .${cudaCapability} or cudaCapability
++    ) cudaCapabilities
++  );
+ 
+ in
+ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
