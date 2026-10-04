@@ -1,65 +1,49 @@
-From: "TadeasDitte" <tadeas.ditte@gmail.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] svetovit: init at 1.3.0
-Date: Sun, 04 Oct 2026 22:42:41 +0000
-Message-ID: <570306.patch.c3c0a6812d74@nixpkgs.nixlore.dev>
-In-Reply-To: <570306@nixpkgs.nixlore.dev>
-References: <570306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter.grammars.tree-sitter-odoc: init at 0.2.0
+Date: Sun, 04 Oct 2026 22:44:12 +0000
+Message-ID: <570307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570306/commits/c3c0a6812d74d672b8cd0453782ece3699eb3e5c
-X-GitHub-Login: TadeasDitte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570307
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svetovit/package.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/sv/svetovit/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/sv/svetovit/package.nix b/pkgs/by-name/sv/svetovit/package.nix
-new file mode 100644
-index 000000000000..2d19f31d1607
---- /dev/null
-+++ b/pkgs/by-name/sv/svetovit/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "svetovit";
-+  version = "1.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "TadeasDitte";
-+    repo = "svetovit";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5JWKt5UG0olcy2JQvBLN8F+xb2zJPAil4oiDjc0ZYEE=";
-+  };
-+
-+  vendorHash = "sha256-08YXnImx6AYNyNWxWQ4CsfIMIkCriyfZmf3XgmeBkZ8=";
-+
-+  subPackages = [ "cmd/svetovit" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Vulnerability scanner for CMS installs and system packages, client to a Rozhanitsy server";
-+    homepage = "https://github.com/TadeasDitte/svetovit";
-+    changelog = "https://github.com/TadeasDitte/svetovit/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.agpl3Only;
-+    mainProgram = "svetovit";
-+    maintainers = with lib.maintainers; [ TadeasDitte ];
-+  };
-+})
+tree-sitter grammar for odoc
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570307
+base-commit: 3df46de35be82df3c0e9333f0dfe3fff2069f0bf
