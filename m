@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome{38,40,41,42,43,44,45,46,47}Extensions: drop
-Date: Sun, 04 Oct 2026 13:15:22 +0000
-Message-ID: <567532.c5980345770@nixpkgs.nixlore.dev>
-In-Reply-To: <567532@nixpkgs.nixlore.dev>
-References: <567532@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mistral-vibe
+Date: Sun, 04 Oct 2026 13:40:35 +0000
+Message-ID: <567218.c5980603341@nixpkgs.nixlore.dev>
+In-Reply-To: <567218@nixpkgs.nixlore.dev>
+References: <567218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567532#issuecomment-5980345770
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567218#issuecomment-5980603341
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify, we are removing these to make Nixpkgs smaller, both in checkout size (&minus;6 MB) and in the number of attributes to evaluate (&minus;7696 checks to run).
+I tried the naive approach to add `bash` to the build inputs (https://wiki.nixos.org/wiki/Overlays#Adding_patches):
+```nix
+pkgs.unstable.mistral-vibe.overrideAttrs (previous: {
+  nativeCheckInputs = (previous.nativeCheckInputs or [ ]) ++ [ pkgs.bash ];
+});
+```
+But it does not work.  Same error.
 
-IIRC, we initially packaged last two versions because @﻿piegamesde, who implemented it, used Arch at the time, and we tended to update to a newer versions of GNOME faster those days. Later, when GNOME disabled the version check, we extended it to more versions. But now that the check is enabled again, it is not worth it to support older versions again.
+The issue might be the `PATH`:
+```
+mistral-vibe> self = <Popen: returncode: 255 args: ['bash', '/build/source/scripts/install.sh']>
+mistral-vibe> args = ['bash', '/build/source/scripts/install.sh'], executable = b'bash'
+mistral-vibe> preexec_fn = None, close_fds = True, pass_fds = ()
+mistral-vibe> cwd = PosixPath('/build/source')
+mistral-vibe> env = {'HOME': '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_update_succeeds_when_vibe0/home', 'PATH': '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_update_succeeds_when_vibe0/fake-bin:/usr/bin:/bin', 'TERM': 'dumb', 'UV_TOOL_BIN_DIR': '/build/pytest-of-nixbld/pytest-0/popen-gw3/test_update_succeeds_when_vibe0/fake-bin'}
+```
+Or, because it's a Python package, it might need a different override approach, like https://wiki.nixos.org/wiki/Overlays#Python_Packages_Overlay ?
