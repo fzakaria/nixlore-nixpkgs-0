@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.6 -> 0.10.7
-Date: Sun, 04 Oct 2026 20:32:10 +0000
-Message-ID: <570205.r5408043026@nixpkgs.nixlore.dev>
-In-Reply-To: <570205@nixpkgs.nixlore.dev>
-References: <570205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: boost191 -> boost192
+Date: Sun, 04 Oct 2026 20:32:51 +0000
+Message-ID: <570255.closed.1791145971@nixpkgs.nixlore.dev>
+In-Reply-To: <570255@nixpkgs.nixlore.dev>
+References: <570255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570205#pullrequestreview-5408043026
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Closed without merging.
