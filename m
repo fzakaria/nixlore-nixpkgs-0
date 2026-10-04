@@ -1,17 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Sat, 03 Oct 2026 16:56:45 +0000
-Message-ID: <432526.r5401754902@nixpkgs.nixlore.dev>
-In-Reply-To: <432526@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 04:04:03 +0000
+Message-ID: <432526.rc4176071303@nixpkgs.nixlore.dev>
+In-Reply-To: <432526.patch.515b83755148@nixpkgs.nixlore.dev>
+References: <432526@nixpkgs.nixlore.dev> <432526.patch.515b83755148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#pullrequestreview-5401754902
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r4176071303
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +
+> +    python3
+> +
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Clean up the formatting please.
