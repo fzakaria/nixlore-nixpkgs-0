@@ -1,51 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-26.05] zizmor: 1.25.2 -> 1.30.1
-Date: Sun, 04 Oct 2026 20:46:22 +0000
-Message-ID: <570278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] zizmor: build with Rust 1.97
+Date: Sun, 04 Oct 2026 20:46:23 +0000
+Message-ID: <570278.patch.519d88127485@nixpkgs.nixlore.dev>
+In-Reply-To: <570278@nixpkgs.nixlore.dev>
+References: <570278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570278/commits/519d8812748522667f47db0b635b6812fbb4a80d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub Actions is a moving target. Some of the recent changes (e.g. the new self-repository syntax) needs recent versions of Zizmor.
+It's needed to build recent versions of Zizmor.
 
-Closes #568754
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: unstable switched the default Rust platform so the explicit upgrade is not needed
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570278
-base-commit: 0d9e9b832d03ac387417e16ce1febf73b2e631e1
+ pkgs/by-name/zi/zizmor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
+index b6672bd42191..fa7470e635c0 100644
+--- a/pkgs/by-name/zi/zizmor/package.nix
++++ b/pkgs/by-name/zi/zizmor/package.nix
+@@ -5,11 +5,11 @@
+   rust-jemalloc-sys,
+   installShellFiles,
+   nix-update-script,
+-  rustPlatform,
++  rustPackages_1_97,
+   versionCheckHook,
+ }:
+ 
+-rustPlatform.buildRustPackage (finalAttrs: {
++rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zizmor";
+   version = "1.25.2";
+ 
