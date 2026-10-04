@@ -1,48 +1,92 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gpuctypes: modernize
-Date: Sun, 04 Oct 2026 06:46:02 +0000
-Message-ID: <570077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gpuctypes: modernize
+Date: Sun, 04 Oct 2026 06:46:03 +0000
+Message-ID: <570077.patch.97cc754e0d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <570077@nixpkgs.nixlore.dev>
+References: <570077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570077/commits/97cc754e0d7c584e4fe8856b9256a81cef05f019
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570077
-base-commit: 85b7122e79ec5c42d456aa2b2c3eb4cd3c2ba3a3
+ .../python-modules/gpuctypes/default.nix      | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gpuctypes/default.nix b/pkgs/development/python-modules/gpuctypes/default.nix
+index 8c6d8d7dfaac..e66bd124f35f 100644
+--- a/pkgs/development/python-modules/gpuctypes/default.nix
++++ b/pkgs/development/python-modules/gpuctypes/default.nix
+@@ -20,15 +20,16 @@
+ assert testCudaRuntime -> cudaSupport;
+ assert testRocmRuntime -> rocmSupport;
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "gpuctypes";
+   version = "0.3.0";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     repo = "gpuctypes";
+     owner = "tinygrad";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-xUMvMBK1UhZaMZfik0Ia6+siyZGpCkBV+LTnQvzt/rw=";
+   };
+ 
+@@ -43,22 +44,29 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   postPatch = ''
+     substituteInPlace gpuctypes/opencl.py \
+-      --replace "ctypes.util.find_library('OpenCL')" "'${ocl-icd}/lib/libOpenCL.so'"
++      --replace-fail \
++        "ctypes.util.find_library('OpenCL')" \
++        "'${lib.getLib ocl-icd}/lib/libOpenCL.so'"
+   ''
+   # hipGetDevicePropertiesR0600 is a symbol from rocm-6. We are currently at rocm-5.
+   # We are not sure that this works. Remove when rocm gets updated to version 6.
+   + lib.optionalString rocmSupport ''
+     substituteInPlace gpuctypes/hip.py \
+-      --replace "/opt/rocm/lib/libamdhip64.so" "${rocmPackages.clr}/lib/libamdhip64.so" \
+-      --replace "/opt/rocm/lib/libhiprtc.so" "${rocmPackages.clr}/lib/libhiprtc.so" \
+-      --replace "hipGetDevicePropertiesR0600" "hipGetDeviceProperties"
++      --replace-fail \
++        "/opt/rocm/lib/libamdhip64.so" \
++        "${lib.getLib rocmPackages.clr}/lib/libamdhip64.so" \
++      --replace-fail \
++        "hipGetDevicePropertiesR0600" \
++        "hipGetDeviceProperties"
+ 
+     substituteInPlace gpuctypes/comgr.py \
+-      --replace "/opt/rocm/lib/libamd_comgr.so" "${rocmPackages.rocm-comgr}/lib/libamd_comgr.so"
++      --replace-fail \
++        "/opt/rocm/lib/libamd_comgr.so" \
++        "${lib.getLib rocmPackages.rocm-comgr}/lib/libamd_comgr.so"
+   '';
+ 
+   pythonImportsCheck = [ "gpuctypes" ];
+@@ -112,6 +120,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Ctypes wrappers for HIP, CUDA, and OpenCL";
+     homepage = "https://github.com/tinygrad/gpuctypes";
++    changelog = "https://github.com/tinygrad/gpuctypes/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       GaetanLepage
+@@ -119,4 +128,4 @@ buildPythonPackage rec {
+       wozeparrot
+     ];
+   };
+-}
++})
