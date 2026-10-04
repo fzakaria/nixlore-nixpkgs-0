@@ -1,17 +1,17 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.9.1 -> 0.9.9
-Date: Sun, 04 Oct 2026 07:49:24 +0000
-Message-ID: <563589.c5977841655@nixpkgs.nixlore.dev>
-In-Reply-To: <563589@nixpkgs.nixlore.dev>
-References: <563589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
+Date: Sun, 04 Oct 2026 09:09:16 +0000
+Message-ID: <563797.c5978388900@nixpkgs.nixlore.dev>
+In-Reply-To: <563797@nixpkgs.nixlore.dev>
+References: <563797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563589#issuecomment-5977841655
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#issuecomment-5978388900
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan Thanks a lot for noticing that. The `PostPatch` has been removed and it has been fixed upstream, but we need `libdex` to be updated first to release this update because without the latest `libdex` it does not build, so that is why I am leaving the blocked status for now. I have tested it with the latest `libdex` locally and it does fully build and work.
+Successfully deployed in https://hydra.nixos-cuda.org.
 
-So this needs to be merged first: https://github.com/NixOS/nixpkgs/pull/559510
+https://github.com/nixos-cuda/infra/pull/144
