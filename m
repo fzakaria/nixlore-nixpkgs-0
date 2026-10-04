@@ -1,53 +1,40 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faust2: Drop unneeded `vim` build input
-Date: Sun, 04 Oct 2026 23:12:43 +0000
-Message-ID: <570311.patch.4c07fc4ef7ea@nixpkgs.nixlore.dev>
-In-Reply-To: <570311@nixpkgs.nixlore.dev>
-References: <570311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 8.3.2 -> 8.5.1
+Date: Sun, 04 Oct 2026 23:16:42 +0000
+Message-ID: <570310.c5985505000@nixpkgs.nixlore.dev>
+In-Reply-To: <570310@nixpkgs.nixlore.dev>
+References: <570310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570311/commits/4c07fc4ef7ea1ef09821b84048096ece32191869
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570310#issuecomment-5985505000
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT `vim` has never been necessary to build `faust2`.
+## :white_check_mark: `nixpkgs-review` result
 
-Even going back to the year 2015, while `vim` was added in
-cec8303926256796788b2eade9c4688f409ccfec, there was no rationale in the
-related PR (#11096), and a cursory look at the closest tag on GitHub
-(v2-0-a49) shows this was the same as currently: vim *is* listed as a
-“`Build-Depends`” in the Debian packaging, but there's no traces of it
-being actually required.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05a4e6e`](https://github.com/Defelo/nixpkgs-review-gha/commit/05a4e6e907ce02de573db6baa593b7f95a0a7deb))
 
-In any case, building today in 2026 the derivation without the `vim`
-input results in the same contents.
+Command: `nixpkgs-review pr 570310`
+Commit: [`ba9dd296c0cfc5d9321d6d9dfe7a74e5cdd8a316`](https://github.com/NixOS/nixpkgs/commit/ba9dd296c0cfc5d9321d6d9dfe7a74e5cdd8a316) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba9dd296c0cfc5d9321d6d9dfe7a74e5cdd8a316..pull/570310/head))
+Merge: [`fe02d28101ab6d4fd10b1a024be8cd426936e024`](https://github.com/NixOS/nixpkgs/commit/fe02d28101ab6d4fd10b1a024be8cd426936e024)
 
-This was highlighted in a system where `vim` had been removed *with
-~~prejudice~~ `throw`* from ever being relied on, for security
-purposes.
+Triggered by @magicquark (198001825)
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/37242831464/attempts/1
+
 ---
- pkgs/by-name/fa/faust2/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/fa/faust2/package.nix b/pkgs/by-name/fa/faust2/package.nix
-index 59d1aa91d4c5..21fb57d5ec7a 100644
---- a/pkgs/by-name/fa/faust2/package.nix
-+++ b/pkgs/by-name/fa/faust2/package.nix
-@@ -16,7 +16,6 @@
-   libtool,
-   libxml2,
-   p11-kit,
--  vim,
-   which,
-   ncurses,
-   fetchpatch,
-@@ -61,7 +60,6 @@ let
-         pkg-config
-         cmake
-         libtool
--        vim
-         which
-       ];
-       buildInputs = [
+- naps2
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- naps2
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
