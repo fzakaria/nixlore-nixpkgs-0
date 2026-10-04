@@ -1,104 +1,24 @@
-From: "David Mkhitaryan" <davtot111@icloud.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mako: offer upstream meson options, drop stale deps
-Date: Sun, 04 Oct 2026 14:27:33 +0000
-Message-ID: <570161.patch.271a6684e93c@nixpkgs.nixlore.dev>
-In-Reply-To: <570161@nixpkgs.nixlore.dev>
-References: <570161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] [staging-next] perlPackages.HTMLForm: 6.11 -> 6.13
+Date: Sun, 04 Oct 2026 14:31:16 +0000
+Message-ID: <570162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570161/commits/271a6684e93cff3a0ca10c399afb0081520da822
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mako/package.nix | 49 +++++++++++++++++---------------
- 1 file changed, 26 insertions(+), 23 deletions(-)
+Bot-based backport to `staging-next-26.05`, triggered by a label in #537366.
 
-diff --git a/pkgs/by-name/ma/mako/package.nix b/pkgs/by-name/ma/mako/package.nix
-index 75c399acd796..25712d8b068b 100644
---- a/pkgs/by-name/ma/mako/package.nix
-+++ b/pkgs/by-name/ma/mako/package.nix
-@@ -7,17 +7,28 @@
-   pkg-config,
-   scdoc,
-   systemdMinimal,
-+  basu,
-+  elogind,
-   pango,
-   cairo,
-   gdk-pixbuf,
--  jq,
--  bash,
-   wayland,
-   wayland-scanner,
-   wayland-protocols,
--  wrapGAppsHook3,
-+
-+  busProvider ? "libsystemd",
-+  withManPages ? true,
-+  withBashCompletions ? true,
-+  withFishCompletions ? true,
-+  withZshCompletions ? true,
- }:
- 
-+assert lib.assertOneOf "busProvider" busProvider [
-+  "libsystemd"
-+  "libelogind"
-+  "basu"
-+];
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mako";
-   version = "1.11.0";
-@@ -35,37 +46,29 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    scdoc
-     wayland-protocols
--    wrapGAppsHook3
-     wayland-scanner
--  ];
-+  ]
-+  ++ lib.optional withManPages scdoc;
-   buildInputs = [
--    systemdMinimal
-     pango
-     cairo
-     gdk-pixbuf
-     wayland
--  ];
-+  ]
-+  ++ lib.optional (busProvider == "libsystemd") systemdMinimal
-+  ++ lib.optional (busProvider == "libelogind") elogind
-+  ++ lib.optional (busProvider == "basu") basu;
- 
-   mesonFlags = [
--    "-Dzsh-completions=true"
--    "-Dsd-bus-provider=libsystemd"
-+    (lib.mesonBool "bash-completions" withBashCompletions)
-+    (lib.mesonBool "fish-completions" withFishCompletions)
-+    (lib.mesonBool "zsh-completions" withZshCompletions)
-+    (lib.mesonEnable "man-pages" withManPages)
-+    (lib.mesonOption "sd-bus-provider" busProvider)
-   ];
- 
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PATH : "${
--        lib.makeBinPath [
--          systemdMinimal # for busctl
--          jq
--          bash
--        ]
--      }"
--    )
--  '';
--
--  postInstall = ''
-+  postInstall = lib.optionalString (busProvider == "libsystemd") ''
-     mkdir -p $out/lib/systemd/user
-     substitute $src/contrib/systemd/mako.service $out/lib/systemd/user/mako.service \
-       --replace-fail '/usr/bin' "$out/bin"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570162
+base-commit: b23b1bbd47c37da0c92e03213b9e188d779ea6fc
