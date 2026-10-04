@@ -1,31 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Sun, 04 Oct 2026 15:39:00 +0000
-Message-ID: <566013.rc4178285578@nixpkgs.nixlore.dev>
-In-Reply-To: <566013.rc4178168427@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev> <566013.rc4178168427@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 16:31:41 +0000
+Message-ID: <566013.c5982114944@nixpkgs.nixlore.dev>
+In-Reply-To: <566013@nixpkgs.nixlore.dev>
+References: <566013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4178285578
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#issuecomment-5982114944
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -288,12 +288,14 @@ Once complete, you can follow with
-> [...]
-> -    that you assign a unique symbolic label to the file system using the
-> -    option `-L label`, since this makes the file system configuration
-> -    independent from device changes. For example:
-> +    that you assign a unique symbolic label to the filesystem using the
-> +    option `-L label`, since this makes the filesystem configuration
-> +    independent of device changes. Also, since the Nix store contains a
-> +    large number of small files it is recommended to lower the bytes-per-inode
-> +    ratio with the `-i 8192` option. For example:
+IMHO [this proposed note](https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4178285578) doesn't do the downsides of changing the inode ratio justice (e.g. 1.6% can be a lot for some, but little for others), and for me the "sane default" is ext4's default.
 
-Yes. that's a good idea.
+From my experience inodes being full only becomes a problem for installs with <40GB  disk space, which are the lowest tiers on all cloud providers -- so it does apply to some but not even close to all.
 
-https://github.com/user-attachments/assets/79b24cb8-2b54-48d3-95c2-d1397a9986f6
-
-I'm not that happy with the layout of the whole thing but i'm also not sure if and how i could improve it.
+With this change we tackle a problem by creating another one. I'd be in favour of adding documentation on the problem itself not shifting it.
