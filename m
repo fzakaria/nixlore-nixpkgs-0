@@ -1,15 +1,33 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.30.2 -> 15.32.1
-Date: Sun, 04 Oct 2026 19:44:24 +0000
-Message-ID: <570039.c5983710021@nixpkgs.nixlore.dev>
-In-Reply-To: <570039@nixpkgs.nixlore.dev>
-References: <570039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] brave: 1.96.59 -> 1.96.61
+Date: Sun, 04 Oct 2026 19:50:14 +0000
+Message-ID: <569667.r5407877451@nixpkgs.nixlore.dev>
+In-Reply-To: <569667@nixpkgs.nixlore.dev>
+References: <569667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570039#issuecomment-5983710021
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569667#pullrequestreview-5407877451
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Browsed a few pages, seems OK
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569667`
+Commit: `5e8d771646b7924da0469981aeed8d033c783d52`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
