@@ -1,18 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zigscient: init at 0.17.0
-Date: Sun, 04 Oct 2026 22:06:46 +0000
-Message-ID: <570091.r5408444709@nixpkgs.nixlore.dev>
-In-Reply-To: <570091@nixpkgs.nixlore.dev>
-References: <570091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: lsfgSupport
+Date: Sun, 04 Oct 2026 22:07:12 +0000
+Message-ID: <570296.rc4179525514@nixpkgs.nixlore.dev>
+In-Reply-To: <570296.rc4179486546@nixpkgs.nixlore.dev>
+References: <570296@nixpkgs.nixlore.dev> <570296.rc4179486546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570091#pullrequestreview-5408444709
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570296#discussion_r4179525514
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
+> @@ -65,7 +66,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>      substituteInPlace faugus/path_manager.py \
+> -      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+> +      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
+> +  ''
+> +  + lib.optionalString lsfgSupport ''
+> +    substituteInPlace faugus/path_manager.py \
+>        --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
+>        --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
 
-Why the rev instead of the tag?
-Otherwise I think it's good to go.
+Done.
