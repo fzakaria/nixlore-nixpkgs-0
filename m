@@ -1,374 +1,284 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/35] cudaPackages.tensorrt: 10.16.1 -> 11.3.0
-Date: Sun, 04 Oct 2026 14:24:44 +0000
-Message-ID: <570160.patch.3d2634b2c7ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/35] cudaPackages.tensorrt-samples: add 11.3.0
+Date: Sun, 04 Oct 2026 14:24:45 +0000
+Message-ID: <570160.patch.c696c7aae245@nixpkgs.nixlore.dev>
 In-Reply-To: <570160@nixpkgs.nixlore.dev>
 References: <570160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/3d2634b2c7eda6532e0ef548b16c65390483fa69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570160/commits/c696c7aae24522185ad36f6a7a14edac78b2c891
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TensorRT 11.3.0 is used everywhere it is available. It has no linux-sbsa build for CUDA 12 and dropped JetPack
-support with 11.2.1, so Jetson devices and linux-sbsa with CUDA 12 remain on TensorRT 10.x.
-
-The linux-sbsa build is built against CUDA 13.4 but works with CUDA 13.0 as well.
-
-Packaging changes:
-- The linux-sbsa release ships libnvdla_compiler.so, which depends on the L4T driver library libnvos.so.
-- From 11.2.1, TensorRT ships CMake package configuration files; move them to lib/cmake so find_package locates
-  them, rewrite them to use absolute paths to our outputs, and drop the import checks for the Windows libraries we
-  remove.
-
-Remove the unused 10.14.1 and 11.0.0 manifests.
-
-Changelog: https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes.html
+- From 11.1, the samples fetch nlohmann_json with FetchContent.
+- From 11.3, CMakeLists.txt no longer sets CMAKE_CXX_COMPILER.
+- Releases 11.1 through 11.3 do not provide sample data, so use the 11.0 sample data.
+- sampleCharRNN and sampleINT8API were removed in 11.0.
+- From 11.0, sampleNamedDimensions no longer ships concat_layer.onnx, so generate it.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../_cuda/manifests/tensorrt/README.md        |  4 ++
- .../manifests/tensorrt/redistrib_10.14.1.json | 36 -------------
- .../manifests/tensorrt/redistrib_11.0.0.json  | 37 -------------
- .../manifests/tensorrt/redistrib_11.3.0.json  | 36 +++++++++++++
- .../cuda-modules/packages/tensorrt.nix        | 32 +++++++++++
- pkgs/top-level/cuda-packages.nix              | 53 ++++++++++++++-----
- 6 files changed, 112 insertions(+), 86 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.14.1.json
- delete mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.0.0.json
- create mode 100644 pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.3.0.json
+ .../packages/tensorrt-samples/package.nix     | 73 ++++++++++++-------
+ .../packages/tensorrt-samples/passthru.nix    |  4 +
+ .../testers/sample_char_rnn.nix               |  5 +-
+ .../testers/sample_int8_api.nix               | 36 +++++----
+ .../testers/sample_named_dimensions.nix       | 34 ++++++++-
+ 5 files changed, 107 insertions(+), 45 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
-index 4710f1ff0a39..df64351c4b18 100644
---- a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/README.md
-@@ -28,3 +28,7 @@ main: storePath: /nix/store/l2hq83ihj3bcm4z836cz2dw3ilkhwrpy-TensorRT-10.2.0.19.
- ```
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
+index 648f72490ea2..99cae6bd7036 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/package.nix
+@@ -10,6 +10,8 @@
+   fetchzip,
+   flags,
+   lib,
++  nlohmann_json,
++  python3,
+   runCommand,
+   stdenvNoCC,
+   tensorrt,
+@@ -125,6 +127,10 @@ backendStdenv.mkDerivation (finalAttrs: {
+         tag = "v11.0";
+         hash = "sha256-xbGMxCSDTixR0fOoOABWyEVE4S9x031L3i5KQwPu24Y=";
+       };
++      "11.3.0" = {
++        tag = "v11.3";
++        hash = "sha256-U52/Pyd+94taV+yhfxseUdyY5lLwOcxBPIwDatjr6gs=";
++      };
+     }
+   );
  
- I set the `release_date` to the date of the corresponding release on their GitHub: <https://github.com/NVIDIA/TensorRT/releases>.
-+
-+TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2, so Jetson devices remain on
-+TensorRT 10.x. The 11.x Linux SBSA tarballs are not listed in the GitHub README, but follow the same naming convention as
-+the x86_64 tarballs, with `aarch64` in place of `x86_64` (e.g., `Linux-aarch64-cuda-13.4`).
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.14.1.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.14.1.json
-deleted file mode 100644
-index ed82ea2a666b..000000000000
---- a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_10.14.1.json
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--    "release_date": "2025-11-04",
--    "release_label": "10.14.1",
--    "release_product": "tensorrt",
--    "tensorrt": {
--        "name": "NVIDIA TensorRT",
--        "license": "TensorRT",
--        "version": "10.14.1.48",
--        "cuda_variant": [
--            "12",
--            "13"
--        ],
--        "linux-sbsa": {
--             "cuda13": {
--                "md5": "f31d534daa41f517c8c5db8e0478119f",
--                "relative_path": "tensorrt/10.14.1/tars/TensorRT-10.14.1.48.Linux.aarch64-gnu.cuda-13.0.tar.gz",
--                "sha256": "3d3e438b49196a9b9ed5c5bc37ec24be9aa74d67d41db0f8fa54b4894aad748a",
--                "size": "5554126761"
--            }
--        },
--        "linux-x86_64": {
--            "cuda12": {
--                "md5": "d21dd1cb62518f81173150f7bda77311",
--                "relative_path": "tensorrt/10.14.1/tars/TensorRT-10.14.1.48.Linux.x86_64-gnu.cuda-12.9.tar.gz",
--                "sha256": "0daa7d5929c78edfbe86b474064d0f82d2064c475cc6be747c5101f1ccc37105",
--                "size": "7905642926"
--            },
--            "cuda13": {
--                "md5": "8ef547b7811197572294494551478214",
--                "relative_path": "tensorrt/10.14.1/tars/TensorRT-10.14.1.48.Linux.x86_64-gnu.cuda-13.0.tar.gz",
--                "sha256": "c74af67db57f1a0d7e66bb01ab93f1ecda5facac491ca76e680d832f1e035ce6",
--                "size": "7004299092"
--            }
--        }
--    }
--}
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.0.0.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.0.0.json
-deleted file mode 100644
-index baedba40c156..000000000000
---- a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.0.0.json
-+++ /dev/null
-@@ -1,37 +0,0 @@
--
--{
--    "release_date": "2026-05-26",
--    "release_label": "11.0.0",
--    "release_product": "tensorrt",
--    "tensorrt": {
--        "name": "NVIDIA TensorRT",
--        "license": "TensorRT",
--        "version": "11.0.0.114",
--        "cuda_variant": [
--            "12",
--            "13"
--        ],
--        "linux-sbsa": {
--         "cuda13": {
--            "md5": "2e7da5837d01e2241417807c9b5a4c94",
--            "relative_path": "tensorrt/11.0.0/tars/TensorRT-Enterprise-11.0.0.114-Linux-aarch64-cuda-13.2-Release-external.tar.zst",
--            "sha256": "64dc3c9668f84f9765856aaa3a58d60e8eaca583d16027cce581b53ff11bf9da",
--            "size": "2488916774"
--          }
--        },
--        "linux-x86_64": {
--          "cuda12": {
--            "md5": "81645a39fd79679a4409c1030218f0e0",
--            "relative_path": "tensorrt/11.0.0/tars/TensorRT-Enterprise-11.0.0.114-Linux-x86_64-cuda-12.9-Release-external.tar.zst",
--            "sha256": "dc31c95dcadff91f57205ca82e0623f01912c0419d8b3154f5285ca4b76fbdac",
--            "size": "3454651633"
--          },
--          "cuda13": {
--            "md5": "7c82fb6cb93fad01dba05f9be3314f0d",
--            "relative_path": "tensorrt/11.0.0/tars/TensorRT-Enterprise-11.0.0.114-Linux-x86_64-cuda-13.2-Release-external.tar.zst",
--            "sha256": "ba9ce9c39da5b202bf1a3653002d66fa94e9dbfe5678a1f9fb4d931e6ba5c657",
--            "size": "3649471156"
--          }
--        }
--    }
--}
-diff --git a/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.3.0.json b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.3.0.json
-new file mode 100644
-index 000000000000..cc7b020dfc67
---- /dev/null
-+++ b/pkgs/development/cuda-modules/_cuda/manifests/tensorrt/redistrib_11.3.0.json
-@@ -0,0 +1,36 @@
-+{
-+    "release_date": "2026-09-22",
-+    "release_label": "11.3.0",
-+    "release_product": "tensorrt",
-+    "tensorrt": {
-+        "name": "NVIDIA TensorRT",
-+        "license": "TensorRT",
-+        "version": "11.3.0.99",
-+        "cuda_variant": [
-+            "12",
-+            "13"
-+        ],
-+        "linux-sbsa": {
-+            "cuda13": {
-+                "md5": "a523847064f8fa43e08cc94341d38b83",
-+                "relative_path": "tensorrt/11.3.0/tars/TensorRT-Enterprise-11.3.0.99-Linux-aarch64-cuda-13.4-Release-external.tar.zst",
-+                "sha256": "27a2f2f81b0ee637be5a3e4eb0895a16a286afcd691da15d001a2da41495028a",
-+                "size": "2541388642"
-+            }
-+        },
-+        "linux-x86_64": {
-+            "cuda12": {
-+                "md5": "340512337b405a794065311df3a71879",
-+                "relative_path": "tensorrt/11.3.0/tars/TensorRT-Enterprise-11.3.0.99-Linux-x86_64-cuda-12.9-Release-external.tar.zst",
-+                "sha256": "69df36d25030bc59793fb0994b749fa01cdc3179471cccaf9f9791b276a22b67",
-+                "size": "3526438942"
-+            },
-+            "cuda13": {
-+                "md5": "cf1e93ccaa7a9b6cb79e2f5e4456b31a",
-+                "relative_path": "tensorrt/11.3.0/tars/TensorRT-Enterprise-11.3.0.99-Linux-x86_64-cuda-13.4-Release-external.tar.zst",
-+                "sha256": "c383126a0e51e5962afac9caf97149a3c1908bf6b4e0ccc781a6eb6d984bf0c6",
-+                "size": "3721239763"
-+            }
-+        }
-+    }
-+}
-diff --git a/pkgs/development/cuda-modules/packages/tensorrt.nix b/pkgs/development/cuda-modules/packages/tensorrt.nix
-index e1a3256083c1..53e50c86a76f 100644
---- a/pkgs/development/cuda-modules/packages/tensorrt.nix
-+++ b/pkgs/development/cuda-modules/packages/tensorrt.nix
-@@ -105,6 +105,12 @@ buildRedist (
-       ]
-       ++ optionals (tensorrtAtLeast "10.13.3") [
-         "libcuda.so.1"
-+      ]
-+      # Some linux-sbsa releases of TensorRT 11 (e.g., 11.3.0, but not 11.1.0) ship libnvdla_compiler.so, which links
-+      # against the L4T driver library libnvos.so. No other library in the release has a DT_NEEDED on it, and TensorRT
-+      # 10.7 was the last release to support DLA.
-+      ++ optionals (hostRedistSystem == "linux-sbsa" && tensorrtAtLeast "11.0.0") [
-+        "libnvos.so"
-       ];
+@@ -133,31 +139,33 @@ backendStdenv.mkDerivation (finalAttrs: {
+     cuda_nvcc
+   ];
  
-     # Create a symlink for the Onnx header files in include/onnx
-@@ -156,6 +162,32 @@ buildRedist (
-       patchelf \
-         "''${!outputBin:?}/bin/trtexec" \
-         --add-needed libnvinfer_plugin.so.${majorVersion}
+-  postPatch = ''
+-    nixLog "patching $PWD/CMakeLists.txt to avoid manually setting CMAKE_CXX_COMPILER"
+-    substituteInPlace "$PWD"/CMakeLists.txt \
+-      --replace-fail \
+-        'find_program(CMAKE_CXX_COMPILER NAMES $ENV{CXX} g++)' \
+-        '# find_program(CMAKE_CXX_COMPILER NAMES $ENV{CXX} g++)'
+-  ''
+-  + optionalString (lib.versionOlder finalAttrs.version "11.0") ''
+-    nixLog "patching $PWD/CMakeLists.txt to use find_package(CUDAToolkit) instead of find_package(CUDA)"
+-    substituteInPlace "$PWD"/CMakeLists.txt \
+-      --replace-fail \
+-        'find_package(CUDA ''${CUDA_VERSION} REQUIRED)' \
+-        'find_package(CUDAToolkit REQUIRED)'
+-  ''
+-  # CMakeLists.txt only started using CMAKE_CUDA_ARCHITECTURES in 10.9, and this bug was fixed by 10.12.
+-  +
+-    optionalString
+-      (lib.versionAtLeast finalAttrs.version "10.9" && lib.versionOlder finalAttrs.version "10.12")
+-      ''
+-        nixLog "patching $PWD/CMakeLists.txt to fix CMake logic error"
+-        substituteInPlace "$PWD"/CMakeLists.txt \
+-          --replace-fail \
+-            'list(APPEND CMAKE_CUDA_ARCHITECTURES SM)' \
+-            'list(APPEND CMAKE_CUDA_ARCHITECTURES "''${SM}")'
+-      '';
++  # CMakeLists.txt no longer sets CMAKE_CXX_COMPILER manually as of 11.3.
++  postPatch =
++    optionalString (lib.versionOlder finalAttrs.version "11.3") ''
++      nixLog "patching $PWD/CMakeLists.txt to avoid manually setting CMAKE_CXX_COMPILER"
++      substituteInPlace "$PWD"/CMakeLists.txt \
++        --replace-fail \
++          'find_program(CMAKE_CXX_COMPILER NAMES $ENV{CXX} g++)' \
++          '# find_program(CMAKE_CXX_COMPILER NAMES $ENV{CXX} g++)'
 +    ''
-+    # From 11.2.1, TensorRT ships CMake package configuration files in a top-level cmake directory, which
-+    # find_package does not search on Unix, and which locate everything relative to the root of the archive.
-+    + optionalString (tensorrtAtLeast "11.2.1") ''
-+      nixLog "moving CMake package configuration files to ''${!outputDev:?}/lib/cmake/TensorRT-Enterprise"
-+      mkdir -p "''${!outputDev:?}/lib/cmake"
-+      mv --verbose "''${!outputDev:?}/cmake" "''${!outputDev:?}/lib/cmake/TensorRT-Enterprise"
-+
-+      nixLog "patching CMake package configuration files to use absolute paths to outputs"
-+      for cmakeFile in "''${!outputDev:?}"/lib/cmake/TensorRT-Enterprise/TensorRT-EnterpriseTargets*.cmake; do
-+        substituteInPlace "$cmakeFile" \
-+          --replace-quiet '${"$"}{_IMPORT_PREFIX}/bin' "''${!outputBin:?}/bin" \
-+          --replace-quiet '${"$"}{_IMPORT_PREFIX}/include' "''${!outputInclude:?}/include" \
-+          --replace-quiet '${"$"}{_IMPORT_PREFIX}/lib' "''${!outputLib:?}/lib"
-+        if grep -q '${"$"}{_IMPORT_PREFIX}/' "$cmakeFile"; then
-+          nixErrorLog "failed to patch all uses of _IMPORT_PREFIX in $cmakeFile"
-+          exit 1
-+        fi
-+      done
-+      unset -v cmakeFile
++    + optionalString (lib.versionOlder finalAttrs.version "11.0") ''
++      nixLog "patching $PWD/CMakeLists.txt to use find_package(CUDAToolkit) instead of find_package(CUDA)"
++      substituteInPlace "$PWD"/CMakeLists.txt \
++        --replace-fail \
++          'find_package(CUDA ''${CUDA_VERSION} REQUIRED)' \
++          'find_package(CUDAToolkit REQUIRED)'
 +    ''
-+    # We remove the Windows libraries in postInstall; drop the checks CMake performs to ensure they exist.
-+    + optionalString (tensorrtAtLeast "11.2.1") ''
-+      nixLog "removing CMake import checks for Windows libraries"
-+      sed -i '/_cmake_import_check_.*TRT::[A-Za-z_]*_win_/d' \
-+        "''${!outputDev:?}"/lib/cmake/TensorRT-Enterprise/TensorRT-EnterpriseTargets-*.cmake
-     '';
++    # CMakeLists.txt only started using CMAKE_CUDA_ARCHITECTURES in 10.9, and this bug was fixed by 10.12.
++    +
++      optionalString
++        (lib.versionAtLeast finalAttrs.version "10.9" && lib.versionOlder finalAttrs.version "10.12")
++        ''
++          nixLog "patching $PWD/CMakeLists.txt to fix CMake logic error"
++          substituteInPlace "$PWD"/CMakeLists.txt \
++            --replace-fail \
++              'list(APPEND CMAKE_CUDA_ARCHITECTURES SM)' \
++              'list(APPEND CMAKE_CUDA_ARCHITECTURES "''${SM}")'
++        '';
  
-     # NOTE: Like cuDNN, NVIDIA offers forward compatibility within a major releases of CUDA.
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 032e919ab5d8..127968a08934 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -18,6 +18,8 @@ let
-   #   - linux-sbsa (post-Orin Jetson and ARM) comes in second; NVIDIA dropped support for CUDA 12 with 10.13.2 (there is no
-   #     10.13.1), so we use 10.13.0 for all CUDA 12 releases.
-   #   - linux-aarch64 (pre-Thor Jetson) is historically least supported; we use the latest release available.
-+  #   - TensorRT 11.x has no linux-sbsa build for CUDA 12 and dropped JetPack support with 11.2, so Jetson devices
-+  #     remain on TensorRT 10.x.
-   # - cudnn:
-   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 13 after 9.14.0 and for CUDA 12 after 9.20.0,
-   #     so we keep 9.20.0 for Jetson with CUDA 12, 9.13.0 for pre-Thor Jetson with CUDA 13, and use the latest
-@@ -50,7 +52,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.16.1";
-+          "11.3.0";
-     };
+   cmakeFlags = [
+     # Use tensorrt for these components; we only really want the samples.
+@@ -165,8 +173,18 @@ backendStdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "BUILD_PLUGINS" false)
+     (cmakeBool "BUILD_SAMPLES" true)
  
-   cudaPackages_12_8 =
-@@ -77,7 +79,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.16.1";
-+          "11.3.0";
-     };
+-    # Build configuration
+-    (cmakeFeature "GPU_ARCHS" (replaceStrings [ ";" ] [ " " ] flags.cmakeCudaArchitecturesString))
++  ]
++  # CMakeLists.txt reads CMAKE_CUDA_ARCHITECTURES instead of GPU_ARCHS as of 11.3, and otherwise defaults to a fixed
++  # list of architectures which may not be supported by the CUDA compiler.
++  ++ (
++    if lib.versionAtLeast finalAttrs.version "11.3" then
++      [ (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" flags.cmakeCudaArchitecturesString) ]
++    else
++      [ (cmakeFeature "GPU_ARCHS" (replaceStrings [ ";" ] [ " " ] flags.cmakeCudaArchitecturesString)) ]
++  )
++  # The samples fetch nlohmann_json with FetchContent as of 11.1.
++  ++ lib.optionals (lib.versionAtLeast finalAttrs.version "11.1") [
++    (cmakeFeature "FETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON" "${nlohmann_json.src}")
+   ];
  
-   cudaPackages_12_9 =
-@@ -104,7 +106,7 @@ let
-         else if hostPlatform.isAarch64 then
-           "10.13.0"
-         else
--          "10.16.1";
-+          "11.3.0";
-     };
+   buildInputs = [
+@@ -182,6 +200,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+       fetchzip
+       finalAttrs
+       lib
++      python3
+       runCommand
+       stdenvNoCC
+       writeShellApplication
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+index f5cf85413ae4..3cde92f8b2a2 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/passthru.nix
+@@ -3,6 +3,7 @@
+   fetchzip,
+   finalAttrs,
+   lib,
++  python3,
+   runCommand,
+   stdenvNoCC,
+   writeShellApplication,
+@@ -35,6 +36,7 @@ in
+           "10.14.1" = sample-data_10_14_1;
+           "10.16.1" = sample-data_10_14_1; # Release 10.16 is missing sample data
+           "11.0.0" = sample-data_11_0_0;
++          "11.3.0" = sample-data_11_0_0; # Releases 11.1 through 11.3 are missing sample data
+         }
+     );
  
-   # NOTE: Thor is supported from CUDA 13.0, so our check needs to capture whether pre-Thor devices were selected.
-@@ -112,7 +114,7 @@ let
- 
-   cudaPackages_13_0 =
-     let
--      inherit (cudaPackages_13_0.backendStdenv) requestedJetsonCudaCapabilities;
-+      inherit (cudaPackages_13_0.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
+@@ -61,6 +63,8 @@ in
+           finalAttrs
+           lib
+           older
++          python3
++          runCommand
+           ;
+       };
      in
-     mkCudaPackages {
-       cublasmp = "0.10.0";
-@@ -130,12 +132,17 @@ let
-       nvpl = "26.5";
-       nvtiff = "0.8.0";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
-+          "10.7.0"
-+        else if hasJetsonCudaCapability then
-+          "10.16.1"
-+        else
-+          "11.3.0";
-     };
- 
-   cudaPackages_13_1 =
-     let
--      inherit (cudaPackages_13_1.backendStdenv) requestedJetsonCudaCapabilities;
-+      inherit (cudaPackages_13_1.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
-     in
-     mkCudaPackages {
-       cublasmp = "0.10.0";
-@@ -153,12 +160,17 @@ let
-       nvpl = "26.5";
-       nvtiff = "0.8.0";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
-+          "10.7.0"
-+        else if hasJetsonCudaCapability then
-+          "10.16.1"
-+        else
-+          "11.3.0";
-     };
- 
-   cudaPackages_13_2 =
-     let
--      inherit (cudaPackages_13_2.backendStdenv) requestedJetsonCudaCapabilities;
-+      inherit (cudaPackages_13_2.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
-     in
-     mkCudaPackages {
-       cublasmp = "0.10.0";
-@@ -176,12 +188,17 @@ let
-       nvpl = "26.5";
-       nvtiff = "0.8.0";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
-+          "10.7.0"
-+        else if hasJetsonCudaCapability then
-+          "10.16.1"
-+        else
-+          "11.3.0";
-     };
- 
-   cudaPackages_13_3 =
-     let
--      inherit (cudaPackages_13_3.backendStdenv) requestedJetsonCudaCapabilities;
-+      inherit (cudaPackages_13_3.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
-     in
-     mkCudaPackages {
-       cublasmp = "0.10.0";
-@@ -199,12 +216,17 @@ let
-       nvpl = "26.5";
-       nvtiff = "0.8.0";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
-+          "10.7.0"
-+        else if hasJetsonCudaCapability then
-+          "10.16.1"
-+        else
-+          "11.3.0";
-     };
- 
-   cudaPackages_13_4 =
-     let
--      inherit (cudaPackages_13_4.backendStdenv) requestedJetsonCudaCapabilities;
-+      inherit (cudaPackages_13_4.backendStdenv) hasJetsonCudaCapability requestedJetsonCudaCapabilities;
-     in
-     mkCudaPackages {
-       cublasmp = "0.10.0";
-@@ -222,7 +244,12 @@ let
-       nvpl = "26.5";
-       nvtiff = "0.8.0";
-       tensorrt =
--        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then "10.7.0" else "10.16.1";
-+        if hasPreThorJetsonCudaCapability requestedJetsonCudaCapabilities then
-+          "10.7.0"
-+        else if hasJetsonCudaCapability then
-+          "10.16.1"
-+        else
-+          "11.3.0";
-     };
- in
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_char_rnn.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_char_rnn.nix
+index eec554ddd8de..810d2851dcff 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_char_rnn.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_char_rnn.nix
+@@ -1,9 +1,12 @@
  {
++  lib,
+   mkTester,
++  older,
+   sample-data,
+   ...
+ }:
+-{
++# sampleCharRNN was removed in 11.0.
++lib.optionalAttrs (older "11.0") {
+   default = mkTester "sample_char_rnn" [
+     "sample_char_rnn"
+     "--datadir=${sample-data.outPath + "/char-rnn"}"
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_int8_api.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_int8_api.nix
+index 3ca3a46bacc2..742e28be74cd 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_int8_api.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_int8_api.nix
+@@ -2,22 +2,26 @@
+   backendStdenv,
+   lib,
+   mkTester,
++  older,
+   sample-data,
+   ...
+ }:
+-{
+-  default = mkTester "sample_int8_api" [
+-    "sample_int8_api"
+-    "--model=${sample-data.outPath + "/resnet50/ResNet50.onnx"}"
+-    "--data=${sample-data.outPath + "/int8_api"}"
+-  ];
+-}
+-# Only Xavier and Orin have a DLA
+-// lib.optionalAttrs (lib.subtractLists [ "7.2" "8.7" ] backendStdenv.cudaCapabilities == [ ]) {
+-  dla = mkTester "sample_int8_api-dla" [
+-    "sample_int8_api"
+-    "--model=${sample-data.outPath + "/resnet50/ResNet50.onnx"}"
+-    "--data=${sample-data.outPath + "/int8_api"}"
+-    "--useDLACore=0"
+-  ];
+-}
++# sampleINT8API was removed in 11.0, along with implicit quantization.
++lib.optionalAttrs (older "11.0") (
++  {
++    default = mkTester "sample_int8_api" [
++      "sample_int8_api"
++      "--model=${sample-data.outPath + "/resnet50/ResNet50.onnx"}"
++      "--data=${sample-data.outPath + "/int8_api"}"
++    ];
++  }
++  # Only Xavier and Orin have a DLA
++  // lib.optionalAttrs (lib.subtractLists [ "7.2" "8.7" ] backendStdenv.cudaCapabilities == [ ]) {
++    dla = mkTester "sample_int8_api-dla" [
++      "sample_int8_api"
++      "--model=${sample-data.outPath + "/resnet50/ResNet50.onnx"}"
++      "--data=${sample-data.outPath + "/int8_api"}"
++      "--useDLACore=0"
++    ];
++  }
++)
+diff --git a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_named_dimensions.nix b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_named_dimensions.nix
+index 6be6ac22ad6e..ce6849bf842d 100644
+--- a/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_named_dimensions.nix
++++ b/pkgs/development/cuda-modules/packages/tensorrt-samples/testers/sample_named_dimensions.nix
+@@ -1,11 +1,43 @@
+ {
+   finalAttrs,
+   mkTester,
++  older,
++  python3,
++  runCommand,
+   ...
+ }:
++let
++  # From 11.0, the sample no longer ships concat_layer.onnx; it provides create_model.py (which uses
++  # onnx-graphsurgeon) to generate it instead. We build the equivalent model with the ONNX helper API.
++  datadir =
++    if older "11.0" then
++      finalAttrs.src.outPath + "/samples/sampleNamedDimensions"
++    else
++      runCommand "${finalAttrs.name}-sample_named_dimensions-data"
++        {
++          __structuredAttrs = true;
++          strictDeps = true;
++          nativeBuildInputs = [ (python3.withPackages (ps: [ ps.onnx ])) ];
++        }
++        ''
++          mkdir -p "$out"
++          cd "$out"
++          python3 - <<'EOF'
++          import onnx
++          from onnx import TensorProto, helper
++
++          input0 = helper.make_tensor_value_info("input0", TensorProto.FLOAT, ["n_rows", 8])
++          input1 = helper.make_tensor_value_info("input1", TensorProto.FLOAT, ["n_rows", 8])
++          output = helper.make_tensor_value_info("output", TensorProto.FLOAT, None)
++          node = helper.make_node("Concat", ["input0", "input1"], ["output"], axis=0)
++          graph = helper.make_graph([node], "concat_layer", [input0, input1], [output])
++          onnx.save(helper.make_model(graph), "concat_layer.onnx")
++          EOF
++        '';
++in
+ {
+   default = mkTester "sample_named_dimensions" [
+     "sample_named_dimensions"
+-    "--datadir=${finalAttrs.src.outPath + "/samples/sampleNamedDimensions"}"
++    "--datadir=${datadir}"
+   ];
+ }
