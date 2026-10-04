@@ -1,44 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpuctypes: modernize
-Date: Sun, 04 Oct 2026 09:06:57 +0000
-Message-ID: <570077.c5978372920@nixpkgs.nixlore.dev>
-In-Reply-To: <570077@nixpkgs.nixlore.dev>
-References: <570077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigscient: init at 0.17.0
+Date: Sun, 04 Oct 2026 09:07:49 +0000
+Message-ID: <570091.r5405179919@nixpkgs.nixlore.dev>
+In-Reply-To: <570091@nixpkgs.nixlore.dev>
+References: <570091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570077#issuecomment-5978372920
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570091#pullrequestreview-5405179919
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you for the PR!
+Nowadays packages are usually put into `pkgs/by-name/...`instead of declaring them in `pkgs/top-level/all-packages.nix`.
+To do so, discard the changes to `pkgs/top-level/all-packages.nix` and move `pkgs/development/tools/zigscient/default.nix` to `pkgs/by-name/zi/zigscient/package.nix` (you have to create the `zigscient` directory in `pkgs/by-name/zi/`).
 
-Command: `nixpkgs-review pr 570077`
-Commit: `97cc754e0d7c584e4fe8856b9256a81cef05f019`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.gpuctypes
-- python313Packages.gpuctypes
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.gpuctypes
-- python313Packages.gpuctypes
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python313Packages.gpuctypes
-- python314Packages.gpuctypes
+Another thing you could do if you want: replace the deps file by the `zig.fetchDeps` pattern.
+For example see: https://github.com/NixOS/nixpkgs/pull/546296/changes
+Or search PRs in nixpkgs for `zig.fetchDeps` to find more examples.
