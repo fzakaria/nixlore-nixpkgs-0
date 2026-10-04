@@ -1,36 +1,26 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] nixos/kopia: init module
-Date: Tue, 29 Sep 2026 11:34:43 +0000
-Message-ID: <494870.rc4132919621@nixpkgs.nixlore.dev>
-In-Reply-To: <494870.patch.fc76e9d4f6bd@nixpkgs.nixlore.dev>
-References: <494870@nixpkgs.nixlore.dev> <494870.patch.fc76e9d4f6bd@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 12:00:01 +0000
+Message-ID: <494870.r5405942761@nixpkgs.nixlore.dev>
+In-Reply-To: <494870@nixpkgs.nixlore.dev>
+References: <494870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#discussion_r4132919621
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494870#pullrequestreview-5405942761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/kopia/snapshot-service.nix b/nixos/modules/services/backup/kopia/snapshot-service.nix
-> @@ -0,0 +1,259 @@
-> [...]
-> +                    of the kopia source identifier (`user@host:/path`) is
-> +                    derived from this by default; override independently with
-> +                    {option}`source.user`.
-> +                  '';
-> +                };
-> +
-> +                source = {
-> +                  user = lib.mkOption {
+Thanks for contributing to the documentation
 
-(starting this as a thread in here, to keep things organized)
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Regarding the user model: I do think allowing this has value in its current form. A personal use-case for me for example would be:
-- snapshot /home, /path/to/my/hdd, ... via my regular user account
-- snapshot /var/lib as root
-In general, you could reasonably give other accounts access to the config via groups or FACLs I believe.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
-Though a different potential problem may be whether they could clobber eachothers cache with more restrictive permissions as set by whatever kopia creates with by default.
-
-Also, given how long this PR has been open already, I think this can reasonably be kept as a non-blocking issue and addressed in a follow-up, IMO
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
