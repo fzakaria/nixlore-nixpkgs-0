@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.arteplussept: 2.0.0 -> 2.0.1
-Date: Sun, 04 Oct 2026 00:11:58 +0000
-Message-ID: <570003.patch.b3747768cd75@nixpkgs.nixlore.dev>
-In-Reply-To: <570003@nixpkgs.nixlore.dev>
-References: <570003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.semgrep: relax pyjwt dependency
+Date: Sun, 04 Oct 2026 00:12:34 +0000
+Message-ID: <570004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570003/commits/b3747768cd7507e44e9be9e5f7ccf7eb59509439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570004
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/arteplussept/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://github.com/semgrep/semgrep/issues/11953 for possible motivation.
 
-diff --git a/pkgs/applications/video/kodi/addons/arteplussept/default.nix b/pkgs/applications/video/kodi/addons/arteplussept/default.nix
-index deb511c23872..9a807383e71a 100644
---- a/pkgs/applications/video/kodi/addons/arteplussept/default.nix
-+++ b/pkgs/applications/video/kodi/addons/arteplussept/default.nix
-@@ -12,11 +12,11 @@
- buildKodiAddon rec {
-   pname = "arteplussept";
-   namespace = "plugin.video.arteplussept";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchzip {
-     url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
--    hash = "sha256-Ir4O2Tr77k8jB+OQVi65soJGLJQRKAHsLtQICj5pQtU=";
-+    hash = "sha256-gXILzHuenRgEapkVYhcL0TVKkoWup7pTdaICLJikkro=";
-   };
- 
-   propagatedBuildInputs = [
+Since https://github.com/semgrep/semgrep/releases/tag/v1.179.0 already relaxed it, I think it's safe for us too to also relax the pyjwt dependency.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570004
+base-commit: 7d25234b22f8e72b2ebd7f02f37fdc8054964e53
