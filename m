@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nordvpn: add meshnet support
-Date: Sat, 03 Oct 2026 22:58:45 +0000
-Message-ID: <564752.rc4175279554@nixpkgs.nixlore.dev>
-In-Reply-To: <564752.patch.b880b97d9a5a@nixpkgs.nixlore.dev>
-References: <564752@nixpkgs.nixlore.dev> <564752.patch.b880b97d9a5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: Show the server version in the web UI
+Date: Sun, 04 Oct 2026 00:49:00 +0000
+Message-ID: <565043.r5403645068@nixpkgs.nixlore.dev>
+In-Reply-To: <565043@nixpkgs.nixlore.dev>
+References: <565043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752#discussion_r4175279554
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565043#pullrequestreview-5403645068
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
-> @@ -61,5 +61,19 @@ Additionally, if you prefer to use the friendly GUI,
->  nordvpn-gui
->  ```
->  
-> -**Disclaimer:** NixOS currently does not support meshnet.
-> -Contributions welcome!
-> +Meshnet and fileshare are supported. `nordlynx` is added to the firewall's
-> +`trustedInterfaces`, and `/etc/hosts` is never written to (nordvpnd runs
-> +with `--hosts-readonly`):
+Approved.
 
-```suggestion
-Meshnet and fileshare are supported:
-```
+Thanks, I also tested this, `RELEASE` only seems to be used in their update/bootstrap script, should be safe to remove.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
