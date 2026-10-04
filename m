@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sun, 04 Oct 2026 20:01:10 +0000
-Message-ID: <567960.c5983847647@nixpkgs.nixlore.dev>
+Date: Sun, 04 Oct 2026 21:16:51 +0000
+Message-ID: <567960.c5984470972@nixpkgs.nixlore.dev>
 In-Reply-To: <567960@nixpkgs.nixlore.dev>
 References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5983847647
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-5984470972
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the Lix side, we plan to release 2.96 and [drop 2.94 as usual](https://github.com/NixOS/nixpkgs/pull/570260) to support only 2.95/2.96 in the 26.11 release cycle. 2.96 will introduce a couple of (almost invisible) breaking changes (integer corruptions, weird commands that builds instead of erroring, Flakes (slight) triviality changes).
-
-We have other improvements for the Lix module and overlays planned which are not planned to be breaking.
+* No blockers for PHP. We'll need to remove PHP 8.2, but this will happen before breaking-change restriction.
+* test-driver: we have some Darwin-related stuff that is pending refview, but to my knowledge Darwin is mostly consumed via unstable, so not a blocker for this release.
+* Postgresql: will need to remove the oldest minor again, but this will happen right before branch-off as documented in https://nixos.org/manual/nixos/stable/#module-services-postgres-versioning
