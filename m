@@ -1,50 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfrida-core: 17.18.0 -> 17.22.0
-Date: Sun, 04 Oct 2026 00:29:55 +0000
-Message-ID: <570008.patch.eba070b37b26@nixpkgs.nixlore.dev>
-In-Reply-To: <570008@nixpkgs.nixlore.dev>
-References: <570008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.semgrep: 1.172.0 -> 1.179.0, relax pyjwt dependency
+Date: Sun, 04 Oct 2026 00:32:54 +0000
+Message-ID: <569851.c5975021514@nixpkgs.nixlore.dev>
+In-Reply-To: <569851@nixpkgs.nixlore.dev>
+References: <569851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570008/commits/eba070b37b2622c495d47ffc69445ce3c4925016
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569851#issuecomment-5975021514
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libfrida-core/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libfrida-core/package.nix b/pkgs/by-name/li/libfrida-core/package.nix
-index 53119d41b3cb..36ec43620949 100644
---- a/pkgs/by-name/li/libfrida-core/package.nix
-+++ b/pkgs/by-name/li/libfrida-core/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "libfrida-core";
--  version = "17.18.0";
-+  version = "17.22.0";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -29,15 +29,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       x86_64-linux = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-x86_64.tar.xz";
--        hash = "sha256-NVfE1VcY2UtCE5TxN9uWqZeQFHI4i+3kzJf80qWbgDc=";
-+        hash = "sha256-MmmL+Tkcle6SfTu/mlHORKKCeTXB8K8Lkr2cyATJOFg=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-linux-arm64.tar.xz";
--        hash = "sha256-Nl8QKGiYEkc5PoPQWeneEUqIjTyQnuIa+8nZl8QkxKI=";
-+        hash = "sha256-9WPtiD+zqe2lAB3k6xp5KRZDAH2uBCXLOQHKh+tboGo=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "https://github.com/frida/frida/releases/download/${finalAttrs.version}/frida-core-devkit-${finalAttrs.version}-macos-arm64.tar.xz";
--        hash = "sha256-MmyRjD67EUjiRQMNvCIcP/hYB1zdt6W/N0JBg/idEu4=";
-+        hash = "sha256-A9HZDc21T2T5CrzOUcpzqS4M2idBfggsTA1wz8LFw9g=";
-       };
-     };
-     updateScript = writeShellScript "update-libfrida-core" ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569851`
+Commit: `36b78af04fc350aece0cee96f2774f1d30fb6f22`
+
+---
+### `x86_64-linux`
+
+  ✅ 12 packages built:
+
+- python313Packages.libsast
+- python313Packages.semgrep
+- python313Packages.whispers
+- python314Packages.libsast
+- python314Packages.semgrep
+- python314Packages.whispers
+- route-detect
+- semgrep
+- semgrep-core
+- swaggerhole
+- whispers
+- mobsf
