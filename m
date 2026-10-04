@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: make libraries available at runtime
-Date: Sun, 04 Oct 2026 09:31:55 +0000
-Message-ID: <569793.c5978543787@nixpkgs.nixlore.dev>
-In-Reply-To: <569793@nixpkgs.nixlore.dev>
-References: <569793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.12.17 -> 0.12.22
+Date: Sun, 04 Oct 2026 09:36:33 +0000
+Message-ID: <569593.merged.1791106593@nixpkgs.nixlore.dev>
+In-Reply-To: <569593@nixpkgs.nixlore.dev>
+References: <569593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569793#issuecomment-5978543787
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's fine as is.
+Merged into master as 860b5e2c58d28d03718436af9de2344f6c9173ef.
