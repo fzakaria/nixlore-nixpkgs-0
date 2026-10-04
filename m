@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.drf-spectacular-sidecar: 2026.9.1 -> 2026.10.1
-Date: Sun, 04 Oct 2026 04:36:38 +0000
-Message-ID: <570056.patch.11b5f7a52406@nixpkgs.nixlore.dev>
-In-Reply-To: <570056@nixpkgs.nixlore.dev>
-References: <570056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.metarocq: fix withPackages
+Date: Sun, 04 Oct 2026 04:37:32 +0000
+Message-ID: <570057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570056/commits/11b5f7a524064ebdcb7976c02fe737783bc839ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570057
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/drf-spectacular-sidecar/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Propagate the Coq compatibility runtime through MetaRocq so `rocq-core.withPackages` can resolve `coq-core.plugins.ltac`.
 
-diff --git a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-index 89ce29b5274a..04fda9efec74 100644
---- a/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-+++ b/pkgs/development/python-modules/drf-spectacular-sidecar/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "drf-spectacular-sidecar";
--  version = "2026.9.1";
-+  version = "2026.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tfranzel";
-     repo = "drf-spectacular-sidecar";
-     tag = finalAttrs.version;
--    hash = "sha256-fjrXNUR2IyMrK2ZmaxbSkjCSfoIr82x6y83OxZQFD4k=";
-+    hash = "sha256-e5EQBmUmurUxmwFp4a2lRw3DBIAPyiIaETtRakZpSyY=";
-   };
- 
-   build-system = [ setuptools ];
+Fixes #534541.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: major or breaking change.
+- NixOS Release Notes
+  - [ ] Module addition.
+  - [ ] Module update: significant change.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570057
+base-commit: 1932ddbdfabc492eb9a1cdc9097d22b594c4be07
