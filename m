@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk: Fix build with GCC 16 by patching libdeflate version
+Subject: Re: [PATCH 0/1] kodiPackages.arteplussept: 2.0.0 -> 2.0.1
 Date: Sun, 04 Oct 2026 21:44:02 +0000
-Message-ID: <569964.merged.1791150242@nixpkgs.nixlore.dev>
-In-Reply-To: <569964@nixpkgs.nixlore.dev>
-References: <569964@nixpkgs.nixlore.dev>
+Message-ID: <570003.merged.1791150242@nixpkgs.nixlore.dev>
+In-Reply-To: <570003@nixpkgs.nixlore.dev>
+References: <570003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569964
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570003
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f347d8a212e25fb94ec6b915ff08e72bfc4a190.
+Merged into master as f9f5885d31b79d5a356ec0587e78aca8e4d0e727.
