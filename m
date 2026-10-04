@@ -1,12 +1,12 @@
 From: "lennart" <lennart@cope.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests: add test for journald namespaces
-Date: Sun, 04 Oct 2026 18:43:50 +0000
-Message-ID: <570239.patch.21dd1479aec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/docs/release-notes: mention services.journald.namespaces
+Date: Sun, 04 Oct 2026 18:43:51 +0000
+Message-ID: <570239.patch.44d3f49426ef@nixpkgs.nixlore.dev>
 In-Reply-To: <570239@nixpkgs.nixlore.dev>
 References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/21dd1479aec2697835098252058d96e641404543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239/commits/44d3f49426ef165b72a223f7f9bed974ec6b7eb2
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude (claude-opus-5-5)
 ---
- nixos/tests/systemd-journal.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/systemd-journal.nix b/nixos/tests/systemd-journal.nix
-index 38b86b82948c..db21b65e1987 100644
---- a/nixos/tests/systemd-journal.nix
-+++ b/nixos/tests/systemd-journal.nix
-@@ -18,6 +18,16 @@
-     services.journald.settings.Journal.Audit = lib.mkDefault true;
-     security.audit.enable = true;
-   };
-+  nodes.namespaced = {
-+    services.journald.namespaces.namespace-test.settings.Journal.Storage = "volatile";
-+    systemd.services.log-for-namespace-test = {
-+      serviceConfig = {
-+        Type = "oneshot";
-+        LogNamespace = "namespace-test";
-+        ExecStart = "${pkgs.coreutils}/bin/echo hello-from-namespace-test";
-+      };
-+    };
-+  };
-   nodes.containerCheck = {
-     containers.c1 = {
-       autoStart = true;
-@@ -56,6 +66,19 @@
-       journaldAudit.fail("grep 'unit=systemd-journald' /var/log/audit/audit.log")
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 293f3bee0829..92986aa6740a 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -336,6 +336,8 @@
  
+ - `services.k3s` and `services.rke2` now expose the images declared in `images` through a `/nix/store` directory symlinked into `/var/lib/rancher/${name}/agent/images/nixos/`. The directory's store path changes whenever any image derivation changes, which makes k3s/rke2 detect and re-import the new archives, while `/var/lib/rancher/${name}/agent/images/` itself remains a normal directory that can still be used for manually added images. Previously, each image was linked with a fixed file name directly in that directory, so the cluster would not notice image updates and old symlinks could become dangling. After upgrading, you may want to remove those dangling symlinks (that was the case already when you wanted to stop deploying an image).
  
-+    with subtest("journal namespaces"):
-+      namespaced.wait_for_unit("multi-user.target")
-+      namespaced.succeed("grep -Fx 'Storage=volatile' /etc/systemd/journald@namespace-test.conf")
-+      namespaced.systemctl("start log-for-namespace-test.service")
-+      namespaced.wait_until_succeeds("journalctl --namespace=namespace-test --grep=hello-from-namespace-test")
-+      namespaced.succeed("systemctl is-active systemd-journald@namespace-test.service")
-+      # volatile storage lands under /run, not /var
-+      namespaced.succeed("find /run/log/journal/$(cat /etc/machine-id).namespace-test -name '*.journal' | grep -q .")
-+      namespaced.fail("find /var/log/journal/$(cat /etc/machine-id).namespace-test -name '*.journal' | grep -q .")
-+      # the default namespace must not see it
-+      namespaced.fail("journalctl --grep=hello-from-namespace-test")
++- [`services.journald.namespaces`](#opt-services.journald.namespaces) allows declaring systemd-journald namespaces with their own `journald@<name>.conf`. Assign services to them with `serviceConfig.LogNamespace`.
 +
-+
-     with subtest("container systemd-journald-audit not running"):
-       containerCheck.wait_for_unit("multi-user.target");
-       containerCheck.wait_until_succeeds("systemctl -M c1 is-active default.target");
+ - `programs.regreet` has been renamed to `services.displayManager.regreet`.
+ 
+ - `services.harmonia` gained [`gc`](#opt-services.harmonia.gc.enable) options that run `harmonia-gc`, a faster reimplementation of `nix-collect-garbage`, either on demand via `harmonia-gc.service` or on a timer with `services.harmonia.gc.automatic` as an alternative to `nix.gc.automatic`.
