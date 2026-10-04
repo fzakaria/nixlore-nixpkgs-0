@@ -1,38 +1,41 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/38] php86Extensions.luasandbox: mark broken
-Date: Sun, 04 Oct 2026 22:08:07 +0000
-Message-ID: <570303.patch.26f441c48204@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/38] php86Extensions.msgpack: mark broken
+Date: Sun, 04 Oct 2026 22:08:08 +0000
+Message-ID: <570303.patch.4225347b00b9@nixpkgs.nixlore.dev>
 In-Reply-To: <570303@nixpkgs.nixlore.dev>
 References: <570303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/26f441c482040d97b410545bfa22c6df47a9f419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303/commits/4225347b00b9b8c451d0c2914a192e8a8b8bc09b
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb6f82bcefb7691039d8235b22be158059582f4c)
+(cherry picked from commit d61da723d7023a0b05613dabeedbce730947fe0a)
 ---
- pkgs/development/php-packages/luasandbox/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/php-packages/msgpack/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/luasandbox/default.nix b/pkgs/development/php-packages/luasandbox/default.nix
-index b1d388fe0e9d..16723103d88d 100644
---- a/pkgs/development/php-packages/luasandbox/default.nix
-+++ b/pkgs/development/php-packages/luasandbox/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
+diff --git a/pkgs/development/php-packages/msgpack/default.nix b/pkgs/development/php-packages/msgpack/default.nix
+index df746a99829b..d5284836973a 100644
+--- a/pkgs/development/php-packages/msgpack/default.nix
++++ b/pkgs/development/php-packages/msgpack/default.nix
+@@ -1,4 +1,8 @@
+-{ buildPecl, lib }:
++{
++  buildPecl,
++  lib,
 +  php,
-   buildPecl,
-   fetchFromGitHub,
-   pkg-config,
-@@ -21,6 +22,7 @@ buildPecl rec {
-   buildInputs = [ lua51Packages.lua ];
++}:
+ 
+ buildPecl rec {
+   version = "3.0.0";
+@@ -7,6 +11,7 @@ buildPecl rec {
+   sha256 = "sha256-VTBqhHl9OZxrJpGB7EhGNPGL6hMwu9nXQFBDxZfeac0=";
  
    meta = {
 +    broken = lib.versionAtLeast php.version "8.6";
-     description = "Extension for PHP 7 and PHP 8 to allow safely running untrusted Lua 5.1 code from within PHP";
-     license = lib.licenses.mit;
-     homepage = "https://www.mediawiki.org/wiki/LuaSandbox";
+     changelog = "https://pecl.php.net/package-info.php?package=msgpack&version=${version}";
+     description = "PHP extension for interfacing with MessagePack";
+     homepage = "https://github.com/msgpack/msgpack-php";
