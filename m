@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 4.0.6 -> 4.2.0
-Date: Sun, 04 Oct 2026 15:59:26 +0000
-Message-ID: <570200.c5981853756@nixpkgs.nixlore.dev>
-In-Reply-To: <570200@nixpkgs.nixlore.dev>
-References: <570200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: fix build
+Date: Sun, 04 Oct 2026 15:59:40 +0000
+Message-ID: <570142.c5981855871@nixpkgs.nixlore.dev>
+In-Reply-To: <570142@nixpkgs.nixlore.dev>
+References: <570142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570200#issuecomment-5981853756
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570142#issuecomment-5981855871
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 570200`
-Commit: `6c225c9bfaad01d682d40271ed650830b13d22d3`
+Command: `nixpkgs-review pr 570142`
+Commit: `ad35347eae0ba95c684843a06805f32333858986`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- python313Packages.pyenphase
-- python314Packages.pyenphase
-- tests.home-assistant-components.enphase_envoy
+- mistral-vibe
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- mistral-vibe
