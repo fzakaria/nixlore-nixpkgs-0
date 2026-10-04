@@ -1,40 +1,45 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tzdata: only use `bashNonInteractive` where available
-Date: Sun, 04 Oct 2026 15:32:51 +0000
-Message-ID: <570196.patch.9075ff068912@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tcl: only use `bashNonInteractive` where available
+Date: Sun, 04 Oct 2026 15:32:52 +0000
+Message-ID: <570196.patch.fb74e28e384e@nixpkgs.nixlore.dev>
 In-Reply-To: <570196@nixpkgs.nixlore.dev>
 References: <570196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570196/commits/9075ff0689125348f63ef34284f2ca5b5ff79a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570196/commits/fb74e28e384eca29a1234fd72cce4b21bf1fb84e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bashNonInteractive` is not available on MinGW, so `tzdata` could not
-be cross-compiled for Windows. Leave it out on platforms where it is
+`bashNonInteractive` is not available on MinGW, so `tcl` could not be
+cross-compiled for Windows. Leave it out on platforms where it is
 unavailable.
 
 This is a no-op for every platform that has `bashNonInteractive`.
 ---
- pkgs/by-name/tz/tzdata/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/tcl/generic.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 1d6cb31e1d2b..2fc9af7ca4f8 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -36,7 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index 9e0222089ffc..62627b8caa81 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -73,12 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
+     buildPackages.tcl
    ];
-   propagatedBuildOutputs = [ ];
  
--  buildInputs = [ bashNonInteractive ]; # for 'tzselect'
+-  buildInputs = [
+-    bashNonInteractive
+-  ]
+-  ++ lib.optionals (lib.versionAtLeast version "9.0") [
+-    zlib
+-  ];
 +  buildInputs =
-+    # For `tzselect`'s shebang. Where `bashNonInteractive` is unavailable
-+    # (e.g. MinGW), `tzselect` keeps its `#!/bin/bash`, which is fine for now
-+    # as we're not going to run it there anyways.
-+    lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
++    lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
++    ++ lib.optionals (lib.versionAtLeast version "9.0") [
++      zlib
++    ];
  
    strictDeps = true;
  
