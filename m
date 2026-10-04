@@ -1,55 +1,159 @@
-From: "0xgsvs" <0xgsvs@users.noreply.github.com>
+From: "0xgsvs" <venkat.subrahmanyam.34@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solana-platform-tools: init at 1.57
-Date: Sun, 04 Oct 2026 12:13:56 +0000
-Message-ID: <570137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solana-platform-tools: init at 1.57
+Date: Sun, 04 Oct 2026 12:13:57 +0000
+Message-ID: <570137.patch.77b5ea5966d3@nixpkgs.nixlore.dev>
+In-Reply-To: <570137@nixpkgs.nixlore.dev>
+References: <570137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570137/commits/77b5ea5966d39385cdffdcd929d40e748159ce8a
 X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overview
-Platform tools is the toolchain behind cargo-build-sbf — the compiler that turns Solana programs into SBF (Solana Bytecode Format), the bytecode executed by the Solana runtime.
-
-It's built local-first and offline-ready — a single prebuilt tarball per platform (Linux x86_64/aarch64, macOS x86_64/aarch64), versioned as v1.xx, which cargo-build-sbf fetches and unpacks on demand instead of compiling a cross-toolchain from scratch.
-
-Homepage: https://github.com/anza-xyz/platform-tools
-Repo: https://github.com/anza-xyz/platform-tools
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570137
-base-commit: 41a5f2d024c835b961344e9251113613492170cf
+ .../package-versions.nix                      | 102 ++++++++++++++++++
+ .../so/solana-platform-tools/package.nix      |   7 ++
+ pkgs/top-level/all-packages.nix               |   5 +
+ 3 files changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/so/solana-platform-tools/package-versions.nix
+ create mode 100644 pkgs/by-name/so/solana-platform-tools/package.nix
+
+diff --git a/pkgs/by-name/so/solana-platform-tools/package-versions.nix b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
+new file mode 100644
+index 000000000000..d8d540750aef
+--- /dev/null
++++ b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  openssl,
++  zlib,
++  libffi,
++  ncurses,
++  xz,
++}:
++
++let
++  # https://github.com/anza-xyz/platform-tools/releases
++  hashes = {
++    "1.54" = {
++      linux-x86_64 = "sha256-/MQWMcf3dWG/VBIhi/KXUB3M8DBeooDzOPCs4qq58x4=";
++      linux-aarch64 = "sha256-9igS3Za2scjg4s9ncUaRLFjIPpXXYsMOiSMNZp+cLmo=";
++      osx-x86_64 = "sha256-0ctxZYkgB9Ea1y/e0Wx2km5d+p/yhv49mZRAwa80p1g=";
++      osx-aarch64 = "sha256-HIs69ehhThxFk5OpXFsZv7zI7ROCKhy1OfrmhHH5v7s=";
++    };
++    "1.57" = {
++      linux-x86_64 = "sha256-sPevEErfcm//KmoJ6i6y8tKWXJIpX01ziMCNFA4MKwA=";
++      linux-aarch64 = "sha256-8vMckyXLLQAkTfI7ShoJBOUYGc7EnTkjWj7T7iMgN10=";
++      osx-x86_64 = "sha256-5vYjGxSeZK1swSYF0PmTQFzlWGKqREBsAjVjFZ+MPK8=";
++      osx-aarch64 = "sha256-SMMsLsOsNym1yvH91sQUVJYSXt8EOyZisFhr+8kys0o=";
++    };
++  };
++
++  mkPlatformTools =
++    version:
++    stdenv.mkDerivation (finalAttrs: {
++      pname = "solana-platform-tools";
++      inherit version;
++      __structuredAttrs = true;
++      strictDeps = true;
++
++      src =
++        let
++          arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x86_64";
++          platform = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
++        in
++        fetchurl {
++          url = "https://github.com/anza-xyz/platform-tools/releases/download/v${finalAttrs.version}/platform-tools-${platform}-${arch}.tar.bz2";
++          hash = hashes.${version}."${platform}-${arch}";
++        };
++
++      # The archive extracts several top-level directories (llvm/, rust/, env-vars/).
++      sourceRoot = ".";
++
++      nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++      buildInputs = [
++        stdenv.cc.cc.lib
++        zlib
++        libffi
++        ncurses
++        xz
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
++
++      dontConfigure = true;
++      dontBuild = true;
++      dontStrip = true;
++
++      installPhase = ''
++        runHook preInstall
++        mkdir -p $out
++        for dir in llvm rust env-vars; do
++          [ -d "$dir" ] && cp -r "$dir" $out/
++        done
++        [ -f version.md ] && cp version.md $out/
++        runHook postInstall
++      '';
++
++      # python310 is not present in nixpkgs and lldb depend on it.
++      # do not ship debug related things until this is resolved
++      # https://github.com/anza-xyz/platform-tools/pull/109
++      preFixup = ''
++        find $out/llvm/lib -maxdepth 1 -name 'liblldb*' -delete
++        find $out/llvm/bin -maxdepth 1 \
++          \( -name 'lldb*' -o -name 'solana-lldb' -o -name 'solana_commands' \
++             -o -name 'rust_types.py' -o -name 'solana_*.py' \) -delete
++        rm -rf $out/llvm/lib/python3.*
++      '';
++
++      meta = {
++        description = "Solana SBF platform tools (LLVM + Rust toolchain)";
++        homepage = "https://github.com/anza-xyz/platform-tools";
++        changelog = "https://github.com/anza-xyz/platform-tools/releases/tag/v${finalAttrs.version}";
++        license = lib.licenses.asl20;
++        maintainers = with lib.maintainers; [ _0xgsvs ];
++        platforms = lib.platforms.unix;
++        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++      };
++    });
++in
++{
++  solana-platform-tools_154 = mkPlatformTools "1.54";
++  solana-platform-tools_157 = mkPlatformTools "1.57";
++
++  solana-platform-tools_latest = mkPlatformTools "1.57";
++}
+diff --git a/pkgs/by-name/so/solana-platform-tools/package.nix b/pkgs/by-name/so/solana-platform-tools/package.nix
+new file mode 100644
+index 000000000000..334d352a0f3c
+--- /dev/null
++++ b/pkgs/by-name/so/solana-platform-tools/package.nix
+@@ -0,0 +1,7 @@
++{
++  callPackage,
++}:
++
++# This file only re-exports the newest version by name, so that
++# `pkgs.solana-platform-tools` points at it.
++(callPackage ./package-versions.nix { }).solana-platform-tools_latest
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa34cee341ef..09beb167ae60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1922,6 +1922,11 @@ with pkgs;
+     tracy_0_13
+     ;
+ 
++  inherit (callPackages ../by-name/so/solana-platform-tools/package-versions.nix { })
++    solana-platform-tools_154
++    solana-platform-tools_157
++    ;
++
+   uusi = haskell.lib.compose.justStaticExecutables haskellPackages.uusi;
+ 
+   uutils-coreutils-noprefix = uutils-coreutils.override { prefix = null; };
