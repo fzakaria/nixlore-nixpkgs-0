@@ -1,50 +1,49 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "alorans" <alorans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.287 -> 2.1.289
-Date: Sun, 04 Oct 2026 08:09:09 +0000
-Message-ID: <570089.c5977977666@nixpkgs.nixlore.dev>
-In-Reply-To: <570089@nixpkgs.nixlore.dev>
-References: <570089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zigscient: init at 0.17.0
+Date: Sun, 04 Oct 2026 08:17:14 +0000
+Message-ID: <570091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570089#issuecomment-5977977666
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570091
+X-GitHub-Login: alorans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The popular [ZLS language server](https://github.com/zigtools/zls) cannot be upgraded to Zig version 0.17 due to blocking changes with the build system, as explained in the [release notes](https://ziglang.org/download/0.17.0/release-notes.html#Build-Server-Protocol). In the meantime, it is useful to have an alternate LSP available for Zig users. [Zigscient](https://github.com/llogick/zigscient) is one such option.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+## Things done
 
-Command: `nixpkgs-review pr 570089`
-Commit: [`35e4885d17800428e7cc03c9cebc609ff87727cf`](https://github.com/NixOS/nixpkgs/commit/35e4885d17800428e7cc03c9cebc609ff87727cf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35e4885d17800428e7cc03c9cebc609ff87727cf..pull/570089/head))
-Merge: [`d9af6e81f2d98b17ade13a31a9eff8520ebe41f7`](https://github.com/NixOS/nixpkgs/commit/d9af6e81f2d98b17ade13a31a9eff8520ebe41f7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/37187685370/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/570091
+base-commit: 91c7777088e8228f53818827de9744188bc45dc8
