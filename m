@@ -1,18 +1,18 @@
 From: "sia" <sia@nixos>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.code-helper-nvim: init at 0-unstable-2026-10-04
-Date: Sun, 04 Oct 2026 04:11:34 +0000
-Message-ID: <570050.patch.a09cb142e553@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.carderne-pi-nvim: init at 0.2.5
+Date: Sun, 04 Oct 2026 04:11:35 +0000
+Message-ID: <570050.patch.47d830db3fca@nixpkgs.nixlore.dev>
 In-Reply-To: <570050@nixpkgs.nixlore.dev>
 References: <570050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570050/commits/a09cb142e553d21df68f135bedaaa6c29d8864be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570050/commits/47d830db3fca6d975170e43fecc89c5593629690
 X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sergioia-dev/code-helper-nvim
+https://github.com/carderne/pi-nvim
 
 Assisted-by: Pi 0.86.1 (deepseek-flash)
 ---
@@ -21,39 +21,39 @@ Assisted-by: Pi 0.86.1 (deepseek-flash)
  2 files changed, 15 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 24d88fd3e4f8..ae106d4c359c 100644
+index ae106d4c359c..ff5479391377 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -3567,6 +3567,20 @@ final: prev: {
+@@ -2323,6 +2323,20 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
-+  code-helper-nvim = buildVimPlugin {
-+    pname = "code-helper-nvim";
-+    version = "0-unstable-2026-10-04";
++  carderne-pi-nvim = buildVimPlugin {
++    pname = "carderne-pi-nvim";
++    version = "0.2.5";
 +    src = fetchFromGitHub {
-+      owner = "sergioia-dev";
-+      repo = "code-helper-nvim";
-+      rev = "318856be95cafd863c7a1983a1b7381c6454b906";
-+      hash = "sha256-OHrZiroVLJEmUKIzuw8l59Ql3Xmv8rImrqtGof9DiUM=";
++      owner = "carderne";
++      repo = "pi-nvim";
++      tag = "v0.2.5";
++      hash = "sha256-1ZpHYfpgdezwM5go5KAPhjPeKDIgKgmVSCVGgbPv63o=";
 +    };
-+    meta.homepage = "https://github.com/sergioia-dev/code-helper-nvim/";
++    meta.homepage = "https://github.com/carderne/pi-nvim/";
 +    meta.license = getLicenseFromSpdxId "MIT";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   codecompanion-history-nvim = buildVimPlugin {
-     pname = "codecompanion-history.nvim";
-     version = "0-unstable-2026-01-22";
+   catppuccin-nvim = buildVimPlugin {
+     pname = "catppuccin-nvim";
+     version = "2.0.0";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index f34a5d4a7177..df6b7cf01803 100644
+index df6b7cf01803..a6e2b9e093b9 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -253,6 +253,7 @@ https://github.com/iamcco/coc-tailwindcss/,,
- https://github.com/neoclide/coc.nvim/,release,
- https://github.com/ahf/cocci-syntax/,,
- https://github.com/manicmaniac/coconut.vim/,,
-+https://github.com/sergioia-dev/code-helper-nvim/,,
- https://github.com/ravitemer/codecompanion-history.nvim/,,
- https://github.com/franco-ruggeri/codecompanion-lualine.nvim/,,
- https://github.com/franco-ruggeri/codecompanion-spinner.nvim/,,
+@@ -164,6 +164,7 @@ https://github.com/kwkarlwang/bufresize.nvim/,,
+ https://github.com/bullets-vim/bullets.vim/,,
+ https://github.com/itchyny/calendar.vim/,,
+ https://github.com/bkad/camelcasemotion/,,
++https://github.com/carderne/pi-nvim/,,carderne-pi-nvim
+ https://github.com/catppuccin/nvim/,,catppuccin-nvim
+ https://github.com/catppuccin/vim/,,catppuccin-vim
+ https://github.com/tyru/caw.vim/,,
