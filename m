@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.236.0.5 -> 1.237.1.0
-Date: Sun, 04 Oct 2026 15:39:35 +0000
-Message-ID: <565387.r5406911819@nixpkgs.nixlore.dev>
-In-Reply-To: <565387@nixpkgs.nixlore.dev>
-References: <565387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.islpy: 2026.1 -> 2026.2.2
+Date: Sun, 04 Oct 2026 15:47:56 +0000
+Message-ID: <565275.rc4178313222@nixpkgs.nixlore.dev>
+In-Reply-To: <565275.patch.68161dd4ed36@nixpkgs.nixlore.dev>
+References: <565275@nixpkgs.nixlore.dev> <565275.patch.68161dd4ed36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565387#pullrequestreview-5406911819
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275#discussion_r4178313222
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
+> @@ -20,16 +20,29 @@
+> [...]
+> +  ''
+> +  # nanobind < 3.0 compat
+> +  + ''
+> +    substituteInPlace stubgen/stubgen.py \
+> +      --replace-fail \
+> +        "self.bind(" \
+> +        "self.import_object("
+> +  '';
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+is this patch forward compatible?
