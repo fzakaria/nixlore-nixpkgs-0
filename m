@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.22.0 -> 0.23.0
-Date: Sun, 04 Oct 2026 14:56:13 +0000
-Message-ID: <570028.merged.1791125773@nixpkgs.nixlore.dev>
-In-Reply-To: <570028@nixpkgs.nixlore.dev>
-References: <570028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maddy: 0.9.5 -> 0.9.6
+Date: Sun, 04 Oct 2026 15:05:11 +0000
+Message-ID: <569987.r5406802799@nixpkgs.nixlore.dev>
+In-Reply-To: <569987@nixpkgs.nixlore.dev>
+References: <569987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570028
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569987#pullrequestreview-5406802799
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfee118a719522e060afa6bba54d5bb96e3b533b.
+Approved.
+
+Looks good.
+
+https://github.com/foxcpp/maddy/releases/tag/v0.9.6
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569987 --tests`
+Commit: `827799ce05a37176ba893140f9a3eea86d1c10bc`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 tests built:
+
+- maddy.tests.nixos.unencrypted
+- maddy.tests.nixos.tls
+
+  ✅ 1 package built:
+
+- maddy
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
