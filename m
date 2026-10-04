@@ -1,48 +1,80 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazysql: modernize
-Date: Sun, 04 Oct 2026 03:48:08 +0000
-Message-ID: <570040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazysql: modernize
+Date: Sun, 04 Oct 2026 03:48:09 +0000
+Message-ID: <570040.patch.10dc99a59a55@nixpkgs.nixlore.dev>
+In-Reply-To: <570040@nixpkgs.nixlore.dev>
+References: <570040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570040/commits/10dc99a59a55dcb581a86e669353cdee67403fb5
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570040
-base-commit: 41299668ef07628159d954f20fe3e18af23884c0
+ pkgs/by-name/la/lazysql/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
+index fd4472b113c0..c9fe82c40c8a 100644
+--- a/pkgs/by-name/la/lazysql/package.nix
++++ b/pkgs/by-name/la/lazysql/package.nix
+@@ -3,41 +3,45 @@
+   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+-  testers,
+-  lazysql,
+   libx11,
+-  darwin ? null,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "lazysql";
+   version = "0.5.9";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "jorgerojas26";
+     repo = "lazysql";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-A9arRNJXJGbb1xuSknTVhNNe+KGxFdtv4Qhpe9stRF8=";
+   };
+ 
+   vendorHash = "sha256-g2gXH0PzleT77ycLosflk7gyHL59mFtDD/6ImWtGg7o=";
+ 
+   ldflags = [
+-    "-X main.version=${version}"
++    "-X main.version=${finalAttrs.version}"
+   ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = lazysql;
+-    command = "lazysql --version";
+-  };
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    writableTmpDirAsHomeHook
++  ];
++  versionCheckKeepEnvironment = [ "HOME" ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Cross-platform TUI database management tool written in Go";
+     homepage = "https://github.com/jorgerojas26/lazysql";
++    changelog = "https://github.com/jorgerojas26/lazysql/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     mainProgram = "lazysql";
+   };
+-}
++})
