@@ -1,15 +1,31 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers.writeNu: fix scripts given as a file
-Date: Sun, 04 Oct 2026 22:04:17 +0000
-Message-ID: <570257.merged.1791151457@nixpkgs.nixlore.dev>
-In-Reply-To: <570257@nixpkgs.nixlore.dev>
-References: <570257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: lsfgSupport
+Date: Sun, 04 Oct 2026 22:04:49 +0000
+Message-ID: <570296.rc4179517402@nixpkgs.nixlore.dev>
+In-Reply-To: <570296.rc4179486546@nixpkgs.nixlore.dev>
+References: <570296@nixpkgs.nixlore.dev> <570296.rc4179486546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570257
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570296#discussion_r4179517402
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46c2a7270d08cd5c97a6638126d08641120402a3.
+> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
+> @@ -65,7 +66,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>      substituteInPlace faugus/path_manager.py \
+> -      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+> +      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
+> +  ''
+> +  + lib.optionalString lsfgSupport ''
+> +    substituteInPlace faugus/path_manager.py \
+>        --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
+>        --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
+
+Whoops, should be:
+
+```
+--replace-fail "/usr/lib/liblsfg-vk-layer.so" "${lsfg-vk}/lib/liblsfg-vk-layer.so"
+```
