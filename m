@@ -1,27 +1,15 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: lsfgSupport
-Date: Sun, 04 Oct 2026 21:57:07 +0000
-Message-ID: <570296.rc4179488945@nixpkgs.nixlore.dev>
-In-Reply-To: <570296.rc4179486546@nixpkgs.nixlore.dev>
-References: <570296@nixpkgs.nixlore.dev> <570296.rc4179486546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hipfort: modernize
+Date: Sun, 04 Oct 2026 21:57:14 +0000
+Message-ID: <570228.merged.1791151034@nixpkgs.nixlore.dev>
+In-Reply-To: <570228@nixpkgs.nixlore.dev>
+References: <570228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570296#discussion_r4179488945
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570228
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-> @@ -65,7 +66,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
->      substituteInPlace faugus/path_manager.py \
-> -      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
-> +      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
-> +  ''
-> +  + lib.optionalString lsfgSupport ''
-> +    substituteInPlace faugus/path_manager.py \
->        --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
->        --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
-
-Thanks!
+Merged into master as ff1829b38c005d0f164f535232efbe7f96631f31.
