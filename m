@@ -1,102 +1,41 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: swtpm when building in QEMU
-Date: Sun, 04 Oct 2026 13:19:18 +0000
-Message-ID: <570146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint: 10.11.0 -> 10.12.0
+Date: Sun, 04 Oct 2026 13:21:55 +0000
+Message-ID: <570143.c5980408841@nixpkgs.nixlore.dev>
+In-Reply-To: <570143@nixpkgs.nixlore.dev>
+References: <570143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570146
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570143#issuecomment-5980408841
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-* enable binfmt
-* `nix-build "<nixpkgs>" -A swtmp --option system linux-aarch64`
-
-It seems the build 'itself' succeeds but the tests fail
-
-### Can Hydra reproduce this build failure?
-
-Hydra doesn’t try to build the package.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-```console
-FAIL: test_commandline
-======================
-
-cat: /build/tmp.zzRdvUEpxp/swtpm.pid: No such file or directory
-cat: /build/tmp.zzRdvUEpxp/swtpm.pid: No such file or directory
-Error: pid file contains unexpected PID value.
-expected: 23675
-cat: /build/tmp.zzRdvUEpxp/swtpm.pid: No such file or directory
-actual  : 
-FAIL test_commandline (exit status: 1)
-
-FAIL: test_ctrlchannel
-======================
-
-Error: Socket TPM did not write pidfile.
-FAIL test_ctrlchannel (exit status: 1)
-
-FAIL: test_ctrlchannel2
-=======================
-
-swtpm: seccomp_load failed with errno 125: Operation canceled
-Error: Chardev TPM did not write pidfile.
-FAIL test_ctrlchannel2 (exit status: 1)
-
-FAIL: test_ctrlchannel3
-=======================
-
-Error: CMD_SET_DATAFD failed: Connecting to server at : /build/tmp.WZiXlTmrTB/sock
-Sending data fd over ctrl fd...
-__Exception:  (<class 'ConnectionResetError'>, ConnectionResetError(104, 'Connection >
-FAIL test_ctrlchannel3 (exit status: 1)
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.7, NixOS, 26.11 (Zokor), 26.11.20260923.4975466`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/home/aengelen/nixpkgs`
-
-### Notify maintainers
-
-@baloo
+Command: `nixpkgs-review pr 570143 --tests`
+Commit: `883555aa775880ad38454c952a575e734ea25604`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ✅ 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- eslint
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570146
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- eslint
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- eslint
