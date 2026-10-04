@@ -1,59 +1,42 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di: modernize
-Date: Sun, 04 Oct 2026 03:51:05 +0000
-Message-ID: <570042.patch.c6e16166348d@nixpkgs.nixlore.dev>
-In-Reply-To: <570042@nixpkgs.nixlore.dev>
-References: <570042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmalloc: 0.7.5 -> 0.7.6
+Date: Sun, 04 Oct 2026 03:53:02 +0000
+Message-ID: <570036.c5976311175@nixpkgs.nixlore.dev>
+In-Reply-To: <570036@nixpkgs.nixlore.dev>
+References: <570036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570042/commits/c6e16166348d2cb6782431d798e503aefc11ed97
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570036#issuecomment-5976311175
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/di/di/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/di/package.nix b/pkgs/by-name/di/di/package.nix
-index fe45f1438216..1c70f8a734a4 100644
---- a/pkgs/by-name/di/di/package.nix
-+++ b/pkgs/by-name/di/di/package.nix
-@@ -2,23 +2,31 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  versionCheckHook,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "di";
-   version = "6.2.2.2";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
--    url = "mirror://sourceforge/diskinfo-di/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Ge7rfrytMGGueBTNrlWTrM+yuyYc4keVpgSigsv8YP4=";
-+    url = "mirror://sourceforge/diskinfo-di/di-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Ge7rfrytMGGueBTNrlWTrM+yuyYc4keVpgSigsv8YP4=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Disk information utility; displays everything 'df' does and more";
-     homepage = "https://diskinfo-di.sourceforge.io/";
-     license = lib.licenses.zlib;
-     platforms = lib.platforms.all;
-+    mainProgram = "di";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570036`
+Commit: [`2647afb54948b4607929909de97629ffa1bb9bc1`](https://github.com/NixOS/nixpkgs/commit/2647afb54948b4607929909de97629ffa1bb9bc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2647afb54948b4607929909de97629ffa1bb9bc1..pull/570036/head))
+Merge: [`40dab6247415950df33abfc726827f645d1e050a`](https://github.com/NixOS/nixpkgs/commit/40dab6247415950df33abfc726827f645d1e050a)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/37175007255/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- snmalloc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- snmalloc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- snmalloc
