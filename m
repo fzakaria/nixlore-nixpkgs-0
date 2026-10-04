@@ -1,24 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt6.qtmultimedia: fix PipeWire runtime loading
-Date: Sun, 04 Oct 2026 16:20:07 +0000
-Message-ID: <569859.rc4178414558@nixpkgs.nixlore.dev>
-In-Reply-To: <569859.patch.1035fcecc336@nixpkgs.nixlore.dev>
-References: <569859@nixpkgs.nixlore.dev> <569859.patch.1035fcecc336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.9.66 -> 0.9.74
+Date: Sun, 04 Oct 2026 16:42:13 +0000
+Message-ID: <569977.c5982199454@nixpkgs.nixlore.dev>
+In-Reply-To: <569977@nixpkgs.nixlore.dev>
+References: <569977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569859#discussion_r4178414558
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569977#issuecomment-5982199454
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia/default.nix
-> @@ -65,6 +65,13 @@ qtModule {
->      ./windows-resolve-function-name.patch
->    ];
->  
-> +  # QLibrary loads through QtCore, so QtMultimedia's RUNPATH cannot supply this.
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> +    substituteInPlace src/multimedia/pipewire/qpipewire_symbolloader.cpp \
+## `nixpkgs-review` result
 
-This should probably be a patch processed with `replaceVars`, would help avoid the excessive quoting.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569977`
+Commit: `966fe6df5b55ff1e305f49abc3fa799f3a264190`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- graphify
