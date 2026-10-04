@@ -1,15 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "jbiel" <jbiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-hub: add darwin support
-Date: Sun, 04 Oct 2026 00:28:59 +0000
-Message-ID: <566473.c5974996305@nixpkgs.nixlore.dev>
-In-Reply-To: <566473@nixpkgs.nixlore.dev>
-References: <566473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libddwaf: init at 2.0.1
+Date: Sun, 04 Oct 2026 00:55:23 +0000
+Message-ID: <566330.rc4175600082@nixpkgs.nixlore.dev>
+In-Reply-To: <566330.rc4174221257@nixpkgs.nixlore.dev>
+References: <566330@nixpkgs.nixlore.dev> <566330.rc4174221257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566473#issuecomment-5974996305
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566330#discussion_r4175600082
+X-GitHub-Login: jbiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BohdanTkachenko please see https://github.com/NixOS/nixpkgs/pull/566473#pullrequestreview-5402991988
+> diff --git a/pkgs/by-name/li/libddwaf/package.nix b/pkgs/by-name/li/libddwaf/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    EOF
+> +    substituteInPlace cmake/shared.cmake --replace-fail '-static-libstdc++' '-lstdc++'
+> +  '';
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "LIBDDWAF_TESTING" false)
+> +    (lib.cmakeBool "LIBDDWAF_BUILD_STATIC" false)
+> +    (lib.cmakeFeature "GIT_COMMIT" "affa1897d1613e36258ce0e68d7eb0fbd5ffa4bf")
+
+Thanks, this has been addressed.
