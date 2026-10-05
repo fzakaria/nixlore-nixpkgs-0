@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: fix device model lookup for armv7
-Date: Sun, 04 Oct 2026 22:11:06 +0000
-Message-ID: <562501.c5984985155@nixpkgs.nixlore.dev>
-In-Reply-To: <562501@nixpkgs.nixlore.dev>
-References: <562501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.21.1 -> 1.24.0
+Date: Mon, 05 Oct 2026 22:04:31 +0000
+Message-ID: <562300.c6004014520@nixpkgs.nixlore.dev>
+In-Reply-To: <562300@nixpkgs.nixlore.dev>
+References: <562300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562501#issuecomment-5984985155
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562300#issuecomment-6004014520
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius do you mind taking a look at this one?
+Well we can't backport as this upgrade would have breaking changes.
