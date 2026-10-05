@@ -1,36 +1,36 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] redis: drop unused lua input
-Date: Mon, 05 Oct 2026 21:01:44 +0000
-Message-ID: <570626.patch.5c3cc474b64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] valkey: drop unused lua input
+Date: Mon, 05 Oct 2026 21:01:45 +0000
+Message-ID: <570626.patch.295e57ca42db@nixpkgs.nixlore.dev>
 In-Reply-To: <570626@nixpkgs.nixlore.dev>
 References: <570626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570626/commits/5c3cc474b64f5327ad78b26859368a02c8284b29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570626/commits/295e57ca42dbc8dddf652f878eb6867f9d7e2fbf
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/redis/package.nix | 11 ++++-------
+ pkgs/by-name/va/valkey/package.nix | 11 ++++-------
  1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
-index 89dc58763bd0..2cf4b99344b7 100644
---- a/pkgs/by-name/re/redis/package.nix
-+++ b/pkgs/by-name/re/redis/package.nix
-@@ -4,7 +4,6 @@
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index b6cfce9139d4..977d28e9e696 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
    fetchFromGitHub,
-   fetchpatch2,
-   apple-sdk,
 -  lua,
    jemalloc,
    pkg-config,
    nixosTests,
-@@ -62,12 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-   ];
+@@ -38,12 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
  
 -  buildInputs = [
 -    lua
@@ -43,5 +43,5 @@ index 89dc58763bd0..2cf4b99344b7 100644
 +    ++ lib.optional withSystemd systemd
 +    ++ lib.optional tlsSupport openssl;
  
-   # More cross-compiling fixes.
-   makeFlags = [
+   strictDeps = true;
+ 
