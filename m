@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tela-circle-icon-theme: 2025-02-10 -> 2026-07-07
-Date: Mon, 05 Oct 2026 21:30:47 +0000
-Message-ID: <570253.merged.1791235847@nixpkgs.nixlore.dev>
-In-Reply-To: <570253@nixpkgs.nixlore.dev>
-References: <570253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 4.9.0 -> 4.10.0
+Date: Mon, 05 Oct 2026 21:36:18 +0000
+Message-ID: <570115.merged.1791236178@nixpkgs.nixlore.dev>
+In-Reply-To: <570115@nixpkgs.nixlore.dev>
+References: <570115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570253
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570115
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 37b03818e0dbfde29dc36cc56917e9b5dd98912a.
+Merged into master as 6f17f66229b26793244aa018616bb6c26909ed2e.
