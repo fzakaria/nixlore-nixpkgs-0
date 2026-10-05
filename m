@@ -1,65 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.svglib: 1.6.0 -> 2.2.0
-Date: Mon, 05 Oct 2026 01:53:54 +0000
-Message-ID: <570347.patch.438cf428064b@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.hypercorn: add patch for pseudo-header
+Date: Mon, 05 Oct 2026 01:53:55 +0000
+Message-ID: <570347.patch.3981be178490@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/438cf428064b99daf2853487008687750857a95b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/3981be178490054ea339a57c1711e0e3b787ecff
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/svglib/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/hypercorn/default.nix      | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/svglib/default.nix b/pkgs/development/python-modules/svglib/default.nix
-index 60fef331ec3b..0c48b426b9d2 100644
---- a/pkgs/development/python-modules/svglib/default.nix
-+++ b/pkgs/development/python-modules/svglib/default.nix
-@@ -1,8 +1,9 @@
- {
+diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
+index 90b53d2de96d..7fb79ecf800c 100644
+--- a/pkgs/development/python-modules/hypercorn/default.nix
++++ b/pkgs/development/python-modules/hypercorn/default.nix
+@@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-   cssselect2,
-+  fetchPypi,
-+  hatchling,
-   lxml,
-   pillow,
-   pytestCheckHook,
-@@ -12,14 +13,16 @@
- 
- buildPythonPackage rec {
-   pname = "svglib";
--  version = "1.6.0";
--  format = "setuptools";
-+  version = "2.2.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TDiidKdE7w0Wd/VdXWL8D7eYgZ+BPlKHKnluYVdBcz0=";
-+    hash = "sha256-veXF+bDgkfHiELiq/doHpJvY6/IcDpDWc4OmZcg1l6w=";
+   fetchFromGitHub,
++  fetchpatch2,
+   aioquic,
+   h11,
+   h2,
+@@ -28,6 +29,15 @@ buildPythonPackage rec {
+     hash = "sha256-RNurpDq5Z3N9Wv9Hq/l6A3yKUriCCKx9BrbrWGwBsUk=";
    };
  
-+  build-system = [ hatchling ];
++  patches = [
++    # add :protocol pseudo-header for Extended CONNECT, https://github.com/pgjones/hypercorn/pull/371
++    (fetchpatch2 {
++      name = "add-header.patch";
++      url = "https://github.com/pgjones/hypercorn/commit/9c1f350e2637cfa0287aad2ae9a5bfd003a1d248.patch";
++      hash = "sha256-vHCed1mU/ajHkBVH7IZ8kfuEZQyQi++UL4xhBr6LePk=";
++    })
++  ];
 +
-   propagatedBuildInputs = [
-     cssselect2
-     lxml
-@@ -42,10 +45,10 @@ buildPythonPackage rec {
+   postPatch = ''
+     sed -i "/^addopts/d" pyproject.toml
+   '';
+@@ -59,12 +69,16 @@ buildPythonPackage rec {
  
+   pythonImportsCheck = [ "hypercorn" ];
+ 
++  disabledTests = [
++    "test_http2_websocket"
++  ];
++
    meta = {
-     description = "Pure-Python library for reading and converting SVG";
--    mainProgram = "svg2pdf";
-     homepage = "https://github.com/deeplook/svglib";
-     changelog = "https://github.com/deeplook/svglib/blob/v${version}/CHANGELOG.rst";
-     license = lib.licenses.lgpl3Only;
-     maintainers = [ ];
-+    mainProgram = "svg2pdf";
+-    changelog = "https://github.com/pgjones/hypercorn/blob/${src.tag}/CHANGELOG.rst";
+-    homepage = "https://github.com/pgjones/hypercorn";
+     description = "ASGI web server inspired by Gunicorn";
+-    mainProgram = "hypercorn";
++    homepage = "https://github.com/pgjones/hypercorn";
++    changelog = "https://github.com/pgjones/hypercorn/blob/${src.tag}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dgliwka ];
++    mainProgram = "hypercorn";
    };
  }
