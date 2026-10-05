@@ -1,19 +1,24 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.3.1 -> 7.4.0
-Date: Mon, 05 Oct 2026 08:25:29 +0000
-Message-ID: <570417.r5411814973@nixpkgs.nixlore.dev>
-In-Reply-To: <570417@nixpkgs.nixlore.dev>
-References: <570417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.2.1 -> 7.3.1
+Date: Mon, 05 Oct 2026 08:26:23 +0000
+Message-ID: <570426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570417#pullrequestreview-5411814973
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570426
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #566691.
 
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570426
+base-commit: ca1fb4e7a33afa73445417abd6f0ab2245e99d02
