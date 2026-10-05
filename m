@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNavidromeGoPlugin: fix: pass args properly
-Date: Mon, 05 Oct 2026 21:14:30 +0000
-Message-ID: <569965.r5420610204@nixpkgs.nixlore.dev>
-In-Reply-To: <569965@nixpkgs.nixlore.dev>
-References: <569965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graph-tool: 3.8 -> 3.9
+Date: Mon, 05 Oct 2026 21:18:38 +0000
+Message-ID: <570047.c6003120725@nixpkgs.nixlore.dev>
+In-Reply-To: <570047@nixpkgs.nixlore.dev>
+References: <570047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569965#pullrequestreview-5420610204
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570047#issuecomment-6003120725
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+see #570634
