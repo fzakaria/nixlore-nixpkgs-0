@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.66.1 -> 1.68.0
-Date: Mon, 05 Oct 2026 19:32:01 +0000
-Message-ID: <570414.r5419580859@nixpkgs.nixlore.dev>
-In-Reply-To: <570414@nixpkgs.nixlore.dev>
-References: <570414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.135.3 -> 1.135.4
+Date: Mon, 05 Oct 2026 19:32:26 +0000
+Message-ID: <570427.r5419584477@nixpkgs.nixlore.dev>
+In-Reply-To: <570427@nixpkgs.nixlore.dev>
+References: <570427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570414#pullrequestreview-5419580859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570427#pullrequestreview-5419584477
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
