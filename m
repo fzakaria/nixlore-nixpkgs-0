@@ -1,117 +1,161 @@
 From: "brudel" <brudel13742@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.toktok-rs: init at 0.3.0
-Date: Mon, 05 Oct 2026 21:11:18 +0000
-Message-ID: <570629.patch.611241bd82c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hindsight-api-slim: init at 1.1.0
+Date: Mon, 05 Oct 2026 21:11:19 +0000
+Message-ID: <570629.patch.754844eb5b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <570629@nixpkgs.nixlore.dev>
 References: <570629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570629/commits/611241bd82c9ca352885b26f581ab333b79f0638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570629/commits/754844eb5b5af7787cc758f7b016f29b59d1b302
 X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exact BPE tokenizer for OpenAI encodings with a Rust core;
-dependency of hindsight.
+Agent memory server from vectorize-io/hindsight, slim distribution
+(remote LLM/embedding providers, no bundled local ML models).
 
-https://github.com/vectorize-io/toktok
+github-copilot-sdk is dropped: it isn't packaged in nixpkgs and is
+only used by the optional Copilot provider.
 
 Assisted-by: Claude Opus 5.5
 ---
- .../python-modules/toktok-rs/default.nix      | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/toktok-rs/default.nix
+ .../by-name/hi/hindsight-api-slim/package.nix | 129 ++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/hi/hindsight-api-slim/package.nix
 
-diff --git a/pkgs/development/python-modules/toktok-rs/default.nix b/pkgs/development/python-modules/toktok-rs/default.nix
+diff --git a/pkgs/by-name/hi/hindsight-api-slim/package.nix b/pkgs/by-name/hi/hindsight-api-slim/package.nix
 new file mode 100644
-index 000000000000..6ecf7da78d10
+index 000000000000..bbc82c4d579d
 --- /dev/null
-+++ b/pkgs/development/python-modules/toktok-rs/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/hi/hindsight-api-slim/package.nix
+@@ -0,0 +1,129 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  rustPlatform,
-+  pytestCheckHook,
 +  nix-update-script,
-+
-+  # optional-dependencies
-+  numpy,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "toktok-rs";
-+  version = "0.3.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "hindsight-api-slim";
++  version = "1.1.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "vectorize-io";
-+    repo = "toktok";
++    repo = "hindsight";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cS04wh+Jh5/3ieGoif9R/1EKoQuWqIJtn39Mw0vIoiE=";
++    hash = "sha256-0+BuUhlf3mljlo9F9cVLcnOORZhMlK1mFY7Cqem6oYs=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-2MXam95XcTOqBgaVZep/ewmqhV/vq3kMLBGj/4PogSc=";
++  sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
++
++  build-system = with python3Packages; [ hatchling ];
++
++  pythonRemoveDeps = [
++    # Not packaged in nixpkgs, and only used by the optional Copilot LLM provider
++    "github-copilot-sdk"
++  ];
++
++  pythonRelaxDeps = [
++    "opentelemetry-api"
++    "opentelemetry-sdk"
++    "opentelemetry-instrumentation-fastapi"
++    "opentelemetry-exporter-prometheus"
++    "opentelemetry-exporter-otlp-proto-http"
++    "opentelemetry-semantic-conventions"
++    "regex"
++    "greenlet"
++  ];
++
++  dependencies =
++    with python3Packages;
++    [
++      aiohttp
++      alembic
++      anthropic
++      asyncpg
++      authlib
++      boto3
++      claude-agent-sdk
++      cohere
++      croniter
++      cryptography
++      dateparser
++      fastapi
++      fastmcp
++      filelock
++      google-auth
++      google-genai
++      greenlet
++      httpx
++      json-repair
++      litellm
++      markitdown # nixpkgs' markitdown already includes the extras' deps
++      numpy
++      obstore
++      openai
++      opentelemetry-api
++      opentelemetry-exporter-otlp-proto-http
++      opentelemetry-exporter-prometheus
++      opentelemetry-instrumentation-fastapi
++      opentelemetry-sdk
++      opentelemetry-semantic-conventions
++      orjson
++      pgvector
++      pillow
++      protobuf
++      psycopg2-binary
++      pyasn1
++      pydantic
++      pygments
++      pyjwt
++      python-dateutil
++      python-dotenv
++      python-multipart
++      regex
++      rich
++      sqlalchemy
++      toktok-rs
++      typer
++      urllib3
++      uvicorn
++      uvloop
++      wsproto
++    ]
++    ++ fastapi.optional-dependencies.standard;
++
++  # Suite is large (> 10,000 tests) and flaky under load/xdist
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "hindsight_api"
++    "hindsight_api.main"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
 +  };
-+
-+  build-system = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  optional-dependencies = {
-+    numpy = [ numpy ];
-+  };
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Compares against tiktoken, which downloads its BPE files at runtime
-+    "tests/test_parity.py"
-+  ];
-+
-+  disabledTests = [
-+    # Timing-based (CPU/wall ratio)
-+    "test_counting_actually_runs_in_parallel"
-+  ];
-+
-+  pythonImportsCheck = [ "toktok" ];
-+
-+  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Fast, exact BPE tokenizer for OpenAI encodings, with a Rust core";
++    description = "Agent memory server that learns from interactions, with pluggable LLM/embedding providers";
 +    longDescription = ''
-+      toktok is a Rust port of quicktok, producing token ids identical to
-+      OpenAI's tiktoken for the cl100k, o200k and o200k_harmony encodings,
-+      with the vocabulary tables compiled into the extension module so
-+      nothing is downloaded at import time.
++      Hindsight is a memory layer for AI agents: it ingests conversation and
++      document content, extracts and links durable facts, and serves them
++      back through a recall API. hindsight-api-slim is the base distribution
++      of the FastAPI server and worker, relying on external LLM/embedding
++      providers (OpenAI, Anthropic, Cohere, Google, or a self-hosted
++      OpenAI-compatible endpoint) rather than bundling local ML models.
 +    '';
-+    homepage = "https://github.com/vectorize-io/toktok";
-+    changelog = "https://github.com/vectorize-io/toktok/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://hindsight.vectorize.io/";
++    changelog = "https://github.com/vectorize-io/hindsight/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ brudel ];
++    mainProgram = "hindsight-api";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c5ababd40d5..bfa8a696f3b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -21004,6 +21004,8 @@ self: super: with self; {
- 
-   tokentrim = callPackage ../development/python-modules/tokentrim { };
- 
-+  toktok-rs = callPackage ../development/python-modules/toktok-rs { };
-+
-   tololib = callPackage ../development/python-modules/tololib { };
- 
-   toml = callPackage ../development/python-modules/toml { };
