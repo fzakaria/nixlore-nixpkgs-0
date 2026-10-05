@@ -1,49 +1,51 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pyobjc-framework-CoreMedia: init at 11.1
-Date: Mon, 05 Oct 2026 12:58:22 +0000
-Message-ID: <570508.patch.d2f894514483@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pyobjc-framework-AVFoundation: init at 11.1
+Date: Mon, 05 Oct 2026 12:58:23 +0000
+Message-ID: <570508.patch.aaf3d8643c53@nixpkgs.nixlore.dev>
 In-Reply-To: <570508@nixpkgs.nixlore.dev>
 References: <570508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570508/commits/d2f8945144830122b1c4611e59d4e34e3c21aae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570508/commits/aaf3d8643c5381aa7417fc2f3db16ebd7b46e740
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required as a dependency of pyobjc-framework-AVFoundation, which is in
-turn required by pyobjc-framework-MediaPlayer.
+Required as a dependency of pyobjc-framework-MediaPlayer.
 
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../pyobjc-framework-CoreMedia/default.nix    | 57 +++++++++++++++++++
+ .../pyobjc-framework-AVFoundation/default.nix | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-CoreMedia/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-CoreMedia/default.nix b/pkgs/development/python-modules/pyobjc-framework-CoreMedia/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix b/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
 new file mode 100644
-index 000000000000..6af73f28f755
+index 000000000000..638b6fdfb40f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-CoreMedia/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  buildPythonPackage,
 +  setuptools,
 +  darwin,
 +  pyobjc-core,
 +  pyobjc-framework-Cocoa,
++  pyobjc-framework-Quartz,
++  pyobjc-framework-CoreAudio,
++  pyobjc-framework-CoreMedia,
 +  lib,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-CoreMedia";
++  pname = "pyobjc-framework-AVFoundation";
 +  pyproject = true;
 +
 +  inherit (pyobjc-core) version src;
 +
-+  sourceRoot = "${src.name}/pyobjc-framework-CoreMedia";
++  sourceRoot = "${src.name}/pyobjc-framework-AVFoundation";
 +
 +  build-system = [ setuptools ];
 +
@@ -66,6 +68,9 @@ index 000000000000..6af73f28f755
 +  dependencies = [
 +    pyobjc-core
 +    pyobjc-framework-Cocoa
++    pyobjc-framework-Quartz
++    pyobjc-framework-CoreAudio
++    pyobjc-framework-CoreMedia
 +  ];
 +
 +  env.NIX_CFLAGS_COMPILE = toString [
@@ -74,29 +79,29 @@ index 000000000000..6af73f28f755
 +  ];
 +
 +  pythonImportsCheck = [
-+    "CoreMedia"
++    "AVFoundation"
 +  ];
 +
 +  meta = {
-+    description = "PyObjC wrappers for the CoreMedia framework on macOS";
-+    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-CoreMedia";
++    description = "PyObjC wrappers for the AVFoundation framework on macOS";
++    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-AVFoundation";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.darwin;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5eec94d87099..da22d3e97374 100644
+index da22d3e97374..72841c8c7c22 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15702,6 +15702,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/pyobjc-framework-CoreBluetooth
-       { };
+@@ -15688,6 +15688,10 @@ self: super: with self; {
  
-+  pyobjc-framework-CoreMedia =
-+    callPackage ../development/python-modules/pyobjc-framework-CoreMedia
+   pyobjc-core = callPackage ../development/python-modules/pyobjc-core { };
+ 
++  pyobjc-framework-AVFoundation =
++    callPackage ../development/python-modules/pyobjc-framework-AVFoundation
 +      { };
 +
-   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
- 
-   pyobjc-framework-Quartz = callPackage ../development/python-modules/pyobjc-framework-Quartz { };
+   pyobjc-framework-ApplicationServices =
+     callPackage ../development/python-modules/pyobjc-framework-ApplicationServices
+       { };
