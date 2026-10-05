@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.itg3encore: 0-unstable-2026-09-24 -> 0-unstable-2026-09-28
+Subject: [PATCH 1/1] scrcpy: 4.1 -> 5.0.1
 Date: Mon, 05 Oct 2026 11:17:22 +0000
-Message-ID: <570469.patch.8ebb29b0ed80@nixpkgs.nixlore.dev>
-In-Reply-To: <570469@nixpkgs.nixlore.dev>
-References: <570469@nixpkgs.nixlore.dev>
+Message-ID: <570470.patch.f67939ec0152@nixpkgs.nixlore.dev>
+In-Reply-To: <570470@nixpkgs.nixlore.dev>
+References: <570470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570469/commits/8ebb29b0ed809a963761dfdeb6de292c66a95b30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570470/commits/f67939ec01529806823f4d463efaf1ac72d9aa7a
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1
+Diff: https://github.com/Genymobile/scrcpy/compare/v4.1...v5.0.1
 ---
- pkgs/by-name/it/itgmania/themes/itg3encore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scrcpy/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/it/itgmania/themes/itg3encore.nix b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-index 163c67e0578e..f12c57d9bae9 100644
---- a/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-+++ b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "itg3encore";
--  version = "0-unstable-2026-09-24";
-+  version = "0-unstable-2026-09-28";
+diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
+index 697ce7a422ce..e98550198fed 100644
+--- a/pkgs/by-name/sc/scrcpy/package.nix
++++ b/pkgs/by-name/sc/scrcpy/package.nix
+@@ -11,20 +11,21 @@
  
-   src = fetchFromGitHub {
-     owner = "DarkBahamut162";
-     repo = "itg3encore";
--    rev = "07f9ecf48bce9376dec21a8b4b40659621b7b651";
--    hash = "sha256-Q8XDsddW2e49ORhuKjnQWjciF1+QT+v361zd8fLnibI=";
-+    rev = "b7df288fd9928064772121bffc65babed4b46dd7";
-+    hash = "sha256-iZv8Ovjfds6UvuKr9FvtjvHRywJogfgCzFGajEj/61A=";
+   android-tools,
+   ffmpeg,
++  libdrm,
+   libusb1,
+   sdl3,
+ }:
+ 
+ let
+-  version = "4.1";
++  version = "5.0.1";
+   prebuilt_server = fetchurl {
+     name = "scrcpy-server";
+     inherit version;
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    hash = "sha256-3qy5ke0lCXFRYP/ceQfke0Fg6zDRVmIX6QR/1biFDK4=";
++    hash = "sha256-dk6295gR1SEf6d80ESCIK6mZTHphuJfXvz+2YuU7xTY=";
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "scrcpy";
+   inherit version;
+ 
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = "scrcpy";
+     tag = "v${version}";
+-    hash = "sha256-x7ICNxR1i3WCPmYLsE/kmQ7vkNL9Be1M4m5SJMiXob4=";
++    hash = "sha256-zms3jDqo8CgIyaAglw13dAF0OP7mCP18Z2nIWyq0Thg=";
    };
  
-   postInstall = ''
+   nativeBuildInputs = [
+@@ -45,8 +46,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     ffmpeg
+-    sdl3
+     libusb1
++    sdl3
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    libdrm
+   ];
+ 
+   # Manually install the server jar to prevent Meson from "fixing" it
