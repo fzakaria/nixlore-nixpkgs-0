@@ -1,35 +1,24 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipsw: unpin buildGoModule
-Date: Mon, 05 Oct 2026 05:12:46 +0000
-Message-ID: <570383.patch.54ad8c1390cb@nixpkgs.nixlore.dev>
-In-Reply-To: <570383@nixpkgs.nixlore.dev>
-References: <570383@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_jasmin-compiler:_2026.03.2?= =?utf-8?q?_=E2=86=92_2026.09.0?=
+Date: Mon, 05 Oct 2026 05:12:56 +0000
+Message-ID: <570384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570383/commits/54ad8c1390cbb75137f98de1256f7bb068c8448d
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570384
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipsw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #568653.
 
-diff --git a/pkgs/by-name/ip/ipsw/package.nix b/pkgs/by-name/ip/ipsw/package.nix
-index a746a4161c3c..11fea3220029 100644
---- a/pkgs/by-name/ip/ipsw/package.nix
-+++ b/pkgs/by-name/ip/ipsw/package.nix
-@@ -2,10 +2,10 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  buildGo126Module,
-+  buildGoModule,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   version = "3.1.673";
-   pname = "ipsw";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570384
+base-commit: 6ca6757e08e5dec9110859c969a6a2718ceb44a0
