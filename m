@@ -1,42 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.filelock: 3.29.7 -> 3.32.4
-Date: Mon, 05 Oct 2026 01:53:43 +0000
-Message-ID: <570347.patch.0d5f5f1c4539@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.feedparser: 6.0.14 -> 6.0.14
+Date: Mon, 05 Oct 2026 01:53:44 +0000
+Message-ID: <570347.patch.d8c8fe963ca3@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/0d5f5f1c4539456034707044385230926f097b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/d8c8fe963ca3575248a65f0c187b9f258b7b2c16
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/filelock/compare/3.29.7...3.32.4
+Diff: https://github.com/kurtmckee/feedparser/compare/v6.0.14...v6.0.14
 
-Changelog: https://github.com/tox-dev/filelock/releases/tag/3.32.4
+Changelog: https://feedparser.readthedocs.io/en/latest/changelog
 ---
- pkgs/development/python-modules/filelock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/feedparser/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
-index 56ad94f59d56..dea52117c354 100644
---- a/pkgs/development/python-modules/filelock/default.nix
-+++ b/pkgs/development/python-modules/filelock/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/feedparser/default.nix b/pkgs/development/python-modules/feedparser/default.nix
+index 1e461251d8ff..6081be499853 100644
+--- a/pkgs/development/python-modules/feedparser/default.nix
++++ b/pkgs/development/python-modules/feedparser/default.nix
+@@ -1,15 +1,16 @@
+ {
+   lib,
+   buildPythonPackage,
++  feedparser-sgmllib,
+   fetchFromGitHub,
+   python,
++  requests,
+   setuptools,
+-  sgmllib3k,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "filelock";
--  version = "3.29.7";
-+  version = "3.32.4";
+ buildPythonPackage rec {
+   pname = "feedparser";
+-  version = "6.0.12";
++  version = "6.0.14";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "filelock";
-     tag = finalAttrs.version;
--    hash = "sha256-sRJQa7vmMf9aWXT5QdYAZQHM0oIFFZM9P2tQ2x5T79Y=";
-+    hash = "sha256-pYtfPduGEkE1cbyDn72SqAnLIg63+BwARpI10agdTIc=";
+   __darwinAllowLocalNetworking = true;
+@@ -18,12 +19,15 @@ buildPythonPackage rec {
+     owner = "kurtmckee";
+     repo = "feedparser";
+     tag = "v${version}";
+-    hash = "sha256-ZLn4Naf0CQG04iXfVJVimrBQ7TGBEPcEPCF3XMjX/Mo=";
++    hash = "sha256-b2NnirUFJ1uAqIl4h/UoAff5am/D2pIuundZyzzQFfU=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
+ 
+-  dependencies = [ sgmllib3k ];
++  dependencies = [
++    feedparser-sgmllib
++    requests
++  ];
+ 
+   checkPhase = ''
+     runHook preCheck
