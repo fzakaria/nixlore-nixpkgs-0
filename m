@@ -1,28 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.tinygrad:_disable_broken_test?= =?utf-8?q?=5Ffloat=5Fto=5Ffp8e4m3=5Fextrem=E2=80=A6?=
-Date: Mon, 05 Oct 2026 19:32:49 +0000
-Message-ID: <570250.c6001605851@nixpkgs.nixlore.dev>
-In-Reply-To: <570250@nixpkgs.nixlore.dev>
-References: <570250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy-continuum: 1.7.0 -> 1.8.0
+Date: Mon, 05 Oct 2026 19:33:22 +0000
+Message-ID: <570458.r5419592724@nixpkgs.nixlore.dev>
+In-Reply-To: <570458@nixpkgs.nixlore.dev>
+References: <570458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570250#issuecomment-6001605851
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570458#pullrequestreview-5419592724
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570250 --checkout commit`
-Commit: `67010a00f30dbc8c7195137d00225114ddb76959`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.tinygrad
-- python313Packages.tinygrad
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
