@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elk: init at 1.0.1; nixos/elk: init
-Date: Sun, 04 Oct 2026 22:15:54 +0000
-Message-ID: <557977.merged.1791152154@nixpkgs.nixlore.dev>
-In-Reply-To: <557977@nixpkgs.nixlore.dev>
-References: <557977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftraceFull: 0.19 -> 0.20
+Date: Mon, 05 Oct 2026 06:39:43 +0000
+Message-ID: <557893.r5410780153@nixpkgs.nixlore.dev>
+In-Reply-To: <557893@nixpkgs.nixlore.dev>
+References: <557893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557977
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557893#pullrequestreview-5410780153
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91c7777088e8228f53818827de9744188bc45dc8.
+Approved.
+
+Reviewed-by: nthorne <nthorne@users.noreply.github.com>
