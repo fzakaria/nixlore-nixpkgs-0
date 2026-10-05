@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildPythonPackage: fix <pkg>.overridePythonAttrs correctness regarding meta.problems.unsupportedPython
-Date: Mon, 05 Oct 2026 22:53:47 +0000
-Message-ID: <570621.rc4189702129@nixpkgs.nixlore.dev>
-In-Reply-To: <570621.rc4189081426@nixpkgs.nixlore.dev>
-References: <570621@nixpkgs.nixlore.dev> <570621.rc4189081426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.atlas-nvim: init at 0.7.13
+Date: Mon, 05 Oct 2026 22:54:37 +0000
+Message-ID: <570585.merged.1791240877@nixpkgs.nixlore.dev>
+In-Reply-To: <570585@nixpkgs.nixlore.dev>
+References: <570585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#discussion_r4189702129
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570585
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -101,30 +101,78 @@ let
-> [...]
-> +        throw "${
-> +          args.name or args.pname or "buildPythonPackage"
-> +        }: { disabeld = false; } conflicts with the presence of meta.problems.unsupportedPython"
-> +    ) [ "disabled" ];
-> +
-> +  filterOrigArgs = disabledArgsToMetaProblems;
-> +
-> +  applyFilterOrigArgs =
-
-Addressed.
+Merged into master as 9bc8a0586a7e9bea6c41e81f5788489d1d6b27c1.
