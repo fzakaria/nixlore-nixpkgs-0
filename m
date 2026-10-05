@@ -1,51 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.pyobjc-framework-AVFoundation: init at 11.1
-Date: Mon, 05 Oct 2026 12:58:23 +0000
-Message-ID: <570508.patch.aaf3d8643c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.pyobjc-framework-MediaPlayer: init at 11.1
+Date: Mon, 05 Oct 2026 12:58:24 +0000
+Message-ID: <570508.patch.22e594947a07@nixpkgs.nixlore.dev>
 In-Reply-To: <570508@nixpkgs.nixlore.dev>
 References: <570508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570508/commits/aaf3d8643c5381aa7417fc2f3db16ebd7b46e740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570508/commits/22e594947a07b38de3ee7b8dc5e1dc78bf731ed5
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required as a dependency of pyobjc-framework-MediaPlayer.
-
 Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../pyobjc-framework-AVFoundation/default.nix | 63 +++++++++++++++++++
+ .../pyobjc-framework-MediaPlayer/default.nix  | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-MediaPlayer/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix b/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-MediaPlayer/default.nix b/pkgs/development/python-modules/pyobjc-framework-MediaPlayer/default.nix
 new file mode 100644
-index 000000000000..638b6fdfb40f
+index 000000000000..daeb433e799c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-AVFoundation/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-MediaPlayer/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  buildPythonPackage,
 +  setuptools,
 +  darwin,
 +  pyobjc-core,
-+  pyobjc-framework-Cocoa,
-+  pyobjc-framework-Quartz,
-+  pyobjc-framework-CoreAudio,
-+  pyobjc-framework-CoreMedia,
++  pyobjc-framework-AVFoundation,
 +  lib,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-AVFoundation";
++  pname = "pyobjc-framework-MediaPlayer";
 +  pyproject = true;
 +
 +  inherit (pyobjc-core) version src;
 +
-+  sourceRoot = "${src.name}/pyobjc-framework-AVFoundation";
++  sourceRoot = "${src.name}/pyobjc-framework-MediaPlayer";
 +
 +  build-system = [ setuptools ];
 +
@@ -67,10 +62,7 @@ index 000000000000..638b6fdfb40f
 +
 +  dependencies = [
 +    pyobjc-core
-+    pyobjc-framework-Cocoa
-+    pyobjc-framework-Quartz
-+    pyobjc-framework-CoreAudio
-+    pyobjc-framework-CoreMedia
++    pyobjc-framework-AVFoundation
 +  ];
 +
 +  env.NIX_CFLAGS_COMPILE = toString [
@@ -79,29 +71,29 @@ index 000000000000..638b6fdfb40f
 +  ];
 +
 +  pythonImportsCheck = [
-+    "AVFoundation"
++    "MediaPlayer"
 +  ];
 +
 +  meta = {
-+    description = "PyObjC wrappers for the AVFoundation framework on macOS";
-+    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-AVFoundation";
++    description = "PyObjC wrappers for the MediaPlayer framework on macOS";
++    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-MediaPlayer";
 +    license = lib.licenses.mit;
 +    platforms = lib.platforms.darwin;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da22d3e97374..72841c8c7c22 100644
+index 72841c8c7c22..5e1a418578ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15688,6 +15688,10 @@ self: super: with self; {
+@@ -15712,6 +15712,10 @@ self: super: with self; {
  
-   pyobjc-core = callPackage ../development/python-modules/pyobjc-core { };
+   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
  
-+  pyobjc-framework-AVFoundation =
-+    callPackage ../development/python-modules/pyobjc-framework-AVFoundation
++  pyobjc-framework-MediaPlayer =
++    callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
 +      { };
 +
-   pyobjc-framework-ApplicationServices =
-     callPackage ../development/python-modules/pyobjc-framework-ApplicationServices
-       { };
+   pyobjc-framework-Quartz = callPackage ../development/python-modules/pyobjc-framework-Quartz { };
+ 
+   pyobjc-framework-Security = callPackage ../development/python-modules/pyobjc-framework-Security { };
