@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] screen: add meta.mainProgram and versionCheckHook
-Date: Mon, 05 Oct 2026 00:21:57 +0000
-Message-ID: <570325.r5408953432@nixpkgs.nixlore.dev>
-In-Reply-To: <570325@nixpkgs.nixlore.dev>
-References: <570325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-platform-tools: init at 1.57
+Date: Mon, 05 Oct 2026 00:22:25 +0000
+Message-ID: <570137.c5986009182@nixpkgs.nixlore.dev>
+In-Reply-To: <570137@nixpkgs.nixlore.dev>
+References: <570137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570325#pullrequestreview-5408953432
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570137#issuecomment-5986009182
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+I forgot to ask, can you run a nixpkgs review just to make sure this builds correctly
