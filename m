@@ -1,15 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.ebpf-headers: init
-Date: Mon, 05 Oct 2026 09:50:51 +0000
-Message-ID: <569786.merged.1791193851@nixpkgs.nixlore.dev>
-In-Reply-To: <569786@nixpkgs.nixlore.dev>
-References: <569786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diskwatch: 0.5.8 -> 0.5.9
+Date: Mon, 05 Oct 2026 09:51:24 +0000
+Message-ID: <570012.r5412721441@nixpkgs.nixlore.dev>
+In-Reply-To: <570012@nixpkgs.nixlore.dev>
+References: <570012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570012#pullrequestreview-5412721441
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as a1c11192d5d55b6ac2e9824eab3d41a8bd7259e9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
