@@ -1,50 +1,39 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] muon: 0.5.0 -> 0.7.0
-Date: Mon, 05 Oct 2026 14:24:28 +0000
-Message-ID: <570533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] muon: fix update script
+Date: Mon, 05 Oct 2026 14:24:29 +0000
+Message-ID: <570533.patch.7f0713dcc044@nixpkgs.nixlore.dev>
+In-Reply-To: <570533@nixpkgs.nixlore.dev>
+References: <570533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570533/commits/7f0713dcc044d9e2f11158f1fbfdf840f134ed57
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/muon-build/muon/blob/0.7.0/doc/book/src/release_notes.md#-070
-Diff: https://github.com/muon-build/muon/compare/0.5.0..0.7.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570533
-base-commit: e4abfec202037b6f4cd971f536ac2a2c79a2c1e1
+ pkgs/by-name/mu/muon/update.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mu/muon/update.nix b/pkgs/by-name/mu/muon/update.nix
+index e870efce07c1..0f0598dbbbae 100644
+--- a/pkgs/by-name/mu/muon/update.nix
++++ b/pkgs/by-name/mu/muon/update.nix
+@@ -24,12 +24,12 @@ lib.getExe (writeShellApplication {
+       --version-key=version \
+       --source-key=srcsAttrs.muon-src
+     update-source-version "muon" \
+-      "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-docs.wrap" | grep -oP "revision = \K.+$")" \
+-      --version-key=srcsAttrs.meson-docs.rev \
++      --ignore-same-version \
++      --rev="$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-docs.wrap" | grep -oP "revision = \K.+$")" \
+       --source-key=srcsAttrs.meson-docs
+     update-source-version "muon" \
+-      "$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-tests.wrap" | grep -oP "revision = \K.+$")" \
+-      --version-key=srcsAttrs.meson-tests.rev \
++      --ignore-same-version \
++      --rev="$(curl -s "$REPO/blob/$MUON_VERSION/subprojects/meson-tests.wrap" | grep -oP "revision = \K.+$")" \
+       --source-key=srcsAttrs.meson-tests
+   '';
+ })
