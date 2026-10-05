@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskwatch: 0.5.8 -> 0.5.9
-Date: Mon, 05 Oct 2026 09:59:03 +0000
-Message-ID: <570012.merged.1791194343@nixpkgs.nixlore.dev>
-In-Reply-To: <570012@nixpkgs.nixlore.dev>
-References: <570012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buzz-cli: add kleinbem as co-maintainer
+Date: Mon, 05 Oct 2026 10:04:43 +0000
+Message-ID: <569636.c5992296139@nixpkgs.nixlore.dev>
+In-Reply-To: <569636@nixpkgs.nixlore.dev>
+References: <569636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570012
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569636#issuecomment-5992296139
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4431df21970a4043bebb94bd46fca0f518d1fda.
+@sebfried I force-pushed to follow the contributing guidelines: the maintainer-list change is now its own `maintainers: add kleinbem` commit, and both commits carry the `Assisted-by:` trailer the automation/AI policy asks for. The diff is unchanged from what you approved.
+
+*Drafted with Claude Code (claude-opus-5-5).*
