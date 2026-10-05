@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.bindgenHook: use build platform headers for build-platform crates
-Date: Mon, 05 Oct 2026 11:11:11 +0000
-Message-ID: <570455.closed.1791198671@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 11:11:12 +0000
+Message-ID: <570455.reopened.1791198672@nixpkgs.nixlore.dev>
 In-Reply-To: <570455@nixpkgs.nixlore.dev>
 References: <570455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
