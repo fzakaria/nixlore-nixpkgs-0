@@ -1,39 +1,36 @@
-From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
+From: "EnovaMaker" <enovamaker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mscp: 0.2.2 -> 0.2.4
-Date: Mon, 05 Oct 2026 11:36:40 +0000
-Message-ID: <570478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add enovamaker
+Date: Mon, 05 Oct 2026 11:36:41 +0000
+Message-ID: <570478.patch.7f44398c575c@nixpkgs.nixlore.dev>
+In-Reply-To: <570478@nixpkgs.nixlore.dev>
+References: <570478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570478/commits/7f44398c575c0c811166aa7e675eda1dd6aed7b2
 X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/upa/mscp/releases/tag/v0.2.3, https://github.com/upa/mscp/releases/tag/v0.2.4
-
-v0.2.3 bumps the vendored libssh to 0.11.2, so `postPatch` now applies `patch/libssh-0.11.2.patch` instead of the old 0.10.6 one, and fixes copying to a remote destination path ending in `/`. v0.2.4 fixes password authentication.
-
-The package had no maintainer; I'm adding myself (first commit adds me to maintainer-list.nix).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Disclosure: drafted with assistance from Claude Code (model: claude-opus-5-5). I built and ran the package myself, and I'm accountable for the claims in this PR.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570478
-base-commit: 1741e0232b36f6e4a14154a7d19c2a0dbbac9d33
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f3254c6d38d6..2ab9c4a70dc4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8578,6 +8578,12 @@
+     github = "ericnorris";
+     githubId = 1906605;
+   };
++  enovamaker = {
++    email = "enovamaker@gmail.com";
++    github = "EnovaMaker";
++    githubId = 309829361;
++    name = "EnovaMaker";
++  };
+   Enteee = {
+     email = "nix@duckpond.ch";
+     github = "Enteee";
