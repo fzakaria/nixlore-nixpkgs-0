@@ -1,26 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/make-disk-image: make reproducible
-Date: Mon, 05 Oct 2026 21:17:29 +0000
-Message-ID: <570630.r5420648213@nixpkgs.nixlore.dev>
-In-Reply-To: <570630@nixpkgs.nixlore.dev>
-References: <570630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildPythonPackage: fix <pkg>.overridePythonAttrs correctness regarding meta.problems.unsupportedPython
+Date: Mon, 05 Oct 2026 21:19:56 +0000
+Message-ID: <570621.c6003144764@nixpkgs.nixlore.dev>
+In-Reply-To: <570621@nixpkgs.nixlore.dev>
+References: <570621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570630#pullrequestreview-5420648213
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570621#issuecomment-6003144764
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Evaluated locally on x86_64-linux -- No rebuilds, no changed package.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Evaluation report benchmarking comparison with Claude Code:
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+## Per-commit eval cost (deterministic metrics, % change)
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+metric | commit1 prioritise | commit2 convert→unsupportedPython | commit3 throw overridePyAttrs | cumulative
+-- | -- | -- | -- | --
+nrFunctionCalls | −0.00% | +0.41% | 0 (unchanged) | +0.41%
+values.number | −0.00% | +0.19% | −0.02% | +0.16%
+nrThunks | −0.00% | +0.24% | −0.04% | +0.20%
+envs.number | −0.00% | +0.35% | −0.05% | +0.30%
+nrLookups | +0.00% | +0.17% | −0.00% | +0.17%
+gc.totalBytes | +0.00% | +0.18% (+4.6 MB) | −0.00% | +0.18% (+4.5 MB)
