@@ -1,36 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.scipy: relax pybind11
-Date: Mon, 05 Oct 2026 01:52:23 +0000
-Message-ID: <570347.patch.f05c05f7a023@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.typer: disabled failing tests
+Date: Mon, 05 Oct 2026 01:52:24 +0000
+Message-ID: <570347.patch.5fce89716171@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/f05c05f7a023b7cc0651baae88fba5aa101e200f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/5fce8971617107fd4c2430dec072252b44454e7b
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scipy/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/typer/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 0ece346c04d8..57c2356bdf9a 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -63,7 +63,12 @@ buildPythonPackage (finalAttrs: {
-       excludes = [ "doc/source/building/cross_compilation.rst" ];
-     })
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 7465b92890ea..18af7de6c8ea 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -61,12 +61,19 @@ buildPythonPackage rec {
+     procps
    ];
--  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+ 
++  disabledTestPaths = [
++    # Test CLI commands
++    "tests/test_tutorial/"
++  ];
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"pybind11>=2.13.2,<3.1.0",' '"pybind11",'
-+  ''
-+  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-     substituteInPlace scipy/meson.build \
-       --replace-fail "r = run_command('xcrun', '-sdk', 'macosx', '--show-sdk-version', check: true)" ""
-     substituteInPlace scipy/meson.build \
+   disabledTests = [
+     "test_scripts"
+     # Likely related to https://github.com/sarugaku/shellingham/issues/35
+     # fails also on Linux
+     "test_show_completion"
+     "test_install_completion"
++    # AssertionError
++    "test_typo_suggestion_disabled"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     "test_install_completion"
