@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-rules-dat: 202609240010 -> 202610042206
-Date: Mon, 05 Oct 2026 05:04:24 +0000
-Message-ID: <570380.patch.6c7661488fc6@nixpkgs.nixlore.dev>
-In-Reply-To: <570380@nixpkgs.nixlore.dev>
-References: <570380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] commitlint: 21.0.0 -> 21.2.3
+Date: Mon, 05 Oct 2026 05:05:09 +0000
+Message-ID: <570381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570380/commits/6c7661488fc67ee1184820bb7fa65983189662e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570381
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-rules-dat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See commit messages for changes.
+Big refactor as upstream uses pnpm instead of yarn now.
+Also added myself as a maintainer since this is an orphaned package.
 
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index 93e64dceb8ed..e9fe118668db 100644
---- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "v2ray-rules-dat";
--  version = "202609240010";
-+  version = "202610042206";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,11 +25,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     geoipDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geoip.dat";
--      hash = "sha256-8zcM85GDG7AeHmYt+IWWFk0Tbn2fgakcALriZYfgLXI=";
-+      hash = "sha256-ORtSI2HFKATkhqmLU9l/PZwdPk5CF7s0lUd0oLRWuf0=";
-     };
-     geositeDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
--      hash = "sha256-IkeYzPr0+wm+MbY8CAeylpZBp0NQkCx2kmpsDp0zR7o=";
-+      hash = "sha256-1OGXFHwQFxKakGp/FVBQzN4LKRzzdveHBxrz6AXMfSw=";
-     };
-     updateScript = ./update.sh;
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570381
+base-commit: 1a9deec8f36c7cb2e31276ca23c019b39518cf84
