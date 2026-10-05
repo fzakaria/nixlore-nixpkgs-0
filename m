@@ -1,49 +1,96 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "Sophie D" <commits@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.bindgenHook: use build platform headers for build-platform crates
-Date: Mon, 05 Oct 2026 10:03:52 +0000
-Message-ID: <570455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.bindgenHook: use build platform headers for build-platform crates
+Date: Mon, 05 Oct 2026 10:03:53 +0000
+Message-ID: <570455.patch.8309396ad0a5@nixpkgs.nixlore.dev>
+In-Reply-To: <570455@nixpkgs.nixlore.dev>
+References: <570455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570455/commits/8309396ad0a54d6654186bb137c834a1d59b6ded
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a bug when cross-compiling Rust crates. Seen with `pkgsCross.armv7l-hf-multiplatform.tree-sitter` but almost certainly affects other crates/archs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570455
-base-commit: b61f9760c19537cc3f983c24cd93bdc28842486d
+ pkgs/build-support/rust/hooks/default.nix     | 43 ++++++++++++++-----
+ .../hooks/rust-bindgen-hook-build-platform.sh | 11 +++++
+ 2 files changed, 43 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/build-support/rust/hooks/rust-bindgen-hook-build-platform.sh
+
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index d17c6c0b4a12..685e1cdaebaf 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -1,6 +1,8 @@
+ {
++  buildPackages,
+   cargo-nextest,
+   clang,
++  concatText,
+   diffutils,
+   lib,
+   makeSetupHook,
+@@ -127,15 +129,34 @@
+     meta.license = lib.licenses.mit;
+   } ./maturin-build-hook.sh;
+ 
+-  bindgenHook = makeSetupHook {
+-    name = "rust-bindgen-hook";
+-    substitutions = {
+-      libclang = (lib.getLib clang.cc);
+-      inherit clang;
+-      targetFlag = lib.optionalString (
+-        !lib.systems.equals stdenv.targetPlatform stdenv.hostPlatform
+-      ) "--target=${stdenv.targetPlatform.config}";
+-    };
+-    meta.license = lib.licenses.mit;
+-  } ./rust-bindgen-hook.sh;
++  bindgenHook =
++    let
++      isCross = !lib.systems.equals stdenv.targetPlatform stdenv.hostPlatform;
++      hostRustTarget = stdenv.hostPlatform.rust.rustcTarget;
++      targetRustTarget = stdenv.targetPlatform.rust.rustcTarget;
++      isSplitBuildPlatform = isCross && hostRustTarget != targetRustTarget;
++    in
++    makeSetupHook
++      {
++        name = "rust-bindgen-hook";
++        substitutions = {
++          libclang = (lib.getLib clang.cc);
++          inherit clang;
++          targetFlag = lib.optionalString isCross "--target=${stdenv.targetPlatform.config}";
++        }
++        // lib.optionalAttrs isSplitBuildPlatform {
++          buildClang = buildPackages.clang;
++          buildRustTarget = lib.replaceStrings [ "-" ] [ "_" ] hostRustTarget;
++        };
++        meta.license = lib.licenses.mit;
++      }
++      (
++        if isSplitBuildPlatform then
++          concatText "rust-bindgen-hook.sh" [
++            ./rust-bindgen-hook.sh
++            ./rust-bindgen-hook-build-platform.sh
++          ]
++        else
++          ./rust-bindgen-hook.sh
++      );
+ }
+diff --git a/pkgs/build-support/rust/hooks/rust-bindgen-hook-build-platform.sh b/pkgs/build-support/rust/hooks/rust-bindgen-hook-build-platform.sh
+new file mode 100644
+index 000000000000..301caf9bd1e7
+--- /dev/null
++++ b/pkgs/build-support/rust/hooks/rust-bindgen-hook-build-platform.sh
+@@ -0,0 +1,11 @@
++# When cross compiling, build scripts also compile crates for the build
++# platform, which need the build platform's headers instead. bindgen prefers
++# BINDGEN_EXTRA_CLANG_ARGS_<target> over the generic
++# variable above, which then only serves the host platform.
++
++populateBindgenBuildPlatformEnv () {
++    BINDGEN_EXTRA_CLANG_ARGS_@buildRustTarget@="$(< @buildClang@/nix-support/cc-cflags) $(< @buildClang@/nix-support/libc-cflags) $(< @buildClang@/nix-support/libcxx-cxxflags) ${NIX_CFLAGS_COMPILE_FOR_BUILD-}"
++    export BINDGEN_EXTRA_CLANG_ARGS_@buildRustTarget@
++}
++
++postHook="${postHook:-}"$'\n'"populateBindgenBuildPlatformEnv"$'\n'
