@@ -1,45 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.oslo-config: migrate to finalAttrs
-Date: Mon, 05 Oct 2026 01:52:33 +0000
-Message-ID: <570347.patch.fad63c112394@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python3Packages.lxml-html-clean: migrate to finalAttrs
+Date: Mon, 05 Oct 2026 01:52:34 +0000
+Message-ID: <570347.patch.364e2dc24960@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/fad63c11239456b79d31f22ea02cdbdd86adee95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/364e2dc24960d0a0598308761326dbc8a44de816
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-config/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/lxml-html-clean/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-config/default.nix b/pkgs/development/python-modules/oslo-config/default.nix
-index 6ff74dcafc20..117e0e037ce6 100644
---- a/pkgs/development/python-modules/oslo-config/default.nix
-+++ b/pkgs/development/python-modules/oslo-config/default.nix
-@@ -13,14 +13,14 @@
-   callPackage,
+diff --git a/pkgs/development/python-modules/lxml-html-clean/default.nix b/pkgs/development/python-modules/lxml-html-clean/default.nix
+index 9096e4a86e16..964794322cd2 100644
+--- a/pkgs/development/python-modules/lxml-html-clean/default.nix
++++ b/pkgs/development/python-modules/lxml-html-clean/default.nix
+@@ -7,7 +7,7 @@
+   unittestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "oslo-config";
-   version = "10.7.0";
+   pname = "lxml-html-clean";
+   version = "0.4.5";
    pyproject = true;
- 
-   src = fetchPypi {
-     pname = "oslo_config";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-Tw/Uyn7P5RH7wOAS08Y/zlcAnzYBmenpzCMp7VXskR4=";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "fedora-python";
+     repo = "lxml_html_clean";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-R2FRaIgO0n9hNbKY4HYeqO0THXrXYokQekqers/Q1ao=";
    };
  
-@@ -57,4 +57,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.openstack ];
+@@ -30,8 +30,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Separate project for HTML cleaning functionalities copied from lxml.html.clean";
+     homepage = "https://github.com/fedora-python/lxml_html_clean/";
+-    changelog = "https://github.com/fedora-python/lxml_html_clean/blob/${version}/CHANGES.rst";
++    changelog = "https://github.com/fedora-python/lxml_html_clean/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
