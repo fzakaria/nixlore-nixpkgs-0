@@ -1,15 +1,113 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
+Subject: [PATCH 2/7] buzz-agent: init at 0.5.28
 Date: Mon, 05 Oct 2026 15:36:50 +0000
-Message-ID: <570550.c5997758863@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Message-ID: <570552.patch.824b27d3c55c@nixpkgs.nixlore.dev>
+In-Reply-To: <570552@nixpkgs.nixlore.dev>
+References: <570552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-5997758863
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570552/commits/824b27d3c55c45ab13896772afe9eee8f6ec7d29
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`luaossl` clearly seem to be false-positives.  There is `$out/lib/lua/*/_openssl.so` but that's just a binding to Lua which links to the real libssl.so + libcrypto.so (you can check that via `ldd $out/lib/lua/*/_openssl.so`).
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/by-name/bu/buzz-agent/package.nix | 87 ++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buzz-agent/package.nix
+
+diff --git a/pkgs/by-name/bu/buzz-agent/package.nix b/pkgs/by-name/bu/buzz-agent/package.nix
+new file mode 100644
+index 000000000000..127334cb5af7
+--- /dev/null
++++ b/pkgs/by-name/bu/buzz-agent/package.nix
+@@ -0,0 +1,87 @@
++{
++  buzz-cli,
++  lib,
++  runCommand,
++  rustPlatform,
++  stdenv,
++  cacert,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "buzz-agent";
++  # Shares the Buzz workspace source and Cargo lockfile with buzz-cli.
++  inherit (buzz-cli)
++    version
++    src
++    cargoHash
++    preBuild
++    postPatch
++    ;
++
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++  strictDeps = true;
++
++  cargoBuildFlags = [
++    "--package=buzz-agent"
++    "--bin=buzz-agent"
++  ];
++
++  cargoTestFlags = [
++    "--package=buzz-agent"
++  ];
++
++  checkFlags = [
++    # Test executes the `buzz-agent` binary via `.env_clear()`, which strips `SSL_CERT_FILE`
++    # and fails TLS root initialization inside the Nix build sandbox. https://github.com/block/buzz/issues/8541
++    "--skip=cli_signin_aliases_reuse_legacy_cache_without_runtime_configuration"
++    # Racy: stop reading at the prompt response before the steer rejection arrives.
++    # Fixed on main by https://github.com/block/buzz/pull/8129 (next release).
++    "--skip=steer_rejected_on_run_id_mismatch"
++    # https://github.com/block/buzz/pull/5292
++    "--skip=steer_rejected_on_empty_prompt"
++  ]
++  # The Databricks OAuth tests serve on 127.0.0.1 but connect to `localhost`,
++  # which the Darwin build sandbox can't resolve. https://github.com/block/buzz/issues/8541
++  ++ lib.optionals stdenv.hostPlatform.isDarwin (
++    map (test: "--skip=databricks::tests::${test}") [
++      "shared_diagnostics_never_log_oauth_bodies_urls_opener_or_callback_details"
++      "shared_exact_limit_responses_and_grant_classifications_are_preserved"
++      "shared_oauth_limits_bound_chunked_and_declared_bodies_in_both_paths"
++      "strict_browser_wait_cancellation_releases_callback_listener"
++      "strict_cancellation_drops_real_http_work_and_allows_retry"
++      "strict_catalog_errors_redact_provider_text_and_urls"
++      "strict_catalog_preserves_empty_filter_partial_and_paging_semantics"
++      "strict_connect_code_exchange_catalog_and_headless_401_refresh"
++      "strict_never_follows_discovery_token_or_catalog_redirects"
++    ]
++  );
++
++  nativeCheckInputs = [ cacert ];
++
++  passthru.tests.acp-initialize =
++    runCommand "buzz-agent-acp-initialize"
++      {
++        # The LLM HTTP client loads the system CA bundle at startup.
++        nativeBuildInputs = [
++          finalAttrs.finalPackage
++          cacert
++        ];
++      }
++      ''
++        export HOME=$TMPDIR
++        echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":1,"clientCapabilities":{}}}' \
++          | BUZZ_AGENT_PROVIDER=anthropic ANTHROPIC_API_KEY=test ANTHROPIC_MODEL=test buzz-agent > reply.json
++        grep -F '"agentInfo":{"name":"buzz-agent"' reply.json
++        touch $out
++      '';
++
++  meta = {
++    description = "Agent for the Buzz workspace that speaks ACP and calls MCP tools";
++    homepage = "https://github.com/block/buzz";
++    license = lib.licenses.asl20;
++    mainProgram = "buzz-agent";
++    maintainers = with lib.maintainers; [ kleinbem ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++})
