@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speakeasy-cli: 1.798.0 -> 1.800.1
-Date: Mon, 05 Oct 2026 23:13:29 +0000
-Message-ID: <569869.c6005159605@nixpkgs.nixlore.dev>
-In-Reply-To: <569869@nixpkgs.nixlore.dev>
-References: <569869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.16.0 -> 2.18.0
+Date: Mon, 05 Oct 2026 23:17:32 +0000
+Message-ID: <570001.r5421832664@nixpkgs.nixlore.dev>
+In-Reply-To: <570001@nixpkgs.nixlore.dev>
+References: <570001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569869#issuecomment-6005159605
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570001#pullrequestreview-5421832664
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eveeifyeve wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eveeifyeve is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: eveeifyeve is a maintainer of all touched packages on the master branch.
+Thanks for the PR, built and tested locally without issues on x86_64-linux. NixOS test runs successfully.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
