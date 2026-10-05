@@ -1,40 +1,49 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: unpin buildGoModule
-Date: Mon, 05 Oct 2026 04:59:07 +0000
-Message-ID: <570378.patch.24a00bdb2622@nixpkgs.nixlore.dev>
-In-Reply-To: <570378@nixpkgs.nixlore.dev>
-References: <570378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprmon: unpin buildGoModule
+Date: Mon, 05 Oct 2026 05:01:55 +0000
+Message-ID: <570379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570378/commits/24a00bdb262281e222c113d4d4dca7b50b006aac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570379
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtree/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Go 1.26 was pinned in #497217, when 1.25 the default. Now 1.26 (soon to be 1.27) is the default, so we can unpin this.
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index c3f2e283819e..f2a9ba572ad6 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -1,15 +1,12 @@
- {
-   lib,
--  buildGo126Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   gtree,
-   nix-update-script,
-   testers,
- }:
--# buildGoModule currently builds with go 1.25.0. This package requires
--# version 1.26.0 theirfor needing to be pinned to buildGo126Module until
--# it's updated.
--buildGo126Module (finalAttrs: {
-+buildGoModule (finalAttrs: {
-   pname = "gtree";
-   version = "1.14.9";
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570379
+base-commit: 1a9deec8f36c7cb2e31276ca23c019b39518cf84
