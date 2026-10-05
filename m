@@ -1,24 +1,17 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
-Date: Mon, 05 Oct 2026 18:35:44 +0000
-Message-ID: <570513.rc4187445184@nixpkgs.nixlore.dev>
-In-Reply-To: <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
-References: <570513@nixpkgs.nixlore.dev> <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.16.4 -> 0.16.5
+Date: Mon, 05 Oct 2026 18:36:44 +0000
+Message-ID: <570493.c6000732642@nixpkgs.nixlore.dev>
+In-Reply-To: <570493@nixpkgs.nixlore.dev>
+References: <570493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513#discussion_r4187445184
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570493#issuecomment-6000732642
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -209,8 +209,18 @@ let
->    triton-kernels = fetchFromGitHub {
->      owner = "triton-lang";
->      repo = "triton";
-> -    tag = "v3.6.0";
-> -    hash = "sha256-JFSpQn+WsNnh7CAPlcpOcUp0nyKXNbJEANdXqmkt4Tc=";
-> +    tag = "v3.5.1";
+fixes GHSA-9cp5-7crm-9cf7. haven't looked at whether the affected code is in 0.12 and thus needs a backport to stable.
 
-**question(non-blocking):** why the revert to an old version? Is `triton-kernels-v3.6.0` not compatible with `vllm-0.26.0`?
+edit: i'm not 100% certain, but reading the 0.12 code, it looks like it's correctly indexing these queries on principal, so this shouldn't affect that version.
