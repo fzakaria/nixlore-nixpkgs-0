@@ -1,59 +1,67 @@
 From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openshot-qt: provide SVG plugins for export presets
-Date: Mon, 05 Oct 2026 11:51:49 +0000
-Message-ID: <570485.patch.55ee1f793ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] openshot-qt: recover invalid saved export selections
+Date: Mon, 05 Oct 2026 11:51:50 +0000
+Message-ID: <570485.patch.658013bcf3d3@nixpkgs.nixlore.dev>
 In-Reply-To: <570485@nixpkgs.nixlore.dev>
 References: <570485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570485/commits/55ee1f793ebea1fb3946132db4f97408ff086a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570485/commits/658013bcf3d3d321a09075e896172a7fc241fa23
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass Qt wrapper arguments to the Python launcher so the SVG icons used to filter export targets can load.
+Keep initialized export defaults when a project saved empty target, profile, or quality selections during a missing-plugin failure.
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/by-name/op/openshot-qt/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/op/openshot-qt/package.nix       |  4 ++++
+ .../recover-invalid-export-settings.patch     | 23 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/op/openshot-qt/recover-invalid-export-settings.patch
 
 diff --git a/pkgs/by-name/op/openshot-qt/package.nix b/pkgs/by-name/op/openshot-qt/package.nix
-index 9459f2552fb9..89d627001947 100644
+index 89d627001947..ec06322c6cc7 100644
 --- a/pkgs/by-name/op/openshot-qt/package.nix
 +++ b/pkgs/by-name/op/openshot-qt/package.nix
-@@ -6,6 +6,7 @@
-   libopenshot,
-   wrapGAppsHook3,
-   python3Packages,
-+  qt6,
- }:
+@@ -20,6 +20,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   };
+   format = "setuptools";
  
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -24,10 +25,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
++  patches = [
++    ./recover-invalid-export-settings.patch
++  ];
++
+   outputs = [ "out" ]; # "lib" can't be split
+ 
    nativeBuildInputs = [
-     doxygen
-     wrapGAppsHook3
-+    qt6.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-     gtk3
-+    qt6.qtbase
-+    qt6.qtsvg
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -44,9 +48,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   dontWrapGApps = true;
-   dontWrapQtApps = true;
- 
--  # Qt's GTK file dialog needs GTK's GSettings schemas.
-+  # Pass GTK schemas and Qt plugins to the Python application wrapper.
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-   '';
- 
-   # https://github.com/OpenShot/openshot-qt/blob/930ff919762570eaf35a879574da8f8da9f196be/src/launch.py#L86
+diff --git a/pkgs/by-name/op/openshot-qt/recover-invalid-export-settings.patch b/pkgs/by-name/op/openshot-qt/recover-invalid-export-settings.patch
+new file mode 100644
+index 000000000000..2dbd84688d55
+--- /dev/null
++++ b/pkgs/by-name/op/openshot-qt/recover-invalid-export-settings.patch
+@@ -0,0 +1,23 @@
++diff --git a/src/windows/export.py b/src/windows/export.py
++--- a/src/windows/export.py
+++++ b/src/windows/export.py
++@@ -1443,6 +1443,19 @@ class Export(QDialog):
++             log.info("No saved settings found.")
++             return
++ 
+++        # Missing export plugins can leave projects with empty selections and
+++        # invalid codec/dimension settings. Keep the initialized defaults.
+++        required_selections = {
+++            "cboSimpleTarget", "cboSimpleVideoProfile", "cboSimpleQuality"
+++        }
+++        if any(
+++            setting.get("name") in required_selections
+++            and setting.get("value") == -1
+++            for setting in settings
+++        ):
+++            log.warning("Ignoring saved export settings with empty selections.")
+++            return
+++
++         # Iterate over the list of settings and apply them in order
++         for setting in settings:
++             widget = self.findChild(QWidget, setting['name'])
