@@ -1,126 +1,123 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] navidromePlugins: guarentee that the plugins are in the plugin path
-Date: Mon, 05 Oct 2026 23:21:27 +0000
-Message-ID: <570661.patch.efcf3c9c25be@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/navidrome: adapt to new plugin options
+Date: Mon, 05 Oct 2026 23:21:28 +0000
+Message-ID: <570661.patch.a119e652a4fd@nixpkgs.nixlore.dev>
 In-Reply-To: <570661@nixpkgs.nixlore.dev>
 References: <570661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661/commits/efcf3c9c25be58745cfa98d4032048a9387c821c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661/commits/a119e652a4fd37dee4e5d317477f561576a71e1b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adapt the wrapped Navidrome to knowing where they are.
 ---
- pkgs/by-name/na/navidrome/package.nix         | 25 +++----------------
- .../na/navidrome/plugins/build-go-plugin.nix  |  3 +++
- .../navidrome/plugins/build-rust-plugin.nix   |  1 +
- .../install-phase.sh                          |  9 ++++---
- 4 files changed, 13 insertions(+), 25 deletions(-)
+ nixos/modules/services/audio/navidrome.nix | 58 ++++++++++++++--------
+ 1 file changed, 37 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index 68a781b11489..3738f134271b 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -18,35 +18,16 @@ symlinkJoin (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
- 
--  # Create a bash associated array between
--  # the bundle names and the path to the derivation output.
--  wasm_plugins = lib.listToAttrs (
--    lib.map (p: {
--      name = p.bundleName or p.pname;
--      value = p.outPath;
--    }) wasmPlugins
--  );
--
-   paths = [
-     navidrome-unwrapped
--  ];
-+  ]
-+  ++ wasmPlugins;
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
-   ];
- 
--  postBuild = ''
--
--    for name in "''${!wasm_plugins[@]}"; do
--      # Only create the plugins dir if there is a plugin
--      mkdir -p "$out/share/plugins"
--
--      find "''${wasm_plugins["$name"]}" \
--        -type f \
--        -name "*.ndp" \
--        -exec ln -s {} "$out/share/plugins/$name.ndp" \;
--    done
--
-+  postBuild = lib.optionalString ffmpegSupport ''
-     makeWrapper ${lib.getExe navidrome-unwrapped} "$out/bin/navidrome" \
-       --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
-   '';
-diff --git a/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
-index 641c54d23bdc..6f99fff58fcc 100644
---- a/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
-+++ b/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
-@@ -21,6 +21,7 @@ lib.extendMkDerivation {
-       version,
-       src,
-       vendorHash,
-+      bundleName ? finalAttrs.pname,
-       meta,
-       passthru ? { },
-       ...
-@@ -48,6 +49,8 @@ lib.extendMkDerivation {
-         find "$GOPATH"/bin/ -type f -exec cp {} "./plugin.wasm" \;
-       '';
- 
-+      inherit bundleName;
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index b5ba970467e5..9ecdb0bfe770 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -8,22 +8,23 @@
+ let
+   inherit (lib)
+     literalExpression
+-    mkDefault
+     mkEnableOption
+     mkPackageOption
+     mkOption
++    mkChangedOptionModule
+     maintainers
+-    optionals
+     optionalString
++    findFirst
++    attrValues
+     ;
+   inherit (lib.types)
+-    addCheck
+     bool
+     listOf
+     package
+     port
+     str
+     submodule
++    functionTo
+     ;
+   inherit (pkgs)
+     writeShellScriptBin
+@@ -33,40 +34,55 @@ let
+   settingsFormat = pkgs.formats.json { };
+ in
+ {
++  imports = [
++    (mkChangedOptionModule [ "services" "navidrome" "plugins" ] [ "services" "navidrome" "withPlugins" ]
++      (
++        config:
++        (
++          p:
++          (map (
++            old_plugin:
++            (findFirst (
++              new_plugin: new_plugin.name or "not-pkg" == old_plugin.name
++            ) (throw "plugin ${old_plugin} does not exist in navidromePlugins") (attrValues p))
++          ))
++            config.services.navidrome.plugins
++        )
++      )
++    )
++  ];
 +
-       passthru = {
-         isNavidromePlugin = true;
-       }
-diff --git a/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
-index b7eea3022d00..444551a56fa4 100644
---- a/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
-+++ b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
-@@ -21,6 +21,7 @@ lib.extendMkDerivation {
-       version,
-       src,
-       cargoHash,
-+      bundleName ? finalAttrs.pname,
-       meta,
-       env ? { },
-       passthru ? { },
-diff --git a/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh b/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
-index 91cb9f2eb354..0339374c2bc3 100644
---- a/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
-+++ b/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
-@@ -5,17 +5,20 @@ naviPluginInstall() {
+   options = {
++
+     services.navidrome = {
  
-   runHook preInstall
+       enable = mkEnableOption "Navidrome music server";
  
--  mkdir -p "$out"/share
-+  mkdir -p "$out/share/plugins"
-   buildDir="$(mktemp -d)"
+       package = mkPackageOption pkgs "navidrome" { };
  
-   find . -type f -name "*.wasm" -exec cp {} "$buildDir/plugin.wasm" \;
+-      plugins = mkOption {
+-        type = listOf (
+-          addCheck package (p: p.isNavidromePlugin or false)
+-          // {
+-            name = "navidrome plugin";
+-            description = "package that is a navidrome plugin";
+-          }
++      withPlugins = mkOption {
++        type = functionTo (
++          listOf (
++            package
++            // {
++              name = "navidrome plugin";
++              description = "wasm plugins loaded by Navidrome";
++            }
++          )
+         );
+-        default = [ ];
+-        description = "List of Navidrome plugins";
++        default = _: [ ];
++        description = "Plugins to bundle with Navidrome";
+         example = literalExpression ''
+-          with pkgs.pkgsCross.wasi32.navidromePlugins; [
+-            listenbrainz-daily-playlist
+-          ];
++          p: [ p.listenbrainz-daily-playlist ];
+         '';
+       };
  
--  cp manifest.json "$buildDir"
-+  cp manifest.json "$buildDir" || {
-+    echo "manifest.json for the plugin must be in the root of the build directory"
-+    exit 1
-+  }
- 
-   pushd "$buildDir"
- 
-   zip --must-match \
--    "$out/share/$pname.ndp" \
-+    "$out/share/plugins/$bundleName.ndp" \
-     plugin.wasm \
-     manifest.json
- 
+       finalPackage = mkOption {
+         type = package;
+         readOnly = true;
+-        default = cfg.package.override {
+-          inherit (cfg) plugins;
+-        };
++        default = cfg.package.withPlugins cfg.withPlugins;
+         defaultText = literalExpression ''
+-          config.services.navidrome.package.override {
+-            inherit (config.services.navidrome) plugins;
+-          }
++          cfg.package.withPlugins cfg.withPlugins;
+         '';
+         description = "The final navidrome package including all selected plugins.";
+       };
