@@ -1,22 +1,70 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Graphical installer branding (DE screenshots) bloats tarball size
-Date: Mon, 05 Oct 2026 15:27:33 +0000
-Message-ID: <570549@nixpkgs.nixlore.dev>
+Subject: Tracking: Vendored OpenSSL libraries
+Date: Mon, 05 Oct 2026 15:28:17 +0000
+Message-ID: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570549
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a number of screenshots used by the Calamares-based graphical NixOS installer in `pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/images` ([permalink](https://github.com/NixOS/nixpkgs/tree/41d8f9e32681a894b2712748d7d5ec7e7561410c/pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/images))
-They've previously already been compressed/optimized in #434243. However, they still make up around 1.6 MiB of near incompressible files, which most likely directly bloats the nixpkgs tarball by that number. I think the consensus is that Nixpkgs tarball size should be limited as much as possible due to the vast resource usage implications. IMO the value of the screenshots does not justify bloating the tarball by 1.6 MiB.
+hx Tracking issue for packages that contain OpenSSL libraries. This is generally not ideal since they are vendored via submodules or something, and will be extremely out of date of security patches. It is generally a good idea to replace these vendored libraries with symlinks to the Nixpkgs built ones so that security patches are propogated to the packages.
 
-Is there any chance we could simply host these somewhere and fetch them in the build? Perhaps at https://github.com/NixOS/branding? Or perhaps even a small nix-community Git repo?
-We could also go back and fetch the files from the revision before the separate repo was archived: https://github.com/NixOS/calamares-nixos-extensions/tree/63620df329c29fafc4928414fcde5d73f5b24f31
+Caveats:
 
-Ping @NixOS/marketing-team @vlinkz
+This only tracks packages that are built via Hydra, so unfree packages cannot be tracked. There also may be certain sets of packages that are not tracked with nix-index. But the popular package sets are tracked.
+
+## Packages
+
+Create with `{ nix-locate -tr -tx --minimal /openssl.so; nix-locate -tr -tx --minimal /libssl.so; nix-locate -tr -tx --minimal /libcrypto.so; } | sort -u | uniq`
+
+* [ ] archipelago.out: **3.0.2**
+* [x] aws-lc.out: unknown
+* [x] azure-sdk-for-cpp.openssl.out: 3.5.8
+* [x] boringssl.out: unknown
+* [x] chickenPackages_5.chickenEggs.openssl.out: 3.5.8
+* [x] chickenPackages_6.chickenEggs.openssl.out: 3.5.8
+* [ ] glamoroustoolkit.out: unknown
+* [ ] graalvmPackages.truffleruby.out: unknown
+* [ ] hyperhdr.out: ?
+* [ ] julia_112.out: **3.5.6**
+* [ ] julia-bin.out: **3.5.6**
+* [ ] julia.out: **3.5.6**
+* [ ] koreader.out: LibreSSL 4.3.2 ***vendored***
+* [x] libressl_4_2.out: unknown
+* [x] libressl.out: unknown
+* [x] netcat.out: unknown (secretly is libressl)
+* [x] openssl_3_5.out: 3.5.8
+* [x] ~~openssl_3.out~~
+* [x] openssl_4_0.out: 4.0.3
+* [x] openssl_legacy.out: 3.5.8
+* [x] openssl_oqs.out: 3.5.8
+* [ ] pgsql-tools.out: **3.0.2**
+* [ ] php82Extensions.openssl.out: unknown
+* [ ] php83Extensions.openssl.out: unknown
+* [ ] php84Extensions.openssl.out: unknown
+* [ ] php85Extensions.openssl.out: unknown
+* [x] pyfa.out: 3.5.8
+* [ ] robo3t.out: unknown
+* [x] rPackages.openssl.out: 3.5.8
+* [x] ruby_3_3.out: 3.5.8
+* [x] ruby_4_0.out: 3.5.8
+* [x] ruby.out: 3.5.8
+* [x] rubyPackages_3_3.openssl.out: 3.5.8
+* [x] rubyPackages_4_0.openssl.out: 3.5.8
+* [x] rubyPackages.openssl.out: 3.5.8
+* [x] rustls-libssl.out: 3.5.8
+* [ ] scilab-bin.out: unknown
+* [ ] semgrep-core.out: unknown
+* [ ] tor-browser.out: 3.5.9 (interestingly, this is newer than the openssl we have in nixpkgs because tor does not go through staging)
+* [x] wasabibackend.out: **3.0.15**: #574796
+* [x] wasabiwallet.out: **3.0.15**: #574796
+
+## TODO:
+
+* [ ] Create tool for extracting the version from the library.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570549
+GitHub: https://github.com/NixOS/nixpkgs/issues/570550
