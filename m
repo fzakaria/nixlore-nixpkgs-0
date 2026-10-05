@@ -1,48 +1,52 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lux-cli: move lua to checkInputs, bump lua to 5.5
-Date: Mon, 05 Oct 2026 22:34:38 +0000
-Message-ID: <570643.c6004554473@nixpkgs.nixlore.dev>
-In-Reply-To: <570643@nixpkgs.nixlore.dev>
-References: <570643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] darktable: 5.6.0 -> 5.6.2
+Date: Mon, 05 Oct 2026 22:35:51 +0000
+Message-ID: <570649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570643#issuecomment-6004554473
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570649
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Picked up from previous #558358.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05a4e6e`](https://github.com/Defelo/nixpkgs-review-gha/commit/05a4e6e907ce02de573db6baa593b7f95a0a7deb))
+- https://www.darktable.org/2026/08/darktable-5.6.1-released/
+- https://www.darktable.org/2026/10/darktable-5.6.2-released/
 
-Command: `nixpkgs-review pr 570643`
-Commit: [`f6add311dc35407fbaf3f6fa407dff1043b7b319`](https://github.com/NixOS/nixpkgs/commit/f6add311dc35407fbaf3f6fa407dff1043b7b319) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6add311dc35407fbaf3f6fa407dff1043b7b319..pull/570643/head))
-Merge: [`b385903aaf5e92788e370612efeb5d02048a3d8b`](https://github.com/NixOS/nixpkgs/commit/b385903aaf5e92788e370612efeb5d02048a3d8b)
+## Things done
 
-Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/37380277060/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- lux-cli
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- lux-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- lux-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/570649
+base-commit: 10991d490f97447e07b62ae6960e4e4dcd734892
