@@ -1,26 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
-Date: Mon, 05 Oct 2026 12:23:28 +0000
-Message-ID: <506976.r5414417899@nixpkgs.nixlore.dev>
-In-Reply-To: <506976@nixpkgs.nixlore.dev>
-References: <506976@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 20:39:16 +0000
+Message-ID: <506976.rc4188534773@nixpkgs.nixlore.dev>
+In-Reply-To: <506976.patch.ba52e85bdd8f@nixpkgs.nixlore.dev>
+References: <506976@nixpkgs.nixlore.dev> <506976.patch.ba52e85bdd8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#pullrequestreview-5414417899
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#discussion_r4188534773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/gr/gradient/package.nix b/pkgs/by-name/gr/gradient/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  ];
+> +
+> +  passthru.tests = { inherit (nixosTests) gradient; };
+> +
+> +  meta = {
+> +    description = "Nix-based continuous integration system for teams";
+> +    homepage = "https://github.com/wavelens/gradient";
+> +    changelog = "https://github.com/wavelens/gradient/releases/tag/v${finalAttrs.version}";
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```suggestion
+    changelog = "https://github.com/wavelens/gradient/releases/tag/${finalAttrs.src.tag}";
+```
