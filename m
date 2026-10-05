@@ -1,26 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/testing: support container-only nspawn nixos tests on darwin
-Date: Mon, 05 Oct 2026 00:21:47 +0000
-Message-ID: <563416.r5408952947@nixpkgs.nixlore.dev>
-In-Reply-To: <563416@nixpkgs.nixlore.dev>
-References: <563416@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 00:24:56 +0000
+Message-ID: <563416.rc4179923375@nixpkgs.nixlore.dev>
+In-Reply-To: <563416.rc4170112488@nixpkgs.nixlore.dev>
+References: <563416@nixpkgs.nixlore.dev> <563416.rc4170112488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#pullrequestreview-5408952947
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4179923375
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+> diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
+> @@ -28,8 +28,11 @@ These features are autodetected locally, but `apple-virt` is only autodetected s
+>  Features of **remote builders** must additionally be configured manually on the client, e.g. on NixOS with [`nix.buildMachines.*.supportedFeatures`](https://search.nixos.org/options?show=nix.buildMachines.*.supportedFeatures&sort=alpha_asc&query=nix.buildMachines) or through general [Nix configuration](https://nixos.org/manual/nix/stable/advanced-topics/distributed-builds).
+>  
+>  If you run the tests on a **macOS** machine, you also need a "remote" builder for Linux; possibly a VM. [nix-darwin](https://daiderd.com/nix-darwin/) users may enable [`nix.linux-builder.enable`](https://daiderd.com/nix-darwin/manual/index.html#opt-nix.linux-builder.enable) to launch such a VM.
+> +Container-only tests run `systemd-nspawn` inside a Linux QEMU virtual machine on macOS.
+> +They require the `apple-virt` system feature but do not require the macOS builder to support `uid-range`.
+> +Tests that use both containers and QEMU virtual machine nodes are not supported on macOS.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+nerd snipe is good actually. :p Done.
