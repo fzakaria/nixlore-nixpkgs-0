@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] got: 0.128 -> 0.129
-Date: Mon, 05 Oct 2026 00:17:47 +0000
-Message-ID: <570326.patch.cd2d372c6343@nixpkgs.nixlore.dev>
-In-Reply-To: <570326@nixpkgs.nixlore.dev>
-References: <570326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] screen: add meta.mainProgram and versionCheckHook
+Date: Mon, 05 Oct 2026 00:21:56 +0000
+Message-ID: <570325.c5986005087@nixpkgs.nixlore.dev>
+In-Reply-To: <570325@nixpkgs.nixlore.dev>
+References: <570325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570326/commits/cd2d372c63439a5348c8590a77a128a381446ab7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570325#issuecomment-5986005087
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/got/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
-index 0b32a6444f95..f7e1efafc506 100644
---- a/pkgs/by-name/go/got/package.nix
-+++ b/pkgs/by-name/go/got/package.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "got";
--  version = "0.128";
-+  version = "0.129";
- 
-   src = fetchurl {
-     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
--    hash = "sha256-XX62sp6hUd2htvTh4aap75z9FDNsyfMjbt/DDahhWHI=";
-+    hash = "sha256-Qg8um+iLXn3jOyR/auIbkYwRPM6yy5qUs3pG1RTzCj4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570325`
+Commit: `257a3d9a11d45fcf2740412ff2615e6b0e2057fb`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- apt-dater
+- screen
+- byobu
