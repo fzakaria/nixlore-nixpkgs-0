@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Mon, 05 Oct 2026 06:46:40 +0000
-Message-ID: <570230.c5989521199@nixpkgs.nixlore.dev>
-In-Reply-To: <570230@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Mon, 05 Oct 2026 06:46:45 +0000
+Message-ID: <570131.rc4181363102@nixpkgs.nixlore.dev>
+In-Reply-To: <570131.rc4178345183@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev> <570131.rc4178345183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#issuecomment-5989521199
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4181363102
+X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we patch that logic out instead and just hardcode the paths in the binary?
+> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+> @@ -140,7 +140,12 @@
+> [...]
+>                  RequiresMountsFor = [
+> -                  "/sysroot"
+> +                  "/sysroot" 
+> +                  # /.rw-etc may be configured as a separate mount.
+> +                  # Without the following line, you end up with a race condition between
+> +                  # Binding to / (/sysroot)'s .rw-etc mount or the separate /.rw-etc (/sysroot/.rw-etc)
+> +                  # mount.
+> +                  "/sysroot/.rw-etc"
+
+Ah, good point, removed
