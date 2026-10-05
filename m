@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp-rocm: 0.5.0 -> 0.6.0
-Date: Mon, 05 Oct 2026 23:22:46 +0000
-Message-ID: <570664.patch.f161e8a20248@nixpkgs.nixlore.dev>
-In-Reply-To: <570664@nixpkgs.nixlore.dev>
-References: <570664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tail-tray: 0.2.35 -> 0.2.36
+Date: Mon, 05 Oct 2026 23:24:04 +0000
+Message-ID: <570650.r5421885002@nixpkgs.nixlore.dev>
+In-Reply-To: <570650@nixpkgs.nixlore.dev>
+References: <570650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570664/commits/f161e8a20248ff8eb9a3edd6bf35f403d5ffe00f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570650#pullrequestreview-5421885002
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 5e08728d5c92..ae9cda5298be 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -87,7 +87,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -101,7 +101,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MtSVt0qM8I0MeMzVxT7+nVkhQ7ysMS4/kbk/DxzTI2A=";
-+    hash = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
-   };
- 
-   patches = [ ];
-@@ -137,7 +137,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     ++ [ openssl ];
- 
-   npmRoot = "tools/ui";
--  npmDepsHash = "sha256-2Q7XhaLAArmviOLdQsNbYTfdyDE5pW9lR26cRHEVl9k=";
-+  npmDepsHash = "sha256-a17M+L3nLdRnN6WMB6imPFmwqG2g8uv+gwN0XTAUrf8=";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src patches;
+Reviewed-by: Svenum <Svenum@users.noreply.github.com>
