@@ -1,22 +1,15 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.4.1 -> 1.5.0
-Date: Mon, 05 Oct 2026 09:36:36 +0000
-Message-ID: <570102.r5412564753@nixpkgs.nixlore.dev>
-In-Reply-To: <570102@nixpkgs.nixlore.dev>
-References: <570102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: fall back to the default profile CA bundle on Linux; prefer /etc bundle on Darwin
+Date: Mon, 05 Oct 2026 09:37:40 +0000
+Message-ID: <570263.c5991891776@nixpkgs.nixlore.dev>
+In-Reply-To: <570263@nixpkgs.nixlore.dev>
+References: <570263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570102#pullrequestreview-5412564753
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570263#issuecomment-5991891776
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for the package update!
-
-
-By the way, I asked the devs, they said lua config is staged for 1.6.0 so it's normal that it doesn't work yet.
-
-Reviewed-by: leana8959 <leana8959@users.noreply.github.com>
+We already started discussing this in #472492. IMHO, I'd prefer not to do this. I like to be able to point to different CA bundles in the nix store and not a global one in /etc.
