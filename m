@@ -1,106 +1,142 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/lomiri: Add printing app
-Date: Mon, 05 Oct 2026 23:33:45 +0000
-Message-ID: <570669.patch.2bb9eddca335@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.lomiri-printing-app: init
+Date: Mon, 05 Oct 2026 23:33:46 +0000
+Message-ID: <570669.patch.45702accaec1@nixpkgs.nixlore.dev>
 In-Reply-To: <570669@nixpkgs.nixlore.dev>
 References: <570669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570669/commits/2bb9eddca335d87a63ca286153cbe163cbddb11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570669/commits/45702accaec14e42ea1e540830ab26f125d9ca54
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only really makes sense with CUPS enabled, so
-
-- default-enable CUPS when Lomiri DE is enabled, so things work OOTB
-- add lomiri-printing-app when CUPS is enabled
 ---
- .../services/desktop-managers/lomiri.nix      | 66 +++++++++++--------
- 1 file changed, 37 insertions(+), 29 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/lomiri-printing-app.nix           | 83 +++++++++++++++++++
+ .../lomiri-printing-app/default.nix           |  2 +
+ 3 files changed, 86 insertions(+)
+ create mode 100644 nixos/tests/lomiri-printing-app.nix
 
-diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
-index a05923fd82b5..d4e7fedbf99e 100644
---- a/nixos/modules/services/desktop-managers/lomiri.nix
-+++ b/nixos/modules/services/desktop-managers/lomiri.nix
-@@ -103,35 +103,41 @@ in
-           ++ (with pkgs.lomiri-qt6; [
-             morph-browser
-           ])
--          ++ (with pkgs.lomiri; [
--            hfd-service
--            libusermetrics
--            lomiri
--            lomiri-calculator-app
--            lomiri-calendar-app
--            lomiri-camera-app
--            lomiri-clock-app
--            lomiri-content-hub
--            lomiri-docviewer-app
--            lomiri-download-manager
--            lomiri-filemanager-app
--            lomiri-gallery-app
--            lomiri-history-service
--            lomiri-mediaplayer-app
--            lomiri-music-app
--            lomiri-polkit-agent
--            lomiri-schemas # exposes some required dbus interfaces
--            lomiri-session # wrappers to properly launch the session
--            lomiri-sounds
--            lomiri-system-settings
--            lomiri-telephony-service
--            lomiri-terminal-app
--            lomiri-thumbnailer
--            lomiri-url-dispatcher
--            mediascanner2 # TODO possibly needs to be kicked off by graphical-session.target
--            qtmir # not having its desktop file for Xwayland available causes any X11 application to crash the session
--            teleports
--          ]);
-+          ++ (
-+            with pkgs.lomiri;
-+            [
-+              hfd-service
-+              libusermetrics
-+              lomiri
-+              lomiri-calculator-app
-+              lomiri-calendar-app
-+              lomiri-camera-app
-+              lomiri-clock-app
-+              lomiri-content-hub
-+              lomiri-docviewer-app
-+              lomiri-download-manager
-+              lomiri-filemanager-app
-+              lomiri-gallery-app
-+              lomiri-history-service
-+              lomiri-mediaplayer-app
-+              lomiri-music-app
-+              lomiri-polkit-agent
-+              lomiri-schemas # exposes some required dbus interfaces
-+              lomiri-session # wrappers to properly launch the session
-+              lomiri-sounds
-+              lomiri-system-settings
-+              lomiri-telephony-service
-+              lomiri-terminal-app
-+              lomiri-thumbnailer
-+              lomiri-url-dispatcher
-+              mediascanner2 # TODO possibly needs to be kicked off by graphical-session.target
-+              qtmir # not having its desktop file for Xwayland available causes any X11 application to crash the session
-+              teleports
-+            ]
-+            ++ lib.optionals config.services.printing.enable [
-+              lomiri-printing-app
-+            ]
-+          );
-       };
- 
-       hardware = {
-@@ -140,6 +146,8 @@ in
- 
-       networking.networkmanager.enable = lib.mkDefault true;
- 
-+      services.printing.enable = lib.mkDefault true;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 31dad18555d5..d2c023f6e031 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1076,6 +1076,7 @@ in
+   lomiri-gallery-app = discoverTests (import ./lomiri-gallery-app.nix);
+   lomiri-mediaplayer-app = runTest ./lomiri-mediaplayer-app.nix;
+   lomiri-music-app = runTest ./lomiri-music-app.nix;
++  lomiri-printing-app = runTest ./lomiri-printing-app.nix;
+   lomiri-system-settings = runTest ./lomiri-system-settings.nix;
+   lorri = runTest ./lorri/default.nix;
+   luks = runTest ./luks.nix;
+diff --git a/nixos/tests/lomiri-printing-app.nix b/nixos/tests/lomiri-printing-app.nix
+new file mode 100644
+index 000000000000..d0f27a42b808
+--- /dev/null
++++ b/nixos/tests/lomiri-printing-app.nix
+@@ -0,0 +1,83 @@
++{ pkgs, lib, ... }:
++{
++  name = "lomiri-printing-app-standalone";
++  meta.teams = [ lib.teams.lomiri ];
 +
-       systemd.packages = with pkgs.lomiri; [
-         hfd-service
-         lomiri-download-manager
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      imports = [ ./common/x11.nix ];
++
++      services.xserver.enable = true;
++
++      environment = {
++        systemPackages = with pkgs.lomiri; [
++          suru-icon-theme
++          lomiri-printing-app
++        ];
++        variables = {
++          UITK_ICON_THEME = "suru";
++        };
++      };
++
++      i18n.supportedLocales = [ "all" ];
++
++      fonts.packages = with pkgs; [
++        # Intended font & helps with OCR
++        ubuntu-classic
++      ];
++    };
++
++  enableOCR = true;
++
++  testScript = ''
++    machine.wait_for_x()
++
++    with subtest("lomiri printing app"):
++        with subtest("printing app works"):
++            machine.succeed("lomiri-printing-app >&2 &")
++            machine.sleep(10)
++            machine.send_key("alt-f10")
++            machine.sleep(5)
++            machine.wait_for_text(r"(document|print|printing|PDF)")
++            machine.screenshot("lomiri-printing-app_open")
++
++        machine.succeed("pgrep -afx lomiri-printing-app >&2")
++        machine.succeed("pkill -efx lomiri-printing-app >&2")
++        machine.wait_until_fails("pgrep -afx lomiri-printing-app >&2")
++
++        with subtest("printing app localisation works"):
++            machine.succeed("env LANG=de_DE.UTF-8 lomiri-printing-app >&2 &")
++            machine.sleep(10)
++            machine.send_key("alt-f10")
++            machine.sleep(5)
++            machine.wait_for_text(r"(Dokument|Druck|drucken|Drucken)")
++            machine.screenshot("lomiri-printing-app_localised")
++
++    machine.succeed("pgrep -afx lomiri-printing-app >&2")
++    machine.succeed("pkill -efx lomiri-printing-app >&2")
++    machine.wait_until_fails("pgrep -afx lomiri-printing-app >&2")
++
++    with subtest("lomiri printqueue dialog"):
++        with subtest("print queue viewer works"):
++            machine.succeed("lomiri-printqueue-dialog >&2 &")
++            machine.sleep(10)
++            machine.send_key("alt-f10")
++            machine.sleep(5)
++            machine.wait_for_text("jobs")
++            machine.screenshot("lomiri-printqueue-dialog_open")
++
++        machine.succeed("pgrep -afx lomiri-printqueue-dialog >&2")
++        machine.succeed("pkill -efx lomiri-printqueue-dialog >&2")
++        machine.wait_until_fails("pgrep -afx lomiri-printqueue-dialog >&2")
++
++        with subtest("print queue viewer localisation works"):
++            # OCR struggles with finding the German compound word :)
++            machine.succeed("env LANG=it_IT.UTF-8 lomiri-printqueue-dialog >&2 &")
++            machine.sleep(10)
++            machine.send_key("alt-f10")
++            machine.sleep(5)
++            machine.wait_for_text("lavoro") # "(print) job"
++            machine.screenshot("lomiri-printqueue-dialog_localised")
++  '';
++}
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-printing-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-printing-app/default.nix
+index 2ed85632eb2d..1e57af7d7f0c 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-printing-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-printing-app/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitLab,
+   fetchpatch,
+   gitUpdater,
++  nixosTests,
+   cmake,
+   cmake-extras,
+   intltool,
+@@ -124,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+ 
+   passthru = {
++    tests.vm = nixosTests.lomiri-printing-app;
+     updateScript = gitUpdater { };
+   };
+ 
