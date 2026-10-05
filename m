@@ -1,15 +1,17 @@
-From: "KoNickss" <KoNickss@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt300: init at 3.0.2-0
-Date: Mon, 05 Oct 2026 08:08:58 +0000
-Message-ID: <570293.c5990580069@nixpkgs.nixlore.dev>
-In-Reply-To: <570293@nixpkgs.nixlore.dev>
-References: <570293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ete-unwrapped: 0-unstable-2025-08-17 -> 0-unstable-2026-06-21
+Date: Mon, 05 Oct 2026 08:09:22 +0000
+Message-ID: <570416.r5411637240@nixpkgs.nixlore.dev>
+In-Reply-To: <570416@nixpkgs.nixlore.dev>
+References: <570416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570293#issuecomment-5990580069
-X-GitHub-Login: KoNickss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570416#pullrequestreview-5411637240
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, will get on it later today, wasn't even aware git allowed you to break commits in parts, time for some git rebase fun, yipee!
+Approved.
+
+Reviewed-by: ashleyghooper <ashleyghooper@users.noreply.github.com>
