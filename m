@@ -1,32 +1,26 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosh: init at 0.4.0
-Date: Mon, 05 Oct 2026 18:40:08 +0000
-Message-ID: <568314.rc4187482375@nixpkgs.nixlore.dev>
-In-Reply-To: <568314.patch.5b6f34782042@nixpkgs.nixlore.dev>
-References: <568314@nixpkgs.nixlore.dev> <568314.patch.5b6f34782042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] navidrome: 0.64.0 -> 0.64.2
+Date: Mon, 05 Oct 2026 18:40:13 +0000
+Message-ID: <568395.c6000788162@nixpkgs.nixlore.dev>
+In-Reply-To: <568395@nixpkgs.nixlore.dev>
+References: <568395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568314#discussion_r4187482375
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568395#issuecomment-6000788162
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  # • /etc/resolv.conf (VM::new panics without)
-> +  # • PostgreSQL/MySQL services for some DB tests
-> +  doCheck = false;
-> +
-> +  postInstall = ''
-> +    make install prefix="$out"
-> +    mkdir -p "$doc/share/cosh"
-> +    cp -Tr doc/ "$doc/share/cosh"
+@staticdev do you think we should skip this test and file a bug upstream? or do you suspect something in nix?
 
-I'm not saying this is wrong, but I spent a few minutes trying to understand:
+--
+I've [started a chat](https://discord.com/channels/671335427726114836/704303730660737113/1556739227952226455) in the #dev channel for navidrome's discord
 
-- Why we're using `-T` here.
-- Why we're using `cp` instead of `mv`.
+-- edit 2
 
-I wasn't able to deduce either.
+This looks like our problem https://github.com/navidrome/navidrome/pull/6221
+
+-- edit 3
+
+I've 5x run `nix build .#navidrome --rebuild` and not gotten the panic once. @staticdev since you can repro do you want to try that PR as a patch?
