@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 0-unstable-2026-09-09 -> 0-unstable-2026-10-04
-Date: Mon, 05 Oct 2026 21:14:20 +0000
-Message-ID: <570103.r5420609379@nixpkgs.nixlore.dev>
-In-Reply-To: <570103@nixpkgs.nixlore.dev>
-References: <570103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.70.1 -> 0.71.0
+Date: Mon, 05 Oct 2026 21:19:39 +0000
+Message-ID: <570227.merged.1791235179@nixpkgs.nixlore.dev>
+In-Reply-To: <570227@nixpkgs.nixlore.dev>
+References: <570227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570103#pullrequestreview-5420609379
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570227
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Gave it a quick skim, looks good. Hope you and others have fun trying this thing out! :)
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as bb9c24ab75c582f6acd48bc719150ea94e31eb4f.
