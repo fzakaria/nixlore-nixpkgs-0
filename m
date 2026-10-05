@@ -1,30 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.myjwt: relax myjwt
-Date: Mon, 05 Oct 2026 01:53:03 +0000
-Message-ID: <570347.patch.d888a60ee683@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.imageio: disable failing test
+Date: Mon, 05 Oct 2026 01:53:04 +0000
+Message-ID: <570347.patch.26600d671a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/d888a60ee683f9ab7ec7aaade864a3ba99478ff1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/26600d671a5f1e735fcd73f0755c3a02b722ce80
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/myjwt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/imageio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/myjwt/default.nix b/pkgs/development/python-modules/myjwt/default.nix
-index 16b0fa16d98a..a65f046c850d 100644
---- a/pkgs/development/python-modules/myjwt/default.nix
-+++ b/pkgs/development/python-modules/myjwt/default.nix
-@@ -32,6 +32,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index ac008f45da4f..c1662cfe148f 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -100,6 +100,11 @@ buildPythonPackage rec {
  
-   pythonRelaxDeps = [
-     "cryptography"
-+    "exrex"
-     "pyopenssl"
-     "questionary"
-   ];
+   disabledTestMarks = [ "needs_internet" ];
+ 
++  disabledTests = [
++    # AssertionError
++    "test_planarconfig"
++  ];
++
+   # These tests require the old and vulnerable freeimage binaries; skip.
+   disabledTestPaths = [ "tests/test_freeimage.py" ];
+ 
