@@ -1,27 +1,17 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
-Date: Mon, 05 Oct 2026 06:46:45 +0000
-Message-ID: <570131.rc4181363102@nixpkgs.nixlore.dev>
-In-Reply-To: <570131.rc4178345183@nixpkgs.nixlore.dev>
-References: <570131@nixpkgs.nixlore.dev> <570131.rc4178345183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcl: properly use cudaCapabilities
+Date: Mon, 05 Oct 2026 06:48:59 +0000
+Message-ID: <570333.r5410874191@nixpkgs.nixlore.dev>
+In-Reply-To: <570333@nixpkgs.nixlore.dev>
+References: <570333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4181363102
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570333#pullrequestreview-5410874191
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
-> @@ -140,7 +140,12 @@
-> [...]
->                  RequiresMountsFor = [
-> -                  "/sysroot"
-> +                  "/sysroot" 
-> +                  # /.rw-etc may be configured as a separate mount.
-> +                  # Without the following line, you end up with a race condition between
-> +                  # Binding to / (/sysroot)'s .rw-etc mount or the separate /.rw-etc (/sysroot/.rw-etc)
-> +                  # mount.
-> +                  "/sysroot/.rw-etc"
+Approved.
 
-Ah, good point, removed
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
