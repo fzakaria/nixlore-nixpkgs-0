@@ -1,19 +1,27 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.18.1 -> 1.19.0
-Date: Mon, 05 Oct 2026 18:11:17 +0000
-Message-ID: <568185.c6000324643@nixpkgs.nixlore.dev>
-In-Reply-To: <568185@nixpkgs.nixlore.dev>
-References: <568185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosh: init at 0.4.0
+Date: Mon, 05 Oct 2026 18:36:02 +0000
+Message-ID: <568314.rc4187447697@nixpkgs.nixlore.dev>
+In-Reply-To: <568314.patch.5b6f34782042@nixpkgs.nixlore.dev>
+References: <568314@nixpkgs.nixlore.dev> <568314.patch.5b6f34782042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568185#issuecomment-6000324643
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568314#discussion_r4187447697
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright I've updated the hashes, version number and linked the changelog.
+> diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    cosh_bin=$(find target -name cosh -type f -executable | head -n 1)
+> +    mkdir -p "target/release"
+> +    ln -sf "$PWD/$cosh_bin" target/release/cosh
+> +    make all prefix="$out"
+> +  '';
+> +
+> +  # Tests require:
+> +  # • /etc/resolv.conf (VM::new panics without)
 
-In addition I've added one more change in comparison to the previous draft and that is updating the seven year old package description to include the JavaScript target Gleam had gained at some point in the last seven years :)
-
-From my testing the binary still works fine and I haven't found any issues with the release version.
+(feel free to ignore) This seems like a strange brittleness and potentially worth reporting upstream.
