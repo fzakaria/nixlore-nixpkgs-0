@@ -1,42 +1,38 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] hawkthorne-journey: drop unused lua input
-Date: Mon, 05 Oct 2026 05:56:53 +0000
-Message-ID: <570393.patch.5fdc00d425ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] skyemu: drop unused lua input
+Date: Mon, 05 Oct 2026 05:56:54 +0000
+Message-ID: <570393.patch.313e739ee945@nixpkgs.nixlore.dev>
 In-Reply-To: <570393@nixpkgs.nixlore.dev>
 References: <570393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570393/commits/5fdc00d425ed99e0f012f91f9e9f0922a9a08ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570393/commits/313e739ee945c4a4a795fbadf77ada042fd758eb
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hawkthorne-journey/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/sk/skyemu/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ha/hawkthorne-journey/package.nix b/pkgs/by-name/ha/hawkthorne-journey/package.nix
-index 9d8ee57c9306..fe934c0c2d6e 100644
---- a/pkgs/by-name/ha/hawkthorne-journey/package.nix
-+++ b/pkgs/by-name/ha/hawkthorne-journey/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   love,
+diff --git a/pkgs/by-name/sk/skyemu/package.nix b/pkgs/by-name/sk/skyemu/package.nix
+index e4d13f1a453b..4d8f08daa463 100644
+--- a/pkgs/by-name/sk/skyemu/package.nix
++++ b/pkgs/by-name/sk/skyemu/package.nix
+@@ -14,7 +14,6 @@
+   libx11,
+   libxi,
+   libxcursor,
 -  lua,
-   zip,
-   makeWrapper,
    makeDesktopItem,
-@@ -26,11 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zip
-     makeWrapper
-     copyDesktopItems
--  ];
--
--  buildInputs = [
--    love
+   copyDesktopItems,
+ }:
+@@ -49,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     libxi
+     libxcursor
 -    lua
-     tmx2lua
    ];
  
+   cmakeFlags = [
