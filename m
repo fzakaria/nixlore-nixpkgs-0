@@ -1,170 +1,38 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: update on 2026-10-05
+Subject: [PATCH 3/7] vimPlugins.hardtime-nvim: 1.2.0-unstable-2026-09-13 -> 1.3.0
 Date: Mon, 05 Oct 2026 12:36:32 +0000
-Message-ID: <570497.c5994575011@nixpkgs.nixlore.dev>
+Message-ID: <570497.patch.28b6387a576a@nixpkgs.nixlore.dev>
 In-Reply-To: <570497@nixpkgs.nixlore.dev>
 References: <570497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570497#issuecomment-5994575011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570497/commits/28b6387a576abe513efca811b23e00ff0a321aaf
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `fc34788108d8469879859f9704d9110a28df7953`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ✅ 44 packages built:
-
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.base16-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.avante-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.csvview-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.gentoo-syntax
-- vimPlugins.corePlugins
-- vimPlugins.guihua-lua
-- vimPlugins.hardtime-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.go-nvim
-- vimPlugins.lightline-vim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nerdy-nvim
-- vimPlugins.nvim-lsp-file-operations
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.gotmpl
-- vimPlugins.nvim-treesitter-parsers.helm
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.ql
-- vimPlugins.nvim-treesitter-parsers.rbs
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.telescope-hierarchy-nvim
-- vimPlugins.tinted-nvim
-- vimPlugins.tinted-vim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.unison
-- vimPlugins.vim-DetectSpellLang
-- vimPlugins.vim-habamax
-- vimPlugins.vim-lsp
-- vimPlugins.vim-plug
-- vimPlugins.zellij-nav-nvim
-- vimPlugins.zotcite
-- vimPlugins.lazyjj-nvim
-
----
-### `aarch64-linux`
-
-  ✅ 44 packages built:
-
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.avante-nvim
-- vimPlugins.base16-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.coc-nvim
-- vimPlugins.corePlugins
-- vimPlugins.csvview-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.gentoo-syntax
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hardtime-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.lightline-vim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nerdy-nvim
-- vimPlugins.nvim-lsp-file-operations
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.gotmpl
-- vimPlugins.nvim-treesitter-parsers.helm
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.ql
-- vimPlugins.nvim-treesitter-parsers.rbs
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.telescope-hierarchy-nvim
-- vimPlugins.tinted-nvim
-- vimPlugins.tinted-vim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.unison
-- vimPlugins.vim-DetectSpellLang
-- vimPlugins.vim-habamax
-- vimPlugins.vim-lsp
-- vimPlugins.vim-plug
-- vimPlugins.zellij-nav-nvim
-- vimPlugins.zotcite
-- vimPlugins.lazyjj-nvim
-
----
-### `aarch64-darwin`
-
-  ✅ 44 packages built:
-
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.avante-nvim
-- vimPlugins.base16-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.coc-nvim
-- vimPlugins.corePlugins
-- vimPlugins.csvview-nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.gentoo-syntax
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hardtime-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.lazyjj-nvim
-- vimPlugins.lightline-vim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nerdy-nvim
-- vimPlugins.nvim-lsp-file-operations
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.gotmpl
-- vimPlugins.nvim-treesitter-parsers.helm
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nix
-- vimPlugins.nvim-treesitter-parsers.pkl
-- vimPlugins.nvim-treesitter-parsers.ql
-- vimPlugins.nvim-treesitter-parsers.rbs
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-autotag
-- vimPlugins.telescope-hierarchy-nvim
-- vimPlugins.tinted-nvim
-- vimPlugins.tinted-vim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.unison
-- vimPlugins.vim-DetectSpellLang
-- vimPlugins.vim-habamax
-- vimPlugins.vim-lsp
-- vimPlugins.vim-plug
-- vimPlugins.zellij-nav-nvim
-- vimPlugins.zotcite
-- vimPlugins.SchemaStore-nvim
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 697a52891504..ae490f8df485 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7284,12 +7284,12 @@ final: prev: {
+ 
+   hardtime-nvim = buildVimPlugin {
+     pname = "hardtime.nvim";
+-    version = "1.2.0-unstable-2026-09-13";
++    version = "1.3.0";
+     src = fetchFromGitHub {
+       owner = "m4xshen";
+       repo = "hardtime.nvim";
+-      rev = "5165840fe680eab46de1fc6dbff48f148fdcf018";
+-      hash = "sha256-AhCFZQYtwPicHS/6PDeTkkdU2R9hAGgbyz1Sow3GNdQ=";
++      tag = "v1.3.0";
++      hash = "sha256-dAghosu35TKmEM1UictCCBlHxN/jo/RFUWMvQC+0UFU=";
+     };
+     meta.homepage = "https://github.com/m4xshen/hardtime.nvim/";
+     meta.license = getLicenseFromSpdxId "MIT";
