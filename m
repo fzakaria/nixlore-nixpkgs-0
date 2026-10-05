@@ -1,28 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-sws-extension: fix build with GCC 16
-Date: Mon, 05 Oct 2026 13:40:59 +0000
-Message-ID: <570294.rc4184629052@nixpkgs.nixlore.dev>
-In-Reply-To: <570294.patch.5c62ca6becb6@nixpkgs.nixlore.dev>
-References: <570294@nixpkgs.nixlore.dev> <570294.patch.5c62ca6becb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.72.0 -> 3.79.0
+Date: Mon, 05 Oct 2026 13:41:01 +0000
+Message-ID: <570517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570294#discussion_r4184629052
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reaper-sws-extension/linux.nix b/pkgs/by-name/re/reaper-sws-extension/linux.nix
-> @@ -36,4 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    buildInputs = [ gtk3 ];
->  
-> +  # remove after a release with https://github.com/reaper-oss/sws/commit/1eac4cba4d3f6f845c82689949f9afdfb5f35d25 lands
-> +  env.NIX_CFLAGS_COMPILE = "-std=gnu++17";
+Bot-based backport to `release-26.05`, triggered by a label in #570364.
 
-```suggestion
-  cmakeFlags = [ (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17") ];
-```
-[nit] wherever possible, the "correct" way is to let cmake/the build system handle standards, rather than sort of "going behind its back" like adding flags to the compiler wrapper does.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-this is a nit, so feel free to just ping me if you don't want to apply this and i'll merge this either way.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570517
+base-commit: 5474129baf8a0321effafc5c9b67b88dce2d5c7d
