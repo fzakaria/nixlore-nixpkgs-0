@@ -1,55 +1,50 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-lua: use Lua 5.5
-Date: Mon, 05 Oct 2026 19:06:47 +0000
-Message-ID: <570587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-lua: use Lua 5.5
+Date: Mon, 05 Oct 2026 19:06:48 +0000
+Message-ID: <570587.patch.d121a7c44ec9@nixpkgs.nixlore.dev>
+In-Reply-To: <570587@nixpkgs.nixlore.dev>
+References: <570587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570587/commits/d121a7c44ec9addcdbc88b3e982439a6fa8e0c5b
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select Lua 5.5 instead of 5.3. The packaged 5.0.18 release includes [Lua 5.5 dynamic-loading support](https://github.com/fcitx/fcitx5-lua/blob/5.0.18/src/addonloader/luafunc.h). Custom interpreter overrides now use the `lua5_5` input, with the existing runtime-library selection tied to it.
+Select Lua 5.5 locally instead of Lua 5.3. Upstream 5.0.18 handles
+luaL_openlibs becoming a macro by resolving luaL_openselectedlibs, and
+uses the selected Lua headers for its dynamic function pointer types.
 
-Related to #570322.
+Keep the local lua alias and extraLdLibraries tied to the selected input,
+so custom interpreter overrides also select the matching runtime library.
 
-Built on x86_64-linux. Upstream `testlua` passed with assertions enabled against both the Debug loader and the normal installed loader, exercising Lua callbacks, configuration values, and UTF conversion. An interactive desktop input-method session was not tested.
+https://github.com/fcitx/fcitx5-lua/blob/5.0.18/src/addonloader/luafunc.h
+https://github.com/fcitx/fcitx5-lua/blob/5.0.18/src/addonloader/luastate_details.h
 
-## Things done
+Related to NixOS/nixpkgs#570322.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-PR description assisted by Codex (GPT-6.1-sol).
-
+Assisted-by: Codex (GPT-6.1-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570587
-base-commit: a463b9590520987b5c881ce6596079f8ba8ab509
+ pkgs/by-name/fc/fcitx5-lua/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-lua/package.nix b/pkgs/by-name/fc/fcitx5-lua/package.nix
+index 9926feebc993..b2ed634fa1f2 100644
+--- a/pkgs/by-name/fc/fcitx5-lua/package.nix
++++ b/pkgs/by-name/fc/fcitx5-lua/package.nix
+@@ -6,12 +6,12 @@
+   pkg-config,
+   kdePackages,
+   fcitx5,
+-  lua5_3,
++  lua5_5,
+   gettext,
+ }:
+ 
+ let
+-  lua = lua5_3;
++  lua = lua5_5;
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
