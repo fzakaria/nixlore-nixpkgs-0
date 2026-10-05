@@ -1,21 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: patch for flaky test
-Date: Mon, 05 Oct 2026 23:41:28 +0000
-Message-ID: <570666.r5422020330@nixpkgs.nixlore.dev>
-In-Reply-To: <570666@nixpkgs.nixlore.dev>
-References: <570666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] navidrome: Do not rebuild Navidrome when using plugins, to plugin selector
+Date: Mon, 05 Oct 2026 23:43:06 +0000
+Message-ID: <570661.rc4190014901@nixpkgs.nixlore.dev>
+In-Reply-To: <570661.patch.a119e652a4fd@nixpkgs.nixlore.dev>
+References: <570661@nixpkgs.nixlore.dev> <570661.patch.a119e652a4fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570666#pullrequestreview-5422020330
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661#discussion_r4190014901
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -33,40 +34,55 @@ let
+> [...]
+> -          inherit (cfg) plugins;
+> -        };
+> +        default = cfg.package.withPlugins cfg.withPlugins;
+>          defaultText = literalExpression ''
+> -          config.services.navidrome.package.override {
+> -            inherit (config.services.navidrome) plugins;
+> -          }
+> +          config.services.navidrome.package.withPlugins config.services.navidrome.withPlugins;
 
-i can reproduce the failure before, and the fix looks reasonable in principle, the patch looks fine, and `navidrome` builds on {x86_64,aarch64}-linux.
-
-this approval should, in theory, let you use the merge bot once you've tested (potentially by whoever was experiencing the flakiness, or whenever you're confident).
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Wow that's confusing, I had to read it like 3x. I believe it's right but made my head spin.
