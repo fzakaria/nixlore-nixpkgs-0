@@ -1,53 +1,89 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Reapply "nixos/nix: move nix.nixPath into nix.settings.nix-path"
-Date: Mon, 05 Oct 2026 13:31:59 +0000
-Message-ID: <570514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "Revert "nixos/nix: move nix.nixPath into nix.settings.nix-path""
+Date: Mon, 05 Oct 2026 13:32:00 +0000
+Message-ID: <570514.patch.1ee7bb3a9275@nixpkgs.nixlore.dev>
+In-Reply-To: <570514@nixpkgs.nixlore.dev>
+References: <570514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570514/commits/1ee7bb3a9275221dbb58dbf7100eb8c1aa473870
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#570480
-
-Ref https://github.com/NixOS/nixpkgs/pull/336545#issuecomment-5993692485, NixOS/nixpkgs#570480
-
-Cc @SuperSandro2000 @RaitoBezarius
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570514
-base-commit: dc516180389b68a62d04f31a64ff13e589f114cb
+ nixos/modules/config/nix-channel.nix        |  9 ++++++---
+ nixos/modules/misc/nixpkgs-flake.nix        |  2 +-
+ nixos/tests/nix-required-mounts/default.nix | 10 ++++++----
+ 3 files changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index 4d6e19975508..583052aebdb7 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -42,7 +42,7 @@ in
+         };
+       };
+ 
+-      nixPath = mkOption {
++      settings.nix-path = mkOption {
+         type = types.listOf types.str;
+         default =
+           if cfg.channel.enable then
+@@ -80,8 +80,11 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  imports = [
++    (lib.mkRenamedOptionModule [ "nix" "nixPath" ] [ "nix" "settings" "nix-path" ])
++  ];
+ 
++  config = mkIf cfg.enable {
+     environment.extraInit = mkIf cfg.channel.enable ''
+       if [ -e "$HOME/.nix-defexpr/channels" ]; then
+         export NIX_PATH="$HOME/.nix-defexpr/channels''${NIX_PATH:+:$NIX_PATH}"
+@@ -95,7 +98,7 @@ in
+     # NIX_PATH has a non-empty default according to Nix docs, so we don't unset
+     # it when empty.
+     environment.sessionVariables = {
+-      NIX_PATH = cfg.nixPath;
++      NIX_PATH = cfg.settings.nix-path;
+     };
+ 
+     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
+diff --git a/nixos/modules/misc/nixpkgs-flake.nix b/nixos/modules/misc/nixpkgs-flake.nix
+index 10549999fd7b..d192c3e1735d 100644
+--- a/nixos/modules/misc/nixpkgs-flake.nix
++++ b/nixos/modules/misc/nixpkgs-flake.nix
+@@ -102,7 +102,7 @@ in
+         # because we would need some kind of evil shim taking the *calling* flake's self path,
+         # perhaps, to ever make that work (in order to know where the Nix expr for the system came
+         # from and how to call it).
+-        nix.nixPath = lib.mkDefault (
++        nix.settings.nix-path = lib.mkDefault (
+           [ "nixpkgs=flake:nixpkgs" ]
+           ++ lib.optional config.nix.channel.enable "/nix/var/nix/profiles/per-user/root/channels"
+         );
+diff --git a/nixos/tests/nix-required-mounts/default.nix b/nixos/tests/nix-required-mounts/default.nix
+index 267d077583b3..18f04a5f7d28 100644
+--- a/nixos/tests/nix-required-mounts/default.nix
++++ b/nixos/tests/nix-required-mounts/default.nix
+@@ -12,10 +12,12 @@ in
+     {
+       virtualisation.writableStore = true;
+       system.extraDependencies = [ (pkgs.runCommand "deps" { } "mkdir $out").inputDerivation ];
+-      nix.nixPath = [ "nixpkgs=${../../..}" ];
+-      nix.settings.substituters = lib.mkForce [ ];
+-      nix.settings.system-features = [ "supported-feature" ];
+-      nix.settings.experimental-features = [ "nix-command" ];
++      nix.settings = {
++        experimental-features = [ "nix-command" ];
++        nix-path = [ "nixpkgs=${../../..}" ];
++        substituters = lib.mkForce [ ];
++        system-features = [ "supported-feature" ];
++      };
+       nix.enable = true; # disabled by default. See all-tests.nix / tag(no-nix-by-default)
+       programs.nix-required-mounts.enable = true;
+       programs.nix-required-mounts.allowedPatterns.supported-feature = {
