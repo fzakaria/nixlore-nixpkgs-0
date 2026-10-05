@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fresh-editor: 0.4.10 -> 0.5.2; update meta
-Date: Mon, 05 Oct 2026 22:08:12 +0000
-Message-ID: <568892.merged.1791238092@nixpkgs.nixlore.dev>
-In-Reply-To: <568892@nixpkgs.nixlore.dev>
-References: <568892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 1.15.2 -> 1.15.3
+Date: Mon, 05 Oct 2026 23:41:31 +0000
+Message-ID: <569030.c6005629270@nixpkgs.nixlore.dev>
+In-Reply-To: <569030@nixpkgs.nixlore.dev>
+References: <569030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568892
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569030#issuecomment-6005629270
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba4843da60105e29ed45a5c9b11eea2bcbd4cb34.
+Running the NixOS test, it seems that the migrations are somewhat broken? Small snippet of the failure:
+```
+dawarich-init-db-start[937]: Running primary database migrations...
+postgres[1021]: [1021] ERROR:  relation "flipper_features" does not exist at character 523
+```
+Anyways, in the end the test ran fine, so perhaps it's another upstream bug.
