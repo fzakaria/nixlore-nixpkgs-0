@@ -1,54 +1,36 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {nixos/,}oikb: init at 0.6.0
-Date: Mon, 05 Oct 2026 19:03:54 +0000
-Message-ID: <570582.c6001166393@nixpkgs.nixlore.dev>
-In-Reply-To: <570582@nixpkgs.nixlore.dev>
-References: <570582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linphonePackages.bc-ispell: fix build with glibc 2.44, fix static build
+Date: Mon, 05 Oct 2026 19:05:56 +0000
+Message-ID: <570584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570582#issuecomment-6001166393
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570584
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Two fixes for `linphonePackages.bc-ispell`, which currently fails to build on master.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+- **glibc 2.44:** ispell's `config.h` does `#define index strchr`. With glibc 2.44 in C23 mode `strchr` is a `_Generic` macro, so glibc's own declaration of `index()` expands into it and fails to parse (`config.h:554:15: error: expected identifier or '(' before '_Generic'`). Build with `-std=gnu17`, as the `ispell` package already does.
+- **Static:** `CMakeLists.txt` hardcodes `add_library(... SHARED ...)`, so the `ENABLE_STATIC`/`BUILD_SHARED_LIBS` flags were no-ops and `pkgsStatic` failed to link a shared library against static musl. Drop the `SHARED` keyword so `BUILD_SHARED_LIBS` decides, and set it from `isStatic`.
 
-Command: `nixpkgs-review pr 570582`
-Commit: [`5abbf3ba8a91c0521bc133b0550c6420ae841701`](https://github.com/NixOS/nixpkgs/commit/5abbf3ba8a91c0521bc133b0550c6420ae841701) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5abbf3ba8a91c0521bc133b0550c6420ae841701..pull/570582/head))
-Merge: [`58a8d8376e0f77172ea92c316ecdde75569669e9`](https://github.com/NixOS/nixpkgs/commit/58a8d8376e0f77172ea92c316ecdde75569669e9)
+## Things done
 
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/37360162211/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- oikb
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- oikb
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- oikb
+GitHub: https://github.com/NixOS/nixpkgs/pull/570584
+base-commit: 0b348c6b5541e8b3ac13db6682447d0bbfc5696d
