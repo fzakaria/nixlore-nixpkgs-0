@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "0x57e11a" <0x57e11a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Sat, 03 Oct 2026 07:27:24 +0000
-Message-ID: <552103.c5966763713@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 06:19:43 +0000
+Message-ID: <552103.c5989188662@nixpkgs.nixlore.dev>
 In-Reply-To: <552103@nixpkgs.nixlore.dev>
 References: <552103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-5966763713
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#issuecomment-5989188662
+X-GitHub-Login: 0x57e11a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats great, thank you :)
-
-Please rebase your pull request and rename specific commit to `nixos/tests/stalwart_015: init`
+looks to be good now!
