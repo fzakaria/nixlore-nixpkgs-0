@@ -1,15 +1,26 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Mon, 05 Oct 2026 08:33:51 +0000
-Message-ID: <569784.c5990956901@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use systemdLibs for desktop and administration tools
+Date: Mon, 05 Oct 2026 08:33:59 +0000
+Message-ID: <569820.rc4182094882@nixpkgs.nixlore.dev>
+In-Reply-To: <569820@nixpkgs.nixlore.dev>
+References: <569820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-5990956901
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569820#discussion_r4182094882
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, and no rush at all. It is long indeed, much if it is about forcing the tests into the sandbox though…
+> diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+> @@ -189,7 +189,7 @@ stdenv.mkDerivation rec {
+>          name = "virt-secret-init-encryption-sh";
+>          runtimeInputs = [
+>            coreutils
+> -          systemd
+> +          systemdLibs
+
+I believe this had `systemd` in here because it's referencing `systemd-creds`?
+See https://gitlab.com/libvirt/libvirt/-/blob/master/src/secret/virt-secret-init-encryption.service.in
+
+Not sure if adding `pkgs.systemd` here is the wisest approach, but `systemdLibs` seems wrong ot me.
