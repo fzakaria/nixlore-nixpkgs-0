@@ -1,31 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] memtree: relax rich
-Date: Mon, 05 Oct 2026 01:53:58 +0000
-Message-ID: <570347.patch.604827fc7465@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] memtree: migrate to finalAttrs
+Date: Mon, 05 Oct 2026 01:53:59 +0000
+Message-ID: <570347.patch.c350d70b426c@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/604827fc7465d645651ada44a4b1fd4eb13e9479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/c350d70b426cff2a9c497ce9dd03089a196a3b53
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/memtree/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/me/memtree/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
-index e2a6728e4c48..5df0f8768ab6 100644
+index 5df0f8768ab6..d6a641405451 100644
 --- a/pkgs/by-name/me/memtree/package.nix
 +++ b/pkgs/by-name/me/memtree/package.nix
-@@ -20,6 +20,8 @@ python3Packages.buildPythonApplication rec {
-     postFetch = "rm -r $out/.* $out/flake.* $out/bors.toml";
+@@ -5,7 +5,7 @@
+   python3Packages,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "memtree";
+   version = "0.1.0-unstable-2025-06-10";
+   pyproject = true;
+@@ -47,4 +47,4 @@ python3Packages.buildPythonApplication rec {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.isc;
    };
- 
-+  pythonRelaxDeps = [ "rich" ];
-+
-   build-system = with python3Packages; [ poetry-core ];
- 
-   dependencies = with python3Packages; [ rich ];
+-}
++})
