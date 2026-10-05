@@ -1,109 +1,91 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lorinder" <lorinder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next-26.05] diffoscope: fix tests with zipdetails 4.008
-Date: Mon, 05 Oct 2026 21:55:58 +0000
-Message-ID: <570638.c6003843564@nixpkgs.nixlore.dev>
-In-Reply-To: <570638@nixpkgs.nixlore.dev>
-References: <570638@nixpkgs.nixlore.dev>
+Subject: Build failure: duckdb, aarch64 on hydra: log limit exceeded
+Date: Mon, 05 Oct 2026 22:05:11 +0000
+Message-ID: <570642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570638#issuecomment-6003843564
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570642
+X-GitHub-Login: lorinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 15335305f7206d87cd92dfa710bc90e3022ab9d6 → bdb1b7c1ebeeae4b21841b479e2555f008c2723f
+### Nixpkgs version
 
-Expand this for a reproducible command.
-```sh
-npb --base 15335305f7206d87cd92dfa710bc90e3022ab9d6 --head 15335305f7206d87cd92dfa710bc90e3022ab9d6 --patch 15335305f7206d87cd92dfa710bc90e3022ab9d6...bdb1b7c1ebeeae4b21841b479e2555f008c2723f -s x86_64-linux -s aarch64-linux
+- Unstable (26.11)
+
+### Steps to reproduce
+
+The aarch64 version of duckdb does not appear to build on hydra, due to a "log limit exceeded" failure.  See
+
+https://hydra.nixos.org/build/347100928
+
+It does build fine on my aarch64 sbc, however.  The log file created is close to 200MB large.  The problem appears to be warnings due to the `-Wsfinae-incomplete` flag.  Using `-Wno-sfinae-incomplete` would presumably substantially reduce the log size, and thus the build on Hydra could work, but I haven't tried this.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/347100928
+
+### Relevant log output
+
+```console
+...
+/build/source/src/include/duckdb/function/compression_function.hpp:37:7: warning: defining 'duckdb::CompressionInfo', which previously failed to be complete in a SFINAE context [-Wsfinae-incomplete=]
+   37 | class CompressionInfo {
+      |       ^~~~~~~~~~~~~~~
+In file included from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/shared_ptr_base.h:57,
+                 from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/shared_ptr.h:53,
+                 from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/memory:82,
+                 from /build/source/src/include/duckdb/common/constants.hpp:11,
+                 from /build/source/src/include/duckdb/common/enums/profiler_format.hpp:11,
+                 from /build/source/src/include/duckdb/main/connection.hpp:11,
+                 from /build/source/src/include/duckdb.hpp:11:
+/nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/refwrap.h:227:12: note: here.  Use '-Wsfinae-incomplete=2' for a diagnostic at that point
+  227 |     struct _Reference_wrapper_base
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+...
 ```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
 
-### `x86_64-linux`
+### Additional context
 
-✅ → ✅ · 34 packages
-- `diffoscopeMinimal`
-- `tests.dotnet.final-attrs.check-output`
-- `tests.dotnet.final-attrs.output-matches-const`
-- `tests.dotnet.final-attrs.override-has-no-effect`
-- `tests.dotnet.final-attrs.override-modifies-output`
-- `tests.dotnet.structured-attrs.check-output`
-- `tests.dotnet.use-dotnet-from-env.fallback`
-- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
-- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
-- `tests.replaceVars.replaceVars.succeeds-with-exemption`
-- `tests.replaceVars.replaceVars.succeeds`
-- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
-- `tests.replaceVars.replaceVarsWith.succeeds`
-- `tests.substitute.legacySingleArg`
-- `tests.substitute.legacySingleReplace`
-- `tests.substitute.legacyString`
-- `tests.substitute.legacyVar`
-- `tests.substitute.substitutions`
-- `tests.testers.testEqualContents.emptyFileAndDir`
-- `tests.testers.testEqualContents.equalDir`
-- `tests.testers.testEqualContents.equalExe`
-- `tests.testers.testEqualContents.fileDiff`
-- `tests.testers.testEqualContents.fileMissing`
-- `tests.testers.testEqualContents.nonExistentPath`
-- `tests.testers.testEqualContents.unequalExeInDir`
-- `tests.testers.testEqualContents.unequalExe`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin`
-- `tests.writers.data.json`
-- `tests.writers.data.toml`
-- `tests.writers.data.yaml`
+As mentioned, but it doesn't hurt to stress it, this appears to only result in Hydra builds to fail; local builds pass, albeit with a huge log file.  Of course, it means that every aarch64 user using duckdb has to build this from scratch, which is expensive.
 
-❌ → ✅ · 1 package
-- `diffoscope`
+### System metadata
 
-### `aarch64-linux`
+ - system: `"aarch64-linux"`
+ - host os: `Linux 7.1.8-edge-rockchip64, Debian GNU/Linux, 13 (trixie), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/niq1sldakbkvkkl2blkwy80rn1gjcph6-nixpkgs/nixpkgs`
 
-✅ → ✅ · 34 packages
-- `diffoscopeMinimal`
-- `tests.dotnet.final-attrs.check-output`
-- `tests.dotnet.final-attrs.output-matches-const`
-- `tests.dotnet.final-attrs.override-has-no-effect`
-- `tests.dotnet.final-attrs.override-modifies-output`
-- `tests.dotnet.structured-attrs.check-output`
-- `tests.dotnet.use-dotnet-from-env.fallback`
-- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
-- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
-- `tests.replaceVars.replaceVars.succeeds-with-exemption`
-- `tests.replaceVars.replaceVars.succeeds`
-- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
-- `tests.replaceVars.replaceVarsWith.succeeds`
-- `tests.substitute.legacySingleArg`
-- `tests.substitute.legacySingleReplace`
-- `tests.substitute.legacyString`
-- `tests.substitute.legacyVar`
-- `tests.substitute.substitutions`
-- `tests.testers.testEqualContents.emptyFileAndDir`
-- `tests.testers.testEqualContents.equalDir`
-- `tests.testers.testEqualContents.equalExe`
-- `tests.testers.testEqualContents.fileDiff`
-- `tests.testers.testEqualContents.fileMissing`
-- `tests.testers.testEqualContents.nonExistentPath`
-- `tests.testers.testEqualContents.unequalExeInDir`
-- `tests.testers.testEqualContents.unequalExe`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
-- `tests.trivial-builders.symlinkJoin.symlinkJoin`
-- `tests.writers.data.json`
-- `tests.writers.data.toml`
-- `tests.writers.data.yaml`
+### Notify maintainers
 
-❌ → ✅ · 1 package
-- `diffoscope`
+@cameronraysmith @costrouc @cpcloud 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/570642
