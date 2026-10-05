@@ -1,15 +1,31 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pythran: 0.18.1 -> 0.19.0
-Date: Mon, 05 Oct 2026 09:44:07 +0000
-Message-ID: <568795.c5991989103@nixpkgs.nixlore.dev>
-In-Reply-To: <568795@nixpkgs.nixlore.dev>
-References: <568795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.alibabacloud-ecs20140526: 7.11.5 -> 7.11.6, python3Packages.alibabacloud-sas20181203: 10.1.5 -> 10.2.0
+Date: Mon, 05 Oct 2026 09:54:33 +0000
+Message-ID: <568589.c5992147380@nixpkgs.nixlore.dev>
+In-Reply-To: <568589@nixpkgs.nixlore.dev>
+References: <568589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568795#issuecomment-5991989103
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568589#issuecomment-5992147380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @doronbehar, yes, rebuilt and verified on staging at d84cb35703de now, and filled out the PR message template. Sorry for not going so initially!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568589`
+Commit: `d8c390b2d0e03a65f988e6d1617a06790b672a2f`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.alibabacloud-ecs20140526
+- python314Packages.alibabacloud-sas20181203
+- python313Packages.alibabacloud-sas20181203
+- python313Packages.alibabacloud-ecs20140526
+- prowler
