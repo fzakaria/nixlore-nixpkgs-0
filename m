@@ -1,39 +1,30 @@
-From: "1letme" <201910754+1letme@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tail-tray: 0.2.35 -> 0.2.36
-Date: Mon, 05 Oct 2026 03:33:19 +0000
-Message-ID: <570363.patch.5b6860bbfb3d@nixpkgs.nixlore.dev>
-In-Reply-To: <570363@nixpkgs.nixlore.dev>
-References: <570363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli-unwrapped: 2.24.0 -> 2.27.1
+Date: Mon, 05 Oct 2026 03:34:05 +0000
+Message-ID: <570356.c5987636262@nixpkgs.nixlore.dev>
+In-Reply-To: <570356@nixpkgs.nixlore.dev>
+References: <570356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570363/commits/5b6860bbfb3d3d60439ebd92bbe3e44375354652
-X-GitHub-Login: 1letme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570356#issuecomment-5987636262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ta/tail-tray/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@philipmw wants to merge this PR.
 
-diff --git a/pkgs/by-name/ta/tail-tray/package.nix b/pkgs/by-name/ta/tail-tray/package.nix
-index 472a3d964333..3b2a8e7940ea 100644
---- a/pkgs/by-name/ta/tail-tray/package.nix
-+++ b/pkgs/by-name/ta/tail-tray/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tail-tray";
--  version = "0.2.35";
-+  version = "0.2.36";
- 
-   src = fetchFromGitHub {
-     owner = "SneWs";
-     repo = "tail-tray";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iv4uWeF3fHnuaqt1TWOT8rPeO5jG2a22ZzK+X+KJF90=";
-+    hash = "sha256-J6UpyhNT46Hi7lN9dPjr8UR2pJCdbMF3eFSplbk4oMk=";
-   };
- 
-   nativeBuildInputs = with kdePackages; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
