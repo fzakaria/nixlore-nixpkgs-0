@@ -1,31 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.datamodeldict: migrate to finalAttrs
-Date: Mon, 05 Oct 2026 01:53:47 +0000
-Message-ID: <570347.patch.5eeba915959a@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.rebulk: relax uv_build
+Date: Mon, 05 Oct 2026 01:53:48 +0000
+Message-ID: <570347.patch.629fc63fb7f6@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/5eeba915959a9503504149d16ff745b4e308aece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/629fc63fb7f6998a5ed0afaeb3fd09489a5d253f
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datamodeldict/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/rebulk/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datamodeldict/default.nix b/pkgs/development/python-modules/datamodeldict/default.nix
-index 23d54fa15bf3..5ddcb09a245e 100644
---- a/pkgs/development/python-modules/datamodeldict/default.nix
-+++ b/pkgs/development/python-modules/datamodeldict/default.nix
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Class allowing for data models equivalently represented as Python dictionaries, JSON, and XML";
-     homepage = "https://github.com/usnistgov/DataModelDict/";
--    changelog = "https://github.com/usnistgov/DataModelDict/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/usnistgov/DataModelDict/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
+diff --git a/pkgs/development/python-modules/rebulk/default.nix b/pkgs/development/python-modules/rebulk/default.nix
+index 2658c31c952d..9bb070eda827 100644
+--- a/pkgs/development/python-modules/rebulk/default.nix
++++ b/pkgs/development/python-modules/rebulk/default.nix
+@@ -17,6 +17,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-1t8MjIluFgCHxpgfN3DtUT7Jc6n0BmueSwYU6wi6DOE=";
    };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.11,<0.12" "uv_build"
++  '';
++
+   build-system = [ uv-build ];
+ 
+   dependencies = [ regex ];
