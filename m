@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogdl: 1.3.0 -> 1.3.1
-Date: Mon, 05 Oct 2026 19:12:51 +0000
-Message-ID: <570593.patch.9b1f41571516@nixpkgs.nixlore.dev>
-In-Reply-To: <570593@nixpkgs.nixlore.dev>
-References: <570593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccid: 1.7.1 -> 1.8.4
+Date: Mon, 05 Oct 2026 19:13:13 +0000
+Message-ID: <570586.r5419393793@nixpkgs.nixlore.dev>
+In-Reply-To: <570586@nixpkgs.nixlore.dev>
+References: <570586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570593/commits/9b1f41571516cf0e865df6606e2a5cf3a1fca824
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570586#pullrequestreview-5419393793
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/gogdl/package.nix b/pkgs/by-name/go/gogdl/package.nix
-index a05251742aec..5385ccce237f 100644
---- a/pkgs/by-name/go/gogdl/package.nix
-+++ b/pkgs/by-name/go/gogdl/package.nix
-@@ -6,7 +6,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gogdl";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     repo = "heroic-gogdl";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-tTd41ufxPObXwLpA1F0HXNEROnJwHt4WpojsRnNLml0=";
-+    hash = "sha256-76bUTaMPB3/pzmuUCRO1LU8zDVWLD+NZ0uCbmKtejHc=";
-   };
- 
-   build-system = with python3Packages; [
+The PR's base branch is set to `master`, but this PR causes 8010 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
