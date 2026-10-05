@@ -1,61 +1,139 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] buzz-agent, buzz-dev-mcp, git-credential-nostr, git-sign-nostr, buzz-acp, buzz-backend-kubernetes: init at 0.5.28
-Date: Mon, 05 Oct 2026 15:36:48 +0000
-Message-ID: <570552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] buzz-cli: 0.1.0-unstable-2026-09-02 -> 0.5.28
+Date: Mon, 05 Oct 2026 15:36:49 +0000
+Message-ID: <570552.patch.9ec5187fd3d6@nixpkgs.nixlore.dev>
+In-Reply-To: <570552@nixpkgs.nixlore.dev>
+References: <570552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570552/commits/9ec5187fd3d60ea67754d0684e624570e2d9a2c1
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Depends on #577535** (`buzz-cli` -> 0.5.28, the Buzz release these build from). Until it merges, this PR also shows its commit; please review only the six `init` commits.
+https://github.com/block/buzz/compare/47d068e2109d077414cbf2f4f1c927f6d051037a...desktop-v0.5.28
 
-[Buzz](https://github.com/block/buzz) is Block's open-source, Nostr-based workspace for team chat, git hosting and AI agents. This adds six more tools from the same Rust workspace as `buzz-cli`. They inherit the source, version, Cargo hash and the darwin reproducibility fix from `buzz-cli` (`inherit (buzz-cli) version src cargoHash preBuild postPatch`), so `buzz-cli`'s `update.sh` moves all of them to each Buzz release together. buzz-desktop (#571723) then bundles their binaries instead of building them a second time.
+The CLI crates have no releases of their own (their crate version stays
+0.1.0); Buzz releases ship them with the desktop app. Build the workspace at
+Buzz Desktop releases (desktop-v* tags) instead of main, and name the version
+after the release.
 
-- `buzz-agent`: an ACP agent that talks to LLM providers and uses MCP tools.
-- `buzz-dev-mcp`: an MCP server with developer tools (files, shell, search).
-- `git-credential-nostr`: a git credential helper that signs NIP-98 auth headers.
-- `git-sign-nostr`: signs git commits and tags with Nostr keys (NIP-GS).
-- `buzz-acp`: the harness that connects ACP agents (Goose, Codex, Claude Code, `buzz-agent`) to Buzz, for agents that run headless.
-- `buzz-backend-kubernetes`: the provider that runs Buzz remote agents as Kubernetes pods.
+update.sh lists the releases through the GitHub API: mobile releases tag the
+same repository far more often, so the release feed nix-update reads rarely
+shows a desktop release.
 
-**Patches and test skips, each linked upstream:**
-- `git-sign-nostr` patches BIP-340 key validation, which broke with nostr 0.44 (block/buzz#6175). The fix is fetched from block/buzz#8031 with `fetchpatch2`.
-- `buzz-dev-mcp` sets a writable `HOME` for one test (block/buzz#8035).
-- `buzz-agent` skips two racy tests (one fixed on main by block/buzz#8129, the other open in block/buzz#5292) and one test that clears the environment, so it loses the CA bundle (block/buzz#8541).
-- `buzz-acp` skips five tests that run fake agents from `#!/bin/bash` or `#!/usr/bin/env` scripts, which don't exist in the sandbox, and one that clears the environment like `buzz-agent`'s (both block/buzz#8541).
+Add a persona-pack test (buzz pack runs without a relay) and the changelog.
 
-**Tests:** each package has a `passthru.tests` smoke test that runs offline in the sandbox. They cover:
-- the ACP and MCP `initialize` handshakes (`buzz-agent`, `buzz-dev-mcp`);
-- a signed NIP-98 git credential;
-- a signed commit that git verifies as good;
-- a prepared task that `buzz-acp run` completes against upstream's scripted ACP agent;
-- the Kubernetes provider's `info` answer, which needs no cluster.
-```
-nix-build -A buzz-agent.tests -A buzz-dev-mcp.tests -A git-credential-nostr.tests -A git-sign-nostr.tests \
-  -A buzz-acp.tests -A buzz-backend-kubernetes.tests
-```
-Co-maintainers are welcome.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- Tested, as applicable:
-  - [x] Package tests at `passthru.tests`.
-- [ ] Tested basic functionality of all binary files.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
-Supersedes #569247, #569182, #569173, #569176.
-
-*Prepared with Claude Code (claude-opus-5-5); the commits carry `Assisted-by:` trailers.*
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570552
-base-commit: 768f83d0d1064fa99c1aefc00b1a0cfb524b05d2
+ pkgs/by-name/bu/buzz-cli/package.nix | 43 ++++++++++++++++++++++++----
+ pkgs/by-name/bu/buzz-cli/update.sh   | 18 ++++++++++++
+ 2 files changed, 55 insertions(+), 6 deletions(-)
+ create mode 100755 pkgs/by-name/bu/buzz-cli/update.sh
+
+diff --git a/pkgs/by-name/bu/buzz-cli/package.nix b/pkgs/by-name/bu/buzz-cli/package.nix
+index 88349638da3f..cba8ed7b4822 100644
+--- a/pkgs/by-name/bu/buzz-cli/package.nix
++++ b/pkgs/by-name/bu/buzz-cli/package.nix
+@@ -2,24 +2,28 @@
+   cacert,
+   fetchFromGitHub,
+   lib,
++  runCommand,
+   rustPlatform,
+   stdenv,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "buzz-cli";
+-  version = "0.1.0-unstable-2026-09-02";
++  # The CLI crates have no releases of their own (their crate version stays
++  # 0.1.0, https://github.com/block/buzz/issues/8553): Buzz releases ship them
++  # with the desktop app, so this follows Buzz Desktop releases (desktop-v* tags).
++  version = "0.5.28";
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
+     owner = "block";
+     repo = "buzz";
+-    rev = "47d068e2109d077414cbf2f4f1c927f6d051037a";
+-    hash = "sha256-sLIyStOy330KzzVF9QnIn27loT5QXCRz0U4NN9bxU40=";
++    tag = "desktop-v${finalAttrs.version}";
++    hash = "sha256-NEsLQwcoQ2zTgznFgGFGNgYPnoclicNVycSEjl7I0Wo=";
+   };
+ 
+-  cargoHash = "sha256-q8FUmTHnPfy/Ub+TNs3UK3exOoX1GdZGwHkH5pDteKE=";
++  cargoHash = "sha256-UQ8qNqoeDwkwhmVZebi++gb2GP61dr1Zv2QU9mJ6KJ8=";
+   cargoBuildFlags = [ "--package=buzz-cli" ];
+   cargoTestFlags = [ "--package=buzz-cli" ];
+ 
+@@ -39,9 +43,36 @@ rustPlatform.buildRustPackage {
+     export NIX_CFLAGS_COMPILE="-ffile-prefix-map=$NIX_BUILD_TOP=/build ''${NIX_CFLAGS_COMPILE:-}"
+   '';
+ 
++  passthru = {
++    updateScript = ./update.sh;
++    # `buzz pack` works without a relay: a minimal persona pack validates and
++    # inspects, and one that points at a missing persona file is rejected.
++    tests.persona-pack = runCommand "buzz-cli-persona-pack" { } ''
++      mkdir -p pack/.plugin pack/agents
++      cat > pack/.plugin/plugin.json <<'EOF'
++      {"id": "org.nixos.test", "name": "Test", "version": "1.0.0", "personas": ["agents/tester.persona.md"]}
++      EOF
++      cat > pack/agents/tester.persona.md <<'EOF'
++      ---
++      name: tester
++      display_name: Tester
++      description: Checks the package.
++      ---
++      You test the nixpkgs package.
++      EOF
++      buzz=${lib.getExe finalAttrs.finalPackage}
++      $buzz pack validate pack | grep -qx Valid.
++      $buzz pack inspect pack | grep -q 'Display: Tester'
++      sed -i s/tester.persona/missing.persona/ pack/.plugin/plugin.json
++      ! $buzz pack validate pack
++      touch $out
++    '';
++  };
++
+   meta = {
+     description = "Agent-first CLI for Buzz relay";
+     homepage = "https://github.com/block/buzz";
++    changelog = "https://github.com/block/buzz/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     mainProgram = "buzz";
+     maintainers = with lib.maintainers; [
+@@ -50,4 +81,4 @@ rustPlatform.buildRustPackage {
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
+diff --git a/pkgs/by-name/bu/buzz-cli/update.sh b/pkgs/by-name/bu/buzz-cli/update.sh
+new file mode 100755
+index 000000000000..5406c012ad00
+--- /dev/null
++++ b/pkgs/by-name/bu/buzz-cli/update.sh
+@@ -0,0 +1,18 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts nix-update
++# shellcheck shell=bash
++
++# Buzz Desktop releases (desktop-v* tags) ship the CLI, which has no releases of
++# its own (https://github.com/block/buzz/issues/8553). Mobile releases tag the
++# same repository far more often, so GitHub's release feed, which nix-update
++# reads, rarely shows a desktop release: list the releases through the API.
++
++set -euo pipefail
++
++cd "$(git rev-parse --show-toplevel)"
++
++tag="$(curl -sSfL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/block/buzz/releases?per_page=100" |
++  jq -r '[.[] | select((.draft or .prerelease) | not) | .tag_name | select(test("^desktop-v[0-9.]+$"))][0]')"
++
++update-source-version buzz-cli "${tag#desktop-v}"
++nix-update buzz-cli --version skip
