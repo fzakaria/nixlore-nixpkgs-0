@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcpdump: 4.99.6 -> 4.99.7
-Date: Mon, 05 Oct 2026 00:19:41 +0000
-Message-ID: <566965.merged.1791159581@nixpkgs.nixlore.dev>
-In-Reply-To: <566965@nixpkgs.nixlore.dev>
-References: <566965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codex: add voice support
+Date: Mon, 05 Oct 2026 01:06:17 +0000
+Message-ID: <566925.c5986374362@nixpkgs.nixlore.dev>
+In-Reply-To: <566925@nixpkgs.nixlore.dev>
+References: <566925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566925#issuecomment-5986374362
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55824faccdd2dadda27eb798067cc0499838dc78.
+@Prince213 This is ready for review.
