@@ -1,55 +1,46 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graalvm: fix musl native-image linking with GCC >= 16
-Date: Mon, 05 Oct 2026 10:25:05 +0000
-Message-ID: <570456.patch.bb64d4f9c039@nixpkgs.nixlore.dev>
-In-Reply-To: <570456@nixpkgs.nixlore.dev>
-References: <570456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: drop unused lua input
+Date: Mon, 05 Oct 2026 10:29:45 +0000
+Message-ID: <570393.c5992671324@nixpkgs.nixlore.dev>
+In-Reply-To: <570393@nixpkgs.nixlore.dev>
+References: <570393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570456/commits/bb64d4f9c039c68e02c4346d76009d53fd558507
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570393#issuecomment-5992671324
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC >= 16 implicitly links `-latomic_asneeded`, whose library lives in
-the C compiler's libdir. musl-gcc overrides the library search path via
-its specs file, so every static native-image link using `--libc=musl`
-failed with "cannot find -latomic_asneeded".
+## `nixpkgs-review` result
 
-Turn the musl-gcc shim from a symlink into a wrapper that passes
-`-fno-link-libatomic`, mirroring the workaround in
-pkgs/by-name/en/enroot/package.nix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Verified: `nix build .#graalvmPackages.graalvm-ce-musl` now passes its
-`--static --libc=musl` install check on x86_64-linux.
+Command: `nixpkgs-review pr 570393`
+Commit: `c7fbd346e230e9deeb0a5ab8f793c8e9389ea094`
 
-Assisted-by: opencode (GLM glm-5.3-flash)
 ---
- .../graalvm/community-edition/buildGraalvm.nix         | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index d65b4775fae4..ce43b3d1170f 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -69,11 +69,17 @@ let
-     ++ extraCLibs
-   );
- 
--  # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
-+  # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc.
-+  # Wrapper (not symlink) because GCC >= 16 implicitly links -latomic_asneeded,
-+  # which is not on musl-gcc's library search path.
-   musl-gcc = (
-     runCommandCC "musl-gcc" { } ''
-       mkdir -p $out/bin
--      ln -s ${lib.getDev musl}/bin/musl-gcc $out/bin/${stdenv.hostPlatform.system}-musl-gcc
-+      cat > $out/bin/${stdenv.hostPlatform.system}-musl-gcc <<EOF
-+        #!/bin/sh
-+        exec ${lib.getDev musl}/bin/musl-gcc -fno-link-libatomic "\$@"
-+      EOF
-+      chmod +x $out/bin/${stdenv.hostPlatform.system}-musl-gcc
-     ''
-   );
-   binPath = lib.makeBinPath (lib.optionals useMusl [ musl-gcc ] ++ [ stdenv.cc ]);
+  :fast_forward: 1 package marked as broken and skipped:
+
+- animeko
+
+  :white_check_mark: 16 packages built:
+
+- bam
+- desmume
+- duckmarines
+- hawkthorne-journey
+- libresprite
+- lutris
+- lutris-free
+- mrrescue
+- oxwm
+- pdns-recursor
+- skyemu
+- swiften
+- teeworlds
+- teeworlds-server
+- unvanquished
+- widelands
