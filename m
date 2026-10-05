@@ -1,73 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.pylint-celery: modernize
-Date: Mon, 05 Oct 2026 01:52:36 +0000
-Message-ID: <570347.patch.00a722489989@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.pylint-plugin-utils: modernize
+Date: Mon, 05 Oct 2026 01:52:37 +0000
+Message-ID: <570347.patch.dffee86308cf@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/00a722489989afd7292194c8c64e663175880c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/dffee86308cf33d4f84e41a0cfd56bb28c6e51fc
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-celery/default.nix  | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../pylint-plugin-utils/default.nix              | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-celery/default.nix b/pkgs/development/python-modules/pylint-celery/default.nix
-index a111e8312592..68bb38737231 100644
---- a/pkgs/development/python-modules/pylint-celery/default.nix
-+++ b/pkgs/development/python-modules/pylint-celery/default.nix
-@@ -1,35 +1,39 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  isPy3k,
--  lib,
--
--  # pythonPackages
-+  pylint,
-   pylint-plugin-utils,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/pylint-plugin-utils/default.nix b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
+index 43b21143b5cb..8e1dbf9f4a38 100644
+--- a/pkgs/development/python-modules/pylint-plugin-utils/default.nix
++++ b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
+@@ -8,7 +8,7 @@
+   toml,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pylint-celery";
-   version = "0.3";
--  format = "setuptools";
--  disabled = !isPy3k;
-+  pyproject = true;
- 
+   pname = "pylint-plugin-utils";
+   version = "0.9.0";
+   pyproject = true;
+@@ -16,16 +16,15 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "PyCQA";
-     repo = "pylint-celery";
--    rev = version;
--    sha256 = "05fhwraq12c2724pn4py1bjzy5rmsrb1x68zck73nlp5icba6yap";
+     repo = "pylint-plugin-utils";
+-    tag = version;
 +    tag = finalAttrs.version;
-+    hash = "sha256-V3mjFovlUjvOZB+ZHlbWNRf/5Qr+EnuJOIKJgFXm0BU=";
+     hash = "sha256-8C6vJDu60uSb6G0kvwiO0RAY9dU0yf955mAJAKhIkaQ=";
    };
  
--  propagatedBuildInputs = [ pylint-plugin-utils ];
-+  build-system = [ setuptools ];
-+
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
+-    pylint
+-    toml
+-  ];
 +  buildInputs = [ pylint ];
 +
-+  dependencies = [ pylint-plugin-utils ];
++  dependencies = [ toml ];
  
-   # Testing requires a very old version of pylint, incompatible with other dependencies
-   doCheck = false;
+   nativeCheckInputs = [ pytestCheckHook ];
  
-+  pythonImportsCheck = [ "pylint_celery" ];
-+
+@@ -34,7 +33,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Pylint plugin to analyze Celery applications";
-     homepage = "https://github.com/PyCQA/pylint-celery";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl2Only;
+     description = "Utilities and helpers for writing Pylint plugins";
+     homepage = "https://github.com/PyCQA/pylint-plugin-utils";
++    changelog = "https://github.com/pylint-dev/pylint-plugin-utils/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Only;
      maintainers = with lib.maintainers; [ kamadorueda ];
    };
 -}
