@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Mon, 05 Oct 2026 19:35:27 +0000
-Message-ID: <570230.rc4187962559@nixpkgs.nixlore.dev>
-In-Reply-To: <570230.r5419542171@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev> <570230.r5419542171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2026.9.1 -> 2026.10.1
+Date: Mon, 05 Oct 2026 19:35:38 +0000
+Message-ID: <570353.r5419613098@nixpkgs.nixlore.dev>
+In-Reply-To: <570353@nixpkgs.nixlore.dev>
+References: <570353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#discussion_r4187962559
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570353#pullrequestreview-5419613098
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/cpu/intel-npu.nix b/nixos/modules/hardware/cpu/intel-npu.nix
+Approved.
 
-If we change this later down the line, we can drop the first commit.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
