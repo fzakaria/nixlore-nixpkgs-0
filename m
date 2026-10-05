@@ -1,38 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.oslo-utils: add cryptography
-Date: Mon, 05 Oct 2026 01:52:31 +0000
-Message-ID: <570347.patch.bf7fa3387b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.oslo-utils: migrate to finalAttrs
+Date: Mon, 05 Oct 2026 01:52:32 +0000
+Message-ID: <570347.patch.82e5bef0382e@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/bf7fa3387b3b61215b674d3d4ac82e957c40586c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/82e5bef0382ebc1e82b7f553e2c36c3d60329490
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-utils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/oslo-utils/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/oslo-utils/default.nix b/pkgs/development/python-modules/oslo-utils/default.nix
-index 2b5b70f4b9ef..6c3d9b6740ac 100644
+index 6c3d9b6740ac..394e09dfd316 100644
 --- a/pkgs/development/python-modules/oslo-utils/default.nix
 +++ b/pkgs/development/python-modules/oslo-utils/default.nix
-@@ -8,6 +8,7 @@
-   setuptools,
+@@ -34,14 +34,14 @@
+   tzdata,
+ }:
  
-   # dependencies
-+  cryptography,
-   debtcollector,
-   iso8601,
-   netaddr,
-@@ -63,6 +64,7 @@ buildPythonPackage rec {
-   ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "oslo-utils";
+   version = "10.2.0";
+   pyproject = true;
  
-   dependencies = [
-+    cryptography
-     debtcollector
-     iso8601
-     netaddr
+   src = fetchPypi {
+     pname = "oslo_utils";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-uoOd6iwetBXj7hUcTMaI9S4oP1m8H3fMhnchkKizQlk=";
+   };
+ 
+@@ -110,4 +110,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.openstack ];
+   };
+-}
++})
