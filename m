@@ -1,19 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rime-frost: init at 1.0.4
-Date: Sun, 04 Oct 2026 19:17:08 +0000
-Message-ID: <563761.r5407763848@nixpkgs.nixlore.dev>
-In-Reply-To: <563761@nixpkgs.nixlore.dev>
-References: <563761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: simplify unpackPhase existing dirs detection
+Date: Mon, 05 Oct 2026 01:56:19 +0000
+Message-ID: <563756.r5409343383@nixpkgs.nixlore.dev>
+In-Reply-To: <563756@nixpkgs.nixlore.dev>
+References: <563756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563761#pullrequestreview-5407763848
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563756#pullrequestreview-5409343383
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, welcome to nixpkgs :)
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
