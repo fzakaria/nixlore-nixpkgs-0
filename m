@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei-templates: 10.4.9 -> 10.5.0
-Date: Mon, 05 Oct 2026 09:49:57 +0000
-Message-ID: <570420.r5412705865@nixpkgs.nixlore.dev>
-In-Reply-To: <570420@nixpkgs.nixlore.dev>
-References: <570420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.garminconnect: 0.3.16 -> 0.3.17
+Date: Mon, 05 Oct 2026 09:50:23 +0000
+Message-ID: <570395.r5412710544@nixpkgs.nixlore.dev>
+In-Reply-To: <570395@nixpkgs.nixlore.dev>
+References: <570395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570420#pullrequestreview-5412705865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570395#pullrequestreview-5412710544
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
