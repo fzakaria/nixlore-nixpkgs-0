@@ -1,31 +1,26 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/testing: support container-only nspawn nixos tests on darwin
-Date: Mon, 05 Oct 2026 00:09:14 +0000
-Message-ID: <563416.rc4179878176@nixpkgs.nixlore.dev>
-In-Reply-To: <563416.rc4091611793@nixpkgs.nixlore.dev>
-References: <563416@nixpkgs.nixlore.dev> <563416.rc4091611793@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 00:21:47 +0000
+Message-ID: <563416.r5408952947@nixpkgs.nixlore.dev>
+In-Reply-To: <563416@nixpkgs.nixlore.dev>
+References: <563416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4179878176
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#pullrequestreview-5408952947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/nspawn-in-qemu.nix b/nixos/lib/testing/nspawn-in-qemu.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      ''
-> +        import shutil
-> +
-> +        runner.start()
-> +        runner.succeed(
-> +            "${lib.getExe config.driver} -o ${lib.escapeShellArg sharedDir} 2>&1 "
-> +            "| tee /dev/console >/dev/null",
-> +            timeout=None,
+Thanks for contributing to the documentation
 
-I did not try before you asked. I tried now. It looks like `runInLinuxVM` assumes virtiofs and kvm, so to make it darwin-aware, we would need to refactor `pkgs/build-support/vm/default.nix` quite a lot. Not sure that's acceptable.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-We could instead try to refactor `runInLinuxVM` to utilize `vm.nix` that already handles these platform differences. But it also brings a lot of baggage; we could extract common code from `vm.nix` into `qemu-common.nix` and use it there, but I suspect it won't look pretty.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
-So I'd prefer to reuse the existing machinery.
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
