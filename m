@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-speech: 2.40.0 -> 2.41.0
-Date: Mon, 05 Oct 2026 20:09:15 +0000
-Message-ID: <570462.r5419924834@nixpkgs.nixlore.dev>
-In-Reply-To: <570462@nixpkgs.nixlore.dev>
-References: <570462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscodium: add riscv64 support
+Date: Mon, 05 Oct 2026 20:12:26 +0000
+Message-ID: <570309.c6002130279@nixpkgs.nixlore.dev>
+In-Reply-To: <570309@nixpkgs.nixlore.dev>
+References: <570309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570462#pullrequestreview-5419924834
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570309#issuecomment-6002130279
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570309 --package vscodium`
+Commit: `fdbde4fa776c6c67982e19d24ef02f364e4f55f7`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscodium
