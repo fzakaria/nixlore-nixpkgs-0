@@ -1,49 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix build warnings
-Date: Mon, 05 Oct 2026 00:21:26 +0000
-Message-ID: <568773.c5986000622@nixpkgs.nixlore.dev>
-In-Reply-To: <568773@nixpkgs.nixlore.dev>
-References: <568773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: 2.12.2 -> 2.22.0
+Date: Mon, 05 Oct 2026 00:29:49 +0000
+Message-ID: <568616.c5986072432@nixpkgs.nixlore.dev>
+In-Reply-To: <568616@nixpkgs.nixlore.dev>
+References: <568616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568773#issuecomment-5986000622
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568616#issuecomment-5986072432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 41a5f2d024c835b961344e9251113613492170cf → f6d284448c9029c0197e79cdf65f31398a0d7995
+@BohdanTkachenko wants to merge this PR.
 
-Expand this for a reproducible command.
-```sh
-npb --base 41a5f2d024c835b961344e9251113613492170cf --head 8f534402633d8830fe4f50319964e43847b474ad --patch 8f534402633d8830fe4f50319964e43847b474ad...f6d284448c9029c0197e79cdf65f31398a0d7995 -s x86_64-linux -s aarch64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: BohdanTkachenko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: BohdanTkachenko is a maintainer of all touched packages on the master branch.
 
-### `x86_64-linux`
-
-❌ → ❌ · 1 package
-- `photoview`
-
-✅ → ✅ · 4 packages
-- `darktable`
-- `photoprism.tests.photoprism`
-- `photoprism.tests.version`
-- `photoprism`
-
-### `aarch64-linux`
-
-❌ → ❌ · 1 package
-- `photoview`
-
-✅ → ✅ · 4 packages
-- `darktable`
-- `photoprism.tests.photoprism`
-- `photoprism.tests.version`
-- `photoprism`
+:x: Pull Request could not be merged (#305350)
