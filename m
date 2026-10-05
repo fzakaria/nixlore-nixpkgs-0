@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan before 3.8.5 Information Disclosure via /api/block/getDocInfo and getDocsInfo
-Date: Mon, 05 Oct 2026 08:23:18 +0000
-Message-ID: <570422@nixpkgs.nixlore.dev>
+Subject: Drogon Static File Router StaticFileRouter.cc route path traversal
+Date: Mon, 05 Oct 2026 08:23:34 +0000
+Message-ID: <570423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570423
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2899)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2900)
 
-## [CVE-2026-105205](https://tracker.security.nixos.org/suggestions/by-id/48097) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105205))
+## [CVE-2026-105144](https://tracker.security.nixos.org/suggestions/by-id/48115) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105144))
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -27,6 +27,7 @@ Content-Transfer-Encoding: 8bit
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
@@ -47,23 +48,20 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**SiYuan before 3.8.5 Information Disclosure via /api/block/getDocInfo and getDocsInfo**
-SiYuan before 3.8.5 contains an information disclosure vulnerability that allows publish-mode readers to learn backlink block IDs and reference counts from password-protected and publish-disabled documents by querying a published document. Attackers can send POST requests to /api/block/getDocInfo or getDocsInfo for a published document ID to obtain refIDs and refCount of hidden referencing blocks, bypassing the publish confidentiality boundary.
+**Drogon Static File Router StaticFileRouter.cc route path traversal**
+A flaw has been found in Drogon up to 1.9.13-1/10.0-beta.3 on Windows. Affected is the function StaticFileRouter::route of the file lib/src/StaticFileRouter.cc of the component Static File Router. Executing a manipulation can lead to path traversal. The attack may be performed from remote. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-v758-8w88-pfr2)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-v758-8w88-pfr2) (`vendor-advisory`)
-- [VulnCheck Advisory: SiYuan before 3.8.5 Information Disclosure via /api/block/getDocInfo and getDocsInfo](https://www.vulncheck.com/advisories/siyuan-before-3.8.5-information-disclosure-via-api-block-getdocinfo-and-getdocsinfo) (`third-party-advisory`)
+- [VDB-413369 | Drogon Static File Router StaticFileRouter.cc route path traversal](https://vuldb.com/vuln/413369) (`technical-description`, `vdb-entry`)
+- [VDB-413369 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/413369/cti) (`permissions-required`, `signature`)
+- [CVE-2026-105144 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-105144) (`third-party-advisory`)
+- [Submit #944533 | Drogon v1.7.1 to v1.9.13, v1.10.0-beta.3, master Path Traversal / Information Disclosure](https://vuldb.com/submit/944533) (`third-party-advisory`)
 
 ## Affected packages
 
-- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
-
-## Affected package maintainers
-
-@TomaSajt, @L-Trump, @mtul0729
+- `drogon` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+drogon+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -71,4 +69,4 @@ SiYuan before 3.8.5 contains an information disclosure vulnerability that allows
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570422
+GitHub: https://github.com/NixOS/nixpkgs/issues/570423
