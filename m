@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pvl: init at 1.3.2
-Date: Mon, 05 Oct 2026 16:21:18 +0000
-Message-ID: <570224.c5998531340@nixpkgs.nixlore.dev>
-In-Reply-To: <570224@nixpkgs.nixlore.dev>
-References: <570224@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored OpenSSL libraries
+Date: Mon, 05 Oct 2026 16:23:14 +0000
+Message-ID: <570550.c5998564080@nixpkgs.nixlore.dev>
+In-Reply-To: <570550@nixpkgs.nixlore.dev>
+References: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570224#issuecomment-5998531340
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-5998564080
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7698
+FWIW, the ruby library named `openssl.so` is [their bindings for OpenSSL](https://docs.ruby-lang.org/en/3.4/OpenSSL.html), and not OpenSSL.
