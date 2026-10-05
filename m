@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.33.1 -> 0.33.2
-Date: Mon, 05 Oct 2026 18:59:36 +0000
-Message-ID: <558338.merged.1791226776@nixpkgs.nixlore.dev>
-In-Reply-To: <558338@nixpkgs.nixlore.dev>
-References: <558338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-07-19 -> 0-unstable-2026-09-20
+Date: Mon, 05 Oct 2026 20:04:36 +0000
+Message-ID: <558481.closed.1791230676@nixpkgs.nixlore.dev>
+In-Reply-To: <558481@nixpkgs.nixlore.dev>
+References: <558481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558338
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e736bf92f44272caea683f4ee8688505d6201fe.
+Closed without merging.
