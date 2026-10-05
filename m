@@ -1,27 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linuxPackages.ebpf-headers: init
-Date: Mon, 05 Oct 2026 09:31:15 +0000
-Message-ID: <569786.rc4182537911@nixpkgs.nixlore.dev>
-In-Reply-To: <569786.rc4179568096@nixpkgs.nixlore.dev>
-References: <569786@nixpkgs.nixlore.dev> <569786.rc4179568096@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 09:40:31 +0000
+Message-ID: <569786.r5412605441@nixpkgs.nixlore.dev>
+In-Reply-To: <569786@nixpkgs.nixlore.dev>
+References: <569786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786#discussion_r4182537911
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569786#pullrequestreview-5412605441
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/ebpf-headers.nix b/pkgs/os-specific/linux/kernel/ebpf-headers.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    };
-> +
-> +    meta = {
-> +      description = "vmlinux.h (kernel BTF) for BPF programs, from Linux ${kernel.version}";
-> +      homepage = "https://docs.kernel.org/bpf/btf.html";
-> +      license = lib.licenses.gpl2Only;
-> +      platforms = lib.platforms.linux;
-> +    };
+Changes requested.
 
-This is done.
+The PR's base branch is set to `staging-nixos`, but this PR causes 1924 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
