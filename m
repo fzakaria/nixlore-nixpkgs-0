@@ -1,17 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pywiim: fix extra `v` in changelog url
-Date: Mon, 05 Oct 2026 17:23:03 +0000
-Message-ID: <570512.r5418242701@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 17:29:30 +0000
+Message-ID: <570512.merged.1791221370@nixpkgs.nixlore.dev>
 In-Reply-To: <570512@nixpkgs.nixlore.dev>
 References: <570512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570512#pullrequestreview-5418242701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570512
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as a3f39b57ac29d0c5993c715a079594c5c8eb3189.
