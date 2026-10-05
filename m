@@ -1,31 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redshift: drop and rename service to gammastep
-Date: Mon, 05 Oct 2026 18:42:53 +0000
-Message-ID: <569651.rc4187506201@nixpkgs.nixlore.dev>
-In-Reply-To: <569651.patch.2d71acae3f1e@nixpkgs.nixlore.dev>
-References: <569651@nixpkgs.nixlore.dev> <569651.patch.2d71acae3f1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plexapi: 4.18.2 -> 4.18.3
+Date: Mon, 05 Oct 2026 18:42:58 +0000
+Message-ID: <569605.r5419075914@nixpkgs.nixlore.dev>
+In-Reply-To: <569605@nixpkgs.nixlore.dev>
+References: <569605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569651#discussion_r4187506201
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569605#pullrequestreview-5419075914
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gammastep.nix b/nixos/modules/services/desktops/gammastep.nix
-> @@ -87,14 +105,14 @@ in
-> [...]
-> -      example = "/bin/redshift-gtk";
-> +      default = "/bin/gammastep";
-> +      example = "/bin/gammastep-indicator";
->        description = ''
-> -        Redshift executable to use within the package.
-> +        Gammastep executable to use within the package.
->        '';
->      };
+Approved.
 
-since a) redshift is gone and b) Nixpkgs has `meta.mainProgram`, this option is no longer necessary
-```suggestion
-```
-
-and also replace the systemd service command with `lib.getExe cfg.package` at line 156 (i can't attach a comment there)
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
