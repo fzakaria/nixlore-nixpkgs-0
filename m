@@ -1,12 +1,12 @@
 From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darwin.metal-toolchain: init at 32023.921
-Date: Mon, 05 Oct 2026 06:04:35 +0000
-Message-ID: <556193.rc4181129161@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 06:31:56 +0000
+Message-ID: <556193.rc4181282694@nixpkgs.nixlore.dev>
 In-Reply-To: <556193@nixpkgs.nixlore.dev>
 References: <556193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556193#discussion_r4181129161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556193#discussion_r4181282694
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +        ln -s ${toolchain}/usr/share $out/share
 > +        ln -s ${toolchain} $out/Library/Developer/Toolchains/Metal.xctoolchain
 
-I just checked #557732 and saw you added another `metal-cpp` package. How about we instead just put the headers here in `$out/include`? I can see a version mismatch between `metal-toolchain` and `metal-cpp` causing some headaches.
+Might also be worth to symlink `$out/lib` to `${toolchain}/usr/metal/current/lib`
+https://github.com/user-attachments/assets/06a31bf2-e745-46ec-9e8c-25cb7d0f1735
