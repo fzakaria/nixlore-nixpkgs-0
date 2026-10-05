@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rimsort: 1.0.76 -> 1.14.1, remove weirdrock from maintainers
-Date: Fri, 02 Oct 2026 13:44:53 +0000
-Message-ID: <528328.merged.1790948693@nixpkgs.nixlore.dev>
-In-Reply-To: <528328@nixpkgs.nixlore.dev>
-References: <528328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: allow to patch the conf file for check phase and warn users
+Date: Mon, 05 Oct 2026 16:50:03 +0000
+Message-ID: <528138.c5999005291@nixpkgs.nixlore.dev>
+In-Reply-To: <528138@nixpkgs.nixlore.dev>
+References: <528138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528328
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528138#issuecomment-5999005291
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eef46d74b3da67a0c8483000b384cb54e7a1513.
+I just found myself in a situation where having this option would be very helpful. +1
