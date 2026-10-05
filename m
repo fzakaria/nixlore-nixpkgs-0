@@ -1,91 +1,51 @@
-From: "lorinder" <lorinder@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: duckdb, aarch64 on hydra: log limit exceeded
-Date: Mon, 05 Oct 2026 22:05:11 +0000
-Message-ID: <570642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lux-cli: move lua to checkInputs, bump lua to 5.5
+Date: Mon, 05 Oct 2026 22:05:43 +0000
+Message-ID: <570643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570642
-X-GitHub-Login: lorinder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570643
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bumps lux-cli's Lua dependency to version 5.5. See #570322.
 
-- Unstable (26.11)
+This PR also moves Lux's Lua dependency to the `checkInputs`: `lux-cli` only depends on Lua for the checks. It was added to `buildInputs` because it requires `pkg-config` to detect the Lua installation. But because of `strictDeps = true`, it can't find it if it's in the `nativeCheckInputs`. Moving it to the `checkInputs` fixes this.
 
-### Steps to reproduce
+## Things done
 
-The aarch64 version of duckdb does not appear to build on hydra, due to a "log limit exceeded" failure.  See
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-https://hydra.nixos.org/build/347100928
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-It does build fine on my aarch64 sbc, however.  The log file created is close to 200MB large.  The problem appears to be warnings due to the `-Wsfinae-incomplete` flag.  Using `-Wno-sfinae-incomplete` would presumably substantially reduce the log size, and thus the build on Hydra could work, but I haven't tried this.
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/347100928
-
-### Relevant log output
-
-```console
-...
-/build/source/src/include/duckdb/function/compression_function.hpp:37:7: warning: defining 'duckdb::CompressionInfo', which previously failed to be complete in a SFINAE context [-Wsfinae-incomplete=]
-   37 | class CompressionInfo {
-      |       ^~~~~~~~~~~~~~~
-In file included from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/shared_ptr_base.h:57,
-                 from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/shared_ptr.h:53,
-                 from /nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/memory:82,
-                 from /build/source/src/include/duckdb/common/constants.hpp:11,
-                 from /build/source/src/include/duckdb/common/enums/profiler_format.hpp:11,
-                 from /build/source/src/include/duckdb/main/connection.hpp:11,
-                 from /build/source/src/include/duckdb.hpp:11:
-/nix/store/70xc727xbli0162ggrmpsysmdw90qcsa-gcc-16.2.0/include/c++/16.2.0/bits/refwrap.h:227:12: note: here.  Use '-Wsfinae-incomplete=2' for a diagnostic at that point
-  227 |     struct _Reference_wrapper_base
-      |            ^~~~~~~~~~~~~~~~~~~~~~~
-...
-```
-
-### Additional context
-
-As mentioned, but it doesn't hurt to stress it, this appears to only result in Hydra builds to fail; local builds pass, albeit with a huge log file.  Of course, it means that every aarch64 user using duckdb has to build this from scratch, which is expensive.
-
-### System metadata
-
- - system: `"aarch64-linux"`
- - host os: `Linux 7.1.8-edge-rockchip64, Debian GNU/Linux, 13 (trixie), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/niq1sldakbkvkkl2blkwy80rn1gjcph6-nixpkgs/nixpkgs`
-
-### Notify maintainers
-
-@cameronraysmith @costrouc @cpcloud 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/570642
+GitHub: https://github.com/NixOS/nixpkgs/pull/570643
+base-commit: 84dfbe3dc19765e69364b195be9a3b44ed611940
