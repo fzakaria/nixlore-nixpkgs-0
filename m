@@ -1,48 +1,30 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libraw: specify and test meta.pkgConfigModules
-Date: Mon, 05 Oct 2026 11:23:22 +0000
-Message-ID: <570475.patch.1b8c0a27616e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libraw: specify meta.changelog
+Date: Mon, 05 Oct 2026 11:23:23 +0000
+Message-ID: <570475.patch.b95e32239065@nixpkgs.nixlore.dev>
 In-Reply-To: <570475@nixpkgs.nixlore.dev>
 References: <570475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570475/commits/1b8c0a27616e2b48ff26e796018da7120884d572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570475/commits/b95e32239065c95b4f60b54bf0407ed118406121
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libraw/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libraw/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
-index 7923d64d7e00..8ea07fc83bef 100644
+index 8ea07fc83bef..18b3ebe86de4 100644
 --- a/pkgs/by-name/li/libraw/package.nix
 +++ b/pkgs/by-name/li/libraw/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  testers,
-   fetchFromGitHub,
-   autoreconfHook,
-   lcms2,
-@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru.tests = {
-+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     inherit imagemagick hdrmerge;
-     inherit (python3.pkgs) rawkit;
-   };
-@@ -56,5 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
+     homepage = "https://www.libraw.org/";
++    changelog = "https://www.libraw.org/download#changelog";
+     license = with lib.licenses; [
+       cddl
        lgpl2Plus
-     ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [
-+      "libraw"
-+      "libraw_r"
-+    ];
-   };
- })
