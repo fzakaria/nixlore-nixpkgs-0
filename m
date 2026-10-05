@@ -1,57 +1,48 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
-Date: Mon, 05 Oct 2026 13:26:54 +0000
-Message-ID: <570513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.torchrl: fix tests
+Date: Mon, 05 Oct 2026 13:26:55 +0000
+Message-ID: <570513.patch.21e9d3557a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <570513@nixpkgs.nixlore.dev>
+References: <570513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513/commits/21e9d3557a7f076affd718aa55d0c59e361b3623
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/vllm-project/vllm/compare/v0.24.0...v0.26.0
-Changelog :
-- https://github.com/vllm-project/vllm/releases#release-v0.25.0
-- https://github.com/vllm-project/vllm/releases#release-v0.26.0
-
-vllm -> CPU OK (with AMD Ryzen 9 9950X)
-vllm -> RoCM OK (with gfx1100)
-
-Merge before : https://github.com/NixOS/nixpkgs/pull/549327
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570513
-base-commit: 76123413371091474aaa3fb668c15ba6f3956a39
+ pkgs/development/python-modules/torchrl/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+index 93e4fd341ceb..684c08100044 100644
+--- a/pkgs/development/python-modules/torchrl/default.nix
++++ b/pkgs/development/python-modules/torchrl/default.nix
+@@ -73,6 +73,7 @@
+   pytestCheckHook,
+   pyyaml,
+   scipy,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -212,6 +213,7 @@ buildPythonPackage (finalAttrs: {
+     pyyaml
+     scipy
+     torchvision
++    writableTmpDirAsHomeHook
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.atari
+   ++ finalAttrs.passthru.optional-dependencies.gym-continuous
+@@ -250,6 +252,9 @@ buildPythonPackage (finalAttrs: {
+     # ray.exceptions.RuntimeEnvSetupError: Failed to set up runtime environment
+     "TestRayCollector"
+ 
++    # AttributeError: module 'ray.internal' has no attribute 'free'
++    "test_ray_collector_stats"
++
+     # torchrl is incompatible with gymnasium>=1.0
+     # https://github.com/pytorch/rl/discussions/2483
+     "test_resetting_strategies"
