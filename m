@@ -1,17 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
-Date: Mon, 05 Oct 2026 15:53:51 +0000
-Message-ID: <569770.c5998053174@nixpkgs.nixlore.dev>
-In-Reply-To: <569770@nixpkgs.nixlore.dev>
-References: <569770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable: 1.22.9 -> 1.22.11
+Date: Mon, 05 Oct 2026 15:57:49 +0000
+Message-ID: <569900.c5998121945@nixpkgs.nixlore.dev>
+In-Reply-To: <569900@nixpkgs.nixlore.dev>
+References: <569900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#issuecomment-5998053174
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569900#issuecomment-5998121945
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it'd be useful to package opencode 2 separately for the moment, so people can test side by side.
-
-Yes, Opencode 2 doesn't have a web service, to my knowledge.
+@NixOS/nixpkgs-merge-bot merge
