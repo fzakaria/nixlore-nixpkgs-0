@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade: use Lua 5.5
-Date: Mon, 05 Oct 2026 19:59:47 +0000
-Message-ID: <570588.c6001964366@nixpkgs.nixlore.dev>
-In-Reply-To: <570588@nixpkgs.nixlore.dev>
-References: <570588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxvt-unicode-unwrapped: fix build with gcc16
+Date: Mon, 05 Oct 2026 20:00:08 +0000
+Message-ID: <570596.closed.1791230408@nixpkgs.nixlore.dev>
+In-Reply-To: <570596@nixpkgs.nixlore.dev>
+References: <570596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570588#issuecomment-6001964366
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570596
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
