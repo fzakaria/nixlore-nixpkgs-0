@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] music-assistant: 2.10.3 -> 2.10.5
-Date: Mon, 05 Oct 2026 00:02:10 +0000
-Message-ID: <570284.c5985833306@nixpkgs.nixlore.dev>
-In-Reply-To: <570284@nixpkgs.nixlore.dev>
-References: <570284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screen: add meta.mainProgram and versionCheckHook
+Date: Mon, 05 Oct 2026 00:02:19 +0000
+Message-ID: <570318.c5985834463@nixpkgs.nixlore.dev>
+In-Reply-To: <570318@nixpkgs.nixlore.dev>
+References: <570318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570284#issuecomment-5985833306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570318#issuecomment-5985834463
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure on aarch64-linux is due to numkong which I am planing to fix for 2.11.0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570318`
+Commit: `af21b42fe9dc0e02931bb985cb9a863f6db64958`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- screen
+- apt-dater
+- byobu
