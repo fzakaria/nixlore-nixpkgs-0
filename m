@@ -1,29 +1,27 @@
-From: "Coca" <me@coca.codes>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] space-station-14-launcher: add gaming team
-Date: Mon, 05 Oct 2026 09:49:03 +0000
-Message-ID: <570451.patch.293f02ad05eb@nixpkgs.nixlore.dev>
-In-Reply-To: <570451@nixpkgs.nixlore.dev>
-References: <570451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spla: modernize
+Date: Mon, 05 Oct 2026 09:49:27 +0000
+Message-ID: <570071.rc4182683644@nixpkgs.nixlore.dev>
+In-Reply-To: <570071.patch.924b49f38677@nixpkgs.nixlore.dev>
+References: <570071@nixpkgs.nixlore.dev> <570071.patch.924b49f38677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570451/commits/293f02ad05eb585c7333782ac57331603adf4ee9
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570071#discussion_r4182683644
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/space-station-14-launcher/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/sp/spla/package.nix b/pkgs/by-name/sp/spla/package.nix
+> @@ -68,28 +69,41 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    "-DCMAKE_INSTALL_LIBDIR=lib"
+> -    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+> +    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+> +    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+>    ]
+> -  ++ lib.optional (gpuBackend == "cuda") "-DSPLA_GPU_BACKEND=CUDA"
+> -  ++ lib.optionals (gpuBackend == "rocm") [ "-DSPLA_GPU_BACKEND=ROCM" ];
+> +  ++ lib.optionals (gpuBackend == "cuda") [ (lib.cmakeFeature "SPLA_GPU_BACKEND" "CUDA") ]
 
-diff --git a/pkgs/by-name/sp/space-station-14-launcher/package.nix b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-index 5d967513aeb4..586e217f85e9 100644
---- a/pkgs/by-name/sp/space-station-14-launcher/package.nix
-+++ b/pkgs/by-name/sp/space-station-14-launcher/package.nix
-@@ -133,5 +133,6 @@ buildDotnetModule {
-     maintainers = [ lib.maintainers.coca ];
-     platforms = [ "x86_64-linux" ];
-     mainProgram = "SS14.Launcher";
-+    teams = [ lib.teams.gaming ];
-   };
- }
+Why `optionals` here instead of `optional`?
