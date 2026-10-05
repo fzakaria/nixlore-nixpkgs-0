@@ -1,49 +1,42 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnd: 0.21.3-beta -> 0.21.4-beta
-Date: Mon, 05 Oct 2026 07:47:37 +0000
-Message-ID: <570418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnd: 0.21.3-beta -> 0.21.4-beta
+Date: Mon, 05 Oct 2026 07:47:38 +0000
+Message-ID: <570418.patch.f00d8864c783@nixpkgs.nixlore.dev>
+In-Reply-To: <570418@nixpkgs.nixlore.dev>
+References: <570418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570418/commits/f00d8864c783338075e4a9426b5454610ef356d3
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/lightningnetwork/lnd/blob/master/docs/release-notes/release-notes-0.21.4.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570418
-base-commit: 3e7ed995804dc55b332377d73e4e9a9a57fc69a9
+ pkgs/by-name/ln/lnd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ln/lnd/package.nix b/pkgs/by-name/ln/lnd/package.nix
+index fc9a13f49daf..9aec96afd40f 100644
+--- a/pkgs/by-name/ln/lnd/package.nix
++++ b/pkgs/by-name/ln/lnd/package.nix
+@@ -23,16 +23,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lnd";
+-  version = "0.21.3-beta";
++  version = "0.21.4-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-sz0BSf6QnxGQxLw/8fPNsg9/v742JNMCs+lTWa6lPD0=";
++    hash = "sha256-SCoUMVFi7svhbNuBMeFIGaIPDVsKlL8YAjuD5nKSU2g=";
+   };
+ 
+-  vendorHash = "sha256-/TKQLgVCgBF6DLnaXUJCVvOmOXZ3sJUGbyKQGsBi1dE=";
++  vendorHash = "sha256-wLIyIwfvM7pP4p6wMEXsNPzHBtnlCnLSqMUFW5L7FyQ=";
+ 
+   subPackages = [
+     "cmd/lncli"
