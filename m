@@ -1,129 +1,104 @@
 From: "0xgsvs" <venkat.subrahmanyam.34@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-build-sbf: init at 4.4.0
-Date: Mon, 05 Oct 2026 01:14:27 +0000
-Message-ID: <570342.patch.8ebef4f105c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spl-token-cli: init at 5.6.1
+Date: Mon, 05 Oct 2026 01:14:28 +0000
+Message-ID: <570342.patch.d37702b41f24@nixpkgs.nixlore.dev>
 In-Reply-To: <570342@nixpkgs.nixlore.dev>
 References: <570342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570342/commits/8ebef4f105c48d27d1565350a33f6e5e53f16fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570342/commits/d37702b41f2499c41e77704404025a40bcc10619
 X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ca/cargo-build-sbf/package-versions.nix   | 127 ++++++++++++++++++
- pkgs/by-name/ca/cargo-build-sbf/package.nix   |   6 +
- pkgs/top-level/all-packages.nix               |  11 ++
- 3 files changed, 144 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargo-build-sbf/package-versions.nix
- create mode 100644 pkgs/by-name/ca/cargo-build-sbf/package.nix
+ .../sp/spl-token-cli/package-versions.nix     | 93 +++++++++++++++++++
+ pkgs/by-name/sp/spl-token-cli/package.nix     |  6 ++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 3 files changed, 103 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spl-token-cli/package-versions.nix
+ create mode 100644 pkgs/by-name/sp/spl-token-cli/package.nix
 
-diff --git a/pkgs/by-name/ca/cargo-build-sbf/package-versions.nix b/pkgs/by-name/ca/cargo-build-sbf/package-versions.nix
+diff --git a/pkgs/by-name/sp/spl-token-cli/package-versions.nix b/pkgs/by-name/sp/spl-token-cli/package-versions.nix
 new file mode 100644
-index 000000000000..d12f92da8953
+index 000000000000..0f9e3d42fcbe
 --- /dev/null
-+++ b/pkgs/by-name/ca/cargo-build-sbf/package-versions.nix
-@@ -0,0 +1,127 @@
++++ b/pkgs/by-name/sp/spl-token-cli/package-versions.nix
+@@ -0,0 +1,93 @@
 +{
 +  lib,
++  stdenv,
 +  fetchCrate,
 +  rustPlatform,
-+  openssl,
++  darwin,
++  udev,
++  protobuf,
 +  pkg-config,
-+  makeWrapper,
-+  coreutils,
++  openssl,
++  clang,
++  libclang,
++  libusb1,
 +  nix-update-script,
 +  versionCheckHook,
-+  # `DEFAULT_PLATFORM_TOOLS_VERSION`;
-+  # https://github.com/anza-xyz/cargo-build-sbf/blob/master/cargo-build-sbf/src/toolchain.rs
-+  solana-platform-tools_154,
-+  solana-platform-tools_157,
 +}:
 +
 +let
-+  mkCargoBuildSbf =
++  mkSplTokenCli =
 +    {
 +      version,
 +      hash,
 +      cargoHash,
-+      platformTools,
 +    }:
 +    rustPlatform.buildRustPackage (finalAttrs: {
-+      pname = "cargo-build-sbf";
++      pname = "spl-token-cli";
 +      inherit version;
 +
 +      src = fetchCrate {
-+        pname = "cargo-build-sbf";
++        pname = "spl-token-cli";
 +        inherit version;
 +        inherit hash;
 +      };
 +
 +      inherit cargoHash;
-+
 +      __structuredAttrs = true;
 +      strictDeps = true;
 +
 +      nativeBuildInputs = [
++        protobuf
 +        pkg-config
-+        makeWrapper
-+      ];
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
 +
 +      buildInputs = [
 +        openssl
-+        platformTools
-+      ];
++        clang
++        libclang
++        libusb1
++        rustPlatform.bindgenHook
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
 +
-+      env.OPENSSL_NO_VENDOR = 1;
++      env = {
++        # Do not fail on lints introduced by newer rustc.
++        RUSTFLAGS = "--cap-lints warn";
++        OPENSSL_NO_VENDOR = 1;
++      };
 +
-+      # tests/crates.rs drives the built binary end-to-end: it force-downloads
-+      # platform-tools (`--force-tools-install`), then compiles SBF programs from
-+      # `tests/crates/`. That needs network access and writes to a user cache.
++      # The tests spin up a local RPC / need network access and assets that only
++      # exist in the upstream workspace.
 +      doCheck = false;
 +
 +      doInstallCheck = true;
 +      nativeInstallCheckInputs = [ versionCheckHook ];
-+      versionCheckProgram = "${placeholder "out"}/bin/cargo-build-sbf";
-+
-+      postFixup = ''
-+        for bin in cargo-build-sbf cargo-test-sbf; do
-+          wrapProgram $out/bin/$bin \
-+            --prefix PATH : "${lib.makeBinPath [ coreutils ]}:${platformTools}/rust/bin" \
-+            --set RUSTC "${platformTools}/rust/bin/rustc" \
-+            --run 'args=("$@")
-+            # cargo passes the subcommand name as argv[1] (`cargo build-sbf ...`
-+            # arrives as `build-sbf ...`). Upstream strips it too, but only after
-+            # this wrapper runs, so strip it here first: the flag scan below needs
-+            # to see the real flags.
-+            if [ "''${args[0]-}" = build-sbf ]; then args=("''${args[@]:1}"); fi
-+            if [ "''${args[0]-}" = test-sbf ]; then args=("''${args[@]:1}"); fi
-+            # Use the toolchain from the store instead of rustup, unless the user
-+            # already passed the flag or asked for a fresh download
-+            # (--force-tools-install conflicts with it; clap rejects duplicates).
-+            have() { local a; for a in "''${args[@]}"; do [ "$a" = "$1" ] && return 0; done; return 1; }
-+            if ! have --no-rustup-override && ! have --force-tools-install; then
-+              args=(--no-rustup-override "''${args[@]}")
-+            fi
-+            set -- "''${args[@]}"
-+            # Upstream exits when HOME is unset; hand it a temporary one. It cannot
-+            # be removed once the binary is exec()ed, so rely on $TMPDIR cleanup.
-+            if [ -z "''${HOME-}" ]; then HOME="$(mktemp -d)"; export HOME; fi
-+            # Point upstream at the store toolchain; install_if_missing() accepts a
-+            # symlink and then skips its download.
-+            cache="$HOME/.cache/solana/v${platformTools.version}"
-+            mkdir -p "$cache"
-+            [ -e "$cache/platform-tools/rust/bin/rustc" ] || \
-+              ln -sfn "${platformTools}" "$cache/platform-tools"'
-+        done
-+      '';
++      versionCheckProgram = "${placeholder "out"}/bin/spl-token";
 +
 +      meta = {
-+        description = "Compile Solana programs using the Solana SBF SDK";
-+        homepage = "https://github.com/anza-xyz/cargo-build-sbf";
-+        changelog = "https://github.com/anza-xyz/cargo-build-sbf/releases";
++        description = "Command-line utility for the SPL Token program";
++        homepage = "https://github.com/solana-program/token-2022";
++        changelog = "https://github.com/solana-program/token-2022/releases";
 +        license = lib.licenses.asl20;
-+        mainProgram = "cargo-build-sbf";
++        mainProgram = "spl-token";
 +        maintainers = with lib.maintainers; [ _0xgsvs ];
 +        platforms = lib.platforms.unix;
 +      };
@@ -132,56 +107,40 @@ index 000000000000..d12f92da8953
 +    });
 +in
 +{
-+  cargo-build-sbf_41 = mkCargoBuildSbf {
-+    version = "4.1.0";
-+    hash = "sha256-tfmsjOixus0JhAQ7XjqYwzgqB4U9FxZL3u89kKu5TWI=";
-+    cargoHash = "sha256-TCur1rDsfx4j4VtJIVhSBkXR6UyADJ3JXhdHFuT5h8U=";
-+    platformTools = solana-platform-tools_154;
++  spl-token-cli_56 = mkSplTokenCli {
++    version = "5.6.1";
++    hash = "sha256-nlbnDTEAUBpY1oz5kqEBpvt0WFA9qmzmokBOftf1qVk=";
++    cargoHash = "sha256-fH5AgpMtnOKuB0jf5tiXDAeWBL+JcA7KJ8xjYGd1bek=";
 +  };
 +
-+  cargo-build-sbf_44 = mkCargoBuildSbf {
-+    version = "4.4.0";
-+    hash = "sha256-CDOn/MJAih6+1wPnBV112CVN4r2ALGMBUq7ZKjJld0g=";
-+    cargoHash = "sha256-QTbQr81KOSePrSvwPtVHXmSwOlCDRusqBVbuTOlWk9g=";
-+    platformTools = solana-platform-tools_157;
-+  };
-+
-+  cargo-build-sbf_latest = mkCargoBuildSbf {
-+    version = "4.4.0";
-+    hash = "sha256-CDOn/MJAih6+1wPnBV112CVN4r2ALGMBUq7ZKjJld0g=";
-+    cargoHash = "sha256-QTbQr81KOSePrSvwPtVHXmSwOlCDRusqBVbuTOlWk9g=";
-+    platformTools = solana-platform-tools_157;
++  spl-token-cli_latest = mkSplTokenCli {
++    version = "5.6.1";
++    hash = "sha256-nlbnDTEAUBpY1oz5kqEBpvt0WFA9qmzmokBOftf1qVk=";
++    cargoHash = "sha256-fH5AgpMtnOKuB0jf5tiXDAeWBL+JcA7KJ8xjYGd1bek=";
 +  };
 +}
-diff --git a/pkgs/by-name/ca/cargo-build-sbf/package.nix b/pkgs/by-name/ca/cargo-build-sbf/package.nix
+diff --git a/pkgs/by-name/sp/spl-token-cli/package.nix b/pkgs/by-name/sp/spl-token-cli/package.nix
 new file mode 100644
-index 000000000000..db7378425ee2
+index 000000000000..6324b3d89f26
 --- /dev/null
-+++ b/pkgs/by-name/ca/cargo-build-sbf/package.nix
++++ b/pkgs/by-name/sp/spl-token-cli/package.nix
 @@ -0,0 +1,6 @@
 +{
 +  callPackage,
 +}:
-+# This file only re-exports the newest version by name, so that
-+# `pkgs.cargo-build-sbf` points at it.
-+(callPackage ./package-versions.nix { }).cargo-build-sbf_latest
++# pinned by agave v4.1+ are provided; the newest is exposed by name so that
++# `pkgs.spl-token-cli` points at it.
++(callPackage ./package-versions.nix { }).spl-token-cli_latest
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5df48b17dad..cd92e3ce8c22 100644
+index cd92e3ce8c22..e8054b71d215 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1927,6 +1927,17 @@ with pkgs;
-     solana-platform-tools_157
+@@ -1938,6 +1938,10 @@ with pkgs;
+     cargo-build-sbf_44
      ;
  
-+  inherit
-+    (callPackages ../by-name/ca/cargo-build-sbf/package-versions.nix {
-+      inherit
-+        solana-platform-tools_154
-+        solana-platform-tools_157
-+        ;
-+    })
-+    cargo-build-sbf_41
-+    cargo-build-sbf_44
++  inherit (callPackages ../by-name/sp/spl-token-cli/package-versions.nix { })
++    spl-token-cli_56
 +    ;
 +
    uusi = haskell.lib.compose.justStaticExecutables haskellPackages.uusi;
