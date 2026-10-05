@@ -1,10 +1,12 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "airone01" <airone01@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docker-compose: 5.5.1 -> 5.6.0, disable compose-relay build
-Date: Mon, 05 Oct 2026 12:42:01 +0000
-Message-ID: <570501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docker-compose: 5.5.1 -> 5.6.0
+Date: Mon, 05 Oct 2026 12:42:02 +0000
+Message-ID: <570501.patch.f9816328e3ba@nixpkgs.nixlore.dev>
+In-Reply-To: <570501@nixpkgs.nixlore.dev>
+References: <570501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570501/commits/f9816328e3bacc2377fde7c1bb03d8a3b202d32c
 X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/docker/compose/compare/v5.5.1...v5.6.0
 
 Changelog: https://github.com/docker/compose/releases/tag/v5.6.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in
-      `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570501
-base-commit: da1878198e3c516382fcbc73df1895f7ba32be46
+ pkgs/by-name/do/docker-compose/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
+index f924baad13bf..19c723e982c0 100644
+--- a/pkgs/by-name/do/docker-compose/package.nix
++++ b/pkgs/by-name/do/docker-compose/package.nix
+@@ -7,17 +7,17 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "docker-compose";
+-  version = "5.5.1";
++  version = "5.6.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "docker";
+     repo = "compose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
++    hash = "sha256-yhaJA7dxNMLt0Bo7Hv6lo/FXpOoOcgs8hNLU+pM1C1w=";
+   };
+ 
+-  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
++  vendorHash = "sha256-ErD+4a2U+Zl+egI1O3sjXetfKGCw9xbZ+w8MRyttK3o=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
