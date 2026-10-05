@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ledger-bitcoin: 0.4.1 -> 0.4.3
-Date: Mon, 05 Oct 2026 10:51:39 +0000
-Message-ID: <570460.patch.ca9b50afaf29@nixpkgs.nixlore.dev>
-In-Reply-To: <570460@nixpkgs.nixlore.dev>
-References: <570460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qlever: 0.5.48 -> 0.6.0
+Date: Mon, 05 Oct 2026 10:52:57 +0000
+Message-ID: <570461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570460/commits/ca9b50afaf298b5a38bdfa23485c8816688fdc8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570461
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ledger-bitcoin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/ad-freiburg/qlever/releases/tag/v0.6.0
+Diff: https://github.com/ad-freiburg/qlever/compare/v0.5.48...v0.6.0
 
-diff --git a/pkgs/development/python-modules/ledger-bitcoin/default.nix b/pkgs/development/python-modules/ledger-bitcoin/default.nix
-index 3497de74fb94..a9444657cc75 100644
---- a/pkgs/development/python-modules/ledger-bitcoin/default.nix
-+++ b/pkgs/development/python-modules/ledger-bitcoin/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ledger-bitcoin";
--  version = "0.4.1";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "ledger_bitcoin";
--    hash = "sha256-PLQpftflV++YNJzcvWZ+9zaMBH1oGMfNy8p6+YuABrY=";
-+    hash = "sha256-Z/jMws4AeDFl23la8Fd4bbXb037Vl440FcFHRt/KcnA=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+> [!NOTE]
+> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort
+
+Assisted-By: `Space Bunny Free`
+Closes: https://github.com/ngi-nix/forge/issues/1047
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570461
+base-commit: 9b298e79618d9a5f80d13cf9b45ce19da6dcf7b4
