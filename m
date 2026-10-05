@@ -1,41 +1,45 @@
 From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lux-cli: move lua to checkInputs
-Date: Mon, 05 Oct 2026 22:05:44 +0000
-Message-ID: <570643.patch.4f5d2235433a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lux-cli: bump lua to 5.5
+Date: Mon, 05 Oct 2026 22:05:45 +0000
+Message-ID: <570643.patch.03ac27dfb1b7@nixpkgs.nixlore.dev>
 In-Reply-To: <570643@nixpkgs.nixlore.dev>
 References: <570643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570643/commits/4f5d2235433af78a789cd301c99fe408631113c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570643/commits/03ac27dfb1b71126f9fe03acbdc6ab0996854252
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lux-cli/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index f09cbde5fd64..1da8ff924f7e 100644
+index 1da8ff924f7e..0afa496ec95c 100644
 --- a/pkgs/by-name/lu/lux-cli/package.nix
 +++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -49,7 +49,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     gnupg
-     gpgme
-     libgpg-error
--    lua5_4
-     openssl
+@@ -7,7 +7,7 @@
+   installShellFiles,
+   lib,
+   libgpg-error,
+-  lua5_4,
++  lua5_5,
+   makeWrapper,
+   nix,
+   openssl,
+@@ -62,11 +62,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
    ];
  
-@@ -62,6 +61,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--lib" # Disable impure integration tests
+   checkInputs = [
+-    lua5_4 # Test suite uses pkg-config to find Lua libs
++    lua5_5 # Test suite uses pkg-config to find Lua libs
    ];
  
-+  checkInputs = [
-+    lua5_4 # Test suite uses pkg-config to find Lua libs
-+  ];
-+
    nativeCheckInputs = [
-     lua5_4
+-    lua5_4
++    lua5_5
      nix
+   ];
+ 
