@@ -1,15 +1,20 @@
-From: "Go08er" <Go08er@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] windscribe: init at 2.24.13
-Date: Mon, 05 Oct 2026 15:50:02 +0000
-Message-ID: <560735.c5997988461@nixpkgs.nixlore.dev>
-In-Reply-To: <560735@nixpkgs.nixlore.dev>
-References: <560735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ceph: add riscv64-linux support
+Date: Mon, 05 Oct 2026 17:20:11 +0000
+Message-ID: <560645.c5999499345@nixpkgs.nixlore.dev>
+In-Reply-To: <560645@nixpkgs.nixlore.dev>
+References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560735#issuecomment-5997988461
-X-GitHub-Login: Go08er
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#issuecomment-5999499345
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you may have more luck by first seeing if you can [merge Nix flake support directly into the app's repository](https://github.com/Windscribe/Desktop-App/issues/131) first.
+It took a while, but 20.2.4 including a variety of fixes (*inline-snapshot*, the gcc update, etc.) have all been merged and hit *nixos-unstable*.
+If you could rebase this branch onto *master*, I'll start reviewing it, although it should be noted, neither do I have a RISC-V machine, nor am I familiar with the platform.
+For instance I'm not aware whether or not 2abd990c5e4a2695d6966de536bf6fc28ada18fa is an appropriate way to handle the situation.
+However I'll try my best to review the changes that I am familiar with of course.
+
+And once again thank you for your contribution!
