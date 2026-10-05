@@ -1,18 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/umap: init
-Date: Mon, 28 Sep 2026 14:38:53 +0000
-Message-ID: <462231.r5339845385@nixpkgs.nixlore.dev>
-In-Reply-To: <462231@nixpkgs.nixlore.dev>
-References: <462231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnugrep: re-enable gnulib suite on aarch64-darwin
+Date: Mon, 05 Oct 2026 00:59:04 +0000
+Message-ID: <462444.closed.1791161944@nixpkgs.nixlore.dev>
+In-Reply-To: <462444@nixpkgs.nixlore.dev>
+References: <462444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462231#pullrequestreview-5339845385
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462444
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall, I only have smaller nitpicks.
-I like that this is well tested and the documentation also looks good.
-
-Thank you!
+Closed without merging.
