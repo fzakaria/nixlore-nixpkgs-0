@@ -1,42 +1,26 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/duplicity: use `programs.ssh.hosts` instead of `extraConfig`
-Date: Mon, 05 Oct 2026 04:19:12 +0000
-Message-ID: <570368.patch.3d8a6465d3e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: add `programs.ssh.hosts` to specify `Host ...` defintions
+Date: Mon, 05 Oct 2026 04:19:46 +0000
+Message-ID: <570368.r5409983761@nixpkgs.nixlore.dev>
 In-Reply-To: <570368@nixpkgs.nixlore.dev>
 References: <570368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570368/commits/3d8a6465d3e5a207535ce5ca3ba3c390b87abcb1
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570368#pullrequestreview-5409983761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exercises the new structured option with a real SSH connection in this
-integration test's `scp://` backup, instead of a hand-written `Host`
-block in `extraConfig`.
+Thanks for contributing to the documentation.
 
-Assisted-By: Claude Sonnet 5 <noreply@anthropic.com>
----
- nixos/tests/duplicity.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-diff --git a/nixos/tests/duplicity.nix b/nixos/tests/duplicity.nix
-index 6f5b2bdf44a7..0b39cd6ec83a 100644
---- a/nixos/tests/duplicity.nix
-+++ b/nixos/tests/duplicity.nix
-@@ -40,10 +40,10 @@ in
-           hostNames = [ "server" ];
-           publicKey = snakeOilPublicKey;
-         };
--        extraConfig = ''
--          Host server
--            IdentityFile ${snakeOilEd25519PrivateKey}
--        '';
-+        hosts.server = {
-+          order = 100;
-+          IdentityFile = toString snakeOilEd25519PrivateKey;
-+        };
-       };
- 
-       services.duplicity = {
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
