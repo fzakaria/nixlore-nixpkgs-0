@@ -1,47 +1,73 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "Danil Suetin" <suetin085@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud35Packages.apps.memories: init at 9.0.1
-Date: Mon, 05 Oct 2026 20:28:28 +0000
-Message-ID: <570614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud35Packages.apps.memories: init at 9.0.1
+Date: Mon, 05 Oct 2026 20:28:29 +0000
+Message-ID: <570614.patch.044e53e9ba28@nixpkgs.nixlore.dev>
+In-Reply-To: <570614@nixpkgs.nixlore.dev>
+References: <570614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570614/commits/044e53e9ba281623a303b675a9701e6cc43c31d8
 X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570614
-base-commit: 0b348c6b5541e8b3ac13db6682447d0bbfc5696d
+ .../servers/nextcloud/packages/apps/memories.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
+index 671462f80cf6..f519b20ba68c 100644
+--- a/pkgs/servers/nextcloud/packages/apps/memories.nix
++++ b/pkgs/servers/nextcloud/packages/apps/memories.nix
+@@ -1,6 +1,6 @@
+ {
+   stdenv,
+-  buildGoModule,
++  buildGoLatestModule,
+   exiftool,
+   fetchurl,
+   ffmpeg-headless,
+@@ -16,13 +16,21 @@ let
+       version = "7.8.2";
+       appHash = "sha256-O59G5kUkYlYxr8p/vEqs3LqLRKJZbeEgDhdY5eHfnZg=";
+       srcHash = "sha256-KyUfrKHnRO3lMin0seSNFRnRRTPo12NbbvbkSpxSMQE=";
++      vendorHash = null;
+     };
+     "33" = {
+       version = "8.1.0";
+       appHash = "sha256-SQ1gPdfICFqNBJM0dJOfKIJ/E1tBBcBQOjRdb/mKb04=";
+       srcHash = "sha256-T0oz5d4kPX/Pm06vKGTrltUFd1pKccsz5IDjv/Vmuz0=";
++      vendorHash = null;
+     };
+     "34" = latestVersionForNc."33";
++    "35" = {
++      version = "9.0.1";
++      appHash = "sha256-xrGXpjBVvW4qtlrPynGh8c2ImmJ/u0itqHETZND0nzA=";
++      srcHash = "sha256-OLsA8wNZ7sbnGsUGJrq/Jtae74P3wraKgwlWR0ipQCY=";
++      vendorHash = "sha256-2MD8zRu2aLn2klqEgprr48rNNGvtj37JlKYHwbVioRg=";
++    };
+   };
+   currentVersionInfo =
+     latestVersionForNc.${ncVersion}
+@@ -35,9 +43,9 @@ let
+     maintainers = with lib.maintainers; [ SuperSandro2000 ];
+   };
+ 
+-  go-vod = buildGoModule rec {
++  go-vod = buildGoLatestModule rec {
+     pname = "go-vod";
+-    inherit (currentVersionInfo) version;
++    inherit (currentVersionInfo) version vendorHash;
+ 
+     src = fetchFromGitHub {
+       owner = "pulsejet";
+@@ -48,7 +56,7 @@ let
+ 
+     sourceRoot = "${src.name}/go-vod";
+ 
+-    vendorHash = null;
++    nativeCheckInputs = [ ffmpeg-headless ];
+ 
+     meta = commonMeta // {
+       description = "Extremely minimal on-demand video transcoding server in go";
