@@ -1,50 +1,39 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrcpy: 4.1 -> 5.0.1
-Date: Mon, 05 Oct 2026 11:17:21 +0000
-Message-ID: <570470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itgmaniaPackages.itg3encore: 0-unstable-2026-09-24 -> 0-unstable-2026-09-28
+Date: Mon, 05 Oct 2026 11:17:22 +0000
+Message-ID: <570469.patch.8ebb29b0ed80@nixpkgs.nixlore.dev>
+In-Reply-To: <570469@nixpkgs.nixlore.dev>
+References: <570469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570470
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570469/commits/8ebb29b0ed809a963761dfdeb6de292c66a95b30
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1
-Diff: https://github.com/Genymobile/scrcpy/compare/v4.1...v5.0.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570470
-base-commit: 088e085239ba99c34af1215dc3028d0fb9aa2a9a
+ pkgs/by-name/it/itgmania/themes/itg3encore.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/it/itgmania/themes/itg3encore.nix b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
+index 163c67e0578e..f12c57d9bae9 100644
+--- a/pkgs/by-name/it/itgmania/themes/itg3encore.nix
++++ b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "itg3encore";
+-  version = "0-unstable-2026-09-24";
++  version = "0-unstable-2026-09-28";
+ 
+   src = fetchFromGitHub {
+     owner = "DarkBahamut162";
+     repo = "itg3encore";
+-    rev = "07f9ecf48bce9376dec21a8b4b40659621b7b651";
+-    hash = "sha256-Q8XDsddW2e49ORhuKjnQWjciF1+QT+v361zd8fLnibI=";
++    rev = "b7df288fd9928064772121bffc65babed4b46dd7";
++    hash = "sha256-iZv8Ovjfds6UvuKr9FvtjvHRywJogfgCzFGajEj/61A=";
+   };
+ 
+   postInstall = ''
