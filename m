@@ -1,29 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Mon, 05 Oct 2026 15:43:18 +0000
-Message-ID: <569784.c5997871597@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode, opencode-desktop: 1.19.0 -> 2.0.32
+Date: Mon, 05 Oct 2026 15:53:51 +0000
+Message-ID: <569770.c5998053174@nixpkgs.nixlore.dev>
+In-Reply-To: <569770@nixpkgs.nixlore.dev>
+References: <569770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-5997871597
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569770#issuecomment-5998053174
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I think it'd be useful to package opencode 2 separately for the moment, so people can test side by side.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569784`
-Commit: `d8a1143951791b077d0d998220b8c7e5642094e8`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- headroom
-- python314Packages.headroom-ai
-- python313Packages.headroom-ai
+Yes, Opencode 2 doesn't have a web service, to my knowledge.
