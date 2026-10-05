@@ -1,15 +1,26 @@
-From: "merrkry" <merrkry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.1.0-unstable-2026-09-16
-Date: Fri, 02 Oct 2026 21:13:50 +0000
-Message-ID: <506626.c5961578377@nixpkgs.nixlore.dev>
-In-Reply-To: <506626@nixpkgs.nixlore.dev>
-References: <506626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gradient: init at 2.0.0, gradient-cli: init at 2.0.0, nixos/gradient: init module
+Date: Mon, 05 Oct 2026 12:23:28 +0000
+Message-ID: <506976.r5414417899@nixpkgs.nixlore.dev>
+In-Reply-To: <506976@nixpkgs.nixlore.dev>
+References: <506976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506626#issuecomment-5961578377
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506976#pullrequestreview-5414417899
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bahrom04 Personally I didin't encounter this running this PR's packaing. Most likely has something to do with latest commits.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
