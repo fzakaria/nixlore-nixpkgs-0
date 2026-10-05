@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.28.0 -> 8.29.0
-Date: Mon, 05 Oct 2026 11:55:09 +0000
-Message-ID: <569483.c5993914547@nixpkgs.nixlore.dev>
-In-Reply-To: <569483@nixpkgs.nixlore.dev>
-References: <569483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breakpad: fix vtable link failure
+Date: Mon, 05 Oct 2026 12:03:42 +0000
+Message-ID: <569323.merged.1791201822@nixpkgs.nixlore.dev>
+In-Reply-To: <569323@nixpkgs.nixlore.dev>
+References: <569323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569483#issuecomment-5993914547
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569323
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-569483-to-release-26.05 origin/release-26.05
-cd .worktree/backport-569483-to-release-26.05
-git switch --create backport-569483-to-release-26.05
-git cherry-pick -x c1dee2b801253e97c88f82900d6a5cbecc48f7fe
-```
+Merged into master as 507a73ff7922520e2ba4a900469e17205e26304e.
