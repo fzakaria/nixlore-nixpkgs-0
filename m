@@ -1,29 +1,37 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
-Date: Mon, 05 Oct 2026 22:02:35 +0000
-Message-ID: <570513.rc4189308640@nixpkgs.nixlore.dev>
-In-Reply-To: <570513.rc4187445184@nixpkgs.nixlore.dev>
-References: <570513@nixpkgs.nixlore.dev> <570513.rc4187445184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.12.10 -> 0.12.12
+Date: Mon, 05 Oct 2026 22:03:53 +0000
+Message-ID: <570299.c6004001573@nixpkgs.nixlore.dev>
+In-Reply-To: <570299@nixpkgs.nixlore.dev>
+References: <570299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513#discussion_r4189308640
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570299#issuecomment-6004001573
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -209,8 +209,18 @@ let
->    triton-kernels = fetchFromGitHub {
->      owner = "triton-lang";
->      repo = "triton";
-> -    tag = "v3.6.0";
-> -    hash = "sha256-JFSpQn+WsNnh7CAPlcpOcUp0nyKXNbJEANdXqmkt4Tc=";
-> +    tag = "v3.5.1";
+## `nixpkgs-review` result for [#570299](https://github.com/NixOS/nixpkgs/pull/570299)
 
-Hi,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Just because it's pinned to 3.5.1 in vLLM.
-I think I can revert it to 3.6.0.
+Command: `nixpkgs-review pr 570299`
+Commit: [`00287074b686150667d993764fde99fb65144ff9`](https://github.com/NixOS/nixpkgs/commit/00287074b686150667d993764fde99fb65144ff9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00287074b686150667d993764fde99fb65144ff9..pull/570299/head))
+Merge: [`63b9466e7c6290d944a971c3a3f031100ba2ae9f`](https://github.com/NixOS/nixpkgs/commit/63b9466e7c6290d944a971c3a3f031100ba2ae9f)
 
-Best Regards
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/37369343617
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
