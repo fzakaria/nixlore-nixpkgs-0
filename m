@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handlr: fix build with shared-mime-info 2.5
-Date: Mon, 05 Oct 2026 16:39:44 +0000
-Message-ID: <569391.merged.1791218384@nixpkgs.nixlore.dev>
-In-Reply-To: <569391@nixpkgs.nixlore.dev>
-References: <569391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.markitdown: 0.1.7 -> 0.1.8
+Date: Mon, 05 Oct 2026 17:16:34 +0000
+Message-ID: <569291.c5999435159@nixpkgs.nixlore.dev>
+In-Reply-To: <569291@nixpkgs.nixlore.dev>
+References: <569291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569391
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569291#issuecomment-5999435159
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbc996290b786ccf0c4820e29020aff22ec6c00b.
+> > see #568835 as well
+> 
+> is there a problem with this PR?
+
+no, but I assume it's meant to be kept in sync with markitdown-mcp. The PR I linked bumps it to the same version as this PR bumps markitdown to
+
+edit: it seems like this is not required
