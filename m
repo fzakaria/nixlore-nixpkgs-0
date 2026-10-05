@@ -1,17 +1,17 @@
-From: "MartenBE" <MartenBE@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkslides: init at 2.0.21
-Date: Mon, 05 Oct 2026 07:58:34 +0000
-Message-ID: <568383.rc4181816993@nixpkgs.nixlore.dev>
-In-Reply-To: <568383.rc4148083357@nixpkgs.nixlore.dev>
-References: <568383@nixpkgs.nixlore.dev> <568383.rc4148083357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
+Date: Mon, 05 Oct 2026 07:59:04 +0000
+Message-ID: <568349.c5990446981@nixpkgs.nixlore.dev>
+In-Reply-To: <568349@nixpkgs.nixlore.dev>
+References: <568349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568383#discussion_r4181816993
-X-GitHub-Login: MartenBE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-5990446981
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mk/mkslides/package.nix b/pkgs/by-name/mk/mkslides/package.nix
+And for `recognize or notify_push`, i see notify_push in package.json but on my side, i not encounter any error during usage with my version built with `fetchNextcloudApp`. 
 
-I've re-added `pythonImportsCheck`
+I don't know how test the `recognize` part
