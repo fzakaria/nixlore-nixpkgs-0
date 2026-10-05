@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eric Berquist" <eric.berquist@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.numpy-groupies: 0.11.3 -> 0.12.3
-Date: Mon, 05 Oct 2026 21:15:12 +0000
-Message-ID: <570631.patch.532004212702@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.loompy: fix for latest Numba
+Date: Mon, 05 Oct 2026 21:15:13 +0000
+Message-ID: <570631.patch.a73e1805bd90@nixpkgs.nixlore.dev>
 In-Reply-To: <570631@nixpkgs.nixlore.dev>
 References: <570631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570631/commits/53200421270209cab286b6e56a786ab9961f9e3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570631/commits/a73e1805bd90c2aeeca05749bcec4ddaed3acbca
 X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy-groupies/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/loompy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/numpy-groupies/default.nix b/pkgs/development/python-modules/numpy-groupies/default.nix
-index 36d3a343565f..6b749eb3c09e 100644
---- a/pkgs/development/python-modules/numpy-groupies/default.nix
-+++ b/pkgs/development/python-modules/numpy-groupies/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/loompy/default.nix b/pkgs/development/python-modules/loompy/default.nix
+index b8e3df74c1c4..a80297af8de9 100644
+--- a/pkgs/development/python-modules/loompy/default.nix
++++ b/pkgs/development/python-modules/loompy/default.nix
+@@ -35,6 +35,11 @@ let
  
- buildPythonPackage rec {
-   pname = "numpy-groupies";
--  version = "0.11.3";
-+  version = "0.12.3";
-   pyproject = true;
+     nativeCheckInputs = [ pytestCheckHook ];
  
-   src = fetchFromGitHub {
-     owner = "ml31415";
-     repo = "numpy-groupies";
-     tag = "v${version}";
--    hash = "sha256-pg9hOtIgS8pB/Y9Xqto9Omsdg8TxaA5ZGE1Qh1DCceU=";
-+    hash = "sha256-18BarAUWq2ith7nB/o9oqi7zCH5pRY2nSY9go7I2AiA=";
-   };
- 
-   build-system = [
++    # Needed for Numba disk-based cache
++    preBuild = ''
++      export HOME="$(mktemp -d)"
++    '';
++
+     # Deprecated numpy attributes access
+     disabledTests = [
+       "test_scan_with_default_ordering"
