@@ -1,61 +1,67 @@
-From: "chenxin-yan" <chenxin-yan@users.noreply.github.com>
+From: "Chenxin Yan" <yanchenxin2004@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipboard-jh: fix darwin build
-Date: Mon, 05 Oct 2026 18:26:10 +0000
-Message-ID: <570577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipboard-jh: fix darwin build
+Date: Mon, 05 Oct 2026 18:26:11 +0000
+Message-ID: <570577.patch.ab6ed3172274@nixpkgs.nixlore.dev>
+In-Reply-To: <570577@nixpkgs.nixlore.dev>
+References: <570577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570577/commits/ab6ed3172274925140b5a93f359fb37e4cb22b98
 X-GitHub-Login: chenxin-yan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#569550 pinned `clipboard-jh` to `gcc15Stdenv` on every platform to work around GCC 16. On Darwin that swaps clang for g++, which rejects the `-fobjc-arc` flag upstream's CMake adds on Apple, so every object fails:
+9fad6ba378 switched the package to gcc15Stdenv on every platform to work
+around GCC 16. On Darwin that replaces clang with g++, which rejects the
+-fobjc-arc flag upstream's CMake adds on Apple, so every object fails to
+compile. Keep gcc15Stdenv for Linux only and use the default stdenv on
+Darwin.
 
-```
-g++: error: unrecognized command-line option '-fobjc-arc'; did you mean '-fobjc-gc'?
-```
-
-This keeps `gcc15Stdenv` on Linux and goes back to the default (clang) stdenv on Darwin.
-
-Verification:
-- The x86_64-linux and aarch64-linux `drvPath`s are identical before and after, so there are no Linux rebuilds.
-- Built on aarch64-darwin. `echo hi | cb copy && cb paste` round-trips.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux (drvPath unchanged)
-  - [ ] aarch64-linux (drvPath unchanged)
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-AI disclosure: the pi coding agent (Anthropic claude-opus-5-5) helped diagnose the failure and draft the change, the commit message, and this description. I reviewed and tested them before submitting.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi coding agent (Anthropic claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570577
-base-commit: b64991322e3a7758a91d6fe42db677dfe22707ae
+ pkgs/by-name/cl/clipboard-jh/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clipboard-jh/package.nix b/pkgs/by-name/cl/clipboard-jh/package.nix
+index 8281789e96b7..0321bf287a62 100644
+--- a/pkgs/by-name/cl/clipboard-jh/package.nix
++++ b/pkgs/by-name/cl/clipboard-jh/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   gcc15Stdenv,
+   fetchFromGitHub,
+   cmake,
+@@ -14,7 +15,11 @@
+   openssl,
+ }:
+ 
+-gcc15Stdenv.mkDerivation (finalAttrs: {
++let
++  # GCC 16 breaks the build; Darwin needs clang for upstream's -fobjc-arc flag.
++  stdenv' = if stdenv.hostPlatform.isDarwin then stdenv else gcc15Stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
+   pname = "clipboard-jh";
+   version = "0.10.0";
+ 
+@@ -38,7 +43,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     openssl
+   ]
+-  ++ lib.optionals gcc15Stdenv.hostPlatform.isLinux [
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     libffi
+     wayland-protocols
+     wayland
+@@ -53,7 +58,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
+     "-DINSTALL_PREFIX=${placeholder "out"}"
+   ];
+ 
+-  postFixup = lib.optionalString gcc15Stdenv.hostPlatform.isLinux ''
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     patchelf $out/bin/cb --add-rpath $out/lib
+   '';
+ 
