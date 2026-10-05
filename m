@@ -1,43 +1,30 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imapfilter: add versionCheckHook
-Date: Mon, 05 Oct 2026 13:53:12 +0000
-Message-ID: <570522.patch.23fcaf6c06bc@nixpkgs.nixlore.dev>
-In-Reply-To: <570522@nixpkgs.nixlore.dev>
-References: <570522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] aurral: 2.9.1 -> 2.10.0
+Date: Mon, 05 Oct 2026 13:54:16 +0000
+Message-ID: <570290.c5995900247@nixpkgs.nixlore.dev>
+In-Reply-To: <570290@nixpkgs.nixlore.dev>
+References: <570290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570522/commits/23fcaf6c06bc648356d3806b4aa768f11ccb393b
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570290#issuecomment-5995900247
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imapfilter/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@staticdev wants to merge this PR.
 
-diff --git a/pkgs/by-name/im/imapfilter/package.nix b/pkgs/by-name/im/imapfilter/package.nix
-index 75cbc58e468d..d06674779f4b 100644
---- a/pkgs/by-name/im/imapfilter/package.nix
-+++ b/pkgs/by-name/im/imapfilter/package.nix
-@@ -5,6 +5,7 @@
-   openssl,
-   lua5_5,
-   pcre2,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
-     lua5_5
-   ];
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "-V";
-+
-   meta = {
-     homepage = "https://github.com/lefcha/imapfilter";
-     description = "Mail filtering utility";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: staticdev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: staticdev is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
