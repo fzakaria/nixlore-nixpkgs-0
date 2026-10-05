@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umbriel: 0-unstable-2026-09-25 -> 0-unstable-2026-10-04
-Date: Mon, 05 Oct 2026 12:37:21 +0000
-Message-ID: <570499.patch.08116fb13c22@nixpkgs.nixlore.dev>
-In-Reply-To: <570499@nixpkgs.nixlore.dev>
-References: <570499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1790208065-g64a2e5 -> 0.0.1791107882-gfe04cc
+Date: Mon, 05 Oct 2026 12:38:30 +0000
+Message-ID: <570138.c5994606909@nixpkgs.nixlore.dev>
+In-Reply-To: <570138@nixpkgs.nixlore.dev>
+References: <570138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570499/commits/08116fb13c228d874cef7e393c5521048e86913b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570138#issuecomment-5994606909
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/um/umbriel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@keegancsmith wants to merge this PR.
 
-diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
-index 8070fade2d7b..03858e768ac1 100644
---- a/pkgs/by-name/um/umbriel/package.nix
-+++ b/pkgs/by-name/um/umbriel/package.nix
-@@ -30,7 +30,7 @@
- }:
- stdenv.mkDerivation {
-   pname = "umbriel";
--  version = "0-unstable-2026-09-25";
-+  version = "0-unstable-2026-10-04";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -39,8 +39,8 @@ stdenv.mkDerivation {
-     owner = "noctalia-dev";
-     repo = "umbriel";
-     # No tagged releases yet
--    rev = "834607334f9bb13a22b1e2a53bf47cfbfa5be7dd";
--    hash = "sha256-2xnCu7VEW4OywjVW9dwYLQg0Gl4aDNKKrJnX8eGH/rY=";
-+    rev = "6adcbc043c7462871874e87d12587082f77d78f3";
-+    hash = "sha256-vhaVNM/GM1fZcY3lsggNcr+NrwUmoCd/zBJz09vwjc8=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
