@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.in-place: 1.0.1 -> 1.0.2
-Date: Mon, 05 Oct 2026 02:27:40 +0000
-Message-ID: <570357.patch.42f1c08fa400@nixpkgs.nixlore.dev>
-In-Reply-To: <570357@nixpkgs.nixlore.dev>
-References: <570357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: Wrap `passmenu` when installing extensions
+Date: Mon, 05 Oct 2026 02:30:26 +0000
+Message-ID: <570275.r5409487840@nixpkgs.nixlore.dev>
+In-Reply-To: <570275@nixpkgs.nixlore.dev>
+References: <570275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570357/commits/42f1c08fa400322a32a425b9af972fd671af521c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570275#pullrequestreview-5409487840
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/in-place/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/in-place/default.nix b/pkgs/development/python-modules/in-place/default.nix
-index 7e425106d04e..ac2b6f62bee0 100644
---- a/pkgs/development/python-modules/in-place/default.nix
-+++ b/pkgs/development/python-modules/in-place/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "in-place";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jwodder";
-     repo = "inplace";
-     tag = "v${version}";
--    hash = "sha256-PyOSuHHtftEPwL3mTwWYStZNXYX3EhptKfTu0PJjOZ8=";
-+    hash = "sha256-oko4yDqkxVWGri315HenqfLjoUqmauO1bSaDh8cBK4s=";
-   };
- 
-   build-system = [ hatchling ];
+The fix direction is right, but this breaks `pass-nodmenu.withExtensions`: with `dmenuSupport = false` there is no `bin/passmenu` and the build dies with `Cannot wrap '.../pass-env/bin/passmenu' because it does not exist` (repro: `nix build nixpkgs#pass-nodmenu.withExtensions (ext: [])`, succeeds on master). Suggesting a guard below.
