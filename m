@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pvl: init at 1.3.2
-Date: Mon, 05 Oct 2026 23:09:10 +0000
-Message-ID: <570224.merged.1791241750@nixpkgs.nixlore.dev>
-In-Reply-To: <570224@nixpkgs.nixlore.dev>
-References: <570224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: Wrap `passmenu` when installing extensions
+Date: Mon, 05 Oct 2026 23:14:13 +0000
+Message-ID: <570275.r5421805980@nixpkgs.nixlore.dev>
+In-Reply-To: <570275@nixpkgs.nixlore.dev>
+References: <570275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570275#pullrequestreview-5421805980
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e272fed71e20da8e15bc29380e4acb364cc840a9.
+Approved.
+
+LGTM
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
