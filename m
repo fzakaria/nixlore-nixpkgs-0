@@ -1,23 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.5.1 -> 18.6.2
-Date: Mon, 05 Oct 2026 16:17:57 +0000
-Message-ID: <570546.rc4186218400@nixpkgs.nixlore.dev>
-In-Reply-To: <570546.rc4186203671@nixpkgs.nixlore.dev>
-References: <570546@nixpkgs.nixlore.dev> <570546.rc4186203671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csmapi: init at 3.1.0
+Date: Mon, 05 Oct 2026 16:21:09 +0000
+Message-ID: <570225.c5998528806@nixpkgs.nixlore.dev>
+In-Reply-To: <570225@nixpkgs.nixlore.dev>
+References: <570225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570546#discussion_r4186218400
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570225#issuecomment-5998528806
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-> @@ -32,7 +32,7 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "omp";
-> -  version = "18.5.1";
-> +  version = "18.6.2";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-nvm sorry I'm blind 🤦
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7697
