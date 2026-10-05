@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 9.3.0 -> 9.8.0
-Date: Mon, 05 Oct 2026 22:14:02 +0000
-Message-ID: <570558.merged.1791238442@nixpkgs.nixlore.dev>
-In-Reply-To: <570558@nixpkgs.nixlore.dev>
-References: <570558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oklch-color-picker: 2.4.1 -> 2.4.2
+Date: Mon, 05 Oct 2026 22:16:12 +0000
+Message-ID: <570564.merged.1791238572@nixpkgs.nixlore.dev>
+In-Reply-To: <570564@nixpkgs.nixlore.dev>
+References: <570564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570564
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa790eecdf3ec7fdf81305b59c139c325ff7edd0.
+Merged into master as 4a11078c8d2fada378c9632cd055162bf75ba497.
