@@ -1,17 +1,27 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markitdown-mcp: 0.1.5 -> 0.1.8
-Date: Mon, 05 Oct 2026 18:24:16 +0000
-Message-ID: <568835.c6000531503@nixpkgs.nixlore.dev>
-In-Reply-To: <568835@nixpkgs.nixlore.dev>
-References: <568835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] comrade: init at 0.2.2
+Date: Mon, 05 Oct 2026 19:06:21 +0000
+Message-ID: <568656.rc4187714575@nixpkgs.nixlore.dev>
+In-Reply-To: <568656.rc4173851756@nixpkgs.nixlore.dev>
+References: <568656@nixpkgs.nixlore.dev> <568656.rc4173851756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568835#issuecomment-6000531503
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568656#discussion_r4187714575
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please explain what you did here and for what reason?
+> diff --git a/pkgs/by-name/co/comrade/package.nix b/pkgs/by-name/co/comrade/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Serverless peer-to-peer terminal sharing with tmate-like semantics";
+> +    homepage = "https://comrade.makrotopia.org/";
+> +    license = lib.licenses.agpl3Plus;
+> +    platforms = lib.platforms.unix;
 
-0.1.8 moves to mcp 2 (`mcp>=2.1.1,<3.0.0`), but bumping `python3Packages.mcp` to 2.x would break most of its dependents, so this package opts in
+Alright, done.
