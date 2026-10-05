@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.atlas-nvim: init at 0.7.13
-Date: Mon, 05 Oct 2026 20:38:33 +0000
-Message-ID: <570585.rc4188527371@nixpkgs.nixlore.dev>
-In-Reply-To: <570585.patch.1bf2d507767b@nixpkgs.nixlore.dev>
-References: <570585@nixpkgs.nixlore.dev> <570585.patch.1bf2d507767b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.65.1 -> 0.66.0
+Date: Mon, 05 Oct 2026 20:39:02 +0000
+Message-ID: <570575.r5420219007@nixpkgs.nixlore.dev>
+In-Reply-To: <570575@nixpkgs.nixlore.dev>
+References: <570575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570585#discussion_r4188527371
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570575#pullrequestreview-5420219007
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -249,6 +250,17 @@ assertNoAdditions {
->      checkInputs = [ self.astrocore ];
->    };
->  
-> +  atlas-nvim = super.atlas-nvim.overrideAttrs {
-> +    runtimeDeps = [
-> +      curl
-> +      git
+Approved.
 
-```suggestion
-      gitMinimal
-```
+Reviewed-by: starsep <starsep@users.noreply.github.com>
