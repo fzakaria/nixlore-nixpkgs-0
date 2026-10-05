@@ -1,17 +1,15 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.niapy: 2.6.1 -> 2.7.0
-Date: Sun, 04 Oct 2026 20:13:58 +0000
-Message-ID: <543852.r5407955706@nixpkgs.nixlore.dev>
-In-Reply-To: <543852@nixpkgs.nixlore.dev>
-References: <543852@nixpkgs.nixlore.dev>
+Subject: Re: semgrep: pytest checkPhase segfaults (SIGSEGV) on aarch64-linux
+Date: Mon, 05 Oct 2026 19:19:50 +0000
+Message-ID: <543951.c6001422369@nixpkgs.nixlore.dev>
+In-Reply-To: <543951@nixpkgs.nixlore.dev>
+References: <543951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543852#pullrequestreview-5407955706
-X-GitHub-Login: firefly-cpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543951#issuecomment-6001422369
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: firefly-cpp <firefly-cpp@users.noreply.github.com>
+Fixed in https://github.com/NixOS/nixpkgs/pull/548258
