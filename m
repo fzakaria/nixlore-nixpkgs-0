@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "simoarpe" <simoarpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] croaring: 5.2.2 -> 5.2.3
-Date: Mon, 05 Oct 2026 13:05:12 +0000
-Message-ID: <570248.c5995036917@nixpkgs.nixlore.dev>
-In-Reply-To: <570248@nixpkgs.nixlore.dev>
-References: <570248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziggity: init at 0.62.0
+Date: Mon, 05 Oct 2026 13:06:06 +0000
+Message-ID: <570288.c5995051918@nixpkgs.nixlore.dev>
+In-Reply-To: <570288@nixpkgs.nixlore.dev>
+References: <570288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570248#issuecomment-5995036917
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570288#issuecomment-5995051918
+X-GitHub-Login: simoarpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+Ziggity maintainer here 👋
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+Thank you so much for putting this together! Really happy to see Ziggity making its way into nixpkgs.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+If anything is needed from the upstream side to get this merged, just ping me, I'll be super happy to help!
+
+Subscribed to this PR!
