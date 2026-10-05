@@ -1,85 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 05 Oct 2026 23:45:56 +0000
-Message-ID: <570670.patch.6f3974aca5e6@nixpkgs.nixlore.dev>
-In-Reply-To: <570670@nixpkgs.nixlore.dev>
-References: <570670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {,nixos/}postfix: remove setgid from sendmail wrapper, remove mailq wrapper
+Date: Mon, 05 Oct 2026 23:46:15 +0000
+Message-ID: <570671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570670/commits/6f3974aca5e60ccae4d016bb9c4cf8db4f2d3c5b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570671
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6621233f2b513a1973cf09783b1dbce70a079d5)
----
- maintainers/github-teams.json | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+Added a patch to make postfix's `sendmail` able to use nixos' security wrappers for `postdrop` and `postqueue` and drop the `sendmail` (perms only) and `mailq` wrappers.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 5ffbe6e9a1aa..7c95427c6372 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -112,6 +112,18 @@
-     },
-     "name": "channel-updaters"
-   },
-+  "coder": {
-+    "description": "Maintainers of Coder.com products (Coder, code-server, etc.)",
-+    "id": 19200022,
-+    "maintainers": {
-+      "phorcys420": 57866459
-+    },
-+    "members": {
-+      "faukah": 75451918,
-+      "kylecarbs": 7122116
-+    },
-+    "name": "coder"
-+  },
-   "coq": {
-     "description": "Coq proof assistant and package maintainers",
-     "id": 7617261,
-@@ -219,11 +231,11 @@
-       "fiddlerwoaroof": 808745,
-       "fulsomenko": 14945057,
-       "gador": 1883533,
--      "griff": 4368,
-       "gshpychka": 23005347,
-       "hexagonal-sun": 222664,
-       "heywoodlh": 18178614,
-       "iamanaws": 78835633,
-+      "iedame": 60272,
-       "isabelroses": 71222764,
-       "jonhermansen": 660911,
-       "juliusrickert": 5007494,
-@@ -388,6 +400,7 @@
-     "id": 19617985,
-     "maintainers": {
-       "TomaSajt": 62384384,
-+      "dwt": 57199,
-       "ethancedwards8": 60861925,
-       "iedame": 60272,
-       "keenanweaver": 37268985,
-@@ -400,7 +413,6 @@
-       "PaulGrandperrin": 1748936,
-       "RoGreat": 64620440,
-       "carlossless": 498906,
--      "dwt": 57199,
-       "liamthexpl0rer": 119797945,
-       "liberodark": 4238928,
-       "qubitnano": 146656568,
-@@ -588,12 +600,9 @@
-     "description": "Lix maintainers in nixpkgs/NixOS",
-     "id": 13838744,
-     "maintainers": {
--      "lf-": 6652840
--    },
--    "members": {
--      "Qyriad": 1542224,
-       "RaitoBezarius": 314564
-     },
-+    "members": {},
-     "name": "Lix maintainers"
-   },
-   "llvm": {
+postfix's `sendmail` (`mailq` is a symlink) is not supposed to be setgid or setuid as noted in it's [manpage](https://www.postfix.org/sendmail.1.html#security):
+
+>    By design, this program is not set-user (or group) id. It is prepared to handle message content from untrusted, possibly remote, users.
+
+Manually tested basic `sendmail` and `mailq` functionality and deployed to an internal mailserver for some live testing.
+
+I would love some critical review of the patch, especially the changes around `vstream_popen`, which is also called from privileged code.
+
+V2 of https://github.com/NixOS/nixpkgs/pull/568959
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570671
+base-commit: a54ae45e91df8eb86c58d7cbd680040292ecff59
