@@ -1,52 +1,37 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darktable: 5.6.0 -> 5.6.2
-Date: Mon, 05 Oct 2026 22:35:51 +0000
-Message-ID: <570649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darktable: 5.6.0 -> 5.6.2
+Date: Mon, 05 Oct 2026 22:35:52 +0000
+Message-ID: <570649.patch.100bf0ec01a3@nixpkgs.nixlore.dev>
+In-Reply-To: <570649@nixpkgs.nixlore.dev>
+References: <570649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570649/commits/100bf0ec01a3ffbeacc670684e9d1d9b4cc6b01e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked up from previous #558358.
-
-- https://www.darktable.org/2026/08/darktable-5.6.1-released/
-- https://www.darktable.org/2026/10/darktable-5.6.2-released/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570649
-base-commit: 10991d490f97447e07b62ae6960e4e4dcd734892
+ pkgs/by-name/da/darktable/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index 844ba190a7da..0fba12a7aa29 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -85,12 +85,12 @@ let
+   pugixml-shared = pugixml.override { shared = true; };
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.6.0";
++  version = "5.6.2";
+   pname = "darktable";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    hash = "sha256-FX1tOEevivyr54lERUeG9zqIbgilBLS9YRTCBl/gBuQ=";
++    hash = "sha256-0tqSxnBAHTULV2Qx8h5YvuQDSOH1B4IBqKG4wnBYWDQ=";
+   };
+ 
+   nativeBuildInputs = [
