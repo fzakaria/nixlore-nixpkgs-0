@@ -1,15 +1,15 @@
-From: "IamSmeagol" <IamSmeagol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer: 2026.921.0 -> 2026.1005.0
-Date: Mon, 05 Oct 2026 22:20:49 +0000
-Message-ID: <570518.c6004323139@nixpkgs.nixlore.dev>
-In-Reply-To: <570518@nixpkgs.nixlore.dev>
-References: <570518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rangav.vscode-thunder-client: 2.41.3 -> 2.41.5
+Date: Mon, 05 Oct 2026 22:21:47 +0000
+Message-ID: <570536.merged.1791238907@nixpkgs.nixlore.dev>
+In-Reply-To: <570536@nixpkgs.nixlore.dev>
+References: <570536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570518#issuecomment-6004323139
-X-GitHub-Login: IamSmeagol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570536
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nixpkgs-review pr 570518` and was able to launch the app with `osu!` it ran as expected on `x86_64`
+Merged into master as 2b49ce1d3316eb88fd7934b57c1dc8e4a9cb418a.
