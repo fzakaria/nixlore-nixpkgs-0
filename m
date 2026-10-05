@@ -1,41 +1,42 @@
-From: "Lennart Kolmodin" <kolmodin@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.316.1 -> 0.316.2
-Date: Mon, 05 Oct 2026 07:49:49 +0000
-Message-ID: <570419.patch.294acb7f849a@nixpkgs.nixlore.dev>
-In-Reply-To: <570419@nixpkgs.nixlore.dev>
-References: <570419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.128 -> 0.129
+Date: Mon, 05 Oct 2026 07:50:41 +0000
+Message-ID: <570326.c5990335967@nixpkgs.nixlore.dev>
+In-Reply-To: <570326@nixpkgs.nixlore.dev>
+References: <570326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570419/commits/294acb7f849a44ec3901163a8726c1b9e13a0848
-X-GitHub-Login: kolmodin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570326#issuecomment-5990335967
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.316.2
+## :x: `nixpkgs-review` result
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570326`
+Commit: [`cd2d372c63439a5348c8590a77a128a381446ab7`](https://github.com/NixOS/nixpkgs/commit/cd2d372c63439a5348c8590a77a128a381446ab7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd2d372c63439a5348c8590a77a128a381446ab7..pull/570326/head))
+Merge: [`7e4c989ae892afbe8d7169e2fbaf0e3047e61ab9`](https://github.com/NixOS/nixpkgs/commit/7e4c989ae892afbe8d7169e2fbaf0e3047e61ab9)
+
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/37278996207/attempts/1
+
 ---
- pkgs/by-name/ev/evcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index dc623113f5ba..c737bc7e9e5f 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "0.316.1";
-+  version = "0.316.2";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-WGg2XaaPS0zuRp/6hhLytKDZEfcMVmPF2Z0xDiGq8Ks=";
-+    hash = "sha256-JsWIa2PtaNhc7ataa/sFRDeYBtl76APazOpigJ/291M=";
-   };
- 
-   vendorHash = "sha256-X5MnC0lsJkgxa60IzGA2xZ+x81XqFRDmQvKqG+DnWYk=";
+- got
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- got
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- got
