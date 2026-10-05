@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfutils: 0.195 -> 0.196
-Date: Sun, 04 Oct 2026 15:59:01 +0000
-Message-ID: <560379.c5981850479@nixpkgs.nixlore.dev>
-In-Reply-To: <560379@nixpkgs.nixlore.dev>
-References: <560379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-dns: 1.5.11 -> 1.7.2
+Date: Mon, 05 Oct 2026 19:43:50 +0000
+Message-ID: <560412.c6001747768@nixpkgs.nixlore.dev>
+In-Reply-To: <560412@nixpkgs.nixlore.dev>
+References: <560412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560379#issuecomment-5981850479
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560412#issuecomment-6001747768
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-small poke for review, if possible
+@NixOS/nixpkgs-merge-bot merge
