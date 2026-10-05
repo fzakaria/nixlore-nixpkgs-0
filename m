@@ -1,17 +1,15 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simdjson: 4.6.8 -> 4.6.11
-Date: Mon, 05 Oct 2026 15:34:49 +0000
-Message-ID: <563649.r5416992511@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 15:41:44 +0000
+Message-ID: <563649.merged.1791214904@nixpkgs.nixlore.dev>
 In-Reply-To: <563649@nixpkgs.nixlore.dev>
 References: <563649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563649#pullrequestreview-5416992511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563649
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Merged into staging as a1d299baf10c55d9c8d3a1eb26924f77b32b89f8.
