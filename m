@@ -1,48 +1,40 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yaziPlugins: update on 2026-10-05
-Date: Mon, 05 Oct 2026 09:14:38 +0000
-Message-ID: <570446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_yaziPlugins.easyjump:_3.0.0_=E2=86=92_5.0.0?=
+Date: Mon, 05 Oct 2026 09:14:39 +0000
+Message-ID: <570446.patch.210d93652036@nixpkgs.nixlore.dev>
+In-Reply-To: <570446@nixpkgs.nixlore.dev>
+References: <570446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570446/commits/210d93652036fc86da70320bf1e53972ef4555c2
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Compare: https://github.com/mikavilpas/easyjump.yazi/compare/62c81a4dac75780d28ada9db366f84d4f3cf6d88...73938982ebc4fde19fd6401f1d5d7548a5aa1f92
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570446
-base-commit: ed3271f66d3cef59a1e4f99edae9327d08d07d9e
+ pkgs/by-name/ya/yazi/plugins/easyjump/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix b/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
+index 1c7cf382aab7..f09191ba752f 100644
+--- a/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
+@@ -6,13 +6,13 @@
+ 
+ mkYaziPlugin {
+   pname = "easyjump.yazi";
+-  version = "3.0.0";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mikavilpas";
+     repo = "easyjump.yazi";
+-    tag = "v3.0.0";
+-    hash = "sha256-ecrBur2bTV805WR5JS8xx01Fn/Y6JLwuZJK8Xvl2kgc=";
++    tag = "v5.0.0";
++    hash = "sha256-DVFh4JeXJlpw3BYQEyXMqSPx4pEGhvJ8H7SdfX/ml1E=";
+   };
+ 
+   sourceRoot = "source/easyjump.yazi";
