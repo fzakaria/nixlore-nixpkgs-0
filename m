@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-umbriel: 0-unstable-2026-09-24 -> 0-unstable-2026-09-26
-Date: Mon, 05 Oct 2026 14:52:24 +0000
-Message-ID: <570498.c5996964203@nixpkgs.nixlore.dev>
-In-Reply-To: <570498@nixpkgs.nixlore.dev>
-References: <570498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-09-25 -> 0-unstable-2026-10-04
+Date: Mon, 05 Oct 2026 14:52:25 +0000
+Message-ID: <570499.c5996964559@nixpkgs.nixlore.dev>
+In-Reply-To: <570499@nixpkgs.nixlore.dev>
+References: <570499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570498#issuecomment-5996964203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570499#issuecomment-5996964559
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
