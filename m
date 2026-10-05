@@ -1,64 +1,28 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hickory-dns: validate config
-Date: Mon, 05 Oct 2026 13:40:47 +0000
-Message-ID: <570516.patch.70faf15cff65@nixpkgs.nixlore.dev>
-In-Reply-To: <570516@nixpkgs.nixlore.dev>
-References: <570516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper-sws-extension: fix build with GCC 16
+Date: Mon, 05 Oct 2026 13:40:59 +0000
+Message-ID: <570294.rc4184629052@nixpkgs.nixlore.dev>
+In-Reply-To: <570294.patch.5c62ca6becb6@nixpkgs.nixlore.dev>
+References: <570294@nixpkgs.nixlore.dev> <570294.patch.5c62ca6becb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570516/commits/70faf15cff6545fedd8e1eb52374f7bfeddf9775
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570294#discussion_r4184629052
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instead of waiting for the service to restart.
-Disabled by default to avoid breaking existing configs.
----
- .../services/networking/hickory-dns.nix       | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/re/reaper-sws-extension/linux.nix b/pkgs/by-name/re/reaper-sws-extension/linux.nix
+> @@ -36,4 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = [ gtk3 ];
+>  
+> +  # remove after a release with https://github.com/reaper-oss/sws/commit/1eac4cba4d3f6f845c82689949f9afdfb5f35d25 lands
+> +  env.NIX_CFLAGS_COMPILE = "-std=gnu++17";
 
-diff --git a/nixos/modules/services/networking/hickory-dns.nix b/nixos/modules/services/networking/hickory-dns.nix
-index 3763aff89a7d..67be85bf994a 100644
---- a/nixos/modules/services/networking/hickory-dns.nix
-+++ b/nixos/modules/services/networking/hickory-dns.nix
-@@ -93,6 +93,14 @@ in
-           If neither `quiet` nor `debug` are enabled, logging defaults to the INFO level.
-         '';
-       };
-+      validateConfig = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to validate the generated configuration with hickory-dns at build time.
-+          Disable this if the configuration references files unavailable during the build.
-+        '';
-+      };
-       configFile = mkOption {
-         type = types.path;
-         default = toml.generate "hickory-dns.toml" (
-@@ -172,11 +180,23 @@ in
-       serviceConfig = {
-         ExecStart =
-           let
-+            configFile =
-+              if cfg.validateConfig then
-+                cfg.configFile.overrideAttrs (old: {
-+                  buildCommand = old.buildCommand + ''
-+                    export SSL_CERT_FILE
-+                    SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-+                    ${lib.getExe cfg.package} --validate --config "$out"
-+                  '';
-+                })
-+              else
-+                cfg.configFile;
-+
-             flags = (lib.optional cfg.debug "--debug") ++ (lib.optional cfg.quiet "--quiet");
-             flagsStr = builtins.concatStringsSep " " flags;
-           in
-           ''
--            ${lib.getExe cfg.package} --config ${cfg.configFile} ${flagsStr}
-+            ${lib.getExe cfg.package} --config ${configFile} ${flagsStr}
-           '';
-         Type = "simple";
-         Restart = "on-failure";
+```suggestion
+  cmakeFlags = [ (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17") ];
+```
+[nit] wherever possible, the "correct" way is to let cmake/the build system handle standards, rather than sort of "going behind its back" like adding flags to the compiler wrapper does.
+
+this is a nit, so feel free to just ping me if you don't want to apply this and i'll merge this either way.
