@@ -1,31 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: Wrap `passmenu` when installing extensions
-Date: Mon, 05 Oct 2026 02:30:26 +0000
-Message-ID: <570275.rc4180328557@nixpkgs.nixlore.dev>
-In-Reply-To: <570275.patch.39aecb710a8d@nixpkgs.nixlore.dev>
-References: <570275@nixpkgs.nixlore.dev> <570275.patch.39aecb710a8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topcoat-cli: 0.9.0 -> 0.10.0
+Date: Mon, 05 Oct 2026 02:32:15 +0000
+Message-ID: <570072.merged.1791167535@nixpkgs.nixlore.dev>
+In-Reply-To: <570072@nixpkgs.nixlore.dev>
+References: <570072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570275#discussion_r4180328557
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pass/package.nix b/pkgs/by-name/pa/pass/package.nix
-> @@ -75,6 +75,9 @@ let
->  
->          wrapProgram $out/bin/pass \
->            --set SYSTEM_EXTENSION_DIR "$out/lib/password-store/extensions"
-> +
-> +        wrapProgram $out/bin/passmenu \
-> +          --set SYSTEM_EXTENSION_DIR "$out/lib/password-store/extensions"
-
-`$out/bin/passmenu` doesn't exist when `dmenuSupport = false` (e.g. `pass-nodmenu`), so this unconditional wrap breaks `pass-nodmenu.withExtensions`.
-
-```suggestion
-        if [ -e $out/bin/passmenu ]; then
-          wrapProgram $out/bin/passmenu \
-            --set SYSTEM_EXTENSION_DIR "$out/lib/password-store/extensions"
-        fi
-```
+Merged into master as 64e0001c73867ca247b903bc9a2e2314e8ea9c1b.
