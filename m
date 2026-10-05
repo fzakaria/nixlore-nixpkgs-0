@@ -1,15 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse, clickhouse-lts: switch to llvmPackages_22
-Date: Mon, 05 Oct 2026 14:31:57 +0000
-Message-ID: <569474.merged.1791210717@nixpkgs.nixlore.dev>
-In-Reply-To: <569474@nixpkgs.nixlore.dev>
-References: <569474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clickhouse
+Date: Mon, 05 Oct 2026 14:31:58 +0000
+Message-ID: <569202.closed.1791210718@nixpkgs.nixlore.dev>
+In-Reply-To: <569202@nixpkgs.nixlore.dev>
+References: <569202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569202
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 841ee043b09c26a4ce4e0fc9b424314d9a32ee14.
+Closed.
