@@ -1,69 +1,26 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc: testers: document meta.cmakeConfigModules
-Date: Mon, 05 Oct 2026 16:28:41 +0000
-Message-ID: <570565.patch.3ad9aa4e3f49@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.hasCmakeConfigModules: default to meta.cmakeConfigModules
+Date: Mon, 05 Oct 2026 16:30:04 +0000
+Message-ID: <570565.r5417685621@nixpkgs.nixlore.dev>
 In-Reply-To: <570565@nixpkgs.nixlore.dev>
 References: <570565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570565/commits/3ad9aa4e3f49aa2e846233aa90f08148ec53e804
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570565#pullrequestreview-5417685621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- doc/build-helpers/testers.chapter.md | 19 ++++++++++++++++++-
- doc/redirects.json                   |  6 ++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
+Thanks for contributing to the documentation
 
-diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index 241acb439ea6..313004b0b454 100644
---- a/doc/build-helpers/testers.chapter.md
-+++ b/doc/build-helpers/testers.chapter.md
-@@ -41,9 +41,26 @@ If the `moduleNames` argument is omitted, `hasPkgConfigModules` will use `meta.p
- ## `hasCmakeConfigModules` {#tester-hasCmakeConfigModules}
- 
- Checks whether a package exposes a given list of `*config.cmake` modules.
-+If the `moduleNames` argument is omitted, `hasCmakeConfigModules` will use `meta.cmakeConfigModules`.
- Note the moduleNames used in cmake find_package are case sensitive.
- 
--:::{.example #ex-hascmakeconfigmodules}
-+:::{.example #ex-hascmakeconfigmodules-defaultvalues}
-+
-+# Check that `*config.cmake` modules are exposed using default values
-+
-+```nix
-+{
-+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
-+
-+  meta.cmakeConfigModules = [ "Foo" ];
-+}
-+```
-+
-+:::
-+
-+<!-- Old anchor name so links still work -->
-+[]{#ex-hascmakeconfigmodules}
-+:::{.example #ex-hascmakeconfigmodules-explicitmodules}
- 
- # Check that `*config.cmake` modules are exposed using explicit module names
- 
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 6e62c5579315..f4f514e35de3 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -2252,6 +2252,12 @@
-   "ex-hascmakeconfigmodules": [
-     "index.html#ex-hascmakeconfigmodules"
-   ],
-+  "ex-hascmakeconfigmodules-defaultvalues": [
-+    "index.html#ex-hascmakeconfigmodules-defaultvalues"
-+  ],
-+  "ex-hascmakeconfigmodules-explicitmodules": [
-+    "index.html#ex-hascmakeconfigmodules-explicitmodules"
-+  ],
-   "tester-lycheeLinkCheck": [
-     "index.html#tester-lycheeLinkCheck"
-   ],
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
