@@ -1,55 +1,19 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cudaPackages.fabricmanager: ensure installation of fabricmanager startup script
-Date: Mon, 05 Oct 2026 12:05:49 +0000
-Message-ID: <570490.patch.4629266bed8b@nixpkgs.nixlore.dev>
-In-Reply-To: <570490@nixpkgs.nixlore.dev>
-References: <570490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1790208065-g64a2e5 -> 0.0.1791107882-gfe04cc
+Date: Mon, 05 Oct 2026 12:10:00 +0000
+Message-ID: <570138.r5414273272@nixpkgs.nixlore.dev>
+In-Reply-To: <570138@nixpkgs.nixlore.dev>
+References: <570138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570490/commits/4629266bed8b41a573b520c4d57777ec8c3062b7
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570138#pullrequestreview-5414273272
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: GLM-5.2 in Kilo-Code 7.6.2, VSCodium 1.26.04524
----
- pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index d0cac9dee6ad..f8192cc146db 100644
---- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-@@ -43,12 +43,19 @@ stdenv.mkDerivation rec {
-         bin/$bin
-     done
-     mv bin/nv{-fabricmanager,switch-audit} $out/bin/.
-+
-+    # Install the start script used by the NixOS systemd service.
-+    # FHS binary paths inside the script are patched in the NixOS module
-+    # where the nvlsm package path is known.
-+    install -Dm755 bin/nvidia-fabricmanager-start.sh $out/bin/nvidia-fabricmanager-start.sh
-+
-     for d in etc systemd share/nvidia;do
-       mv $d $out/share/nvidia-fabricmanager/.
-     done
-     for d in include lib;do
-       mv $d $out/.
-     done
-+
-     patchShebangs $out/bin
- 
-     runHook postInstall
-@@ -59,7 +66,10 @@ stdenv.mkDerivation rec {
-     runHook preCheck
- 
-     for b in $out/bin/*;do
--      ${ldd} $b | grep -vqz "not found"
-+      # Skip shell scripts — ldd only applies to ELF binaries
-+      if file "$b" | grep -q ELF; then
-+        ${ldd} $b | grep -vqz "not found"
-+      fi
-     done
- 
-     runHook postCheck
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
