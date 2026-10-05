@@ -1,29 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] screen: add meta.mainProgram and versionCheckHook
-Date: Mon, 05 Oct 2026 00:02:19 +0000
-Message-ID: <570318.c5985834463@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 00:02:21 +0000
+Message-ID: <570318.r5408891922@nixpkgs.nixlore.dev>
 In-Reply-To: <570318@nixpkgs.nixlore.dev>
 References: <570318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570318#issuecomment-5985834463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570318#pullrequestreview-5408891922
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 570318`
-Commit: `af21b42fe9dc0e02931bb985cb9a863f6db64958`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- screen
-- apt-dater
-- byobu
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
