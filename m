@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 1.0.2 -> 1.0.3
-Date: Mon, 05 Oct 2026 15:27:17 +0000
-Message-ID: <570526.c5997588490@nixpkgs.nixlore.dev>
-In-Reply-To: <570526@nixpkgs.nixlore.dev>
-References: <570526@nixpkgs.nixlore.dev>
+Subject: Graphical installer branding (DE screenshots) bloats tarball size
+Date: Mon, 05 Oct 2026 15:27:33 +0000
+Message-ID: <570549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570526#issuecomment-5997588490
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570549
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryanhonof wants to merge this PR.
+We have a number of screenshots used by the Calamares-based graphical NixOS installer in `pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/images` ([permalink](https://github.com/NixOS/nixpkgs/tree/41d8f9e32681a894b2712748d7d5ec7e7561410c/pkgs/by-name/ca/calamares-nixos-extensions/src/branding/nixos/images))
+They've previously already been compressed/optimized in #434243. However, they still make up around 1.6 MiB of near incompressible files, which most likely directly bloats the nixpkgs tarball by that number. I think the consensus is that Nixpkgs tarball size should be limited as much as possible due to the vast resource usage implications. IMO the value of the screenshots does not justify bloating the tarball by 1.6 MiB.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bryanhonof is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: bryanhonof is a maintainer of all touched packages on the master branch.
+Is there any chance we could simply host these somewhere and fetch them in the build? Perhaps at https://github.com/NixOS/branding? Or perhaps even a small nix-community Git repo?
+We could also go back and fetch the files from the revision before the separate repo was archived: https://github.com/NixOS/calamares-nixos-extensions/tree/63620df329c29fafc4928414fcde5d73f5b24f31
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Ping @NixOS/marketing-team @vlinkz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/570549
