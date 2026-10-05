@@ -1,17 +1,33 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.9.2 -> 1.9.3
-Date: Mon, 05 Oct 2026 01:02:59 +0000
-Message-ID: <569881.c5986346527@nixpkgs.nixlore.dev>
-In-Reply-To: <569881@nixpkgs.nixlore.dev>
-References: <569881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dxvk_3: init at 3.1.1 and make it the Linux default
+Date: Mon, 05 Oct 2026 01:17:29 +0000
+Message-ID: <570022.c5986474145@nixpkgs.nixlore.dev>
+In-Reply-To: <570022@nixpkgs.nixlore.dev>
+References: <570022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569881#issuecomment-5986346527
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570022#issuecomment-5986474145
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not quite able to get the tests to work. Think there must be some phase ordering issue since not all packages are built out, so it's missing `bgmod` by checkPhase. Also requires a patch since it's trying to call from `/bin/`. Will just keep tests out for a while until there's a future version where everything is ironed out. Never had any issues before tests were introduced as well, but could be painful when a new tool is added without anything balking.
+## `nixpkgs-review` result
 
-For now just included a tmp home hook that all other lazarus projects use.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570022`
+Commit: `0dad76d31d59d0f9e1e6b2404dd28044bba50a6d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- dxvk
+- dxvk_3
+- nixpkgs-manual
