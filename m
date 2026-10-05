@@ -1,42 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.128 -> 0.129
-Date: Mon, 05 Oct 2026 07:50:41 +0000
-Message-ID: <570326.c5990335967@nixpkgs.nixlore.dev>
-In-Reply-To: <570326@nixpkgs.nixlore.dev>
-References: <570326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-clean-all: init at 0.6.5
+Date: Mon, 05 Oct 2026 07:50:49 +0000
+Message-ID: <570415.c5990337760@nixpkgs.nixlore.dev>
+In-Reply-To: <570415@nixpkgs.nixlore.dev>
+References: <570415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570326#issuecomment-5990335967
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570415#issuecomment-5990337760
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 570326`
-Commit: [`cd2d372c63439a5348c8590a77a128a381446ab7`](https://github.com/NixOS/nixpkgs/commit/cd2d372c63439a5348c8590a77a128a381446ab7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd2d372c63439a5348c8590a77a128a381446ab7..pull/570326/head))
-Merge: [`7e4c989ae892afbe8d7169e2fbaf0e3047e61ab9`](https://github.com/NixOS/nixpkgs/commit/7e4c989ae892afbe8d7169e2fbaf0e3047e61ab9)
-
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/37278996207/attempts/1
+Command: `nixpkgs-review pr 570415`
+Commit: `dd053a14034ba4b29710f18154ed45e07e171f4d`
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
 
-- got
+  :white_check_mark: 1 package built:
+
+- cargo-clean-all
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- got
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- got
+- cargo-clean-all
