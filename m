@@ -1,34 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry: 4.18.0 -> 4.18.1
-Date: Mon, 05 Oct 2026 19:07:24 +0000
-Message-ID: <570590.patch.6cefa6173e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <570590@nixpkgs.nixlore.dev>
-References: <570590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paraview: fix build with abseil-cpp 20260817
+Date: Mon, 05 Oct 2026 19:08:09 +0000
+Message-ID: <570591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570590/commits/6cefa6173e4d0f760288ba5e4e0f0c44e8697cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570591
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarn-berry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+abseil-cpp is now built as C++20 (the GCC 16 default), so its headers, pulled in through protobuf, use `std::weak_ordering` and friends. ParaView forces C++17 and fails to compile them. Build ParaView as C++20 instead.
 
-diff --git a/pkgs/by-name/ya/yarn-berry/package.nix b/pkgs/by-name/ya/yarn-berry/package.nix
-index fdf5601b4e6e..d573ba9598d0 100644
---- a/pkgs/by-name/ya/yarn-berry/package.nix
-+++ b/pkgs/by-name/ya/yarn-berry/package.nix
-@@ -14,9 +14,9 @@
- }:
- 
- let
--  version_4 = "4.18.0";
-+  version_4 = "4.18.1";
-   version_3 = "3.8.7";
--  hash_4 = "sha256-pO89wh17cW9/RGKjo70yiefr+9nlJAQs4ZEdUnzdgQM=";
-+  hash_4 = "sha256-4qbW3T3kUJzsgc1Lp2g/O3fORhAlyaPoXusEj0FWyk0=";
-   hash_3 = "sha256-vRrk+Fs/7dZha3h7yI5NpMfd1xezesnigpFgTRCACZo=";
-   lockfileVersion_4 = "10";
-   lockfileVersion_3 = "6";
+That in turn makes fmt check format strings at compile time, so wrap the one runtime format string in `fmt::runtime`, as upstream does in https://gitlab.kitware.com/paraview/paraview/-/commit/930e016d.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570591
+base-commit: a463b9590520987b5c881ce6596079f8ba8ab509
