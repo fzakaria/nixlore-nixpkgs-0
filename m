@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/nix: move nix.nixPath into nix.settings.nix-path"
-Date: Mon, 05 Oct 2026 13:45:07 +0000
-Message-ID: <570480.c5995737780@nixpkgs.nixlore.dev>
-In-Reply-To: <570480@nixpkgs.nixlore.dev>
-References: <570480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages: update 2026-10-05
+Date: Mon, 05 Oct 2026 13:46:33 +0000
+Message-ID: <570489.merged.1791207993@nixpkgs.nixlore.dev>
+In-Reply-To: <570489@nixpkgs.nixlore.dev>
+References: <570489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570480#issuecomment-5995737780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570489
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please help to provide feedback in #570514 where the problem was exactly when you find some time soon, as it seems the interest to get this PR in is there.
+Merged into master as b6c78d2738e5f9147ac5a9c67924f880f989f4db.
