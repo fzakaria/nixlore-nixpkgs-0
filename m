@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbaoPlugins.secrets-oauthapp: 3.4.0 -> 3.4.1
-Date: Mon, 05 Oct 2026 16:02:46 +0000
-Message-ID: <570555.merged.1791216166@nixpkgs.nixlore.dev>
-In-Reply-To: <570555@nixpkgs.nixlore.dev>
-References: <570555@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored OpenSSL libraries
+Date: Mon, 05 Oct 2026 16:04:03 +0000
+Message-ID: <570550.c5998229430@nixpkgs.nixlore.dev>
+In-Reply-To: <570550@nixpkgs.nixlore.dev>
+References: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570555
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-5998229430
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35676a91b3b78a0a3a8848eea2fdd690a5002f58.
+A lot of rust packages also contain statically linked versions of AWS-LC, we should dynamically link to our copy of it instead.
+
+I tried scanning for these, but the embedded dependency info from `cargo-auditable` is not 100% reliable and can contain false positives.
