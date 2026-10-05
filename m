@@ -1,77 +1,75 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.16.0 -> 3.16.1
-Date: Mon, 05 Oct 2026 11:08:20 +0000
-Message-ID: <570431.c5993223289@nixpkgs.nixlore.dev>
-In-Reply-To: <570431@nixpkgs.nixlore.dev>
-References: <570431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: drop unused lua input
+Date: Mon, 05 Oct 2026 11:08:30 +0000
+Message-ID: <570393.c5993225457@nixpkgs.nixlore.dev>
+In-Reply-To: <570393@nixpkgs.nixlore.dev>
+References: <570393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570431#issuecomment-5993223289
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570393#issuecomment-5993225457
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a10c2bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/a10c2bd0e332ffb39bb0e2d3bc39319eea4a5020))
 
-Command: `nixpkgs-review pr 570431`
-Commit: `ec4cb1275c15c40776b2b621f12617b319915933`
+Command: `nixpkgs-review pr 570393`
+Commit: [`c7fbd346e230e9deeb0a5ab8f793c8e9389ea094`](https://github.com/NixOS/nixpkgs/commit/c7fbd346e230e9deeb0a5ab8f793c8e9389ea094) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7fbd346e230e9deeb0a5ab8f793c8e9389ea094..pull/570393/head))
+Merge: [`1aaa34ea6dcb8ead3f742c8d6b6034dcc8aca7e2`](https://github.com/NixOS/nixpkgs/commit/1aaa34ea6dcb8ead3f742c8d6b6034dcc8aca7e2)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/37297231460/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ✅ 13 packages built:
+  :white_check_mark: 14 packages built:
 
-- mlflow-server
-- python314Packages.mlflow-tracing
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow-skinny
-- python314Packages.sagemaker-mlflow
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python313Packages.mlflow
-- python313Packages.mmengine
-- python313Packages.mmcv
-- python313Packages.sagemaker-mlflow
+- bam
+- desmume
+- libresprite
+- hawkthorne-journey
+- mrrescue
+- oxwm
+- pdns-recursor
+- skyemu
+- swiften
+- teeworlds
+- teeworlds-server
+- unvanquished
+- lutris
+- lutris-free
 
 ---
 ### `aarch64-linux`
 
-  ✅ 13 packages built:
+  :white_check_mark: 11 packages built:
 
-- mlflow-server
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python313Packages.sagemaker-mlflow
-- python313Packages.mlflow-skinny
-- python314Packages.sagemaker-mlflow
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.mmcv
+- bam
+- libresprite
+- mrrescue
+- oxwm
+- pdns-recursor
+- desmume
+- skyemu
+- swiften
+- hawkthorne-journey
+- teeworlds-server
+- teeworlds
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  ✅ 13 packages built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
 
-- python314Packages.mlflow-tracing
-- python313Packages.mlflow-skinny
-- python314Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow
-- mlflow-server
-- python313Packages.mlflow
-- python314Packages.mlflow
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python313Packages.mmcv
-- python313Packages.mmengine
+  :white_check_mark: 5 packages built:
+
+- hawkthorne-journey
+- libresprite
+- mrrescue
+- teeworlds
+- teeworlds-server
