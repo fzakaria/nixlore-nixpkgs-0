@@ -1,13 +1,13 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
-Date: Mon, 05 Oct 2026 10:45:15 +0000
-Message-ID: <563797.rc4183122373@nixpkgs.nixlore.dev>
-In-Reply-To: <563797.patch.17d006d0b884@nixpkgs.nixlore.dev>
-References: <563797@nixpkgs.nixlore.dev> <563797.patch.17d006d0b884@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 11:15:18 +0000
+Message-ID: <563797.rc4183368841@nixpkgs.nixlore.dev>
+In-Reply-To: <563797.rc4183122373@nixpkgs.nixlore.dev>
+References: <563797@nixpkgs.nixlore.dev> <563797.rc4183122373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#discussion_r4183122373
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#discussion_r4183368841
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_6;` in your configuration.
 > +
 
-Is this NetBox related note intentional here?
+Good catch! Unfortunate `git rebase`...
+Fixed in https://github.com/NixOS/nixpkgs/pull/570467.
