@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postcss: 8.5.28 -> 8.5.33
-Date: Mon, 05 Oct 2026 14:21:33 +0000
-Message-ID: <570532.patch.5f663ef30057@nixpkgs.nixlore.dev>
-In-Reply-To: <570532@nixpkgs.nixlore.dev>
-References: <570532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 1.0.2 -> 1.0.3
+Date: Mon, 05 Oct 2026 14:24:17 +0000
+Message-ID: <570526.c5996451309@nixpkgs.nixlore.dev>
+In-Reply-To: <570526@nixpkgs.nixlore.dev>
+References: <570526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570532/commits/5f663ef300578132aeffcb0696e5c8b1e1ebc3e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570526#issuecomment-5996451309
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postcss/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/postcss/package.nix b/pkgs/by-name/po/postcss/package.nix
-index 34c1abf29ec5..d2bab452cc8b 100644
---- a/pkgs/by-name/po/postcss/package.nix
-+++ b/pkgs/by-name/po/postcss/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postcss";
--  version = "8.5.28";
-+  version = "8.5.33";
- 
-   src = fetchFromGitHub {
-     owner = "postcss";
-     repo = "postcss";
-     tag = finalAttrs.version;
--    hash = "sha256-Gl10JGla7+mMKWN45LVDVrvScjsQ7ocMCeXn6I1L2zo=";
-+    hash = "sha256-wqXyDGBMSPPuMnkilhAFQ4kkdOZ22mpqD2ErH45HT2E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-VlGXLJilG2ZMu9rJ69EWghR+Ynxo7tLOEOtEKwqJyyo=";
-+    hash = "sha256-R9IQwrAt2p2vv5rT8bzmmi5LB5jtcqtsxmqxpYJDLPU=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 570526`
+Commit: [`5e867b1db0f219e0e906574cca1175f421a87834`](https://github.com/NixOS/nixpkgs/commit/5e867b1db0f219e0e906574cca1175f421a87834) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e867b1db0f219e0e906574cca1175f421a87834..pull/570526/head))
+Merge: [`bef63c3ddfca2336d80b4e590e11e53f4c3e9240`](https://github.com/NixOS/nixpkgs/commit/bef63c3ddfca2336d80b4e590e11e53f4c3e9240)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/37323308603/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
