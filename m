@@ -1,79 +1,55 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slade: use Lua 5.5
-Date: Mon, 05 Oct 2026 19:06:56 +0000
-Message-ID: <570588.patch.f88356e803d0@nixpkgs.nixlore.dev>
-In-Reply-To: <570588@nixpkgs.nixlore.dev>
-References: <570588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmodsecurity: use Lua 5.5
+Date: Mon, 05 Oct 2026 19:07:04 +0000
+Message-ID: <570589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570588/commits/f88356e803d042b037ff26bd8ab782a2b107297d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570589
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select Lua 5.5 in both the stable and unstable derivations instead of the
-generic Lua 5.2 compatibility input. Both pinned sources vendor sol
-bindings that explicitly accept Lua 5.5 and handle its three-argument
-lua_newstate API.
+Select Lua 5.5 instead of the generic Lua 5.2 compatibility input. Upstream 3.0.16 recognizes 5.5 in [configure](https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.16/build/lua.m4) and handles its [removed error constant](https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.16/src/engine/lua.cc#L157). Custom interpreter overrides now use the `lua5_5` input; Lua scripting remains enabled.
 
-Keep the interpreter-dependent build inputs behind a local lua alias;
-custom interpreters can be supplied through the lua5_5 input.
+Related to #570322. The separate version update in #568458 does not change the Lua dependency.
 
-https://github.com/sirjuddington/SLADE/blob/3.2.12/thirdparty/sol/sol.hpp#L2761
-https://github.com/sirjuddington/SLADE/blob/3.2.12/thirdparty/sol/sol.hpp#L25681
-https://github.com/sirjuddington/SLADE/blob/351fd983fa986423c1825c87128691c27e0817aa/thirdparty/sol/sol.hpp
+Built on x86_64-linux. Native C API transaction checks executed Lua 5.5 rules with actual transaction callbacks and expected blocked/allowed responses. The existing `nginx-modsecurity` NixOS test also passed; its HTTP checks are separate from the Lua execution checks.
 
-Related to NixOS/nixpkgs#570322.
+## Things done
 
-Assisted-by: Codex (GPT-6.1-sol)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+PR description assisted by Codex (GPT-6.1-sol).
+
 ---
- pkgs/by-name/sl/slade-unstable/package.nix | 6 +++++-
- pkgs/by-name/sl/slade/package.nix          | 6 +++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sl/slade-unstable/package.nix b/pkgs/by-name/sl/slade-unstable/package.nix
-index cc782203aa5d..7855ee121bea 100644
---- a/pkgs/by-name/sl/slade-unstable/package.nix
-+++ b/pkgs/by-name/sl/slade-unstable/package.nix
-@@ -13,13 +13,17 @@
-   curl,
-   ftgl,
-   glew,
--  lua,
-+  lua5_5,
-   mpg123,
-   wrapGAppsHook3,
-   unstableGitUpdater,
-   libwebp,
- }:
- 
-+let
-+  lua = lua5_5;
-+in
-+
- stdenv.mkDerivation {
-   pname = "slade";
-   version = "3.2.12-unstable-2026-09-06";
-diff --git a/pkgs/by-name/sl/slade/package.nix b/pkgs/by-name/sl/slade/package.nix
-index 1e3d861d0f93..da8abf665cc8 100644
---- a/pkgs/by-name/sl/slade/package.nix
-+++ b/pkgs/by-name/sl/slade/package.nix
-@@ -13,12 +13,16 @@
-   curl,
-   ftgl,
-   glew,
--  lua,
-+  lua5_5,
-   mpg123,
-   wrapGAppsHook3,
-   libwebp,
- }:
- 
-+let
-+  lua = lua5_5;
-+in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "slade";
-   version = "3.2.12";
+GitHub: https://github.com/NixOS/nixpkgs/pull/570589
+base-commit: 04d982d60299afc0c70ff97d2174230f72f2beee
