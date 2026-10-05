@@ -1,13 +1,13 @@
-From: "divyacote" <divyacote@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tastytrade: init at 0.60.0
-Date: Mon, 05 Oct 2026 20:18:38 +0000
-Message-ID: <570601.c6002209954@nixpkgs.nixlore.dev>
-In-Reply-To: <570601@nixpkgs.nixlore.dev>
-References: <570601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.24.0 -> 3.24.1
+Date: Mon, 05 Oct 2026 20:19:57 +0000
+Message-ID: <570611.c6002227183@nixpkgs.nixlore.dev>
+In-Reply-To: <570611@nixpkgs.nixlore.dev>
+References: <570611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570601#issuecomment-6002209954
-X-GitHub-Login: divyacote
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570611#issuecomment-6002227183
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 570601`
-Commit: `847ec50e5c20241ba2a79ef6d9176e96fe086f17`
+Command: `nixpkgs-review pr 570611`
+Commit: `f729d0005331c91287fc25ea9e5d3290ee90e480`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- tastytrade
+- meld
+- turtle
+- backintime (backintime-qt)
