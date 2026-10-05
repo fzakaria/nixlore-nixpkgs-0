@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: drop unused lua input
-Date: Mon, 05 Oct 2026 11:14:50 +0000
-Message-ID: <570393.c5993317589@nixpkgs.nixlore.dev>
-In-Reply-To: <570393@nixpkgs.nixlore.dev>
-References: <570393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: remove duplicated entry in 26.11 release notes
+Date: Mon, 05 Oct 2026 11:15:34 +0000
+Message-ID: <570467.r5413644156@nixpkgs.nixlore.dev>
+In-Reply-To: <570467@nixpkgs.nixlore.dev>
+References: <570467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570393#issuecomment-5993317589
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570467#pullrequestreview-5413644156
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under what criteria is it unused? In the sense that it compiles the version _anyway_? Because it is better to compile the same things fewer times, obviously.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
