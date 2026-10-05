@@ -1,44 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.8.5 -> 2.9.0
-Date: Mon, 05 Oct 2026 21:47:34 +0000
-Message-ID: <570640.patch.67d65da8cc72@nixpkgs.nixlore.dev>
-In-Reply-To: <570640@nixpkgs.nixlore.dev>
-References: <570640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.transformer-engine: 2.19 -> 2.20.2
+Date: Mon, 05 Oct 2026 21:49:11 +0000
+Message-ID: <570641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570640/commits/67d65da8cc720cc1acc379db15d25cb7c5136606
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.hartwork.org/posts/expat-2-9-0-released/
-changelog: https://github.com/libexpat/libexpat/blob/R_2_9_0/expat/Changes
-diff: https://github.com/libexpat/libexpat/compare/R_2_8_5...R_2_9_0
 
-Fixes: CVE-2026-77214, CVE-2026-102633
-(cherry picked from commit 423b44cab89fd26bbebe40f5cf21b72664e52c15)
+## Things done
+
+Diff: https://github.com/NVIDIA/TransformerEngine/compare/v2.19...v2.20.2
+Changelog: https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.20.2
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 3eec4f483a8d..b647349f4f52 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -23,13 +23,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "expat";
--  version = "2.8.5";
-+  version = "2.9.0";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tagFor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-HnJ7iTPsUad6mp2a/PjmiLzkXZB8E+Nqtzk/425wMYI=";
-+    hash = "sha256-HmNxhizDGZmzaMO4m0mZTwZ34bq18bK4WuN0H12AMFE=";
-   };
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/570641
+base-commit: 99082e27c0be18efde561f1d3b2cd482ee102d21
