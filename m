@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ajgon" <ajgon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Mon, 05 Oct 2026 07:24:33 +0000
-Message-ID: <570230.c5989986534@nixpkgs.nixlore.dev>
-In-Reply-To: <570230@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsie: 5.0.0 -> 6.1.1
+Date: Mon, 05 Oct 2026 07:30:50 +0000
+Message-ID: <570279.c5990068987@nixpkgs.nixlore.dev>
+In-Reply-To: <570279@nixpkgs.nixlore.dev>
+References: <570279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#issuecomment-5989986534
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570279#issuecomment-5990068987
+X-GitHub-Login: ajgon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think OpenVINO maintainers know better than I do here.
+Bumping to 6.x needs few extra deps updated, I have a PR opened already for this: https://github.com/NixOS/nixpkgs/pull/507361 :)
