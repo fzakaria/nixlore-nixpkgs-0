@@ -1,17 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcg: init at 4.0.2
-Date: Fri, 02 Oct 2026 14:23:57 +0000
-Message-ID: <509402.c5954575046@nixpkgs.nixlore.dev>
-In-Reply-To: <509402@nixpkgs.nixlore.dev>
-References: <509402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.4-10522
+Date: Mon, 05 Oct 2026 17:07:10 +0000
+Message-ID: <509379.rc4186657563@nixpkgs.nixlore.dev>
+In-Reply-To: <509379.rc3779620819@nixpkgs.nixlore.dev>
+References: <509379@nixpkgs.nixlore.dev> <509379.rc3779620819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509402#issuecomment-5954575046
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#discussion_r4186657563
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`src` updated to the new authoritative source: https://codeberg.org/suruatoel/mcg/.
+> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    "--enable-fast"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Reference implementation of the open-source tape filesystem standard ltfs";
+> +    homepage = "https://github.com/LinearTapeFileSystem/ltfs";
+> +    license = lib.licenses.bsd3;
+> +    platforms = with lib.platforms; linux ++ darwin ++ freebsd ++ netbsd;
 
-I still use this, and would like to land this PR.
+Either way, the `with lib.platforms;` is a bad idea since `darwin` is actually an attribute of `pkgs`, so adding `darwin` to the arg list would break this line of code
