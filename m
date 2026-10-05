@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WiP: Add support for 4th gen NVSwitch
-Date: Mon, 05 Oct 2026 09:30:55 +0000
-Message-ID: <569456.c5991786604@nixpkgs.nixlore.dev>
-In-Reply-To: <569456@nixpkgs.nixlore.dev>
-References: <569456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_yarr:_2.8_=E2=86=92_2.9?=
+Date: Mon, 05 Oct 2026 10:27:22 +0000
+Message-ID: <569125.r5413099158@nixpkgs.nixlore.dev>
+In-Reply-To: <569125@nixpkgs.nixlore.dev>
+References: <569125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569456#issuecomment-5991786604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569125#pullrequestreview-5413099158
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would recommend you to split this PR in 2 or 3.
-First, let's upstream the packages. We can then worry about the NixOS module.
+Approved.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
