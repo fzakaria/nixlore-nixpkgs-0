@@ -1,73 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.parse: 1.20.2 -> 1.22.1
-Date: Mon, 05 Oct 2026 01:52:44 +0000
-Message-ID: <570347.patch.ec81628e7693@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.python-socks: 2.8.1 -> 3.0.0
+Date: Mon, 05 Oct 2026 01:52:45 +0000
+Message-ID: <570347.patch.4d5f25d946f1@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/ec81628e76934539154f45f0b9382bfd661a212c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/4d5f25d946f10dba43f9f9021143d50fa36a7f2f
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/r1chardj0n3s/parse/releases/tag/v1.22.1
----
- .../python-modules/parse/default.nix          | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+Diff: https://github.com/romis2012/python-socks/compare/v2.8.1...v3.0.0
 
-diff --git a/pkgs/development/python-modules/parse/default.nix b/pkgs/development/python-modules/parse/default.nix
-index cb7d2f19b10b..de81338ceece 100644
---- a/pkgs/development/python-modules/parse/default.nix
-+++ b/pkgs/development/python-modules/parse/default.nix
-@@ -3,32 +3,38 @@
-   fetchFromGitHub,
+Changelog: https://github.com/romis2012/python-socks/releases/tag/v3.0.0
+---
+ .../python-modules/python-socks/default.nix          | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
+index 1551e5748a7f..e8add4244595 100644
+--- a/pkgs/development/python-modules/python-socks/default.nix
++++ b/pkgs/development/python-modules/python-socks/default.nix
+@@ -1,24 +1,26 @@
+ {
+   lib,
++  anyio,
+   async-timeout,
    buildPythonPackage,
-   setuptools,
-+  pytest-cov-stub,
+   curio,
+   fetchFromGitHub,
+-  anyio,
+   flask,
+   pytest-asyncio,
+   pytest-trio,
    pytestCheckHook,
-+  typing-extensions,
+   setuptools,
++  starlette,
+   tiny-proxy,
+   trio,
+   trustme,
++  uvicorn,
+   yarl,
  }:
--buildPythonPackage rec {
-+
-+buildPythonPackage (finalAttrs: {
-   pname = "parse";
--  version = "1.20.2";
-+  version = "1.22.1";
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-socks";
+-  version = "2.8.1";
++  version = "3.0.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "r1chardj0n3s";
-     repo = "parse";
--    tag = version;
--    hash = "sha256-i/H3E/Z8vqt2jLS8BaVHJuD2Fbi7TP7EeOjXAJ16bWg=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-fV05sCgaLl4m1wMkKRUQGhKws+cuUZtpNRICa5Pqbxo=";
+   __darwinAllowLocalNetworking = true;
+@@ -27,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "romis2012";
+     repo = "python-socks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Eu4xeBZbZvAGfFArMiUlUQQa4yywKWj+azv+OHiKJfU=";
++    hash = "sha256-Pp5059O2k4Bd/+s5ZrOUR6d/+t5T5xeMTqTQ2f4N3RM=";
    };
  
--  postPatch = ''
--    rm .pytest.ini
--  '';
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
+@@ -50,17 +52,19 @@ buildPythonPackage (finalAttrs: {
+     pytest-asyncio
+     pytest-trio
+     pytestCheckHook
++    starlette
+     tiny-proxy
+     trustme
++    uvicorn
+     yarl
+   ];
  
--  nativeBuildInputs = [ setuptools ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+    typing-extensions
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "parse" ];
+   pythonImportsCheck = [ "python_socks" ];
  
    meta = {
--    homepage = "https://github.com/r1chardj0n3s/parse";
-     description = "parse() is the opposite of format()";
-+    homepage = "https://github.com/r1chardj0n3s/parse";
-+    changelog = "https://github.com/r1chardj0n3s/parse/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.bsdOriginal;
-     maintainers = with lib.maintainers; [ alunduil ];
+-    changelog = "https://github.com/romis2012/python-socks/releases/tag/${finalAttrs.src.tag}";
+     description = "Core proxy client (SOCKS4, SOCKS5, HTTP) functionality for Python";
+     homepage = "https://github.com/romis2012/python-socks";
++    changelog = "https://github.com/romis2012/python-socks/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
    };
--}
-+})
