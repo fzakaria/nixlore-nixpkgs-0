@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang-format: init at 0.1.0
-Date: Mon, 05 Oct 2026 00:37:10 +0000
-Message-ID: <564069.c5986134305@nixpkgs.nixlore.dev>
-In-Reply-To: <564069@nixpkgs.nixlore.dev>
-References: <564069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.74.0 -> 0.79.0
+Date: Mon, 05 Oct 2026 07:22:29 +0000
+Message-ID: <564268.c5989960551@nixpkgs.nixlore.dev>
+In-Reply-To: <564268@nixpkgs.nixlore.dev>
+References: <564268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564069#issuecomment-5986134305
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564268#issuecomment-5989960551
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @GaetanLepage do you mind reviewing this? I think it will go quick since its pretty much a copy of what we did in #551676.
+@Lassulus could you try again please ?
