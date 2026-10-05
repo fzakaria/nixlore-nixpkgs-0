@@ -1,19 +1,19 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangobar: init at 0.2.2
-Date: Mon, 05 Oct 2026 07:20:38 +0000
-Message-ID: <566112.r5411165332@nixpkgs.nixlore.dev>
-In-Reply-To: <566112@nixpkgs.nixlore.dev>
-References: <566112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-mcp: 3.0.1 -> 3.2.0
+Date: Mon, 05 Oct 2026 12:15:08 +0000
+Message-ID: <566187.r5414327990@nixpkgs.nixlore.dev>
+In-Reply-To: <566187@nixpkgs.nixlore.dev>
+References: <566187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566112#pullrequestreview-5411165332
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566187#pullrequestreview-5414327990
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I ran a few tests on my own, and everything seems to be working
+LGTM
 
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
