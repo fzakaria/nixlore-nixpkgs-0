@@ -1,49 +1,32 @@
-From: "LucasTavaresA" <LucasTavaresA@users.noreply.github.com>
+From: "Lucas Tavares" <tavares.lassuncao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeBinaryWrapper: allow empty variables in CL_SOURCE_REGISTRY and ASDF_OUTPUT_TRANSLATIONS
-Date: Mon, 05 Oct 2026 19:58:49 +0000
-Message-ID: <570607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeBinaryWrapper: allow empty variables in CL_SOURCE_REGISTRY and ASDF_OUTPUT_TRANSLATIONS
+Date: Mon, 05 Oct 2026 19:58:50 +0000
+Message-ID: <570607.patch.eef3d8791887@nixpkgs.nixlore.dev>
+In-Reply-To: <570607@nixpkgs.nixlore.dev>
+References: <570607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570607/commits/eef3d8791887a9a9abed8821cc483734c8448e19
 X-GitHub-Login: LucasTavaresA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In asdf these 2 variables can be a single ":", which picks user and sistem defaults, #548442 breaks them, i reported on the thread with some more details, and @LeSuisse gave me the go ahead to make this commit
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570607
-base-commit: be60babeb7bbf6871d0dc2fd865e8bd19d087d3e
+ pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+index 2001f448264c..580eb215f9dd 100644
+--- a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
++++ b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+@@ -335,6 +335,9 @@ assertNoEmptySegment() {
+         # https://github.com/lua/lua/blob/v5.5.1/loadlib.c#L274
+         # https://github.com/lua/lua/blob/v5.5.1/loadlib.c#L475
+         LUA_PATH|LUA_CPATH|LUA_PATH_*|LUA_CPATH_*) return 0 ;;
++        # In ASDF an empty segment uses the user/system configuration and defaults
++        # https://asdf.common-lisp.dev/asdf.html#Shell_002dfriendly-syntax-for-configuration
++        CL_SOURCE_REGISTRY|ASDF_OUTPUT_TRANSLATIONS) return 0 ;;
+     esac
+     if [[ "$sep$val$sep" == *"$sep$sep"* ]]; then
+         printf '\n%s\n' "#error $flag $env would introduce an empty PATH-like segment (empty, or a leading/trailing/doubled \`$sep\`). This is interpreted as \"search the current directory\" by shells, execvp() and the dynamic linker, see https://github.com/NixOS/nixpkgs/security/advisories/GHSA-p7v3-pr2c-8584. Guard the value with e.g. lib.optionalString (list != [])."
