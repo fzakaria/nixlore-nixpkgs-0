@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade: use Lua 5.5
-Date: Mon, 05 Oct 2026 22:28:14 +0000
-Message-ID: <570588.merged.1791239294@nixpkgs.nixlore.dev>
-In-Reply-To: <570588@nixpkgs.nixlore.dev>
-References: <570588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testers.hasCmakeConfigModules: default to meta.cmakeConfigModules
+Date: Mon, 05 Oct 2026 22:32:24 +0000
+Message-ID: <570565.merged.1791239544@nixpkgs.nixlore.dev>
+In-Reply-To: <570565@nixpkgs.nixlore.dev>
+References: <570565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570588
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570565
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c10b5012cd0863d896fb65adc66259fb418b140.
+Merged into master as 93a16693e7dc7424bed2e29b4dbd0d37d5263c60.
