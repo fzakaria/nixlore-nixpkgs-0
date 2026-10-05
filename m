@@ -1,15 +1,15 @@
-From: "badheuristic" <badheuristic@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z13ctl: 1.1.6 -> 1.3.2
-Date: Mon, 05 Oct 2026 22:15:24 +0000
-Message-ID: <567885.c6004228162@nixpkgs.nixlore.dev>
-In-Reply-To: <567885@nixpkgs.nixlore.dev>
-References: <567885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] git: 2.55.0 -> 2.56.0
+Date: Mon, 05 Oct 2026 22:15:47 +0000
+Message-ID: <567961.merged.1791238547@nixpkgs.nixlore.dev>
+In-Reply-To: <567961@nixpkgs.nixlore.dev>
+References: <567961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567885#issuecomment-6004228162
-X-GitHub-Login: badheuristic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as 55dddae78113e3f743f709263345fcfd83faa840.
