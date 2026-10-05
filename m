@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.10.7 -> 0.10.10
-Date: Mon, 05 Oct 2026 14:00:40 +0000
-Message-ID: <570450.merged.1791208840@nixpkgs.nixlore.dev>
-In-Reply-To: <570450@nixpkgs.nixlore.dev>
-References: <570450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-backgroundremoval: fix license
+Date: Mon, 05 Oct 2026 14:01:40 +0000
+Message-ID: <570171.r5415682683@nixpkgs.nixlore.dev>
+In-Reply-To: <570171@nixpkgs.nixlore.dev>
+References: <570171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570171#pullrequestreview-5415682683
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbd14fd619bd105ec90c2c208857b5b9297338bb.
+Approved.
+
+Reviewed-by: Zahrun <Zahrun@users.noreply.github.com>
