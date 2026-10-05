@@ -1,17 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] git: 2.55.0 -> 2.56.0
-Date: Mon, 05 Oct 2026 19:48:24 +0000
-Message-ID: <567961.c6001810258@nixpkgs.nixlore.dev>
-In-Reply-To: <567961@nixpkgs.nixlore.dev>
-References: <567961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove bergey
+Date: Mon, 05 Oct 2026 20:57:05 +0000
+Message-ID: <567962.r5420423998@nixpkgs.nixlore.dev>
+In-Reply-To: <567962@nixpkgs.nixlore.dev>
+References: <567962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567961#issuecomment-6001810258
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567962#pullrequestreview-5420423998
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've got a few commits to fix stuff up, can I push to your branch?
+Approved.
 
-Yes, please go ahead!
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
