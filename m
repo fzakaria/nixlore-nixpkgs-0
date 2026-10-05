@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cutetux" <cutetux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zxtune: 5101 -> 5112, unbreak
-Date: Mon, 05 Oct 2026 21:46:34 +0000
-Message-ID: <569966.c6003665473@nixpkgs.nixlore.dev>
-In-Reply-To: <569966@nixpkgs.nixlore.dev>
-References: <569966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.16.0 -> 2.18.0
+Date: Mon, 05 Oct 2026 21:51:47 +0000
+Message-ID: <570001.c6003766763@nixpkgs.nixlore.dev>
+In-Reply-To: <570001@nixpkgs.nixlore.dev>
+References: <570001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569966#issuecomment-6003665473
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570001#issuecomment-6003766763
+X-GitHub-Login: cutetux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. I'm not married to the updateScript nor b3cb0c06903149bec6c5e59e9558825091067127, and am more than willing to revert if you're not comfortable with them.
+Thanks @NickCao, updated to 2.18.0. @gepbird could you take another look?
