@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.garminconnect: 0.3.16 -> 0.3.17
-Date: Mon, 05 Oct 2026 09:50:23 +0000
-Message-ID: <570395.r5412710544@nixpkgs.nixlore.dev>
-In-Reply-To: <570395@nixpkgs.nixlore.dev>
-References: <570395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] node-core-utils: 7.3.1 -> 7.4.0
+Date: Mon, 05 Oct 2026 09:51:53 +0000
+Message-ID: <570436.merged.1791193913@nixpkgs.nixlore.dev>
+In-Reply-To: <570436@nixpkgs.nixlore.dev>
+References: <570436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570395#pullrequestreview-5412710544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-26.05 as 3cca32e7abbb0e7edd4c0229d4b3ab0223f49fcf.
