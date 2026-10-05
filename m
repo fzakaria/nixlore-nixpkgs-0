@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phosh: migrate to services.desktopManager namespace
-Date: Mon, 05 Oct 2026 05:56:33 +0000
-Message-ID: <541498.r5410436301@nixpkgs.nixlore.dev>
-In-Reply-To: <541498@nixpkgs.nixlore.dev>
-References: <541498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/syncthing-relay: Support private relays
+Date: Mon, 05 Oct 2026 08:06:23 +0000
+Message-ID: <541149.c5990544480@nixpkgs.nixlore.dev>
+In-Reply-To: <541149@nixpkgs.nixlore.dev>
+References: <541149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541498#pullrequestreview-5410436301
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541149#issuecomment-5990544480
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Sorry for being unresponsive, I've had some things to take care of in my life away from the keyboard.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Could we just mention in the option description the fact that the token ends up in clear text in /proc ?
