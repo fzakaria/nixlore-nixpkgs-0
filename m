@@ -1,24 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "brohamgoham" <brohamgoham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/testing: support container-only nspawn nixos tests on darwin
-Date: Mon, 05 Oct 2026 00:24:56 +0000
-Message-ID: <563416.rc4179923375@nixpkgs.nixlore.dev>
-In-Reply-To: <563416.rc4170112488@nixpkgs.nixlore.dev>
-References: <563416@nixpkgs.nixlore.dev> <563416.rc4170112488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grok-bot: init at 0.66.0
+Date: Mon, 05 Oct 2026 01:54:14 +0000
+Message-ID: <563360.c5986775814@nixpkgs.nixlore.dev>
+In-Reply-To: <563360@nixpkgs.nixlore.dev>
+References: <563360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4179923375
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563360#issuecomment-5986775814
+X-GitHub-Login: brohamgoham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests.section.md b/nixos/doc/manual/development/running-nixos-tests.section.md
-> @@ -28,8 +28,11 @@ These features are autodetected locally, but `apple-virt` is only autodetected s
->  Features of **remote builders** must additionally be configured manually on the client, e.g. on NixOS with [`nix.buildMachines.*.supportedFeatures`](https://search.nixos.org/options?show=nix.buildMachines.*.supportedFeatures&sort=alpha_asc&query=nix.buildMachines) or through general [Nix configuration](https://nixos.org/manual/nix/stable/advanced-topics/distributed-builds).
->  
->  If you run the tests on a **macOS** machine, you also need a "remote" builder for Linux; possibly a VM. [nix-darwin](https://daiderd.com/nix-darwin/) users may enable [`nix.linux-builder.enable`](https://daiderd.com/nix-darwin/manual/index.html#opt-nix.linux-builder.enable) to launch such a VM.
-> +Container-only tests run `systemd-nspawn` inside a Linux QEMU virtual machine on macOS.
-> +They require the `apple-virt` system feature but do not require the macOS builder to support `uid-range`.
-> +Tests that use both containers and QEMU virtual machine nodes are not supported on macOS.
+> 0.66.0 is here :)
 
-nerd snipe is good actually. :p Done.
+Thanks, confirmed. I updated the PR to 0.66.0 in 582f4519: both official x86_64 and aarch64 feeds report build 12fb477da4023dc110998df181ec150d29c355f2, their Debian control metadata matches 0.66.0, and the updated x86_64 recipe builds locally.
