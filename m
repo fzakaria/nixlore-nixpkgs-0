@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable: 1.22.9 -> 1.22.11
-Date: Mon, 05 Oct 2026 16:27:43 +0000
-Message-ID: <569900.merged.1791217663@nixpkgs.nixlore.dev>
-In-Reply-To: <569900@nixpkgs.nixlore.dev>
-References: <569900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use systemdLibs for desktop service daemons
+Date: Mon, 05 Oct 2026 16:39:11 +0000
+Message-ID: <569817.c5998829551@nixpkgs.nixlore.dev>
+In-Reply-To: <569817@nixpkgs.nixlore.dev>
+References: <569817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569900
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569817#issuecomment-5998829551
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 387f1a78d8ce4fb6daab9392597f213d72b50544.
+> I'm a bit surprised you merged this already, did you test it with all involved components?
+
+I built-tested and am fairly confident for Flatpak, VTE, sddm given my expertise in how they work. For the rest, I figured they were low risk and we can always revert if the assumptions they make only use of the libraries got wrong.
