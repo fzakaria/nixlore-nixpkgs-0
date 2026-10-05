@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-bin: derive cuda-bindings from cudaPackages
-Date: Sun, 04 Oct 2026 21:43:45 +0000
-Message-ID: <564686.merged.1791150225@nixpkgs.nixlore.dev>
-In-Reply-To: <564686@nixpkgs.nixlore.dev>
-References: <564686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: fix auto_connect failures
+Date: Mon, 05 Oct 2026 02:45:39 +0000
+Message-ID: <564824.r5409545712@nixpkgs.nixlore.dev>
+In-Reply-To: <564824@nixpkgs.nixlore.dev>
+References: <564824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564686
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564824#pullrequestreview-5409545712
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f15b98ed2eb253b25e42d2e84878437025f0c74.
+Approved.
+
+Alright, let's give this a try.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
