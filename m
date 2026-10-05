@@ -1,21 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Bump Lua dependencies
-Date: Mon, 05 Oct 2026 21:27:25 +0000
-Message-ID: <570322.c6003284544@nixpkgs.nixlore.dev>
-In-Reply-To: <570322@nixpkgs.nixlore.dev>
-References: <570322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.sendtokodi: 0.9.924 -> 0.10.0
+Date: Mon, 05 Oct 2026 21:28:00 +0000
+Message-ID: <570301.c6003295195@nixpkgs.nixlore.dev>
+In-Reply-To: <570301@nixpkgs.nixlore.dev>
+References: <570301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570322#issuecomment-6003284544
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570301#issuecomment-6003295195
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: My only insight into the current lua status is what i learned from this post on lobse.rs: https://hisham.hm/2026/08/04/the-lua-community-needs-to-learn-to-move-on/
-
-> If so many of these packages support lua5.5 without any further changes, why not switch the default lua for everyone to 5.5, and let stuff break and fix only if needed?
-
-I'm inclined to just try and do this, and then later convert the `lua` attribute to an alias maybe. However we are in the process of stabilizing a new release, perhaps we should hold of on this until after branch-off?
-
-In the meanwhile, package-wise migrations i think is the way to go. :+1:
+Please do not ignore the PR template, it make reviewing your PR harder. It also makes it unclear if you read the contribution guidlines or not, which are important. Please re-apply the template, carefully review the guidelines, fill out the template. and re-open your PR.
