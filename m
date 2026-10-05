@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktable: 5.6.0 -> 5.6.2
-Date: Mon, 05 Oct 2026 23:45:28 +0000
-Message-ID: <570649.c6005697401@nixpkgs.nixlore.dev>
-In-Reply-To: <570649@nixpkgs.nixlore.dev>
-References: <570649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
+Date: Mon, 05 Oct 2026 23:45:55 +0000
+Message-ID: <570670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570649#issuecomment-6005697401
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested on `master` using the [Darwin community builder](https://nix-community.org/community-builders/). You're welcome to request access if you'd like!
+Bot-based backport to `release-26.05`, triggered by a label in #570605.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570670
+base-commit: 4647a34c8276e6099e11c21db0e38297df72d3b2
