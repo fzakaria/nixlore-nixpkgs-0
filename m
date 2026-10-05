@@ -1,44 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins: update on 2026-10-05
-Date: Mon, 05 Oct 2026 09:14:41 +0000
-Message-ID: <570446.c5991539323@nixpkgs.nixlore.dev>
-In-Reply-To: <570446@nixpkgs.nixlore.dev>
-References: <570446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-slim_26: fix gcc16 build on aarch64-linux
+Date: Mon, 05 Oct 2026 09:14:51 +0000
+Message-ID: <570428.merged.1791191691@nixpkgs.nixlore.dev>
+In-Reply-To: <570428@nixpkgs.nixlore.dev>
+References: <570428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570446#issuecomment-5991539323
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570428
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `80ebf6ad5dd5ea81106ee398c7d542846a0fd6c2`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.easyjump
-- yaziPlugins.yafg
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.easyjump
-- yaziPlugins.yafg
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- yaziPlugins.easyjump
-- yaziPlugins.yafg
+Merged into master as aa48d347080940b8a2b8d2f48228674e280a3514.
