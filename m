@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speakeasy-cli: 1.798.0 -> 1.800.1
-Date: Mon, 05 Oct 2026 19:10:10 +0000
-Message-ID: <569869.r5419353893@nixpkgs.nixlore.dev>
-In-Reply-To: <569869@nixpkgs.nixlore.dev>
-References: <569869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-pooldose: 0.9.14 -> 0.9.15
+Date: Mon, 05 Oct 2026 19:11:29 +0000
+Message-ID: <569878.r5419369155@nixpkgs.nixlore.dev>
+In-Reply-To: <569878@nixpkgs.nixlore.dev>
+References: <569878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569869#pullrequestreview-5419353893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569878#pullrequestreview-5419369155
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
