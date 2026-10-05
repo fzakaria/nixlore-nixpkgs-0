@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "teto" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hickory-dns: validate config
-Date: Mon, 05 Oct 2026 13:40:46 +0000
-Message-ID: <570516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hickory-dns: validate config
+Date: Mon, 05 Oct 2026 13:40:47 +0000
+Message-ID: <570516.patch.70faf15cff65@nixpkgs.nixlore.dev>
+In-Reply-To: <570516@nixpkgs.nixlore.dev>
+References: <570516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570516/commits/70faf15cff6545fedd8e1eb52374f7bfeddf9775
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 instead of waiting for the service to restart.
 Disabled by default to avoid breaking existing configs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570516
-base-commit: 76293d4e03ce74290dc1437112cca86a81ed0b2e
+ .../services/networking/hickory-dns.nix       | 22 ++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/hickory-dns.nix b/nixos/modules/services/networking/hickory-dns.nix
+index 3763aff89a7d..67be85bf994a 100644
+--- a/nixos/modules/services/networking/hickory-dns.nix
++++ b/nixos/modules/services/networking/hickory-dns.nix
+@@ -93,6 +93,14 @@ in
+           If neither `quiet` nor `debug` are enabled, logging defaults to the INFO level.
+         '';
+       };
++      validateConfig = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to validate the generated configuration with hickory-dns at build time.
++          Disable this if the configuration references files unavailable during the build.
++        '';
++      };
+       configFile = mkOption {
+         type = types.path;
+         default = toml.generate "hickory-dns.toml" (
+@@ -172,11 +180,23 @@ in
+       serviceConfig = {
+         ExecStart =
+           let
++            configFile =
++              if cfg.validateConfig then
++                cfg.configFile.overrideAttrs (old: {
++                  buildCommand = old.buildCommand + ''
++                    export SSL_CERT_FILE
++                    SSL_CERT_FILE="${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
++                    ${lib.getExe cfg.package} --validate --config "$out"
++                  '';
++                })
++              else
++                cfg.configFile;
++
+             flags = (lib.optional cfg.debug "--debug") ++ (lib.optional cfg.quiet "--quiet");
+             flagsStr = builtins.concatStringsSep " " flags;
+           in
+           ''
+-            ${lib.getExe cfg.package} --config ${cfg.configFile} ${flagsStr}
++            ${lib.getExe cfg.package} --config ${configFile} ${flagsStr}
+           '';
+         Type = "simple";
+         Restart = "on-failure";
