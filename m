@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-clean-all: init at 0.6.5
-Date: Mon, 05 Oct 2026 08:11:52 +0000
-Message-ID: <570415.merged.1791187912@nixpkgs.nixlore.dev>
-In-Reply-To: <570415@nixpkgs.nixlore.dev>
-References: <570415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.87.0 -> 0.88.0
+Date: Mon, 05 Oct 2026 08:13:02 +0000
+Message-ID: <570286.r5411673323@nixpkgs.nixlore.dev>
+In-Reply-To: <570286@nixpkgs.nixlore.dev>
+References: <570286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570415
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570286#pullrequestreview-5411673323
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70b03b27a19d55935ad9ed19f705f66878476263.
+Approved.
+
+Thanks! Looks good to me. Gave it a quick test and everything works fine.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
