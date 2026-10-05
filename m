@@ -1,44 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvx: init at 0-unstable-2026-10-04
-Date: Mon, 05 Oct 2026 10:32:36 +0000
-Message-ID: <570409.c5992718358@nixpkgs.nixlore.dev>
-In-Reply-To: <570409@nixpkgs.nixlore.dev>
-References: <570409@nixpkgs.nixlore.dev>
+Subject: Git v3 release schedule planning
+Date: Mon, 05 Oct 2026 10:33:23 +0000
+Message-ID: <570457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570409#issuecomment-5992718358
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570457
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Git v3 breaking changes tracking issue: #567918 
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Git v3 is tentatively expected in spring 2027. [RFC 80][] expects a NixOS release in May 2027. It seems likely that these two release dates will be sufficiently close together that we'll want to be a bit careful about what we do when. Preliminary testing per #567771 shows there are likely to be breaking changes for at least some key parts of Nixpkgs/NixOS infrastructure, including but not limited to `fetchgit`.
 
-Command: `nixpkgs-review pr 570409`
-Commit: [`e6e154bf2724f91071ffbc26d140ca637ae2db04`](https://github.com/NixOS/nixpkgs/commit/e6e154bf2724f91071ffbc26d140ca637ae2db04) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6e154bf2724f91071ffbc26d140ca637ae2db04..pull/570409/head))
-Merge: [`2c0d51a8e1e615c8a4b0b3faae5e51a77f006f42`](https://github.com/NixOS/nixpkgs/commit/2c0d51a8e1e615c8a4b0b3faae5e51a77f006f42)
+As of right now, I don't think we need a final plan here: the Git v3 release date isn't yet fixed at all, and it's not impossible the NixOS release dates might be changed between now and then too.  However, I think it's worth thinking about plans and expectations early.
 
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/37296553534/attempts/1
+My tentative proposal:
+
+- Once NixOS 26.11 has been branched off (scheduled for 16 November 2026 per #567567), create versioned aliases `git2{Minimal,,SVN,Full}` pointing to the corresponding `git*` packages.  These get documented as the escape hatch for anyone who needs to avoid the Git v3 breaking changes.
+- Once Git v3 is released (or possibly as soon as it has a release candidate), create `git3{Minimal,,SVN,Full}` packages  that point to the new release.
+- We treat the unversioned `git{Minimal,,SVN,Full}` as [release critical packages][]. Based on [the RFC 85 schedule][RFC 85], if there is sufficient time between Git v3 and NixOS 27.05, we might be able to point the unversioned packages at Git v3, but I expect it's more likely we'll release NixOS 27.05 with the `git*` packages using Git v2, and bump to Git v3 once NixOS 27.05 has been branched off.
+- Subject to the previous bullet, we move the unversioned `git*` packages (and therefore `fetchgit` _et al._) to use Git v3 as soon as we have a reasonable belief we have either mitigated or documented all the breaking changes.
+
+Alternatives / other options. Not all of these are mutually exclusive with the proposal above!
+
+- Formally add `git*` as [release critical packages][] for future releases in general. I expect this isn't necessary because this sort of change in Git is thankfully rare, so there's very little benefit in return for the extra work it'll add every release.
+
+- Keep the existing `git*` packages, or at least the ones used by `fetchgit` and other bits of very key infrastructure, pinned to v2. There seems to be an expectation that there'll be reasonable community support for Git v2.99 -- the final version of Git without the breaking changes -- for at least a few years after v3 is released. This feels like it's just delaying the inevitable to me, but maybe it's worth it to see how other OSS projects handle the Git v3 breaking changes.
+ 
+- Don't treat Git as a critical package at all, and just take updates ASAP. [What could possibly go wrong?](https://y.yarn.co/8bdc3978-f302-4e5f-809e-d85ffc59a2a2_text.gif)
+
+Tagging relevant parties:
+
+* Git maintainers: @wmertens @kashw2 @me-and @philiptaron @zivarah 
+* Release managers:
+    * 26.11 @Scrumplex @yayayayaka (I expect this will have no direct impact on you, but you might want to be aware of what's coming up for your successors…)
+    * 27.05 TODO once they've been announced
+* Others: @winterqt ...?
+
+[RFC 80]: https://github.com/NixOS/rfcs/blob/master/rfcs/0080-nixos-release-schedule.md "RFC 80: NixOS release schedule"
+[RFC 85]: https://github.com/NixOS/rfcs/blob/master/rfcs/0085-nixos-release-stabilization.md "RFC 85: NixOS release stabilization"
+[release critical packages]: https://nixos.github.io/release-wiki/Release-Critical-Packages.html "NixOS release wiki: Release Critical Packages"
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nvx
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nvx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/issues/570457
