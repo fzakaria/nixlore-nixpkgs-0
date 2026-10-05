@@ -1,15 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuinputd: init at 0.3.2
-Date: Wed, 30 Sep 2026 08:26:38 +0000
-Message-ID: <502327.closed.1790756798@nixpkgs.nixlore.dev>
-In-Reply-To: <502327@nixpkgs.nixlore.dev>
-References: <502327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oclgrind: init at 26.03.1
+Date: Mon, 05 Oct 2026 17:21:15 +0000
+Message-ID: <502477.c5999515846@nixpkgs.nixlore.dev>
+In-Reply-To: <502477@nixpkgs.nixlore.dev>
+References: <502477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502327
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502477#issuecomment-5999515846
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As predicted, another merge conflict appeared. It would be nice if this could be merged. It is a trivial reintroduction of a years-old package that was only removed due to upstream compatibility problems that have now been resolved.
