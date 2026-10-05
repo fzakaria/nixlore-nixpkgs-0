@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] expat: 2.8.5 -> 2.9.0
-Date: Mon, 05 Oct 2026 21:47:33 +0000
-Message-ID: <570640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expat: 2.8.5 -> 2.9.0
+Date: Mon, 05 Oct 2026 21:47:34 +0000
+Message-ID: <570640.patch.67d65da8cc72@nixpkgs.nixlore.dev>
+In-Reply-To: <570640@nixpkgs.nixlore.dev>
+References: <570640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570640/commits/67d65da8cc720cc1acc379db15d25cb7c5136606
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #570578.
+blog: https://blog.hartwork.org/posts/expat-2-9-0-released/
+changelog: https://github.com/libexpat/libexpat/blob/R_2_9_0/expat/Changes
+diff: https://github.com/libexpat/libexpat/compare/R_2_8_5...R_2_9_0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-77214, CVE-2026-102633
+(cherry picked from commit 423b44cab89fd26bbebe40f5cf21b72664e52c15)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570640
-base-commit: 2c675555f203e3cf615c144ef92bf93fe30e98a2
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index 3eec4f483a8d..b647349f4f52 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -23,13 +23,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "expat";
+-  version = "2.8.5";
++  version = "2.9.0";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tagFor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-HnJ7iTPsUad6mp2a/PjmiLzkXZB8E+Nqtzk/425wMYI=";
++    hash = "sha256-HmNxhizDGZmzaMO4m0mZTwZ34bq18bK4WuN0H12AMFE=";
+   };
+ 
+   strictDeps = true;
