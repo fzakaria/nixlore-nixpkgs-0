@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niks3: 1.11.0 -> 1.13.0
-Date: Mon, 05 Oct 2026 16:27:19 +0000
-Message-ID: <569620.c5998633381@nixpkgs.nixlore.dev>
-In-Reply-To: <569620@nixpkgs.nixlore.dev>
-References: <569620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sable: 1.22.9 -> 1.22.11
+Date: Mon, 05 Oct 2026 16:27:43 +0000
+Message-ID: <569900.merged.1791217663@nixpkgs.nixlore.dev>
+In-Reply-To: <569900@nixpkgs.nixlore.dev>
+References: <569900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569620#issuecomment-5998633381
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/pull/568375 was before this. But you ignored it and merged this one instead...
-
-Sorry for that. It was definitely not on purpose.
+Merged into master as 387f1a78d8ce4fb6daab9392597f213d72b50544.
