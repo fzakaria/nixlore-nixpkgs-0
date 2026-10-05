@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Mon, 05 Oct 2026 10:50:34 +0000
-Message-ID: <569784.rc4183161921@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 10:50:47 +0000
+Message-ID: <569784.rc4183163571@nixpkgs.nixlore.dev>
 In-Reply-To: <569784.r5413314786@nixpkgs.nixlore.dev>
 References: <569784@nixpkgs.nixlore.dev> <569784.r5413314786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#discussion_r4183161921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#discussion_r4183163571
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/headroom-ai/default.nix b/pkgs/development/python-modules/headroom-ai/default.nix
 > @@ -0,0 +1,326 @@
 > [...]
-> +    # Use LiteLLM's bundled price map; the test sandbox has no network access.
-> +    export LITELLM_LOCAL_MODEL_COST_MAP=True
-> +
-> +    # Pytest imports the source tree first, so expose maturin's built extension from the wheel.
-> +    # Extract the full wheel because the extension's platform-specific filename is not stable across targets.
-> +    unzip -o "$dist"/*.whl -d .
-> +
-> +    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+> +          preserve_sandbox_proxy_env = str(request.node.path).endswith(sandbox_proxy_tests)
+> +          for key in list(os.environ):
+> +              if key.startswith("HEADROOM_") and not (
+> +                  preserve_sandbox_proxy_env
+> +                  and key in {"HEADROOM_ALLOWED_BASE_URLS", "HEADROOM_SKIP_UPSTREAM_CHECK"}
+> +              ):
+> +      '
+> +    ''}
 
-```suggestion
-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
-```
+Please use a patch file for this instead
