@@ -1,52 +1,51 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: drop unused openssl, vendor aws-lc and sqlite
-Date: Mon, 05 Oct 2026 22:20:50 +0000
-Message-ID: <570646.patch.ed12ced64993@nixpkgs.nixlore.dev>
-In-Reply-To: <570646@nixpkgs.nixlore.dev>
-References: <570646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_5_10, linux_5_15: remove
+Date: Mon, 05 Oct 2026 22:26:08 +0000
+Message-ID: <570647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570646/commits/ed12ced649931c44c6a87b3370140af50cc61b14
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570647
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream dropped openssl in https://github.com/lennart-k/rustical/commit/d51af8ef707d6a3976ed4d1f83b14839d10482c2.
-instead, provide our nixpkgs aws-lc for use with aws-lc-sys and sqlite
-for libsqlite3-sys.
----
- pkgs/by-name/ru/rustical/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+will be EOL after stable release
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 7ac19b18afb1..3c0f88ec7122 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -3,7 +3,8 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
--  openssl,
-+  aws-lc,
-+  sqlite,
-   cacert,
-   nixosTests,
- }:
-@@ -24,10 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+  ];
- 
-   env = {
--    OPENSSL_NO_VENDOR = true;
-+    AWS_LC_SYS_USE_SYSTEM = true;
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-     SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-   };
- 
+https://www.kernel.org/category/releases.html
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570647
+base-commit: 10d3e96ac7cdcd9e0eb93c31bb344a35f40fd674
