@@ -1,15 +1,15 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rakec and tree-sitter-grammars.tree-sitter-rake: init at 0.7.0
-Date: Mon, 05 Oct 2026 21:36:54 +0000
-Message-ID: <569269.closed.1791236214@nixpkgs.nixlore.dev>
-In-Reply-To: <569269@nixpkgs.nixlore.dev>
-References: <569269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limine: add stable current-system entry
+Date: Mon, 05 Oct 2026 21:38:07 +0000
+Message-ID: <569250.c6003496083@nixpkgs.nixlore.dev>
+In-Reply-To: <569250@nixpkgs.nixlore.dev>
+References: <569250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569250#issuecomment-6003496083
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please do not modify the PR template, it makes it harder to review your PR & makes it unclear to readers whether you read the contribution guidelines or not.
