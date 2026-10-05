@@ -1,33 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.glyphsets: fix build
-Date: Mon, 05 Oct 2026 01:52:59 +0000
-Message-ID: <570347.patch.5247220d9554@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.glyphsets: migrate to finalAttrs
+Date: Mon, 05 Oct 2026 01:53:00 +0000
+Message-ID: <570347.patch.67364b02cca3@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/5247220d95548f0ef3f06d9f38968dd5652cae44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/67364b02cca375888a0c97352c1cdf2c21ff2f14
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glyphsets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/glyphsets/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
-index 27fbeff1b852..448a3481c048 100644
+index 448a3481c048..5150e1aaadc2 100644
 --- a/pkgs/development/python-modules/glyphsets/default.nix
 +++ b/pkgs/development/python-modules/glyphsets/default.nix
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
+@@ -16,13 +16,13 @@
+   youseedee,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "glyphsets";
+   version = "1.1.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-YJ5hNq2QgIgQFnMJ+yJGOzsLRpUabSqJttVEWsRDBaQ=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "setuptools_scm>=8.1.0,<8.2" setuptools_scm
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools_scm[toml]>=8.1.0,<8.2" "setuptools_scm"
-   '';
- 
-   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
+@@ -66,9 +66,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Google Fonts glyph set metadata";
+     homepage = "https://github.com/googlefonts/glyphsets";
+-    changelog = "https://github.com/googlefonts/glyphsets/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/googlefonts/glyphsets/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ danc86 ];
+     mainProgram = "glyphsets";
+   };
+-}
++})
