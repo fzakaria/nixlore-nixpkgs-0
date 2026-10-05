@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtwebengine: don't build with sanitizer on
-Date: Wed, 30 Sep 2026 07:16:23 +0000
-Message-ID: <546987.c5906170880@nixpkgs.nixlore.dev>
-In-Reply-To: <546987@nixpkgs.nixlore.dev>
-References: <546987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uu-shadow: init at 0.6.0
+Date: Mon, 05 Oct 2026 07:19:56 +0000
+Message-ID: <546635.c5989927783@nixpkgs.nixlore.dev>
+In-Reply-To: <546635@nixpkgs.nixlore.dev>
+References: <546635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546987#issuecomment-5906170880
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546635#issuecomment-5989927783
+X-GitHub-Login: kacper-uminski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I see. I will try to roll this into the Qt 6.12 update later today.
+@kylehn Why is this being called `uu-shadow`, when most uutils packages are `uutils-*`? BTW, they recently released a [new version](https://github.com/uutils/shadow/releases/tag/0.5.1).
