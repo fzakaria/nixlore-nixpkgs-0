@@ -1,15 +1,17 @@
-From: "KoNickss" <KoNickss@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt300: init at 3.0.2-0
-Date: Mon, 05 Oct 2026 13:33:14 +0000
-Message-ID: <570293.c5995526967@nixpkgs.nixlore.dev>
-In-Reply-To: <570293@nixpkgs.nixlore.dev>
-References: <570293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "nixos/nix: move nix.nixPath into nix.settings.nix-path"
+Date: Mon, 05 Oct 2026 13:33:33 +0000
+Message-ID: <570514.c5995532364@nixpkgs.nixlore.dev>
+In-Reply-To: <570514@nixpkgs.nixlore.dev>
+References: <570514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570293#issuecomment-5995526967
-X-GitHub-Login: KoNickss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570514#issuecomment-5995532364
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RealDaroche done! Thanks for the tip, I must've missed that in the contrib guidelines, I knew it was supposed to be one commit but I was to squash once it got validated and no further commits wouldve been neccesary, but I see how the maintainer addition should be a sep commit in good practice, and, it only took 3 rebases :))))))
+Something was broken in Lix, but I do not yet understand the full problem. Lets use this PR to get this fixed and ideally and a test case for NIX_PATH/settings.nix-path to builtins.nixPath to not introduce any regressions again. I have drafted the PR for now to make sure we do not merge it by accident again before we resolved this.
+
+cc @Tom-Hubrecht
