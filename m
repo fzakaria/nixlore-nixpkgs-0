@@ -1,27 +1,26 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-ansi-hl: init at 0.4.0
-Date: Sun, 04 Oct 2026 10:02:56 +0000
-Message-ID: <485870.rc4177041134@nixpkgs.nixlore.dev>
-In-Reply-To: <485870.rc4177017745@nixpkgs.nixlore.dev>
-References: <485870@nixpkgs.nixlore.dev> <485870.rc4177017745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
+Date: Mon, 05 Oct 2026 18:53:10 +0000
+Message-ID: <486054.r5419181126@nixpkgs.nixlore.dev>
+In-Reply-To: <486054@nixpkgs.nixlore.dev>
+References: <486054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485870#discussion_r4177041134
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#pullrequestreview-5419181126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst-ansi-hl/package.nix b/pkgs/by-name/ty/typst-ansi-hl/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  meta = {
-> +    changelog = "https://github.com/frozolotl/typst-ansi-hl/releases/tag/v${finalAttrs.version}";
-> +    description = "Highlights your Typst code using ANSI escape sequences";
-> +    homepage = "https://github.com/frozolotl/typst-ansi-hl";
-> +    license = lib.licenses.eupl12;
-> +    mainProgram = "typst-ansi-hl";
-> +    maintainers = with lib.maintainers; [ andrew15-5 ];
-> +    platforms = lib.platforms.all; # Should work on most platforms.
+Thanks for contributing to the documentation.
 
-Done.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
