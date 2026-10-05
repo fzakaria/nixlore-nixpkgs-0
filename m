@@ -1,26 +1,15 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.8.7 -> 5.8.8
-Date: Mon, 05 Oct 2026 22:36:56 +0000
-Message-ID: <569903.c6004591026@nixpkgs.nixlore.dev>
-In-Reply-To: <569903@nixpkgs.nixlore.dev>
-References: <569903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dbip-{country,city,asn}-lite: 2026-09 -> 2026-10
+Date: Mon, 05 Oct 2026 22:40:46 +0000
+Message-ID: <569617.merged.1791240046@nixpkgs.nixlore.dev>
+In-Reply-To: <569617@nixpkgs.nixlore.dev>
+References: <569617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569903#issuecomment-6004591026
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569617
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### `aarch64-linux`
-> ❌ 4 packages failed to build:
-> 
->     * glances
-> 
->     * snouty
-> 
->     * ramalama
-> 
->     * podman-desktop
-
-The glances and snouty failures are probably transient failures like in #565564; not sure about the other two.
+Merged into master as d56edd4edf8deaa9dc15d2a1e892b9d130f1e4e3.
