@@ -1,49 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana-platform-tools: init at 1.57
-Date: Mon, 05 Oct 2026 00:42:17 +0000
-Message-ID: <570137.c5986176706@nixpkgs.nixlore.dev>
-In-Reply-To: <570137@nixpkgs.nixlore.dev>
-References: <570137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bidsschematools: 1.2.7 -> 2.0.0
+Date: Mon, 05 Oct 2026 00:44:22 +0000
+Message-ID: <570332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570137#issuecomment-5986176706
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/bids-standard/bids-specification/releases/tag/schema-2.0.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+## Things done
 
-Command: `nixpkgs-review pr 570137`
-Commit: [`77b5ea5966d39385cdffdcd929d40e748159ce8a`](https://github.com/NixOS/nixpkgs/commit/77b5ea5966d39385cdffdcd929d40e748159ce8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77b5ea5966d39385cdffdcd929d40e748159ce8a..pull/570137/head))
-Merge: [`0449048ae2e060638090da506173ba0b53ffb6aa`](https://github.com/NixOS/nixpkgs/commit/0449048ae2e060638090da506173ba0b53ffb6aa)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @0xgsvs (161702876)
-Logs: https://github.com/0xgsvs/nixpkgs-review-gha/actions/runs/37202557064/attempts/4
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- solana-platform-tools (solana-platform-tools_157)
-- solana-platform-tools_154
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- solana-platform-tools (solana-platform-tools_157)
-- solana-platform-tools_154
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- solana-platform-tools (solana-platform-tools_157)
-- solana-platform-tools_154
+GitHub: https://github.com/NixOS/nixpkgs/pull/570332
+base-commit: 0449048ae2e060638090da506173ba0b53ffb6aa
