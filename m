@@ -1,265 +1,126 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] navidrome-unwrapped: remove wrappers, add wrapper to wrapped navidrome
-Date: Mon, 05 Oct 2026 23:21:26 +0000
-Message-ID: <570661.patch.1e3a4fdb3585@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] navidromePlugins: guarentee that the plugins are in the plugin path
+Date: Mon, 05 Oct 2026 23:21:27 +0000
+Message-ID: <570661.patch.efcf3c9c25be@nixpkgs.nixlore.dev>
 In-Reply-To: <570661@nixpkgs.nixlore.dev>
 References: <570661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661/commits/1e3a4fdb35853505d7a5b82a080317bd201bc6e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661/commits/efcf3c9c25be58745cfa98d4032048a9387c821c
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also adapt the wrapped Navidrome to knowing where they are.
 ---
- .../na/navidrome-unwrapped/package.nix        |  27 +---
- pkgs/by-name/na/navidrome/package.nix         | 149 +++++-------------
- 2 files changed, 48 insertions(+), 128 deletions(-)
+ pkgs/by-name/na/navidrome/package.nix         | 25 +++----------------
+ .../na/navidrome/plugins/build-go-plugin.nix  |  3 +++
+ .../navidrome/plugins/build-rust-plugin.nix   |  1 +
+ .../install-phase.sh                          |  9 ++++---
+ 4 files changed, 13 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/na/navidrome-unwrapped/package.nix b/pkgs/by-name/na/navidrome-unwrapped/package.nix
-index a4a2df9c1ff5..6abcb24e785d 100644
---- a/pkgs/by-name/na/navidrome-unwrapped/package.nix
-+++ b/pkgs/by-name/na/navidrome-unwrapped/package.nix
-@@ -1,6 +1,5 @@
- {
-   buildGo127Module,
--  buildPackages,
-   fetchFromGitHub,
-   fetchNpmDeps,
-   lib,
-@@ -8,14 +7,13 @@
-   npmHooks,
-   pkg-config,
-   stdenv,
--  ffmpeg-headless,
-   taglib,
-   zlib,
-   nixosTests,
-   nix-update-script,
--  ffmpegSupport ? true,
-   versionCheckHook,
--  plugins ? [ ],
-+  navidrome,
-+  pkgsCross,
- }:
- 
- buildGo127Module (finalAttrs: {
-@@ -52,8 +50,6 @@ buildGo127Module (finalAttrs: {
-     pkg-config
-   ];
- 
--  runtimeInputs = plugins;
--
-   overrideModAttrs = oldAttrs: {
-     nativeBuildInputs = lib.filter (drv: drv != npmHooks.npmConfigHook) oldAttrs.nativeBuildInputs;
-     preBuild = null;
-@@ -87,13 +83,6 @@ buildGo127Module (finalAttrs: {
-     make buildjs
-   '';
- 
--  postInstall = ''
--    mkdir -p $out/share/plugins/
--    ${lib.concatMapStringsSep "\n" (plugin: ''
--      ln -s ${plugin}/share/${plugin.pname}.ndp $out/share/plugins/
--    '') plugins}
--  '';
--
-   tags = [
-     "netgo"
-     "sqlite_fts5"
-@@ -102,13 +91,13 @@ buildGo127Module (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
--  postFixup = lib.optionalString ffmpegSupport ''
--    wrapProgram $out/bin/navidrome \
--      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
--  '';
--
-   passthru = {
--    inherit plugins;
-+    withPlugins =
-+      f:
-+      navidrome.override {
-+        navidrome-unwrapped = finalAttrs.finalPackage;
-+        wasmPlugins = f pkgsCross.wasi32.navidromePlugins;
-+      };
-     tests.navidrome = nixosTests.navidrome;
-     updateScript = nix-update-script { };
-   };
 diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index 604b63cc67c1..68a781b11489 100644
+index 68a781b11489..3738f134271b 100644
 --- a/pkgs/by-name/na/navidrome/package.nix
 +++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -1,130 +1,61 @@
- {
--  buildGo127Module,
--  buildPackages,
--  fetchFromGitHub,
--  fetchNpmDeps,
-   lib,
--  nodejs_24,
--  npmHooks,
--  pkg-config,
--  stdenv,
-+  symlinkJoin,
-+  makeBinaryWrapper,
-+  navidrome-unwrapped,
-   ffmpeg-headless,
--  taglib,
--  zlib,
--  nixosTests,
--  nix-update-script,
-   ffmpegSupport ? true,
--  versionCheckHook,
--  plugins ? [ ],
-+  plugins ? null,
-+  wasmPlugins ? [ ],
- }:
--
--buildGo127Module (finalAttrs: {
--  pname = "navidrome";
--  version = "0.64.2";
--
--  src = fetchFromGitHub {
--    owner = "navidrome";
--    repo = "navidrome";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-6667wi23YSPdF/LL5k7VmYEAM5rxQYjqlvAtg5vJzj4=";
--  };
--
--  patches = [
--    # remove once version > 0.64.2
--    ./6221.patch
-+assert lib.warnIf (plugins != null)
-+  "navidrome's 'plugins' input has been deprecated. Please use `navidrome.withPlugins (p: [ p.audiomuseai ])` to select plugins"
-+  true;
-+symlinkJoin (finalAttrs: {
-+  inherit (navidrome-unwrapped) version meta;
-+  pname = navidrome-unwrapped.pname + "-wrapped";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  # Create a bash associated array between
-+  # the bundle names and the path to the derivation output.
-+  wasm_plugins = lib.listToAttrs (
-+    lib.map (p: {
-+      name = p.bundleName or p.pname;
-+      value = p.outPath;
-+    }) wasmPlugins
-+  );
-+
-+  paths = [
-+    navidrome-unwrapped
-   ];
+@@ -18,35 +18,16 @@ symlinkJoin (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
  
--  vendorHash = "sha256-/3NhF/OHDxWrciN5GdROiO1yhjjdm5F5ntW7h6tzFGc=";
+-  # Create a bash associated array between
+-  # the bundle names and the path to the derivation output.
+-  wasm_plugins = lib.listToAttrs (
+-    lib.map (p: {
+-      name = p.bundleName or p.pname;
+-      value = p.outPath;
+-    }) wasmPlugins
+-  );
 -
--  npmRoot = "ui";
--
--  npmDeps = fetchNpmDeps {
--    inherit (finalAttrs) src;
--    sourceRoot = "${finalAttrs.src.name}/ui";
--    hash = "sha256-uRF9cf6HZE0gyCvGTEZ520d2gMsxmccEYLJBgc47pMg=";
--  };
--
+   paths = [
+     navidrome-unwrapped
+-  ];
++  ]
++  ++ wasmPlugins;
+ 
    nativeBuildInputs = [
--    buildPackages.makeWrapper
--    nodejs_24
--    npmHooks.npmConfigHook
--    pkg-config
-+    makeBinaryWrapper
+     makeBinaryWrapper
    ];
  
--  runtimeInputs = plugins;
+-  postBuild = ''
 -
--  overrideModAttrs = oldAttrs: {
--    nativeBuildInputs = lib.filter (drv: drv != npmHooks.npmConfigHook) oldAttrs.nativeBuildInputs;
--    preBuild = null;
--  };
-+  postBuild = ''
- 
--  buildInputs = [
--    taglib
--    zlib
--  ];
-+    for name in "''${!wasm_plugins[@]}"; do
-+      # Only create the plugins dir if there is a plugin
-+      mkdir -p "$out/share/plugins"
- 
--  excludedPackages = [
--    "plugins"
--  ];
+-    for name in "''${!wasm_plugins[@]}"; do
+-      # Only create the plugins dir if there is a plugin
+-      mkdir -p "$out/share/plugins"
 -
--  ldflags = [
--    "-X github.com/navidrome/navidrome/consts.gitSha=${finalAttrs.src.rev}"
--    "-X github.com/navidrome/navidrome/consts.gitTag=v${finalAttrs.version}"
--  ];
+-      find "''${wasm_plugins["$name"]}" \
+-        -type f \
+-        -name "*.ndp" \
+-        -exec ln -s {} "$out/share/plugins/$name.ndp" \;
+-    done
 -
--  env = lib.optionalAttrs stdenv.cc.isGNU {
--    CGO_CFLAGS = toString [ "-Wno-return-local-addr" ];
--  };
--
--  postPatch = ''
--    patchShebangs ui/bin/update-workbox.sh
--  '';
--
--  preBuild = ''
--    make buildjs
--  '';
--
--  postInstall = ''
--    mkdir -p $out/share/plugins/
--    ${lib.concatMapStringsSep "\n" (plugin: ''
--      find ${plugin}/share/ \
-+      find "''${wasm_plugins["$name"]}" \
-         -type f \
-         -name "*.ndp" \
--        -exec ln -s {} $out/share/plugins/${plugin.bundleName or plugin.pname}.ndp \;
--    '') plugins}
--  '';
--
--  tags = [
--    "netgo"
--    "sqlite_fts5"
--  ];
-+        -exec ln -s {} "$out/share/plugins/$name.ndp" \;
-+    done
- 
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
--
--  postFixup = lib.optionalString ffmpegSupport ''
--    wrapProgram $out/bin/navidrome \
-+    makeWrapper ${lib.getExe navidrome-unwrapped} "$out/bin/navidrome" \
++  postBuild = lib.optionalString ffmpegSupport ''
+     makeWrapper ${lib.getExe navidrome-unwrapped} "$out/bin/navidrome" \
        --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
    '';
+diff --git a/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
+index 641c54d23bdc..6f99fff58fcc 100644
+--- a/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
++++ b/pkgs/by-name/na/navidrome/plugins/build-go-plugin.nix
+@@ -21,6 +21,7 @@ lib.extendMkDerivation {
+       version,
+       src,
+       vendorHash,
++      bundleName ? finalAttrs.pname,
+       meta,
+       passthru ? { },
+       ...
+@@ -48,6 +49,8 @@ lib.extendMkDerivation {
+         find "$GOPATH"/bin/ -type f -exec cp {} "./plugin.wasm" \;
+       '';
  
-   passthru = {
--    inherit plugins;
--    tests.navidrome = nixosTests.navidrome;
--    updateScript = nix-update-script { };
--  };
--
--  meta = {
--    description = "Music Server and Streamer compatible with Subsonic/Airsonic";
--    mainProgram = "navidrome";
--    homepage = "https://www.navidrome.org/";
--    license = lib.licenses.gpl3Only;
--    sourceProvenance = with lib.sourceTypes; [ fromSource ];
--    maintainers = with lib.maintainers; [
--      aciceri
--      tebriel
--      RossSmyth
--    ];
--    # Broken on Darwin: sandbox-exec: pattern serialization length exceeds maximum (NixOS/nix#4119)
--    broken = stdenv.hostPlatform.isDarwin;
-+    inherit (navidrome-unwrapped) withPlugins;
-+    tests = {
-+      unwrapped = navidrome-unwrapped.withPlugins (p: [ p.audiomuseai ]);
-+      wrapped = finalAttrs.finalPackage.withPlugins (p: [ p.audiomuseai ]);
-+    };
-   };
- })
++      inherit bundleName;
++
+       passthru = {
+         isNavidromePlugin = true;
+       }
+diff --git a/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
+index b7eea3022d00..444551a56fa4 100644
+--- a/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
++++ b/pkgs/by-name/na/navidrome/plugins/build-rust-plugin.nix
+@@ -21,6 +21,7 @@ lib.extendMkDerivation {
+       version,
+       src,
+       cargoHash,
++      bundleName ? finalAttrs.pname,
+       meta,
+       env ? { },
+       passthru ? { },
+diff --git a/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh b/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
+index 91cb9f2eb354..0339374c2bc3 100644
+--- a/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
++++ b/pkgs/by-name/na/navidromePluginInstallHook/install-phase.sh
+@@ -5,17 +5,20 @@ naviPluginInstall() {
+ 
+   runHook preInstall
+ 
+-  mkdir -p "$out"/share
++  mkdir -p "$out/share/plugins"
+   buildDir="$(mktemp -d)"
+ 
+   find . -type f -name "*.wasm" -exec cp {} "$buildDir/plugin.wasm" \;
+ 
+-  cp manifest.json "$buildDir"
++  cp manifest.json "$buildDir" || {
++    echo "manifest.json for the plugin must be in the root of the build directory"
++    exit 1
++  }
+ 
+   pushd "$buildDir"
+ 
+   zip --must-match \
+-    "$out/share/$pname.ndp" \
++    "$out/share/plugins/$bundleName.ndp" \
+     plugin.wasm \
+     manifest.json
+ 
