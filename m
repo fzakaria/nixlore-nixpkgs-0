@@ -1,31 +1,27 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Mon, 05 Oct 2026 15:52:48 +0000
-Message-ID: <566013.rc4185978846@nixpkgs.nixlore.dev>
-In-Reply-To: <566013.patch.e57f7f9d829e@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev> <566013.patch.e57f7f9d829e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
+Date: Mon, 05 Oct 2026 15:53:32 +0000
+Message-ID: <565702.rc4185985671@nixpkgs.nixlore.dev>
+In-Reply-To: <565702.rc4179518654@nixpkgs.nixlore.dev>
+References: <565702@nixpkgs.nixlore.dev> <565702.rc4179518654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4185978846
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#discussion_r4185985671
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -287,22 +287,30 @@ Once complete, you can follow with
+> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch
+> @@ -1,84 +1,148 @@
 > [...]
-> +    This creates an ext4 partition at `/dev/sda1`, adds the label "nixos"
-> +    and `-i` configures our recommended bytes-per-inode ratio. Leave out
-> +    `-i 8192` if your disk does not hold the Nix store.
+> +--- a/Plugins/launch-xcode/launch-xcode.swift
+> ++++ b/Plugins/launch-xcode/launch-xcode.swift
+> +@@ -40,7 +40,7 @@ struct LaunchXcode: CommandPlugin {
 > +
-> +    ::: {.note}
-> +    A Nix store contains a huge amount of small files which can exhaust the
-> +    filesystems default inode allocation quickly. Our recommended ratio comes
-> +    at the cost of having roughly 1.6% less available space.
+> +         print("Launching Xcode...")
+> +         let process = Process()
+> +-        process.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+> ++        process.executableURL = URL(fileURLWithPath: "open")
 
-```suggestion
-    Nix stores contain a large amount of small files which may exhaust the
-    filesystem's default inode allocation. This recommended reduced ratio
-    comes at the cost of having 1.6% less available space.
-```
+I reverted back to substituting the paths to derivations. The patch is adapted from my Swift 6.4 work. xcbuild on Linux depends on https://github.com/NixOS/nixpkgs/pull/570554.
