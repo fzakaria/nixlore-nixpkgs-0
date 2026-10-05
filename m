@@ -1,12 +1,12 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/testing: support container-only nspawn nixos tests on darwin
-Date: Sun, 04 Oct 2026 23:23:58 +0000
-Message-ID: <563416.rc4179759906@nixpkgs.nixlore.dev>
-In-Reply-To: <563416.rc4170234851@nixpkgs.nixlore.dev>
-References: <563416@nixpkgs.nixlore.dev> <563416.rc4170234851@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 00:09:14 +0000
+Message-ID: <563416.rc4179878176@nixpkgs.nixlore.dev>
+In-Reply-To: <563416.rc4091611793@nixpkgs.nixlore.dev>
+References: <563416@nixpkgs.nixlore.dev> <563416.rc4091611793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4179759906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563416#discussion_r4179878176
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/lib/testing/nspawn-in-qemu.nix b/nixos/lib/testing/nspawn-in-qemu.nix
 > @@ -0,0 +1,55 @@
 > [...]
-> +  config,
-> +  hostPkgs,
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  runInQemu = (
-> +    # Could it be useful on linux without `uid-range` builders?..
+> +      ''
+> +        import shutil
+> +
+> +        runner.start()
+> +        runner.succeed(
+> +            "${lib.getExe config.driver} -o ${lib.escapeShellArg sharedDir} 2>&1 "
+> +            "| tee /dev/console >/dev/null",
+> +            timeout=None,
 
-Perhaps, but I don't know how to make use of it automatically since eval is not tied to daemon configuration. We could expose a passthru attribute to choose the desired mode perhaps?.. I'll drop this comment but if you think it's something worth pursuing, feel free.
+I did not try before you asked. I tried now. It looks like `runInLinuxVM` assumes virtiofs and kvm, so to make it darwin-aware, we would need to refactor `pkgs/build-support/vm/default.nix` quite a lot. Not sure that's acceptable.
+
+We could instead try to refactor `runInLinuxVM` to utilize `vm.nix` that already handles these platform differences. But it also brings a lot of baggage; we could extract common code from `vm.nix` into `qemu-common.nix` and use it there, but I suspect it won't look pretty.
+
+So I'd prefer to reuse the existing machinery.
