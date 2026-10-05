@@ -1,43 +1,68 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.transformer-engine: 2.19 -> 2.20.2
-Date: Mon, 05 Oct 2026 21:49:12 +0000
-Message-ID: <570641.patch.2b548eaed091@nixpkgs.nixlore.dev>
-In-Reply-To: <570641@nixpkgs.nixlore.dev>
-References: <570641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next-26.05] diffoscope: fix tests with zipdetails 4.008
+Date: Mon, 05 Oct 2026 21:55:09 +0000
+Message-ID: <570638.c6003828587@nixpkgs.nixlore.dev>
+In-Reply-To: <570638@nixpkgs.nixlore.dev>
+References: <570638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570641/commits/2b548eaed091d54500db58db2c7ee82b82ebe3d6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570638#issuecomment-6003828587
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/TransformerEngine/compare/v2.19...v2.20.2
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 15335305f7206d87cd92dfa710bc90e3022ab9d6 → bdb1b7c1ebeeae4b21841b479e2555f008c2723f
 
-Changelog: https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.20.2
----
- .../development/python-modules/transformer-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Expand this for a reproducible command.
+```sh
+npb --base 15335305f7206d87cd92dfa710bc90e3022ab9d6 --head 15335305f7206d87cd92dfa710bc90e3022ab9d6 --patch 15335305f7206d87cd92dfa710bc90e3022ab9d6...bdb1b7c1ebeeae4b21841b479e2555f008c2723f -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
-index 55ae05ca3229..150a76674106 100644
---- a/pkgs/development/python-modules/transformer-engine/default.nix
-+++ b/pkgs/development/python-modules/transformer-engine/default.nix
-@@ -86,7 +86,7 @@ let
- in
- buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
-   pname = "transformer-engine";
--  version = "2.19";
-+  version = "2.20.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -96,7 +96,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-     # Their CMakeLists.txt does not easily let us inject dependencies
-     fetchSubmodules = true;
--    hash = "sha256-CPGw1gHTW/nA8V2aZ5YOqgnAMostlbnvlOHA5uno0HM=";
-+    hash = "sha256-YXo0LIq13HNVrYa19npDoLRrB2NY4IjZb3E+asblBnQ=";
-   };
- 
-   patches = optionals cudaSupport [
+### `aarch64-darwin`
+
+✅ → ✅ · 34 packages
+- `diffoscopeMinimal`
+- `tests.dotnet.final-attrs.check-output`
+- `tests.dotnet.final-attrs.output-matches-const`
+- `tests.dotnet.final-attrs.override-has-no-effect`
+- `tests.dotnet.final-attrs.override-modifies-output`
+- `tests.dotnet.structured-attrs.check-output`
+- `tests.dotnet.use-dotnet-from-env.fallback`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-path-env`
+- `tests.dotnet.use-dotnet-from-env.use-dotnet-root-env`
+- `tests.replaceVars.replaceVars.succeeds-with-exemption`
+- `tests.replaceVars.replaceVars.succeeds`
+- `tests.replaceVars.replaceVarsWith.succeeds-with-exemption`
+- `tests.replaceVars.replaceVarsWith.succeeds`
+- `tests.substitute.legacySingleArg`
+- `tests.substitute.legacySingleReplace`
+- `tests.substitute.legacyString`
+- `tests.substitute.legacyVar`
+- `tests.substitute.substitutions`
+- `tests.testers.testEqualContents.emptyFileAndDir`
+- `tests.testers.testEqualContents.equalDir`
+- `tests.testers.testEqualContents.equalExe`
+- `tests.testers.testEqualContents.fileDiff`
+- `tests.testers.testEqualContents.fileMissing`
+- `tests.testers.testEqualContents.nonExistentPath`
+- `tests.testers.testEqualContents.unequalExeInDir`
+- `tests.testers.testEqualContents.unequalExe`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs`
+- `tests.trivial-builders.symlinkJoin.symlinkJoin`
+- `tests.writers.data.json`
+- `tests.writers.data.toml`
+- `tests.writers.data.yaml`
+
+❌ → ✅ · 1 package
+- `diffoscope`
