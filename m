@@ -1,42 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.typer: disabled failing tests
-Date: Mon, 05 Oct 2026 01:52:24 +0000
-Message-ID: <570347.patch.5fce89716171@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.copier: fix makeWrapperArgs
+Date: Mon, 05 Oct 2026 01:52:25 +0000
+Message-ID: <570347.patch.cb10b147905c@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/5fce8971617107fd4c2430dec072252b44454e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/cb10b147905c5ce45866e509b6c2ab8999204212
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typer/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/copier/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index 7465b92890ea..18af7de6c8ea 100644
---- a/pkgs/development/python-modules/typer/default.nix
-+++ b/pkgs/development/python-modules/typer/default.nix
-@@ -61,12 +61,19 @@ buildPythonPackage rec {
-     procps
+diff --git a/pkgs/development/python-modules/copier/default.nix b/pkgs/development/python-modules/copier/default.nix
+index dfa79a8b236e..7cba64ce7c2c 100644
+--- a/pkgs/development/python-modules/copier/default.nix
++++ b/pkgs/development/python-modules/copier/default.nix
+@@ -70,7 +70,12 @@ buildPythonPackage (finalAttrs: {
+     questionary
    ];
  
-+  disabledTestPaths = [
-+    # Test CLI commands
-+    "tests/test_tutorial/"
+-  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
++  makeWrapperArgs = [
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ git ])
 +  ];
-+
-   disabledTests = [
-     "test_scripts"
-     # Likely related to https://github.com/sarugaku/shellingham/issues/35
-     # fails also on Linux
-     "test_show_completion"
-     "test_install_completion"
-+    # AssertionError
-+    "test_typo_suggestion_disabled"
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-     "test_install_completion"
+ 
+   passthru.updateScript = nix-update-script { };
+ 
