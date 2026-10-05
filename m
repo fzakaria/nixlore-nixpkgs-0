@@ -1,54 +1,26 @@
-From: "Eric Berquist" <eric.berquist@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.numpy-groupies: structuredAttrs and finalAttrs
-Date: Mon, 05 Oct 2026 21:15:15 +0000
-Message-ID: <570631.patch.b39946af0586@nixpkgs.nixlore.dev>
-In-Reply-To: <570631@nixpkgs.nixlore.dev>
-References: <570631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/make-disk-image: make reproducible
+Date: Mon, 05 Oct 2026 21:17:29 +0000
+Message-ID: <570630.r5420648213@nixpkgs.nixlore.dev>
+In-Reply-To: <570630@nixpkgs.nixlore.dev>
+References: <570630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570631/commits/b39946af0586f09d3dc609c9123fae48938a070d
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570630#pullrequestreview-5420648213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/numpy-groupies/default.nix          | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/development/python-modules/numpy-groupies/default.nix b/pkgs/development/python-modules/numpy-groupies/default.nix
-index 6b749eb3c09e..24753da32bf6 100644
---- a/pkgs/development/python-modules/numpy-groupies/default.nix
-+++ b/pkgs/development/python-modules/numpy-groupies/default.nix
-@@ -10,15 +10,17 @@
-   pandas,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "numpy-groupies";
-   version = "0.12.3";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "ml31415";
-     repo = "numpy-groupies";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-18BarAUWq2ith7nB/o9oqi7zCH5pRY2nSY9go7I2AiA=";
-   };
- 
-@@ -39,9 +41,9 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://github.com/ml31415/numpy-groupies";
--    changelog = "https://github.com/ml31415/numpy-groupies/releases/tag/${src.tag}";
-+    changelog = "https://github.com/ml31415/numpy-groupies/releases/tag/${finalAttrs.version}";
-     description = "Optimised tools for group-indexing operations: aggregated sum and more";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ berquist ];
-   };
--}
-+})
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
