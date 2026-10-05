@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.angular.ng-template: 22.1.1 -> 22.2.0
-Date: Mon, 05 Oct 2026 22:46:59 +0000
-Message-ID: <570226.merged.1791240419@nixpkgs.nixlore.dev>
-In-Reply-To: <570226@nixpkgs.nixlore.dev>
-References: <570226@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Bump Lua dependencies
+Date: Mon, 05 Oct 2026 22:49:41 +0000
+Message-ID: <570322.c6004781685@nixpkgs.nixlore.dev>
+In-Reply-To: <570322@nixpkgs.nixlore.dev>
+References: <570322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570322#issuecomment-6004781685
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79e2a1b79b2067bb7e3cf57c6aa5e017e3f536dc.
+> I'm inclined to just try and do this, and then later convert the `lua` attribute to an alias maybe. However we are in the process of stabilizing a new release, perhaps we should hold of on this until after branch-off?
+
+This was actually triggered due to #569726, so I don't think trying to complete this before the release is a terrible idea.
+Though that thread (and #323083) goes over a lot of the issues in doing so.
+
+> In the meanwhile, package-wise migrations i think is the way to go. 👍
+
+Yep, and I think per-package migrations is the right move even in the future.
+
+The issue with nixpkgs and that blog post is that `lua51Packages` and `lua55Packages` are constructed from the same sources, so we can't support older Lua versions in the same way.
