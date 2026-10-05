@@ -1,67 +1,16 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 12.7.0 -> 12.8.0
-Date: Mon, 05 Oct 2026 10:58:20 +0000
-Message-ID: <569545.c5993079953@nixpkgs.nixlore.dev>
-In-Reply-To: <569545@nixpkgs.nixlore.dev>
-References: <569545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: Add `shymega` as maintainer of package
+Date: Mon, 05 Oct 2026 11:17:00 +0000
+Message-ID: <569479.c5993349959@nixpkgs.nixlore.dev>
+In-Reply-To: <569479@nixpkgs.nixlore.dev>
+References: <569479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569545#issuecomment-5993079953
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569479#issuecomment-5993349959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569545`
-Commit: `9af3f5b162e36529f143084e1eb8df5cd2c895f0`
-
----
-### `aarch64-darwin`
-
-  ❌ 1 package failed to build:
-
-- python313Packages.libvirt-python
-
-  ✅ 13 packages built:
-
-- libvirt
-- libvirt-glib
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- appvm
-- prometheus-libvirt-exporter
-- python314Packages.libvirt-python
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- rubyPackages_4_0.ruby-libvirt
-- podman-bootc
-- virt-manager
-- virt-viewer
-
----
-
-python313Packages.libvirt-python
-<pre>E           libvirt.libvirtError: internal error: Unable to initialize libxml2 schema types
-
-/nix/store/94qa4f6am633g7j69bjyklfmdx2jpxsa-python3.13-libvirt-python-12.8.0/lib/python3.13/site-packages/libvirt.py:1332: libvirtError
-___________ TestLibvirtDomainLifecycle.testDomainIDReturnsValidValue ___________
-
-self = &lt;test_domain_lifecycle.TestLibvirtDomainLifecycle testMethod=testDomainIDReturnsValidValue&gt;
-
-    def testDomainIDReturnsValidValue(self):
-        dom_id = self.dom.ID()
-
-        # In test:///default driver, the test domain is always active with ID &gt;= 0
-        self.assertIsInstance(dom_id, int)
-&gt;       self.assertGreaterEqual(dom_id, 0)
-E       AssertionError: -1 not greater than or equal to 0
-
-tests/test_domain_lifecycle.py:89: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_domain_checkpoint.py::TestLibvirtDomainCheckpoint::testCheckpointCreate - libvirt.libvirtError: internal error: Unable to initialize libxml2 schema t...
-FAILED tests/test_domain_lifecycle.py::TestLibvirtDomainLifecycle::testDomainIDReturnsValidValue - AssertionError: -1 not greater than or equal to 0
-=================== 2 failed, 124 passed, 3 skipped in 0.29s ===================</pre>
+Successfully created backport PR for `release-26.05`:
+- #570468
