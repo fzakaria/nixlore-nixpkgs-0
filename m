@@ -1,50 +1,72 @@
-From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
+From: "Filippo-Galli" <filippo.galli.cr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
-Date: Mon, 05 Oct 2026 10:50:06 +0000
-Message-ID: <570459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Mon, 05 Oct 2026 10:50:07 +0000
+Message-ID: <570459.patch.d2ab52779ba0@nixpkgs.nixlore.dev>
+In-Reply-To: <570459@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459/commits/d2ab52779ba02c42baea4d0fab541e28a7c8267c
 X-GitHub-Login: Filippo-Galli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added also finalAttrs and tests. Such that when the library is built the tests could be performed to check the correctness of the behavior.
+Added also finalAttrs
 Supercedes: https://github.com/NixOS/nixpkgs/pull/570220
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570459
-base-commit: f10ad94e40504405022414131517c61a0f30d079
+ .../python-modules/pyro-ppl/default.nix            | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+index 4e3e864340d4..1e008665fd3a 100644
+--- a/pkgs/development/python-modules/pyro-ppl/default.nix
++++ b/pkgs/development/python-modules/pyro-ppl/default.nix
+@@ -21,16 +21,16 @@
+   wget,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyro-ppl";
+-  version = "1.9.1";
++  version = "1.9.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyro-ppl";
+     repo = "pyro";
+-    tag = version;
+-    hash = "sha256-Dvbl/80EGoGWGhWYVIf/xjovUJG1+3WtpMH+lx1oB2E=";
++    tag = finalAttrs.version;
++    hash = "sha256-P33neKtdBoIjKjv8KvoECOtlyaLEyb1spDwyGhPAVHk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -55,12 +55,10 @@ buildPythonPackage rec {
+       scikit-learn
+       seaborn
+       scipy
+-      # visdom
+       wget
+     ];
+   };
+ 
+-  # pyro not shipping tests do simple smoke test instead
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -73,11 +71,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for probabilistic modeling and inference";
+     homepage = "http://pyro.ai";
+-    changelog = "https://github.com/pyro-ppl/pyro/releases/tag/${version}";
++    changelog = "https://github.com/pyro-ppl/pyro/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       teh
+       georgewhewell
+     ];
+   };
+-}
++})
