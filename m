@@ -1,19 +1,29 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo-mcp: 3.0.1 -> 3.2.0
-Date: Mon, 05 Oct 2026 12:15:08 +0000
-Message-ID: <566187.r5414327990@nixpkgs.nixlore.dev>
-In-Reply-To: <566187@nixpkgs.nixlore.dev>
-References: <566187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifi-endpoint: init at 1.0.4-20; nixos/unifi-endpoint: init
+Date: Mon, 05 Oct 2026 15:03:44 +0000
+Message-ID: <566483.rc4185486553@nixpkgs.nixlore.dev>
+In-Reply-To: <566483.rc4111110164@nixpkgs.nixlore.dev>
+References: <566483@nixpkgs.nixlore.dev> <566483.rc4111110164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566187#pullrequestreview-5414327990
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483#discussion_r4185486553
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/unifi-endpoint.nix b/nixos/modules/programs/unifi-endpoint.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    # Upstream rules: let the active local session start the VPN helper
+> +    # without a password prompt.
+> +    security.polkit.enable = true;
+> +    environment.etc."polkit-1/rules.d/50-unifi-endpoint.rules".source =
+> +      "${cfg.package}/etc/polkit-1/rules.d/50-unifi-endpoint.rules";
+> +
+> +    # The helper brings the tunnel up with wg-quick; keep NetworkManager off it.
+> +    networking.networkmanager.unmanaged = [ "interface-name:ui-vpn" ];
 
-LGTM
+> Upstream's .deb ships the same setting so NetworkManager leaves the ui-vpn tunnel alone
 
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+Fair enough, thanks!
