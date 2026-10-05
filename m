@@ -1,42 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.pyopenssl: 26.3.0 -> 26.4.0
-Date: Mon, 05 Oct 2026 01:53:20 +0000
-Message-ID: <570347.patch.09bcb429d8bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.invoke: 2.2.1 -> 3.0.3
+Date: Mon, 05 Oct 2026 01:53:21 +0000
+Message-ID: <570347.patch.a7a8ce4718ce@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/09bcb429d8bde4f9f3804fd28e37d4ffa6b81cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/a7a8ce4718ce153f64f2249cfd24a3ab79c8f9f6
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyca/pyopenssl/compare/26.3.0...26.4.0
-
-Changelog: https://github.com/pyca/pyopenssl/blob/26.4.0/CHANGELOG.rst
+Changelog: https://www.pyinvoke.org/changelog.html
 ---
- pkgs/development/python-modules/pyopenssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/invoke/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
-index 3924e6cd73ad..d5ea67b40864 100644
---- a/pkgs/development/python-modules/pyopenssl/default.nix
-+++ b/pkgs/development/python-modules/pyopenssl/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
+index 77f77a7e47ad..21032a269713 100644
+--- a/pkgs/development/python-modules/invoke/default.nix
++++ b/pkgs/development/python-modules/invoke/default.nix
+@@ -1,25 +1,28 @@
+ {
+   lib,
++  stdenv,
+   bash,
+   buildPythonPackage,
+   fetchPypi,
+-  stdenv,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "pyopenssl";
--  version = "26.3.0";
-+  version = "26.4.0";
-   pyproject = true;
+   pname = "invoke";
+-  version = "2.2.1";
+-  format = "setuptools";
++  version = "3.0.3";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "pyopenssl";
-     tag = version;
--    hash = "sha256-ASpF7CcakrPS4qg8XFGYgYb7Etjg7wcVyMBbtAZaKO0=";
-+    hash = "sha256-ZWlY/dnOs5bDt7VSM6Juyr/I34WHSu2UemvzGmrDfio=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UVv0m0pIkyt5sCRZA0jaIvOcSULf+ZGtH7i4uuob5wc=";
++    hash = "sha256-Q3tqYiIjgkOAv7TmT2EnEaa2SMeV9WXvyGJa9m+1fww=";
    };
  
-   outputs = [
+   postPatch = ''
+     sed -e 's|/bin/bash|${bash}/bin/bash|g' -i invoke/config.py
+   '';
+ 
++  build-system = [ setuptools ];
++
+   # errors with vendored libs
+   doCheck = false;
+ 
+@@ -33,8 +36,8 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = {
+-    changelog = "https://www.pyinvoke.org/changelog.html";
+     description = "Pythonic task execution";
++    changelog = "https://www.pyinvoke.org/changelog.html";
+     homepage = "https://www.pyinvoke.org/";
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
