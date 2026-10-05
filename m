@@ -1,42 +1,25 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bird2: 2.19.2 -> 2.19.3
-Date: Mon, 05 Oct 2026 11:58:26 +0000
-Message-ID: <570487.patch.4bdd334c53a1@nixpkgs.nixlore.dev>
-In-Reply-To: <570487@nixpkgs.nixlore.dev>
-References: <570487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-wrapper: use correct shell when cross-compiling
+Date: Mon, 05 Oct 2026 11:59:08 +0000
+Message-ID: <570466.r5414157452@nixpkgs.nixlore.dev>
+In-Reply-To: <570466@nixpkgs.nixlore.dev>
+References: <570466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570487/commits/4bdd334c53a18462d91139bc99f8946bbb660bdf
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570466#pullrequestreview-5414157452
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.nic.cz/labs/bird/-/compare/v2.19.2...v2.19.3
+Approved.
 
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.19.3/NEWS
+The Emacs part looks good.  It is great to see cross compilation fixes for Emacs.  Thanks!
+
 ---
- pkgs/by-name/bi/bird2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
-index 0cc747099316..be98ddb1b488 100644
---- a/pkgs/by-name/bi/bird2/package.nix
-+++ b/pkgs/by-name/bi/bird2/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bird";
--  version = "2.19.2";
-+  version = "2.19.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.nic.cz";
-     owner = "labs";
-     repo = "bird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5C7hVUWy5QOD2r0Qcu2b2j+xxRek8NsYoWgeRm2Exis=";
-+    hash = "sha256-rqkpYLt0PgC2BcQd6F/6N93kIdkxjP1cnhmmUzy6rnA=";
-   };
- 
-   nativeBuildInputs = [
+> Stacked on https://github.com/NixOS/nixpkgs/pull/570455
+
+I do not think it is necessary to stack this PR on that PR.  These two PRs fix two different issues of a wrapped Emacs: this PR fixes shell of the wrapper and that PR fixes cross compilation of packages, such as tree-sitter.  There is no dependency between these two PRs.  Separating them would speed up their merges.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
