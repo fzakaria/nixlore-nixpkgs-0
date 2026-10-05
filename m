@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Mon, 05 Oct 2026 19:36:09 +0000
-Message-ID: <570230.r5419542171@nixpkgs.nixlore.dev>
-In-Reply-To: <570230@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bayesian-optimization: 3.3.0 -> 3.4.0
+Date: Mon, 05 Oct 2026 19:37:11 +0000
+Message-ID: <570358.r5419626888@nixpkgs.nixlore.dev>
+In-Reply-To: <570358@nixpkgs.nixlore.dev>
+References: <570358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#pullrequestreview-5419542171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570358#pullrequestreview-5419626888
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please write comments yourself, LLMs tend to throw half their state in there, including repetitions and really unimportant information.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
