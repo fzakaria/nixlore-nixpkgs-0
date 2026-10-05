@@ -1,17 +1,15 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.redshift-connector: 2.1.13 -> 2.2.0
-Date: Sun, 04 Oct 2026 20:47:31 +0000
-Message-ID: <521804.r5408133958@nixpkgs.nixlore.dev>
-In-Reply-To: <521804@nixpkgs.nixlore.dev>
-References: <521804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: kibot: init at 1.9.0
+Date: Mon, 05 Oct 2026 01:28:18 +0000
+Message-ID: <521824.closed.1791163698@nixpkgs.nixlore.dev>
+In-Reply-To: <521824@nixpkgs.nixlore.dev>
+References: <521824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521804#pullrequestreview-5408133958
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521824
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mcwitt <mcwitt@users.noreply.github.com>
+Closed without merging.
