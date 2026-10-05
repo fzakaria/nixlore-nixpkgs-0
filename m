@@ -1,80 +1,191 @@
-From: "breathe" <breathe@users.noreply.github.com>
+From: "Nathaniel Cohen" <girdles.issues.0m@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/make-disk-image: make reproducible
-Date: Mon, 05 Oct 2026 21:11:24 +0000
-Message-ID: <570630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/make-disk-image: allow populating ext filesystems with mke2fs -d
+Date: Mon, 05 Oct 2026 21:11:25 +0000
+Message-ID: <570630.patch.fb9def87d052@nixpkgs.nixlore.dev>
+In-Reply-To: <570630@nixpkgs.nixlore.dev>
+References: <570630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570630/commits/fb9def87d052aa1571779ff434fa25c86e066934
 X-GitHub-Login: breathe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## What is this
+Add a `populateRootWith` parameter. The default, "cptofs", keeps the
+current behaviour: format the root filesystem, then copy the staging
+root into it with LKL's cptofs. "mke2fs" creates and populates the
+filesystem in one pass with `mke2fs -d`, for ext2, ext3 and ext4.
 
-Building a bootable disk image from a NixOS configuration currently produces different bytes on every build, even when the system being packaged is identical. This PR adds a `reproducible` option to `make-disk-image` that produces a byte-identical image whenever the closure being packaged has not changed. `reproducible` is off by default, and with it off, `make-disk-image` behaves exactly as before.
+cptofs boots a library kernel that allocates blocks and inodes from
+several threads, with the current time and a random directory hash
+seed, so the filesystem it writes differs between builds. mke2fs -d
+writes from one thread in a fixed order and takes its timestamps from
+SOURCE_DATE_EPOCH (e2fsprogs >= 1.47.1). In deterministic mode it also
+gets the filesystem UUID up front and a fixed directory hash seed,
+`rootFSHashSeed`, which defaults to `rootFSUID`.
 
-## Details
+mke2fs -d records each file's owner, and the staging root belongs to
+the build user, so mke2fs runs in a user namespace that maps the build
+user to root. The image's files are then owned by root, as with cptofs.
 
-`make-disk-image` has a `deterministic` mode that fixes identifiers (filesystem and partition UUIDs), but two builds of the same configuration still produce different image files: the filesystems carry build times, allocation order that depends on scheduling, and other state left by the build VM. `reproducible` removes those differences, so a published image can be rebuilt and compared byte for byte.
+LKL is only added to the builder's PATH when cptofs is used.
 
-`reproducible` requires `deterministic` and an ext root filesystem.
-
-## Commits
-
-1. **`nixos/make-disk-image: allow populating ext filesystems with mke2fs -d`**: a new `populateRootWith` parameter. The default, `"cptofs"`, keeps today's behaviour. `"mke2fs"` creates and populates ext2/3/4 in one pass with `mke2fs -d`, which writes from one thread in a fixed order and takes its times from `SOURCE_DATE_EPOCH` (e2fsprogs ≥ 1.47.1). cptofs boots a library kernel that allocates from several threads with the current time and a random directory hash seed. Useful on its own, independently of `reproducible`.
-2. **`nixos/make-disk-image: add reproducible option`**: removes each remaining source of variation, as explained in the commit message:
-   - **Build VM:** one vCPU (ext4 allocates from per-CPU pools) and fixed Perl and Python hash seeds for the scripts run through nixos-enter.
-   - **Root filesystem:** after the VM, reset the times and generation numbers of the inodes it touched, zero freed inodes and free blocks (punching holes, so the image stays sparse), rebuild directories with `e2fsck -fyD`, and recreate the journal.
-   - **FAT boot partitions:** rebuild each one with `mkfs.vfat --invariant` and mtools, writing files back in sorted order.
-   - **VHD footer:** qemu-img writes a creation time and a random unique ID; both are rewritten (the ID from `rootGPUID`) and the checksum recomputed. `normaliseVhdFooter` is exposed to `postVM` for callers that convert the image themselves.
-   - **The image's Nix database:** store paths are registered again in a fixed order with `nix-store --load-db`, with `registrationTime` set to `SOURCE_DATE_EPOCH`. The build fails if the new database differs from the copied one in any path, hash, size, deriver or reference.
-3. **`nixos/make-disk-image: document and test reproducible images`**: documentation next to the existing determinism notes, a release note, and `nixosTests.make-disk-image-reproducible`. The test is not a VM test. It builds the same reproducible image (EFI, GRUB, a dynamic VHD) as two separate derivations, requires the two files to be identical, then converts one to raw and runs `fsck.vfat -n` on the ESP and `e2fsck -fn` on the root filesystem.
-4. **`nixos/azure-image: add reproducible option`**: `virtualisation.azureImage.reproducible`, off by default. It passes `reproducible` to make-disk-image and gives the fixed-size VHD this module converts in `postVM` a fixed footer.
-
-Tools added to the builder's `PATH` only when needed: mtools and sqlite with `reproducible`; LKL only with `populateRootWith = "cptofs"`.
-
-## Testing
-
-On x86_64-linux with KVM, at `6393fbf6`:
-
-- `nixosTests.make-disk-image-reproducible` passes. Its two independently built VHDs are byte-identical (1,292,168,192 bytes, sha256 `c0cc0ccaa9335905d3323eb08bf4ce77061a53d43cc30dcd572f5ca455100310`), and both filesystems check clean.
-- `nixpkgs-review rev HEAD` reports two affected attributes, `nixos-install-tools` and `tests.nixos-functions.nixos-test`, which it skips by default. Both were built separately and succeed.
-
-The commits were written with assistance from Claude Code (Claude Opus 5.5), as each commit's `Assisted-by` trailer says. This PR description was also drafted with Claude Code (Claude Opus 5.5), with review and edits by @breathe.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (model: Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570630
-base-commit: 0b348c6b5541e8b3ac13db6682447d0bbfc5696d
+ nixos/lib/make-disk-image.nix | 95 +++++++++++++++++++++++++++++------
+ 1 file changed, 80 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index f9785333a7a8..4fb7893f5283 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -19,7 +19,7 @@
+   - compute the size of the disk image based on the apparent size of the root folder
+   - partition the disk image using the corresponding script according to the partition table type
+   - format the partitions if needed
+-  - use `cptofs` (LKL tool) to copy the root folder inside the disk image
++  - use `cptofs` (LKL tool) to copy the root folder inside the disk image, or, with `populateRootWith = "mke2fs"`, create the root filesystem from the root folder in one step with `mke2fs -d`
+ 
+   At this step, the disk image already contains the Nix store, it now only needs to be converted to the desired format to be used.
+ 
+@@ -192,6 +192,17 @@
+   # TODO: support other filesystems someday.
+   rootFSUID ? (if fsType == "ext4" then rootGPUID else null),
+ 
++  # How the staging root folder gets into the root filesystem:
++  # - "cptofs": format the filesystem, then copy the folder in with LKL's `cptofs`.
++  # - "mke2fs": create and populate the filesystem in one pass with `mke2fs -d`.
++  #   Only for ext2, ext3 and ext4. It needs no kernel and writes the
++  #   filesystem from a single thread, in a fixed order.
++  populateRootWith ? "cptofs",
++
++  # In deterministic mode with populateRootWith = "mke2fs", the seed for the
++  # ext4 directory index hashes (a UUID). mke2fs picks a random one otherwise.
++  rootFSHashSeed ? rootFSUID,
++
+   # Whether a nix channel based on the current source tree should be
+   # made available inside the image. Useful for interactive use of nix
+   # utils, but changes the hash of the image when the sources are
+@@ -217,6 +228,22 @@ assert (
+   lib.assertMsg (fsType == "ext4" && deterministic -> rootFSUID != null)
+     "In deterministic mode with a ext4 partition, rootFSUID must be non-null, by default, it is equal to rootGPUID."
+ );
++assert (
++  lib.assertOneOf "populateRootWith" populateRootWith [
++    "cptofs"
++    "mke2fs"
++  ]
++);
++assert (
++  lib.assertMsg (
++    populateRootWith == "mke2fs"
++    -> lib.elem fsType [
++      "ext2"
++      "ext3"
++      "ext4"
++    ]
++  ) "populateRootWith = \"mke2fs\" needs an ext2, ext3 or ext4 root filesystem."
++);
+ # We use -E offset=X below, which is only supported by e2fsprogs
+ assert (
+   lib.assertMsg (partitionTableType != "none" -> fsType == "ext4")
+@@ -396,12 +423,12 @@ let
+       util-linux
+       parted
+       e2fsprogs
+-      lkl
+       config.system.build.nixos-install
+       nixos-enter
+       nix
+       systemdMinimal
+     ]
++    ++ lib.optional (populateRootWith == "cptofs") lkl
+     ++ lib.optional deterministic gptfdisk
+     ++ stdenv.initialPath
+   );
+@@ -425,6 +452,31 @@ let
+ 
+   blockSize = toString (4 * 1024); # ext4fs block size (not block device sector size)
+ 
++  # The staging folder that becomes the root of the filesystem.
++  stagingRoot = "$root" + lib.optionalString onlyNixStore builtins.storeDir;
++
++  mkfsExtendedOptions = lib.concatStringsSep "," (
++    lib.optional (partitionTableType != "none") "offset=$(sectorsToBytes $START)"
++    ++ lib.optional (
++      populateRootWith == "mke2fs" && deterministic && rootFSHashSeed != null
++    ) "hash_seed=${rootFSHashSeed}"
++  );
++
++  mkfsCommand = lib.concatStringsSep " " (
++    [
++      "mkfs.${fsType}"
++      "-b ${blockSize}"
++      "-F"
++      "-L ${label}"
++    ]
++    ++ lib.optionals (populateRootWith == "mke2fs") (
++      [ "-d ${stagingRoot}" ] ++ lib.optional (deterministic && rootFSUID != null) "-U ${rootFSUID}"
++    )
++    ++ lib.optional (mkfsExtendedOptions != "") "-E ${mkfsExtendedOptions}"
++    ++ [ "$diskImage" ]
++    ++ lib.optional (partitionTableType != "none") "$(sectorsToKilobytes $SECTORS)K"
++  );
++
+   prepareImage = ''
+     export PATH=${binPath}
+ 
+@@ -610,26 +662,39 @@ let
+ 
+     ${partitionDiskScript}
+ 
++    ${lib.optionalString (partitionTableType != "none") ''
++      # Get start & length of the root partition in sectors to $START and $SECTORS.
++      eval $(partx $diskImage -o START,SECTORS --nr ${rootPartition} --pairs)
++    ''}
++
+     ${
+-      if partitionTableType != "none" then
++      if populateRootWith == "mke2fs" then
+         ''
+-          # Get start & length of the root partition in sectors to $START and $SECTORS.
+-          eval $(partx $diskImage -o START,SECTORS --nr ${rootPartition} --pairs)
+-
+-          mkfs.${fsType} -b ${blockSize} -F -L ${label} $diskImage -E offset=$(sectorsToBytes $START) $(sectorsToKilobytes $SECTORS)K
++          echo "creating the root filesystem from the staging root..."
++          ${lib.optionalString onlyNixStore ''
++            # cptofs copies the store's entries into a fresh root directory,
++            # while mke2fs -d gives the root directory the folder's own mode.
++            chmod 0755 ${stagingRoot}
++          ''}
++          # mke2fs -d records each file's owner, and the staging root belongs to
++          # the build user. A user namespace that maps that user to root makes
++          # the files belong to root, as cptofs would have them. e2fsprogs
++          # takes its timestamps from SOURCE_DATE_EPOCH.
++          unshare --map-root-user ${mkfsCommand} ||
++            (echo >&2 "ERROR: mke2fs failed. diskSize might be too small for closure."; exit 1)
+         ''
+       else
+         ''
+-          mkfs.${fsType} -b ${blockSize} -F -L ${label} $diskImage
++          ${mkfsCommand}
++
++          echo "copying staging root to image..."
++          cptofs -p ${lib.optionalString (partitionTableType != "none") "-P ${rootPartition}"} \
++                 -t ${fsType} \
++                 -i $diskImage \
++                 ${stagingRoot}/* / ||
++            (echo >&2 "ERROR: cptofs failed. diskSize might be too small for closure."; exit 1)
+         ''
+     }
+-
+-    echo "copying staging root to image..."
+-    cptofs -p ${lib.optionalString (partitionTableType != "none") "-P ${rootPartition}"} \
+-           -t ${fsType} \
+-           -i $diskImage \
+-           $root${lib.optionalString onlyNixStore builtins.storeDir}/* / ||
+-      (echo >&2 "ERROR: cptofs failed. diskSize might be too small for closure."; exit 1)
+   '';
+ 
+   moveOrConvertImage = ''
