@@ -1,50 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pyavm: 0.9.8 -> 0.9.9
-Date: Mon, 05 Oct 2026 01:53:11 +0000
-Message-ID: <570347.patch.35f4cd24ab9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.pyavm: modernize
+Date: Mon, 05 Oct 2026 01:53:12 +0000
+Message-ID: <570347.patch.66d6c727dc93@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/35f4cd24ab9d304b45641b718cc4e7a33321a651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/66d6c727dc932a1fc8e1aaccbd8be9029a38591a
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyavm/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/pyavm/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyavm/default.nix b/pkgs/development/python-modules/pyavm/default.nix
-index 918fdf203f4e..a3867a6876b1 100644
+index a3867a6876b1..a921806106d2 100644
 --- a/pkgs/development/python-modules/pyavm/default.nix
 +++ b/pkgs/development/python-modules/pyavm/default.nix
-@@ -2,12 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--
--  # build-system
--  setuptools,
--  setuptools-scm,
--
--  # tests
-+  hatch-vcs,
-+  hatchling,
-   astropy,
-   numpy,
-   pillow,
-@@ -24,9 +20,9 @@ buildPythonPackage rec {
+@@ -10,13 +10,13 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyavm";
+   version = "0.9.9";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-vA9gXZV8H9bXdlUj/LqLmnI3esbFFGHCqDj+RGALzZo=";
    };
  
--  nativeBuildInputs = [
--    setuptools
--    setuptools-scm
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-   ];
- 
-   nativeCheckInputs = [
+@@ -37,7 +37,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Simple pure-python AVM meta-data handling";
+     homepage = "https://astrofrog.github.io/pyavm/";
++    changelog = "https://github.com/astrofrog/pyavm/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ smaret ];
+   };
+-}
++})
