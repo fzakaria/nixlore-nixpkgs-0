@@ -1,52 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.j2lint: migrate to finalAttrs
-Date: Mon, 05 Oct 2026 01:53:28 +0000
-Message-ID: <570347.patch.5cc306babd8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.korean-lunar-calendar: fix build
+Date: Mon, 05 Oct 2026 01:53:29 +0000
+Message-ID: <570347.patch.bb4a3d0e8e9d@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/5cc306babd8d3f17f78c4b393b535c120d3da895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/bb4a3d0e8e9d9fe302b928464cce7b7e08c0ff3f
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/j2lint/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/korean-lunar-calendar/default.nix        | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/j2lint/default.nix b/pkgs/development/python-modules/j2lint/default.nix
-index e8bdbb3d4d2a..adfb546308c7 100644
---- a/pkgs/development/python-modules/j2lint/default.nix
-+++ b/pkgs/development/python-modules/j2lint/default.nix
-@@ -11,7 +11,7 @@
-   versionCheckHook,
+diff --git a/pkgs/development/python-modules/korean-lunar-calendar/default.nix b/pkgs/development/python-modules/korean-lunar-calendar/default.nix
+index a9f5d8d1a8a3..57a6b358af20 100644
+--- a/pkgs/development/python-modules/korean-lunar-calendar/default.nix
++++ b/pkgs/development/python-modules/korean-lunar-calendar/default.nix
+@@ -2,12 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "j2lint";
-   version = "1.3.0";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "aristanetworks";
-     repo = "j2lint";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-aT25Yq5GkQpZBgVNjYdV/afyqFanJkmqkDGMz2Yf+Ps=";
+ buildPythonPackage rec {
+   pname = "korean-lunar-calendar";
+   version = "0.4.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit version;
+@@ -15,12 +16,15 @@ buildPythonPackage rec {
+     hash = "sha256-vlbye8BZT9u997vgD1BKn5KaMeMRvX2buTVhtkWvrec=";
    };
  
-@@ -43,9 +43,9 @@ buildPythonPackage rec {
++  build-system = [ setuptools ];
++
+   # no real tests
+   pythonImportsCheck = [ "korean_lunar_calendar" ];
+ 
    meta = {
-     description = "Jinja2 Linter CLI";
-     homepage = "https://github.com/aristanetworks/j2lint";
--    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${version}";
-+    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${finalAttrs.version}";
+     description = "Library to convert Korean lunar-calendar to Gregorian calendar";
+     homepage = "https://github.com/usingsky/korean_lunar_calendar_py";
++    changelog = "https://github.com/usingsky/korean_lunar_calendar_py/releases/tag/v${version}";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ polyfloyd ];
-     mainProgram = "j2lint";
+     maintainers = [ lib.maintainers.ris ];
    };
--}
-+})
