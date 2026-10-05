@@ -1,140 +1,38 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pomerium: 0.32.9 -> 0.33.4
+Subject: [PATCH 1/1] obs-studio-plugins.obs-vertical-canvas: 1.6.4 -> 1.6.5
 Date: Mon, 05 Oct 2026 21:00:13 +0000
-Message-ID: <570624.patch.377893fd9221@nixpkgs.nixlore.dev>
-In-Reply-To: <570624@nixpkgs.nixlore.dev>
-References: <570624@nixpkgs.nixlore.dev>
+Message-ID: <570625.patch.84419e8806f2@nixpkgs.nixlore.dev>
+In-Reply-To: <570625@nixpkgs.nixlore.dev>
+References: <570625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570624/commits/377893fd9221ca04eb154dc99c7e8c8168efa1f2
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570625/commits/84419e8806f2c1237f1f4aadfe1ca77e3ee344fe
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pomerium/package.nix | 65 +++++++++++++++++++++++-----
- 1 file changed, 55 insertions(+), 10 deletions(-)
+ .../video/obs-studio/plugins/obs-vertical-canvas.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/pomerium/package.nix b/pkgs/by-name/po/pomerium/package.nix
-index 456d73cf7ca5..0a0a63263ad2 100644
---- a/pkgs/by-name/po/pomerium/package.nix
-+++ b/pkgs/by-name/po/pomerium/package.nix
-@@ -2,10 +2,14 @@
-   buildGoModule,
-   buildNpmPackage,
-   runCommand,
-+  runCommandCC,
-   fetchFromGitHub,
-   lib,
-   nixosTests,
-   pomerium-cli,
-+  patchelf,
-+  moreutils,
-+  jq,
- }:
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
+index 735c8f1580ca..cbef54742ede 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-vertical-canvas.nix
+@@ -10,13 +10,13 @@
  
- let
-@@ -16,18 +20,35 @@ let
-     mapAttrsToList
-     ;
+ stdenv.mkDerivation rec {
+   pname = "obs-vertical-canvas";
+-  version = "1.6.4";
++  version = "1.6.5";
  
--  version = "0.32.9";
-+  version = "0.33.4";
    src = fetchFromGitHub {
-     owner = "pomerium";
-     repo = "pomerium";
-     rev = "v${version}";
--    hash = "sha256-TGsbAAGt0nvARgMrYMMFEUA24I0z8aOeB9p2y5FhU3I=";
-+    hash = "sha256-oXq7ZZt2DsgUEIB8BvxbTMWVUD5kaLgG8KssYYk8yQg=";
-+  };
-+  vendorHash = "sha256-CZGgCEUfUj2+7G9OpRrhJvZ3exFxAqWYsBmUd59pYPo=";
-+
-+  # Needed because buildGoModule does not support go workspaces yet.
-+  # We use Go's workspace vendor command.
-+  overrideModAttrs = _: {
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      go work vendor -e -v
-+
-+      runHook postBuild
-+    '';
+     owner = "Aitum";
+     repo = "obs-vertical-canvas";
+     rev = version;
+-    sha256 = "sha256-cWiC4e+ZojTuNAaNwuBQ1pPlchdiuTsVhWMHvcyxx2A=";
++    sha256 = "sha256-F28AqKOvBfalo5kG/pNzZ8lz4rcd7LRxdqq9g0lv+hA=";
    };
--  vendorHash = "sha256-R5YSMHTaBKzHzrVm586QYeMqc6hILr8CLjp1QDupyGY=";
  
-   getEnvoy = buildGoModule {
-     pname = "pomerium-get-envoy";
--    inherit src version vendorHash;
-+    inherit
-+      src
-+      version
-+      vendorHash
-+      overrideModAttrs
-+      ;
- 
-     subPackages = [
-       "pkg/envoy/get-envoy"
-@@ -40,16 +61,21 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "pomerium";
--  inherit src version vendorHash;
-+  inherit
-+    src
-+    version
-+    vendorHash
-+    overrideModAttrs
-+    ;
- 
--  envoyBinaries =
--    runCommand "pomerium-envoy-binaries"
-+  envoyBinariesRaw =
-+    runCommand "pomerium-envoy-binaries-raw"
-       {
-         nativeBuildInputs = [ getEnvoy ];
- 
-         outputHashAlgo = "sha256";
-         outputHashMode = "recursive";
--        outputHash = "sha256-i2DuOx+fSCwTKavf6zvuRd1AKbk4igrzy2AXinDkyrI=";
-+        outputHash = "sha256-SX+LpYGwMb33eVRo6TO7rPUfSlMMfD0N4zvZZRnkG2w=";
- 
-         meta = {
-           homepage = "https://github.com/pomerium/envoy-custom";
-@@ -60,7 +86,26 @@ buildGoModule (finalAttrs: {
-         mkdir $out
-         cd $out
-         get-envoy
--        chmod +x envoy-darwin-amd64 envoy-darwin-arm64 envoy-linux-amd64 envoy-linux-arm64
-+        chmod +x envoy-darwin-arm64 envoy-linux-amd64 envoy-linux-arm64
-+      '';
-+  envoyBinaries =
-+    runCommandCC "pomerium-envoy-binaries"
-+      {
-+        nativeBuildInputs = [
-+          patchelf
-+          moreutils
-+          jq
-+        ];
-+      }
-+      ''
-+        mkdir $out
-+        cp ${finalAttrs.envoyBinariesRaw}/* $out
-+        chmod -R +w $out
-+
-+        patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/envoy-linux-amd64
-+        patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/envoy-linux-arm64
-+        jq ".digest = \"sha256:$(sha256sum $out/envoy-linux-amd64 | cut -f1 -d' ')\"" $out/envoy-linux-amd64.lock | sponge $out/envoy-linux-amd64.lock
-+        jq ".digest = \"sha256:$(sha256sum $out/envoy-linux-arm64 | cut -f1 -d' ')\"" $out/envoy-linux-arm64.lock | sponge $out/envoy-linux-arm64.lock
-       '';
- 
-   ui = buildNpmPackage {
-@@ -68,7 +113,7 @@ buildGoModule (finalAttrs: {
-     inherit (finalAttrs) version;
-     src = "${finalAttrs.src}/ui";
- 
--    npmDepsHash = "sha256-2fzINp3LBPHPJlzJnUggPWUZHrjuX9TYPD2XvioonSw=";
-+    npmDepsHash = "sha256-Vag3gRsCMCMcf+aPE9MRLweZkiFsY6FjGdlkhgC1CBg=";
- 
-     installPhase = ''
-       runHook preInstall
+   nativeBuildInputs = [ cmake ];
