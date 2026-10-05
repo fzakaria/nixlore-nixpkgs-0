@@ -1,17 +1,17 @@
-From: "bpavuk" <bpavuk@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: breakpad
-Date: Mon, 05 Oct 2026 17:23:33 +0000
-Message-ID: <569271.c5999552406@nixpkgs.nixlore.dev>
-In-Reply-To: <569271@nixpkgs.nixlore.dev>
-References: <569271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.tide: 6.2.0 -> 7.1.2
+Date: Mon, 05 Oct 2026 17:28:13 +0000
+Message-ID: <569146.c5999627694@nixpkgs.nixlore.dev>
+In-Reply-To: <569146@nixpkgs.nixlore.dev>
+References: <569146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569271#issuecomment-5999552406
-X-GitHub-Login: bpavuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569146#issuecomment-5999627694
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait, we can't just work it around. time will come and this patch will be obsolete. let's reopen and keep it open until the patch comes to nixpkgs proper
+Sounds good. I'm going to keep using for a least a little while longer so I can take over as maintainer.
 
-EDIT: me stupid, this issue is fixed in nixpkgs
+OOC what did you switch to and are you enjoying it?
