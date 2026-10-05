@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixosTests.syncthing*: miscellaneous tidying
-Date: Mon, 05 Oct 2026 11:20:06 +0000
-Message-ID: <568245.rc4183403205@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 11:22:08 +0000
+Message-ID: <568245.rc4183418847@nixpkgs.nixlore.dev>
 In-Reply-To: <568245.rc4135415391@nixpkgs.nixlore.dev>
 References: <568245@nixpkgs.nixlore.dev> <568245.rc4135415391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568245#discussion_r4183403205
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568245#discussion_r4183418847
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    a = {
 > +  containers = rec {
 
-`rec` in small contexts like this one here is completely harmless.
-But we teach hundreds of people nix & nixos per year and see how bad `rec` patterns age in large nix expressions where they get much more unwieldy.
-Ideally, people would stop using it and produce less examples where people copy & paste from.
-
-Again, this is only a polite ask, not a merge blocker.
+Implemented across the test suite in 53a4ff9dda04
