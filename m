@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {tcl,tk}-9_1: init at 9.1.0
-Date: Mon, 05 Oct 2026 11:28:02 +0000
-Message-ID: <568567.merged.1791199682@nixpkgs.nixlore.dev>
-In-Reply-To: <568567@nixpkgs.nixlore.dev>
-References: <568567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markitdown-mcp: 0.1.5 -> 0.1.8
+Date: Mon, 05 Oct 2026 12:09:45 +0000
+Message-ID: <568835.c5994152360@nixpkgs.nixlore.dev>
+In-Reply-To: <568835@nixpkgs.nixlore.dev>
+References: <568835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568567
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568835#issuecomment-5994152360
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1741e0232b36f6e4a14154a7d19c2a0dbbac9d33.
+Can you please explain what you did here and for what reason?
