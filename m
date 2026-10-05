@@ -1,62 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.logfire: 4.37.0 -> 4.41.0
-Date: Mon, 05 Oct 2026 01:53:35 +0000
-Message-ID: <570347.patch.4107c2eb48f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.typepy: 1.3.4 -> 2.0.0
+Date: Mon, 05 Oct 2026 01:53:36 +0000
+Message-ID: <570347.patch.574d116fec90@nixpkgs.nixlore.dev>
 In-Reply-To: <570347@nixpkgs.nixlore.dev>
 References: <570347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/4107c2eb48f148646f3258eb297148ca20fdbc1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570347/commits/574d116fec903b4a498e8a9e70b01b93a4de86f7
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://logfire.pydantic.dev/docs/release-notes
----
- .../python-modules/logfire/default.nix           | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+Diff: https://github.com/thombashi/typepy/compare/v1.3.4...v2.0.0
 
-diff --git a/pkgs/development/python-modules/logfire/default.nix b/pkgs/development/python-modules/logfire/default.nix
-index 1441643ed0ac..fe194f648d4f 100644
---- a/pkgs/development/python-modules/logfire/default.nix
-+++ b/pkgs/development/python-modules/logfire/default.nix
-@@ -3,7 +3,6 @@
-   callPackage,
-   fetchFromGitHub,
-   lib,
--  fetchpatch2,
+Changelog: https://github.com/thombashi/typepy/releases/tag/v2.0.0
+---
+ pkgs/development/python-modules/typepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
+index 740e6c19d4a5..76eb69da483a 100644
+--- a/pkgs/development/python-modules/typepy/default.nix
++++ b/pkgs/development/python-modules/typepy/default.nix
+@@ -13,14 +13,14 @@
  
-   # build-system
-   hatchling,
-@@ -65,7 +64,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "logfire";
--  version = "4.37.0";
-+  version = "4.41.0";
+ buildPythonPackage rec {
+   pname = "typepy";
+-  version = "1.3.4";
++  version = "2.0.0";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -73,20 +72,9 @@ buildPythonPackage (finalAttrs: {
-     owner = "pydantic";
-     repo = "logfire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-o6qtMiwXcfUuYkUrM+Iy6WhtwBOLK3q/nqPDC5QMmg0=";
-+    hash = "sha256-0k0xfsnNwtdmI8Pfh6kBhTwG8J31ybsd7mN9vjsIwk4=";
+   src = fetchFromGitHub {
+     owner = "thombashi";
+     repo = "typepy";
+     tag = "v${version}";
+-    hash = "sha256-lgwXoEtv2nBRKiWQH5bDrAIfikKN3cOqcHLEdnSAMpc=";
++    hash = "sha256-QzfzAWQjKQBIVkgH+dPVVhlk717R71DiOhXZyfooJus=";
    };
  
--  patches = [
--    # https://github.com/pydantic/logfire/pull/2042
--    (fetchpatch2 {
--      url = "https://github.com/pydantic/logfire/commit/c7ff8beec3a674a2b096fcd9395159723de4cc67.patch";
--      hash = "sha256-HdPT1cYOUiyjJBUYC5yoVRjC+gWyCMvo1MpOSL32lPM=";
--      excludes = [
--        "uv.lock"
--      ];
--    })
--  ];
--
-   build-system = [ hatchling ];
- 
-   dependencies = [
+   build-system = [ setuptools-scm ];
