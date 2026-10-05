@@ -1,15 +1,28 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.11.0 -> 10.12.0
-Date: Mon, 05 Oct 2026 08:31:21 +0000
-Message-ID: <570143.c5990921952@nixpkgs.nixlore.dev>
-In-Reply-To: <570143@nixpkgs.nixlore.dev>
-References: <570143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/etc: Deterministic NixOS rw-etc mount ordering
+Date: Mon, 05 Oct 2026 08:31:44 +0000
+Message-ID: <570131.rc4182075745@nixpkgs.nixlore.dev>
+In-Reply-To: <570131.patch.0371ff5335f1@nixpkgs.nixlore.dev>
+References: <570131@nixpkgs.nixlore.dev> <570131.patch.0371ff5335f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570143#issuecomment-5990921952
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570131#discussion_r4182075745
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/nixos/modules/system/etc/etc-activation.nix b/nixos/modules/system/etc/etc-activation.nix
+> @@ -140,7 +140,11 @@
+>                unitConfig = {
+>                  DefaultDependencies = false;
+>                  RequiresMountsFor = [
+> -                  "/sysroot"
+> +                  # /.rw-etc may be configured as a separate mount.
+> +                  # Without the following line, you end up with a race condition between
+> +                  # Binding to / (/sysroot)'s .rw-etc mount or the separate /.rw-etc (/sysroot/.rw-etc)
+> +                  # mount.
+
+```suggestion
+                  # binding to the mountpoint or to the directory in /sysroot.
+```
