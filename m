@@ -1,40 +1,40 @@
-From: "sincorchetes" <sincorchetes@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] codelite: init at 18.5.0
-Date: Mon, 05 Oct 2026 20:52:16 +0000
-Message-ID: <570622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mujoco: 3.14.0 -> 3.15.0
+Date: Mon, 05 Oct 2026 20:52:41 +0000
+Message-ID: <570623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570622
-X-GitHub-Login: sincorchetes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570623
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds codelite, an open source cross-platform C/C++/PHP/Node.js/Rust IDE built with wxWidgets. Supports C/C++, PHP, Node.js and Rust projects.
-
-Homepage: https://codelite.org
 
 ## Things done
 
+Diff: https://github.com/google-deepmind/mujoco/compare/3.14.0...3.15.0
+Changelog: https://mujoco.readthedocs.io/en/3.15.0/changelog.html
+
+cc @samuela @tmplt
+
 - Built on platform:
   - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI assistance disclosure
-
-Claude Code (claude-sonnet-4-6) was used to help diagnose and resolve a build failure where codelite's CMake was embedding `/build/` paths into plugin RPATHs, which Nix's forbidden-reference check rejects. The solution was to add `CMAKE_SKIP_INSTALL_RPATH=ON` to `cmakeFlags` so that Nix's own fixup phase sets the correct store paths instead. All output was reviewed, understood, and tested before submission.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
@@ -49,5 +49,5 @@ Claude Code (claude-sonnet-4-6) was used to help diagnose and resolve a build fa
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570622
-base-commit: 8a5244431f718b8c4388a15f358afc9d42a3c7e9
+GitHub: https://github.com/NixOS/nixpkgs/pull/570623
+base-commit: 36848b0ecf2f8b89ce068931759cf4bdea5b984d
