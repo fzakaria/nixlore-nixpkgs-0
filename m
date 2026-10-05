@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Mon, 05 Oct 2026 15:33:20 +0000
-Message-ID: <570550.c5997695685@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefisettings: 0-unstable-2025-07-29 -> 0-unstable-2026-10-02
+Date: Mon, 05 Oct 2026 15:33:35 +0000
+Message-ID: <570454.merged.1791214415@nixpkgs.nixlore.dev>
+In-Reply-To: <570454@nixpkgs.nixlore.dev>
+References: <570454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-5997695685
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570454
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know `mono` also [vendors](https://gitlab.winehq.org/mono/mono/-/blob/162d6527c6b286896af027228d0711605b80cb8a/.gitmodules#L33-36) their [own fork of boringssl](https://gitlab.winehq.org/mono/boringssl). Which strictly speaking isn't openssl, but similar enough i think it is worth bringing up
+Merged into master as cba4404ffc077b3492e19625f53ef00a0635f62c.
