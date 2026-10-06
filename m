@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bleur: use libgit2 over vendored version
-Date: Tue, 06 Oct 2026 23:38:34 +0000
-Message-ID: <571105.c6027463809@nixpkgs.nixlore.dev>
-In-Reply-To: <571105@nixpkgs.nixlore.dev>
-References: <571105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.20.0 -> 1.21.0
+Date: Tue, 06 Oct 2026 23:41:52 +0000
+Message-ID: <571090.c6027511247@nixpkgs.nixlore.dev>
+In-Reply-To: <571090@nixpkgs.nixlore.dev>
+References: <571090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571105#issuecomment-6027463809
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571090#issuecomment-6027511247
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571105 --tests`
-Commit: `125c98586ede2ba9cae5469a544765c4b3ba6a6b`
+Command: `nixpkgs-review pr 571090`
+Commit: `055690a6dca1f522b472945614b64f298cec4a60`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- bleur
+- hyperfine
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- hyperfine
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- hyperfine
