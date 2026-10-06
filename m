@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-08-13 -> 1.0.22-unstable-2026-09-28
-Date: Tue, 06 Oct 2026 22:03:19 +0000
-Message-ID: <563754.merged.1791324199@nixpkgs.nixlore.dev>
-In-Reply-To: <563754@nixpkgs.nixlore.dev>
-References: <563754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Tue, 06 Oct 2026 23:29:51 +0000
+Message-ID: <563730.rc4201404369@nixpkgs.nixlore.dev>
+In-Reply-To: <563730.rc4174297604@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev> <563730.rc4174297604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563754
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4201404369
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 97fb57559c8b3c326f6d514fec112e6e7f9abd82.
+> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  zigDeps = zig.fetchDeps {
+> +    inherit (finalAttrs) src pname version;
+> +    hash = "sha256-nePZDV4TnFdI20cvhmyRoNi4OG33f+bvRPOE1xbrG4E=";
+> +  };
+> +
+> +  zigBuildFlags = [
+> +    "-Dnotify=${boolToString withNotify}"
+> +    "-Dstrip=${boolToString withStripDebug}"
+
+Rhine provides a build option to include support for libnotify or not. https://codeberg.org/Sivecano/rhine#_other_dependencies If it is excluded, the package size is significantly smaller, but it lacks notification support.
