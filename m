@@ -1,31 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php86Extensions.gnupg: mark broken
-Date: Tue, 06 Oct 2026 18:36:48 +0000
-Message-ID: <570966.patch.5e078bcc64ec@nixpkgs.nixlore.dev>
-In-Reply-To: <570966@nixpkgs.nixlore.dev>
-References: <570966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 3.12.0 -> 3.14.0
+Date: Tue, 06 Oct 2026 18:37:02 +0000
+Message-ID: <570931.merged.1791311822@nixpkgs.nixlore.dev>
+In-Reply-To: <570931@nixpkgs.nixlore.dev>
+References: <570931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570966/commits/5e078bcc64ecd48d33da2e8e77e1636d465941cc
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/gnupg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/php-packages/gnupg/default.nix b/pkgs/development/php-packages/gnupg/default.nix
-index 4476f7a88ea6..2dd6ce523cf5 100644
---- a/pkgs/development/php-packages/gnupg/default.nix
-+++ b/pkgs/development/php-packages/gnupg/default.nix
-@@ -66,7 +66,7 @@ buildPecl {
- 
-   meta = {
-     changelog = "https://github.com/php-gnupg/php-gnupg/releases/tag/gnupg-${version}";
--    broken = lib.versionOlder php.version "8.1"; # Broken on PHP older than 8.1.
-+    broken = lib.versionAtLeast php.version "8.6";
-     description = "PHP wrapper for GpgME library that provides access to GnuPG";
-     license = lib.licenses.bsd3;
-     homepage = "https://pecl.php.net/package/gnupg";
+Merged into master as 42b6c9dcfc912918101d29cd6d327d780aa008a7.
