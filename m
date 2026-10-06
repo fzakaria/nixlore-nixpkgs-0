@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 157.0 -> 157.0.1
-Date: Tue, 06 Oct 2026 11:55:11 +0000
-Message-ID: <570817.c6015691271@nixpkgs.nixlore.dev>
-In-Reply-To: <570817@nixpkgs.nixlore.dev>
-References: <570817@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lsfg-vk-2.0.0
+Date: Tue, 06 Oct 2026 11:57:26 +0000
+Message-ID: <570824.c6015725706@nixpkgs.nixlore.dev>
+In-Reply-To: <570824@nixpkgs.nixlore.dev>
+References: <570824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570817#issuecomment-6015691271
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570824#issuecomment-6015725706
+X-GitHub-Login: ArtemChandragupta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #570852
+> I'm pretty sure this is an home-manager thing. Can you try setting `home-manager.useGlobalPkgs = true;` or `nixpkgs.config.allowUnfree = true;` but in your home-manager config?
+
+Yes, this was the issue - setting `nixpkgs.config.allowUnfree = true;` in home-manager fixing it. Strange, but I had some unfree programs declared in hm without issues.
