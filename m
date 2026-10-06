@@ -1,21 +1,27 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.astropy-healpix: 1.1.3 -> 2.0.1
-Date: Tue, 06 Oct 2026 06:56:22 +0000
-Message-ID: <545755.r5424830672@nixpkgs.nixlore.dev>
-In-Reply-To: <545755@nixpkgs.nixlore.dev>
-References: <545755@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nixpkgs: Unclear semantics for `config.allowUnfreePredicate`
+Date: Tue, 06 Oct 2026 19:23:47 +0000
+Message-ID: <545644.c6023805522@nixpkgs.nixlore.dev>
+In-Reply-To: <545644@nixpkgs.nixlore.dev>
+References: <545644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545755#pullrequestreview-5424830672
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545644#issuecomment-6023805522
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Perhaps it's easier to just switch to `allowUnfreePackages` which merges additively and has much better semantics for everyday use I feel?
 
-Looks good to me. 
+In my personal config I have the following:
 
-Note that the spectral-cube build failure is fixed on master. The sunpy build failure is unrelated to this update.
+```nix
+allowUnfreePredicate = pkg:
+  let
+    name = pkg.name or "${pkg.pname}-${pkg.version}";
+  in
+    lib.warn "Unfree package: ${name}" true;
+```
 
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+I don't think the same can be achieved (at least currently) with `allowUnfreePackages` and/or `problems`.
