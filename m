@@ -1,15 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.14.1 -> 1.14.2
-Date: Tue, 06 Oct 2026 22:07:51 +0000
-Message-ID: <571070.merged.1791324471@nixpkgs.nixlore.dev>
-In-Reply-To: <571070@nixpkgs.nixlore.dev>
-References: <571070@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nchat_5.16.9_=E2=86=92_5.19.18?=
+Date: Tue, 06 Oct 2026 22:09:00 +0000
+Message-ID: <571086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571070
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571086
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4082dc3fe06e138aabe0fa04f99711d613417ab.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+nchat
+
+### Upstream version
+
+5.19.18
+
+### Nixpkgs version
+
+5.16.9
+
+### Changelog
+
+https://github.com/d99kris/nchat/releases/tag/v5.19.18
+
+### Additional context
+
+Current version doesn't function anymore
+
+```sh
+ERROR:
+WhatsApp client is outdated, please update nchat to a newer version. See:
+https://github.com/d99kris/nchat/blob/master/doc/WMOUTDATED.md
+```
+
+### Notify maintainers
+
+@sikmir @luftmensch-luftmensch 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/571086
