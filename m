@@ -1,66 +1,135 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Get Lomiri off of __internalKF5.kcalendarcore
-Date: Tue, 06 Oct 2026 17:47:57 +0000
-Message-ID: <570955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mkcal: 0.7.33 -> 0.7.33-unstable-2026-05-25, switch to Qt6
+Date: Tue, 06 Oct 2026 17:47:58 +0000
+Message-ID: <570955.patch.3ca08e406ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <570955@nixpkgs.nixlore.dev>
+References: <570955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955/commits/3ca08e406ca6277a5438208777099c2ca1643d5c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfinished draft, had some energy to work on this.
-
-Notes:
-
-- Qt6 `mkcal` builds
-- Qt6 `lomiri.lomiri-indicator-datetime` builds, but
-  - wrong Qt version for the scope, -> `lomiri-qt6`
-  - is used in things that are currently Qt5-only (LSS, Lomiri itself) so will cause Qt version mixing issues as-is, but I *think* those only need it to get its GSettings schema added to wrapping? could maybe hollow out the Qt5 build so it's *just* compiling & installing the schemas, then use Qt6 `lomiri-indicator-datetime` at runtime
-- `qt6.qtpim` builds
-  - not part of the release cycles, so `fetchFromGitHub`'d like in the Qt5 scope
-  - can be pulled into separate PR
-- Qt6 `qtorganizer-mkcal` needs more than `substituteInPlace`, seemingly not much publicly-submitted work on getting this built against Qt6 yet
-- `lomiri-calendar-app` in general needs *loooooooots* more attention in general
-  - new version released
-    - `mkcal` backend merged, so can drop all of those patches
-    - QtContacts-sqlite MR dropped in favour of some changes in `lomiri-addressbook-app`, so *really* need that one now
-      #498884
-    - Qt6 build blocked upstream by other stuff, need to check if we can help out there
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570955
-base-commit: 44b359c55c7ece83079aa489e91c3082d8600bd3
+ pkgs/by-name/mk/mkcal/package.nix | 44 +++++++++++++++++++------------
+ 1 file changed, 27 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/mk/mkcal/package.nix b/pkgs/by-name/mk/mkcal/package.nix
+index 374026ed1388..e5db3812086f 100644
+--- a/pkgs/by-name/mk/mkcal/package.nix
++++ b/pkgs/by-name/mk/mkcal/package.nix
+@@ -2,28 +2,30 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  gitUpdater,
++  makeFontsConf,
++  unstableGitUpdater,
+   testers,
+   cmake,
++  ctestCheckHook,
+   doxygen,
+   kdePackages,
+   graphviz,
+-  libsForQt5,
++  qt6Packages,
+   perl,
+   pkg-config,
+   tzdata,
+-  ctestCheckHook,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mkcal";
+-  version = "0.7.33";
++  version = "0.7.33-unstable-2026-05-25";
+ 
+   src = fetchFromGitHub {
+     owner = "sailfishos";
+     repo = "mkcal";
+-    tag = finalAttrs.version;
+-    hash = "sha256-ayWzK69iWE2z7hHiEZ7oKLXkDmH+ZFRaaMRJhHVAbl0=";
++    rev = "f53e4ade3debb20e3273df0a6a0b3e4b492ddc29";
++    hash = "sha256-U3lqsQO+b6yci4q6jze+W4tw/LA/g+hr03lzkniL5b4=";
+   };
+ 
+   outputs = [
+@@ -44,23 +46,28 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    kdePackages.extra-cmake-modules
+     doxygen
+     graphviz
+     perl
+     pkg-config
++    writableTmpDirAsHomeHook
+   ]
+-  ++ (with libsForQt5; [
++  #++ (with kdePackages; [
++  #  kdePackages.extra-cmake-modules
++  #])
++  ++ (with qt6Packages; [
+     wrapQtAppsHook
+   ]);
+ 
+-  buildInputs = with libsForQt5; [
+-    kdePackages.extra-cmake-modules
+-    __internalKF5.kcalendarcore
++  buildInputs = (with kdePackages; [
++    extra-cmake-modules
++    kcalendarcore
++  ])
++  ++ (with qt6Packages; [
+     qtbase
+-    qtpim
++    #qtpim
+     timed
+-  ];
++  ]);
+ 
+   nativeCheckInputs = [
+     tzdata
+@@ -68,12 +75,15 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
++    (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+     (lib.cmakeBool "BUILD_PLUGINS" false)
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "ENABLE_QT6" true)
+     (lib.cmakeBool "INSTALL_TESTS" false)
+-    (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+   ];
+ 
++  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   disabledTests = [
+     # Test expects to be passed a real, already existing database to test migrations. We don't have one
+@@ -90,11 +100,11 @@ stdenv.mkDerivation (finalAttrs: {
+   preCheck = ''
+     export HOME=$TMP
+     export QT_QPA_PLATFORM=minimal
+-    export QT_PLUGIN_PATH=${lib.getBin libsForQt5.qtbase}/${libsForQt5.qtbase.qtPluginPrefix}
++    export QT_PLUGIN_PATH=${lib.getBin qt6Packages.qtbase}/${qt6Packages.qtbase.qtPluginPrefix}
+   '';
+ 
+   passthru = {
+-    updateScript = gitUpdater { };
++    updateScript = unstableGitUpdater { };
+     tests.pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
+       # version field doesn't exactly match current version
+@@ -110,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
+     teams = [ lib.teams.lomiri ];
+     platforms = lib.platforms.linux;
+     pkgConfigModules = [
+-      "libmkcal-qt5"
++      "libmkcal-qt6"
+     ];
+   };
+ })
