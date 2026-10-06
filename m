@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.2.17 -> 5.2.18
-Date: Tue, 06 Oct 2026 20:19:51 +0000
-Message-ID: <571005.merged.1791317991@nixpkgs.nixlore.dev>
-In-Reply-To: <571005@nixpkgs.nixlore.dev>
-References: <571005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakersafetyd: 2.0.1 -> 3.0.0
+Date: Tue, 06 Oct 2026 20:19:55 +0000
+Message-ID: <571008.r5434118248@nixpkgs.nixlore.dev>
+In-Reply-To: <571008@nixpkgs.nixlore.dev>
+References: <571008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571008#pullrequestreview-5434118248
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ddf03f7aba3108e4e6187f153b395b9939a02139.
+Approved.
+
+Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>
