@@ -1,170 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wheelwizard: 2.5.7 -> 2.6.2
-Date: Tue, 06 Oct 2026 03:09:54 +0000
-Message-ID: <570726.patch.82dab8c04345@nixpkgs.nixlore.dev>
-In-Reply-To: <570726@nixpkgs.nixlore.dev>
-References: <570726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: request a minimal flake.nix
+Date: Tue, 06 Oct 2026 03:15:31 +0000
+Message-ID: <570710.c6008599059@nixpkgs.nixlore.dev>
+In-Reply-To: <570710@nixpkgs.nixlore.dev>
+References: <570710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570726/commits/82dab8c04345fe385372fa31b7bb5917c5b09a59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570710#issuecomment-6008599059
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/wheelwizard/deps.json   | 80 +++++++++++++++++++++++++
- pkgs/by-name/wh/wheelwizard/package.nix |  4 +-
- 2 files changed, 82 insertions(+), 2 deletions(-)
+`nixpkgs-review`, not sure if this worked correctly but it didn't throw any errors
 
-diff --git a/pkgs/by-name/wh/wheelwizard/deps.json b/pkgs/by-name/wh/wheelwizard/deps.json
-index 9f99498444b5..3db8c11a5bba 100644
---- a/pkgs/by-name/wh/wheelwizard/deps.json
-+++ b/pkgs/by-name/wh/wheelwizard/deps.json
-@@ -104,6 +104,11 @@
-     "version": "0.30.6",
-     "hash": "sha256-FhXf9ggWmWzGp6vz6vJP+ly4SOeyluP6Ic3MfCz1uUA="
-   },
-+  {
-+    "pname": "ExCSS",
-+    "version": "4.3.1",
-+    "hash": "sha256-nNn5+YEaqKSULhtDsImNEyndU/MHna7VpZNUExmo80o="
-+  },
-   {
-     "pname": "HarfBuzzSharp",
-     "version": "8.3.1.3",
-@@ -144,6 +149,11 @@
-     "version": "3.11.0",
-     "hash": "sha256-hQ2l6E6PO4m7i+ZsfFlEx+93UsLPo4IY3wDkNG11/Sw="
-   },
-+  {
-+    "pname": "Microsoft.DotNet.PlatformAbstractions",
-+    "version": "3.1.6",
-+    "hash": "sha256-RfM2qXiqdiamPkXr4IDkNc0IZSF9iTZv4uou/E7zNS0="
-+  },
-   {
-     "pname": "Microsoft.Extensions.AmbientMetadata.Application",
-     "version": "10.0.0",
-@@ -204,6 +214,11 @@
-     "version": "10.0.0",
-     "hash": "sha256-cVRZwchZofxVsHEH4VIssGFGJ6pPjzmjW2afbNtr9/Q="
-   },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyModel",
-+    "version": "8.0.0",
-+    "hash": "sha256-qkCdwemqdZY/yIW5Xmh7Exv74XuE39T8aHGHCofoVgo="
-+  },
-   {
-     "pname": "Microsoft.Extensions.Diagnostics",
-     "version": "10.0.0",
-@@ -394,6 +409,31 @@
-     "version": "0.48.1",
-     "hash": "sha256-Y1lH1TrxBua3Ux6trRUQGeSfYjE3qld6TQDz/ABy6Ws="
-   },
-+  {
-+    "pname": "ShimSkiaSharp",
-+    "version": "5.1.1",
-+    "hash": "sha256-dusvqnuofmzxcALMFAAsJK2a08H4WNjwXwWk368xau0="
-+  },
-+  {
-+    "pname": "Silk.NET.Core",
-+    "version": "2.22.0",
-+    "hash": "sha256-1aBiBwifLel9aaGI97gxbvID/XKbFm1dpVv2zm0NSEc="
-+  },
-+  {
-+    "pname": "Silk.NET.Maths",
-+    "version": "2.22.0",
-+    "hash": "sha256-wBydHf4R69A3dm8SnD82zjBd5QgwXbmipRqXtk+AjpE="
-+  },
-+  {
-+    "pname": "Silk.NET.OpenGL",
-+    "version": "2.22.0",
-+    "hash": "sha256-1XWABfBzsSg1nJzbDJ/FH140WLzjpuNTxDHNZfV85xo="
-+  },
-+  {
-+    "pname": "SkiaSharp",
-+    "version": "3.119.2",
-+    "hash": "sha256-A9F397K5FfLeOsNZacKmUh4IU/WMK60B4Z6TEtS/oqo="
-+  },
-   {
-     "pname": "SkiaSharp",
-     "version": "3.119.4",
-@@ -404,6 +444,11 @@
-     "version": "3.119.4",
-     "hash": "sha256-+uBVQFmxEH73iI5GwgvftUhAHvenpvc5GtT63HQy1Qo="
-   },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.macOS",
-+    "version": "3.119.2",
-+    "hash": "sha256-KEeGqSiyAiMbzLgH/0JkwUz/pWcL49gYB1T1YLkMPaI="
-+  },
-   {
-     "pname": "SkiaSharp.NativeAssets.macOS",
-     "version": "3.119.4",
-@@ -414,11 +459,46 @@
-     "version": "3.119.4",
-     "hash": "sha256-xLfsWBsFFpv5Qg79GIMi+5CM6YDfcg//oywNlB5Y3J0="
-   },
-+  {
-+    "pname": "SkiaSharp.NativeAssets.Win32",
-+    "version": "3.119.2",
-+    "hash": "sha256-CI6dg+MlxX8t+vbnkxtd5QE3xalMKkA8LUSudxg7TNU="
-+  },
-   {
-     "pname": "SkiaSharp.NativeAssets.Win32",
-     "version": "3.119.4",
-     "hash": "sha256-WlaYsbTh/cn/6YaN9odNtfpp8hpN52unGgGlQum0M5E="
-   },
-+  {
-+    "pname": "Svg.Animation",
-+    "version": "5.1.1",
-+    "hash": "sha256-mXcfShsZh2D9r79feD8Btv2y7kBDjsqca+0sB0/bToc="
-+  },
-+  {
-+    "pname": "Svg.Custom",
-+    "version": "5.1.1",
-+    "hash": "sha256-0wxNoAJHEXM7aH3N6hqxlIiG2sGuMKiLWuSyE80zBgY="
-+  },
-+  {
-+    "pname": "Svg.Model",
-+    "version": "5.1.1",
-+    "hash": "sha256-JnOJYoRZxnRKRdgiUbfwvz4PHDat2TyngCM7O/jN2YY="
-+  },
-+  {
-+    "pname": "Svg.SceneGraph",
-+    "version": "5.1.1",
-+    "hash": "sha256-Uag4IC+BwBgw5Dawozpl4/km9cwuL8vLDTsVJtw9098="
-+  },
-+  {
-+    "pname": "Svg.Skia",
-+    "version": "5.1.1",
-+    "hash": "sha256-P8TI6uzXppCtCBj0ctD9/T0AvDBj7O1NTXc2KGWNewk="
-+  },
-+  {
-+    "pname": "System.IO.Hashing",
-+    "version": "10.0.0",
-+    "hash": "sha256-zq3baIIsQ1kaY4CVl0vpkDcZb2ZNwT7wC0wDqzEN5oI="
-+  },
-   {
-     "pname": "System.Threading.RateLimiting",
-     "version": "8.0.0",
-diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
-index 16aa9becbea3..9344d2d4d7fa 100644
---- a/pkgs/by-name/wh/wheelwizard/package.nix
-+++ b/pkgs/by-name/wh/wheelwizard/package.nix
-@@ -14,13 +14,13 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "wheelwizard";
--  version = "2.5.7";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "TeamWheelWizard";
-     repo = "WheelWizard";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bN0GtoPrMK5+cd7pTf+uRpVab8opTkCm22m4n4Uss8o=";
-+    hash = "sha256-zFIboYTsK/dLf7zOL8mqOMWgQiuf5dwTZVtX/TYfcnM=";
-   };
-   postPatch = ''
-     rm .config/dotnet-tools.json
+```bash
+[reap@jager:~/Desktop/nixpkgs]$ nix-shell -p nixpkgs-review --run "nixpkgs-review pr 570710 --eval local"
+
+[...]
+
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs --depth=2 ed1607ddac80b4ed2d3497b5fddb9cc9f2c0dd62:refs/nixpkgs-review/0
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 2 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (2/2), 924 bytes | 924.00 KiB/s, done.
+From github.com:NixOS/nixpkgs
+ + 09bc12e4f822...ed1607ddac80 ed1607ddac80b4ed2d3497b5fddb9cc9f2c0dd62 -> refs/nixpkgs-review/0  (forced update)
+$ git worktree prune
+$ git worktree add /home/reap/.cache/nixpkgs-review/pr-570710-1/nixpkgs a8d28492c0d4df59bf73a95473c26bf4cc5ca65e
+Preparing worktree (detached HEAD a8d28492c0d4)
+Updating files: 100% (54836/54836), done.
+HEAD is now at a8d28492c0d4 Revert "treewide: drop unused lua input" (#570699)
+Local evaluation for computing rebuilds
+$ nix-eval-jobs --workers 6 --max-memory-size 2048 --no-instantiate --extra-experimental-features nix-command --option lint-url-literals fatal --nix-path 'nixpkgs=/home/reap/.cache/nixpkgs-review/pr-570710-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-3097343-1490419539/nix-shell-3112222-1141814834/tmplxa7lp23' --no-allow-import-from-derivation --expr 'import /nix/store/39kxik7srx43xc2hwwbk49ccycsxrx4q-nixpkgs-review-4.0.0/lib/python3.14/site-packages/nixpkgs_review/nix/listPackages.nix { systems = builtins.fromJSON '"'"''"'"'["x86_64-linux"]'"'"''"'"'; pkgs = null; }'
+$ git checkout ed1607ddac80b4ed2d3497b5fddb9cc9f2c0dd62
+Previous HEAD position was a8d28492c0d4 Revert "treewide: drop unused lua input" (#570699)
+HEAD is now at ed1607ddac80 Merge 3df0b1b4cd65fb9f250f98cb3b88ab8e65528126 into a8d28492c0d4df59bf73a95473c26bf4cc5ca65e
+$ nix-eval-jobs --workers 6 --max-memory-size 2048 --no-instantiate --meta --extra-experimental-features nix-command --option lint-url-literals fatal --nix-path 'nixpkgs=/home/reap/.cache/nixpkgs-review/pr-570710-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-3097343-1490419539/nix-shell-3112222-1141814834/tmplxa7lp23' --no-allow-import-from-derivation --expr 'import /nix/store/39kxik7srx43xc2hwwbk49ccycsxrx4q-nixpkgs-review-4.0.0/lib/python3.14/site-packages/nixpkgs_review/nix/listPackages.nix { systems = builtins.fromJSON '"'"''"'"'["x86_64-linux"]'"'"''"'"'; pkgs = null; }'
+--------- Impacted packages on 'x86_64-linux' ---------
+$ nix-eval-jobs --workers 6 --max-memory-size 2048 --extra-experimental-features nix-command --option lint-url-literals fatal --nix-path 'nixpkgs=/home/reap/.cache/nixpkgs-review/pr-570710-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-3097343-1490419539/nix-shell-3112222-1141814834/tmplxa7lp23' --no-allow-import-from-derivation --expr '(import /nix/store/39kxik7srx43xc2hwwbk49ccycsxrx4q-nixpkgs-review-4.0.0/lib/python3.14/site-packages/nixpkgs_review/nix/evalAttrs.nix { attr-json = /tmp/nix-shell-3097343-1490419539/nix-shell-3112222-1141814834/tmp65syc2bl; include-tests = false; })' --apply 'd: { inherit (d) exists broken; }'
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/570710
+--------- Report for 'x86_64-linux' ---------
+Logs can be found under:
+/home/reap/.cache/nixpkgs-review/pr-570710-1/logs
+
+$ /nix/store/1mv3qz005gkbalxfghk4y3s8ayv4d2dl-bash-interactive-5.3p15/bin/bash
+```
