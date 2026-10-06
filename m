@@ -1,17 +1,35 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.4.1 -> 1.5.0
-Date: Tue, 06 Oct 2026 16:50:07 +0000
-Message-ID: <570102.c6021104771@nixpkgs.nixlore.dev>
-In-Reply-To: <570102@nixpkgs.nixlore.dev>
-References: <570102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Tue, 06 Oct 2026 17:08:10 +0000
+Message-ID: <570459.rc4198246911@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570102#issuecomment-6021104771
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4198246911
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tested running the binary in a terminal directly, that didn't work (it has never previously). I ran the nixos test interactively and it works fine, animation included. :)
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +58,52 @@ buildPythonPackage rec {
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    ninja
+> +    pytest-xdist
+> +    scipy
+> +    graphviz
+> +    torchvision
+> +  ];
 
-How did you do that?
+```suggestion
+  nativeCheckInputs = [
+    graphviz
+    ninja
+    pytest-xdist
+    pytestCheckHook
+    scipy
+  ];
+```
