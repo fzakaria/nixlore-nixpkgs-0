@@ -1,17 +1,15 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bartender: 6.5.2 -> 6.6.2
-Date: Tue, 06 Oct 2026 05:14:40 +0000
-Message-ID: <570750.r5424047524@nixpkgs.nixlore.dev>
-In-Reply-To: <570750@nixpkgs.nixlore.dev>
-References: <570750@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: duckdb, aarch64 on hydra: log limit exceeded
+Date: Tue, 06 Oct 2026 05:14:42 +0000
+Message-ID: <570642.closed.1791263682@nixpkgs.nixlore.dev>
+In-Reply-To: <570642@nixpkgs.nixlore.dev>
+References: <570642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570750#pullrequestreview-5424047524
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570642
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+Closed.
