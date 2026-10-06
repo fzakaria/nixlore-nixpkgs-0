@@ -1,92 +1,147 @@
 From: "Giovanni Bassi" <giggio@giggio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.pyamdgpuinfo: init at 2.1.8
-Date: Tue, 06 Oct 2026 03:41:31 +0000
-Message-ID: <570735.patch.04c4ba5ce64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] nvitop: move to python3Packages
+Date: Tue, 06 Oct 2026 03:41:32 +0000
+Message-ID: <570735.patch.9815aa650098@nixpkgs.nixlore.dev>
 In-Reply-To: <570735@nixpkgs.nixlore.dev>
 References: <570735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/04c4ba5ce64fe9dadac7879e588a9025508261a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/9815aa650098f71b45ed1318f834865c6384006d
 X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+lnxlink's gpu module imports nvitop as a library, which the by-name
+application does not allow. Move the definition to python-modules and
+make the by-name entry toPythonApplication of it, as the Python section
+of the manual recommends for packages that are both. No change to the
+package itself.
 ---
- .../python-modules/pyamdgpuinfo/default.nix   | 53 +++++++++++++++++++
+ pkgs/by-name/nv/nvitop/package.nix            | 44 +---------------
+ .../python-modules/nvitop/default.nix         | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyamdgpuinfo/default.nix
+ 3 files changed, 56 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nvitop/default.nix
 
-diff --git a/pkgs/development/python-modules/pyamdgpuinfo/default.nix b/pkgs/development/python-modules/pyamdgpuinfo/default.nix
+diff --git a/pkgs/by-name/nv/nvitop/package.nix b/pkgs/by-name/nv/nvitop/package.nix
+index e35d65e2f82d..30e8c875cf8a 100644
+--- a/pkgs/by-name/nv/nvitop/package.nix
++++ b/pkgs/by-name/nv/nvitop/package.nix
+@@ -1,43 +1,3 @@
+-{
+-  lib,
+-  python3Packages,
+-  fetchFromGitHub,
+-  versionCheckHook,
+-}:
++{ python3Packages }:
+ 
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "nvitop";
+-  version = "1.7.2";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "XuehaiPan";
+-    repo = "nvitop";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-Lwtp9VLLk+7hz9o3RBpKhdazacxsWBqkv30k7Fwxdoo=";
+-  };
+-
+-  build-system = with python3Packages; [ setuptools ];
+-
+-  pythonRelaxDeps = [ "nvidia-ml-py" ];
+-
+-  dependencies = with python3Packages; [
+-    psutil
+-    nvidia-ml-py
+-  ];
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "nvitop" ];
+-
+-  meta = {
+-    description = "Interactive NVIDIA-GPU process viewer, the one-stop solution for GPU process management";
+-    homepage = "https://github.com/XuehaiPan/nvitop";
+-    changelog = "https://github.com/XuehaiPan/nvitop/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ GaetanLepage ];
+-    platforms = with lib.platforms; linux;
+-  };
+-})
++python3Packages.toPythonApplication python3Packages.nvitop
+diff --git a/pkgs/development/python-modules/nvitop/default.nix b/pkgs/development/python-modules/nvitop/default.nix
 new file mode 100644
-index 000000000000..de04f28a9ede
+index 000000000000..eb4df6cfe725
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyamdgpuinfo/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/nvitop/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
++  versionCheckHook,
 +
 +  # build-system
-+  cython,
 +  setuptools,
-+  wheel,
 +
-+  # buildInputs
-+  libdrm,
++  # dependencies
++  nvidia-ml-py,
++  psutil,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyamdgpuinfo";
-+  version = "2.1.8";
++  pname = "nvitop";
++  version = "1.7.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-44mYHwC/Qv3kEjOViiHGKIhTpGx9/nsGKyq+BUz7HXs=";
++  src = fetchFromGitHub {
++    owner = "XuehaiPan";
++    repo = "nvitop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Lwtp9VLLk+7hz9o3RBpKhdazacxsWBqkv30k7Fwxdoo=";
 +  };
 +
-+  # The Cython extension is compiled against libdrm's amdgpu headers, which upstream looks for at the
-+  # Debian/Arch location.
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'include_dirs=["/usr/include/libdrm"]' 'include_dirs=["${libdrm.dev}/include/libdrm"]'
-+  '';
++  build-system = [ setuptools ];
 +
-+  build-system = [
-+    cython
-+    setuptools
-+    wheel
++  pythonRelaxDeps = [ "nvidia-ml-py" ];
++
++  dependencies = [
++    psutil
++    nvidia-ml-py
 +  ];
 +
-+  buildInputs = [ libdrm ];
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
 +
-+  # Upstream ships no test suite, and reading GPU stats needs an AMD card anyway.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyamdgpuinfo" ];
++  pythonImportsCheck = [ "nvitop" ];
 +
 +  meta = {
-+    description = "AMD GPU stats";
-+    homepage = "https://github.com/mark9064/pyamdgpuinfo";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ giggio ];
-+    platforms = lib.platforms.linux;
++    description = "Interactive NVIDIA-GPU process viewer, the one-stop solution for GPU process management";
++    homepage = "https://github.com/XuehaiPan/nvitop";
++    changelog = "https://github.com/XuehaiPan/nvitop/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3;
++    mainProgram = "nvitop";
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    platforms = with lib.platforms; linux;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a7949a44d609..cf75a1d0119a 100644
+index cf75a1d0119a..e1d12d7ac73f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14780,6 +14780,8 @@ self: super: with self; {
+@@ -12618,6 +12618,8 @@ self: super: with self; {
  
-   pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio { };
+   nvidia-resiliency-ext = callPackage ../development/python-modules/nvidia-resiliency-ext { };
  
-+  pyamdgpuinfo = callPackage ../development/python-modules/pyamdgpuinfo { };
++  nvitop = callPackage ../development/python-modules/nvitop { };
 +
-   pyamg = callPackage ../development/python-modules/pyamg { };
+   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
  
-   pyaml = callPackage ../development/python-modules/pyaml { };
+   nvsmi = callPackage ../development/python-modules/nvsmi { };
