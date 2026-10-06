@@ -1,51 +1,63 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pktgen: fix gcc16 build and drop unused inputs
-Date: Tue, 06 Oct 2026 09:38:10 +0000
-Message-ID: <570823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pktgen: fix gcc16 build and drop unused inputs
+Date: Tue, 06 Oct 2026 09:38:11 +0000
+Message-ID: <570823.patch.6a85d5fafade@nixpkgs.nixlore.dev>
+In-Reply-To: <570823@nixpkgs.nixlore.dev>
+References: <570823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570823/commits/6a85d5fafadebe7fb5cc3d4f372d1af5b6909fe2
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lua in pktgen has been disabled by default since a good while back and no one seem to be complaining about it (users can still very easily enable it with overrides)
-
-ref https://github.com/NixOS/nixpkgs/issues/570322
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570823
-base-commit: d2ec4682ecd28b874f14b7701755ab5fcf9e4cdc
+ pkgs/by-name/pk/pktgen/package.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/pk/pktgen/package.nix b/pkgs/by-name/pk/pktgen/package.nix
+index e4cb6944c325..695a5778084e 100644
+--- a/pkgs/by-name/pk/pktgen/package.nix
++++ b/pkgs/by-name/pk/pktgen/package.nix
+@@ -8,10 +8,8 @@
+   dpdk,
+   libbsd,
+   libpcap,
+-  lua5_3,
+   numactl,
+   util-linux,
+-  which,
+   nix-update-script,
+ }:
+ 
+@@ -39,15 +37,14 @@ stdenv.mkDerivation (finalAttrs: {
+     dpdk
+     libbsd
+     libpcap
+-    lua5_3
+     numactl
+-    which
+   ];
+ 
+   env = {
+     RTE_SDK = dpdk;
+     NIX_CFLAGS_COMPILE = toString [
+       "-Wno-error=sign-compare"
++      "-Wno-error=unused-but-set-variable"
+     ];
+     # requires symbols from this file
+     NIX_LDFLAGS = "-lrte_net_bond";
+@@ -57,12 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace lib/common/lscpu.h --replace /usr/bin/lscpu ${lib.getExe' util-linux "lscpu"}
+   '';
+ 
+-  postInstall = ''
+-    # meson installs unneeded files with conflicting generic names, such as
+-    # include/cli.h and lib/liblua.so.
+-    rm -rf $out/include $out/lib
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
