@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [26.05] libsecret: fix build on darwin
-Date: Tue, 06 Oct 2026 21:03:48 +0000
-Message-ID: <570906.closed.1791320628@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 21:03:50 +0000
+Message-ID: <570906.reopened.1791320630@nixpkgs.nixlore.dev>
 In-Reply-To: <570906@nixpkgs.nixlore.dev>
 References: <570906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
