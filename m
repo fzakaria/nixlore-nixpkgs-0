@@ -1,227 +1,51 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Vendored copies of libz in Rust crates
-Date: Tue, 06 Oct 2026 17:23:27 +0000
-Message-ID: <570946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.44-50 -> 2.44-57, fixes CVE-2026-89092, CVE-2026-97399
+Date: Tue, 06 Oct 2026 17:24:10 +0000
+Message-ID: <570947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570946
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570947
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**The checklists in this issue are *not* actively being maintained. Updating them is fine, but these fixes are primarily being tracked as build failures. It is okay if your PR is not linked to a given checkbox.**
+No exposure on standard NixOS installations itself, the first affects nscd (we do nsncd these days), the second affects powerpc.
 
-Tracking issue for pre-active fixing of packages affected by https://github.com/NixOS/nixpkgs/pull/537108
+Given non-NixOS usage and cross-builds to exotic platforms are a thing, we should patch it anyways.
 
-This list might contain false-positives, because cargo-auditable is not 100% accurate at recording dependencies.
+## Things done
 
-# Packages
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-* [ ] `aiken`
-* [ ] `amber-lang`
-* [ ] `amp`
-* [ ] `asfa`
-* [ ] `ashell`
-* [ ] `autokuma`
-* [ ] `av1an-unwrapped`
-* [ ] `bleur`
-* [ ] `blightmud`
-* [ ] `blightmud-tts`
-* [ ] `blockstream-electrs`
-* [ ] `bootc`
-* [ ] `bounty`
-* [ ] `buckle`
-* [ ] `cargo-bisect-rustc`
-* [ ] `cargo-bitbake`
-* [ ] `cargo-c`
-* [ ] `cargo-cache`
-* [ ] `cargo-crev`
-* [ ] `cargo-geiger`
-* [ ] `cargo-leptos`
-* [ ] `cargo-outdated`
-* [ ] `cargo-plumbing`
-* [ ] `cargo-preflight`
-* [ ] `cargo-public-api`
-* [ ] `cargo-release`
-* [ ] `cargo-tarpaulin`
-* [ ] `cargo-udeps`
-* [ ] `cargo-ui`
-* [ ] `cargo-unused-features`
-* [ ] `cargo-vet`
-* [ ] `clipcat`
-* [ ] `cloud-hypervisor`
-* [ ] `cocogitto`
-* [ ] `code2prompt`
-* [ ] `codeberg-cli`
-* [ ] `commit-notifier`
-* [ ] `committed`
-* [ ] `convco`
-* [ ] `couchbase-shell`
-* [ ] `crabz`
-* [ ] `crates-tui`
-* [ ] `delta`
-* [ ] `deno`
-* [ ] `dioxionary`
-* [ ] `dioxus-cli`
-* [ ] `electrs`
-* [ ] `elmPackages.elm-json`
-* [ ] `emissary`
-* [ ] `ethersync`
-* [ ] `fff-mcp`
-* [ ] `finalfrontier`
-* [ ] `framework-tool`
-* [ ] `framework-tool-tui`
-* [ ] `fselect`
-* [ ] `gephgui-wry`
-* [ ] `gex`
-* [ ] `gfold`
-* [ ] `git-absorb`
-* [ ] `git-branchless`
-* [ ] `git-chain`
-* [ ] `git-cliff`
-* [ ] `git-graph`
-* [ ] `git-instafix`
-* [ ] `git-interactive-rebase-tool`
-* [ ] `git-metrics`
-* [ ] `git-ps-rs`
-* [ ] `git-quickfix`
-* [ ] `git-stack`
-* [ ] `git-statuses`
-* [ ] `git-together`
-* [ ] `git-workspace`
-* [ ] `gitlogue`
-* [ ] `gitoxide`
-* [ ] `gitpulsar`
-* [ ] `gitrs`
-* [ ] `gitui`
-* [ ] `goldboot`
-* [ ] `h5v`
-* [ ] `hayabusa-sec`
-* [ ] `hck`
-* [ ] `heatseeker`
-* [ ] `himalaya`
-* [ ] `hk`
-* [ ] `http-nu`
-* [ ] `hurl`
-* [ ] `iay`
-* [ ] `idescriptor`
-* [ ] `ironbar`
-* [ ] `ivyterm`
-* [ ] `josh`
-* [ ] `joshuto`
-* [ ] `journaldriver`
-* [ ] `kafka-delta-ingest`
-* [ ] `kftray`
-* [ ] `klipper-estimator`
-* [ ] `knope`
-* [ ] `koji`
-* [ ] `komac`
-* [ ] `krankerl`
-* [ ] `lan-mouse`
-* [ ] `lapce`
-* [ ] `leftwm-theme`
-* [ ] `leo-lang`
-* [ ] `libsignal-ffi`
-* [ ] `lighthouse`
-* [ ] `lsd`
-* [ ] `lstr`
-* [ ] `lua51Packages.lux-lua`
-* [ ] `lua52Packages.lux-lua`
-* [ ] `lua53Packages.lux-lua`
-* [ ] `lua54Packages.lux-lua`
-* [ ] `lua55Packages.lux-lua`
-* [ ] `luaPackages.lux-lua`
-* [ ] `luajitPackages.lux-lua`
-* [ ] `lux-cli`
-* [ ] `maa-cli`
-* [ ] `matrix-conduit`
-* [ ] `matrix-continuwuity`
-* [ ] `matrix-tuwunel`
-* [ ] `mdbook-plugins`
-* [ ] `meli`
-* [ ] `nbted`
-* [ ] `nodtool`
-* [ ] `nushell`
-* [ ] `nushellPlugins.gstat`
-* [ ] `nushellPlugins.query`
-* [ ] `oci2git`
-* [ ] `openapi-tui`
-* [ ] `packetry`
-* [ ] `packsquash`
-* [ ] `parseable`
-* [ ] `passless`
-* [ ] `pesde`
-* [ ] `pijul`
-* [ ] `pineflash`
-* [ ] `pls`
-* [ ] `polkadot`
-* [ ] `pr-tracker`
-* [ ] `prefetch-npm-deps`
-* [ ] `prisma-engines`
-* [ ] `prisma-engines_6`
-* [ ] `prisma-engines_7`
-* [ ] `prr`
-* [ ] `pullomatic`
-* [ ] `radicle-artifact`
-* [ ] `radicle-httpd`
-* [ ] `rainfrog`
-* [ ] `refinery-cli`
-* [ ] `reindeer`
-* [ ] `release-plz`
-* [ ] `reth`
-* [ ] `rink`
-* [ ] `ripasso-cursive`
-* [ ] `rover`
-* [ ] `rq`
-* [ ] `rsonpath`
-* [ ] `rucola`
-* [ ] `ruffle`
-* [ ] `rustus`
-* [ ] `rye`
-* [ ] `sail`
-* [ ] `schemamap`
-* [ ] `selfci`
-* [ ] `sentry-cli`
-* [ ] `sequoia-git`
-* [ ] `sheldon`
-* [x] `smeagol` #571265
-* [ ] `snowemu`
-* [ ] `solana-agave`
-* [ ] `solana-cli`
-* [ ] `sonic-server`
-* [ ] `spr`
-* [ ] `stalwart`
-* [ ] `stalwart-mail`
-* [ ] `stalwart_0_15`
-* [ ] `stalwart_0_16`
-* [ ] `starship-jj`
-* [ ] `static-web-server`
-* [ ] `stax`
-* [ ] `steel-language-server`
-* [ ] `stgit`
-* [ ] `teamtype`
-* [ ] `tectonic-unwrapped`
-* [ ] `tenere`
-* [ ] `terminal-typeracer`
-* [ ] `tiny-wii-backup-manager`
-* [ ] `tuicr`
-* [ ] `unftp`
-* [ ] `utpm`
-* [ ] `vector`
-* [ ] `wallust`
-* [ ] `wally`
-* [ ] `warpgate`
-* [ ] `weave`
-* [ ] `windmill`
-* [ ] `workset`
-* [ ] `wyvern`
-* [ ] `yek`
-* [ ] `zed-discord-presence`
-* [ ] `zee`
-* [ ] `zellij-unwrapped`
-* [ ] `zenoh-backend-filesystem`
-* [ ] `zenoh-backend-rocksdb`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570946
+GitHub: https://github.com/NixOS/nixpkgs/pull/570947
+base-commit: 5b3f768efa582a4e0fc0eca696a6723238ee20ac
