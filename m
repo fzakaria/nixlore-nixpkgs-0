@@ -1,56 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-rover: 2026.2.1 -> 2026.2.3
-Date: Tue, 06 Oct 2026 04:06:42 +0000
-Message-ID: <570745.patch.b75f3cfe6c63@nixpkgs.nixlore.dev>
-In-Reply-To: <570745@nixpkgs.nixlore.dev>
-References: <570745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AGENTS.md: add instructions for LLMs
+Date: Tue, 06 Oct 2026 04:10:53 +0000
+Message-ID: <570711.c6009162575@nixpkgs.nixlore.dev>
+In-Reply-To: <570711@nixpkgs.nixlore.dev>
+References: <570711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570745/commits/b75f3cfe6c6377b0df085ad028994205d31dfd00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570711#issuecomment-6009162575
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-rover/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+I understand that a decision was made in the past but I think it would be worth reconsidering it as a guardrail to help curb slop issues and PRs. To add more a more programmers are using LLMs to the point where future generations of programmers are being taught how to program with gen ai tools from college. This probably also includes autonomous agent loops like GrokBot, Muse, and Dots.
 
-diff --git a/pkgs/by-name/ru/rust-rover/package.nix b/pkgs/by-name/ru/rust-rover/package.nix
-index edefcec6e2a9..3c3821251b4e 100644
---- a/pkgs/by-name/ru/rust-rover/package.nix
-+++ b/pkgs/by-name/ru/rust-rover/package.nix
-@@ -19,16 +19,16 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.1.tar.gz";
--      hash = "sha256-/XuqMqaynPhnu4r8BewAHh/KdAgngZJUFhG9XT9IL1s=";
-+      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.3.tar.gz";
-+      hash = "sha256-+sDVAwcwHs22mZj+6zOPEoepbpwC0gUWXsTh2MDtQKY=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.1-aarch64.tar.gz";
--      hash = "sha256-M90sp/Coyb49V87gX9AVP7C087HkxrTo5ZN4I3RrpNw=";
-+      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.3-aarch64.tar.gz";
-+      hash = "sha256-ki+LKA8VBo6rvNcx5/IFmYDYJ1MPfvC0TvwKWRG/Yjg=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.1-aarch64.dmg";
--      hash = "sha256-vz7DY+BgjLYIBE5KUCJ7AuZtMTppEuHmcTJOOT+ElRM=";
-+      url = "https://download.jetbrains.com/rustrover/RustRover-2026.2.3-aarch64.dmg";
-+      hash = "sha256-f1yhrXV4YGwYJnG5hxYO/YCITDvptV6f63axFQ2AKd0=";
-     };
-   };
-   # update-script-end: urls
-@@ -42,8 +42,8 @@ jetbrains.mkJetBrainsProduct {
-   product = "RustRover";
- 
-   # update-script-start: version
--  version = "2026.2.1";
--  buildNumber = "262.9437.161";
-+  version = "2026.2.3";
-+  buildNumber = "262.10968.75";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+- https://www.engineering.columbia.edu/about/news/adapting-computer-science-education-changing-tech-landscape
+- https://www.mines.edu/news/all-news/2026/computer-science-curriculum-tackles-ais-growing-influence-head-on-.html
+- https://www.boisestate.edu/coen-cs/2025/07/25/computer-science-education-in-the-age-of-ai/
+
+I personally think I have done a decent job capturing the intent behind https://github.com/NixOS/nixpkgs/pull/544374 and other issues I found while meeting gen ai  users half way as coding harnesses auto inject AGENTS.md content into context. 
+
+That said, this part of the issue didn't quite make sense to me. 
+
+> Including an AGENTS.md has become a social signal for how friendly a project is to AI contributions. Several long-time contributors have expressed that they would feel less interested in contributing to nixpkgs if the project began to "signal" in this way. What's more, even if we did accept the file, the exact contents are controversial, as demonstrated by the multiple PRs and suggested changes. If individual contributors find value in an AGENTS.md, gitignoring it allows them to include it themselves.
+
+Nixpkgs already accepts LLM assisted commits and the contents of the AGENTS.md being auto injected into the coding harness's context actively signals against being overly friendly with AI contribution. It also adds a way to signal PRs that have not been properly reviewed as well. https://github.com/NixOS/nixpkgs/pull/570711/changes#diff-a54ff182c7e8acf56acfd6e4b9c3ff41e2c41a31c9b211b2deb9df75d9a478f9R17-R25
