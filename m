@@ -1,56 +1,15 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.7.6 -> 6.7.7
-Date: Tue, 06 Oct 2026 23:15:02 +0000
-Message-ID: <571098.patch.f5db1725e303@nixpkgs.nixlore.dev>
-In-Reply-To: <571098@nixpkgs.nixlore.dev>
-References: <571098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.cqueues: 20200726.52-0 -> 20261006.52-0
+Date: Tue, 06 Oct 2026 23:17:34 +0000
+Message-ID: <571065.merged.1791328654@nixpkgs.nixlore.dev>
+In-Reply-To: <571065@nixpkgs.nixlore.dev>
+References: <571065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571098/commits/f5db1725e30347e45ac1852f31ac7467c6e4b6ad
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571065
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 6170e97e8ac7..52ad6fb4aa49 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,7 +13,7 @@
- }:
- let
-   php = php85;
--  version = "6.7.6";
-+  version = "6.7.7";
- 
-   # Release tarball contains translations downloaded from crowdin
-   releaseTarball = fetchzip {
-@@ -31,7 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v9Bfd8bQemO4jkLg+KHLkjJupqOKoa+7wh19hzdxKeQ=";
-+    hash = "sha256-8svaK8jvsR4jCbkSFzWg8Q3jX/zYL10SJzR3hGMBBDY=";
-   };
- 
-   buildInputs = [ php ];
-@@ -49,13 +49,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname src version;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-Ne0twRNAuTx9wJOEa2bvEIuBNkChveg/9YAMR33PNhQ=";
-+    vendorHash = "sha256-WxBC8zg954mYoCuXOJh+UFXFU7fXAZcfpwWPxbUWXao=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
--    hash = "sha256-JEpMwD18zCccRKLw7S3tfBrwLd/RcSbf7SOM0Y9sN8k=";
-+    hash = "sha256-8OBn/SM9ccJ0viA7edDiSz9HX+r92SmQZY+0gX6UgPc=";
-   };
- 
-   preInstall = ''
+Merged into master as 8e6e44a890ff07c23a27ef6a616a348730839ea2.
