@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages.clang: remove Perl and Python from out and lib for the Darwin bootstrap
-Date: Tue, 06 Oct 2026 07:14:47 +0000
-Message-ID: <570320.c6011332034@nixpkgs.nixlore.dev>
-In-Reply-To: <570320@nixpkgs.nixlore.dev>
-References: <570320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
+Date: Tue, 06 Oct 2026 07:38:59 +0000
+Message-ID: <570513.rc4192732059@nixpkgs.nixlore.dev>
+In-Reply-To: <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
+References: <570513@nixpkgs.nixlore.dev> <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570320#issuecomment-6011332034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513#discussion_r4192732059
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't want to delay this PR, as working `stdenv` is pretty important even on the staging branch, and it was broken almost 5 days ago.
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -638,11 +644,13 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+>  
+>    env = {
+>      VLLM_REQUIRE_RUST_FRONTEND = "1";
+> +    VLLM_VERSION_OVERRIDE = "${finalAttrs.version}";
+
+```suggestion
+    VLLM_VERSION_OVERRIDE = finalAttrs.version;
+```
+It's already a string.
