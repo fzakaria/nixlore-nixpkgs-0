@@ -1,27 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 3.2.1 -> 3.3.0
-Date: Tue, 06 Oct 2026 11:38:08 +0000
-Message-ID: <570797.rc4194774238@nixpkgs.nixlore.dev>
-In-Reply-To: <570797.patch.6bcdbf25ca1f@nixpkgs.nixlore.dev>
-References: <570797@nixpkgs.nixlore.dev> <570797.patch.6bcdbf25ca1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: install man pages
+Date: Tue, 06 Oct 2026 11:38:13 +0000
+Message-ID: <570765.c6015430164@nixpkgs.nixlore.dev>
+In-Reply-To: <570765@nixpkgs.nixlore.dev>
+References: <570765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570797#discussion_r4194774238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570765#issuecomment-6015430164
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-> @@ -162,14 +157,17 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-> [...]
->        whoosh-compat
->        zxing-cpp
->      ]
-> +    ++ celery.optional-dependencies.redis
->      ++ django-allauth.optional-dependencies.mfa
->      ++ django-allauth.optional-dependencies.socialaccount
->      ++ gotenberg-client.optional-dependencies.httpx
-> +    ++ ocrmypdf.optional-dependencies.heic or [ ]
+## :white_check_mark: `nixpkgs-review` result
 
-We shoudl add that to ocrmypdf or at least add a todo here
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570765`
+Commit: [`072b496832f16d1fc09b2f7ea11207fc3b525913`](https://github.com/NixOS/nixpkgs/commit/072b496832f16d1fc09b2f7ea11207fc3b525913) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/072b496832f16d1fc09b2f7ea11207fc3b525913..pull/570765/head))
+Merge: [`a48222534b280e9607d0a08b19349598de4d1019`](https://github.com/NixOS/nixpkgs/commit/a48222534b280e9607d0a08b19349598de4d1019)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37456827391/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pay-respects
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pay-respects
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pay-respects
