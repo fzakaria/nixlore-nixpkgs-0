@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.4-10522
-Date: Mon, 05 Oct 2026 17:07:10 +0000
-Message-ID: <509379.rc4186657563@nixpkgs.nixlore.dev>
-In-Reply-To: <509379.rc3779620819@nixpkgs.nixlore.dev>
-References: <509379@nixpkgs.nixlore.dev> <509379.rc3779620819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unxip: init at 3.3
+Date: Tue, 06 Oct 2026 10:59:35 +0000
+Message-ID: <509238.c6014798926@nixpkgs.nixlore.dev>
+In-Reply-To: <509238@nixpkgs.nixlore.dev>
+References: <509238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#discussion_r4186657563
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509238#issuecomment-6014798926
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    "--enable-fast"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Reference implementation of the open-source tape filesystem standard ltfs";
-> +    homepage = "https://github.com/LinearTapeFileSystem/ltfs";
-> +    license = lib.licenses.bsd3;
-> +    platforms = with lib.platforms; linux ++ darwin ++ freebsd ++ netbsd;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Either way, the `with lib.platforms;` is a bad idea since `darwin` is actually an attribute of `pkgs`, so adding `darwin` to the arg list would break this line of code
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7705
