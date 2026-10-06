@@ -1,36 +1,49 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmium-tool: fix license
-Date: Tue, 06 Oct 2026 20:24:00 +0000
-Message-ID: <571029.patch.d6a4a20324b5@nixpkgs.nixlore.dev>
-In-Reply-To: <571029@nixpkgs.nixlore.dev>
-References: <571029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php86Extensions.yaml: mark broken
+Date: Tue, 06 Oct 2026 20:24:02 +0000
+Message-ID: <571030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571029/commits/d6a4a20324b55c4a52836aa49904343f1dad63de
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571030
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/os/osmium-tool/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+In preparation for https://github.com/NixOS/nixpkgs/pull/570303
 
-diff --git a/pkgs/by-name/os/osmium-tool/package.nix b/pkgs/by-name/os/osmium-tool/package.nix
-index 0d6e69ac720a..05b479d21564 100644
---- a/pkgs/by-name/os/osmium-tool/package.nix
-+++ b/pkgs/by-name/os/osmium-tool/package.nix
-@@ -57,11 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Multipurpose command line tool for working with OpenStreetMap data based on the Osmium library";
-     homepage = "https://osmcode.org/osmium-tool/";
-     changelog = "https://github.com/osmcode/osmium-tool/blob/v${finalAttrs.version}/CHANGELOG.md";
--    license = with lib.licenses; [
--      gpl3Plus
--      mit
--      bsd3
--    ];
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ das-g ];
-     teams = [ lib.teams.geospatial ];
-     mainProgram = "osmium";
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571030
+base-commit: 89b910498aec952a955becb0c9d8edc6e813856f
