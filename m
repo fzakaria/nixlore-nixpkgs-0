@@ -1,32 +1,50 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fittrackee: disable test that throws an exception deliberately
-Date: Tue, 06 Oct 2026 01:34:06 +0000
-Message-ID: <570694.c6007508097@nixpkgs.nixlore.dev>
-In-Reply-To: <570694@nixpkgs.nixlore.dev>
-References: <570694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvswitch: print logs when tests fail
+Date: Tue, 06 Oct 2026 01:39:47 +0000
+Message-ID: <570697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570694#issuecomment-6007508097
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570697
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > huh this is odd the tests have always passed for me, can you help me understand how to replicate the failure?
-> 
->     1. Check out current master (unstable)
-> 
->     2. Build the package: `nix-build -A fittrackee`
-> 
->     3. Observe:
-> 
-> 
-> > =========================== short test summary info ============================
-> > FAILED fittrackee/tests/users/test_users_utils.py::TestDecodeUserToken::test_it_raises_error_when_token_body_is_invalid - jwt.exceptions.DecodeError: Invalid payload padding
-> > =========== 1 failed, 3820 passed, 120 warnings in 534.14s (0:08:54) ===========
+Dump the test directory on failure like ovn does. This should help us
+debugging test failures when they happen.
 
-Ah ok I guess an underlying library has changed the exception raised as it's not looking for a DecodeError
+## Things done
 
-https://codeberg.org/FitTrackee/FitTrackee/src/tag/v1.3.5/fittrackee/tests/users/test_users_utils.py#L279-L283
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Taking a look now
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570697
+base-commit: 1a4a2cfed97c08c551ccfb891008adbb95b19f5b
