@@ -1,65 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jorenar" <Jorenar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kata-runtime: 3.32.0 -> 4.2.0
-Date: Tue, 06 Oct 2026 22:36:28 +0000
-Message-ID: <571093.patch.0662ed08c3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <571093@nixpkgs.nixlore.dev>
-References: <571093@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_podman_5.8.9_=E2=86=92_6.1.4?=
+Date: Tue, 06 Oct 2026 22:37:28 +0000
+Message-ID: <571094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571093/commits/0662ed08c3f3ac04415fdeb6036a8dfb89791771
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571094
+X-GitHub-Login: Jorenar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kata-runtime/kata-images.nix | 4 ++--
- pkgs/by-name/ka/kata-runtime/package.nix     | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ka/kata-runtime/kata-images.nix b/pkgs/by-name/ka/kata-runtime/kata-images.nix
-index 70a02f5140ea..e87a0a300d06 100644
---- a/pkgs/by-name/ka/kata-runtime/kata-images.nix
-+++ b/pkgs/by-name/ka/kata-runtime/kata-images.nix
-@@ -10,11 +10,11 @@ let
-   images = {
-     x86_64-linux = {
-       suffix = "amd64";
--      hash = "sha256-ea4/6xjuoiqFebGF+NegGa4B+3Imf/4uULfQbJxqKtc=";
-+      hash = "sha256-1VubfkSGdDelVp0hhPGbi83w2ZxZnuM80p3rBHTnZns=";
-     };
-     aarch64-linux = {
-       suffix = "arm64";
--      hash = "sha256-cPx6uHXyMZ0x56dLUKx91FjhgkJaYW0nUtLrnfHz0as=";
-+      hash = "sha256-g2UEIPGyizEZKoIlg+ZeUX6mZcb+E9qYpXyY/hsGq20=";
-     };
-   };
- 
-diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-index 04498d216120..3f5229a86a94 100644
---- a/pkgs/by-name/ka/kata-runtime/package.nix
-+++ b/pkgs/by-name/ka/kata-runtime/package.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  version = "3.32.0";
-+  version = "4.2.0";
- 
-   kata-images-all = callPackage ./kata-images.nix { inherit version; };
- 
-@@ -39,12 +39,12 @@ buildGoModule rec {
-     owner = "kata-containers";
-     repo = "kata-containers";
-     rev = version;
--    hash = "sha256-dnbzjYDKeAp0wFQcO5VK71vkf7ubVK5Lh9R9jjuro28=";
-+    hash = "sha256-afEm5lcXD4qC2Ezhx7wyZXD5pj4uLPoSnJrvFJL+7qU=";
-   };
- 
-   sourceRoot = "${src.name}/src/runtime";
- 
--  vendorHash = "sha256-HAWobIcqwHL7jgawpOk1ZNx6vG8NApF5Nn60eZ9Fc1c=";
-+  vendorHash = "sha256-4xSlafTf/CccSWiSs3S56xIt1hzG+U+7jxIawbTyj8k=";
- 
-   makeFlags = [
-     "PREFIX=${placeholder "out"}"
+- Unstable (26.11)
+
+### Package name
+
+podman
+
+### Upstream version
+
+6.1.4
+
+### Nixpkgs version
+
+5.8.9
+
+### Changelog
+
+https://github.com/podman-container-tools/podman/releases
+https://github.com/podman-container-tools/podman/blob/main/RELEASE_NOTES.md
+
+### Additional context
+
+Related issues:
+* #489717 
+* #536732
+
+### Notify maintainers
+
+@saschagrunert 
+@vdemeester 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/571094
