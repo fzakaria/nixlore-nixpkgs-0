@@ -1,24 +1,29 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: convert commandLineArgs usage from warning to throw
-Date: Tue, 06 Oct 2026 13:04:39 +0000
-Message-ID: <570229.rc4195602382@nixpkgs.nixlore.dev>
-In-Reply-To: <570229.rc4180166040@nixpkgs.nixlore.dev>
-References: <570229@nixpkgs.nixlore.dev> <570229.rc4180166040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Tue, 06 Oct 2026 13:06:59 +0000
+Message-ID: <570459.rc4195626826@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570229#discussion_r4195602382
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4195626826
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-> @@ -28,7 +28,7 @@
->  
->    withAppleEmojis ? false,
->  }:
-> -assert lib.warnIf (commandLineArgs != "")
-> +assert lib.throwIf (commandLineArgs != "")
->    "`commandLineArgs` has been deprecated and will be removed in the future. Consider creating a wrapper script or a desktop entry with your desired flags."
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +59,54 @@ buildPythonPackage rec {
+> [...]
+> +    mkdir -p "$TORCH_EXTENSIONS_DIR"
+> +  '';
+> +
+> +  # Packages for tests
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    ninja
+> +    pytest-xdist # <- disable it to perform tests/perf
 
-I think it's still ok. Do you have some specific suggestion?
+usually we should just disable any/all benchmarks to not waste compute on the builders
+
+if `pytest-benchmark` is unused, remove it from comments and the args above
