@@ -1,51 +1,43 @@
-From: "paolobarbolini" <paolobarbolini@users.noreply.github.com>
+From: "Paolo Barbolini" <paolo.barbolini@m4ss.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaultwarden: 1.37.3 -> 1.37.4
-Date: Tue, 06 Oct 2026 13:47:40 +0000
-Message-ID: <570878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaultwarden: 1.37.3 -> 1.37.4
+Date: Tue, 06 Oct 2026 13:47:41 +0000
+Message-ID: <570878.patch.76d542701d88@nixpkgs.nixlore.dev>
+In-Reply-To: <570878@nixpkgs.nixlore.dev>
+References: <570878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570878/commits/76d542701d88da0f8bb032fb3ff4ad79802288ea
 X-GitHub-Login: paolobarbolini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/dani-garcia/vaultwarden/releases/tag/1.37.4
-
-Please backport to release-26.05.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570878
-base-commit: e6c05b4deac55efe9fe95cbaf74fef74f9a3ea6d
+ pkgs/by-name/va/vaultwarden/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vaultwarden/package.nix b/pkgs/by-name/va/vaultwarden/package.nix
+index 1e0bf91cd642..306aba330e11 100644
+--- a/pkgs/by-name/va/vaultwarden/package.nix
++++ b/pkgs/by-name/va/vaultwarden/package.nix
+@@ -20,16 +20,16 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "vaultwarden";
+-  version = "1.37.3";
++  version = "1.37.4";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+     repo = "vaultwarden";
+     tag = finalAttrs.version;
+-    hash = "sha256-T2sTVsBCvsvgxjlTeBPSvA96mJ7TLYqLNvldCI73by0=";
++    hash = "sha256-zwcFtx08e5zl9TtHSPf5yyF83rRTbLF9TPfH+LU4+Ck=";
+   };
+ 
+-  cargoHash = "sha256-gUQxnGPo8jYTfG+Zsz8W35h8lkYDxI3mGnCdxNXYB4k=";
++  cargoHash = "sha256-xnqJwz0n/Ru+/lisbeUTeVXXT63E6c+91qSkAtl9tMw=";
+ 
+   # used for "Server Installed" version in admin panel
+   env.VW_VERSION = finalAttrs.version;
