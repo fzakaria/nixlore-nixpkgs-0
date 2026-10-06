@@ -1,42 +1,36 @@
-From: "isac322" <isac322@users.noreply.github.com>
+From: "Byeonghoon Yoo" <bhyoo@bhyoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] krema: init at 0.13.0
-Date: Tue, 06 Oct 2026 03:34:59 +0000
-Message-ID: <570731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add isac322
+Date: Tue, 06 Oct 2026 03:35:00 +0000
+Message-ID: <570731.patch.178503b27018@nixpkgs.nixlore.dev>
+In-Reply-To: <570731@nixpkgs.nixlore.dev>
+References: <570731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570731/commits/178503b27018a95ee2919ba3164cb900e4cbb98d
 X-GitHub-Login: isac322
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Krema 0.13.0, a dock for KDE Plasma 6 on Wayland, and registers its upstream author as package maintainer.
-
-- Homepage: https://krema.bhyoo.com/
-- Source: https://github.com/isac322/krema
-- Release notes: https://github.com/isac322/krema/blob/v0.13.0/CHANGELOG.md
-
-The package uses the existing Qt 6/KDE packages and Qt wrapping hook. `spirv-tools` is a native build dependency because upstream requests optimized shaders through `qt6_add_shaders(OPTIMIZED)`.
-
-## Verification
-
-- Confirmed the v0.13.0 release tag and computed the fixed-output source hash used by `fetchFromGitHub`.
-- `nixfmt-rfc-style --check pkgs/by-name/kr/krema/package.nix` passed.
-- Evaluated the aarch64-linux Krema derivation successfully.
-- A full Linux package build remains pending in CI because this local host does not have a Linux builder.
-
-## Automation disclosure
-
-The package and commit messages were prepared with omp using `anthropic/claude-opus-5-5` and `openai-codex/gpt-6.1-sol`, as recorded in the `Assisted-by:` commit trailers. Automated checks consisted of source hash verification, nixfmt, and Linux derivation evaluation.
-
-## Things done
-
-- Built with Nix on a supported Linux platform: [ ]
-- Tested basic functionality of the binary: [ ]
-- Ran `nixpkgs-review`: [ ]
-- Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs: [x]
-- Follows the automation/AI policy: [x]
-
+Assisted-by: omp (Anthropic claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570731
-base-commit: 726becdefa58c7fa73e8ed6d2bec27401dbad574
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3327abfee863..37526aced544 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12499,6 +12499,12 @@
+     githubId = 71222764;
+     name = "Isabel Roses";
+   };
++  isac322 = {
++    name = "Byeonghoon Yoo";
++    email = "bhyoo@bhyoo.com";
++    github = "isac322";
++    githubId = 4602209;
++  };
+   isaozler = {
+     email = "isaozler@gmail.com";
+     github = "isaozler";
