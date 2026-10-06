@@ -1,54 +1,35 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] buildPythonPackage: warn against passthru.disabled access and guard `<pkg>.overrideAttrs`
-Date: Tue, 06 Oct 2026 08:16:29 +0000
-Message-ID: <570803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] buildPythonPackage: prioritise meta.problems over argument disabled
+Date: Tue, 06 Oct 2026 08:16:30 +0000
+Message-ID: <570803.patch.0f435c947a04@nixpkgs.nixlore.dev>
+In-Reply-To: <570803@nixpkgs.nixlore.dev>
+References: <570803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570803/commits/0f435c947a04967289e5f1c19d0ff57aca1c4a8e
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Emit warning message upon accessing passthru.disabled
-* Throw against overriding passthru.disabled when NIX_ABORT_ON_WARN is on.
-* Do tree-wide clean-up for `passthru.disabled` access.
-
-This PR depends on:
-- #570621
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+When meta.problems is specified, either by calling buildPythonPackage
+or by overriding with <pkg>.overridePythonAttrs,
+prioritise the presence of meta.problems.unsupportedPython
+over the argument disabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570803
-base-commit: c01a60ea472054326cbfba1e43805b3a6f55bc1b
+ pkgs/development/interpreters/python/mk-python-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index ba2f56b7c7b8..233a12912333 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -438,7 +438,7 @@ lib.extendMkDerivation {
+       // {
+         problems =
+           let
+-            disabled' = meta ? problems.unsupportedPython || disabled;
++            disabled' = if meta ? problems then meta.problems ? unsupportedPython else disabled;
+           in
+           meta.problems or { }
+           // {
