@@ -1,117 +1,115 @@
 From: "chemonke" <chemonke@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.qiskit-algorithms: init at 0.4.0
-Date: Tue, 06 Oct 2026 23:23:47 +0000
-Message-ID: <571099.patch.326d6af9fff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.qiskit-nature: 0.7.2 -> 0.8, unbreak, add maintainer, replace rec with finalAttrs
+Date: Tue, 06 Oct 2026 23:23:48 +0000
+Message-ID: <571099.patch.0367acb9757c@nixpkgs.nixlore.dev>
 In-Reply-To: <571099@nixpkgs.nixlore.dev>
 References: <571099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/326d6af9fff27fd2d2b7a35197069bfafbaa61d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/0367acb9757ce124b617c73652b510d565a7e3be
 X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qiskit-algorithms/default.nix             | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/qiskit-algorithms/default.nix
+ .../python-modules/qiskit-nature/default.nix  | 49 ++++++++-----------
+ 1 file changed, 21 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-algorithms/default.nix b/pkgs/development/python-modules/qiskit-algorithms/default.nix
-new file mode 100644
-index 000000000000..643315f244d4
---- /dev/null
-+++ b/pkgs/development/python-modules/qiskit-algorithms/default.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+
+diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
+index ca8d4f9f21f8..80899a5b620e 100644
+--- a/pkgs/development/python-modules/qiskit-nature/default.nix
++++ b/pkgs/development/python-modules/qiskit-nature/default.nix
+@@ -3,48 +3,49 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+-  # build-system
 +  # build
-+  setuptools,
-+
+   setuptools,
+ 
+-  # Python Inputs
+-  h5py,
+-  numpy,
+-  psutil,
 +  # runtime dependencies
+   qiskit,
+-  rustworkx,
+-  scikit-learn,
++  qiskit-algorithms,
+   scipy,
 +  numpy,
-+  scipy,
-+  qiskit,
-+  # test dependencies
-+  pytestCheckHook,
-+  ddt,
++  h5py,
 +  rustworkx,
-+}:
++  sympy,
+   withPyscf ? false,
+   pyscf,
+-  # Check Inputs
 +
++  # test dependencies
+   pytestCheckHook,
+   ddt,
+   pylatexenc,
+   qiskit-aer,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "qiskit-algorithms";
-+  version = "0.4.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "qiskit-community";
-+    repo = "qiskit-algorithms";
+   pname = "qiskit-nature";
+-  version = "0.7.2";
++  version = "0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Qiskit";
+     repo = "qiskit-nature";
+-    tag = version;
+-    hash = "sha256-SVzg3McB885RMyAp90Kr6/iVKw3Su9ucTob2jBckBo0=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-qQ8UID43tc6ODUyocas12cbXEsVdP7/q4s/fkYrP4fc=";
-+  };
-+
-+  patches = [
-+    # Backport upstream's TrotterQRTE fix for Qiskit >= 2.2, including its regression test.
-+    # https://github.com/qiskit-community/qiskit-algorithms/pull/252
-+    (fetchpatch {
-+      url = "https://github.com/qiskit-community/qiskit-algorithms/commit/6700f3cde8fe7e170e515b544b9b284a50a43af4.patch";
-+      includes = [
-+        "qiskit_algorithms/time_evolvers/trotterization/trotter_qrte.py"
-+        "test/time_evolvers/test_trotter_qrte.py"
-+      ];
-+      hash = "sha256-jI67U3Zc+I+XuQ8z+4SQV2Z/jmwW8hb+QqU/amhHEOM=";
-+    })
-+    # Backport the optimizer fix from upstream's Python 3.14 support change.
-+    # https://github.com/qiskit-community/qiskit-algorithms/pull/268
-+    (fetchpatch {
-+      url = "https://github.com/qiskit-community/qiskit-algorithms/commit/2ed82f6cde90fda6f750089cf6f0f8086e87aed8.patch";
-+      includes = [ "qiskit_algorithms/optimizers/p_bfgs.py" ];
-+      hash = "sha256-94cw80Mb1uC8WJtvmjnE44ysCPxoyhPgGBnSQOQt4dg=";
-+    })
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
++    hash = "sha256-ONSeZx83y2FCikPKxcITdGvSrJf5XhmcrrcejZPJ9u0=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    h5py
+-    numpy
+-    psutil
 +  dependencies = [
+     qiskit
+-    rustworkx
+-    scikit-learn
++    qiskit-algorithms
+     scipy
 +    numpy
-+    scipy
-+    qiskit
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    ddt
++    h5py
 +    rustworkx
-+  ];
-+
-+  pythonImportsCheck = [
-+    "qiskit_algorithms"
-+  ];
-+
-+  meta = {
-+    description = "Library of quantum algorithms for Qiskit";
-+    homepage = "https://github.com/qiskit-community/qiskit-algorithms";
-+    license = lib.licenses.asl20;
++    sympy
+   ]
+   ++ lib.optional withPyscf pyscf;
+ 
+@@ -57,15 +58,7 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "qiskit_nature" ];
+ 
+-  pytestFlags = [ "--durations=10" ];
+-
+-  disabledTests = [
+-    "test_two_qubit_reduction" # failure cause unclear
+-  ];
+-
+   meta = {
+-    # broken because it depends on qiskit-algorithms which is not yet packaged in nixpkgs
+-    broken = true;
+     description = "Software for developing quantum computing programs";
+     homepage = "https://qiskit.org";
+     downloadPage = "https://github.com/QISKit/qiskit-nature/releases";
+@@ -75,6 +68,6 @@ buildPythonPackage rec {
+       binaryNativeCode # drivers/gaussiand/gauopen/*.so
+     ];
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ chemonke ];
-+  };
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d63213ca0265..540686519ccb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17752,6 +17752,8 @@ self: super: with self; {
- 
-   qiskit-aer = callPackage ../development/python-modules/qiskit-aer { };
- 
-+  qiskit-algorithms = callPackage ../development/python-modules/qiskit-algorithms { };
-+
-   qiskit-finance = callPackage ../development/python-modules/qiskit-finance { };
- 
-   qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
