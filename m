@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipmi: 1.6.19 -> 1.6.20
-Date: Tue, 06 Oct 2026 13:28:23 +0000
-Message-ID: <570876.patch.bc98195633f1@nixpkgs.nixlore.dev>
-In-Reply-To: <570876@nixpkgs.nixlore.dev>
-References: <570876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fennel-ls: use Lua 5.5
+Date: Tue, 06 Oct 2026 13:28:31 +0000
+Message-ID: <570705.c6017319889@nixpkgs.nixlore.dev>
+In-Reply-To: <570705@nixpkgs.nixlore.dev>
+References: <570705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570876/commits/bc98195633f180430e579221c0971b93a5360372
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570705#issuecomment-6017319889
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry, my description could have been clearer: it vendors Fennel 1.6.0, not Lua. Vendoring is unchanged; this PR switches the interpreter running the server from the existing default Lua to Lua 5.5.
 
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index 6c78125668c9..1f21e55247f3 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -10,12 +10,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.19";
-+  version = "1.6.20";
-   pname = "freeipmi";
- 
-   src = fetchurl {
-     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-+Vwrc3l8SgNBpCp7PEPvtglUxBMNCCrTSP1A2lVLToU=";
-+    sha256 = "sha256-nMZEUw7mKf+5TW/SCefLSouK5md/idLcRh7+2bLnCfI=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+The server also has a separate project `lua-version` setting. That still supports `"lua5.1"` and controls the built-in globals used for diagnostics and documentation; changing the server’s interpreter doesn’t change that setting or Neovim’s LuaJIT runtime.
+
+All 109 upstream tests passed under Lua 5.5, including the diagnostic tests distinguishing Lua 5.1 from 5.2. I also tested the installed server through an LSP exchange. I haven’t specifically tested a complete Neovim plugin project with custom macros, though.
