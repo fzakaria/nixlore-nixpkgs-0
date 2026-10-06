@@ -1,27 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
-Date: Tue, 06 Oct 2026 10:57:58 +0000
-Message-ID: <565702.rc4194432353@nixpkgs.nixlore.dev>
-In-Reply-To: <565702.rc4190227611@nixpkgs.nixlore.dev>
-References: <565702@nixpkgs.nixlore.dev> <565702.rc4190227611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
+Date: Tue, 06 Oct 2026 11:42:40 +0000
+Message-ID: <566013.rc4194812275@nixpkgs.nixlore.dev>
+In-Reply-To: <566013.rc4185978846@nixpkgs.nixlore.dev>
+References: <566013@nixpkgs.nixlore.dev> <566013.rc4185978846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#discussion_r4194432353
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4194812275
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch
-> @@ -77,21 +58,47 @@ index 070b5d3..47c7c3b 100644
+> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+> @@ -287,22 +287,30 @@ Once complete, you can follow with
 > [...]
-> +--- a/Sources/SWBCore/BuildRuleSet.swift
-> ++++ b/Sources/SWBCore/BuildRuleSet.swift
-> +@@ -160,7 +160,7 @@ extension Core {
-> +         let shouldRunDuringInstallAPI = scope.evaluate(BuiltinMacros.APPLY_RULES_IN_INSTALLAPI)
-> + 
-> +         // FIXME: There needs to be a way to specify the interpreter
-> +-        let action = BuildRuleScriptAction(guid: guid, name: name, interpreterPath: "/bin/sh", scriptSource: scriptContents, inputFiles: inputFiles, inputFileLists: inputFileLists, outputFiles: outputFiles, outputFileLists: outputFileLists, dependencyInfo: dependencyInfo, runOncePerArchitecture: runOncePerArchitecture, runDuringInstallAPI: shouldRunDuringInstallAPI, runDuringInstallHeaders: false)
-> ++        let action = BuildRuleScriptAction(guid: guid, name: name, interpreterPath: "@shell@/bin/sh", scriptSource: scriptContents, inputFiles: inputFiles, inputFileLists: inputFileLists, outputFiles: outputFiles, outputFileLists: outputFileLists, dependencyInfo: dependencyInfo, runOncePerArchitecture: runOncePerArchitecture, runDuringInstallAPI: shouldRunDuringInstallAPI, runDuringInstallHeaders: false)
+> +    This creates an ext4 partition at `/dev/sda1`, adds the label "nixos"
+> +    and `-i` configures our recommended bytes-per-inode ratio. Leave out
+> +    `-i 8192` if your disk does not hold the Nix store.
+> +
+> +    ::: {.note}
+> +    A Nix store contains a huge amount of small files which can exhaust the
+> +    filesystems default inode allocation quickly. Our recommended ratio comes
+> +    at the cost of having roughly 1.6% less available space.
 
-That’s what happens when I try to get too clever and use `stdenv.shell` instead of `bashInteractive`. 😞
+Ah gotcha on why that may be hard to understand.
+
+> This recommended reduced ratio costs about 1.6% of usable space but doubles the number of inodes, allowing the partition to store twice as many files.
+
+Is this better?
