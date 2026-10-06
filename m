@@ -1,50 +1,51 @@
-From: "jtrv" <46337843+jtrv@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailspin: install shell completions and man page
-Date: Tue, 06 Oct 2026 05:26:21 +0000
-Message-ID: <570770.patch.f263416e4bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <570770@nixpkgs.nixlore.dev>
-References: <570770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbpf: move to by-name
+Date: Tue, 06 Oct 2026 05:30:39 +0000
+Message-ID: <570771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570770/commits/f263416e4bcf52b983d8ea4fc57eeb531845a251
-X-GitHub-Login: jtrv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570771
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ta/tailspin/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ta/tailspin/package.nix b/pkgs/by-name/ta/tailspin/package.nix
-index 9e4f32b1cedb..df4bee0faadd 100644
---- a/pkgs/by-name/ta/tailspin/package.nix
-+++ b/pkgs/by-name/ta/tailspin/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  installShellFiles,
-   stdenv,
-   versionCheckHook,
-   nix-update-script,
-@@ -20,11 +21,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-C3OORW5aeDrRDTlfvRNW3RLE0p8wFs1qbIKl/XpzThs=";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   postPatch = ''
-     substituteInPlace tests/utils.rs --replace-fail \
-       'target/debug' "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
-   '';
- 
-+  postInstall = ''
-+    installShellCompletion completions/tspin.{bash,fish,zsh}
-+    installManPage man/tspin.1
-+  '';
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/tspin";
-   doInstallCheck = true;
+This should not rebuild anything (but since it's based on staging with libbpf update freshly merged it's hard to test, can retry later retargetting master if it's easier to test)
+
+I checked pkgs.libbpf and some random users can be evaluated.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570771
+base-commit: 54fae5b57a3aeb39f3edb156e07ac880f2a51401
