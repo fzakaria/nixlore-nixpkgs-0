@@ -1,28 +1,28 @@
 From: "Giovanni Bassi" <giggio@giggio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python3Packages.dbus-idle: init at 2026.9.0
-Date: Tue, 06 Oct 2026 03:41:25 +0000
-Message-ID: <570735.patch.d9f7b8982b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python3Packages.dbus-mediaplayer: init at 2026.7.0
+Date: Tue, 06 Oct 2026 03:41:26 +0000
+Message-ID: <570735.patch.6e81a7c6ee50@nixpkgs.nixlore.dev>
 In-Reply-To: <570735@nixpkgs.nixlore.dev>
 References: <570735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/d9f7b8982b8ab916eb66422aa81e7a57e29a1204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/6e81a7c6ee50e71cc41e0146f509fabf530c7cf4
 X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbus-idle/default.nix      | 44 +++++++++++++++++++
+ .../dbus-mediaplayer/default.nix              | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbus-idle/default.nix
+ create mode 100644 pkgs/development/python-modules/dbus-mediaplayer/default.nix
 
-diff --git a/pkgs/development/python-modules/dbus-idle/default.nix b/pkgs/development/python-modules/dbus-idle/default.nix
+diff --git a/pkgs/development/python-modules/dbus-mediaplayer/default.nix b/pkgs/development/python-modules/dbus-mediaplayer/default.nix
 new file mode 100644
-index 000000000000..63649a48fd99
+index 000000000000..934526739a75
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbus-idle/default.nix
++++ b/pkgs/development/python-modules/dbus-mediaplayer/default.nix
 @@ -0,0 +1,44 @@
 +{
 +  lib,
@@ -37,15 +37,15 @@ index 000000000000..63649a48fd99
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "dbus-idle";
-+  version = "2026.9.0";
++  pname = "dbus-mediaplayer";
++  version = "2026.7.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "dbus_idle";
++    pname = "dbus_mediaplayer";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-r7vIeB08DgcqsR3DQv+6ggJnxn9XGKCc52moVOhYbH0=";
++    hash = "sha256-LKr/DdnceXfmS7V03HoiOEWshRdFJltoDetYap31ZOU=";
 +  };
 +
 +  build-system = [ setuptools ];
@@ -55,12 +55,12 @@ index 000000000000..63649a48fd99
 +  # Upstream ships no test suite.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "dbus_idle" ];
++  pythonImportsCheck = [ "dbus_mediaplayer" ];
 +
 +  meta = {
-+    description = "System idle time using DBus";
-+    homepage = "https://github.com/bkbilly/dbus_idle";
-+    license = lib.licenses.bsd3;
++    description = "Currently playing media using DBus";
++    homepage = "https://github.com/bkbilly/dbus_mediaplayer";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      giggio
 +      bkbilly
@@ -69,14 +69,14 @@ index 000000000000..63649a48fd99
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 631c2c0f315e..5eb5ca618941 100644
+index 5eb5ca618941..a3c8332521f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4278,6 +4278,8 @@ self: super: with self; {
+@@ -4280,6 +4280,8 @@ self: super: with self; {
  
-   dbus-fast = callPackage ../development/python-modules/dbus-fast { };
+   dbus-idle = callPackage ../development/python-modules/dbus-idle { };
  
-+  dbus-idle = callPackage ../development/python-modules/dbus-idle { };
++  dbus-mediaplayer = callPackage ../development/python-modules/dbus-mediaplayer { };
 +
    dbus-next = callPackage ../development/python-modules/dbus-next { };
  
