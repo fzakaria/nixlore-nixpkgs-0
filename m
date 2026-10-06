@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RTUnreal" <RTUnreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] camunda-modeler: 5.51.1 -> 5.52.0
-Date: Tue, 06 Oct 2026 15:37:47 +0000
-Message-ID: <570925.patch.5e5cdc398fa6@nixpkgs.nixlore.dev>
-In-Reply-To: <570925@nixpkgs.nixlore.dev>
-References: <570925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] apacheHttpdPackages: fix licenses
+Date: Tue, 06 Oct 2026 15:39:40 +0000
+Message-ID: <570926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570925/commits/5e5cdc398fa6e897f55f0940e0cb9b318cf14f82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570926
+X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/camunda-modeler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds the license to the `apacheHttpdPackages*.*` package.
 
-diff --git a/pkgs/by-name/ca/camunda-modeler/package.nix b/pkgs/by-name/ca/camunda-modeler/package.nix
-index f3dc83c028c1..7b120ca08964 100644
---- a/pkgs/by-name/ca/camunda-modeler/package.nix
-+++ b/pkgs/by-name/ca/camunda-modeler/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "camunda-modeler";
--  version = "5.51.1";
-+  version = "5.52.0";
- 
-   src = fetchurl {
-     url = "https://github.com/camunda/camunda-modeler/releases/download/v${version}/camunda-modeler-${version}-linux-x64.tar.gz";
--    hash = "sha256-JzrLhC6zQhKNRgMQYcyrt7vdrt7QQtCCg/8GoqV1hco=";
-+    hash = "sha256-I5xjqaYCJZbWQW23gxpubwmADbVZPK1UYx7w/q9+Iwg=";
-   };
-   sourceRoot = "camunda-modeler-${version}-linux-x64";
- 
+Fixes one item in https://github.com/NixOS/nixpkgs/issues/43716
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+@jopejoe1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570926
+base-commit: af9a995b4dff47470872dfed49dd11ccf079656c
