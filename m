@@ -1,42 +1,59 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: Drop unneeded `vim` build input
-Date: Tue, 06 Oct 2026 20:31:36 +0000
-Message-ID: <570311.c6024897600@nixpkgs.nixlore.dev>
-In-Reply-To: <570311@nixpkgs.nixlore.dev>
-References: <570311@nixpkgs.nixlore.dev>
+Subject: Re: nixos/actual: services.actual.settings.port keeps port 3000
+Date: Tue, 06 Oct 2026 20:41:07 +0000
+Message-ID: <570141.c6025053400@nixpkgs.nixlore.dev>
+In-Reply-To: <570141@nixpkgs.nixlore.dev>
+References: <570141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570311#issuecomment-6024897600
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570141#issuecomment-6025053400
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had a leftover neuron fire and figured it out.
+@oddlama @PatrickDaG thanks you guys were right.
 
-It ***was*** [not actually really] required.
+> How do you see that? Just opening them in the browser?
 
-Why? What's up with the weird phrasing?
+I opened the dev tools in the browser and selected "disable cache" and reloaded the page. Even after a restart of the pc i got greeted with the actual login page instead of the website i wanted to host on this port.
 
-*Vim* isn't required. `xxd` *was* required!
+> Can you try curling the endpoint
 
+curl didn't work.
+
+> or using nmap to scan if the port is actually open
+
+nmap didn't show the port 3000 open
+
+I downloaded chromium and it showed "localhost refused to connect" (which should be correct) instead of the actual page.
+
+I needed to clear the the cookies and site data for firefox to work again.
+
+I was able to recreate the issue with chromium where the inspection tool with disabled cache also shows wrong successful get requests. (At least chrome shows a warning that the headers are fake, firefox didn't do this.)
+
+https://github.com/user-attachments/assets/44430081-7d0d-4686-a766-c8b78083f1e4
+
+My guess is that actual gets saved in the browser as a PWA and even if i disable the cache for Network requests it gets the data from another storage of the browser that isn't counted as cache and looks like a normal get request in the network tab.
+
+How to recreate the issue:
+1.
+```  
+services.actual = {
+    enable = true;
+    settings.port = 3000;
+    openFirewall = false;
+  };
 ```
- $ nix-locate bin/xxd | grep ^vim
-vim-full.xxd                                     16,112 x /nix/store/87kg4jwbq17jb3j5wncyhzmff7l4ga0k-vim-full-9.1.1401-xxd/bin/xxd
-vim.xxd                                          22,616 x /nix/store/158s805sbka8vv2mwf34kjwmz7inr67m-vim-9.1.1401-xxd/bin/xxd
+2. `nixos-rebuild switch`
+3. open http://localhost:3000/ in a browser. (Create password/ login)
+4. change port
+```  
+services.actual = {
+    enable = true;
+    settings.port = 50000;
+    openFirewall = false;
+  };
 ```
-
-Starting near version `2.14.4`, the `xxd` dependency was removed and the generated files pre-baked in the repo.
-
- - The merge/squashed commit:
-   - https://github.com/grame-cncm/faust/commit/deb0e3a611ec1beb029bfe66d872f7248b1df524
- - The relevant commit:
-   - https://github.com/grame-cncm/faust/commit/5e1d9e5a83cb1a486c971a8e9f6a5c4f6e69f04b
-
-*If* `xxd` was still required, using one of the `xxd` packages (did not exist at the time I believe?) could have handled the dependency now.
-
-```
-~/.../faust2/faust $ nix-locate --regex 'bin/xxd$' | grep -Ev '(^vim)|box\.out'
-unixtools.xxd.out                                     0 s /nix/store/zw4cxd8454p535xba1rpnx5xmrf3fvgb-xxd-tinyxxd-1.3.7/bin/xxd
-tinyxxd.out                                           0 s /nix/store/s79p9a0g83askxqsq601lwh3464ps0hm-tinyxxd-1.3.7/bin/xxd
-```
+5. `nixos-rebuild switch`
+6. see that even if you reload the old http://localhost:3000/ with disabled network cache it still gets displayed.
