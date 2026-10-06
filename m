@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: patch for flaky test
-Date: Tue, 06 Oct 2026 13:22:49 +0000
-Message-ID: <570666.c6017216876@nixpkgs.nixlore.dev>
-In-Reply-To: <570666@nixpkgs.nixlore.dev>
-References: <570666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: remove deprecated `stdenv` argument compatibility layer
+Date: Tue, 06 Oct 2026 13:24:40 +0000
+Message-ID: <570872.c6017250511@nixpkgs.nixlore.dev>
+In-Reply-To: <570872@nixpkgs.nixlore.dev>
+References: <570872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570666#issuecomment-6017216876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570872#issuecomment-6017250511
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 570872`
+Commit: [`18200180607d97540e32f485d1fc190ab187c393`](https://github.com/NixOS/nixpkgs/commit/18200180607d97540e32f485d1fc190ab187c393) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18200180607d97540e32f485d1fc190ab187c393..pull/570872/head))
+Merge: [`a80130e1b0c888c4ee270af676ae334d84a96790`](https://github.com/NixOS/nixpkgs/commit/a80130e1b0c888c4ee270af676ae334d84a96790)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/37469728590/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nixpkgs-manual
