@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openfga: 1.21.0 -> 1.22.0
-Date: Tue, 06 Oct 2026 22:00:49 +0000
-Message-ID: <571085.patch.7dcc0e872892@nixpkgs.nixlore.dev>
-In-Reply-To: <571085@nixpkgs.nixlore.dev>
-References: <571085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.171.4 -> 1.171.6
+Date: Tue, 06 Oct 2026 22:03:12 +0000
+Message-ID: <571079.c6026276629@nixpkgs.nixlore.dev>
+In-Reply-To: <571079@nixpkgs.nixlore.dev>
+References: <571079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571085/commits/7dcc0e872892c7b2a7883780d09cd1e477e74abd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571079#issuecomment-6026276629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
-index 3201c40cf073..33a8448911c9 100644
---- a/pkgs/by-name/op/openfga/package.nix
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openfga";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "openfga";
-     repo = "openfga";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-B26WjONQx7O83rn9nuo+j5DvC5AIsx4/z/pfzPAlcBE=";
-+    hash = "sha256-FyaufC0W9OW5d3zRcLWVjRICmo8bF7rjQNYrVWoFE64=";
-   };
- 
--  vendorHash = "sha256-wMrKPEeuRKE/doD85NQF1rXONPXS6G3HRLN54Na1jhk=";
-+  vendorHash = "sha256-s1+6wdM5GQl0QcXQx0z3FUS0dx7ELHdUl86jpddiD3o=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571079`
+Commit: `124c06690bf3229be9e65102aad50bdce973978a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- qovery-cli
