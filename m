@@ -1,42 +1,33 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuradio: skip failing qa_fastnoise test
-Date: Tue, 06 Oct 2026 08:04:03 +0000
-Message-ID: <570800.patch.c86470baff78@nixpkgs.nixlore.dev>
-In-Reply-To: <570800@nixpkgs.nixlore.dev>
-References: <570800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 3.2.1 -> 3.3.0
+Date: Tue, 06 Oct 2026 08:05:14 +0000
+Message-ID: <570797.c6012065120@nixpkgs.nixlore.dev>
+In-Reply-To: <570797@nixpkgs.nixlore.dev>
+References: <570797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570800/commits/c86470baff78a1cc4d86f3f169cb1e601077db8c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570797#issuecomment-6012065120
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnuradio/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index f08bca6a1e64..10e03c2e289e 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   cmake,
-+  ctestCheckHook,
-   # Remove gcc and python references
-   removeReferencesTo,
-   pkg-config,
-@@ -319,6 +320,11 @@ stdenv.mkDerivation (
-           hash = "sha256-TQxqsce1AhSjdwaG2IP11QTeOgdJHN6cAAnznBl8eM8=";
-         })
-       ];
-+      nativeCheckInputs = [ ctestCheckHook ];
-+      disabledTests = [
-+        # precision: variance slightly out of tolerance
-+        "qa_fastnoise"
-+      ];
-       passthru = shared.passthru // {
-         # Deps that are potentially overridden and are used inside GR plugins - the same version must
-         inherit
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570797 --additional-package paperless-ngx.tests`
+Commit: `6bcdbf25ca1f85b7b6d4cfca8519b58110eac1e5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- paperless-ngx.tests.paperless
+
+  ✅ 3 packages built:
+
+- python314Packages.turbohtml
+- python313Packages.turbohtml
+- paperless-ngx
