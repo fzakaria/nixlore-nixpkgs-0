@@ -1,19 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: RFC 42 settings, deprecate old schema version
-Date: Tue, 06 Oct 2026 00:17:01 +0000
-Message-ID: <568438.r5422283741@nixpkgs.nixlore.dev>
-In-Reply-To: <568438@nixpkgs.nixlore.dev>
-References: <568438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: drop deprecated `apsl{10,20}`
+Date: Tue, 06 Oct 2026 03:21:03 +0000
+Message-ID: <568330.r5423440003@nixpkgs.nixlore.dev>
+In-Reply-To: <568330@nixpkgs.nixlore.dev>
+References: <568330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568438#pullrequestreview-5422283741
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568330#pullrequestreview-5423440003
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Just tested this change with no issues. I agree it's been long enough to deprecate schema version 23. It was introduced [ Jul 3, 2023](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v0.107.33).
+seems reasonable
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
