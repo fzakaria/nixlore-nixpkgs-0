@@ -1,39 +1,36 @@
-From: "uku" <hi@uku.moe>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] firefoxpwa-unwrapped: 2.19.0 -> 2.20.0
+Subject: [PATCH 2/2] prek: update installed shell completions
 Date: Tue, 06 Oct 2026 02:50:22 +0000
-Message-ID: <570721.patch.dd3ec35d7538@nixpkgs.nixlore.dev>
-In-Reply-To: <570721@nixpkgs.nixlore.dev>
-References: <570721@nixpkgs.nixlore.dev>
+Message-ID: <570722.patch.7c0bc5fae935@nixpkgs.nixlore.dev>
+In-Reply-To: <570722@nixpkgs.nixlore.dev>
+References: <570722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570721/commits/dd3ec35d7538749ccb540cff412b75bb8df37c2c
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570722/commits/7c0bc5fae935e73640c56b2be3caa9b2a892ecb4
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72de51ae86ed8648b739e8f0633e5ead27b7fa52)
 ---
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/prek/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index 82aa68b2d8aa..bfd0d4642622 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+index 325966c018bc..4b36d398513d 100644
+--- a/pkgs/by-name/pr/prek/package.nix
++++ b/pkgs/by-name/pr/prek/package.nix
+@@ -32,9 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "firefoxpwa-unwrapped";
--  version = "2.19.0";
-+  version = "2.20.0";
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd prek \
+-      --bash <(COMPLETE=bash $out/bin/prek) \
+-      --fish <(COMPLETE=fish $out/bin/prek) \
+-      --zsh <(COMPLETE=zsh $out/bin/prek)
++      --bash <($out/bin/prek util generate-shell-completion bash) \
++      --fish <($out/bin/prek util generate-shell-completion fish) \
++      --nushell <($out/bin/prek util generate-shell-completion nushell) \
++      --zsh <($out/bin/prek util generate-shell-completion zsh)
+   '';
  
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
-+    hash = "sha256-4Gbwfx/Gv21dvCEeS6HE1zHflD7xABRX3rAJdHWIsHU=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/native";
+   doInstallCheck = true;
