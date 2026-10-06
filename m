@@ -1,53 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "wthueb" <wthueb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinocchio: fix build with gcc 16
-Date: Tue, 06 Oct 2026 04:57:08 +0000
-Message-ID: <570749.patch.98c93312090e@nixpkgs.nixlore.dev>
-In-Reply-To: <570749@nixpkgs.nixlore.dev>
-References: <570749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bartender: 6.5.2 -> 6.6.2
+Date: Tue, 06 Oct 2026 04:57:29 +0000
+Message-ID: <570750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570749/commits/98c93312090e308e9716caa39f544b7143af75fc
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570750
+X-GitHub-Login: wthueb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fix-recursive-constraint-data-comparison.patch    | 11 +++++++++++
- pkgs/by-name/pi/pinocchio/package.nix                 |  5 +++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/pi/pinocchio/fix-recursive-constraint-data-comparison.patch
+Changelog: https://downloads.macbartender.com/B2/updates/6-6-2/rnotes.html
 
-diff --git a/pkgs/by-name/pi/pinocchio/fix-recursive-constraint-data-comparison.patch b/pkgs/by-name/pi/pinocchio/fix-recursive-constraint-data-comparison.patch
-new file mode 100644
-index 000000000000..6f0d84945a03
---- /dev/null
-+++ b/pkgs/by-name/pi/pinocchio/fix-recursive-constraint-data-comparison.patch
-@@ -0,0 +1,11 @@
-+--- a/include/pinocchio/src/constraints/constraint-data-generic.hxx
-++++ b/include/pinocchio/src/constraints/constraint-data-generic.hxx
-+@@ -151,7 +151,7 @@
-+     const ConstraintDataBase<ConstraintDataDerived> & data1,
-+     const ConstraintDataTpl<Scalar, Options, ConstraintCollectionTpl> & data2)
-+   {
-+-    return data2 == data1.derived();
-++    return data2 == ConstraintDataTpl<Scalar, Options, ConstraintCollectionTpl>(data1.derived());
-+   }
-+ 
-+ } // namespace pinocchio
-diff --git a/pkgs/by-name/pi/pinocchio/package.nix b/pkgs/by-name/pi/pinocchio/package.nix
-index b8bb584e7b1b..b16327562362 100644
---- a/pkgs/by-name/pi/pinocchio/package.nix
-+++ b/pkgs/by-name/pi/pinocchio/package.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-wWuW58okWARbF/nonybw3DbGY4hrHDiEsdjiF6RoaVc=";
-   };
- 
-+  patches = [
-+    # gcc 16: C++20 reversed operator== recurses forever
-+    ./fix-recursive-constraint-data-comparison.patch
-+  ];
-+
-   outputs = [
-     "out"
-     "doc"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570750
+base-commit: 151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4
