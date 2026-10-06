@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qtpass: 1.7.0 -> 1.8.3, build with Qt 6
-Date: Tue, 06 Oct 2026 16:10:18 +0000
-Message-ID: <564728.merged.1791303018@nixpkgs.nixlore.dev>
-In-Reply-To: <564728@nixpkgs.nixlore.dev>
-References: <564728@nixpkgs.nixlore.dev>
+Subject: Re: perses: security issues < 0.54.0-rc.0
+Date: Tue, 06 Oct 2026 19:50:19 +0000
+Message-ID: <564873.closed.1791316219@nixpkgs.nixlore.dev>
+In-Reply-To: <564873@nixpkgs.nixlore.dev>
+References: <564873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564728
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564873
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de93800f2006aabc266480987160a8fd1e787544.
+Closed.
