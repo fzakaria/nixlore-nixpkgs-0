@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libaom: 3.15.0 -> 3.15.1
-Date: Tue, 06 Oct 2026 03:21:44 +0000
-Message-ID: <570728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libaom: 3.15.0 -> 3.15.1
+Date: Tue, 06 Oct 2026 03:21:45 +0000
+Message-ID: <570728.patch.336f3ef13263@nixpkgs.nixlore.dev>
+In-Reply-To: <570728@nixpkgs.nixlore.dev>
+References: <570728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570728/commits/336f3ef132633f1bb2c5b7ffed1dc821483a00b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #568813.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 919654a7c04661127c75285f0316552139a035bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570728
-base-commit: d7fb795d04a9686551a8ca3abb258b836adf2774
+ pkgs/by-name/li/libaom/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libaom/package.nix b/pkgs/by-name/li/libaom/package.nix
+index c8cf959b9bf0..fb5976f23267 100644
+--- a/pkgs/by-name/li/libaom/package.nix
++++ b/pkgs/by-name/li/libaom/package.nix
+@@ -23,11 +23,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libaom";
+-  version = "3.15.0";
++  version = "3.15.1";
+ 
+   src = fetchzip {
+     url = "https://aomedia.googlesource.com/aom/+archive/v${finalAttrs.version}.tar.gz";
+-    hash = "sha256-TixZQP06TEZPtpHvWVOEagzHtXW9hqXWweO2yimBDG4=";
++    hash = "sha256-TlAgiu+vv2DkxVYvnPyX4UqYFyewkSuNB73gZCifCYM=";
+     stripRoot = false;
+   };
+ 
