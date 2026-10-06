@@ -1,15 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.16 -> 36.0.17
-Date: Tue, 06 Oct 2026 07:24:40 +0000
-Message-ID: <570628.c6011472530@nixpkgs.nixlore.dev>
-In-Reply-To: <570628@nixpkgs.nixlore.dev>
-References: <570628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tastytrade: init at 0.60.0
+Date: Tue, 06 Oct 2026 07:33:15 +0000
+Message-ID: <570601.rc4192683864@nixpkgs.nixlore.dev>
+In-Reply-To: <570601.rc4188564174@nixpkgs.nixlore.dev>
+References: <570601@nixpkgs.nixlore.dev> <570601.rc4188564174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570628#issuecomment-6011472530
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570601#discussion_r4192683864
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ta/tastytrade/package.nix b/pkgs/by-name/ta/tastytrade/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    ${lib.getExe' common-updater-scripts "update-source-version"} tastytrade "$version" "sha512-$hash"
+> +  '';
+> +
+> +  meta = {
+> +    description = "Desktop trading platform for stocks, options and futures";
+> +    homepage = "https://tastytrade.com";
+> +    license = lib.licenses.unfree;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+
+Fait enough, leave it out if it doesn't exist
