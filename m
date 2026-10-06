@@ -1,28 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: fix vendored system deps
-Date: Tue, 06 Oct 2026 19:16:37 +0000
-Message-ID: <570980.c6023684902@nixpkgs.nixlore.dev>
-In-Reply-To: <570980@nixpkgs.nixlore.dev>
-References: <570980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-10-04 -> 0-unstable-2026-10-06
+Date: Tue, 06 Oct 2026 19:17:52 +0000
+Message-ID: <570977.c6023706416@nixpkgs.nixlore.dev>
+In-Reply-To: <570977@nixpkgs.nixlore.dev>
+References: <570977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570980#issuecomment-6023684902
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570977#issuecomment-6023706416
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Command: `nixpkgs-review pr 570980 --tests`
-Commit: `b607f0b1168639363608ef956ce02762d2b2f1a1`
+Command: `nixpkgs-review pr 570977`
+Commit: [`6ff36714a8d0efa2b72aba087c3547d484864c3d`](https://github.com/NixOS/nixpkgs/commit/6ff36714a8d0efa2b72aba087c3547d484864c3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ff36714a8d0efa2b72aba087c3547d484864c3d..pull/570977/head))
+Merge: [`41e9e299b2b3ec80c712bd102b226199d88b67ef`](https://github.com/NixOS/nixpkgs/commit/41e9e299b2b3ec80c712bd102b226199d88b67ef)
+
+Triggered by @samiser (32001364)
+Logs: https://github.com/samiser/nixpkgs-review-gha/actions/runs/37516937707/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 2 packages built:
+- umbriel
 
-- eza
-- fzf-preview
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- umbriel
