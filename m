@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: move to by-name
-Date: Tue, 06 Oct 2026 05:42:03 +0000
-Message-ID: <570771.r5424238516@nixpkgs.nixlore.dev>
-In-Reply-To: <570771@nixpkgs.nixlore.dev>
-References: <570771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scx_rustscheds: install shell completions for scxtop and scx_flow
+Date: Tue, 06 Oct 2026 05:42:28 +0000
+Message-ID: <570760.merged.1791265348@nixpkgs.nixlore.dev>
+In-Reply-To: <570760@nixpkgs.nixlore.dev>
+References: <570760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570771#pullrequestreview-5424238516
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570760
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 428 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 0853f890f098f820732adc29ea7bcab60eeb80a9 54fae5b57a3aeb39f3edb156e07ac880f2a51401
-  git push --force-with-lease
-  ```
+Merged into master as 1c057c7b9b623caae4a69c6e0d0c9d83f593311e.
