@@ -1,29 +1,27 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
-Date: Tue, 06 Oct 2026 17:29:56 +0000
-Message-ID: <570239.rc4198459341@nixpkgs.nixlore.dev>
-In-Reply-To: <570239.rc4197248912@nixpkgs.nixlore.dev>
-References: <570239@nixpkgs.nixlore.dev> <570239.rc4197248912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages_6.chickenEggs.tcprepl: init at 6.1.0
+Date: Tue, 06 Oct 2026 17:34:58 +0000
+Message-ID: <570198.c6021867920@nixpkgs.nixlore.dev>
+In-Reply-To: <570198@nixpkgs.nixlore.dev>
+References: <570198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#discussion_r4198459341
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570198#issuecomment-6021867920
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
-> @@ -60,9 +60,46 @@ in
-> [...]
-> +              man page for available options.
-> +            '';
-> +            type = lib.types.submodule {
-> +              freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
-> +            };
-> +          };
-> +          # "keep" isn't systemd's default since v258, so set it explicitly for all namespaces.
-> +          config.settings.Journal.Audit = lib.mkOptionDefault "keep";
+## `nixpkgs-review` result
 
-Oh good catch!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I removed these two lines and removed the line checking for `Audit = keep` in the namespaces.
+Command: `nixpkgs-review pr 570198`
+Commit: `77e22dfdc852099293ea648cd38434d041de7906`
+
+---
+### `x86_64-linux`
+
+  <summary? 1 package built:
+
+- chickenPackages_6.chickenEggs.tcprepl
