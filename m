@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtail: 3.4.12 -> 3.4.15
-Date: Tue, 06 Oct 2026 03:17:07 +0000
-Message-ID: <570727.patch.51c8f1f23ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <570727@nixpkgs.nixlore.dev>
-References: <570727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libaom: 3.15.0 -> 3.15.1
+Date: Tue, 06 Oct 2026 03:21:44 +0000
+Message-ID: <570728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570727/commits/51c8f1f23ef261da80898e5add4f97b2ad4507bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #568813.
 
-diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
-index 031634a6f1ab..766bda1ca920 100644
---- a/pkgs/by-name/mt/mtail/package.nix
-+++ b/pkgs/by-name/mt/mtail/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mtail";
--  version = "3.4.12";
-+  version = "3.4.15";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jaqx0r";
-     repo = "mtail";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RkevdYk8SVhyBgpCFhAXqA8TYQBG8azh2h0w2HhF/9Y=";
-+    hash = "sha256-Wct6MPTCSDt4KnvLk08I4dET1e7bhYJ8GC8EYrwdxXs=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-jaioqP9J+HwxY1fdltZ769cqviSogztaKA1KMyV4cZ0=";
-+  vendorHash = "sha256-vCKTQLRAClhpVvcxZtkjTvV/NgOitn96kIKXB4o2yvE=";
- 
-   nativeBuildInputs = [
-     gotools # goyacc
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570728
+base-commit: d7fb795d04a9686551a8ca3abb258b836adf2774
