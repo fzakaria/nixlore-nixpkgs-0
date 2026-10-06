@@ -1,44 +1,49 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luaPackages.cqueues: support Lua 5.5
-Date: Tue, 06 Oct 2026 21:38:34 +0000
-Message-ID: <571065.patch.837d61b9ee53@nixpkgs.nixlore.dev>
-In-Reply-To: <571065@nixpkgs.nixlore.dev>
-References: <571065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nfs-ganesha: 15.4 -> 15.7
+Date: Tue, 06 Oct 2026 21:39:44 +0000
+Message-ID: <571066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571065/commits/837d61b9ee5321be2bf9312aed1dc79bfb0c0503
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571066
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cqueues 20261006 builds against Lua 5.5. Widen the Lua range the
-override writes into the rockspec, and drop the matching broken marker.
+Changelog: https://github.com/nfs-ganesha/nfs-ganesha/releases
 
-Assisted-by: Claude (Opus 5.5)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/lua-modules/overrides.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 83844b8c2759..af1aa5af667c 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -117,7 +117,7 @@ in
-     __intentionallyOverridingVersion = true;
- 
-     meta = (old.meta or { }) // {
--      broken = luaOlder "5.1" || luaAtLeast "5.5";
-+      broken = luaOlder "5.1";
-     };
- 
-     nativeBuildInputs = old.nativeBuildInputs ++ [
-@@ -149,7 +149,7 @@ in
-         # 'all' target auto-detects correct Lua version, which is fine for us as
-         # we only have the right one available :)
-         sed -Ei ''${rockspecFilename} \
--          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.4|' \
-+          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.5|' \
-           -e 's|build_target = "[^"]+"|build_target = "all"|' \
-           -e 's|version = "[^"]+"|version = "${version}"|'
-         specDir=$(dirname ''${rockspecFilename})
+GitHub: https://github.com/NixOS/nixpkgs/pull/571066
+base-commit: 962a44638a4a372061c4279a0e71dc2cf55abcfb
