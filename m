@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "realhackcraft" <realhackcraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scd2html: pull upstream `gcc-16` fix
-Date: Tue, 06 Oct 2026 21:57:00 +0000
-Message-ID: <571048.merged.1791323820@nixpkgs.nixlore.dev>
-In-Reply-To: <571048@nixpkgs.nixlore.dev>
-References: <571048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: fix vendored system deps
+Date: Tue, 06 Oct 2026 21:58:37 +0000
+Message-ID: <571033.r5435019187@nixpkgs.nixlore.dev>
+In-Reply-To: <571033@nixpkgs.nixlore.dev>
+References: <571033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571048
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571033#pullrequestreview-5435019187
+X-GitHub-Login: realhackcraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e3d3ef643faf44707e978ece3e519cd9ce48f4a.
+Approved.
+
+Reviewed-by: realhackcraft <realhackcraft@users.noreply.github.com>
