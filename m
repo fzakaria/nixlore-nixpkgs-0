@@ -1,15 +1,26 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ttf_bitstream_vera: rename to ttf-bitstream-vera, set more `meta` attributes, modernize
-Date: Tue, 06 Oct 2026 15:04:13 +0000
-Message-ID: <568192.merged.1791299053@nixpkgs.nixlore.dev>
-In-Reply-To: <568192@nixpkgs.nixlore.dev>
-References: <568192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Tue, 06 Oct 2026 15:23:09 +0000
+Message-ID: <568263.r5430714098@nixpkgs.nixlore.dev>
+In-Reply-To: <568263@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568192
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#pullrequestreview-5430714098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff64634d53a9c7ec18244502c71a3e04f0f59a71.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
