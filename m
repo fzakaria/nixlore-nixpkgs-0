@@ -1,8 +1,8 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solaar: add libnotify dependency
-Date: Tue, 06 Oct 2026 07:54:13 +0000
-Message-ID: <569595.closed.1791273253@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 07:54:18 +0000
+Message-ID: <569595.reopened.1791273258@nixpkgs.nixlore.dev>
 In-Reply-To: <569595@nixpkgs.nixlore.dev>
 References: <569595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
