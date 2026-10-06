@@ -1,53 +1,81 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nixos/freshrss internal host allowlist
-Date: Tue, 06 Oct 2026 22:23:06 +0000
-Message-ID: <571089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/freshrss: add internalHostAllowlist option
+Date: Tue, 06 Oct 2026 22:23:07 +0000
+Message-ID: <571089.patch.a98d896c03bd@nixpkgs.nixlore.dev>
+In-Reply-To: <571089@nixpkgs.nixlore.dev>
+References: <571089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089/commits/a98d896c03bdc8f07b6207626f5bf0f4710f670d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #571043
+FreshRSS 1.30.0 blocks fetching feeds from local and private networks
+by default. Expose the INTERNAL_HOST_ALLOWLIST environment variable as
+an option, so that it is set for both the php-fpm pool and the feed
+updater.
 
-fix the breaking change from `1.30.0`:
+Resolves #571043
 
-> Disallow access to local networks such as 127.0.0.1 by default, for security reasons
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571089
-base-commit: 321cd4ef2bd671814d47c76c2b872af2e14747de
+ .../manual/release-notes/rl-2611.section.md   |  3 +++
+ nixos/modules/services/web-apps/freshrss.nix  | 22 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index e853143ae804..b5ab2eb52f65 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -154,6 +154,9 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
++- [`services.freshrss`](#opt-services.freshrss.enable) blocks feeds on local and private networks, such as `127.0.0.1`, LAN or NAT64 addresses, by default since `freshrss` 1.30.0.
++  Allow self-hosted feeds, for example from RSS-Bridge, with [](#opt-services.freshrss.internalHostAllowlist) or under *System configuration* in the web UI.
++
+ - `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
+ 
+ - Artalk has been updated to 2.10.0. Its default configuration and data
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index 8231fd8218f5..dee163f95a8e 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -19,6 +19,9 @@ let
+   }
+   // lib.optionalAttrs (cfg.extensions != [ ]) {
+     THIRDPARTY_EXTENSIONS_PATH = "${extension-env}/share/freshrss";
++  }
++  // lib.optionalAttrs (cfg.internalHostAllowlist != [ ]) {
++    INTERNAL_HOST_ALLOWLIST = concatStringsSep " " cfg.internalHostAllowlist;
+   };
+ in
+ {
+@@ -57,6 +60,25 @@ in
+       description = "Additional extensions to be used.";
+     };
+ 
++    internalHostAllowlist = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = [
++        "rss-bridge.lan:80"
++        "192.168.1.0/24"
++        "127.0.0.1:8080"
++      ];
++      description = ''
++        Hosts on local and private networks that FreshRSS fetches feeds from.
++
++        FreshRSS blocks requests to local and private networks, such as `127.0.0.1`, by default.
++        Each entry is a `host:port` pair, a network in CIDR notation
++        (`0.0.0.0/0` for any IPv4, `::/0` for any IPv6 address) or `*` for all hosts (unsafe).
++
++        This list overrides the allowlist set in the web UI.
++      '';
++    };
++
+     defaultUser = mkOption {
+       type = types.str;
+       default = "admin";
