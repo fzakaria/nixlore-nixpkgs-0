@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glibc: add passthru.tests.withCheck derivation for glibc tests
-Date: Tue, 06 Oct 2026 15:38:15 +0000
-Message-ID: <565558.rc4197340829@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 15:43:48 +0000
+Message-ID: <565558.rc4197398067@nixpkgs.nixlore.dev>
 In-Reply-To: <565558.patch.64a972151ba0@nixpkgs.nixlore.dev>
 References: <565558@nixpkgs.nixlore.dev> <565558.patch.64a972151ba0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565558#discussion_r4197340829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565558#discussion_r4197398067
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
 
-One (granted, implicit) convention we have in other packages is to document a reason (doesn't need to be an essay, something like `# requires suid` is absolutely sufficient).
+Is there any reason you're doing `substituteInPlace` here rather than applying a patch?
+The latter sounds easier maintenance-wise once we upgrade and all because then we can essentially `git am -3` the thing, solve all conflicts at once and move on.
 
-Would be appreciated if we could track this in here as well since it's not immediately obvious why e.g. tst-strsignal is incompatible with the sandbox and when revisiting this in the future, I'd like to not have people repeat research you already did.
-
-So what I'm thinking of is roughly something like
+In case you don't know already, you can do
 
 ```nix
-''
-  installCheckFlagsArray+=(
-    "tests-unsupported += ${builtins.concatStringsSep " " [
-      # requires suid
-      "tst-setuid3"
-      "another-test-that-needs-suid"
-      # requires network access
-      "..."
-    ]}"
-  )
-''
+replaceVars ./foo.patch {
+  libidn2 = lib.getLib libidn2;
+  # and so on
+}
 ```
 
-That being said, is there any reason you're not using `installCheckFlags` from within Nix? I'm not seeing any obvious reasons against it and with the general shift towards structured attrs this is to my knowledge a style of declaring lists that's slowly being phased out, no?
+And then refer to it via `@libidn2@` in the patch-file.
