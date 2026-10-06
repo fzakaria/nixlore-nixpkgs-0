@@ -1,141 +1,117 @@
 From: "chemonke" <chemonke@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.qiskit-aer: add maintainer, add tests, replace rec with finalAttrs
-Date: Tue, 06 Oct 2026 23:23:46 +0000
-Message-ID: <571099.patch.8abd35a8c44e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.qiskit-algorithms: init at 0.4.0
+Date: Tue, 06 Oct 2026 23:23:47 +0000
+Message-ID: <571099.patch.326d6af9fff2@nixpkgs.nixlore.dev>
 In-Reply-To: <571099@nixpkgs.nixlore.dev>
 References: <571099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/8abd35a8c44e2abcbe6f22f61f0364d58dc5cc1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/326d6af9fff27fd2d2b7a35197069bfafbaa61d4
 X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qiskit-aer/default.nix     | 70 ++++++++++++++++---
- 1 file changed, 60 insertions(+), 10 deletions(-)
+ .../qiskit-algorithms/default.nix             | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/qiskit-algorithms/default.nix
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 34985288ac20..f4691c9d6620 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -3,21 +3,36 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  blas,
+diff --git a/pkgs/development/python-modules/qiskit-algorithms/default.nix b/pkgs/development/python-modules/qiskit-algorithms/default.nix
+new file mode 100644
+index 000000000000..643315f244d4
+--- /dev/null
++++ b/pkgs/development/python-modules/qiskit-algorithms/default.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +  fetchpatch,
 +
 +  # build
-   cmake,
 +  setuptools,
-+  scikit-build,
-+  pybind11,
-   ninja,
-+  blas,
-   nlohmann_json,
-   spdlog,
--  numpy,
--  pybind11,
--  scikit-build,
 +
 +  # runtime dependencies
-   qiskit,
--  psutil,
 +  numpy,
-   scipy,
-+  psutil,
-   python-dateutil,
-+
++  scipy,
++  qiskit,
 +  # test dependencies
-+  stestrCheckHook,
++  pytestCheckHook,
 +  ddt,
-+  fixtures,
-+  ipython,
-+  sympy,
-+  matplotlib,
-+  seaborn,
- }:
- 
--buildPythonPackage rec {
++  rustworkx,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "qiskit-aer";
-   version = "0.17.2";
-   pyproject = true;
-@@ -25,7 +40,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Qiskit";
-     repo = "qiskit-aer";
--    tag = version;
++  pname = "qiskit-algorithms";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "qiskit-community";
++    repo = "qiskit-algorithms";
 +    tag = finalAttrs.version;
-     hash = "sha256-aVmGoLMnDjV3iB9s4tvcL62zKvH/p70mqeGsxHzi3nc=";
-   };
- 
-@@ -36,6 +51,22 @@ buildPythonPackage rec {
-     sed -i -e '/conan/d' pyproject.toml
-   '';
- 
++    hash = "sha256-qQ8UID43tc6ODUyocas12cbXEsVdP7/q4s/fkYrP4fc=";
++  };
++
 +  patches = [
-+    # required for tests in qiskit
++    # Backport upstream's TrotterQRTE fix for Qiskit >= 2.2, including its regression test.
++    # https://github.com/qiskit-community/qiskit-algorithms/pull/252
 +    (fetchpatch {
-+      name = "fix-json-conversion.patch";
-+      url = "https://github.com/Qiskit/qiskit-aer/pull/2418.patch";
-+      hash = "sha256-AGy+i6Rqj9WID8NxBxUR8SihqGfNtcBH1dLRFEoPGMI=";
++      url = "https://github.com/qiskit-community/qiskit-algorithms/commit/6700f3cde8fe7e170e515b544b9b284a50a43af4.patch";
++      includes = [
++        "qiskit_algorithms/time_evolvers/trotterization/trotter_qrte.py"
++        "test/time_evolvers/test_trotter_qrte.py"
++      ];
++      hash = "sha256-jI67U3Zc+I+XuQ8z+4SQV2Z/jmwW8hb+QqU/amhHEOM=";
 +    })
-+    # required for tests in qiskit-aer
++    # Backport the optimizer fix from upstream's Python 3.14 support change.
++    # https://github.com/qiskit-community/qiskit-algorithms/pull/268
 +    (fetchpatch {
-+      name = "fix-numpy-cross.patch";
-+      url = "https://github.com/Qiskit/qiskit-aer/commit/fc8dcafd1afa59ed7a837f0b6d39a95399f9afd7.patch";
-+      includes = [ "test/terra/states/test_aer_statevector.py" ];
-+      hash = "sha256-Nnr7+Fy+4b2B2fPkAzHg/6ZwE/fNfY1ko5AkGqutZTk=";
++      url = "https://github.com/qiskit-community/qiskit-algorithms/commit/2ed82f6cde90fda6f750089cf6f0f8086e87aed8.patch";
++      includes = [ "qiskit_algorithms/optimizers/p_bfgs.py" ];
++      hash = "sha256-94cw80Mb1uC8WJtvmjnE44ysCPxoyhPgGBnSQOQt4dg=";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-     cmake
-     ninja
-@@ -44,6 +75,7 @@ buildPythonPackage rec {
-   build-system = [
-     pybind11
-     scikit-build
++  build-system = [
 +    setuptools
-   ];
- 
-   dependencies = [
-@@ -72,7 +104,25 @@ buildPythonPackage rec {
-     "qiskit_aer.backends.controller_wrappers"
-   ];
- 
--  doCheck = false;
-+  nativeCheckInputs = [
-+    ddt
-+    fixtures
-+    stestrCheckHook
-+    ipython
-+    matplotlib
-+    sympy
-+    seaborn
 +  ];
 +
-+  # required for test_fusion_parallelization test
-+  env.OMP_NUM_THREADS = "2";
++  dependencies = [
++    numpy
++    scipy
++    qiskit
++  ];
 +
-+  # optional test; qiskit_qasm3_import dependency is not in nixpkgs yet
-+  disabledTestsRegex = [ "test_save_statevector_for_qasm3_circuit" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    ddt
++    rustworkx
++  ];
 +
-+  preCheck = ''
-+    mv qiskit_aer qiskit_aer-source
-+  '';
- 
-   meta = {
-     description = "High performance simulators for Qiskit";
-@@ -82,6 +132,6 @@ buildPythonPackage rec {
-     downloadPage = "https://github.com/QISKit/qiskit-aer/releases";
-     changelog = "https://qiskit.github.io/qiskit-aer/release_notes.html";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
++  pythonImportsCheck = [
++    "qiskit_algorithms"
++  ];
++
++  meta = {
++    description = "Library of quantum algorithms for Qiskit";
++    homepage = "https://github.com/qiskit-community/qiskit-algorithms";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ chemonke ];
-   };
--}
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d63213ca0265..540686519ccb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17752,6 +17752,8 @@ self: super: with self; {
+ 
+   qiskit-aer = callPackage ../development/python-modules/qiskit-aer { };
+ 
++  qiskit-algorithms = callPackage ../development/python-modules/qiskit-algorithms { };
++
+   qiskit-finance = callPackage ../development/python-modules/qiskit-finance { };
+ 
+   qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
