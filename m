@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: install man pages
-Date: Tue, 06 Oct 2026 12:10:42 +0000
-Message-ID: <570765.merged.1791288642@nixpkgs.nixlore.dev>
-In-Reply-To: <570765@nixpkgs.nixlore.dev>
-References: <570765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 3.2.1 -> 3.3.0
+Date: Tue, 06 Oct 2026 12:10:49 +0000
+Message-ID: <570797.rc4195054053@nixpkgs.nixlore.dev>
+In-Reply-To: <570797.rc4194774238@nixpkgs.nixlore.dev>
+References: <570797@nixpkgs.nixlore.dev> <570797.rc4194774238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570797#discussion_r4195054053
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a30a658417437e0084e6ae470c9ce7215f99650a.
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -162,14 +157,17 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+> [...]
+>        whoosh-compat
+>        zxing-cpp
+>      ]
+> +    ++ celery.optional-dependencies.redis
+>      ++ django-allauth.optional-dependencies.mfa
+>      ++ django-allauth.optional-dependencies.socialaccount
+>      ++ gotenberg-client.optional-dependencies.httpx
+> +    ++ ocrmypdf.optional-dependencies.heic or [ ]
+
+So we send a PR to staging after this one to take this out, since we have it with #569525 already there?
