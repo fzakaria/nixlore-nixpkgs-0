@@ -1,23 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-rebuild-ng: don't reexec when target system and host system don't match
-Date: Tue, 06 Oct 2026 12:40:13 +0000
-Message-ID: <570837.c6016459072@nixpkgs.nixlore.dev>
-In-Reply-To: <570837@nixpkgs.nixlore.dev>
-References: <570837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niks3: 1.13.0 -> 1.14.1
+Date: Tue, 06 Oct 2026 12:40:47 +0000
+Message-ID: <570860.c6016468663@nixpkgs.nixlore.dev>
+In-Reply-To: <570860@nixpkgs.nixlore.dev>
+References: <570860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570837#issuecomment-6016459072
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570860#issuecomment-6016468663
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thiagokokada Did some minor redacting with `$redacted`; full logs are below.
+## `nixpkgs-review` result
 
-Ah, I see. It seems the `nix.build(...)` or `nix.build_flake(...)` failed instead. My suggestion: call those 2 inside `try...except CalledProcessError` block and bail-out if the build fails. Please add a `logger.warning` when this happens too, it will be useful for the user to know that this is happening.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Here is where you need to change:
+Command: `nixpkgs-review pr 570860`
+Commit: `4892029598098aa96304736205b92c22c25fc58c`
 
-https://github.com/NixOS/nixpkgs/blob/7d82250cdbc66297e0a6b6e90516267e90f10a7d/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py#L38-L52
+---
+### `x86_64-linux`
 
-Also please fix the commit/PR title (it is `nixos-rebuild-ng` and not `nix-rebuild-ng`).
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- niks3
