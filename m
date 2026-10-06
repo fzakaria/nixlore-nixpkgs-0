@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 10.5p1 -> 10.6p1
-Date: Tue, 06 Oct 2026 19:33:09 +0000
-Message-ID: <570987.reopened.1791315189@nixpkgs.nixlore.dev>
-In-Reply-To: <570987@nixpkgs.nixlore.dev>
-References: <570987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.69.0 -> 1.70.0
+Date: Tue, 06 Oct 2026 19:34:07 +0000
+Message-ID: <570663.merged.1791315247@nixpkgs.nixlore.dev>
+In-Reply-To: <570663@nixpkgs.nixlore.dev>
+References: <570663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570987
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570663
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 28966ccf11c1bee6c9e2125d0639c6dbbe5a7cca.
