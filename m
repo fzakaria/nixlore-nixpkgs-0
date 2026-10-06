@@ -1,31 +1,293 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23: 23.1.0 -> 23.1.3
-Date: Tue, 06 Oct 2026 17:19:01 +0000
-Message-ID: <570942.patch.bac772ef57a2@nixpkgs.nixlore.dev>
-In-Reply-To: <570942@nixpkgs.nixlore.dev>
-References: <570942@nixpkgs.nixlore.dev>
+Subject: Tracking: Vendored copies of zstd in Rust crates
+Date: Tue, 06 Oct 2026 17:20:45 +0000
+Message-ID: <570944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570942/commits/bac772ef57a28ab2d6467008230da7bd9c4ed6c5
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570944
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**The checklists in this issue are *not* actively being maintained. Updating them is fine, but these fixes are primarily being tracked as build failures. It is okay if your PR is not linked to a given checkbox.**
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index b35e79ef55a4..c740c335536d 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -27,7 +27,7 @@ let
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
-     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
--    "23.1.0".officialRelease.sha256 = "sha256-Astfi1UDDcydyws3Q1sELqho/PxiNN/tvCtmCGj5FoE=";
-+    "23.1.3".officialRelease.sha256 = "sha256-+e5YvYEbCvvEQbLVIQP5hwPp4tEk6EB270bSEMKv0t4=";
-     "24.0.0-git".gitRelease = {
-       rev = "316d12deb7725d55f90c01b72799df18a7d71d81";
-       rev-version = "24.0.0-unstable-2026-09-20";
+Tracking issue for pre-active fixing of packages affected by https://github.com/NixOS/nixpkgs/pull/537108
+
+This list might contain false-positives, because cargo-auditable is not 100% accurate at recording dependencies.
+
+# Packages
+
+* [ ] `aiken`
+* [ ] `alistral`
+* [ ] `alvr`
+* [ ] `amazon-q-cli`
+* [ ] `anchor`
+* [ ] `anki-sync-server`
+* [ ] `apkeep`
+* [ ] `ark`
+* [ ] `arti`
+* [ ] `askalono`
+* [ ] `asm-lsp`
+* [ ] `asphalt`
+* [ ] `attic-server`
+* [ ] `atuin`
+* [ ] `aube`
+* [ ] `autopush-rs`
+* [ ] `bash-pinyin-completion-rs`
+* [ ] `bdt`
+* [ ] `below`
+* [ ] `bendsql`
+* [ ] `bichon`
+* [ ] `blazesym-c`
+* [ ] `bleur`
+* [ ] `blockstream-electrs`
+* [ ] `brioche`
+* [ ] `buckle`
+* [ ] `bupstash`
+* [ ] `cambia`
+* [ ] `cargo-lambda`
+* [ ] `cargo-nextest`
+* [ ] `cargo-pgrx`
+* [ ] `cargo-pgrx_0_16_0`
+* [ ] `cargo-pgrx_0_16_1`
+* [ ] `cargo-pgrx_0_17_0`
+* [ ] `cargo-pgrx_0_18_0`
+* [ ] `cargo-pgrx_0_19_0`
+* [ ] `cargo-shuttle`
+* [ ] `cc-switch-cli`
+* [ ] `chhoto-url`
+* [ ] `ciel`
+* [ ] `clash-rs`
+* [ ] `cloneit`
+* [ ] `codex`
+* [ ] `concord-tui`
+* [ ] `cosmic-edit`
+* [ ] `cosmic-files`
+* [ ] `cosmic-settings-daemon`
+* [ ] `cosmic-store`
+* [ ] `cosmic-term`
+* [ ] `csv2parquet`
+* [ ] `darklua`
+* [ ] `datadog-pup`
+* [ ] `datafusion-cli`
+* [ ] `demucs-rs`
+* [ ] `devenv`
+* [ ] `dezoomify-rs`
+* [ ] `dim`
+* [ ] `dioxus-cli`
+* [ ] `dotslash`
+* [ ] `doxx`
+* [ ] `dprint` #571230
+* [ ] `dump_syms`
+* [ ] `dynein`
+* [ ] `easytier`
+* [ ] `elan`
+* [ ] `electrs`
+* [ ] `faircamp`
+* [ ] `ferium`
+* [ ] `fermyon-spin`
+* [ ] `figma-agent`
+* [ ] `fishnet`
+* [ ] `flake-checker`
+* [ ] `fluvio`
+* [ ] `fnm`
+* [ ] `foundry`
+* [ ] `freenukum`
+* [ ] `fselect`
+* [ ] `function-runner`
+* [ ] `galerio`
+* [x] `garage` #571119
+* [x] `garage_1` #571119
+* [x] `garage_1_x` #571119
+* [x] `garage_2` #571119
+* [ ] `gel`
+* [ ] `git-cliff`
+* [ ] `gluesql`
+* [ ] `golem`
+* [ ] `goose-cli`
+* [ ] `greptimedb`
+* [ ] `h5v`
+* [ ] `hanko`
+* [ ] `harmonia` https://github.com/NixOS/nixpkgs/pull/580583
+* [ ] `hl-log-viewer`
+* [ ] `hydra-builder`
+* [ ] `hydra-queue-runner`
+* [ ] `hygg`
+* [ ] `hyper8`
+* [ ] `idescriptor`
+* [ ] `influxdb3`
+* [ ] `iocaine`
+* [ ] `is-fast`
+* [ ] `iw4x-launcher`
+* [ ] `kafka-delta-ingest`
+* [ ] `lapce`
+* [ ] `leangz`
+* [ ] `legba`
+* [ ] `lemmy-server`
+* [ ] `lighthouse`
+* [ ] `limbo`
+* [ ] `liteparse`
+* [ ] `lldap`
+* [ ] `lnx`
+* [ ] `lovely-injector`
+* [ ] `lua51Packages.lux-lua`
+* [ ] `lua52Packages.lux-lua`
+* [ ] `lua53Packages.lux-lua`
+* [ ] `lua54Packages.lux-lua`
+* [ ] `lua55Packages.lux-lua`
+* [ ] `luaPackages.lux-lua`
+* [ ] `luajitPackages.lux-lua`
+* [ ] `ludusavi`
+* [ ] `lune`
+* [ ] `lux-cli`
+* [ ] `manga-tui`
+* [ ] `marmite`
+* [ ] `matrix-conduit`
+* [ ] `maturin`
+* [ ] `mdwatch`
+* [ ] `meme-bingo-web`
+* [ ] `microbin`
+* [ ] `miniserve`
+* [ ] `mise`
+* [ ] `mitm-cache`
+* [ ] `monocle`
+* [ ] `moon`
+* [ ] `moshi`
+* [ ] `mslicer`
+* [ ] `nail-parquet`
+* [ ] `nh-unwrapped`
+* [ ] `nix-check-deps`
+* [ ] `nix-index-unwrapped`
+* [ ] `nixpacks`
+* [ ] `nixseparatedebuginfod2` https://github.com/NixOS/nixpkgs/pull/580579
+* [ ] `nodtool`
+* [ ] `noseyparker`
+* [ ] `npb`
+* [ ] `nushellPlugins.polars`
+* [ ] `nxv`
+* [ ] `nym`
+* [ ] `obscura`
+* [ ] `oculante`
+* [ ] `oidcwarden`
+* [ ] `oku`
+* [ ] `oniux`
+* [ ] `oxicloud`
+* [ ] `pagefind`
+* [ ] `pandora-launcher-unwrapped`
+* [ ] `parseable`
+* [ ] `path-of-building`
+* [ ] `phira-unwrapped`
+* [ ] `phpantom-lsp`
+* [ ] `pixi`
+* [ ] `pixi-pack`
+* [ ] `polaris`
+* [ ] `polkadot`
+* [ ] `popcorn-cli`
+* [ ] `porxie`
+* [ ] `postgresql15Packages.pg_search`
+* [ ] `postgresql16Packages.pg_search`
+* [ ] `postgresql17Packages.pg_search`
+* [ ] `postgresql18Packages.pg_search`
+* [ ] `postgresqlPackages.pg_search`
+* [ ] `pqrs`
+* [ ] `prisma-engines`
+* [ ] `prisma-engines_6`
+* [ ] `prisma-engines_7`
+* [ ] `probe-rs-tools`
+* [ ] `proto`
+* [ ] `protonup-rs`
+* [ ] `proxelar`
+* [ ] `proxmox-auto-install-assistant`
+* [ ] `proxmox-backup-client`
+* [ ] `proxyauth`
+* [ ] `pumpkin`
+* [ ] `pwninit`
+* [ ] `pyrefly`
+* [ ] `radicle-httpd`
+* [ ] `rattler-build`
+* [ ] `rauthy`
+* [ ] `rdedup`
+* [ ] `release-plz`
+* [ ] `repak`
+* [ ] `rerun`
+* [ ] `reth`
+* [ ] `ripgrep-all`
+* [ ] `ripunzip`
+* [ ] `roapi-http`
+* [ ] `rojo`
+* [ ] `ruff`
+* [ ] `rustdesk-server`
+* [ ] `rustfs`
+* [ ] `rustic`
+* [ ] `rustup`
+* [ ] `rustus`
+* [ ] `rusty-path-of-building`
+* [ ] `rustypaste`
+* [ ] `rye`
+* [ ] `sail`
+* [ ] `sccache`
+* [ ] `seednaut`
+* [ ] `selenium-manager`
+* [ ] `semtools`
+* [ ] `sentry-cli`
+* [ ] `servo`
+* [ ] `shadowsocks-rust`
+* [ ] `sledtool`
+* [x] `smeagol` #571265
+* [ ] `snowemu`
+* [ ] `solana-agave`
+* [ ] `solana-cli`
+* [ ] `sonic-server`
+* [ ] `sourcepawn-studio`
+* [ ] `spade`
+* [ ] `sshx-server`
+* [ ] `static-web-server`
+* [ ] `stump`
+* [ ] `subxt`
+* [ ] `surfer`
+* [ ] `surfpool`
+* [ ] `swim`
+* [ ] `syswatch`
+* [ ] `tabiew`
+* [ ] `tack`
+* [ ] `taskchampion-sync-server`
+* [ ] `terracotta`
+* [ ] `tidy-viewer`
+* [ ] `tiny-wii-backup-manager`
+* [ ] `tmc-cli`
+* [ ] `trunk`
+* [ ] `trunk-ng`
+* [ ] `turbo-unwrapped`
+* [ ] `turso`
+* [ ] `ty`
+* [ ] `ukmm`
+* [ ] `uutils-tar`
+* [ ] `uv`
+* [ ] `vale-ls`
+* [ ] `vaultwarden`
+* [ ] `vaultwarden-mysql`
+* [ ] `vaultwarden-postgresql`
+* [ ] `vaultwarden-sqlite`
+* [ ] `veloren`
+* [ ] `veryl`
+* [ ] `vopono`
+* [ ] `warpgate`
+* [ ] `wash-cli`
+* [ ] `watchmate`
+* [ ] `waylyrics`
+* [ ] `weaver`
+* [ ] `weechat-matrix-rs`
+* [ ] `whitebox-tools`
+* [ ] `windmill`
+* [ ] `wizer`
+* [ ] `worker-build`
+* [ ] `wprs`
+* [ ] `xan`
+* [ ] `xdg-desktop-portal-cosmic`
+* [ ] `zeekstd`
+* [ ] `zerofs`
+* [ ] `zola`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/570944
