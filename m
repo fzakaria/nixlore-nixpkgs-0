@@ -1,17 +1,27 @@
-From: "asiantuntija" <asiantuntija@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
-Date: Tue, 06 Oct 2026 08:20:19 +0000
-Message-ID: <569940.c6012292581@nixpkgs.nixlore.dev>
-In-Reply-To: <569940@nixpkgs.nixlore.dev>
-References: <569940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
+Date: Tue, 06 Oct 2026 08:36:49 +0000
+Message-ID: <569767.c6012546869@nixpkgs.nixlore.dev>
+In-Reply-To: <569767@nixpkgs.nixlore.dev>
+References: <569767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-6012292581
-X-GitHub-Login: asiantuntija
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#issuecomment-6012546869
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My builds for `goose-desktop` still don't pass, but I think that is likely hardware limitations, `goose-cli` does.
+## `nixpkgs-review` result
 
-Where is it stopping, tests? I've been using 1.53 for a few days now without problems.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569767`
+Commit: `74a11a6a81e0ed87e69e7d523a0fa20446dbb5ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.vllm-tt-plugin
