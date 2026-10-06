@@ -1,27 +1,32 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrutiny: 0.9.3 -> 0.9.5
-Date: Tue, 06 Oct 2026 01:32:33 +0000
-Message-ID: <570696.c6007491743@nixpkgs.nixlore.dev>
-In-Reply-To: <570696@nixpkgs.nixlore.dev>
-References: <570696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: disable test that throws an exception deliberately
+Date: Tue, 06 Oct 2026 01:34:06 +0000
+Message-ID: <570694.c6007508097@nixpkgs.nixlore.dev>
+In-Reply-To: <570694@nixpkgs.nixlore.dev>
+References: <570694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570696#issuecomment-6007491743
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570694#issuecomment-6007508097
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > huh this is odd the tests have always passed for me, can you help me understand how to replicate the failure?
+> 
+>     1. Check out current master (unstable)
+> 
+>     2. Build the package: `nix-build -A fittrackee`
+> 
+>     3. Observe:
+> 
+> 
+> > =========================== short test summary info ============================
+> > FAILED fittrackee/tests/users/test_users_utils.py::TestDecodeUserToken::test_it_raises_error_when_token_body_is_invalid - jwt.exceptions.DecodeError: Invalid payload padding
+> > =========== 1 failed, 3820 passed, 120 warnings in 534.14s (0:08:54) ===========
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ah ok I guess an underlying library has changed the exception raised as it's not looking for a DecodeError
 
-Command: `nixpkgs-review pr 570696`
-Commit: `c4471337cbee7f20c41bd1cb83cd736352d5db59`
+https://codeberg.org/FitTrackee/FitTrackee/src/tag/v1.3.5/fittrackee/tests/users/test_users_utils.py#L279-L283
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- scrutiny
+Taking a look now
