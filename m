@@ -1,42 +1,41 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] alephone: drop unused lua input
-Date: Tue, 06 Oct 2026 00:29:58 +0000
-Message-ID: <570680.patch.ef9661ba941a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] devilspie2: use lua5_5
+Date: Tue, 06 Oct 2026 00:29:59 +0000
+Message-ID: <570680.patch.664e69d0cd5c@nixpkgs.nixlore.dev>
 In-Reply-To: <570680@nixpkgs.nixlore.dev>
 References: <570680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570680/commits/ef9661ba941a0b4fd8e31b789df1991739edfce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570680/commits/664e69d0cd5c3f559fbb7c983d24a9e629b9969c
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aleph One always builds its vendored copy of Lua 5.2
-(Source_Files/Lua), so the system Lua was never used.
-
 Assisted-by: Claude Opus 5.5
 ---
- pkgs/by-name/al/alephone/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/de/devilspie2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
-index a0d7cb135ba0..5df2542d7234 100644
---- a/pkgs/by-name/al/alephone/package.nix
-+++ b/pkgs/by-name/al/alephone/package.nix
-@@ -13,7 +13,6 @@
-   libpng,
-   libsndfile,
-   libvorbis,
+diff --git a/pkgs/by-name/de/devilspie2/package.nix b/pkgs/by-name/de/devilspie2/package.nix
+index 157a4d532a82..6559a518bdc9 100644
+--- a/pkgs/by-name/de/devilspie2/package.nix
++++ b/pkgs/by-name/de/devilspie2/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   glib,
+   gtk3,
 -  lua,
-   makeDesktopItem,
-   makeWrapper,
-   miniupnpc,
-@@ -64,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libpng
-     libsndfile
-     libvorbis
++  lua5_5,
+   libwnck,
+ }:
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     glib
+     gtk3
 -    lua
-     miniupnpc
-     openal
-     SDL2
++    lua5_5
+     libwnck
+   ];
+ 
