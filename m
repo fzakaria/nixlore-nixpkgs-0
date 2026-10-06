@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.microsoft-kiota-serialization-text: 1.14.1 -> 1.14.2
-Date: Tue, 06 Oct 2026 21:41:39 +0000
-Message-ID: <571070.patch.e782abb03f6b@nixpkgs.nixlore.dev>
-In-Reply-To: <571070@nixpkgs.nixlore.dev>
-References: <571070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faad2: 2.11.3 -> 2.11.4
+Date: Tue, 06 Oct 2026 21:41:41 +0000
+Message-ID: <571071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571070/commits/e782abb03f6b6ebecea29b339b4cfc144958fb8a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571071
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-serialization-text-v1.14.1...microsoft-kiota-serialization-text-v1.14.2
+Changes: https://github.com/knik0/faad2/releases/tag/2.11.4
 
-Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-serialization-text-microsoft-kiota-serialization-text-v1.14.2
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../microsoft-kiota-serialization-text/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-index 96913b4a327e..15dc3050cead 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-text";
--  version = "1.14.1";
-+  version = "1.14.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-text-v${version}";
--    hash = "sha256-O2hwGo7f0soOcPfuwm/Iv9iQ9lLxY1drAKhL5Rl8ciA=";
-+    hash = "sha256-vnAKHQ2EdHhje7Fdpi7VH9c6j9ZSxSWHumFKSDmfqSI=";
-   };
- 
-   sourceRoot = "${src.name}/packages/serialization/text/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/571071
+base-commit: 28d4abc6bbf51e66211eb4d7fa7d5653df229bb2
