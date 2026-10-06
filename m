@@ -1,43 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prek: 0.5.3 -> 0.5.5
-Date: Tue, 06 Oct 2026 02:50:21 +0000
-Message-ID: <570722.patch.bf8462348b70@nixpkgs.nixlore.dev>
-In-Reply-To: <570722@nixpkgs.nixlore.dev>
-References: <570722@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] firefoxpwa-unwrapped: 2.19.0 -> 2.20.0
+Date: Tue, 06 Oct 2026 02:50:22 +0000
+Message-ID: <570721.patch.dd3ec35d7538@nixpkgs.nixlore.dev>
+In-Reply-To: <570721@nixpkgs.nixlore.dev>
+References: <570721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570722/commits/bf8462348b705357bb3bee21249c95398bbc8deb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570721/commits/dd3ec35d7538749ccb540cff412b75bb8df37c2c
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 72de51ae86ed8648b739e8f0633e5ead27b7fa52)
 ---
- pkgs/by-name/pr/prek/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
-index 51fe2933b0ca..325966c018bc 100644
---- a/pkgs/by-name/pr/prek/package.nix
-+++ b/pkgs/by-name/pr/prek/package.nix
-@@ -10,17 +10,17 @@
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index 82aa68b2d8aa..bfd0d4642622 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -16,13 +16,13 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "prek";
--  version = "0.5.3";
-+  version = "0.5.5";
-   __structuredAttrs = true;
+   pname = "firefoxpwa-unwrapped";
+-  version = "2.19.0";
++  version = "2.20.0";
  
    src = fetchFromGitHub {
-     owner = "j178";
-     repo = "prek";
+     owner = "filips123";
+     repo = "PWAsForFirefox";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-O0CFdM4rQZSSj7k8LslvRaDabHU8//Z0wMr42bRRzz0=";
-+    hash = "sha256-x97puc3c46mAuXHqywmGARqbA5BF8jO14YEH1Ij/aCo=";
+-    hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
++    hash = "sha256-4Gbwfx/Gv21dvCEeS6HE1zHflD7xABRX3rAJdHWIsHU=";
    };
  
--  cargoHash = "sha256-TRmnVE+zyFTnKjyJU/rnhKQoL8rJA/ZNWfI2NOrzOOs=";
-+  cargoHash = "sha256-IPeG4sgH9sOczC6gsuDWHqfLPhdYX0Hrzp5QyUbLW4I=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   sourceRoot = "${finalAttrs.src.name}/native";
