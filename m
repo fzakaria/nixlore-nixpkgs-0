@@ -1,27 +1,30 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zxtune: 5101 -> 5112, unbreak
-Date: Tue, 06 Oct 2026 23:22:44 +0000
-Message-ID: <569966.c6027264763@nixpkgs.nixlore.dev>
-In-Reply-To: <569966@nixpkgs.nixlore.dev>
-References: <569966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd: 3.6.14 -> 3.6.15
+Date: Tue, 06 Oct 2026 23:28:19 +0000
+Message-ID: <569591.c6027328683@nixpkgs.nixlore.dev>
+In-Reply-To: <569591@nixpkgs.nixlore.dev>
+References: <569591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569966#issuecomment-6027264763
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569591#issuecomment-6027328683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@dtomvan wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 569966`
-Commit: `b3cb0c06903149bec6c5e59e9558825091067127`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zxtune
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
