@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/37] azure-cli-extensions.aimanager: init at 2.0.1b1
-Date: Tue, 06 Oct 2026 09:05:13 +0000
-Message-ID: <570816.patch.58dbb111bfac@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/37] azure-cli-extensions.mission: init at 1.0.0
+Date: Tue, 06 Oct 2026 09:05:14 +0000
+Message-ID: <570816.patch.3938e5a17f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/58dbb111bfac28534fc286a8f3426b4440b973db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/3938e5a17f3e0b7bf48758c083dcdc03754b0be2
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 68bccd2d2b28..018945631994 100644
+index 018945631994..1b186a72588a 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -48,6 +48,13 @@
-     "hash": "sha256-z5G04SBrhpBQHYR8vkbD7BP2We96TTZ63XTtXo+X1pw=",
-     "description": "Add AI powered examples to help content"
+@@ -811,6 +811,13 @@
+     "hash": "sha256-ZQAUxctPWu/2a5vqiF2WjcpeYRgO8EP6FGkcs7AgCgs=",
+     "description": "Support for Azure Migrate preview"
    },
-+  "aimanager": {
-+    "pname": "aimanager",
-+    "version": "2.0.1b1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aimanager-2.0.1b1-py3-none-any.whl",
-+    "hash": "sha256-o4G81vISdETEnCNmW7jNuEYZTrZXox6Sss3cYNmvtgI=",
-+    "description": "Manage AI Manager resources, namespaces, and GPU-backed model deployments for Azure Kubernetes Service (AKS)"
++  "mission": {
++    "pname": "mission",
++    "version": "1.0.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/mission-1.0.0-py3-none-any.whl",
++    "hash": "sha256-RL9txTK95Y1l9HtdHqGlY2H85Dov/CTZZ7v29hNaQm0=",
++    "description": "Microsoft Azure Command-Line Tools Mission Extension"
 +  },
-   "aks-preview": {
-     "pname": "aks-preview",
-     "version": "21.0.0b13",
+   "mixed-reality": {
+     "pname": "mixed-reality",
+     "version": "1.0.0b1",
