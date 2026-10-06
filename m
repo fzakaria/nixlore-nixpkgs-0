@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mbrock" <mbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua5_5_compat: enable compatibility option
-Date: Tue, 06 Oct 2026 13:06:38 +0000
-Message-ID: <570018.merged.1791291998@nixpkgs.nixlore.dev>
-In-Reply-To: <570018@nixpkgs.nixlore.dev>
-References: <570018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket-minimal: enable Darwin again
+Date: Tue, 06 Oct 2026 13:31:09 +0000
+Message-ID: <569922.closed.1791293469@nixpkgs.nixlore.dev>
+In-Reply-To: <569922@nixpkgs.nixlore.dev>
+References: <569922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570018
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569922
+X-GitHub-Login: mbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01fff8149dcb59307e93dfb341655a04ef5c13f1.
+Closed without merging.
