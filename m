@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickup: 3.5.262 -> 3.5.402
-Date: Tue, 06 Oct 2026 20:25:07 +0000
-Message-ID: <571031.patch.e94f664ac434@nixpkgs.nixlore.dev>
-In-Reply-To: <571031@nixpkgs.nixlore.dev>
-References: <571031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rad-key: 0.2.1 -> 0.2.2
+Date: Tue, 06 Oct 2026 20:25:35 +0000
+Message-ID: <571032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571031/commits/e94f664ac434e5dea43eca3dc25534db77220f13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571032
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://radicle.defelo.de/nodes/radicle.defelo.de/rad:zFF3JpT1VrrsDYogDPtVZMHw6P4x/tree/CHANGELOG.md
 
-diff --git a/pkgs/by-name/cl/clickup/package.nix b/pkgs/by-name/cl/clickup/package.nix
-index d234cdba8843..ad62cd610d0f 100644
---- a/pkgs/by-name/cl/clickup/package.nix
-+++ b/pkgs/by-name/cl/clickup/package.nix
-@@ -11,12 +11,12 @@
- }:
- let
-   pname = "clickup";
--  version = "3.5.262";
-+  version = "3.5.402";
- 
-   src = fetchurl {
-     # Using archive.org because the website doesn't store older versions of the software.
--    url = "https://web.archive.org/web/20260727110257/https://desktop.clickup.com/linux";
--    hash = "sha256-8stmEBpvU75JSMBZCjcObLndq+51bqTYb0PK1Yypudc=";
-+    url = "https://web.archive.org/web/20261030061439/https://desktop.clickup.com/linux";
-+    hash = "sha256-xJ4Ae0g7cmbgkyAtck0/Nl3LdCxTbJbnkIo0LEjmZ0I=";
-   };
- 
-   appimage = appimageTools.wrapType2 {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571032
+base-commit: 89b910498aec952a955becb0c9d8edc6e813856f
