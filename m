@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx: tests fail depending on timezone
-Date: Tue, 06 Oct 2026 18:51:42 +0000
-Message-ID: <570344.closed.1791312702@nixpkgs.nixlore.dev>
-In-Reply-To: <570344@nixpkgs.nixlore.dev>
-References: <570344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Tue, 06 Oct 2026 18:58:11 +0000
+Message-ID: <570459.rc4199300130@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4199300130
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +58,46 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  # Added for the tests/distributions/test_spanning_tree.py
+> +  preCheck = ''
+> +    export TORCH_EXTENSIONS_DIR=$(mktemp -d)
+> +  '';
+> +
+> +  # Packages for tests
+
+extraneous, otherwise lgtm
