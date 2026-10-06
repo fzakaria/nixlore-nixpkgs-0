@@ -1,17 +1,17 @@
-From: "friedow" <friedow@users.noreply.github.com>
+From: "plant99" <plant99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/treewide: drop 'allows you to' filler words
-Date: Tue, 06 Oct 2026 18:46:52 +0000
-Message-ID: <569871.r5433124699@nixpkgs.nixlore.dev>
-In-Reply-To: <569871@nixpkgs.nixlore.dev>
-References: <569871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydicom: Add stripExclude for data files in pydicom
+Date: Tue, 06 Oct 2026 18:47:31 +0000
+Message-ID: <569797.c6023140601@nixpkgs.nixlore.dev>
+In-Reply-To: <569797@nixpkgs.nixlore.dev>
+References: <569797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569871#pullrequestreview-5433124699
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569797#issuecomment-6023140601
+X-GitHub-Login: plant99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the review @bcdarwin !
 
-Reviewed-by: friedow <friedow@users.noreply.github.com>
+I believe that `deid`, `pylibjpeg-rle` packages (also possibly maintained by you) can be patched in a similar fashion for their currently failing `aarch64-darwin` builds. Is it okay if I raise another MR after this for them?
