@@ -1,19 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 4.2.1-unstable-2026-09-23 -> 4.2.1-unstable-2026-09-29
-Date: Tue, 06 Oct 2026 17:41:53 +0000
-Message-ID: <570515.r5432395521@nixpkgs.nixlore.dev>
-In-Reply-To: <570515@nixpkgs.nixlore.dev>
-References: <570515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chickenPackages_6.chickenEggs.tcprepl: init at 6.1.0
+Date: Tue, 06 Oct 2026 17:42:21 +0000
+Message-ID: <570198.merged.1791308541@nixpkgs.nixlore.dev>
+In-Reply-To: <570198@nixpkgs.nixlore.dev>
+References: <570198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570515#pullrequestreview-5432395521
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570198
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
+Merged into master as d3a1ba1bc68376c97af4a5a196f16c91294f3f58.
