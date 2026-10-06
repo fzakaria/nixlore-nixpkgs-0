@@ -1,41 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_6_0: 6.0.8 -> 6.0.9
-Date: Tue, 06 Oct 2026 20:59:31 +0000
-Message-ID: <571050.patch.acb1955fe792@nixpkgs.nixlore.dev>
-In-Reply-To: <571050@nixpkgs.nixlore.dev>
-References: <571050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpc: fix license
+Date: Tue, 06 Oct 2026 21:00:46 +0000
+Message-ID: <571051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571050/commits/acb1955fe792bd62508ede8aa62cbe8808a66566
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571051
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/6.0/releases/6.0.9/
----
- pkgs/development/python-modules/django/6_0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/kasper9n/cpc/commit/f5571d289d06ff024e1a7a869de40d34bb053165
 
-diff --git a/pkgs/development/python-modules/django/6_0.nix b/pkgs/development/python-modules/django/6_0.nix
-index 58cd89174997..560cbf5d0674 100644
---- a/pkgs/development/python-modules/django/6_0.nix
-+++ b/pkgs/development/python-modules/django/6_0.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django";
--  version = "6.0.8";
-+  version = "6.0.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-hQQMKa8YirrTAoCrW1nn3RqRXv0szLgeSOjeKxBfiSo=";
-+    hash = "sha256-rDa+er1XjE6RuHPtGC4lHKjAhm+brL/S7WmU9yJYXjY=";
-   };
- 
-   patches = [
+Related to https://github.com/NixOS/nixpkgs/issues/564638
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571051
+base-commit: a140c9614b8d1a0a8f27662bc7a36d4e876a3285
