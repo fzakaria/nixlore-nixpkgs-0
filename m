@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/37] azure-cli-extensions.cdn: 1.0.0b2 -> 1.0.0b3
-Date: Tue, 06 Oct 2026 09:05:33 +0000
-Message-ID: <570816.patch.bdc498e903aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/37] azure-cli-extensions.dataprotection: 1.11.3 -> 1.13.0
+Date: Tue, 06 Oct 2026 09:05:34 +0000
+Message-ID: <570816.patch.9198eb65bc75@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/bdc498e903aa2d091ebb6c95ec91e6aff83b3bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/9198eb65bc750b1c3158d2e7c54a1574a554fadd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 47d67817b6d0..0e53b1715290 100644
+index 0e53b1715290..29754a8c43f2 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -218,9 +218,9 @@
+@@ -365,9 +365,9 @@
    },
-   "cdn": {
-     "pname": "cdn",
--    "version": "1.0.0b2",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0b2-py2.py3-none-any.whl",
--    "hash": "sha256-Dt39rt65jcU6tV9Oo8cwL74xosYFP2o791v83n6QbfM=",
-+    "version": "1.0.0b3",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/cdn-1.0.0b3-py2.py3-none-any.whl",
-+    "hash": "sha256-junur3SkoIUJTe+sEst6EuUM7DPXLezy49fMn1lGv9c=",
-     "description": "Microsoft Azure Command-Line Tools CDN and AFD Extension"
+   "dataprotection": {
+     "pname": "dataprotection",
+-    "version": "1.11.3",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.11.3-py3-none-any.whl",
+-    "hash": "sha256-JAN0/BvOEKSqVcby0NoLBdPTz/Sc+RQx4jZgxYsujJQ=",
++    "version": "1.13.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-1.13.0-py3-none-any.whl",
++    "hash": "sha256-hZw/knIRh4E/snnCWcN8eUH4NUINBt86lkMbsSlMyUQ=",
+     "description": "Microsoft Azure Command-Line Tools DataProtectionClient Extension"
    },
-   "change-analysis": {
+   "datashare": {
