@@ -1,19 +1,41 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kanidm: assertion is too restrictive (especially since `entryManagement.migrations`)
-Date: Tue, 06 Oct 2026 12:52:40 +0000
-Message-ID: <570809.c6016673878@nixpkgs.nixlore.dev>
-In-Reply-To: <570809@nixpkgs.nixlore.dev>
-References: <570809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-cooklang: init at 0-unstable-2024-01-24
+Date: Tue, 06 Oct 2026 12:54:54 +0000
+Message-ID: <570864.c6016711326@nixpkgs.nixlore.dev>
+In-Reply-To: <570864@nixpkgs.nixlore.dev>
+References: <570864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570809#issuecomment-6016673878
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570864#issuecomment-6016711326
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you mixing entry management and provision?
+## `nixpkgs-review` result
 
-In my actual case, yes, but I've had this problem before (before entry management was integrated) because there are account and groups created by default that can't be used in the NixOS provisioning module.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-*Note: I use both provisioning and entry management because entry management overrides the settings for accounts and groups, whereas provisioning adds them (and removes them when necessary)*
+Command: `nixpkgs-review pr 570864 --package vimPlugins.vim-cooklang`
+Commit: `01eb253008b0bf12b929ea88cf7be24cdc926f41`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-cooklang
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-cooklang
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.vim-cooklang
