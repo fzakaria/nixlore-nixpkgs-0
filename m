@@ -1,51 +1,57 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "Sophie D" <commits@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] efivar: fix 32-bit
-Date: Tue, 06 Oct 2026 12:14:59 +0000
-Message-ID: <570857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] efivar: fix 32-bit
+Date: Tue, 06 Oct 2026 12:15:00 +0000
+Message-ID: <570857.patch.491a2ae2b244@nixpkgs.nixlore.dev>
+In-Reply-To: <570857@nixpkgs.nixlore.dev>
+References: <570857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570857/commits/491a2ae2b244efc60b11c0d3875e649691833486
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulling in a fix for efivar (which has been in an open PR for 6 months) so that it works properly on 32-bit systems. Once this is merged upstream, this fix can be removed.
-
-Fixes #388309
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570857
-base-commit: 23c23af477fb49a96dd3dc3db5fa1016e64ca7a5
+ pkgs/by-name/ef/efivar/package.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ef/efivar/package.nix b/pkgs/by-name/ef/efivar/package.nix
+index 12ebaf4a7500..0f34ab835401 100644
+--- a/pkgs/by-name/ef/efivar/package.nix
++++ b/pkgs/by-name/ef/efivar/package.nix
+@@ -40,6 +40,26 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/rhboot/efivar/commit/f521cd7f584c95d8308659ab9d89d750e2bd76da.patch";
+       hash = "sha256-I19UIS0tNTsEipuoMQPlTEwih1RrYPz9Q4Wy98u1z0Q=";
+     })
++  ]
++  # fix 32-bit builds
++  # Can remove once https://github.com/rhboot/efivar/pull/301 is merged
++  ++ lib.optionals stdenv.hostPlatform.is32bit [
++    (fetchpatch {
++      url = "https://github.com/rhboot/efivar/commit/a629c47059e76f971269b76f0f00cee2e991f427.patch";
++      hash = "sha256-qdl6EZ6/ovjUQQ7ViIkGQ2BP1eu4pnOwrezZKidSg5A=";
++    })
++    (fetchpatch {
++      url = "https://github.com/rhboot/efivar/commit/05aa7e2030acc2b0386972617dc76fcc268c79b1.patch";
++      hash = "sha256-CtodF4t2mHeJ6ajsuxljWsWwPovbISEfAAZJgc4gS0Y=";
++    })
++    (fetchpatch {
++      url = "https://github.com/rhboot/efivar/commit/41ebf550bb206aad6d82022d2f91e846b74bad04.patch";
++      hash = "sha256-fAVdtG8To6/pDKiGtvBaCd8rMYZTRh4Td7uVI8/42Rg=";
++    })
++    (fetchpatch {
++      url = "https://github.com/rhboot/efivar/commit/3633172fdace9cd1b233eb997ad4128d102ae010.patch";
++      hash = "sha256-lQ/MQ9mwhaTzwnp9PNEYfn6TIC71kIhwGuKSSYdFheA=";
++    })
+   ];
+ 
+   makeFlags = [
+@@ -56,7 +76,5 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/rhboot/efivar";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.lgpl21Only;
+-    # See https://github.com/NixOS/nixpkgs/issues/388309
+-    broken = stdenv.hostPlatform.is32bit;
+   };
+ })
