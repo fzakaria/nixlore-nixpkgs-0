@@ -1,53 +1,53 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 1.1.2 -> 1.2.1
-Date: Tue, 06 Oct 2026 01:25:05 +0000
-Message-ID: <570681.c6007410996@nixpkgs.nixlore.dev>
-In-Reply-To: <570681@nixpkgs.nixlore.dev>
-References: <570681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrutiny: 0.9.3 -> 0.9.5
+Date: Tue, 06 Oct 2026 01:26:38 +0000
+Message-ID: <570696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570681#issuecomment-6007410996
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570696
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Package update to 0.9.5 release https://github.com/AnalogJ/scrutiny/releases#release-v0.9.5
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 570681 --tests`
-Commit: `42295f48b345e3bb8784d71a391f65250f3225c4`
+I created this MR by starting off with https://github.com/NixOS/nixpkgs/pull/570688, then cherry-picking the update generated using `nix-update --use-update-script scrutiny` to separate version bump from package definition.
+
+I deployed this in homelab FWIW with basic smoke testing that it comes up.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- kubernetes-helmPlugins.helm-unittest.tests.smoke
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helmPlugins.helm-unittest
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- kubernetes-helmPlugins.helm-unittest.tests.smoke
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helmPlugins.helm-unittest
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- kubernetes-helmPlugins.helm-unittest.tests.smoke
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helmPlugins.helm-unittest
+GitHub: https://github.com/NixOS/nixpkgs/pull/570696
+base-commit: 44b3532e444117c964349d0eb6995474636e9208
