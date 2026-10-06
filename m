@@ -1,59 +1,76 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-pup: 1.19.1 -> 1.26.0
-Date: Tue, 06 Oct 2026 13:57:32 +0000
-Message-ID: <570881.patch.29a8d8a0e0ca@nixpkgs.nixlore.dev>
-In-Reply-To: <570881@nixpkgs.nixlore.dev>
-References: <570881@nixpkgs.nixlore.dev>
+Subject: apko /etc/passwd and /etc/group UID/GID truncation writes package-supplied entries as root
+Date: Tue, 06 Oct 2026 13:57:48 +0000
+Message-ID: <570882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570881/commits/29a8d8a0e0cad105f62dc192ded5d43f50954d46
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570882
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/datadog-pup/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2904)
 
-diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
-index b4eb9a5fcdf3..a7dd8e675b45 100644
---- a/pkgs/by-name/da/datadog-pup/package.nix
-+++ b/pkgs/by-name/da/datadog-pup/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "datadog-pup";
--  version = "1.19.1";
-+  version = "1.26.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -19,16 +19,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "DataDog";
-     repo = "pup";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iEJ4tycN/WBuFBYe6QRXuNewC4bknfQ4yqt8vlaWu7k=";
-+    hash = "sha256-mOfx8FlsjtW90NstauqQEkJ1i+oTOADJ4Ns+8wfsbuI=";
-   };
- 
--  cargoHash = "sha256-EqoHxnkIq6PE1FoXxN9wrsZKMe4iWB/YPTlSZKo1sf0=";
-+  cargoHash = "sha256-Owv80DIRsW4L0rvsy+Qv8PI4SBlk245LUYTLOugixYM=";
- 
-   checkType = "debug";
-   dontUseCargoParallelTests = true;
-   __darwinAllowLocalNetworking = true;
- 
--  checkFlags = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+  checkFlags = [
-+    # These tests fail when stdout is a tty, due to ANSI color codes from comfy-table
-+    "--skip=output::tests::test_table_links_cover_scalar_vertical_and_horizontal_layouts"
-+    "--skip=output::tests::test_table_links_emit_normalized_targets"
-+    "--skip=output::tests::test_table_links_preserve_invisible_separators"
-+    "--skip=output::tests::test_table_links_reject_user_info_urls"
-+    "--skip=output::tests::test_table_links_use_full_target_for_truncated_labels"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-     # This test is missing a case for aarch64-linux
-     "--skip=extensions::install::tests::test_find_platform_asset_found"
-   ];
+## [CVE-2026-105768](https://tracker.security.nixos.org/suggestions/by-id/48364) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105768))
+
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:L/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**apko /etc/passwd and /etc/group UID/GID truncation writes package-supplied entries as root**
+apko allows users to build and publish OCI container images built from apk packages. From version 0.2.0 to before version 1.4.5, UserEntry.Parse and GroupEntry.Parse in pkg/passwd read the UID and GID fields of /etc/passwd and /etc/group entries with strconv.Atoi and convert them to uint32 without a range check. On 64-bit platforms an out-of-range value such as 4294967296 (2^32) is truncated to 0, and negative values wrap. Because apko parses the passwd and group entries supplied by the packages it installs and writes them back into the image, an attacker who controls a package installed into the image can ship an entry that appears to declare an unprivileged UID or GID but is written into the built image as UID 0 or GID 0 (root). The truncated UID is also used when resolving the image's run-as user. This issue has been fixed in version 1.4.5.
+
+### References
+
+- [GHSA-rj6x-hwpv-vhvf](https://github.com/chainguard-dev/apko/security/advisories/GHSA-rj6x-hwpv-vhvf) (`vendor-advisory`)
+- [chainguard-dev/apko#2516](https://github.com/chainguard-dev/apko/pull/2516) (`patch`)
+- [Fix commit 739e7ce](https://github.com/chainguard-dev/apko/commit/739e7ce3f675ffb232e16849b51ff93657f1570c) (`patch`)
+- [apko v1.4.5](https://github.com/chainguard-dev/apko/releases/tag/v1.4.5) (`release-notes`)
+
+## Affected packages
+
+- `apko` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+apko+in%3Atitle+-%3E+in%3Atitle))
+
+## Affected package maintainers
+
+@developer-guy, @06kellyjac
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/570882
