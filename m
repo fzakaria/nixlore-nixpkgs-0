@@ -1,31 +1,17 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Tue, 06 Oct 2026 11:42:40 +0000
-Message-ID: <566013.rc4194812275@nixpkgs.nixlore.dev>
-In-Reply-To: <566013.rc4185978846@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev> <566013.rc4185978846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] swift: 6.2.4 -> 6.3.3
+Date: Tue, 06 Oct 2026 12:42:41 +0000
+Message-ID: <565702.rc4195376070@nixpkgs.nixlore.dev>
+In-Reply-To: <565702.rc4190250321@nixpkgs.nixlore.dev>
+References: <565702@nixpkgs.nixlore.dev> <565702.rc4190250321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4194812275
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702#discussion_r4195376070
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -287,22 +287,30 @@ Once complete, you can follow with
-> [...]
-> +    This creates an ext4 partition at `/dev/sda1`, adds the label "nixos"
-> +    and `-i` configures our recommended bytes-per-inode ratio. Leave out
-> +    `-i 8192` if your disk does not hold the Nix store.
-> +
-> +    ::: {.note}
-> +    A Nix store contains a huge amount of small files which can exhaust the
-> +    filesystems default inode allocation quickly. Our recommended ratio comes
-> +    at the cost of having roughly 1.6% less available space.
+> diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng
 
-Ah gotcha on why that may be hard to understand.
-
-> This recommended reduced ratio costs about 1.6% of usable space but doubles the number of inodes, allowing the partition to store twice as many files.
-
-Is this better?
+I’m going to add tests because whatever testing I did when I wrote this a year or two ago is obviously no good now when I’m making sloppy mistakes. 😅
