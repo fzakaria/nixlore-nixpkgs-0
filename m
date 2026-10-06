@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hugosena-totvs" <hugosena-totvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvfs: init at 0.1.0
-Date: Fri, 02 Oct 2026 11:28:54 +0000
-Message-ID: <544691.closed.1790940534@nixpkgs.nixlore.dev>
-In-Reply-To: <544691@nixpkgs.nixlore.dev>
-References: <544691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] _3code: init at 0.8.4
+Date: Tue, 06 Oct 2026 21:23:03 +0000
+Message-ID: <544676.rc4200573558@nixpkgs.nixlore.dev>
+In-Reply-To: <544676.rc3896337141@nixpkgs.nixlore.dev>
+References: <544676@nixpkgs.nixlore.dev> <544676.rc3896337141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544676#discussion_r4200573558
+X-GitHub-Login: hugosena-totvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/_3/_3code/package.nix b/pkgs/by-name/_3/_3code/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  nimFlags = [
+> +    "-d:version=${finalAttrs.version}"
+> +  ];
+> +
+> +  doCheck = false; # Tests are not structured for buildNimPackage's test discovery.
+> +
+> +  postInstall = ''
+> +    mv $out/bin/threecode $out/bin/3code
+
+Yes https://github.com/capocasa/3code/blob/main/threecode.nimble#L6
