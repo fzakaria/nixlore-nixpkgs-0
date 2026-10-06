@@ -1,15 +1,23 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 10.5p1 -> 10.6p1
-Date: Tue, 06 Oct 2026 20:18:45 +0000
-Message-ID: <570987.merged.1791317925@nixpkgs.nixlore.dev>
-In-Reply-To: <570987@nixpkgs.nixlore.dev>
-References: <570987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: fix license
+Date: Tue, 06 Oct 2026 20:19:09 +0000
+Message-ID: <571014.rc4200037407@nixpkgs.nixlore.dev>
+In-Reply-To: <571014.rc4199976254@nixpkgs.nixlore.dev>
+References: <571014@nixpkgs.nixlore.dev> <571014.rc4199976254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570987
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571014#discussion_r4200037407
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4fa8fd49f848ba9ce4fa874424f25f71a90c60cd.
+> diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
+> @@ -253,7 +253,7 @@ else
+>        meta = commonMeta // {
+>          homepage = "https://github.com/openobserve/openobserve";
+>          changelog = "https://github.com/openobserve/openobserve/releases/tag/v${finalAttrs.version}";
+> -        license = lib.licenses.asl20;
+> +        license = lib.licenses.agpl3Only;
+
+Thanks
