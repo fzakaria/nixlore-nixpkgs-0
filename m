@@ -1,15 +1,15 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-desktop: 1.7.27 -> 1.7.29
-Date: Tue, 06 Oct 2026 10:56:32 +0000
-Message-ID: <569544.c6014753423@nixpkgs.nixlore.dev>
-In-Reply-To: <569544@nixpkgs.nixlore.dev>
-References: <569544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] engelsystem: 3.7.0 -> 3.7.1
+Date: Tue, 06 Oct 2026 11:03:55 +0000
+Message-ID: <569211.c6014863689@nixpkgs.nixlore.dev>
+In-Reply-To: <569211@nixpkgs.nixlore.dev>
+References: <569211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569544#issuecomment-6014753423
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569211#issuecomment-6014863689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested `ente-desktop` with the older version of `onnxruntime` and inference on my photos was successful
+Sorry, that was an issue on our end.
