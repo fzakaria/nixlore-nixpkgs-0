@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dcarrero" <dcarrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
-Date: Tue, 06 Oct 2026 07:49:39 +0000
-Message-ID: <570513.rc4192816038@nixpkgs.nixlore.dev>
-In-Reply-To: <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
-References: <570513@nixpkgs.nixlore.dev> <570513.patch.d03212f5dc7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mboxshell: init at 0.9.0
+Date: Tue, 06 Oct 2026 07:49:56 +0000
+Message-ID: <570241.c6011840283@nixpkgs.nixlore.dev>
+In-Reply-To: <570241@nixpkgs.nixlore.dev>
+References: <570241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513#discussion_r4192816038
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570241#issuecomment-6011840283
+X-GitHub-Login: dcarrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -370,14 +375,14 @@ in
->  
->  buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
->    pname = "vllm";
-> -  version = "0.24.0";
-> +  version = "0.26.0";
->    pyproject = true;
-
-```suggestion
-  pyproject = true;
-  __structuredAttrs = true;
-```
+Thanks for taking a look! I've posted it in the "PRs ready for review" thread on Discourse: https://discourse.nixos.org/t/prs-ready-for-review/3032/7704
