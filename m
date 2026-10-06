@@ -1,23 +1,24 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: fix license
+Subject: [PATCH 0/1] [Backport staging-26.05] openssh: 10.5p1 -> 10.6p1
 Date: Tue, 06 Oct 2026 20:19:09 +0000
-Message-ID: <571014.rc4200037407@nixpkgs.nixlore.dev>
-In-Reply-To: <571014.rc4199976254@nixpkgs.nixlore.dev>
-References: <571014@nixpkgs.nixlore.dev> <571014.rc4199976254@nixpkgs.nixlore.dev>
+Message-ID: <571026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571014#discussion_r4200037407
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
-> @@ -253,7 +253,7 @@ else
->        meta = commonMeta // {
->          homepage = "https://github.com/openobserve/openobserve";
->          changelog = "https://github.com/openobserve/openobserve/releases/tag/v${finalAttrs.version}";
-> -        license = lib.licenses.asl20;
-> +        license = lib.licenses.agpl3Only;
+Bot-based backport to `staging-26.05`, triggered by a label in #570987.
 
-Thanks
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571026
+base-commit: d7fb795d04a9686551a8ca3abb258b836adf2774
