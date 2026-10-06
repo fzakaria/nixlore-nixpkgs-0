@@ -1,53 +1,53 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "svistoi" <svistoi@zohomailcloud.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrutiny: 0.9.3 -> 0.9.5
-Date: Tue, 06 Oct 2026 01:26:38 +0000
-Message-ID: <570696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrutiny: 0.9.3 -> 0.9.5
+Date: Tue, 06 Oct 2026 01:26:39 +0000
+Message-ID: <570696.patch.c4471337cbee@nixpkgs.nixlore.dev>
+In-Reply-To: <570696@nixpkgs.nixlore.dev>
+References: <570696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570696/commits/c4471337cbee7f20c41bd1cb83cd736352d5db59
 X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package update to 0.9.5 release https://github.com/AnalogJ/scrutiny/releases#release-v0.9.5
-
-## Things done
-
-I created this MR by starting off with https://github.com/NixOS/nixpkgs/pull/570688, then cherry-picking the update generated using `nix-update --use-update-script scrutiny` to separate version bump from package definition.
-
-I deployed this in homelab FWIW with basic smoke testing that it comes up.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570696
-base-commit: 44b3532e444117c964349d0eb6995474636e9208
+ pkgs/by-name/sc/scrutiny/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scrutiny/package.nix b/pkgs/by-name/sc/scrutiny/package.nix
+index 33308a0c047d..6942db18cda7 100644
+--- a/pkgs/by-name/sc/scrutiny/package.nix
++++ b/pkgs/by-name/sc/scrutiny/package.nix
+@@ -14,7 +14,7 @@ let
+       pname = "${finalAttrs.pname}-webapp";
+       src = "${finalAttrs.src}/webapp/frontend";
+ 
+-      npmDepsHash = "sha256-1lOskHEU/3CmhQkUkQExryK6eMOSWvMI+Y+cX4Dlj98=";
++      npmDepsHash = "sha256-d8rK99cWgS24/+5Q6PT64LwmTDXRZb4at9rNDNI8vAQ=";
+ 
+       buildPhase = ''
+         runHook preBuild
+@@ -35,18 +35,18 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "scrutiny";
+-  version = "0.9.3";
++  version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "AnalogJ";
+     repo = "scrutiny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UEHyrXm2hjw0YJ2tf1BmKhbdvYHvzI/9oungmDR7NwQ=";
++    hash = "sha256-WhValn6Wn36aSJq9WTO7lMhLfRos0R0T80364LADQEo=";
+   };
+ 
+   subPackages = "webapp/backend/cmd/scrutiny";
+ 
+-  vendorHash = "sha256-4wLTDHo1sHLiYKYsGrJSuLt4tVQKlqBE7xQhukXiMLs=";
++  vendorHash = "sha256-UdQ9O/l32XgRZNR/vQeBJhhAGQ6vNvle/+DY1fi6XaY=";
+ 
+   env.CGO_ENABLED = 0;
+ 
