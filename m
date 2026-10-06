@@ -1,36 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.58.0 -> 0.59.0
-Date: Tue, 06 Oct 2026 21:50:19 +0000
-Message-ID: <571007.c6026099155@nixpkgs.nixlore.dev>
-In-Reply-To: <571007@nixpkgs.nixlore.dev>
-References: <571007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scd2html: pull upstream `gcc-16` fix
+Date: Tue, 06 Oct 2026 21:50:34 +0000
+Message-ID: <571048.r5434956211@nixpkgs.nixlore.dev>
+In-Reply-To: <571048@nixpkgs.nixlore.dev>
+References: <571048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571007#issuecomment-6026099155
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571048#pullrequestreview-5434956211
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+patch looks good and builds on both linux platforms, thanks!
 
-Command: `nixpkgs-review pr 571007 --additional-package vector.tests`
-Commit: `080e073ab96fc6f022e89c45ac5d5aee6fc6f94f`
-
----
-### `x86_64-linux`
-
-  ✅ 6 tests built:
-
-- vector.tests.api
-- vector.tests.caddy-clickhouse
-- vector.tests.file-sink
-- vector.tests.dnstap
-- vector.tests.journald-clickhouse
-- vector.tests.nginx-clickhouse
-
-  ✅ 1 package built:
-
-- vector
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
