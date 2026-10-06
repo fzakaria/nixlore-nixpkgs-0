@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: 1.91.0 -> 1.93.0
-Date: Mon, 05 Oct 2026 00:58:53 +0000
-Message-ID: <554508.merged.1791161933@nixpkgs.nixlore.dev>
-In-Reply-To: <554508@nixpkgs.nixlore.dev>
-References: <554508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 0.7.0
+Date: Tue, 06 Oct 2026 19:57:27 +0000
+Message-ID: <554077.rc4199847190@nixpkgs.nixlore.dev>
+In-Reply-To: <554077.patch.370f01f6734c@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev> <554077.patch.370f01f6734c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554508
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#discussion_r4199847190
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c6b39505383e6d5dcb431f00cb3597b71f8045c.
+> diff --git a/pkgs/by-name/ka/kage/package.nix b/pkgs/by-name/ka/kage/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Terminal XMPP client with E2E encryption and voice calls";
+> +    homepage = "https://github.com/jim-ww/kage";
+> +    license = [
+> +      lib.licenses.gpl3Only
+> +      lib.licenses.bsd2
+> +    ];
+
+```suggestion
+    license = lib.licenses.gpl3Only;
+```
