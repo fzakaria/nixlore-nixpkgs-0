@@ -1,81 +1,124 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/freshrss: add internalHostAllowlist option
-Date: Tue, 06 Oct 2026 22:23:07 +0000
-Message-ID: <571089.patch.a98d896c03bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/freshrss: add updater test
+Date: Tue, 06 Oct 2026 22:23:08 +0000
+Message-ID: <571089.patch.5d4c245da4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <571089@nixpkgs.nixlore.dev>
 References: <571089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089/commits/a98d896c03bdc8f07b6207626f5bf0f4710f670d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089/commits/5d4c245da4e5a9a883119509ebb360dd87efbe98
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FreshRSS 1.30.0 blocks fetching feeds from local and private networks
-by default. Expose the INTERNAL_HOST_ALLOWLIST environment variable as
-an option, so that it is set for both the php-fpm pool and the feed
-updater.
-
-Resolves #571043
+Test that the feed updater actually fetches articles from a locally
+hosted feed allowed via internalHostAllowlist.
 
 Assisted-by: claude-opus-5-5
 ---
- .../manual/release-notes/rl-2611.section.md   |  3 +++
- nixos/modules/services/web-apps/freshrss.nix  | 22 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ nixos/tests/freshrss/default.nix |  1 +
+ nixos/tests/freshrss/updater.nix | 84 ++++++++++++++++++++++++++++++++
+ 2 files changed, 85 insertions(+)
+ create mode 100644 nixos/tests/freshrss/updater.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index e853143ae804..b5ab2eb52f65 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -154,6 +154,9 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- [`services.freshrss`](#opt-services.freshrss.enable) blocks feeds on local and private networks, such as `127.0.0.1`, LAN or NAT64 addresses, by default since `freshrss` 1.30.0.
-+  Allow self-hosted feeds, for example from RSS-Bridge, with [](#opt-services.freshrss.internalHostAllowlist) or under *System configuration* in the web UI.
+diff --git a/nixos/tests/freshrss/default.nix b/nixos/tests/freshrss/default.nix
+index b5af365749df..707fb63b4a6f 100644
+--- a/nixos/tests/freshrss/default.nix
++++ b/nixos/tests/freshrss/default.nix
+@@ -7,4 +7,5 @@
+   pgsql = runTest ./pgsql.nix;
+   nginx-sqlite = runTest ./nginx-sqlite.nix;
+   caddy-sqlite = runTest ./caddy-sqlite.nix;
++  updater = runTest ./updater.nix;
+ }
+diff --git a/nixos/tests/freshrss/updater.nix b/nixos/tests/freshrss/updater.nix
+new file mode 100644
+index 000000000000..e13c3c12b2c1
+--- /dev/null
++++ b/nixos/tests/freshrss/updater.nix
+@@ -0,0 +1,84 @@
++{ lib, ... }:
++let
++  feedPort = 8080;
++in
++{
++  name = "freshrss-updater";
++  meta.maintainers = with lib.maintainers; [
++    stunkymonkey
++  ];
 +
- - `services.autobrr.secretFile` has been removed, as autobrr no longer uses a session secret since version 1.82.0. Remove the option from your configuration.
- 
- - Artalk has been updated to 2.10.0. Its default configuration and data
-diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-index 8231fd8218f5..dee163f95a8e 100644
---- a/nixos/modules/services/web-apps/freshrss.nix
-+++ b/nixos/modules/services/web-apps/freshrss.nix
-@@ -19,6 +19,9 @@ let
-   }
-   // lib.optionalAttrs (cfg.extensions != [ ]) {
-     THIRDPARTY_EXTENSIONS_PATH = "${extension-env}/share/freshrss";
-+  }
-+  // lib.optionalAttrs (cfg.internalHostAllowlist != [ ]) {
-+    INTERNAL_HOST_ALLOWLIST = concatStringsSep " " cfg.internalHostAllowlist;
-   };
- in
- {
-@@ -57,6 +60,25 @@ in
-       description = "Additional extensions to be used.";
-     };
- 
-+    internalHostAllowlist = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      example = [
-+        "rss-bridge.lan:80"
-+        "192.168.1.0/24"
-+        "127.0.0.1:8080"
-+      ];
-+      description = ''
-+        Hosts on local and private networks that FreshRSS fetches feeds from.
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.freshrss = {
++        enable = true;
++        baseUrl = "http://localhost";
++        passwordFile = pkgs.writeText "password" "secret";
++        internalHostAllowlist = [ "127.0.0.1:${toString feedPort}" ];
++      };
 +
-+        FreshRSS blocks requests to local and private networks, such as `127.0.0.1`, by default.
-+        Each entry is a `host:port` pair, a network in CIDR notation
-+        (`0.0.0.0/0` for any IPv4, `::/0` for any IPv6 address) or `*` for all hosts (unsafe).
++      # Serve a feed from the local host, which FreshRSS blocks unless allowlisted.
++      services.nginx.virtualHosts.feed = {
++        listen = [
++          {
++            addr = "127.0.0.1";
++            port = feedPort;
++          }
++        ];
++        root = pkgs.writeTextDir "feed.xml" ''
++          <?xml version="1.0" encoding="UTF-8"?>
++          <rss version="2.0">
++            <channel>
++              <title>Test feed</title>
++              <link>http://127.0.0.1:${toString feedPort}/</link>
++              <description>Test feed</description>
++              <item>
++                <title>Hello from the test feed</title>
++                <link>http://127.0.0.1:${toString feedPort}/hello</link>
++                <guid>hello</guid>
++                <description>Hello</description>
++              </item>
++            </channel>
++          </rss>
++        '';
++      };
 +
-+        This list overrides the allowlist set in the web UI.
++      environment.etc."freshrss-test.opml".text = ''
++        <?xml version="1.0" encoding="UTF-8"?>
++        <opml version="2.0">
++          <head><title>Test</title></head>
++          <body>
++            <outline text="Test feed" type="rss" xmlUrl="http://127.0.0.1:${toString feedPort}/feed.xml"/>
++          </body>
++        </opml>
 +      '';
++
++      environment.systemPackages = [ pkgs.sqlite ];
 +    };
 +
-     defaultUser = mkOption {
-       type = types.str;
-       default = "admin";
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine.services.freshrss;
++      db = "${cfg.dataDir}/users/${cfg.defaultUser}/db.sqlite";
++    in
++    ''
++      machine.wait_for_unit("multi-user.target")
++      machine.wait_for_unit("freshrss-config.service")
++      machine.wait_for_open_port(${toString feedPort})
++
++      machine.succeed(
++        "cd ${cfg.package} && sudo -u ${cfg.user} env DATA_PATH=${cfg.dataDir} "
++        + "./cli/import-for-user.php --user ${cfg.defaultUser} --filename /etc/freshrss-test.opml"
++      )
++      # The import already refreshes the feed; force the updater to fetch it again.
++      machine.succeed("sqlite3 ${db} 'DELETE FROM entry; UPDATE feed SET lastUpdate = 0'")
++
++      machine.succeed("systemctl start freshrss-updater.service")
++
++      machine.succeed(
++        "sqlite3 ${db} \"SELECT title FROM entry\" | grep 'Hello from the test feed'"
++      )
++    '';
++}
