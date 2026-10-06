@@ -1,293 +1,61 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "otaconix" <otaconix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Vendored copies of zstd in Rust crates
-Date: Tue, 06 Oct 2026 17:20:45 +0000
-Message-ID: <570944@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_git-agecrypt_0-unstable-2024-03-11_=E2=86=92_0.?= =?utf-8?q?5.1?=
+Date: Tue, 06 Oct 2026 17:22:11 +0000
+Message-ID: <570945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570944
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570945
+X-GitHub-Login: otaconix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**The checklists in this issue are *not* actively being maintained. Updating them is fine, but these fixes are primarily being tracked as build failures. It is okay if your PR is not linked to a given checkbox.**
+### Nixpkgs version
 
-Tracking issue for pre-active fixing of packages affected by https://github.com/NixOS/nixpkgs/pull/537108
+- Unstable (26.11)
 
-This list might contain false-positives, because cargo-auditable is not 100% accurate at recording dependencies.
+### Package name
 
-# Packages
+git-agecrypt
 
-* [ ] `aiken`
-* [ ] `alistral`
-* [ ] `alvr`
-* [ ] `amazon-q-cli`
-* [ ] `anchor`
-* [ ] `anki-sync-server`
-* [ ] `apkeep`
-* [ ] `ark`
-* [ ] `arti`
-* [ ] `askalono`
-* [ ] `asm-lsp`
-* [ ] `asphalt`
-* [ ] `attic-server`
-* [ ] `atuin`
-* [ ] `aube`
-* [ ] `autopush-rs`
-* [ ] `bash-pinyin-completion-rs`
-* [ ] `bdt`
-* [ ] `below`
-* [ ] `bendsql`
-* [ ] `bichon`
-* [ ] `blazesym-c`
-* [ ] `bleur`
-* [ ] `blockstream-electrs`
-* [ ] `brioche`
-* [ ] `buckle`
-* [ ] `bupstash`
-* [ ] `cambia`
-* [ ] `cargo-lambda`
-* [ ] `cargo-nextest`
-* [ ] `cargo-pgrx`
-* [ ] `cargo-pgrx_0_16_0`
-* [ ] `cargo-pgrx_0_16_1`
-* [ ] `cargo-pgrx_0_17_0`
-* [ ] `cargo-pgrx_0_18_0`
-* [ ] `cargo-pgrx_0_19_0`
-* [ ] `cargo-shuttle`
-* [ ] `cc-switch-cli`
-* [ ] `chhoto-url`
-* [ ] `ciel`
-* [ ] `clash-rs`
-* [ ] `cloneit`
-* [ ] `codex`
-* [ ] `concord-tui`
-* [ ] `cosmic-edit`
-* [ ] `cosmic-files`
-* [ ] `cosmic-settings-daemon`
-* [ ] `cosmic-store`
-* [ ] `cosmic-term`
-* [ ] `csv2parquet`
-* [ ] `darklua`
-* [ ] `datadog-pup`
-* [ ] `datafusion-cli`
-* [ ] `demucs-rs`
-* [ ] `devenv`
-* [ ] `dezoomify-rs`
-* [ ] `dim`
-* [ ] `dioxus-cli`
-* [ ] `dotslash`
-* [ ] `doxx`
-* [ ] `dprint` #571230
-* [ ] `dump_syms`
-* [ ] `dynein`
-* [ ] `easytier`
-* [ ] `elan`
-* [ ] `electrs`
-* [ ] `faircamp`
-* [ ] `ferium`
-* [ ] `fermyon-spin`
-* [ ] `figma-agent`
-* [ ] `fishnet`
-* [ ] `flake-checker`
-* [ ] `fluvio`
-* [ ] `fnm`
-* [ ] `foundry`
-* [ ] `freenukum`
-* [ ] `fselect`
-* [ ] `function-runner`
-* [ ] `galerio`
-* [x] `garage` #571119
-* [x] `garage_1` #571119
-* [x] `garage_1_x` #571119
-* [x] `garage_2` #571119
-* [ ] `gel`
-* [ ] `git-cliff`
-* [ ] `gluesql`
-* [ ] `golem`
-* [ ] `goose-cli`
-* [ ] `greptimedb`
-* [ ] `h5v`
-* [ ] `hanko`
-* [ ] `harmonia` https://github.com/NixOS/nixpkgs/pull/580583
-* [ ] `hl-log-viewer`
-* [ ] `hydra-builder`
-* [ ] `hydra-queue-runner`
-* [ ] `hygg`
-* [ ] `hyper8`
-* [ ] `idescriptor`
-* [ ] `influxdb3`
-* [ ] `iocaine`
-* [ ] `is-fast`
-* [ ] `iw4x-launcher`
-* [ ] `kafka-delta-ingest`
-* [ ] `lapce`
-* [ ] `leangz`
-* [ ] `legba`
-* [ ] `lemmy-server`
-* [ ] `lighthouse`
-* [ ] `limbo`
-* [ ] `liteparse`
-* [ ] `lldap`
-* [ ] `lnx`
-* [ ] `lovely-injector`
-* [ ] `lua51Packages.lux-lua`
-* [ ] `lua52Packages.lux-lua`
-* [ ] `lua53Packages.lux-lua`
-* [ ] `lua54Packages.lux-lua`
-* [ ] `lua55Packages.lux-lua`
-* [ ] `luaPackages.lux-lua`
-* [ ] `luajitPackages.lux-lua`
-* [ ] `ludusavi`
-* [ ] `lune`
-* [ ] `lux-cli`
-* [ ] `manga-tui`
-* [ ] `marmite`
-* [ ] `matrix-conduit`
-* [ ] `maturin`
-* [ ] `mdwatch`
-* [ ] `meme-bingo-web`
-* [ ] `microbin`
-* [ ] `miniserve`
-* [ ] `mise`
-* [ ] `mitm-cache`
-* [ ] `monocle`
-* [ ] `moon`
-* [ ] `moshi`
-* [ ] `mslicer`
-* [ ] `nail-parquet`
-* [ ] `nh-unwrapped`
-* [ ] `nix-check-deps`
-* [ ] `nix-index-unwrapped`
-* [ ] `nixpacks`
-* [ ] `nixseparatedebuginfod2` https://github.com/NixOS/nixpkgs/pull/580579
-* [ ] `nodtool`
-* [ ] `noseyparker`
-* [ ] `npb`
-* [ ] `nushellPlugins.polars`
-* [ ] `nxv`
-* [ ] `nym`
-* [ ] `obscura`
-* [ ] `oculante`
-* [ ] `oidcwarden`
-* [ ] `oku`
-* [ ] `oniux`
-* [ ] `oxicloud`
-* [ ] `pagefind`
-* [ ] `pandora-launcher-unwrapped`
-* [ ] `parseable`
-* [ ] `path-of-building`
-* [ ] `phira-unwrapped`
-* [ ] `phpantom-lsp`
-* [ ] `pixi`
-* [ ] `pixi-pack`
-* [ ] `polaris`
-* [ ] `polkadot`
-* [ ] `popcorn-cli`
-* [ ] `porxie`
-* [ ] `postgresql15Packages.pg_search`
-* [ ] `postgresql16Packages.pg_search`
-* [ ] `postgresql17Packages.pg_search`
-* [ ] `postgresql18Packages.pg_search`
-* [ ] `postgresqlPackages.pg_search`
-* [ ] `pqrs`
-* [ ] `prisma-engines`
-* [ ] `prisma-engines_6`
-* [ ] `prisma-engines_7`
-* [ ] `probe-rs-tools`
-* [ ] `proto`
-* [ ] `protonup-rs`
-* [ ] `proxelar`
-* [ ] `proxmox-auto-install-assistant`
-* [ ] `proxmox-backup-client`
-* [ ] `proxyauth`
-* [ ] `pumpkin`
-* [ ] `pwninit`
-* [ ] `pyrefly`
-* [ ] `radicle-httpd`
-* [ ] `rattler-build`
-* [ ] `rauthy`
-* [ ] `rdedup`
-* [ ] `release-plz`
-* [ ] `repak`
-* [ ] `rerun`
-* [ ] `reth`
-* [ ] `ripgrep-all`
-* [ ] `ripunzip`
-* [ ] `roapi-http`
-* [ ] `rojo`
-* [ ] `ruff`
-* [ ] `rustdesk-server`
-* [ ] `rustfs`
-* [ ] `rustic`
-* [ ] `rustup`
-* [ ] `rustus`
-* [ ] `rusty-path-of-building`
-* [ ] `rustypaste`
-* [ ] `rye`
-* [ ] `sail`
-* [ ] `sccache`
-* [ ] `seednaut`
-* [ ] `selenium-manager`
-* [ ] `semtools`
-* [ ] `sentry-cli`
-* [ ] `servo`
-* [ ] `shadowsocks-rust`
-* [ ] `sledtool`
-* [x] `smeagol` #571265
-* [ ] `snowemu`
-* [ ] `solana-agave`
-* [ ] `solana-cli`
-* [ ] `sonic-server`
-* [ ] `sourcepawn-studio`
-* [ ] `spade`
-* [ ] `sshx-server`
-* [ ] `static-web-server`
-* [ ] `stump`
-* [ ] `subxt`
-* [ ] `surfer`
-* [ ] `surfpool`
-* [ ] `swim`
-* [ ] `syswatch`
-* [ ] `tabiew`
-* [ ] `tack`
-* [ ] `taskchampion-sync-server`
-* [ ] `terracotta`
-* [ ] `tidy-viewer`
-* [ ] `tiny-wii-backup-manager`
-* [ ] `tmc-cli`
-* [ ] `trunk`
-* [ ] `trunk-ng`
-* [ ] `turbo-unwrapped`
-* [ ] `turso`
-* [ ] `ty`
-* [ ] `ukmm`
-* [ ] `uutils-tar`
-* [ ] `uv`
-* [ ] `vale-ls`
-* [ ] `vaultwarden`
-* [ ] `vaultwarden-mysql`
-* [ ] `vaultwarden-postgresql`
-* [ ] `vaultwarden-sqlite`
-* [ ] `veloren`
-* [ ] `veryl`
-* [ ] `vopono`
-* [ ] `warpgate`
-* [ ] `wash-cli`
-* [ ] `watchmate`
-* [ ] `waylyrics`
-* [ ] `weaver`
-* [ ] `weechat-matrix-rs`
-* [ ] `whitebox-tools`
-* [ ] `windmill`
-* [ ] `wizer`
-* [ ] `worker-build`
-* [ ] `wprs`
-* [ ] `xan`
-* [ ] `xdg-desktop-portal-cosmic`
-* [ ] `zeekstd`
-* [ ] `zerofs`
-* [ ] `zola`
+### Upstream version
+
+5.0.1
+
+### Nixpkgs version
+
+0-unstable-2024-03-11
+
+### Changelog
+
+https://github.com/bartei/git-agecrypt/releases/tag/v0.5.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@kuznetsss 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570944
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/570945
