@@ -1,34 +1,26 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fittrackee: disable test that throws an exception deliberately
-Date: Tue, 06 Oct 2026 01:18:29 +0000
-Message-ID: <570694.patch.f731fe5851b0@nixpkgs.nixlore.dev>
-In-Reply-To: <570694@nixpkgs.nixlore.dev>
-References: <570694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: 0.31.1 -> 0.32.1
+Date: Tue, 06 Oct 2026 01:18:52 +0000
+Message-ID: <570693.r5422717488@nixpkgs.nixlore.dev>
+In-Reply-To: <570693@nixpkgs.nixlore.dev>
+References: <570693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570694/commits/f731fe5851b08707440afd8503d2ad842e155353
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570693#pullrequestreview-5422717488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fittrackee/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/fi/fittrackee/package.nix b/pkgs/by-name/fi/fittrackee/package.nix
-index b955670010c1..1ca562a94cbf 100644
---- a/pkgs/by-name/fi/fittrackee/package.nix
-+++ b/pkgs/by-name/fi/fittrackee/package.nix
-@@ -106,6 +106,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "fittrackee"
-   ];
- 
-+  disabledTests = [
-+    # Raises the error but it's not captured by the test
-+    "test_it_raises_error_when_token_body_is_invalid"
-+  ];
-+
-   postgresqlTestSetupPost = ''
-     echo "CREATE EXTENSION postgis; CREATE EXTENSION postgis_topology;" | PGUSER=postgres psql test_db
-     export DATABASE_TEST_URL=postgresql://$PGUSER/$PGDATABASE?host=$PGHOST
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
