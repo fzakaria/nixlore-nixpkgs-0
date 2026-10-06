@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.5.10 -> 4.5.11
-Date: Tue, 06 Oct 2026 07:13:21 +0000
-Message-ID: <570746.c6011312076@nixpkgs.nixlore.dev>
-In-Reply-To: <570746@nixpkgs.nixlore.dev>
-References: <570746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stashcat: 6.54.1 -> 6.55.0
+Date: Tue, 06 Oct 2026 07:13:22 +0000
+Message-ID: <570744.c6011312326@nixpkgs.nixlore.dev>
+In-Reply-To: <570744@nixpkgs.nixlore.dev>
+References: <570744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570746#issuecomment-6011312076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570744#issuecomment-6011312326
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Zebradil wants to merge this PR.
+@365tuwe wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Zebradil is a maintainer of all touched packages on the master branch.
+- :white_check_mark: 365tuwe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: 365tuwe is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
