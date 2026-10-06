@@ -1,43 +1,56 @@
-From: "jtrv" <jtrv@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: order service after graphical-session.target
-Date: Tue, 06 Oct 2026 17:35:35 +0000
-Message-ID: <570772.c6021879603@nixpkgs.nixlore.dev>
-In-Reply-To: <570772@nixpkgs.nixlore.dev>
-References: <570772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-tauri: gst-plugin has a new home
+Date: Tue, 06 Oct 2026 17:36:49 +0000
+Message-ID: <570953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570772#issuecomment-6021879603
-X-GitHub-Login: jtrv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570953
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie it's an actual issue I experienced on my machine. Espanso failed after login on most boots, and could exhaust its restart limit, then I would have to restart it by hand.
+The plugin moved from the PR to a dedicated repository within the `tauri-apps` GitHub.
 
-Environment:
-- NixOS unstable
-- `services.espanso.enable = true`
-- `pkgs.espanso-wayland` (2.4.0)
-- niri 26.04 started through `niri-session`
-  - (`niri.service`, `Type=notify`, ordered `Before=graphical-session.target`)
+* use the official GitHub repo
+* update to a version-tagged reference
+* align description with upstream repo
+* `gst-plugins-base` is now required in build-inputs.
 
-Because the unit only has `WantedBy=graphical-session.target`, systemd adds an implicit `Before=graphical-session.target`, so espanso starts in parallel with niri. Here's logs from one affected boot, espanso started 4 ms before niri:
+Untested regarding the audio playback in apps, as the ones I used for testing previously (`en-croissant`/`pawn-appetit`) meanwhile implemented a workaround due to lack of this plugin in packaging for other distributions.
 
-```
-Aug 26 13:20:20.472180 systemd[1819]: Started Espanso daemon.
-Aug 26 13:20:20.476466 systemd[1819]: Starting A scrollable-tiling Wayland compositor...
-```
+## Things done
 
-The worker panicked because there is no compositor socket yet, systemd restarted it, and it exhausted its limit before niri was up:
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-```
-[worker(2319)] [ERROR] thread 'detect thread' panicked at 'called `Result::unwrap()` on an `Err` value: NoCompositor': espanso-detect/src/evdev/sync/wayland.rs:42
-espanso.service: Start request repeated too quickly.
-espanso.service: Failed with result 'start-limit-hit'.
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-14/16 boots before I applied the local fix logged the `NoCompositor` panic. 5 of them ended in `start-limit-hit`, which required the manual `systemctl --user restart espanso`.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-I've had 0 panics across 10 boots since I applied the same `after`/`partOf` lines as an override.
-
-The bug happens when the compositor is a user service started alongside `graphical-session.target`. Otherwise if the compositor already runs before the target is started (e.g. launched directly by the display manager or a TTY) the current order works, which is probably why #463783 was enough for most people.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570953
+base-commit: f464161d748812824839ea8a3b4cb1d87a76663f
