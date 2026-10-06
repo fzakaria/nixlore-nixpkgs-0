@@ -1,37 +1,16 @@
-From: "whoomee" <git@miglix.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssh: 10.5p1 -> 10.6p1
-Date: Tue, 06 Oct 2026 20:19:10 +0000
-Message-ID: <571026.patch.520b60cfeee1@nixpkgs.nixlore.dev>
-In-Reply-To: <571026@nixpkgs.nixlore.dev>
-References: <571026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 10.5p1 -> 10.6p1
+Date: Tue, 06 Oct 2026 20:19:13 +0000
+Message-ID: <570987.c6024694351@nixpkgs.nixlore.dev>
+In-Reply-To: <570987@nixpkgs.nixlore.dev>
+References: <570987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571026/commits/520b60cfeee19ab74e7768cf000753799a472480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570987#issuecomment-6024694351
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd7929af1c84418e19ef7479f10f069b280241ad)
----
- pkgs/tools/networking/openssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index e713f86a8963..ff89cb57d359 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -14,11 +14,11 @@ in
- {
-   openssh = common rec {
-     pname = "openssh";
--    version = "10.5p1";
-+    version = "10.6p1";
- 
-     src = fetchurl {
-       url = urlFor version;
--      hash = "sha256-1E0oqDnqna+WnMaRUP3lmRCys5Nh2tgaO9bL0ZIY2xE=";
-+      hash = "sha256-qdyVZd/+hkD2TYY80poyvEo9vewFZqf8RMXW7nZ9Xzk=";
-     };
- 
-     extraPatches = [
+Successfully created backport PR for `staging-26.05`:
+- #571026
