@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.2.77 -> 0.2.78
-Date: Tue, 06 Oct 2026 03:52:39 +0000
-Message-ID: <570718.c6008977480@nixpkgs.nixlore.dev>
-In-Reply-To: <570718@nixpkgs.nixlore.dev>
-References: <570718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] expat: 2.8.5 -> 2.9.0
+Date: Tue, 06 Oct 2026 03:55:55 +0000
+Message-ID: <570640.r5423619151@nixpkgs.nixlore.dev>
+In-Reply-To: <570640@nixpkgs.nixlore.dev>
+References: <570640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570718#issuecomment-6008977480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570640#pullrequestreview-5423619151
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+seems fine. built `expat.tests` on x86_64-linux, and `expat` on aarch64-linux.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+backportability: this does *deprecate* some functionality, but imo this is fine since it doesn't hard-break anything. expat *will* have more vulnerabilities in the time between now and 26.05 going unsupported. just fetching patches seems like it will be much more work than taking updates where possible, and i'd rather we keep the maintenance of such a core package easy. thus, backporting this seems correct.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
