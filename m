@@ -1,15 +1,38 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mph-2b-damase: mark unfree due to no license
-Date: Tue, 06 Oct 2026 01:39:57 +0000
-Message-ID: <562147.c6007567985@nixpkgs.nixlore.dev>
-In-Reply-To: <562147@nixpkgs.nixlore.dev>
-References: <562147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyoxigraph: merge definitions with oxigraph package
+Date: Tue, 06 Oct 2026 19:20:30 +0000
+Message-ID: <529198.c6023750577@nixpkgs.nixlore.dev>
+In-Reply-To: <529198@nixpkgs.nixlore.dev>
+References: <529198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562147#issuecomment-6007567985
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529198#issuecomment-6023750577
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither does the `strings` command know, but if its results contain promising strings, those can be investigated further!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529198`
+Commit: `1e6edbde97ab6cd964fe5fc0c45a4b3987a41113`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- oxigraph
+- python313Packages.pyoxigraph
+- python313Packages.pyshacl
+- python313Packages.shacl2code
+- python313Packages.spdx-python-model
+- python313Packages.spdx3-validate
+- python314Packages.pyoxigraph
+- python314Packages.pyshacl
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- python314Packages.spdx3-validate
+- sbom-cve-check
