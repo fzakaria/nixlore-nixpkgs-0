@@ -1,27 +1,27 @@
-From: "sincorchetes" <sincorchetes@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] codelite: init at 18.5.0
-Date: Tue, 06 Oct 2026 06:20:15 +0000
-Message-ID: <570622.rc4192153613@nixpkgs.nixlore.dev>
-In-Reply-To: <570622.rc4189237888@nixpkgs.nixlore.dev>
-References: <570622@nixpkgs.nixlore.dev> <570622.rc4189237888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.16 -> 36.0.17
+Date: Tue, 06 Oct 2026 07:23:38 +0000
+Message-ID: <570628.c6011458130@nixpkgs.nixlore.dev>
+In-Reply-To: <570628@nixpkgs.nixlore.dev>
+References: <570628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570622#discussion_r4192153613
-X-GitHub-Login: sincorchetes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570628#issuecomment-6011458130
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codelite/package.nix b/pkgs/by-name/co/codelite/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +  enableSFTP ? true,
-> +  enableLLDB ? false,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "codelite";
-> +  version = "18.5.0";
-> +
+## `nixpkgs-review` result
 
-Thanks for the feedback @coolcuber! I've split the changes into two separate commits and added `strictDeps` and `__structuredAttrs` as suggested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570628`
+Commit: `103eaf0114acef9b913ee96b42fceeaea4253a5e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wasmtime_36
