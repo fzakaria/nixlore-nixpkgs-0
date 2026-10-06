@@ -1,40 +1,19 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odoo18: unpin python version
-Date: Tue, 06 Oct 2026 14:21:58 +0000
-Message-ID: <570902.patch.4b14d43f3054@nixpkgs.nixlore.dev>
-In-Reply-To: <570902@nixpkgs.nixlore.dev>
-References: <570902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfal2: fix build with gcc 16
+Date: Tue, 06 Oct 2026 14:22:03 +0000
+Message-ID: <570806.c6018340873@nixpkgs.nixlore.dev>
+In-Reply-To: <570806@nixpkgs.nixlore.dev>
+References: <570806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570902/commits/4b14d43f305492de867fc31674fdcd177bd09bed
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570806#issuecomment-6018340873
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odoo18/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Confirmed that the combined changes build. See PR comment https://github.com/NixOS/nixpkgs/pull/570894#issuecomment-6018224500
 
-diff --git a/pkgs/by-name/od/odoo18/package.nix b/pkgs/by-name/od/odoo18/package.nix
-index 985f7bb1bc26..50c8e4b14834 100644
---- a/pkgs/by-name/od/odoo18/package.nix
-+++ b/pkgs/by-name/od/odoo18/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   fetchzip,
--  python312,
-+  python3,
-   rtlcss,
-   wkhtmltopdf,
-   nixosTests,
-@@ -10,7 +10,7 @@
- let
-   odoo_version = "18.0";
-   odoo_release = "20260420";
--  python = python312.override {
-+  python = python3.override {
-     self = python;
-   };
- in
+`gfal2-util.tests` contains automatic functionality tests, and `gfal2.tests` tests if each set of plugin dependencies can be specified separately. If both are build (plus the reverse dependency builds), we are good to go.
+
+Let's merge.
