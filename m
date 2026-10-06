@@ -1,71 +1,43 @@
-From: "uku" <hi@uku.moe>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] firefoxpwa-unwrapped: switch to finalAttrs
+Subject: [PATCH 1/2] prek: 0.5.3 -> 0.5.5
 Date: Tue, 06 Oct 2026 02:50:21 +0000
-Message-ID: <570721.patch.67ba26e06f90@nixpkgs.nixlore.dev>
-In-Reply-To: <570721@nixpkgs.nixlore.dev>
-References: <570721@nixpkgs.nixlore.dev>
+Message-ID: <570722.patch.bf8462348b70@nixpkgs.nixlore.dev>
+In-Reply-To: <570722@nixpkgs.nixlore.dev>
+References: <570722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570721/commits/67ba26e06f901af5919d00bd43e277aa3af5e9e2
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570722/commits/bf8462348b705357bb3bee21249c95398bbc8deb
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8aea7c492e97e8b1bb66f1359e90595c84662924)
 ---
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/pr/prek/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index 352795aa199e..82aa68b2d8aa 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -14,26 +14,26 @@
-   stdenv,
- }:
+diff --git a/pkgs/by-name/pr/prek/package.nix b/pkgs/by-name/pr/prek/package.nix
+index 51fe2933b0ca..325966c018bc 100644
+--- a/pkgs/by-name/pr/prek/package.nix
++++ b/pkgs/by-name/pr/prek/package.nix
+@@ -10,17 +10,17 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "firefoxpwa-unwrapped";
-   version = "2.19.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "prek";
+-  version = "0.5.3";
++  version = "0.5.5";
+   __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
+     owner = "j178";
+     repo = "prek";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-O0CFdM4rQZSSj7k8LslvRaDabHU8//Z0wMr42bRRzz0=";
++    hash = "sha256-x97puc3c46mAuXHqywmGARqbA5BF8jO14YEH1Ij/aCo=";
    };
  
--  sourceRoot = "${src.name}/native";
-+  sourceRoot = "${finalAttrs.src.name}/native";
-   buildFeatures = [ "immutable-runtime" ];
- 
-   cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
- 
-   preConfigure = ''
--    sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
--    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${version}";' Cargo.lock
--    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
-+    sed -i 's;version = "0.0.0";version = "${finalAttrs.version}";' Cargo.toml
-+    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${finalAttrs.version}";' Cargo.lock
-+    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${finalAttrs.version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
-   '';
+-  cargoHash = "sha256-TRmnVE+zyFTnKjyJU/rnhKQoL8rJA/ZNWfI2NOrzOOs=";
++  cargoHash = "sha256-IPeG4sgH9sOczC6gsuDWHqfLPhdYX0Hrzp5QyUbLW4I=";
  
    nativeBuildInputs = [
-@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage rec {
-       possible for the extension to detect and use it.
-     '';
-     homepage = "https://pwasforfirefox.filips.si/";
--    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${version}";
-+    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mpl20;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-@@ -146,4 +146,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "firefoxpwa";
-   };
--}
-+})
+     installShellFiles
