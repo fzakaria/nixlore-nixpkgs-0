@@ -1,55 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luacheck: fix startup with Lua 5.5
-Date: Tue, 06 Oct 2026 21:38:24 +0000
-Message-ID: <571062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luacheck: fix startup with Lua 5.5
+Date: Tue, 06 Oct 2026 21:38:25 +0000
+Message-ID: <571062.patch.a03e8443b173@nixpkgs.nixlore.dev>
+In-Reply-To: <571062@nixpkgs.nixlore.dev>
+References: <571062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571062/commits/a03e8443b1731d907924b6d529a34cd28c78bd5c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lua 5.5 makes for-loop control variables read-only, so luacheck 1.2.0 exits at startup on Lua 5.5 with `standards.lua:134: attempt to assign to const variable 'field_name'`. This backports the upstream fix (lunarmodules/luacheck@eea104d82fa66f27df2a7d900b3c271a6ca122ac), which is on master but not in a release yet. We can carry the patch until the next luacheck release and drop it then.
+Lua 5.5 makes for-loop control variables read-only. luacheck 1.2.0
+assigns to one while loading its standards, so every run under Lua 5.5
+fails with "attempt to assign to const variable 'field_name'".
 
-Related to #570322: `writers.writeLua` and `nelua` need a working luacheck before they can move off Lua 5.2.
+Backport the upstream fix. It is on master but not in a release yet;
+the patch can be dropped with the next luacheck release.
 
-Built on x86_64-linux. Without the patch `lua55Packages.luacheck` fails at startup; with it, `luacheck --version` works and a sample file produces identical warnings on Lua 5.1, 5.2, 5.4, 5.5 and LuaJIT.
+https://github.com/lunarmodules/luacheck/issues/147
+https://github.com/lunarmodules/luacheck/commit/eea104d82fa66f27df2a7d900b3c271a6ca122ac
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-PR description assisted by Claude (Opus 5.5).
-
+Assisted-by: Claude (Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571062
-base-commit: 962a44638a4a372061c4279a0e71dc2cf55abcfb
+ pkgs/development/lua-modules/overrides.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 83844b8c2759..52318a48cbb1 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -577,6 +577,17 @@ in
+   });
+ 
+   luacheck = prev.luacheck.overrideAttrs (old: {
++    patches = [
++      # Lua 5.5 makes for-loop control variables read-only, so 1.2.0 fails at
++      # startup. Fixed on master but unreleased; drop with the next release.
++      # https://github.com/lunarmodules/luacheck/issues/147
++      (fetchpatch {
++        name = "luacheck-lua-5.5-loop-variable.patch";
++        url = "https://github.com/lunarmodules/luacheck/commit/eea104d82fa66f27df2a7d900b3c271a6ca122ac.patch";
++        hash = "sha256-0dVg3su1gvx8bnxFrpWknP38OGCUjoCiKdwAfhFB7hI=";
++      })
++    ];
++
+     meta = old.meta // {
+       mainProgram = "luacheck";
+     };
