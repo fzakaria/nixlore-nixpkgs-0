@@ -1,44 +1,58 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ligurio" <ligurio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: install shell completions and man page
-Date: Tue, 06 Oct 2026 11:38:39 +0000
-Message-ID: <570770.c6015436862@nixpkgs.nixlore.dev>
-In-Reply-To: <570770@nixpkgs.nixlore.dev>
-References: <570770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esbmc: init at 8.5
+Date: Tue, 06 Oct 2026 11:39:31 +0000
+Message-ID: <570846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570770#issuecomment-6015436862
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570846
+X-GitHub-Login: ligurio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Summary:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+- Added me to the maintainers
+- Added a new package for ESBMC
 
-Command: `nixpkgs-review pr 570770`
-Commit: [`f263416e4bcf52b983d8ea4fc57eeb531845a251`](https://github.com/NixOS/nixpkgs/commit/f263416e4bcf52b983d8ea4fc57eeb531845a251) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f263416e4bcf52b983d8ea4fc57eeb531845a251..pull/570770/head))
-Merge: [`7f6ed62531080fa98efd5db006d210ff58b45812`](https://github.com/NixOS/nixpkgs/commit/7f6ed62531080fa98efd5db006d210ff58b45812)
+ESBMC [^1] is an SMT-based context-bounded model checker for C/C++, CUDA, CHERI, Kotlin, Python, Rust, and Solidity programs. It can automatically verify predefined safety properties (e.g., bounds check, pointer safety, overflow) and user-defined program assertions.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37456731853/attempts/1
+[^1]: https://github.com/esbmc/esbmc
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tailspin
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tailspin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tailspin
+GitHub: https://github.com/NixOS/nixpkgs/pull/570846
+base-commit: d450b0bf7d00cff285bf4b1fa12d29c8364c6143
