@@ -1,51 +1,41 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffutils: `enableParallelBuilding`
-Date: Tue, 06 Oct 2026 20:21:25 +0000
-Message-ID: <571028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffutils: `enableParallelBuilding`
+Date: Tue, 06 Oct 2026 20:21:26 +0000
+Message-ID: <571028.patch.ae9a26af28a4@nixpkgs.nixlore.dev>
+In-Reply-To: <571028@nixpkgs.nixlore.dev>
+References: <571028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571028/commits/ae9a26af28a423ab0dbd84f0dc6083754f04a634
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub doesn't let me reopen a PR after a force-push, lmao.
-
-This is #530048 rebased on top of #548585
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571028
-base-commit: ddf03f7aba3108e4e6187f153b395b9939a02139
+ pkgs/by-name/di/diffutils/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/di/diffutils/package.nix b/pkgs/by-name/di/diffutils/package.nix
+index 7fba0dc6df86..8684bdaeddec 100644
+--- a/pkgs/by-name/di/diffutils/package.nix
++++ b/pkgs/by-name/di/diffutils/package.nix
+@@ -42,7 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # If no explicit coreutils is given, use the one from stdenv.
+   buildInputs = [ coreutils ];
+ 
++  __structuredAttrs = true;
+   strictDeps = true;
++  enableParallelBuilding = true;
+ 
+   # Disable stack-related gnulib tests on x86_64-darwin because they have problems running under
+   # Rosetta 2: test-c-stack hangs, test-sigsegv-catch-stackoverflow and test-sigaction fail.
+@@ -82,8 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # Test failure on QEMU only (#300550)
+   doCheck = !stdenv.buildPlatform.isRiscV64;
+ 
+-  __structuredAttrs = true;
+-
+   meta = {
+     homepage = "https://www.gnu.org/software/diffutils/diffutils.html";
+     description = "Commands for showing the differences between files (diff, cmp, etc.)";
