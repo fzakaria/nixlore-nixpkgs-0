@@ -1,49 +1,38 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] qrupdate: 1.2.0 -> 1.3.0, octavePackages.{general,strings,communications}: Updates & fixes
-Date: Tue, 06 Oct 2026 16:47:08 +0000
-Message-ID: <570937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] qrupdate: 1.2.0 -> 1.3.0
+Date: Tue, 06 Oct 2026 16:47:09 +0000
+Message-ID: <570937.patch.53a45fb22136@nixpkgs.nixlore.dev>
+In-Reply-To: <570937@nixpkgs.nixlore.dev>
+References: <570937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937/commits/53a45fb22136a4c2acdecb1a2be1a018fc53effe
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally based on #570627
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570937
-base-commit: 11ead90590304c4def46f46648d66f033ce831a1
+ pkgs/by-name/qr/qrupdate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qr/qrupdate/package.nix b/pkgs/by-name/qr/qrupdate/package.nix
+index 70bf3aedb09f..f7851bf34926 100644
+--- a/pkgs/by-name/qr/qrupdate/package.nix
++++ b/pkgs/by-name/qr/qrupdate/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qrupdate";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mpimd-csc";
+     repo = "qrupdate-ng";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-d5bc9JJOM3Tn41yZfqq3/rPMqZQxxICJo49oELSwxjc=";
++    hash = "sha256-m+Svxv2HONd37d8zP7glLw1wbo0e4zZMwsudnVZ0/HQ=";
+   };
+ 
+   cmakeFlags =
