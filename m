@@ -1,27 +1,17 @@
-From: "dbast" <dbast@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomnix: 1.8.0 -> 1.9.0
-Date: Tue, 06 Oct 2026 20:50:31 +0000
-Message-ID: <571040.c6025202403@nixpkgs.nixlore.dev>
-In-Reply-To: <571040@nixpkgs.nixlore.dev>
-References: <571040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: fix vendored system deps
+Date: Tue, 06 Oct 2026 20:54:19 +0000
+Message-ID: <571033.r5434460431@nixpkgs.nixlore.dev>
+In-Reply-To: <571033@nixpkgs.nixlore.dev>
+References: <571033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571040#issuecomment-6025202403
-X-GitHub-Login: dbast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571033#pullrequestreview-5434460431
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571040`
-Commit: `a5f048f7aa982f98ddeaf7024a9ddbd0182baa04`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- sbomnix
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
