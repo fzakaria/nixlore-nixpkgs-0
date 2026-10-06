@@ -2,14 +2,14 @@ From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qtpass: 1.7.0 -> 1.8.2
 Date: Tue, 06 Oct 2026 16:02:04 +0000
-Message-ID: <563069.c6020260761@nixpkgs.nixlore.dev>
+Message-ID: <563069.closed.1791302524@nixpkgs.nixlore.dev>
 In-Reply-To: <563069@nixpkgs.nixlore.dev>
 References: <563069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563069#issuecomment-6020260761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563069
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated in https://github.com/NixOS/nixpkgs/pull/564728
+Closed without merging.
