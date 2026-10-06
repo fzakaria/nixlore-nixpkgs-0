@@ -1,47 +1,73 @@
 From: "Raven Hallsby" <raven@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] octavePackages.general: Add & run autoreconfHook
-Date: Tue, 06 Oct 2026 16:47:12 +0000
-Message-ID: <570937.patch.cebae3790c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] octavePackages.communications: Provide pkg-config for bootstrap
+Date: Tue, 06 Oct 2026 16:47:13 +0000
+Message-ID: <570937.patch.b3453e86044f@nixpkgs.nixlore.dev>
 In-Reply-To: <570937@nixpkgs.nixlore.dev>
 References: <570937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937/commits/cebae3790c9fb8a7b3ed8baeb1e46440242a9981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937/commits/b3453e86044f54abe95bba9aa62124413632589f
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes compilation issues. The vendored
-autoconf-configure-generated scripts (config.sub and config.guess)
-are, as of 2026-10-06, date-stamped with 2025-07-10. This is old
-enough that Octave internals have changed and we should re-generate
-the autoconf & automake stuff.
----
- .../development/octave-modules/general/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+pkg-config provides autoconf macros, e.g., PKG_CHECK_MODULES. These
+are used to find the provided HDF5 library.
 
-diff --git a/pkgs/development/octave-modules/general/default.nix b/pkgs/development/octave-modules/general/default.nix
-index 8ce80b719369..78713776fffc 100644
---- a/pkgs/development/octave-modules/general/default.nix
-+++ b/pkgs/development/octave-modules/general/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchurl,
-   pkg-config,
-+  autoreconfHook,
-   nettle,
- }:
- 
-@@ -17,12 +18,25 @@ buildOctavePackage rec {
- 
-   nativeBuildInputs = [
-     pkg-config
-+    autoreconfHook
+Run autoreconfHook so we re-generate all Octave-version-dependent
+files. This fixes the "missing #include <octave/gripes.h>" problem.
+The autoconf script detects gripes.h or errwarn.h and chooses the
+right one.
+---
+ pkgs/by-name/qr/qrupdate/package.nix           |  6 ++++++
+ .../octave-modules/communications/default.nix  | 18 ++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/pkgs/by-name/qr/qrupdate/package.nix b/pkgs/by-name/qr/qrupdate/package.nix
+index f7851bf34926..b362bb7f2fb8 100644
+--- a/pkgs/by-name/qr/qrupdate/package.nix
++++ b/pkgs/by-name/qr/qrupdate/package.nix
+@@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     which
+     gfortran
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # work around for `ld: file not found: @rpath/libquadmath.0.dylib`
++    # when linking C examples against libgfortran, see
++    # https://github.com/NixOS/nixpkgs/pull/370526
++    gfortran.cc
    ];
  
    buildInputs = [
-     nettle
+diff --git a/pkgs/development/octave-modules/communications/default.nix b/pkgs/development/octave-modules/communications/default.nix
+index 0083b2b12296..649fdd9780b9 100644
+--- a/pkgs/development/octave-modules/communications/default.nix
++++ b/pkgs/development/octave-modules/communications/default.nix
+@@ -2,6 +2,8 @@
+   buildOctavePackage,
+   lib,
+   fetchurl,
++  autoreconfHook,
++  pkg-config,
+   signal,
+   hdf5,
+ }:
+@@ -15,6 +17,11 @@ buildOctavePackage rec {
+     sha256 = "sha256-UXaoV45mdmA7n2cB8J3S+/8Nt7uhokyv2MVBm+FK5lw=";
+   };
+ 
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++  ];
++
+   buildInputs = [
+     hdf5
+   ];
+@@ -23,6 +30,17 @@ buildOctavePackage rec {
+     signal
    ];
  
 +  # autoreconfHook provides an autoreconfPhase that is run as a
@@ -50,12 +76,11 @@ index 8ce80b719369..78713776fffc 100644
 +  # consumption by Octave's "pkg build" command.
 +  preAutoreconf = ''
 +    pushd src
-+    rm -rf config.*
 +  '';
 +  postAutoreconf = ''
 +    popd
 +  '';
 +
    meta = {
-     homepage = "https://gnu-octave.github.io/packages/general/";
+     homepage = "https://gnu-octave.github.io/packages/communications/";
      license = lib.licenses.gpl3Plus;
