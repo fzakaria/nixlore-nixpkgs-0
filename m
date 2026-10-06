@@ -1,62 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: skip failing qa_fastnoise test
-Date: Tue, 06 Oct 2026 08:14:21 +0000
-Message-ID: <570800.c6012202410@nixpkgs.nixlore.dev>
-In-Reply-To: <570800@nixpkgs.nixlore.dev>
-References: <570800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.44 -> 0.0.45
+Date: Tue, 06 Oct 2026 08:14:22 +0000
+Message-ID: <570724.r5425595314@nixpkgs.nixlore.dev>
+In-Reply-To: <570724@nixpkgs.nixlore.dev>
+References: <570724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570800#issuecomment-6012202410
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570724#pullrequestreview-5425595314
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570800`
-Commit: `c86470baff78a1cc4d86f3f169cb1e601077db8c`
-
----
-### `x86_64-linux`
-
-  ✅ 15 packages built:
-
-- gnuradioMinimal
-- gnuradioPackages.osmosdr
-- gnuradioPackages.gr-difi
-- gnuradioPackages.fosphor
-- gnuradioPackages.lora_sdr
-- gnuradio
-- gnuradioPackages.bladeRF
-- gqrx
-- trunk-recorder
-- gnss-sdr
-- gr-dect2
-- inspectrum
-- qradiolink
-- gqrx-gr-audio
-- gqrx-portaudio
-
----
-### `aarch64-linux`
-
-  ✅ 15 packages built:
-
-- gnuradioMinimal
-- gnuradioPackages.gr-difi
-- gnuradioPackages.bladeRF
-- gnuradioPackages.lora_sdr
-- gnuradio
-- gqrx-gr-audio
-- gnuradioPackages.osmosdr
-- gnuradioPackages.fosphor
-- inspectrum
-- gqrx
-- gqrx-portaudio
-- gnss-sdr
-- qradiolink
-- gr-dect2
-- trunk-recorder
+Reviewed-by: qweered <qweered@users.noreply.github.com>
