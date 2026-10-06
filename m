@@ -1,61 +1,72 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git: support building from source repositories
-Date: Tue, 06 Oct 2026 08:55:58 +0000
-Message-ID: <570813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git: create the configure script
+Date: Tue, 06 Oct 2026 08:55:59 +0000
+Message-ID: <570813.patch.0586859b0083@nixpkgs.nixlore.dev>
+In-Reply-To: <570813@nixpkgs.nixlore.dev>
+References: <570813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570813/commits/0586859b00837b590a0248bc14cdf4116112e1f1
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~The release tarball that Nixpkgs uses to build Git includes a pre-generated `configure` file which isn't committed to the Git source code repositories themselves.  Passing the path to `curl-config` using a configure flag only works when that pre-generated configure file already exists.~
+Git release tarballs include a pre-generated configure script.  The
+committed Git source code, however, don't.  This means that to build
+from a source repository using a configure script, we need to first
+generate that configure script.
 
-~Instead of setting the path to `curl-config` with a slightly obscure `configure` flag, include it in nativeBuildInputs so it gets picked up both by Nixpkgs' builds using release tarballs, and also in circumstances where `src` refers a source that doesn't include the pre-generated configure file.  This allows downstream users to override the Nixpkgs git package to reference, say, the tip of upstream Git's "next" branch.~
-
-~This commit is cherry-picked from an unmerged commit that was originally included in #567961.~
-
-Repurposed this PR to provide a different solution to the same underlying problem.
-
-The release tarball that Nixpkgs uses to build Git includes a pre-generated `configure` file which isn't committed to the Git source code repositories themselves. Building from a source that doesn't include that file fails, in particular because it can't find the appropriate `curl-config` executable.
-
-Resolve this by (re)building the `configure` file so the configure phase can find `curl-config` appropriately. This allows downstream users to override the Nixpkgs git package to reference, say, the tip of upstream Git's "next" branch.
-
-Additionally, while we're looking at this, rejig handling of the `version` attribute to get it from `finalAttrs` rather than having it defined in a `let` block outside the package definition itself.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Enable that behaviour unconditionally: the additional cost when building
+from a release tarball is effectively nothing, and it makes it possible
+to build Git in more esoteric configurations, for example by downstream
+users who want to use the tip of Git's "main" or "next" branches for
+testing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570813
-base-commit: 3fddc4c58f8a0995ad5f066a4ca11618f6f542e5
+ pkgs/by-name/gi/git/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+index eac3068789b6..4c5e74905498 100644
+--- a/pkgs/by-name/gi/git/package.nix
++++ b/pkgs/by-name/gi/git/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   stdenv,
+   buildPackages,
++  autoconf,
+   curl,
+   openssl,
+   zlib-ng,
+@@ -123,6 +124,23 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+   enableParallelInstalling = true;
+ 
++  # Release tarballs contain a pre-generated configure script, but if `src` has
++  # been overridden (e.g. to build from Git's own Git repository), the
++  # configure script won't exist yet.
++  #
++  # Normally in Nixpkgs, we'd just add autoreconfHook as a build input, and
++  # that would (re)generate the script.  That's not sufficient here, as Git's
++  # Makefile recipe does some additional work.  By the time we've reimplemented
++  # that work in a preAutoreconfHook, we might as well just have used `make`
++  # anyway.
++  #
++  # When `make` gets called in the build and check phases, it's populated with
++  # a selection of extra flags and arguments.  They're not necessary here, so
++  # they're omitted for simplicity.
++  preConfigure = ''
++    make configure
++  '';
++
+   patches = [
+     # This patch does two things: (1) use the right name for `docbook2texi',
+     # and (2) make sure `gitman.info' isn't produced since it's broken
+@@ -163,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   nativeBuildInputs = [
++    autoconf
+     deterministic-host-uname
+     gettext
+     perlPackages.perl
