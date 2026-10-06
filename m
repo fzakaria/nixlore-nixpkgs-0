@@ -1,19 +1,30 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "skyethepinkcat" <skyethepinkcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi: standalone version is EOL
-Date: Tue, 06 Oct 2026 18:56:36 +0000
-Message-ID: <570927.c6023298828@nixpkgs.nixlore.dev>
-In-Reply-To: <570927@nixpkgs.nixlore.dev>
-References: <570927@nixpkgs.nixlore.dev>
+Subject: Re: nheko: unusably slow scrolling
+Date: Tue, 06 Oct 2026 19:04:32 +0000
+Message-ID: <570910.c6023449810@nixpkgs.nixlore.dev>
+In-Reply-To: <570910@nixpkgs.nixlore.dev>
+References: <570910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570927#issuecomment-6023298828
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570910#issuecomment-6023449810
+X-GitHub-Login: skyethepinkcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's unfortunate :-//
-
-I switched to MikroTik some time ago, so I can't really validate and maintain that other approach, although it does look very promising (this `virtualisation.oci-containers.containers` thingie you posted).
-
-I'll keep this thread open for a while to let others chime in - if nobody steps up, I'll go ahead and submit a commit that depreciates unifi in nixpkgs without any replacement (I suppose an eval warning is going to be good enough for now, no need to actually delete the package yet imo).
+You can patch the package manually like this. I'm not able to test if actually runs, but the build works fine:
+```nix
+{
+  pkgs ? import <nixpkgs> { },
+}:
+pkgs.nheko.overrideAttrs (
+  finalAttrs: previousAttrs: {
+    patches = previousAttrs.patches ++ [
+      (pkgs.fetchpatch {
+        url = "https://github.com/ReillyBrogan/nheko/commit/c9f1a449d825d5879735f95ebfb0c7acec101226.patch";
+        hash = "sha256-hYG/nFPTJSRVadt7H4CgefBCwEAKCR7xU5hA5pTzpXU=";
+      })
+    ];
+  }
+)
+```
