@@ -1,37 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prek: 0.5.3 -> 0.5.5
-Date: Tue, 06 Oct 2026 12:07:50 +0000
-Message-ID: <570722.c6015892635@nixpkgs.nixlore.dev>
-In-Reply-To: <570722@nixpkgs.nixlore.dev>
-References: <570722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-init: fix writing ssh host key to console
+Date: Tue, 06 Oct 2026 12:08:29 +0000
+Message-ID: <570654.c6015903085@nixpkgs.nixlore.dev>
+In-Reply-To: <570654@nixpkgs.nixlore.dev>
+References: <570654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570722#issuecomment-6015892635
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570654#issuecomment-6015903085
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#570722](https://github.com/NixOS/nixpkgs/pull/570722)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Command: `nixpkgs-review pr 570722`
-Commit: [`bf8462348b705357bb3bee21249c95398bbc8deb`](https://github.com/NixOS/nixpkgs/commit/bf8462348b705357bb3bee21249c95398bbc8deb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf8462348b705357bb3bee21249c95398bbc8deb..pull/570722/head))
-Merge: [`160b215c637f41155107678885d1ecd47723f66e`](https://github.com/NixOS/nixpkgs/commit/160b215c637f41155107678885d1ecd47723f66e)
+Command: `nixpkgs-review pr 570654`
+Commit: [`3f5843fff504f0f7a23cafdffd7408966e7d2d8e`](https://github.com/NixOS/nixpkgs/commit/3f5843fff504f0f7a23cafdffd7408966e7d2d8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f5843fff504f0f7a23cafdffd7408966e7d2d8e..pull/570654/head))
+Merge: [`55f06bc0c7c2d6956b6d495f7af62ef19edd5f3f`](https://github.com/NixOS/nixpkgs/commit/55f06bc0c7c2d6956b6d495f7af62ef19edd5f3f)
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/37429994727/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37460575308/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- prek
+- cloud-init
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- prek
+- cloud-init
