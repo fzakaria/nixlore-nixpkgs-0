@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyprland-config: use Lua 5.5
-Date: Tue, 06 Oct 2026 21:45:47 +0000
-Message-ID: <570973.c6026036297@nixpkgs.nixlore.dev>
-In-Reply-To: <570973@nixpkgs.nixlore.dev>
-References: <570973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] libsecret: fix build on darwin
+Date: Tue, 06 Oct 2026 21:47:08 +0000
+Message-ID: <570906.rc4200756200@nixpkgs.nixlore.dev>
+In-Reply-To: <570906.rc4200537215@nixpkgs.nixlore.dev>
+References: <570906@nixpkgs.nixlore.dev> <570906.rc4200537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570973#issuecomment-6026036297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570906#discussion_r4200756200
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sophronesis wants to merge this PR.
+> diff --git a/pkgs/by-name/li/libsecret/package.nix b/pkgs/by-name/li/libsecret/package.nix
+> @@ -128,6 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.mesonBool "gtk_doc" withIntrospection)
+>      (lib.mesonBool "tpm2" withTpm2Tss)
+>      (lib.mesonOption "bashcompdir" "share/bash-completion/completions")
+> +  ]
+> +  # interactive test environment relies on dbus-run-session
+> +  ++ lib.optionals (stdenv.targetPlatform.isDarwin) [
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-
-:x: Pull Request could not be merged (#305350)
+ah :pensive:
+missed that discussion, fixed now.
