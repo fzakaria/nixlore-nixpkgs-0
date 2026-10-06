@@ -1,27 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lua-zlib: unmark broken on Lua 5.4 and newer
+Subject: Re: [PATCH 0/2] Nixos/freshrss internal host allowlist
 Date: Tue, 06 Oct 2026 22:23:44 +0000
-Message-ID: <571063.c6026550323@nixpkgs.nixlore.dev>
-In-Reply-To: <571063@nixpkgs.nixlore.dev>
-References: <571063@nixpkgs.nixlore.dev>
+Message-ID: <571089.r5435207187@nixpkgs.nixlore.dev>
+In-Reply-To: <571089@nixpkgs.nixlore.dev>
+References: <571089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571063#issuecomment-6026550323
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089#pullrequestreview-5435207187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Command: `nixpkgs-review pr 571063`
-Commit: `bc59a8468981caed01d355782e2efa2c68cae174`
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
----
-### `x86_64-linux`
-
-
----
-### `aarch64-linux`
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
