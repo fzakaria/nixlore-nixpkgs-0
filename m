@@ -1,17 +1,27 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.4.1 -> 1.5.0
-Date: Tue, 06 Oct 2026 13:21:10 +0000
-Message-ID: <570102.c6017187238@nixpkgs.nixlore.dev>
-In-Reply-To: <570102@nixpkgs.nixlore.dev>
-References: <570102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Tue, 06 Oct 2026 13:31:32 +0000
+Message-ID: <570459.rc4195878044@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.rc4195598742@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.rc4195598742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570102#issuecomment-6017187238
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4195878044
+X-GitHub-Login: Filippo-Galli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested running the binary in a terminal directly, that didn't work (it has never previously). I ran the nixos test interactively and it works fine, animation included. :)
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +59,54 @@ buildPythonPackage rec {
+> [...]
+>      "pyro.infer"
+>      "pyro.optim"
+>    ];
+>  
+> +  # Added for the tests/distributions/test_spanning_tree.py
+> +  preCheck = ''
+> +    export TORCH_EXTENSIONS_DIR="$TMPDIR/torch-extensions"
+> +    mkdir -p "$TORCH_EXTENSIONS_DIR"
 
-https://github.com/user-attachments/assets/8641c89b-667c-4283-8d23-88b5b07887b3
+Resolved
