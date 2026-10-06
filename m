@@ -1,27 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages_6.chickenEggs.tcprepl: init at 6.1.0
-Date: Tue, 06 Oct 2026 17:34:58 +0000
-Message-ID: <570198.c6021867920@nixpkgs.nixlore.dev>
-In-Reply-To: <570198@nixpkgs.nixlore.dev>
-References: <570198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Tue, 06 Oct 2026 17:38:13 +0000
+Message-ID: <570459.rc4198545373@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.rc4198258480@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.rc4198258480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570198#issuecomment-6021867920
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4198545373
+X-GitHub-Login: Filippo-Galli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +58,52 @@ buildPythonPackage rec {
+> [...]
+>        wget
+>      ];
+>    };
+>  
+> -  # pyro not shipping tests do simple smoke test instead
+> -  doCheck = false;
+> -
+> +  doCheck = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570198`
-Commit: `77e22dfdc852099293ea648cd38434d041de7906`
-
----
-### `x86_64-linux`
-
-  <summary? 1 package built:
-
-- chickenPackages_6.chickenEggs.tcprepl
+Perfect, so it's unnecessary, thanks
