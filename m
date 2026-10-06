@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.licenses: add stalwart
-Date: Tue, 06 Oct 2026 15:08:39 +0000
-Message-ID: <570900.merged.1791299319@nixpkgs.nixlore.dev>
-In-Reply-To: <570900@nixpkgs.nixlore.dev>
-References: <570900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visual-paradigm-ce: 18.1.20260913 -> 18.1.20260914
+Date: Tue, 06 Oct 2026 15:09:22 +0000
+Message-ID: <570916.c6019238975@nixpkgs.nixlore.dev>
+In-Reply-To: <570916@nixpkgs.nixlore.dev>
+References: <570916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570900
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570916#issuecomment-6019238975
+X-GitHub-Login: Dvd-Znf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ae31d12cee36baacafb2cdfb126e35e109c59e4.
+@NixOS/nixpkgs-merge-bot merge
