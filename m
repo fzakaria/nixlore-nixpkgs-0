@@ -1,53 +1,42 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] treewide: update Lua versions of unmaintained packages
-Date: Tue, 06 Oct 2026 00:29:57 +0000
-Message-ID: <570680@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] alephone: drop unused lua input
+Date: Tue, 06 Oct 2026 00:29:58 +0000
+Message-ID: <570680.patch.ef9661ba941a@nixpkgs.nixlore.dev>
+In-Reply-To: <570680@nixpkgs.nixlore.dev>
+References: <570680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570680/commits/ef9661ba941a0b4fd8e31b789df1991739edfce7
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR consists of a whole bunch of LLM-generated version bumps and other fixes to update each of these packages' Lua dependency.
+Aleph One always builds its vendored copy of Lua 5.2
+(Source_Files/Lua), so the system Lua was never used.
 
-~~It also updates `modsecurity_standalone` from 2.9.12 to 2.9.15~~
-
-Part of #570322
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570680
-base-commit: 0b90893d4c8cc4d1c5d1b4a57412a3626126b6f1
+ pkgs/by-name/al/alephone/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
+index a0d7cb135ba0..5df2542d7234 100644
+--- a/pkgs/by-name/al/alephone/package.nix
++++ b/pkgs/by-name/al/alephone/package.nix
+@@ -13,7 +13,6 @@
+   libpng,
+   libsndfile,
+   libvorbis,
+-  lua,
+   makeDesktopItem,
+   makeWrapper,
+   miniupnpc,
+@@ -64,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libpng
+     libsndfile
+     libvorbis
+-    lua
+     miniupnpc
+     openal
+     SDL2
