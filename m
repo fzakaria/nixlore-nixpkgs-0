@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z13ctl: 1.1.6 -> 1.3.2
-Date: Mon, 05 Oct 2026 23:05:17 +0000
-Message-ID: <567885.merged.1791241517@nixpkgs.nixlore.dev>
-In-Reply-To: <567885@nixpkgs.nixlore.dev>
-References: <567885@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Tue, 06 Oct 2026 02:08:43 +0000
+Message-ID: <567960.c6007883261@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6007883261
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42cb462fb32114142bc69ebff424a910e170b68d.
+https://github.com/NixOS/nixpkgs/pull/548442 breaks Lisp. At a minimum, https://github.com/NixOS/nixpkgs/pull/570607 is needed, but really, there should be a proper fix to handle special cases without mass-rebuilds.
