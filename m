@@ -1,34 +1,49 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] navidrome: Do not rebuild Navidrome when using plugins, to plugin selector
-Date: Tue, 06 Oct 2026 14:21:50 +0000
-Message-ID: <570661.rc4196450952@nixpkgs.nixlore.dev>
-In-Reply-To: <570661.rc4190014901@nixpkgs.nixlore.dev>
-References: <570661@nixpkgs.nixlore.dev> <570661.rc4190014901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] odoo18: unpin python version
+Date: Tue, 06 Oct 2026 14:21:57 +0000
+Message-ID: <570902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570661#discussion_r4196450952
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570902
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
-> @@ -33,40 +34,55 @@ let
-> [...]
-> -          inherit (cfg) plugins;
-> -        };
-> +        default = cfg.package.withPlugins cfg.withPlugins;
->          defaultText = literalExpression ''
-> -          config.services.navidrome.package.override {
-> -            inherit (config.services.navidrome) plugins;
-> -          }
-> +          config.services.navidrome.package.withPlugins config.services.navidrome.withPlugins;
+This fixes a build failure do to `anyio` not building under python 3.12 on unstable.
 
-is this one of the place we can use the options syntax like I did in [homebox](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/homebox.nix#L87)
+## Things done
 
---
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I'm thinking like 
-```
-{option}`${opts.package.withPlugins} {option}`${opts.withPlugins}
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570902
+base-commit: 535c37140f5b9d3fbbdcfc88888c0d30d1d3cffe
