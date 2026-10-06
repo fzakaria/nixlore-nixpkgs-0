@@ -1,108 +1,87 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] WIP lomiri.lomiri-indicator-datetime: Switch to Qt6
-Date: Tue, 06 Oct 2026 17:47:59 +0000
-Message-ID: <570955.patch.890f1df3171a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qt6.qtpim: init at 6.12.0-beta1-unstable-2026-07-06
+Date: Tue, 06 Oct 2026 17:48:00 +0000
+Message-ID: <570955.patch.de59057f71f5@nixpkgs.nixlore.dev>
 In-Reply-To: <570955@nixpkgs.nixlore.dev>
 References: <570955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955/commits/890f1df3171ac227930e5eb53ae76c2f561432fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955/commits/de59057f71f54ca24ba6ae2ad4b4198a09fb5d08
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmergable as-is, breaks LSS & Lomiri (mixing Qt5 & Qt6 deps). Prolly needs to stay Qt5+Qt6 for awhile...
+I don't think they plan on adding this to their release cycle, so it'll be fetched from GitHub & bolted-on like in our Qt5 scope.
 ---
- .../ay/ayatana-indicator-datetime/package.nix | 44 ++++++++++++-------
- 1 file changed, 27 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/qt-6/default.nix   | 15 ++++++++++++++
+ .../libraries/qt-6/modules/qtpim.nix          | 20 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-6/modules/qtpim.nix
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-index 5837d6c2e669..0c8bc44f68f3 100644
---- a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-@@ -19,9 +19,9 @@
-   libical,
-   mkcal,
-   libnotify,
--  libsForQt5,
-+  qt6Packages,
-   libuuid,
--  lomiri,
-+  lomiri-qt6,
-   pkg-config,
-   properties-cpp,
-   python3,
-@@ -46,17 +46,25 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zjAQjd5kFho8YfcoWRGbQbzzAJT0id5nh7zQoZXB1Uk=";
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 6f1489005a12..be1f1b32e37b 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -6,6 +6,7 @@
+   generateSplicesForMkScope,
+   makeScopeWithSplicing',
+   fetchurl,
++  fetchFromGitHub,
+   fetchpatch2,
+   makeSetupHook,
+   makeWrapper,
+@@ -24,6 +25,19 @@ let
+   srcs = import ./srcs.nix {
+     inherit fetchurl;
+     mirror = "mirror://qt";
++  }
++  // {
++    # qtpim has no official releases
++    qtpim = rec {
++      version = "6.12.0-beta1-unstable-2026-07-06";
++      src = fetchFromGitHub {
++        owner = "qt";
++        repo = "qtpim";
++        rev = "d03b5f636cd109848eacd8742f972b141805f365";
++        hash = "sha256-AekhLGv8IOaC4cB1sVmorwiEkj1+fBPpQEMu17S3mNo=";
++        name = "qtpim-src-${version}";
++      };
++    };
    };
  
--  postPatch = ''
-+  postPatch =
-     # Override systemd prefix
--    substituteInPlace data/CMakeLists.txt \
--      --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
--      --replace-fail 'XDG_AUTOSTART_DIR "/etc' 'XDG_AUTOSTART_DIR "''${CMAKE_INSTALL_FULL_SYSCONFDIR}'
--  ''
--  + lib.optionalString enableLomiriFeatures ''
-+    ''
-+      substituteInPlace data/CMakeLists.txt \
-+        --replace-fail 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USER_DIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})' \
-+        --replace-fail 'XDG_AUTOSTART_DIR "/etc' 'XDG_AUTOSTART_DIR "''${CMAKE_INSTALL_FULL_SYSCONFDIR}'
-+    ''
-+    # *Have* to use KF6
-     # Looking for Lomiri schemas for code generation
--    substituteInPlace src/CMakeLists.txt \
--      --replace-fail '/usr/share/accountsservice' '${lomiri.lomiri-schemas}/share/accountsservice'
--  '';
-+    + lib.optionalString enableLomiriFeatures ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'libmkcal-qt5' 'libmkcal-qt6'
+   addPackages =
+@@ -93,6 +107,7 @@ let
+       };
+       qtmqtt = callPackage ./modules/qtmqtt.nix { };
+       qtnetworkauth = callPackage ./modules/qtnetworkauth.nix { };
++      qtpim = callPackage ./modules/qtpim.nix { };
+       qtpositioning = callPackage ./modules/qtpositioning.nix { };
+       qtsensors = callPackage ./modules/qtsensors.nix { };
+       qtserialbus = callPackage ./modules/qtserialbus.nix { };
+diff --git a/pkgs/development/libraries/qt-6/modules/qtpim.nix b/pkgs/development/libraries/qt-6/modules/qtpim.nix
+new file mode 100644
+index 000000000000..0eec9f69e108
+--- /dev/null
++++ b/pkgs/development/libraries/qt-6/modules/qtpim.nix
+@@ -0,0 +1,20 @@
++{
++  qtModule,
++  lib,
++  qtbase,
++  qtdeclarative,
++}:
 +
-+      substituteInPlace CMakeLists.txt src/CMakeLists.txt \
-+        --replace-fail 'KF5' 'KF6'
++qtModule {
++  pname = "qtpim";
 +
-+      substituteInPlace src/CMakeLists.txt \
-+        --replace-fail '/usr/share/accountsservice' '${lomiri-qt6.lomiri-schemas}/share/accountsservice'
-+    '';
- 
-   strictDeps = true;
- 
-@@ -68,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapGAppsHook3
-   ]
-   ++ lib.optionals enableLomiriFeatures [
--    libsForQt5.wrapQtAppsHook
-+    qt6Packages.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-@@ -86,21 +94,23 @@ stdenv.mkDerivation (finalAttrs: {
-     gst-plugins-base
-     gst-plugins-good
-   ])
--  ++ (with lomiri; [
-+  ++ (with lomiri-qt6; [
-     cmake-extras
-   ])
-   ++ (
-     if enableLomiriFeatures then
-       (
-         [
--          kdePackages.extra-cmake-modules
-           mkcal
-         ]
--        ++ (with libsForQt5; [
--          __internalKF5.kcalendarcore
-+        ++ (with kdePackages; [
-+          extra-cmake-modules
-+          kcalendarcore
-+        ])
-+        ++ (with qt6Packages; [
-           qtbase
-         ])
--        ++ (with lomiri; [
-+        ++ (with lomiri-qt6; [
-           lomiri-schemas
-           lomiri-sounds
-           lomiri-url-dispatcher
++  propagatedBuildInputs = [
++    qtbase
++    qtdeclarative
++  ];
++
++  cmakeFlags = [
++    # Does not take part in the release cycles
++    (lib.cmakeBool "QT_NO_PACKAGE_VERSION_CHECK" true)
++  ];
++}
