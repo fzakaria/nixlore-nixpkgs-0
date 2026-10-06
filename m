@@ -1,38 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php86Extensions.excimer: mark broken
-Date: Tue, 06 Oct 2026 19:59:46 +0000
-Message-ID: <571010.patch.cd83d0f2bce7@nixpkgs.nixlore.dev>
-In-Reply-To: <571010@nixpkgs.nixlore.dev>
-References: <571010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n-task-runner-launcher: 1.5.0 -> 1.5.1
+Date: Tue, 06 Oct 2026 19:59:56 +0000
+Message-ID: <570951.merged.1791316796@nixpkgs.nixlore.dev>
+In-Reply-To: <570951@nixpkgs.nixlore.dev>
+References: <570951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571010/commits/cd83d0f2bce7b16ad45346759e289d33f0150db0
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570951
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/excimer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/php-packages/excimer/default.nix b/pkgs/development/php-packages/excimer/default.nix
-index 1c0346280aed..d22032f698e2 100644
---- a/pkgs/development/php-packages/excimer/default.nix
-+++ b/pkgs/development/php-packages/excimer/default.nix
-@@ -1,6 +1,7 @@
- {
-   buildPecl,
-   lib,
-+  php,
-   fetchFromGitHub,
- }:
- 
-@@ -19,6 +20,7 @@ buildPecl {
-   };
- 
-   meta = {
-+    broken = lib.versionAtLeast php.version "8.6";
-     changelog = "https://pecl.php.net/package-changelog.php?package=excimer&release=${version}";
-     description = "PHP extension that provides an interrupting timer and a low-overhead sampling profiler";
-     license = lib.licenses.asl20;
+Merged into master as 6f884ed37a5d63adfbdd3ccfefe5608d9037dfb2.
