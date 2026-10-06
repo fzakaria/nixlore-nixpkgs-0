@@ -1,19 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 154.0.8037.97 -> 155.0.8059.39
+Subject: [PATCH 1/1] php86Extensions.decimal: mark broken
 Date: Tue, 06 Oct 2026 19:51:44 +0000
-Message-ID: <570996.r5433827843@nixpkgs.nixlore.dev>
-In-Reply-To: <570996@nixpkgs.nixlore.dev>
-References: <570996@nixpkgs.nixlore.dev>
+Message-ID: <571003.patch.bf6be53e9a16@nixpkgs.nixlore.dev>
+In-Reply-To: <571003@nixpkgs.nixlore.dev>
+References: <571003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570996#pullrequestreview-5433827843
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571003/commits/bf6be53e9a1665c8be83c3427b4e2d13df57ddff
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/php-packages/decimal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-GitHub Actions CI instability issues aside, builds just fine
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+diff --git a/pkgs/development/php-packages/decimal/default.nix b/pkgs/development/php-packages/decimal/default.nix
+index df36f230acef..af0cdce75e13 100644
+--- a/pkgs/development/php-packages/decimal/default.nix
++++ b/pkgs/development/php-packages/decimal/default.nix
+@@ -17,6 +17,7 @@ buildPecl {
+   configureFlags = [ "--with-libmpdec-path=${mpdecimal}" ];
+ 
+   meta = {
++    broken = lib.versionAtLeast php.version "8.6";
+     description = "Arbitrary-precision decimal arithmetic for PHP";
+     homepage = "https://php-decimal.github.io";
+     changelog = "https://pecl.php.net/package-changelog.php?package=decimal&release=${version}";
