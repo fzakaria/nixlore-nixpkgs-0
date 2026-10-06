@@ -1,41 +1,49 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 2.6.0 -> 2.7.0
-Date: Tue, 06 Oct 2026 01:53:20 +0000
-Message-ID: <570648.r5422905260@nixpkgs.nixlore.dev>
-In-Reply-To: <570648@nixpkgs.nixlore.dev>
-References: <570648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wadptr: init at 3.8
+Date: Tue, 06 Oct 2026 01:54:06 +0000
+Message-ID: <570703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570648#pullrequestreview-5422905260
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570703
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Add [wadptr](https://github.com/fragglet/wadptr)
 
-## :white_check_mark: `nixpkgs-review` result for [#570648](https://github.com/NixOS/nixpkgs/pull/570648)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05a4e6e`](https://github.com/Defelo/nixpkgs-review-gha/commit/05a4e6e907ce02de573db6baa593b7f95a0a7deb))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 570648`
-Commit: [`c657cb522f05296fc29a37f8e15c1bc87c319918`](https://github.com/NixOS/nixpkgs/commit/c657cb522f05296fc29a37f8e15c1bc87c319918) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c657cb522f05296fc29a37f8e15c1bc87c319918..pull/570648/head))
-Merge: [`f1164b8543131094b5cd43c9eccf0a3e5194241e`](https://github.com/NixOS/nixpkgs/commit/f1164b8543131094b5cd43c9eccf0a3e5194241e)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/37396624957/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- delly
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- delly
-
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/570703
+base-commit: 1a4a2cfed97c08c551ccfb891008adbb95b19f5b
