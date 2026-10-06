@@ -1,27 +1,27 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
-Date: Tue, 06 Oct 2026 18:58:11 +0000
-Message-ID: <570459.rc4199300130@nixpkgs.nixlore.dev>
-In-Reply-To: <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
-References: <570459@nixpkgs.nixlore.dev> <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] php86: init at 8.6.0RC3
+Date: Tue, 06 Oct 2026 19:03:17 +0000
+Message-ID: <570303.rc4199350391@nixpkgs.nixlore.dev>
+In-Reply-To: <570303.patch.088f0f3798b0@nixpkgs.nixlore.dev>
+References: <570303@nixpkgs.nixlore.dev> <570303.patch.088f0f3798b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4199300130
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303#discussion_r4199350391
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-> @@ -55,29 +58,46 @@ buildPythonPackage rec {
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -701,10 +701,17 @@ lib.makeScope pkgs.newScope (
 > [...]
->    ];
->  
-> +  # Added for the tests/distributions/test_spanning_tree.py
-> +  preCheck = ''
-> +    export TORCH_EXTENSIONS_DIR=$(mktemp -d)
-> +  '';
-> +
-> +  # Packages for tests
+> -              buildInputs = [ libsodium ];
+> -            }
+> +            (
+> +              {
+> +                name = "sodium";
+> +                buildInputs = [ libsodium ];
+> +              }
+> +              // lib.optionalAttrs (lib.versionAtLeast php.version "8.6") {
 
-extraneous, otherwise lgtm
+This should be fixed with RC3
