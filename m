@@ -1,27 +1,30 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: fix tests on musl
-Date: Tue, 06 Oct 2026 16:29:34 +0000
-Message-ID: <570907.rc4197888328@nixpkgs.nixlore.dev>
-In-Reply-To: <570907.patch.a66e91bfe80c@nixpkgs.nixlore.dev>
-References: <570907@nixpkgs.nixlore.dev> <570907.patch.a66e91bfe80c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readeck: 0.23.2 -> 0.23.4
+Date: Tue, 06 Oct 2026 16:30:08 +0000
+Message-ID: <570920.c6020765079@nixpkgs.nixlore.dev>
+In-Reply-To: <570920@nixpkgs.nixlore.dev>
+References: <570920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570907#discussion_r4197888328
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570920#issuecomment-6020765079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-> @@ -105,6 +105,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  # intentional use-after-free cases in the original. They segfault with
-> +  # allocators that return freed memory to the OS eagerly, such as musl's.
-> +  postPatch = ''
-> +    substituteInPlace test/capi3c.test \
-> +      --replace-fail \
-> +        'if {[clang_sanitize_address]==0} {' \
-> +        'if {0 && [clang_sanitize_address]==0} {'
-> +  '';
+@linsui wants to merge this PR.
 
-This seems like the sort of change that ought to be upstreamed. I've not looked at the upstream history/context, but if upstream disabled the tests in one case but not another, that sounds like they just missed one…
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: linsui is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: linsui is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
