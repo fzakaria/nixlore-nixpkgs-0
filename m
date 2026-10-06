@@ -1,15 +1,31 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: enable strictDeps and __structuredAttrs
-Date: Tue, 06 Oct 2026 15:27:25 +0000
-Message-ID: <570443.merged.1791300445@nixpkgs.nixlore.dev>
-In-Reply-To: <570443@nixpkgs.nixlore.dev>
-References: <570443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
+Date: Tue, 06 Oct 2026 15:29:50 +0000
+Message-ID: <570239.rc4197248912@nixpkgs.nixlore.dev>
+In-Reply-To: <570239.patch.e5c02e331139@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev> <570239.patch.e5c02e331139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#discussion_r4197248912
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9af746aa468bea945282d7045e2210cae18a1708.
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -60,9 +60,46 @@ in
+> [...]
+> +              man page for available options.
+> +            '';
+> +            type = lib.types.submodule {
+> +              freeformType = lib.types.attrsOf utils.systemdUtils.unitOptions.unitOption;
+> +            };
+> +          };
+> +          # "keep" isn't systemd's default since v258, so set it explicitly for all namespaces.
+> +          config.settings.Journal.Audit = lib.mkOptionDefault "keep";
+
+From the man-page:
+
+> Defaults to yes in the default journal namespace, and "keep" otherwise.
+
+So I don't think that's needed?
