@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx: 39.2.0 -> 40.0.0
-Date: Tue, 06 Oct 2026 02:26:52 +0000
-Message-ID: <570644.c6008077342@nixpkgs.nixlore.dev>
-In-Reply-To: <570644@nixpkgs.nixlore.dev>
-References: <570644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrutiny-collector: 0.9.4 -> 0.9.5
+Date: Tue, 06 Oct 2026 02:27:51 +0000
+Message-ID: <570708.c6008087392@nixpkgs.nixlore.dev>
+In-Reply-To: <570708@nixpkgs.nixlore.dev>
+References: <570708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570644#issuecomment-6008077342
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570708#issuecomment-6008087392
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570708`
+Commit: `ce61f787e1414d1a8df179f51ce1fdb60715b004`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- scrutiny-collector
