@@ -1,139 +1,31 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: Vendored copies of system libraries in Rust crates
-Date: Tue, 06 Oct 2026 17:19:00 +0000
-Message-ID: <570943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_23: 23.1.0 -> 23.1.3
+Date: Tue, 06 Oct 2026 17:19:01 +0000
+Message-ID: <570942.patch.bac772ef57a2@nixpkgs.nixlore.dev>
+In-Reply-To: <570942@nixpkgs.nixlore.dev>
+References: <570942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570943
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570942/commits/bac772ef57a28ab2d6467008230da7bd9c4ed6c5
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**The checklists in this issue are *not* actively being maintained. Updating them is fine, but these fixes are primarily being tracked as build failures. It is okay if your PR is not linked to a given checkbox.**
-
-Tracking issue for pre-active fixing of packages affected by https://github.com/NixOS/nixpkgs/pull/537108
-
-This list might contain false-positives, because cargo-auditable is not 100% accurate at recording dependencies.
-
-# aws-lc ([aws-lc-sys](https://crates.io/crates/aws-lc-sys))
-See https://github.com/NixOS/nixpkgs/issues/570938
-
-# libgit2 ([libgit2-sys](https://crates.io/crates/libgit2-sys))
-See https://github.com/NixOS/nixpkgs/issues/570939
-
-# sqlite ([libsqlite3-sys](https://crates.io/crates/libsqlite3-sys))
-See https://github.com/NixOS/nixpkgs/issues/570940
-
-# zstd ([zstd-sys](https://crates.io/crates/zstd-sys))
-See https://github.com/NixOS/nixpkgs/issues/570944
-
-# libz ([libz-sys](https://crates.io/crates/libz-sys))
-See https://github.com/NixOS/nixpkgs/issues/570946
-
-# OpenSSL ([openssl-sys](https://crates.io/crates/openssl-sys))
-
-* [ ] `brush-splat`
-* [ ] `cairo-lang`
-* [ ] `cargo-binstall`
-* [x] ~~`cargo-nextest`~~
-* [ ] `datadog-pup`
-* [x] `deno`
-* [ ] `easytier`
-* [ ] `fluvio`
-* [x] `fnox` #571125
-* [ ] `gephgui-wry`
-* [ ] `handlr`
-* [ ] `handlr-regex`
-* [ ] `hl-log-viewer`
-* [ ] `llm-ls`
-* [ ] `managarr`
-* [ ] `oniux`
-* [ ] `oxigraph`
-* [ ] `prefetch-npm-deps`
-* [ ] `proto`
-* [ ] `rauthy`
-* [ ] `rustdesk-server`
-* [ ] `samloader-rs`
-* [ ] `sandhole`
-* [ ] `scalable-cli`
-* [x] `steel-language-server` #571148
-* [ ] `stgit`
-* [ ] `syncstorage-rs`
-* [ ] `syncstorage-rs-mysql`
-* [x] `tabiew` #570281
-* [ ] `tuicr`
-* [ ] `veilid`
-* [ ] `yarn-zpm`
-* [ ] `zapfast`
-
-# libsodium ([libsodium-sys](https://crates.io/crates/libsodium-sys))
-* [x] `garage` #571119
-* [x] `garage_1` #571119
-* [x] `garage_1_x` #571119
-* [x] `garage_2` #571119
-* [ ] `libetebase`
-
-# DuckDB ([libduckdb-sys](https://crates.io/crates/libduckdb-sys))
-* [ ] `rainfrog`
-* [ ] `sql-studio`
-
-# Oniguruma ([onig_sys](https://crates.io/crates/onig_sys))
-* [ ] `adrs`
-* [ ] `aichat`
-* [ ] `amazon-q-cli`
-* [ ] `anchor`
-* [ ] `bat`
-* [ ] `blightmud`
-* [ ] `blightmud-tts`
-* [ ] `bmputil`
-* [ ] `bugstalker`
-* [ ] `bulletty`
-* [ ] `cargo-spellcheck`
-* [ ] `cargo-v5`
-* [ ] `code`
-* [ ] `codex`
-* [ ] `comrak`
-* [x] `cosmic-edit` #571166
-* [ ] `eilmeldung`
-* [ ] `fermyon-spin`
-* [ ] `fresh-editor`
-* [ ] `fzf-make`
-* [ ] `gitpulsar`
-* [ ] `goose-cli`
-* [ ] `greptimedb`
-* [ ] `hgrep`
-* [ ] `hongdown`
-* [ ] `http-nu`
-* [ ] `hyprwhspr-rs`
-* [ ] `icm`
-* [ ] `igrep`
-* [ ] `mcat-unwrapped`
-* [ ] `meilisearch`
-* [ ] `neocmakelsp`
-* [ ] `nickel`
-* [ ] `octorus`
-* [ ] `omnix`
-* [ ] `openspeedrun`
-* [ ] `oyui`
-* [ ] `polarity`
-* [ ] `presenterm`
-* [ ] `rio`
-* [ ] `rune`
-* [ ] `rune-languageserver`
-* [ ] `rusty-man`
-* [ ] `scooter`
-* [ ] `semtools`
-* [ ] `shore`
-* [ ] `tenere`
-* [ ] `treemd`
-* [ ] `tuicr`
-* [ ] `uutils-findutils`
-* [ ] `voxtype-onnx`
-* [ ] `windmill`
-* [ ] `xh`
-* [ ] `xq`
-* [x] `yazi-unwrapped` #571211
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/570943
+ pkgs/development/compilers/llvm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index b35e79ef55a4..c740c335536d 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -27,7 +27,7 @@ let
+     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
+     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
+     "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
+-    "23.1.0".officialRelease.sha256 = "sha256-Astfi1UDDcydyws3Q1sELqho/PxiNN/tvCtmCGj5FoE=";
++    "23.1.3".officialRelease.sha256 = "sha256-+e5YvYEbCvvEQbLVIQP5hwPp4tEk6EB270bSEMKv0t4=";
+     "24.0.0-git".gitRelease = {
+       rev = "316d12deb7725d55f90c01b72799df18a7d71d81";
+       rev-version = "24.0.0-unstable-2026-09-20";
