@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: 5.4 -> 5.4.1
-Date: Tue, 06 Oct 2026 13:12:12 +0000
-Message-ID: <570874.patch.21a0765eee48@nixpkgs.nixlore.dev>
-In-Reply-To: <570874@nixpkgs.nixlore.dev>
-References: <570874@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kanidm: assertion is too restrictive (especially since `entryManagement.migrations`)
+Date: Tue, 06 Oct 2026 13:16:01 +0000
+Message-ID: <570809.c6017093699@nixpkgs.nixlore.dev>
+In-Reply-To: <570809@nixpkgs.nixlore.dev>
+References: <570809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570874/commits/21a0765eee48def24ac868520ffc99bea8256c54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570809#issuecomment-6017093699
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libreswan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't use provision and don't tend to work on it. I'd encourage you to open a PR if you want to change assertions here. I won't be fixing this.
 
-diff --git a/pkgs/by-name/li/libreswan/package.nix b/pkgs/by-name/li/libreswan/package.nix
-index 483ab592eaf7..00f4b9d4a074 100644
---- a/pkgs/by-name/li/libreswan/package.nix
-+++ b/pkgs/by-name/li/libreswan/package.nix
-@@ -51,11 +51,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libreswan";
--  version = "5.4";
-+  version = "5.4.1";
- 
-   src = fetchurl {
-     url = "https://download.libreswan.org/libreswan-${version}.tar.gz";
--    hash = "sha256-0mNAz2JTFsyRJ+BbOSIUokoQiJ9PHZlAwupkurcQqFU=";
-+    hash = "sha256-ew+Qyag7OtlrQw2FSVB062JlmQJMlzeJwbC2z/Ay7hA=";
-   };
- 
-   strictDeps = true;
+My recommendations continues to be to use the tooling upstream gives us. Now that we have entry management, I would direct users to that. Looking at their docs those migrations definitely can remove users/groups by setting the state to absent. If you asked me I'd either make the two methods mutually exclusive or deprecate provision, but that's likely an unpopular opinion.
