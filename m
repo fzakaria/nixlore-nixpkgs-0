@@ -1,51 +1,44 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] luaPackages.cqueues: 20200726.52-0 -> 20261006.52-0
-Date: Tue, 06 Oct 2026 21:38:33 +0000
-Message-ID: <571065.patch.5fad48615fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] luaPackages.cqueues: support Lua 5.5
+Date: Tue, 06 Oct 2026 21:38:34 +0000
+Message-ID: <571065.patch.837d61b9ee53@nixpkgs.nixlore.dev>
 In-Reply-To: <571065@nixpkgs.nixlore.dev>
 References: <571065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571065/commits/5fad48615fb1f16757a9b1a1338e5af6e6015b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571065/commits/837d61b9ee5321be2bf9312aed1dc79bfb0c0503
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First upstream release since 2020. Among other fixes, it builds against
-Lua 5.5 and picks the right file-change backend when both kqueue and
-inotify are available.
-
-https://github.com/wahern/cqueues/releases/tag/rel-20261006
-https://github.com/wahern/cqueues/compare/rel-20200726...rel-20261006
+cqueues 20261006 builds against Lua 5.5. Widen the Lua range the
+override writes into the rockspec, and drop the matching broken marker.
 
 Assisted-by: Claude (Opus 5.5)
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/overrides.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 1dbcaebd5140..b8357f642fa2 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -651,15 +651,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "cqueues";
--      version = "20200726.52-0";
-+      version = "20261006.52-0";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/cqueues-20200726.52-0.rockspec";
--          sha256 = "0w2kq9w0wda56k02rjmvmzccz6bc3mn70s9v7npjadh85i5zlhhp";
-+          url = "mirror://luarocks/cqueues-20261006.52-0.rockspec";
-+          sha256 = "1c8hffqawivwrb95pl6mc3j471cavkr9yrqidyigw3a2s01zdrsq";
-         }).outPath;
-       src = fetchurl {
--        url = "https://github.com/wahern/cqueues/archive/rel-20200726.tar.gz";
--        sha256 = "0lhd02ag3r1sxr2hx847rdjkddm04l1vf5234v5cz9bd4kfjw4cy";
-+        url = "https://github.com/wahern/cqueues/archive/rel-20261006.tar.gz";
-+        sha256 = "1i77z3939wk9qq7sqa781wgpzmpwrpdakc8zqykidfgh5yc4avaa";
-       };
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 83844b8c2759..af1aa5af667c 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -117,7 +117,7 @@ in
+     __intentionallyOverridingVersion = true;
  
-       disabled = lua.luaversion != "5.2";
+     meta = (old.meta or { }) // {
+-      broken = luaOlder "5.1" || luaAtLeast "5.5";
++      broken = luaOlder "5.1";
+     };
+ 
+     nativeBuildInputs = old.nativeBuildInputs ++ [
+@@ -149,7 +149,7 @@ in
+         # 'all' target auto-detects correct Lua version, which is fine for us as
+         # we only have the right one available :)
+         sed -Ei ''${rockspecFilename} \
+-          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.4|' \
++          -e 's|lua == 5.[[:digit:]]|lua >= 5.1, <= 5.5|' \
+           -e 's|build_target = "[^"]+"|build_target = "all"|' \
+           -e 's|version = "[^"]+"|version = "${version}"|'
+         specDir=$(dirname ''${rockspecFilename})
