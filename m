@@ -1,60 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "filip2cz" <filip2cz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] gfal2: fix build with gcc 16 and fix enablePluginStatus.dcap
-Date: Tue, 06 Oct 2026 21:57:53 +0000
-Message-ID: <571074.c6026204292@nixpkgs.nixlore.dev>
-In-Reply-To: <571074@nixpkgs.nixlore.dev>
-References: <571074@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_qtscrcpy_3.3.3_=E2=86=92_4.2.1?=
+Date: Tue, 06 Oct 2026 21:58:12 +0000
+Message-ID: <571083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571074#issuecomment-6026204292
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571083
+X-GitHub-Login: filip2cz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 571074`
-Commit: [`7f522d98d26e2912bf3ebd1cd1ed635a193d7813`](https://github.com/NixOS/nixpkgs/commit/7f522d98d26e2912bf3ebd1cd1ed635a193d7813) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f522d98d26e2912bf3ebd1cd1ed635a193d7813..pull/571074/head))
-Merge: [`aabeaeea432f8a8ee3e5d980ff55e9bbeea571d3`](https://github.com/NixOS/nixpkgs/commit/aabeaeea432f8a8ee3e5d980ff55e9bbeea571d3)
+### Package name
 
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/37536830918/attempts/1
+qtscrcpy
 
----
-### `x86_64-linux`
-:white_check_mark: 7 packages built:
+### Upstream version
 
-- gfal2
-- gfal2-util (python313Packages.gfal2-util)
-- python313Packages.gfal2-python
-- rucio (python313Packages.rucio)
-- python314Packages.gfal2-python
-- python314Packages.gfal2-util
-- python314Packages.rucio
+4.2.1
 
----
-### `aarch64-linux`
-:white_check_mark: 7 packages built:
+### Nixpkgs version
 
-- gfal2
-- gfal2-util (python313Packages.gfal2-util)
-- python313Packages.gfal2-python
-- rucio (python313Packages.rucio)
-- python314Packages.gfal2-python
-- python314Packages.gfal2-util
-- python314Packages.rucio
+3.3.3
+
+### Changelog
+
+https://github.com/barry-ran/QtScrcpy/releases/tag/v4.2.1
+
+### Additional context
+
+Old version does not work properly anymore.
+
+### Notify maintainers
+
+@Daru-san 
+@aleksana
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 7 packages built:
 
-- gfal2
-- gfal2-util (python313Packages.gfal2-util)
-- python313Packages.gfal2-python
-- rucio (python313Packages.rucio)
-- python314Packages.gfal2-python
-- python314Packages.gfal2-util
-- python314Packages.rucio
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/571083
