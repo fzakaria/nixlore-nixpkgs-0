@@ -1,15 +1,26 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lux-cli: move lua to checkInputs, bump lua to 5.5
-Date: Tue, 06 Oct 2026 00:52:43 +0000
-Message-ID: <570643.merged.1791247963@nixpkgs.nixlore.dev>
-In-Reply-To: <570643@nixpkgs.nixlore.dev>
-References: <570643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.weechat-matrix-bridge: drop
+Date: Tue, 06 Oct 2026 00:53:21 +0000
+Message-ID: <570683.r5422542822@nixpkgs.nixlore.dev>
+In-Reply-To: <570683@nixpkgs.nixlore.dev>
+References: <570683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570643
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570683#pullrequestreview-5422542822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd2519689cd0d15212102905d843d1a8f45f8132.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
