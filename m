@@ -1,38 +1,34 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php86Extensions.pspell: mark broken
-Date: Tue, 06 Oct 2026 19:10:21 +0000
-Message-ID: <570982.patch.190ca16ce604@nixpkgs.nixlore.dev>
-In-Reply-To: <570982@nixpkgs.nixlore.dev>
-References: <570982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyluwen: fix segfault
+Date: Tue, 06 Oct 2026 19:11:00 +0000
+Message-ID: <570954.c6023564050@nixpkgs.nixlore.dev>
+In-Reply-To: <570954@nixpkgs.nixlore.dev>
+References: <570954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570982/commits/190ca16ce60456495f6cd762310906e2574b9abe
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570954#issuecomment-6023564050
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/pspell/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/pspell/default.nix b/pkgs/development/php-packages/pspell/default.nix
-index f1380c4c3918..ae0fbd63d027 100644
---- a/pkgs/development/php-packages/pspell/default.nix
-+++ b/pkgs/development/php-packages/pspell/default.nix
-@@ -3,6 +3,7 @@
-   buildPecl,
-   fetchFromGitHub,
-   lib,
-+  php,
- }:
- 
- let
-@@ -24,6 +25,7 @@ buildPecl {
-   doCheck = true;
- 
-   meta = {
-+    broken = lib.versionAtLeast php.version "8.6";
-     description = "PHP extension for checking the spelling of a word";
-     homepage = "https://pecl.php.net/package/pspell";
-     license = lib.licenses.php301;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570954`
+Commit: `c416ccfbd8106d9e225e1620eff0b0f82aa86354`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.pyluwen
+- python313Packages.tt-flash
+- python314Packages.pyluwen
+- python314Packages.tt-flash
+- tt-burnin
+- tt-smi
+- tt-system-tools
+- tt-topology
