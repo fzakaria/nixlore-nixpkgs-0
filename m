@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 1.12.2 -> 1.12.3
-Date: Tue, 06 Oct 2026 15:25:16 +0000
-Message-ID: <570793.c6019562923@nixpkgs.nixlore.dev>
-In-Reply-To: <570793@nixpkgs.nixlore.dev>
-References: <570793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visual-paradigm-ce: 18.1.20260913 -> 18.1.20260914
+Date: Tue, 06 Oct 2026 15:25:17 +0000
+Message-ID: <570916.c6019563174@nixpkgs.nixlore.dev>
+In-Reply-To: <570916@nixpkgs.nixlore.dev>
+References: <570916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570793#issuecomment-6019562923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570916#issuecomment-6019563174
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raylas wants to merge this PR.
+@Dvd-Znf wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: raylas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: raylas is a maintainer of all touched packages on the master branch.
+- :white_check_mark: Dvd-Znf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Dvd-Znf is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
