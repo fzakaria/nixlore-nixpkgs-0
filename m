@@ -1,27 +1,19 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Tue, 06 Oct 2026 11:56:22 +0000
-Message-ID: <524420.rc4194930218@nixpkgs.nixlore.dev>
-In-Reply-To: <524420.rc4174330959@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev> <524420.rc4174330959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
+Date: Tue, 06 Oct 2026 21:01:49 +0000
+Message-ID: <524417.r5434532306@nixpkgs.nixlore.dev>
+In-Reply-To: <524417@nixpkgs.nixlore.dev>
+References: <524417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4194930218
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#pullrequestreview-5434532306
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    };
-> +
-> +    tests = {
-> +      inherit (nixosTests) pelican-panel;
-> +    };
-> +  };
-> +
-> +  strictDeps = true;
+Approved.
 
-This contradicts your first comment, should it be meta and nothing or meta always last?
+Apologies for not getting back earlier, rebased the change for you to resolve the reported conflict and tested locally. Merging now.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
