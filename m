@@ -1,24 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.bindgenHook: use build platform headers for build-platform crates
-Date: Tue, 06 Oct 2026 13:34:36 +0000
-Message-ID: <570455.r5429156405@nixpkgs.nixlore.dev>
-In-Reply-To: <570455@nixpkgs.nixlore.dev>
-References: <570455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.10 -> 3.7.11; fix GCC build failure
+Date: Tue, 06 Oct 2026 13:38:24 +0000
+Message-ID: <570300.c6017500658@nixpkgs.nixlore.dev>
+In-Reply-To: <570300@nixpkgs.nixlore.dev>
+References: <570300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570455#pullrequestreview-5429156405
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570300#issuecomment-6017500658
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Verified that `pkgsCross.armv7l-hf-multiplatform.tree-sitter` fails before this fix and builds afterward.
-A regression test would be a nice addition, though.
-
-_Assisted-by: Codex (GPT-6 Astra)_
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
