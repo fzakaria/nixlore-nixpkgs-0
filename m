@@ -1,46 +1,69 @@
-From: "Jose Garcia" <501jag3@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bleur: use libgit2 over vendored version
-Date: Tue, 06 Oct 2026 23:30:51 +0000
-Message-ID: <571105.patch.125c98586ede@nixpkgs.nixlore.dev>
-In-Reply-To: <571105@nixpkgs.nixlore.dev>
-References: <571105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.cqueues: 20200726.52-0 -> 20261006.52-0
+Date: Tue, 06 Oct 2026 23:32:13 +0000
+Message-ID: <571065.c6027373103@nixpkgs.nixlore.dev>
+In-Reply-To: <571065@nixpkgs.nixlore.dev>
+References: <571065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571105/commits/125c98586ede2ba9cae5469a544765c4b3ba6a6b
-X-GitHub-Login: Joseg313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571065#issuecomment-6027373103
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bleur/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
-index 0192b7765e7a..ecf749b63e5b 100644
---- a/pkgs/by-name/bl/bleur/package.nix
-+++ b/pkgs/by-name/bl/bleur/package.nix
-@@ -4,6 +4,7 @@
-   openssl,
-   rustPlatform,
-   fetchFromCodeberg,
-+  libgit2,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bleur";
-@@ -19,9 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-edeegm0QeXqj0E46+BHcmJMU1Ewn6p9hi3WArDtyVnI=";
- 
-+  env.LIBGIT2_NO_VENDOR = 1;
-+
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
--  strictDeps = true;
-+  buildInputs = [
-+    openssl
-+    libgit2
-+  ];
- 
-   meta = {
-     description = "Template manager & buddy for bleur templates by Orzklv";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571065`
+Commit: `837d61b9ee5321be2bf9312aed1dc79bfb0c0503`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- lua55Packages.http
+
+  ✅ 15 packages built:
+
+- knot-resolver_5
+- knot-resolver_6
+- lua51Packages.cqueues
+- lua51Packages.http
+- luaPackages.cqueues (lua52Packages.cqueues)
+- luaPackages.http (lua52Packages.http)
+- lua53Packages.cqueues
+- lua53Packages.http
+- lua54Packages.cqueues
+- lua54Packages.http
+- lua55Packages.cqueues
+- luajitPackages.cqueues
+- luajitPackages.http
+- knot-resolver-manager_6
+- pinnacle
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- lua55Packages.http
+
+  ✅ 14 packages built:
+
+- knot-resolver_5
+- knot-resolver_6
+- lua51Packages.cqueues
+- lua51Packages.http
+- luaPackages.cqueues (lua52Packages.cqueues)
+- luaPackages.http (lua52Packages.http)
+- lua53Packages.cqueues
+- lua53Packages.http
+- lua54Packages.cqueues
+- lua54Packages.http
+- lua55Packages.cqueues
+- luajitPackages.cqueues
+- luajitPackages.http
+- knot-resolver-manager_6
