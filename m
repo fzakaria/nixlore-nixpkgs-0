@@ -1,19 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: 12.1 -> 12.2
-Date: Tue, 06 Oct 2026 21:27:22 +0000
-Message-ID: <571020.r5434763199@nixpkgs.nixlore.dev>
-In-Reply-To: <571020@nixpkgs.nixlore.dev>
-References: <571020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-xet: fix vendored system deps
+Date: Tue, 06 Oct 2026 21:28:24 +0000
+Message-ID: <571004.c6025788420@nixpkgs.nixlore.dev>
+In-Reply-To: <571004@nixpkgs.nixlore.dev>
+References: <571004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571020#pullrequestreview-5434763199
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571004#issuecomment-6025788420
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically on behalf of @connor-grady (50903811) following the successful run of `nixpkgs-review` ([Logs](https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/37530205483/attempts/1))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2551bb5`](https://github.com/Defelo/nixpkgs-review-gha/commit/2551bb549967d6a50d07b12f32bb068c69d9309b))
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Command: `nixpkgs-review pr 571004`
+Commit: [`71c2b7d33bc9e7dc7ccb253cd23f07d095557e13`](https://github.com/NixOS/nixpkgs/commit/71c2b7d33bc9e7dc7ccb253cd23f07d095557e13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71c2b7d33bc9e7dc7ccb253cd23f07d095557e13..pull/571004/head))
+Merge: [`b3e1c0b2653139f5e82ad0f86470a9406e1de585`](https://github.com/NixOS/nixpkgs/commit/b3e1c0b2653139f5e82ad0f86470a9406e1de585)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/37532533796/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-xet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-xet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-xet
