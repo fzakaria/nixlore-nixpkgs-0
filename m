@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.4.12 -> 3.4.15
-Date: Tue, 06 Oct 2026 19:31:57 +0000
-Message-ID: <570727.merged.1791315117@nixpkgs.nixlore.dev>
-In-Reply-To: <570727@nixpkgs.nixlore.dev>
-References: <570727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-10-04 -> 0-unstable-2026-10-06
+Date: Tue, 06 Oct 2026 19:32:06 +0000
+Message-ID: <570977.r5433634612@nixpkgs.nixlore.dev>
+In-Reply-To: <570977@nixpkgs.nixlore.dev>
+References: <570977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570727
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570977#pullrequestreview-5433634612
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7228bb04ea6a153a450c9e387a9354b14672aad5.
+Approved.
+
+Reviewed-by: samiser <samiser@users.noreply.github.com>
