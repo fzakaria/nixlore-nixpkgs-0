@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.14.1 -> 1.14.2
-Date: Tue, 06 Oct 2026 22:00:22 +0000
-Message-ID: <571070.c6026238108@nixpkgs.nixlore.dev>
-In-Reply-To: <571070@nixpkgs.nixlore.dev>
-References: <571070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rns: 1.5.5 -> 1.5.7
+Date: Tue, 06 Oct 2026 22:00:26 +0000
+Message-ID: <571073.c6026238886@nixpkgs.nixlore.dev>
+In-Reply-To: <571073@nixpkgs.nixlore.dev>
+References: <571073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571070#issuecomment-6026238108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571073#issuecomment-6026238886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571070`
-Commit: `e782abb03f6b6ebecea29b339b4cfc144958fb8a`
+Command: `nixpkgs-review pr 571073`
+Commit: `d6229d17f453bd8daff8553a508d2d47f2c777d0`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 24 packages built:
+  ✅ 15 packages built:
 
-- python313Packages.microsoft-kiota-abstractions
-- python313Packages.microsoft-kiota-serialization-text
-- python313Packages.microsoft-kiota-serialization-form
-- python314Packages.microsoft-kiota-abstractions
-- python314Packages.microsoft-kiota-serialization-form
-- python314Packages.microsoft-kiota-serialization-text
-- python313Packages.microsoft-kiota-serialization-json
-- python313Packages.microsoft-kiota-serialization-multipart
-- python314Packages.microsoft-kiota-serialization-json
-- python314Packages.microsoft-kiota-serialization-multipart
-- python314Packages.microsoft-kiota-http
-- python313Packages.microsoft-kiota-http
-- parsedmarc
-- python314Packages.microsoft-kiota-authentication-azure
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-core
-- python314Packages.msgraph-core
-- python313Packages.microsoft-kiota-authentication-azure
-- python314Packages.msgraph-sdk
-- python313Packages.parsedmarc
-- python314Packages.parsedmarc
-- prowler
-- scoutsuite
-- authentik
+- python314Packages.rns
+- rnsapi
+- python313Packages.rns
+- python314Packages.lxmf
+- rns
+- python314Packages.nomadnet
+- rnmon
+- python313Packages.lxmf
+- python313Packages.nomadnet
+- python314Packages.lxst
+- nomadnet
+- lxmf
+- python313Packages.lxst
+- reticulated
+- sideband
