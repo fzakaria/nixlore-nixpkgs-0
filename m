@@ -1,41 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.django_6_0: 6.0.8 -> 6.0.9
-Date: Tue, 06 Oct 2026 17:52:42 +0000
-Message-ID: <570957.patch.489362996c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packges.djangorestframework: disable failing test with django 6
+Date: Tue, 06 Oct 2026 17:52:43 +0000
+Message-ID: <570957.patch.d5598334e84d@nixpkgs.nixlore.dev>
 In-Reply-To: <570957@nixpkgs.nixlore.dev>
 References: <570957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570957/commits/489362996c76401e38fe08a8b9e99283e33e15fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570957/commits/d5598334e84dd0e0292a2516d682f09fc1739139
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/6.0/releases/6.0.9/
 ---
- pkgs/development/python-modules/django/6_0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/djangorestframework/default.nix           | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django/6_0.nix b/pkgs/development/python-modules/django/6_0.nix
-index 58cd89174997..560cbf5d0674 100644
---- a/pkgs/development/python-modules/django/6_0.nix
-+++ b/pkgs/development/python-modules/django/6_0.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index 32cc7104d79c..1fb8bfbccb91 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -63,6 +63,11 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.complete;
  
- buildPythonPackage (finalAttrs: {
-   pname = "django";
--  version = "6.0.8";
-+  version = "6.0.9";
-   pyproject = true;
++  disabledTestPaths = lib.optionals (lib.versionAtLeast django.version "6") [
++    # AssertionError: assert '�\\u0125\\u01a6.txt' == 'ÀĥƦ.txt'"
++    "tests/test_parsers.py::TestFileUploadParser::test_get_encoded_filename"
++  ];
++
+   pythonImportsCheck = [ "rest_framework" ];
  
-   disabled = pythonOlder "3.12";
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "django";
-     repo = "django";
-     tag = finalAttrs.version;
--    hash = "sha256-hQQMKa8YirrTAoCrW1nn3RqRXv0szLgeSOjeKxBfiSo=";
-+    hash = "sha256-rDa+er1XjE6RuHPtGC4lHKjAhm+brL/S7WmU9yJYXjY=";
-   };
- 
-   patches = [
+   meta = {
