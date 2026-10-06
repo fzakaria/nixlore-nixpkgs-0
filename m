@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechatScripts.weechat-matrix-bridge: drop
-Date: Tue, 06 Oct 2026 00:53:21 +0000
-Message-ID: <570683.r5422542822@nixpkgs.nixlore.dev>
-In-Reply-To: <570683@nixpkgs.nixlore.dev>
-References: <570683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: update Lua versions of unmaintained packages
+Date: Tue, 06 Oct 2026 01:04:32 +0000
+Message-ID: <570680.c6007129857@nixpkgs.nixlore.dev>
+In-Reply-To: <570680@nixpkgs.nixlore.dev>
+References: <570680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570683#pullrequestreview-5422542822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570680#issuecomment-6007129857
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Dropped a few of the packages that didn't work properly (could've be broken already, not sure).
