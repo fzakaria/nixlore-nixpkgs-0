@@ -1,47 +1,75 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "w191923" <eymeric.dechelette@worldline.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melos: 8.2.0 -> 8.9.0
-Date: Tue, 06 Oct 2026 08:34:55 +0000
-Message-ID: <570810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melos: 8.7.0 -> 8.9.0
+Date: Tue, 06 Oct 2026 08:34:56 +0000
+Message-ID: <570810.patch.9dfd9e22b78a@nixpkgs.nixlore.dev>
+In-Reply-To: <570810@nixpkgs.nixlore.dev>
+References: <570810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570810/commits/9dfd9e22b78a7be5f6e00d2cd407a41608ab6c11
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570810
-base-commit: afea6332774d73a8dbf2a1133229df824afd9643
+ pkgs/by-name/me/melos/add-generic-main.patch | 16 ++++++++++------
+ pkgs/by-name/me/melos/package.nix            |  4 ++--
+ 2 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/me/melos/add-generic-main.patch b/pkgs/by-name/me/melos/add-generic-main.patch
+index 815f2163e7dc..280aef0e45f5 100644
+--- a/pkgs/by-name/me/melos/add-generic-main.patch
++++ b/pkgs/by-name/me/melos/add-generic-main.patch
+@@ -1,22 +1,26 @@
+ diff --git a/bin/melos.dart b/bin/melos.dart
+-index 2476436..ee6adb0 100644
++index 4239dc8..e5b7718 100644
+ --- a/packages/melos/bin/melos.dart
+ +++ b/packages/melos/bin/melos.dart
+-@@ -1,11 +1,74 @@
++@@ -1,14 +1,74 @@
+  import 'package:cli_launcher/cli_launcher.dart';
+  import 'package:melos/src/command_runner.dart';
+-+import 'dart:io';
+-+import 'package:yaml/yaml.dart';
+-+import 'package:path/path.dart' as path;
+- 
++-import 'package:melos/src/sdk_launcher.dart';
++-
+ -Future<void> main(List<String> arguments) async => launchExecutable(
+ -  arguments,
+ -  LaunchConfig(
+ -    name: ExecutableName('melos'),
+ -    launchFromSelf: false,
+ -    entrypoint: melosEntryPoint,
++-    resolveLocalLaunchConfig: (context) =>
++-        resolveLocalLaunchConfig(arguments, context),
+ -  ),
+ -);
+++import 'dart:io';
+++import 'package:yaml/yaml.dart';
+++import 'package:path/path.dart' as path;
+++
+ +final ExecutableName executableName = ExecutableName('melos');
+ +
+ +// Substituted at build time to the package's install location in the
+diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
+index 0648cf8a91a6..92974f2ffb4f 100644
+--- a/pkgs/by-name/me/melos/package.nix
++++ b/pkgs/by-name/me/melos/package.nix
+@@ -5,12 +5,12 @@
+ }:
+ buildDartApplication (finalAttrs: {
+   pname = "melos";
+-  version = "8.7.0";
++  version = "8.9.0";
+   src = fetchFromGitHub {
+     owner = "invertase";
+     repo = "melos";
+     tag = "melos-v${finalAttrs.version}";
+-    hash = "sha256-gNWhteR6TdRmnYp2JyQPrWE/wymNnfMMdI9TVBrJ2oU=";
++    hash = "sha256-4G6+oQpMkicUS3h7OR1b8admuqiPM7WqtG1g7kSFEuk=";
+   };
+ 
+   patches = [
