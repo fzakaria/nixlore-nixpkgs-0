@@ -1,43 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.12.6 -> 0.12.7
-Date: Tue, 06 Oct 2026 16:33:44 +0000
-Message-ID: <570935.patch.743398271161@nixpkgs.nixlore.dev>
-In-Reply-To: <570935@nixpkgs.nixlore.dev>
-References: <570935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: 0.9.1 -> 0.9.2
+Date: Tue, 06 Oct 2026 16:37:17 +0000
+Message-ID: <570812.r5431661853@nixpkgs.nixlore.dev>
+In-Reply-To: <570812@nixpkgs.nixlore.dev>
+References: <570812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570935/commits/743398271161f9393898e98689800ef0a8855511
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570812#pullrequestreview-5431661853
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.12.6...v0.12.7
+Approved.
 
-Changelog: https://github.com/google/orbax/blob/v0.12.7/checkpoint/CHANGELOG.md
----
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 496fb97472e7..53d57b2bb639 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -43,7 +43,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "orbax-checkpoint";
--  version = "0.12.6";
-+  version = "0.12.7";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Dyi3a+ecGCu0I1tDIvqmjuGsZcUjnXiKhxggS6jsE3c=";
-+    hash = "sha256-19JYJikTaQ/UKEB7IAkFam2/zsgfgV5H9SU6A0ysqsQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/checkpoint";
+Reviewed-by: mikaeladev <mikaeladev@users.noreply.github.com>
