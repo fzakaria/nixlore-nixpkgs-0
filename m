@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] podman: 5.8.7 -> 5.8.8
-Date: Tue, 06 Oct 2026 22:31:31 +0000
-Message-ID: <571092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 5.8.7 -> 5.8.8
+Date: Tue, 06 Oct 2026 22:31:32 +0000
+Message-ID: <571092.patch.81aca0d260cb@nixpkgs.nixlore.dev>
+In-Reply-To: <571092@nixpkgs.nixlore.dev>
+References: <571092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571092/commits/81aca0d260cbdda2de598b6573e329898b53d4fe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #569903.
+Diff: https://github.com/podman-container-tools/podman/compare/v5.8.7...v5.8.8
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/podman-container-tools/podman/blob/v5.8.8/RELEASE_NOTES.md
+(cherry picked from commit 790be6af31aa795a8e861f6c25af181d53df72d2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571092
-base-commit: 02888832ed4b0d047728e8b310ca94bf47a603a0
+ pkgs/by-name/po/podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index 33df438449d5..0eb18959fbbd 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -42,13 +42,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "podman";
+-  version = "5.8.7";
++  version = "5.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E13EjBqCK/ABVxWJSZKn6vqpYXjTqqoBR5N7YnOqURI=";
++    hash = "sha256-fl2/HyUh2EBbSw6O50H04Bltu2ZNF1Fay9XNNzKVpSE=";
+   };
+ 
+   patches = [
