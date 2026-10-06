@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/37] azure-cli-extensions.fleet: 1.11.0 -> 1.11.1
-Date: Tue, 06 Oct 2026 09:05:28 +0000
-Message-ID: <570816.patch.9ccef269426b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/37] azure-cli-extensions.appnet-preview: 1.0.0b3 -> 1.0.0b4
+Date: Tue, 06 Oct 2026 09:05:29 +0000
+Message-ID: <570816.patch.b4b8af876da5@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/9ccef269426bc6143387512ca761c531a3e2026a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/b4b8af876da58f6fcb8ca07eb499e3c277933923
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 4b8c625883bb..db2072cd018e 100644
+index db2072cd018e..fba7306cfb28 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -547,9 +547,9 @@
+@@ -99,9 +99,9 @@
    },
-   "fleet": {
-     "pname": "fleet",
--    "version": "1.11.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.11.0-py3-none-any.whl",
--    "hash": "sha256-RiwOFbhVsswEVMTaaXh5b/lumftpOITd5cBrWIEJsLg=",
-+    "version": "1.11.1",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/fleet-1.11.1-py3-none-any.whl",
-+    "hash": "sha256-blM0Ktshix812rp7pXALB/uyPhu0RJL9aBLbwzOBIgk=",
-     "description": "Microsoft Azure Command-Line Tools Fleet Extension"
+   "appnet-preview": {
+     "pname": "appnet-preview",
+-    "version": "1.0.0b3",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet_preview-1.0.0b3-py3-none-any.whl",
+-    "hash": "sha256-2aretbpSZKQCLbTNuYtl83Ws/C0kLzocx4imjB652c8=",
++    "version": "1.0.0b4",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/appnet_preview-1.0.0b4-py3-none-any.whl",
++    "hash": "sha256-NxmT6H8m8kGdj6EgYK+npJs1yJIJX++0CCuVGvAkBwk=",
+     "description": "Azure CLI commands for working with Azure Kubernetes Application Network resources"
    },
-   "fluid-relay": {
+   "apr": {
