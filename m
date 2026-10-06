@@ -1,27 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
-Date: Tue, 06 Oct 2026 12:59:24 +0000
-Message-ID: <570825.c6016789092@nixpkgs.nixlore.dev>
-In-Reply-To: <570825@nixpkgs.nixlore.dev>
-References: <570825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-rebuild-ng: don't reexec when target system and host system don't match
+Date: Tue, 06 Oct 2026 13:00:29 +0000
+Message-ID: <570837.c6016809898@nixpkgs.nixlore.dev>
+In-Reply-To: <570837@nixpkgs.nixlore.dev>
+References: <570837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#issuecomment-6016789092
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570837#issuecomment-6016809898
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@thiagokokada Just to be clear, are you saying we should bail out of reexec on failure but still allow the rebuild to happen?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The cross compilation is pretty standard, I think. I'm just doing this:
 
-Command: `nixpkgs-review pr 570825 --package gradle_9`
-Commit: `0137302852afa14f097c0663419df93169b8163d`
+```
+  nixpkgs.buildPlatform = "x86_64-linux";
+  nixpkgs.hostPlatform = "armv7l-linux";
+```
 
----
-### `riscv64-linux`
+I think this is the core error:
+> error: getting working directory status: could not read directory '/home/sophie/$redacted': Value too large for defined data type (libgit2 error code = 2)
 
-  :white_check_mark: 1 package built:
-
-- gradle_9
+Which I believe is from 64 bit values in the filesystem(?) you probably know more than I do.
