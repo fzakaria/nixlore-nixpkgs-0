@@ -1,90 +1,82 @@
 From: "Giovanni Bassi" <giggio@giggio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.xlib-hotkeys: init at 2024.3.0
-Date: Tue, 06 Oct 2026 03:41:29 +0000
-Message-ID: <570735.patch.7db78ef2c8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.nvsmi: init at 0.4.2
+Date: Tue, 06 Oct 2026 03:41:30 +0000
+Message-ID: <570735.patch.80885fb9b3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <570735@nixpkgs.nixlore.dev>
 References: <570735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/7db78ef2c8ed6fd4c033fcce4a5e5440f18c6eaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570735/commits/80885fb9b3e4ed8f8c3c1372ddd9cb4ad99aa641
 X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xlib-hotkeys/default.nix   | 51 +++++++++++++++++++
+ .../python-modules/nvsmi/default.nix          | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/xlib-hotkeys/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nvsmi/default.nix
 
-diff --git a/pkgs/development/python-modules/xlib-hotkeys/default.nix b/pkgs/development/python-modules/xlib-hotkeys/default.nix
+diff --git a/pkgs/development/python-modules/nvsmi/default.nix b/pkgs/development/python-modules/nvsmi/default.nix
 new file mode 100644
-index 000000000000..306961b110e8
+index 000000000000..d56696d54f7c
 --- /dev/null
-+++ b/pkgs/development/python-modules/xlib-hotkeys/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/nvsmi/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +
 +  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  python-xlib,
++  poetry-core,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "xlib-hotkeys";
-+  version = "2024.3.0";
++  pname = "nvsmi";
++  version = "0.4.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "xlib_hotkeys";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-KRGoZ45OgU5UOMZImTDIrgTXFPzaAN0N/IvHeonW2UU=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-waORx8Ta3G7FcpCf8DckUdRk663BROWqX7vMiT3Le/o=";
 +  };
 +
-+  # Upstream pins its build backend with `~=` to versions from 2023. Nothing in the build actually
-+  # needs them, and nixpkgs checks build dependencies, so relax them to what is available.
++  # Packaged before poetry split its build backend out into poetry-core, so the declared backend no
++  # longer exists. Unmaintained since 2020, so this will not be fixed upstream.
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'requires = ["setuptools~=68.0.0", "wheel~=0.40.0"]' 'requires = ["setuptools"]'
++      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api" \
++      --replace-fail 'poetry>=0.12' 'poetry-core'
 +  '';
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [ python-xlib ];
-+
-+  # Upstream ships no test suite.
++  # The test suite needs an NVIDIA GPU and a working nvidia-smi.
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "xlib_hotkeys" ];
++  pythonImportsCheck = [ "nvsmi" ];
 +
 +  meta = {
-+    description = "Register keyboard hotkeys to a callback function";
-+    homepage = "https://github.com/bkbilly/xlib_hotkeys";
++    description = "Friendly wrapper to nvidia-smi";
++    homepage = "https://github.com/pmav99/nvsmi";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      giggio
-+      bkbilly
-+    ];
++    maintainers = with lib.maintainers; [ giggio ];
 +    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 892fd08d26e5..36ab32a296a3 100644
+index 36ab32a296a3..a7949a44d609 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -23285,6 +23285,8 @@ self: super: with self; {
+@@ -12620,6 +12620,8 @@ self: super: with self; {
  
-   xknxproject = callPackage ../development/python-modules/xknxproject { };
+   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
  
-+  xlib-hotkeys = callPackage ../development/python-modules/xlib-hotkeys { };
++  nvsmi = callPackage ../development/python-modules/nvsmi { };
 +
-   xlrd = callPackage ../development/python-modules/xlrd { };
- 
-   xlsx2csv = callPackage ../development/python-modules/xlsx2csv { };
+   nvtx = callPackage ../development/python-modules/nvtx {
+     # Only for its source and versions. Every CUDA package set from 12.9 on has the same source
+     # build, while earlier ones (possibly the default cudaPackages) use the redistributable.
