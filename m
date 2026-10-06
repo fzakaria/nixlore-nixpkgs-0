@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnictl: 1.12.2 -> 1.12.3
-Date: Tue, 06 Oct 2026 15:32:05 +0000
-Message-ID: <570793.merged.1791300725@nixpkgs.nixlore.dev>
-In-Reply-To: <570793@nixpkgs.nixlore.dev>
-References: <570793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 3.2.1 -> 3.3.0
+Date: Tue, 06 Oct 2026 15:32:57 +0000
+Message-ID: <570797.rc4197283477@nixpkgs.nixlore.dev>
+In-Reply-To: <570797.rc4194774238@nixpkgs.nixlore.dev>
+References: <570797@nixpkgs.nixlore.dev> <570797.rc4194774238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570797#discussion_r4197283477
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d88d815503ee7685b32eee36110fcf676bd139f.
+> diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+> @@ -162,14 +157,17 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+> [...]
+>        whoosh-compat
+>        zxing-cpp
+>      ]
+> +    ++ celery.optional-dependencies.redis
+>      ++ django-allauth.optional-dependencies.mfa
+>      ++ django-allauth.optional-dependencies.socialaccount
+>      ++ gotenberg-client.optional-dependencies.httpx
+> +    ++ ocrmypdf.optional-dependencies.heic or [ ]
+
+Yeah, we can remove `or [ ]` on staging once this is merged.
