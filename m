@@ -1,218 +1,559 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.django_6: 6.1.1 -> 6.1.2; python3Packages.django_6_0: 6.0.8 -> 6.0.9
-Date: Tue, 06 Oct 2026 23:21:34 +0000
-Message-ID: <570957.c6027251354@nixpkgs.nixlore.dev>
-In-Reply-To: <570957@nixpkgs.nixlore.dev>
-References: <570957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] _7zz: 26.02 -> 26.04
+Date: Tue, 06 Oct 2026 23:25:49 +0000
+Message-ID: <571053.c6027300174@nixpkgs.nixlore.dev>
+In-Reply-To: <571053@nixpkgs.nixlore.dev>
+References: <571053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570957#issuecomment-6027251354
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571053#issuecomment-6027300174
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 5a013b9b9368b3005d86d97d706d40740679d5ba → f814b595e8b0c1f9627b3586fecacae1e19a0174
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Expand this for a reproducible command.
+```sh
+npb --base 5a013b9b9368b3005d86d97d706d40740679d5ba --head eabb0ba142ebb69b49ed9f8f1d82c8b15d8c99ed --patch eabb0ba142ebb69b49ed9f8f1d82c8b15d8c99ed..n
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 570957`
-Commit: `d5598334e84dd0e0292a2516d682f09fc1739139`
-
----
 ### `x86_64-linux`
 
-  ❌ 2 packages failed to build:
+❌ → ❌ · 2 packages
+- `engelsystem.tests`
+- `librenms.tests.librenms`
 
-- python313Packages.pysfcgal
-- python314Packages.pysfcgal
+✅ → ✅ · 188 packages (170 unique)
+- `_7zz-rar.tests.version`
+- `_7zz-rar`
+- `_7zz.tests.version`
+- `_7zz`
+- `adminer`
+- `agorakit`
+- `baikal`
+- `bookstack.tests`
+- `bookstack`
+- `civicrm`
+- `composer-require-checker`
+- `cv`
+- `davis.tests.davis`
+- `davis`
+- `deployer`
+- `drupal.tests.drupal`
+- `drupal`
+- `dumpyara.tests.requiredTools`
+- `dumpyara`
+- `engelsystem`
+- `far2l`
+- `firefly-iii-data-importer.tests`
+- `firefly-iii-data-importer`
+- `firefly-iii.tests`
+- `firefly-iii`
+- `flarum.tests.module`
+- `flarum`
+- `gamma-launcher`
+- `gearlever`
+- `grocy.tests.grocy`
+- `grocy`
+- `invoiceplane.tests.invoiceplane`
+- `invoiceplane`
+- `kdePackages.bomber`
+- `kdePackages.bovo`
+- `kdePackages.granatier`
+- `kdePackages.kapman`
+- `kdePackages.katomic`
+- `kdePackages.kblackbox`
+- `kdePackages.kblocks`
+- `kdePackages.kbounce`
+- `kdePackages.kbreakout`
+- `kdePackages.kdiamond`
+- `kdePackages.kdominate`
+- `kdePackages.kfourinline`
+- `kdePackages.kgoldrunner`
+- `kdePackages.kigo`
+- `kdePackages.killbots`
+- `kdePackages.kiriki`
+- `kdePackages.kjumpingcube`
+- `kdePackages.klickety`
+- `kdePackages.klines`
+- `kdePackages.kmahjongg`
+- `kdePackages.kmines`
+- `kdePackages.knavalbattle`
+- `kdePackages.knetwalk`
+- `kdePackages.knights`
+- `kdePackages.kolf`
+- `kdePackages.kollision`
+- `kdePackages.konquest`
+- `kdePackages.kpat`
+- `kdePackages.kreversi`
+- `kdePackages.kshisen`
+- `kdePackages.ksirk`
+- `kdePackages.ksnakeduel`
+- `kdePackages.kspaceduel`
+- `kdePackages.ksquares`
+- `kdePackages.ksudoku`
+- `kdePackages.ktuberling`
+- `kdePackages.kubrick`
+- `kdePackages.libkdegames`
+- `kdePackages.libkmahjongg`
+- `kdePackages.lskat`
+- `kdePackages.palapeli`
+- `kdePackages.picmi`
+- `kdePackages.skladnik`
+- `kimai.tests.kimai`
+- `kimai`
+- `laravel`
+- `librenms`
+- `movim.tests.movim.ejabberd-h2o`
+- `movim.tests.movim.prosody-nginx`
+- `movim`
+- `n98-magerun2`
+- `paratest`
+- `part-db.tests.part-db`
+- `part-db`
+- `pdepend`
+- `peazip`
+- `pest`
+- `phel`
+- `php82Packages.castor`
+- `php82Packages.composer-local-repo-plugin`
+- `php82Packages.composer`
+- `php82Packages.cyclonedx-php-composer`
+- `php82Packages.grumphp`
+- `php82Packages.phan`
+- `php82Packages.phing`
+- `php82Packages.phive`
+- `php82Packages.php-codesniffer`
+- `php82Packages.php-cs-fixer`
+- `php82Packages.php-parallel-lint`
+- `php82Packages.phpinsights`
+- `php82Packages.phpmd`
+- `php82Packages.psalm`
+- `php83Packages.castor`
+- `php83Packages.composer-local-repo-plugin`
+- `php83Packages.composer`
+- `php83Packages.cyclonedx-php-composer`
+- `php83Packages.grumphp`
+- `php83Packages.phan`
+- `php83Packages.phing`
+- `php83Packages.phive`
+- `php83Packages.php-codesniffer`
+- `php83Packages.php-cs-fixer`
+- `php83Packages.php-parallel-lint`
+- `php83Packages.phpinsights`
+- `php83Packages.phpmd`
+- `php83Packages.psalm`
+- `php85Packages.castor`
+- `php85Packages.composer-local-repo-plugin`
+- `php85Packages.composer`
+- `php85Packages.cyclonedx-php-composer`
+- `php85Packages.grumphp`
+- `php85Packages.phan`
+- `php85Packages.phing`
+- `php85Packages.phive`
+- `php85Packages.php-codesniffer`
+- `php85Packages.php-cs-fixer`
+- `php85Packages.php-parallel-lint`
+- `php85Packages.phpinsights`
+- `php85Packages.phpmd`
+- `php85Packages.psalm`
+- `phpPackages.box` = `php82Packages.box` = `php83Packages.box` = `php84Packages.box` = `php85Packages.box`
+- `phpPackages.castor` = `php84Packages.castor`
+- `phpPackages.composer-local-repo-plugin` = `php84Packages.composer-local-repo-plugin`
+- `phpPackages.composer` = `php84Packages.composer`
+- `phpPackages.cyclonedx-php-composer` = `php84Packages.cyclonedx-php-composer`
+- `phpPackages.grumphp` = `php84Packages.grumphp`
+- `phpPackages.phan` = `php84Packages.phan`
+- `phpPackages.phing` = `php84Packages.phing`
+- `phpPackages.phive` = `php84Packages.phive`
+- `phpPackages.php-codesniffer` = `php84Packages.php-codesniffer`
+- `phpPackages.php-cs-fixer` = `php84Packages.php-cs-fixer`
+- `phpPackages.php-parallel-lint` = `php84Packages.php-parallel-lint`
+- `phpPackages.phpinsights` = `php84Packages.phpinsights`
+- `phpPackages.phpmd` = `php84Packages.phpmd`
+- `phpPackages.psalm` = `php84Packages.psalm`
+- `phpactor`
+- `phpdocumentor`
+- `phpunit`
+- `pixelfed.tests.standard`
+- `pixelfed`
+- `postfixadmin`
+- `pretty-php`
+- `psysh`
+- `roave-backward-compatibility-check`
+- `robo`
+- `sculpin`
+- `snipe-it.tests`
+- `snipe-it`
+- `speedtest-tracker.tests`
+- `speedtest-tracker`
+- `strichliste.tests.strichliste`
+- `strichliste`
+- `terminus`
+- `vimPlugins.phpactor`
+- `voicevox`
+- `yaneuraou`
+- `yazi`
 
-  ✅ 187 packages built:
+❔ → ❔ · 1 package
+- `isle-portable`
 
-- healthchecks
-- glitchtip
-- inventree
-- authentik
-- lasuite-docs
-- froide
-- linkding
-- froide-govplan
-- lasuite-drive
-- mailman-web (mailmanPackages.web)
-- mailmanPackages.postorius
-- mailmanPackages.hyperkitty
-- lasuite-meet
-- netbox (netbox_4_7)
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-facts
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-fms
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-notices
-- netboxPlugins.netbox-peering-manager
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-rir-manager
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-sqids
-- netboxPlugins.netbox-topology-views
-- netboxPlugins.netbox-wdm
-- netboxPlugins.netbox-attachments
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-cable-labels
-- pdfding
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-custom-objects
-- python313Packages.deal
-- python313Packages.django-countries
-- python313Packages.django-allauth
-- python313Packages.django-dynamic-preferences
-- python313Packages.django-filter
-- python313Packages.django-graphiql-debug-toolbar
-- python313Packages.django-i18nfield
-- python313Packages.dj-rest-auth
-- python313Packages.django-login-required-middleware
-- python313Packages.django-mailman3
-- python313Packages.django-mcp-server
-- python313Packages.django-modelcluster
-- python313Packages.django-oauth-toolkit
-- python313Packages.django-payments
-- python313Packages.django-phonenumber-field
-- python313Packages.django-postgresql-netfields
-- python313Packages.django-pydantic-field
-- python313Packages.django-rest-auth
-- python313Packages.django-rest-knox
-- peering-manager
-- python313Packages.django-rest-polymorphic
-- python313Packages.django-lasuite
-- python313Packages.django-tables2
-- python313Packages.django-taggit
-- python313Packages.django-timezone-field
-- python313Packages.django-two-factor-auth
-- python313Packages.django_6
-- python313Packages.django_6_0
-- python313Packages.djangorestframework
-- python313Packages.djangorestframework-api-key
-- python313Packages.djangorestframework-camel-case
-- python313Packages.djangorestframework-csv
-- pretalx
-- python313Packages.djangorestframework-dataclasses
-- python313Packages.djangorestframework-jsonp
-- python313Packages.djangorestframework-recursive
-- python313Packages.djangorestframework-simplejwt
-- python313Packages.djoser
-- python313Packages.django-filingcabinet
-- python313Packages.drf-flex-fields
-- python313Packages.drf-jwt
-- python313Packages.drf-nested-routers
-- python313Packages.drf-orjson-renderer
-- python313Packages.drf-pydantic
-- python313Packages.drf-spectacular
-- python313Packages.drf-standardized-errors
-- python313Packages.drf-ujson2
-- python313Packages.drf-writable-nested
-- python313Packages.drf-yasg
-- python313Packages.drf-extra-fields
-- python313Packages.icontract
-- python313Packages.graphene-django
-- python313Packages.mozilla-django-oidc
-- python313Packages.nested-multipart-parser
-- python313Packages.permissionedforms
-- python313Packages.django-celery-beat
-- python313Packages.django-structlog
-- python313Packages.pylddwrap
-- python313Packages.rules
-- python313Packages.modelsearch
-- python313Packages.pylint-django
-- python313Packages.vaa
-- python313Packages.swh-auth
-- python313Packages.swh-scanner
-- python313Packages.swh-web-client
-- python313Packages.wagtail-factories
-- python313Packages.wagtail-localize
-- python313Packages.wagtail
-- python314Packages.dj-rest-auth
-- python313Packages.wagtail-modeladmin
-- python314Packages.django-countries
-- python314Packages.django-dynamic-preferences
-- python314Packages.django-filingcabinet
-- python314Packages.django-filter
-- python314Packages.django-graphiql-debug-toolbar
-- python314Packages.django-i18nfield
-- python314Packages.django-lasuite
-- python314Packages.django-login-required-middleware
-- python314Packages.django-mailman3
-- python314Packages.django-mcp-server
-- python314Packages.django-modelcluster
-- python314Packages.django-oauth-toolkit
-- python314Packages.django-payments
-- python314Packages.django-phonenumber-field
-- python314Packages.django-postgresql-netfields
-- python314Packages.django-pydantic-field
-- python314Packages.django-rest-auth
-- python314Packages.django-rest-knox
-- python314Packages.django-rest-polymorphic
-- python314Packages.django-rest-registration
-- python314Packages.django-structlog
-- python314Packages.django-tables2
-- python314Packages.django-taggit
-- python314Packages.django-allauth
-- python314Packages.django-timezone-field
-- python314Packages.django_6
-- python314Packages.django-two-factor-auth
-- python314Packages.django_6_0
-- python314Packages.djangorestframework
-- python314Packages.djangorestframework-api-key
-- python314Packages.djangorestframework-camel-case
-- python314Packages.djangorestframework-csv
-- python314Packages.djangorestframework-dataclasses
-- python314Packages.djangorestframework-guardian
-- python314Packages.djangorestframework-jsonp
-- python314Packages.djangorestframework-recursive
-- python314Packages.djangorestframework-simplejwt
-- python314Packages.djoser
-- python314Packages.drf-flex-fields
-- python314Packages.drf-jwt
-- python314Packages.drf-nested-routers
-- python314Packages.drf-orjson-renderer
-- python314Packages.drf-pydantic
-- python314Packages.drf-spectacular
-- python314Packages.drf-standardized-errors
-- python314Packages.drf-ujson2
-- python314Packages.drf-writable-nested
-- python314Packages.drf-yasg
-- python314Packages.graphene-django
-- python314Packages.icontract
-- python313Packages.django-rest-registration
-- python314Packages.modelsearch
-- python314Packages.nested-multipart-parser
-- python314Packages.permissionedforms
-- python314Packages.pylddwrap
-- python314Packages.pylint-django
-- python314Packages.rules
-- python314Packages.deal
-- python314Packages.swh-auth
-- python314Packages.swh-web-client
-- python314Packages.vaa
-- python314Packages.drf-extra-fields
-- python314Packages.django-celery-beat
-- python314Packages.wagtail
-- python314Packages.wagtail-modeladmin
-- python313Packages.djangorestframework-guardian
-- python314Packages.wagtail-localize
-- python314Packages.wagtail-factories
-- python314Packages.swh-scanner
-- python314Packages.mozilla-django-oidc
-- swh
-- paperless-ngx
-- weblate
-- tandoor-recipes
+### `aarch64-linux`
+
+❌ → ❌ · 2 packages
+- `engelsystem.tests`
+- `librenms.tests.librenms`
+
+✅ → ✅ · 188 packages (170 unique)
+- `_7zz-rar.tests.version`
+- `_7zz-rar`
+- `_7zz.tests.version`
+- `_7zz`
+- `adminer`
+- `agorakit`
+- `baikal`
+- `bookstack.tests`
+- `bookstack`
+- `civicrm`
+- `composer-require-checker`
+- `cv`
+- `davis.tests.davis`
+- `davis`
+- `deployer`
+- `drupal.tests.drupal`
+- `drupal`
+- `dumpyara.tests.requiredTools`
+- `dumpyara`
+- `engelsystem`
+- `far2l`
+- `firefly-iii-data-importer.tests`
+- `firefly-iii-data-importer`
+- `firefly-iii.tests`
+- `firefly-iii`
+- `flarum.tests.module`
+- `flarum`
+- `gamma-launcher`
+- `gearlever`
+- `grocy.tests.grocy`
+- `grocy`
+- `invoiceplane.tests.invoiceplane`
+- `invoiceplane`
+- `kdePackages.bomber`
+- `kdePackages.bovo`
+- `kdePackages.granatier`
+- `kdePackages.kapman`
+- `kdePackages.katomic`
+- `kdePackages.kblackbox`
+- `kdePackages.kblocks`
+- `kdePackages.kbounce`
+- `kdePackages.kbreakout`
+- `kdePackages.kdiamond`
+- `kdePackages.kdominate`
+- `kdePackages.kfourinline`
+- `kdePackages.kgoldrunner`
+- `kdePackages.kigo`
+- `kdePackages.killbots`
+- `kdePackages.kiriki`
+- `kdePackages.kjumpingcube`
+- `kdePackages.klickety`
+- `kdePackages.klines`
+- `kdePackages.kmahjongg`
+- `kdePackages.kmines`
+- `kdePackages.knavalbattle`
+- `kdePackages.knetwalk`
+- `kdePackages.knights`
+- `kdePackages.kolf`
+- `kdePackages.kollision`
+- `kdePackages.konquest`
+- `kdePackages.kpat`
+- `kdePackages.kreversi`
+- `kdePackages.kshisen`
+- `kdePackages.ksirk`
+- `kdePackages.ksnakeduel`
+- `kdePackages.kspaceduel`
+- `kdePackages.ksquares`
+- `kdePackages.ksudoku`
+- `kdePackages.ktuberling`
+- `kdePackages.kubrick`
+- `kdePackages.libkdegames`
+- `kdePackages.libkmahjongg`
+- `kdePackages.lskat`
+- `kdePackages.palapeli`
+- `kdePackages.picmi`
+- `kdePackages.skladnik`
+- `kimai.tests.kimai`
+- `kimai`
+- `laravel`
+- `librenms`
+- `movim.tests.movim.ejabberd-h2o`
+- `movim.tests.movim.prosody-nginx`
+- `movim`
+- `n98-magerun2`
+- `paratest`
+- `part-db.tests.part-db`
+- `part-db`
+- `pdepend`
+- `peazip`
+- `pest`
+- `phel`
+- `php82Packages.castor`
+- `php82Packages.composer-local-repo-plugin`
+- `php82Packages.composer`
+- `php82Packages.cyclonedx-php-composer`
+- `php82Packages.grumphp`
+- `php82Packages.phan`
+- `php82Packages.phing`
+- `php82Packages.phive`
+- `php82Packages.php-codesniffer`
+- `php82Packages.php-cs-fixer`
+- `php82Packages.php-parallel-lint`
+- `php82Packages.phpinsights`
+- `php82Packages.phpmd`
+- `php82Packages.psalm`
+- `php83Packages.castor`
+- `php83Packages.composer-local-repo-plugin`
+- `php83Packages.composer`
+- `php83Packages.cyclonedx-php-composer`
+- `php83Packages.grumphp`
+- `php83Packages.phan`
+- `php83Packages.phing`
+- `php83Packages.phive`
+- `php83Packages.php-codesniffer`
+- `php83Packages.php-cs-fixer`
+- `php83Packages.php-parallel-lint`
+- `php83Packages.phpinsights`
+- `php83Packages.phpmd`
+- `php83Packages.psalm`
+- `php85Packages.castor`
+- `php85Packages.composer-local-repo-plugin`
+- `php85Packages.composer`
+- `php85Packages.cyclonedx-php-composer`
+- `php85Packages.grumphp`
+- `php85Packages.phan`
+- `php85Packages.phing`
+- `php85Packages.phive`
+- `php85Packages.php-codesniffer`
+- `php85Packages.php-cs-fixer`
+- `php85Packages.php-parallel-lint`
+- `php85Packages.phpinsights`
+- `php85Packages.phpmd`
+- `php85Packages.psalm`
+- `phpPackages.box` = `php82Packages.box` = `php83Packages.box` = `php84Packages.box` = `php85Packages.box`
+- `phpPackages.castor` = `php84Packages.castor`
+- `phpPackages.composer-local-repo-plugin` = `php84Packages.composer-local-repo-plugin`
+- `phpPackages.composer` = `php84Packages.composer`
+- `phpPackages.cyclonedx-php-composer` = `php84Packages.cyclonedx-php-composer`
+- `phpPackages.grumphp` = `php84Packages.grumphp`
+- `phpPackages.phan` = `php84Packages.phan`
+- `phpPackages.phing` = `php84Packages.phing`
+- `phpPackages.phive` = `php84Packages.phive`
+- `phpPackages.php-codesniffer` = `php84Packages.php-codesniffer`
+- `phpPackages.php-cs-fixer` = `php84Packages.php-cs-fixer`
+- `phpPackages.php-parallel-lint` = `php84Packages.php-parallel-lint`
+- `phpPackages.phpinsights` = `php84Packages.phpinsights`
+- `phpPackages.phpmd` = `php84Packages.phpmd`
+- `phpPackages.psalm` = `php84Packages.psalm`
+- `phpactor`
+- `phpdocumentor`
+- `phpunit`
+- `pixelfed.tests.standard`
+- `pixelfed`
+- `postfixadmin`
+- `pretty-php`
+- `psysh`
+- `roave-backward-compatibility-check`
+- `robo`
+- `sculpin`
+- `snipe-it.tests`
+- `snipe-it`
+- `speedtest-tracker.tests`
+- `speedtest-tracker`
+- `strichliste.tests.strichliste`
+- `strichliste`
+- `terminus`
+- `vimPlugins.phpactor`
+- `voicevox`
+- `yaneuraou`
+- `yazi`
+
+❔ → ❔ · 1 package
+- `isle-portable`
+
+### `aarch64-darwin`
+
+❌ → ❌ · 4 packages (3 unique)
+- `hamrs-pro`
+- `perlPackages.DBDOracle` = `perl5Packages.DBDOracle`
+- `quiet`
+
+✅ → ✅ · 170 packages (150 unique)
+- `_7zz-rar.tests.version`
+- `_7zz-rar`
+- `_7zz.tests.version`
+- `_7zz`
+- `adminer`
+- `agorakit`
+- `airbuddy`
+- `aldente`
+- `baikal`
+- `bbedit`
+- `caido-desktop`
+- `civicrm`
+- `cmux`
+- `composer-require-checker`
+- `cv`
+- `davis`
+- `dbgate`
+- `deployer`
+- `drupal`
+- `electron-mail`
+- `engelsystem`
+- `far2l`
+- `finetune`
+- `firefly-iii-data-importer`
+- `firefly-iii`
+- `flarum`
+- `freelens-bin`
+- `ghostty-bin`
+- `golden-cheetah-bin`
+- `grocy`
+- `hamrs`
+- `invoiceplane`
+- `jprofiler`
+- `kimai`
+- `kiro`
+- `kitty-bin`
+- `laravel`
+- `linear`
+- `lmstudio`
+- `lunar`
+- `macos-instantview`
+- `macskk`
+- `meetingbar`
+- `movim`
+- `n98-magerun2`
+- `nosql-workbench`
+- `notesnook`
+- `obsidian`
+- `openusage`
+- `oracle-instantclient`
+- `orbstack`
+- `paperlib`
+- `paratest`
+- `pdepend`
+- `pest`
+- `phel`
+- `php82Extensions.oci8`
+- `php82Extensions.pdo_oci`
+- `php82Packages.castor`
+- `php82Packages.composer-local-repo-plugin`
+- `php82Packages.composer`
+- `php82Packages.cyclonedx-php-composer`
+- `php82Packages.grumphp`
+- `php82Packages.phan`
+- `php82Packages.phing`
+- `php82Packages.phive`
+- `php82Packages.php-codesniffer`
+- `php82Packages.php-cs-fixer`
+- `php82Packages.php-parallel-lint`
+- `php82Packages.phpinsights`
+- `php82Packages.phpmd`
+- `php82Packages.psalm`
+- `php83Extensions.oci8`
+- `php83Extensions.pdo_oci`
+- `php83Packages.castor`
+- `php83Packages.composer-local-repo-plugin`
+- `php83Packages.composer`
+- `php83Packages.cyclonedx-php-composer`
+- `php83Packages.grumphp`
+- `php83Packages.phan`
+- `php83Packages.phing`
+- `php83Packages.phive`
+- `php83Packages.php-codesniffer`
+- `php83Packages.php-cs-fixer`
+- `php83Packages.php-parallel-lint`
+- `php83Packages.phpinsights`
+- `php83Packages.phpmd`
+- `php83Packages.psalm`
+- `php85Extensions.oci8`
+- `php85Extensions.pdo_oci`
+- `php85Packages.castor`
+- `php85Packages.composer-local-repo-plugin`
+- `php85Packages.composer`
+- `php85Packages.cyclonedx-php-composer`
+- `php85Packages.grumphp`
+- `php85Packages.phan`
+- `php85Packages.phing`
+- `php85Packages.phive`
+- `php85Packages.php-codesniffer`
+- `php85Packages.php-cs-fixer`
+- `php85Packages.php-parallel-lint`
+- `php85Packages.phpinsights`
+- `php85Packages.phpmd`
+- `php85Packages.psalm`
+- `phpExtensions.oci8` = `php84Extensions.oci8`
+- `phpExtensions.pdo_oci` = `php84Extensions.pdo_oci`
+- `phpPackages.box` = `php82Packages.box` = `php83Packages.box` = `php84Packages.box` = `php85Packages.box`
+- `phpPackages.castor` = `php84Packages.castor`
+- `phpPackages.composer-local-repo-plugin` = `php84Packages.composer-local-repo-plugin`
+- `phpPackages.composer` = `php84Packages.composer`
+- `phpPackages.cyclonedx-php-composer` = `php84Packages.cyclonedx-php-composer`
+- `phpPackages.grumphp` = `php84Packages.grumphp`
+- `phpPackages.phan` = `php84Packages.phan`
+- `phpPackages.phing` = `php84Packages.phing`
+- `phpPackages.phive` = `php84Packages.phive`
+- `phpPackages.php-codesniffer` = `php84Packages.php-codesniffer`
+- `phpPackages.php-cs-fixer` = `php84Packages.php-cs-fixer`
+- `phpPackages.php-parallel-lint` = `php84Packages.php-parallel-lint`
+- `phpPackages.phpinsights` = `php84Packages.phpinsights`
+- `phpPackages.phpmd` = `php84Packages.phpmd`
+- `phpPackages.psalm` = `php84Packages.psalm`
+- `phpactor`
+- `phpdocumentor`
+- `phpunit`
+- `pixelfed`
+- `plezy`
+- `positron-bin`
+- `postfixadmin`
+- `pretty-php`
+- `proton-vpn`
+- `protonmail-desktop`
+- `proxyman`
+- `psysh`
+- `quba`
+- `roave-backward-compatibility-check`
+- `robo`
+- `sculpin`
+- `strichliste`
+- `tableplus`
+- `terminus`
+- `tetrio-desktop`
+- `tinycast`
+- `unnaturalscrollwheels`
+- `vimPlugins.phpactor`
+- `voicevox`
+- `warp-terminal`
+- `wechat`
+- `yaneuraou`
+- `yazi`
+- `yubiswitch`
+
+❔ → ❔ · 9 packages
+- `davis.tests.davis`
+- `drupal.tests.drupal`
+- `engelsystem.tests`
+- `flarum.tests.module`
+- `grocy.tests.grocy`
+- `invoiceplane.tests.invoiceplane`
+- `isle-portable`
+- `movim.tests.movim.ejabberd-h2o`
+- `movim.tests.movim.prosody-nginx`
