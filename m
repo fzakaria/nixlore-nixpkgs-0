@@ -1,13 +1,13 @@
-From: "vimlinuz" <vimlinuz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdwatch: 0.2.7 -> 0.2.8
-Date: Tue, 06 Oct 2026 21:02:21 +0000
-Message-ID: <571046.c6025387596@nixpkgs.nixlore.dev>
-In-Reply-To: <571046@nixpkgs.nixlore.dev>
-References: <571046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caido-server-auth: 0.1.2 -> 0.1.3, python3Packages.caido-sdk-client: 0.3.1 -> 0.3.2
+Date: Tue, 06 Oct 2026 21:02:36 +0000
+Message-ID: <571047.c6025391347@nixpkgs.nixlore.dev>
+In-Reply-To: <571047@nixpkgs.nixlore.dev>
+References: <571047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571046#issuecomment-6025387596
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571047#issuecomment-6025391347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571046`
-Commit: `c018089290179058fa5ff32e7f80786d8d09968c`
+Command: `nixpkgs-review pr 571047`
+Commit: `f898c8e2a413b2b35daab2b98b4a91440d139ad0`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 4 packages built:
 
-- mdwatch
+- python313Packages.caido-sdk-client
+- python313Packages.caido-server-auth
+- python314Packages.caido-server-auth
+- python314Packages.caido-sdk-client
