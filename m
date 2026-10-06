@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.nanobind: 2.13.0 -> 3.0.1
-Date: Tue, 06 Oct 2026 03:49:16 +0000
-Message-ID: <558385.closed.1791258556@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 03:49:17 +0000
+Message-ID: <558385.reopened.1791258557@nixpkgs.nixlore.dev>
 In-Reply-To: <558385@nixpkgs.nixlore.dev>
 References: <558385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
