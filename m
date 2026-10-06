@@ -1,159 +1,109 @@
 From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/paperless: use services.paperless.group option
-Date: Tue, 06 Oct 2026 00:27:10 +0000
-Message-ID: <570679.patch.8a1c02e14877@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/paperless: use runuser for the paperless-manage script
+Date: Tue, 06 Oct 2026 00:27:11 +0000
+Message-ID: <570679.patch.40abf336ba85@nixpkgs.nixlore.dev>
 In-Reply-To: <570679@nixpkgs.nixlore.dev>
 References: <570679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679/commits/8a1c02e1487703364437fecc86337fdac0d82794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679/commits/40abf336ba85483230e184370425ea30da4702c0
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implements some changes which were mistakenly missed in a previous PR.
-The `cfg.group` attribute is now used correctly in all relevant locations, and the `defaultUser` attribute has been clarified to `defaultUsername`.
-The `User`, `Group`, and `SupplementaryGroups` fields are now part of the `defaultServiceConfig` to simplify the module further.
-The `paperless-manage` script now explicitly sets the group to `cfg.group`.
+Runuser is a bring your own root alternative to `sudo` which allows easily setting supplemental groups, and removes the automatic dependency on an SUID binary. This implementation was largely copied from the `netbox-manage` script.
 ---
- nixos/modules/services/misc/paperless.nix | 38 ++++++++++++-----------
- 1 file changed, 20 insertions(+), 18 deletions(-)
+ doc/release-notes/rl-2611.section.md      |  2 ++
+ nixos/modules/services/misc/paperless.nix | 43 +++++++++++++++--------
+ 2 files changed, 30 insertions(+), 15 deletions(-)
 
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 910f5ced0e78..82e29d662211 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -52,6 +52,8 @@
+ 
+ - `moon` has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
+ 
++- `paperless-manage` now uses `runuser` instead of automatically calling `sudo` to set user/group before running. Invoke the script with `sudo paperless-manage` or an equivalent elevation tool of your choice
++
+ - `hyperfine` has been updated from 1.21.0 to 2.0.0, which contains several breaking changes:
+   - Benchmarked commands are now executed directly instead of through an intermediate shell. Pass `-S`/`--shell=default` to restore the previous behavior.
+   - The `--export-json` format has changed (schema version 2); tools consuming the exported JSON must be updated.
 diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 6a62807276f6..3d1b4b228a01 100644
+index 3d1b4b228a01..bc5c77ec284b 100644
 --- a/nixos/modules/services/misc/paperless.nix
 +++ b/nixos/modules/services/misc/paperless.nix
-@@ -9,7 +9,7 @@ let
-   cfg = config.services.paperless;
-   opt = options.services.paperless;
-   pythonPkgs = cfg.package.python.pkgs;
--  defaultUser = "paperless";
-+  defaultUsername = "paperless";
-   defaultFont = "${pkgs.liberation_ttf}/share/fonts/truetype/LiberationSerif-Regular.ttf";
+@@ -58,26 +58,39 @@ let
+       toString s
+   ) cfg.settings);
  
-   # Don't start a redis instance if the user sets a custom redis connection
-@@ -122,6 +122,10 @@ let
-     RestrictNamespaces = true;
-     RestrictRealtime = true;
-     RestrictSUIDSGID = true;
-+    User = cfg.user;
-+    Group = cfg.group;
-+    # Fallback for when `cfg.user != defaultUsername`
-+    SupplementaryGroups = lib.optional enableRedis redisServer.group;
-     SystemCallArchitectures = "native";
-     SystemCallFilter = [
-       "@system-service"
-@@ -269,7 +273,7 @@ in
+-  manage = pkgs.writeShellScriptBin "paperless-manage" ''
++  loadEnv = pkgs.writeShellScriptBin "paperless-manage-load-env" ''
+     set -o allexport # Export the following env vars
+     ${lib.toShellVars env}
+     ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
+     if [[ -z "''${PAPERLESS_SECRET_KEY:-}" && -e '${secretKeyFile}' ]]; then
+       source '${secretKeyFile}'
+     fi
+-
++    set +o allexport
+     cd '${cfg.dataDir}'
+-    sudo=exec
+-    if [[ "$USER" != ${cfg.user} ]]; then
+-      ${
+-        if config.security.sudo.enable then
+-          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
+-        else
+-          ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
+-      }
+-    fi
+-    $sudo ${lib.getExe cfg.package} "$@"
++    ${lib.getExe cfg.package} "$@"
+   '';
++  paperlessManageScript = (
++    pkgs.writeShellScriptBin "paperless-manage" ''
++      # Switch user and run script
++      case "$(whoami)" in
++        "root")
++          ${lib.getExe' pkgs.util-linux "runuser"} ${
++            lib.cli.toCommandLineShellGNU { } {
++              preserve-environment = true;
++              user = cfg.user;
++              group = cfg.group;
++              supp-group = if enableRedis then redisServer.group else null;
++            }
++          } -- ${lib.getExe loadEnv} "$@";;
++        "${cfg.user}")
++          ${lib.getExe loadEnv} "$@"  ;;
++        *)
++          echo "Aborting, paperless-manage must be run as 'root' or user '${cfg.user}'!" >&2
++          echo "You may wish to rerun this with 'sudo'  " >&2
++          exit 2
++      esac
++    ''
++  );
  
-     user = lib.mkOption {
-       type = lib.types.str;
--      default = defaultUser;
-+      default = defaultUsername;
-       description = ''
-         User under which Paperless runs
- 
-@@ -283,7 +287,7 @@ in
- 
-     group = lib.mkOption {
-       type = lib.types.str;
--      default = defaultUser;
-+      default = defaultUsername;
-       description = ''
-         Primary group under which Paperless runs
- 
-@@ -509,8 +513,7 @@ in
-         systemd.tmpfiles.settings."10-paperless" =
-           let
-             defaultRule = {
--              inherit (cfg) user;
--              inherit (config.users.users.${cfg.user}) group;
-+              inherit (cfg) user group;
-             };
-           in
-           {
-@@ -544,7 +547,7 @@ in
-             Type = "oneshot";
-             RemainAfterExit = true;
-             User = cfg.user;
--            Group = config.users.users.${cfg.user}.group;
-+            Group = cfg.group;
-             UMask = "0077";
-             Slice = "system-paperless.slice";
-             EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-@@ -578,7 +581,6 @@ in
-             "paperless-task-queue.service"
-           ];
-           serviceConfig = defaultServiceConfig // {
--            User = cfg.user;
-             ExecStart = "${cfg.package}/bin/celery --app paperless beat --loglevel INFO";
-             Restart = "on-failure";
-             LoadCredential = lib.optionalString (
-@@ -637,7 +639,6 @@ in
-           ]
-           ++ lib.optional cfg.database.createLocally "postgresql.target";
-           serviceConfig = defaultServiceConfig // {
--            User = cfg.user;
-             ExecStart = "${cfg.package}/bin/celery --app paperless worker --loglevel INFO";
-             Restart = "on-failure";
-             # The `mbind` syscall is needed for running the classifier.
-@@ -659,7 +660,6 @@ in
-           ]
-           ++ lib.optional cfg.database.createLocally "postgresql.target";
-           serviceConfig = defaultServiceConfig // {
--            User = cfg.user;
-             ExecStart = "${lib.getExe cfg.package} document_consumer";
-             Restart = "on-failure";
-             PrivateNetwork = cfg.database.createLocally; # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
-@@ -681,8 +681,7 @@ in
-           ]
-           ++ lib.optional cfg.database.createLocally "postgresql.target";
-           serviceConfig = defaultServiceConfig // {
--            User = cfg.user;
--            ExecStart = "${lib.getExe pythonPkgs.granian} --interface asginl --ws paperless.asgi:application";
-+            ExecStart = "${lib.getExe cfg.package.python.pkgs.granian} --interface asginl --ws paperless.asgi:application";
-             Restart = "on-failure";
- 
-             LimitNOFILE = 65536;
-@@ -704,16 +703,18 @@ in
-           unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
-         };
- 
--        users = lib.optionalAttrs (cfg.user == defaultUser) {
--          users.${defaultUser} = {
--            extraGroups = [ config.services.redis.servers.paperless.group ];
--            group = defaultUser;
-+        users = lib.optionalAttrs (cfg.user == defaultUsername) {
-+          users.${cfg.user} = {
-+            extraGroups = lib.optional enableRedis redisServer.group;
-+            group = cfg.group;
-             home = cfg.dataDir;
-             uid = config.ids.uids.paperless;
-           };
- 
--          groups.${defaultUser} = {
--            gid = config.ids.gids.paperless;
-+          groups = lib.optionalAttrs (cfg.group == defaultUsername) {
-+            ${cfg.group} = {
-+              gid = config.ids.gids.paperless;
-+            };
-           };
-         };
- 
-@@ -732,7 +733,7 @@ in
- 
-       (lib.mkIf cfg.exporter.enable {
-         systemd.tmpfiles.rules = [
--          "d '${cfg.exporter.directory}' - ${cfg.user} ${config.users.users.${cfg.user}.group} - -"
-+          "d '${cfg.exporter.directory}' - ${cfg.user} ${cfg.group} - -"
+   defaultServiceConfig = {
+     Slice = "system-paperless.slice";
+@@ -450,8 +463,8 @@ in
+           }
          ];
  
-         services.paperless.exporter.settings = lib.mapAttrs (
-@@ -743,6 +744,7 @@ in
-           startAt = lib.defaultTo [ ] cfg.exporter.onCalendar;
-           serviceConfig = {
-             User = cfg.user;
-+            Group = cfg.group;
-             WorkingDirectory = cfg.dataDir;
-           };
-           unitConfig =
+-        services.paperless.manage = manage;
+-        environment.systemPackages = [ manage ];
++        services.paperless.manage = paperlessManageScript;
++        environment.systemPackages = [ paperlessManageScript ];
+ 
+         services.nginx = lib.mkIf cfg.configureNginx {
+           enable = true;
+@@ -765,7 +778,7 @@ in
+               OnSuccess = services;
+             };
+           enableStrictShellChecks = true;
+-          path = [ manage ];
++          path = [ paperlessManageScript ];
+           script = ''
+             paperless-manage document_exporter ${cfg.exporter.directory} ${
+               lib.cli.toCommandLineShellGNU { } cfg.exporter.settings
