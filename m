@@ -1,50 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarqube-cli: 1.8.0.5274 -> 1.9.0.15656
-Date: Tue, 06 Oct 2026 15:12:30 +0000
-Message-ID: <570919.patch.295538bb3c93@nixpkgs.nixlore.dev>
-In-Reply-To: <570919@nixpkgs.nixlore.dev>
-References: <570919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reader: install shell completions
+Date: Tue, 06 Oct 2026 15:12:48 +0000
+Message-ID: <570757.c6019307451@nixpkgs.nixlore.dev>
+In-Reply-To: <570757@nixpkgs.nixlore.dev>
+References: <570757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570919/commits/295538bb3c933e7bb7483b11a64315c9ed67f504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570757#issuecomment-6019307451
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonarqube-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sonarqube-cli/package.nix b/pkgs/by-name/so/sonarqube-cli/package.nix
-index af052826de74..229b9152e989 100644
---- a/pkgs/by-name/so/sonarqube-cli/package.nix
-+++ b/pkgs/by-name/so/sonarqube-cli/package.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "sonarqube-cli";
--  version = "1.8.0.5274";
-+  version = "1.9.0.15656";
- 
-   src =
-     let
-@@ -18,15 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
-     {
-       x86_64-linux = fetchurl {
-         url = "${baseUrl}/linux/sonarqube-cli-${finalAttrs.version}-linux-x86-64.bin";
--        hash = "sha256-+/05s3mNfBGhxcgTdzUfgrqK5r5lM1JD8Ls8keepIdE=";
-+        hash = "sha256-QuyBXvgBWSGna3bIZZMhMNdWxcWpd9gryp+oHQm/zNg=";
-       };
-       aarch64-linux = fetchurl {
-         url = "${baseUrl}/linux/sonarqube-cli-${finalAttrs.version}-linux-arm64.bin";
--        hash = "sha256-Uy5x5IuRDFh0H5EYzehFhUweSoIe0PUOFQLwbNo8m7U=";
-+        hash = "sha256-ZGcnxAMcY/ExyilDt/xrt/e9+hqQsZu88tck0DwpWww=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "${baseUrl}/macos/sonarqube-cli-${finalAttrs.version}-macos-arm64.bin";
--        hash = "sha256-uk+y6o6YdC2zYRYuyEVCOdXWLIy6imxBMEytt/IVFWA=";
-+        hash = "sha256-jejsYsNhSpq7cFMRT9qFuUYLbr28p7thLG5Y3IirIBU=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 570757`
+Commit: [`86c3966d300927a411752e6cb18a78d2ff3fa515`](https://github.com/NixOS/nixpkgs/commit/86c3966d300927a411752e6cb18a78d2ff3fa515) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86c3966d300927a411752e6cb18a78d2ff3fa515..pull/570757/head))
+Merge: [`6083c74740898d9e2b262f4a9908ec3e1acb2430`](https://github.com/NixOS/nixpkgs/commit/6083c74740898d9e2b262f4a9908ec3e1acb2430)
+
+Logs: https://github.com/theobori/nixpkgs-review-gha/actions/runs/37484264868/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reader
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- reader
