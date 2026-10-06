@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.9.1 -> 0.9.2
-Date: Tue, 06 Oct 2026 16:50:18 +0000
-Message-ID: <570812.c6021107518@nixpkgs.nixlore.dev>
-In-Reply-To: <570812@nixpkgs.nixlore.dev>
-References: <570812@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kanidm: assertion is too restrictive (especially since `entryManagement.migrations`)
+Date: Tue, 06 Oct 2026 16:56:21 +0000
+Message-ID: <570809.c6021209288@nixpkgs.nixlore.dev>
+In-Reply-To: <570809@nixpkgs.nixlore.dev>
+References: <570809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570812#issuecomment-6021107518
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570809#issuecomment-6021209288
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikaeladev wants to merge this PR.
+> I'd be curious to know the gaps. Outside of populating passwords, which will never be accepted as upstream supported, what else is missing?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: mikaeladev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: mikaeladev is a maintainer of all touched packages on the master branch.
+The most notable difference is in how groups and their members are managed. In `kanidm-provision`, with the `overwriteMembers=false` option, you can ensure that members are added without overwriting existing ones. In entry management, there is no such option. This becomes very troublesome when you want to create a group with ""dynamic"" users, because if one day you need to add a non-dynamic user to the member list, Kanidm will reapply the migration, which will completely overwrite the group’s members.
+To avoid this, you’d have to create a subgroup like `<name>-dynamic` and put the dynamically added users in there. So basically, you’d end up with duplicate versions of all groups: `<name>` and `<name>-dynamic`.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> I don't like patching upstream the way the provisioning patches do, which is part of my dislike of kanidm-provision.
+
+Secret management (specifically for OAuth) isn't great in `kanidm-provision`, but it's really convenient to be able to declare application secrets so that other services can use them. Configurations become more repeatable. So yes, there’s the option for `kanidm-provision` to write the secret to a file, in which case other services would just have to read that file (and so it would need to be started after Kanidm), but that becomes more complex and less common since many people already use `sops-nix` or similar tools.
+Having spoken with the Kanidm developers on their Matrix channel, they’ve even considered a way to define secrets in entry management (without directly storing the secret in plain text).
