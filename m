@@ -1,17 +1,19 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AGENTS.md: add instructions for LLMs
-Date: Tue, 06 Oct 2026 04:44:12 +0000
-Message-ID: <570711.c6009501318@nixpkgs.nixlore.dev>
-In-Reply-To: <570711@nixpkgs.nixlore.dev>
-References: <570711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.7.0 -> 1.8.0
+Date: Tue, 06 Oct 2026 04:46:51 +0000
+Message-ID: <570639.r5423888329@nixpkgs.nixlore.dev>
+In-Reply-To: <570639@nixpkgs.nixlore.dev>
+References: <570639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570711#issuecomment-6009501318
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570639#pullrequestreview-5423888329
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AGENTS.md covers mostly all harnesses apart from Claude by Anthropic. For that we symlink the AGENT.md file to CLAUDE.md. This exception is not needed for any other major harness that I know of.
+Approved.
 
-I believe recent models of Claude (or the harness itself?) look into AGENTS.md *when* CLAUDE.md is missing. With that said I still believe it is ENTIRELY the user's own responsibility to ensure that this agent---which is mostly unwelcome here if you couldn't tell---behaves as expected by the repository guidelines. Second time is not the charm.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
