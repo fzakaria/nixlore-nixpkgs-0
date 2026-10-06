@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] azure-cli-extensions.aks-preview: 21.0.0b13 -> 22.0.0b10
-Date: Tue, 06 Oct 2026 09:05:21 +0000
-Message-ID: <570816.patch.42c35fdb798b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] azure-cli-extensions.relationship: 1.0.0b1 -> 1.0.0b2
+Date: Tue, 06 Oct 2026 09:05:22 +0000
+Message-ID: <570816.patch.3879ce93e0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/42c35fdb798b1f430a04a79596e95f60ccec3b22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/3879ce93e0d2a25c215db24c529578edf272c931
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 602fd9b7c8e7..0ee4ed100b70 100644
+index 0ee4ed100b70..1cec89fe4498 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -57,9 +57,9 @@
+@@ -1016,9 +1016,9 @@
    },
-   "aks-preview": {
-     "pname": "aks-preview",
--    "version": "21.0.0b13",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-21.0.0b13-py2.py3-none-any.whl",
--    "hash": "sha256-l1LEKBmdG1mPynTYDqkCQxHhBgaFwXa8YYkire1M/Vw=",
-+    "version": "22.0.0b10",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-22.0.0b10-py2.py3-none-any.whl",
-+    "hash": "sha256-brZJxSpRcAJdYT0SFty7kcVv074WwzLc8vhFPZapugc=",
-     "description": "Provides a preview for upcoming AKS features"
+   "relationship": {
+     "pname": "relationship",
+-    "version": "1.0.0b1",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b1-py2.py3-none-any.whl",
+-    "hash": "sha256-pEXG6+Gf/JlzjeQGw0VadoArnX+2yjhYVMxg78Qg06g=",
++    "version": "1.0.0b2",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/relationship-1.0.0b2-py2.py3-none-any.whl",
++    "hash": "sha256-jvSRgRxlqG+oD9xTx+5xemfL1WJa2H1SOgUp9MVdX8E=",
+     "description": "Microsoft Azure Command-Line Tools Relationship Extension"
    },
-   "alb": {
+   "reservation": {
