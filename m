@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: karakeep
-Date: Sun, 04 Oct 2026 00:28:11 +0000
-Message-ID: <539235.c5974991228@nixpkgs.nixlore.dev>
-In-Reply-To: <539235@nixpkgs.nixlore.dev>
-References: <539235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: 0.5.9 -> 0.5.13
+Date: Tue, 06 Oct 2026 19:05:14 +0000
+Message-ID: <539130.r5433324629@nixpkgs.nixlore.dev>
+In-Reply-To: <539130@nixpkgs.nixlore.dev>
+References: <539130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539235#issuecomment-5974991228
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539130#pullrequestreview-5433324629
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing @haku, it's being manually backported: https://github.com/NixOS/nixpkgs/pull/570007
+Approved.
+
+Reviewed-by: dadada <dadada@users.noreply.github.com>
