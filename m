@@ -1,28 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdbuspp,openvpn3: fix build with C++20
-Date: Tue, 06 Oct 2026 08:06:18 +0000
-Message-ID: <569341.c6012080674@nixpkgs.nixlore.dev>
-In-Reply-To: <569341@nixpkgs.nixlore.dev>
-References: <569341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: use DT_RPATH for alsa-lib instead of LD_LIBRARY_PATH
+Date: Tue, 06 Oct 2026 09:21:22 +0000
+Message-ID: <569098.c6013251451@nixpkgs.nixlore.dev>
+In-Reply-To: <569098@nixpkgs.nixlore.dev>
+References: <569098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569341#issuecomment-6012080674
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569098#issuecomment-6013251451
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I tested some variants of the derivation locally with the help of Claude and it seems that most of the things can be done through `runtimeDependencies` and `patchelfFlags` without disabling `autoPatchelf`: https://github.com/mirkolenz/infra/commit/7643e321d66d40d2fe59bd558415ce8af9162e02
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569341`
-Commit: `45b73d0713f21b09b2265cb791c48f036b87b107`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- gdbuspp
-- openvpn3
+I also unified `isElf` and `isLinux` in my derivation as it's basically the same for this binary package and leads to some simplification. Currently I don't have a linux machine that's capable of testing voice input inside Claude Code directly, but the install check seems to work as expected. Does it solve your issue? What do you think about this version?
