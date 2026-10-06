@@ -1,49 +1,30 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php86Extensions.pdo_oci: mark broken
-Date: Tue, 06 Oct 2026 19:38:46 +0000
-Message-ID: <570993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php86Extensions.pdo_oci: mark broken
+Date: Tue, 06 Oct 2026 19:38:47 +0000
+Message-ID: <570993.patch.57a3cb9b4efc@nixpkgs.nixlore.dev>
+In-Reply-To: <570993@nixpkgs.nixlore.dev>
+References: <570993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570993/commits/57a3cb9b4efcd3df0fe51ab9f769cd4fbfb9accf
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In preparation for https://github.com/NixOS/nixpkgs/pull/570303
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570993
-base-commit: 70e3a84bb7fad8cf9813ab7fb5a0ccefde4f441d
+ pkgs/development/php-packages/pdo_oci/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/php-packages/pdo_oci/default.nix b/pkgs/development/php-packages/pdo_oci/default.nix
+index eb50613ae33b..e326b351d9f3 100644
+--- a/pkgs/development/php-packages/pdo_oci/default.nix
++++ b/pkgs/development/php-packages/pdo_oci/default.nix
+@@ -20,6 +20,7 @@ buildPecl {
+   '';
+ 
+   meta = {
++    broken = lib.versionAtLeast php.version "8.6";
+     changelog = "https://pecl.php.net/package-changelog.php?package=PDO_OCI";
+     description = "PHP PDO_OCI extension lets you access Oracle Database";
+     license = lib.licenses.php301;
