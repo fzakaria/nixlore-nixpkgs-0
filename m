@@ -1,37 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nextcloud-client: 34.0.3 -> 34.0.4
-Date: Tue, 06 Oct 2026 12:29:08 +0000
-Message-ID: <570834.c6016247601@nixpkgs.nixlore.dev>
-In-Reply-To: <570834@nixpkgs.nixlore.dev>
-References: <570834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.pi-hole-v6: 1.20.0 -> 1.21.0
+Date: Tue, 06 Oct 2026 12:31:33 +0000
+Message-ID: <570861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570834#issuecomment-6016247601
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570861
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/bastgau/ha-pi-hole-v6/compare/v1.20.0...v1.22.0b0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Changelog: https://github.com/bastgau/ha-pi-hole-v6/releases/tag/v1.22.0b0
 
-Command: `nixpkgs-review pr 570834`
-Commit: [`bdbb667d6266ead45829aee8c7529e02bc3e8e5b`](https://github.com/NixOS/nixpkgs/commit/bdbb667d6266ead45829aee8c7529e02bc3e8e5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdbb667d6266ead45829aee8c7529e02bc3e8e5b..pull/570834/head))
-Merge: [`6068130843393cd0889882ac088cbb01b037c049`](https://github.com/NixOS/nixpkgs/commit/6068130843393cd0889882ac088cbb01b037c049)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37462038954/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-client
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-client
+GitHub: https://github.com/NixOS/nixpkgs/pull/570861
+base-commit: 7d82250cdbc66297e0a6b6e90516267e90f10a7d
