@@ -1,19 +1,32 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "nixos/nix: move nix.nixPath into nix.settings.nix-path"
-Date: Tue, 06 Oct 2026 07:42:37 +0000
-Message-ID: <570514.c6011726481@nixpkgs.nixlore.dev>
-In-Reply-To: <570514@nixpkgs.nixlore.dev>
-References: <570514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: 0.24.0 -> 0.26.0
+Date: Tue, 06 Oct 2026 07:47:18 +0000
+Message-ID: <570513.rc4192797373@nixpkgs.nixlore.dev>
+In-Reply-To: <570513.rc4192746644@nixpkgs.nixlore.dev>
+References: <570513@nixpkgs.nixlore.dev> <570513.rc4192746644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570514#issuecomment-6011726481
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570513#discussion_r4192797373
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To summarise:
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -388,14 +393,16 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+> [...]
+>  
+>    patches = [
+>      ./0002-setup.py-nix-support-respect-cmakeFlags.patch
+>      ./0003-propagate-pythonpath.patch
+>      ./0005-drop-intel-reqs.patch
+>      ./0006-drop-rocm-extra-reqs.patch
+> +    ./0007-laguna-rope-per-layer.patch
+> +    ./0008-cpu-moe-sigmoid.patch
 
-- When `nix-path` is set in the `nix.conf` file, the environment variable `NIX_PATH` does not work ( same exact issue as https://github.com/NixOS/nix/issues/9574 )
-- Ultimately the Lix team decided that this issue would be a wontfix ( https://git.lix.systems/lix-project/lix/issues/89#issuecomment-15246 )
-- https://github.com/NixOS/nixpkgs/pull/336545 made it so every `nix.conf` has a `nix-path` value, therefore breaking all usage of the `NIX_PATH` env variable on systems using Lix
+Hi,
+
+I haven't submitted the PR for this fix yet.
+It's to fix the launch of Laguna XS.
+
+Best Regards
