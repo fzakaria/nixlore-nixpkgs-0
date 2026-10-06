@@ -1,31 +1,30 @@
-From: "Eric Berquist" <eric.berquist@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numsa: fix license
-Date: Tue, 06 Oct 2026 03:50:49 +0000
-Message-ID: <570740.patch.ee4efa66625c@nixpkgs.nixlore.dev>
-In-Reply-To: <570740@nixpkgs.nixlore.dev>
-References: <570740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.77 -> 0.2.78
+Date: Tue, 06 Oct 2026 03:52:39 +0000
+Message-ID: <570718.c6008977480@nixpkgs.nixlore.dev>
+In-Reply-To: <570718@nixpkgs.nixlore.dev>
+References: <570718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570740/commits/ee4efa66625c1985fdeed3d9462727065caded6f
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570718#issuecomment-6008977480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numsa/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/nu/numsa/package.nix b/pkgs/by-name/nu/numsa/package.nix
-index 336aef737d9f..ec4d236da168 100644
---- a/pkgs/by-name/nu/numsa/package.nix
-+++ b/pkgs/by-name/nu/numsa/package.nix
-@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Solvent accessible surface area calculation";
-     homepage = "https://github.com/grimme-lab/numsa";
-     changelog = "https://github.com/grimme-lab/numsa/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.gpl3Only;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     platforms = lib.platforms.linux;
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
