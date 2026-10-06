@@ -1,61 +1,21 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_aegisub_3.4.2_=E2=86=92_3.5.0?=
-Date: Tue, 06 Oct 2026 04:52:24 +0000
-Message-ID: <570748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.7.0 -> 1.8.0
+Date: Tue, 06 Oct 2026 04:52:35 +0000
+Message-ID: <570639.r5423920327@nixpkgs.nixlore.dev>
+In-Reply-To: <570639@nixpkgs.nixlore.dev>
+References: <570639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570748
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570639#pullrequestreview-5423920327
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.11)
+oh libbpf isn't by name... normal approval it is.
 
-### Package name
+Let's move it after this is merged.
 
-aegisub
-
-### Upstream version
-
-3.5.0
-
-### Nixpkgs version
-
-3.4.2
-
-### Changelog
-
-https://github.com/TypesettingTools/Aegisub/releases/tag/v3.5.0
-
-### Additional context
-
-this release fixes [CVE-2026-92705](https://github.com/TypesettingTools/Aegisub/security/advisories/GHSA-67hq-5vgg-6f23). should backport to stable
-
-### Notify maintainers
-
-@wegank 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/570748
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>
