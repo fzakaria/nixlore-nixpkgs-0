@@ -1,38 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ntirpc: 15.3 -> 15.7
-Date: Tue, 06 Oct 2026 21:39:45 +0000
-Message-ID: <571066.patch.45afc30ee152@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nfs-ganesha: 15.4 -> 15.7
+Date: Tue, 06 Oct 2026 21:39:46 +0000
+Message-ID: <571066.patch.b6ebd4da0af6@nixpkgs.nixlore.dev>
 In-Reply-To: <571066@nixpkgs.nixlore.dev>
 References: <571066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571066/commits/45afc30ee152c23c2a83dcb55d5c7c8d3823d4fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571066/commits/b6ebd4da0af6d25ee516230d7ad3bca1dceca3d6
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nt/ntirpc/package.nix | 4 ++--
+ pkgs/by-name/nf/nfs-ganesha/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/nt/ntirpc/package.nix b/pkgs/by-name/nt/ntirpc/package.nix
-index add84ab0e091..de37bd9faf72 100644
---- a/pkgs/by-name/nt/ntirpc/package.nix
-+++ b/pkgs/by-name/nt/ntirpc/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/nf/nfs-ganesha/package.nix b/pkgs/by-name/nf/nfs-ganesha/package.nix
+index 13fa37aad033..342f08a21403 100644
+--- a/pkgs/by-name/nf/nfs-ganesha/package.nix
++++ b/pkgs/by-name/nf/nfs-ganesha/package.nix
+@@ -27,7 +27,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ntirpc";
--  version = "15.3"; # nixpkgs-update: no auto update
+   pname = "nfs-ganesha";
+-  version = "15.4"; # nixpkgs-update: no auto update
 +  version = "15.7"; # nixpkgs-update: no auto update
  
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "nfs-ganesha";
-     repo = "ntirpc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-qAeJ95yJTUADL62kM6OpDjkAA6abXRLsKDMrUgKFpwI=";
-+    hash = "sha256-KoMsrw57z3gfOoIO+gdvDvI8nRmg3EwR9+316lY4Si0=";
+     repo = "nfs-ganesha";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-MCFnVEMZNNY6tQc4boCCbdY/yBuopGBo1OvQBoS6iJs=";
++    hash = "sha256-HN6As5qWzDhMLWgGpNR9pOVYKTlDa3wTv6rLAuTqApU=";
+     fetchSubmodules = true;
    };
  
-   outputs = [
