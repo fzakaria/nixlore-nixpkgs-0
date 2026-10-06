@@ -1,27 +1,19 @@
-From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
-Date: Tue, 06 Oct 2026 17:38:13 +0000
-Message-ID: <570459.rc4198545373@nixpkgs.nixlore.dev>
-In-Reply-To: <570459.rc4198258480@nixpkgs.nixlore.dev>
-References: <570459@nixpkgs.nixlore.dev> <570459.rc4198258480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 4.2.1-unstable-2026-09-23 -> 4.2.1-unstable-2026-09-29
+Date: Tue, 06 Oct 2026 17:41:53 +0000
+Message-ID: <570515.r5432395521@nixpkgs.nixlore.dev>
+In-Reply-To: <570515@nixpkgs.nixlore.dev>
+References: <570515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4198545373
-X-GitHub-Login: Filippo-Galli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570515#pullrequestreview-5432395521
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-> @@ -55,29 +58,52 @@ buildPythonPackage rec {
-> [...]
->        wget
->      ];
->    };
->  
-> -  # pyro not shipping tests do simple smoke test instead
-> -  doCheck = false;
-> -
-> +  doCheck = true;
+Approved.
 
-Perfect, so it's unnecessary, thanks
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
