@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio.unwrapped: fix a broken test with merged upstream patches
-Date: Tue, 06 Oct 2026 16:40:02 +0000
-Message-ID: <570915.c6020933835@nixpkgs.nixlore.dev>
-In-Reply-To: <570915@nixpkgs.nixlore.dev>
-References: <570915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.289 -> 2.1.291
+Date: Tue, 06 Oct 2026 16:43:07 +0000
+Message-ID: <570775.merged.1791304987@nixpkgs.nixlore.dev>
+In-Reply-To: <570775@nixpkgs.nixlore.dev>
+References: <570775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570915#issuecomment-6020933835
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570775
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, followup PR:
-
-- https://github.com/NixOS/nixpkgs/pull/570936
+Merged into master as 689912c717ab3298a793db7e1f6b1e7ef05eb9a5.
