@@ -1,26 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: remove deprecated `stdenv` argument compatibility layer
-Date: Tue, 06 Oct 2026 13:06:31 +0000
-Message-ID: <570872.r5428797770@nixpkgs.nixlore.dev>
-In-Reply-To: <570872@nixpkgs.nixlore.dev>
-References: <570872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle_9: add riscv64-linux support
+Date: Tue, 06 Oct 2026 13:08:47 +0000
+Message-ID: <570825.c6016965169@nixpkgs.nixlore.dev>
+In-Reply-To: <570825@nixpkgs.nixlore.dev>
+References: <570825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570872#pullrequestreview-5428797770
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570825#issuecomment-6016965169
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`adcea66`](https://github.com/Defelo/nixpkgs-review-gha/commit/adcea66922bf9bb48423a16f4f73e3239e825843))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 570825`
+Commit: [`0137302852afa14f097c0663419df93169b8163d`](https://github.com/NixOS/nixpkgs/commit/0137302852afa14f097c0663419df93169b8163d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0137302852afa14f097c0663419df93169b8163d..pull/570825/head))
+Merge: [`eaf303cc2f493f412d9ba814c26b4fcbabb8e325`](https://github.com/NixOS/nixpkgs/commit/eaf303cc2f493f412d9ba814c26b4fcbabb8e325)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/37468008776/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradle-native-platform
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gradle-native-platform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
