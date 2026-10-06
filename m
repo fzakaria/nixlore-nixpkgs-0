@@ -1,55 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackfire: 2026.9.1 -> 2026.10.0
-Date: Tue, 06 Oct 2026 11:27:54 +0000
-Message-ID: <570844.patch.102f13321386@nixpkgs.nixlore.dev>
-In-Reply-To: <570844@nixpkgs.nixlore.dev>
-References: <570844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: patch for flaky test
+Date: Tue, 06 Oct 2026 11:28:11 +0000
+Message-ID: <570666.c6015277855@nixpkgs.nixlore.dev>
+In-Reply-To: <570666@nixpkgs.nixlore.dev>
+References: <570666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570844/commits/102f1332138669cba42af228c4e5ecc494479af4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570666#issuecomment-6015277855
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blackfire/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bl/blackfire/package.nix b/pkgs/by-name/bl/blackfire/package.nix
-index e855e44a1ddd..c65a78506787 100644
---- a/pkgs/by-name/bl/blackfire/package.nix
-+++ b/pkgs/by-name/bl/blackfire/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "blackfire";
--  version = "2026.9.1";
-+  version = "2026.10.0";
- 
-   src =
-     passthru.sources.${stdenv.hostPlatform.system}
-@@ -60,19 +60,19 @@ stdenv.mkDerivation rec {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_amd64.deb";
--        hash = "sha256-ElktV5SSt4zhvVnQS8qljbPDGH0qM85i7WztyoDyvcM=";
-+        hash = "sha256-rcWSzQgQKeZAv7o16geuvVAmvVVsTq1vTjXWIEfiX4E=";
-       };
-       "i686-linux" = fetchurl {
-         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_i386.deb";
--        hash = "sha256-vl6PvMsqc3GyIsrYl1WpV1psxuuszSfN1TdRH5FW9qE=";
-+        hash = "sha256-ZhNtOZ6SCv7ibtebXJUuMYD8VzdfX09x7UAKLkOnwaM=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_arm64.deb";
--        hash = "sha256-fjcp+gOHna7grTl972jslY8hYdjWhfxbA4ncHfCAkGw=";
-+        hash = "sha256-VXHnmjN3W9M8wShHU4YkBv7DlWgOA/FXeOL4c3aEU1E=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_arm64.pkg.tar.gz";
--        hash = "sha256-xNn78U4jdABzWrSKMSSZXE5tuf/SRK8OwdhldKBBKk0=";
-+        hash = "sha256-6/685RAzvEZNckIUG/iRoAZCRRODSoh9r/PzFB9WH2U=";
-       };
-     };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570666`
+Commit: [`ba1ae023bcb31e6ee3899538b75111badd7fd29f`](https://github.com/NixOS/nixpkgs/commit/ba1ae023bcb31e6ee3899538b75111badd7fd29f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba1ae023bcb31e6ee3899538b75111badd7fd29f..pull/570666/head))
+Merge: [`8bce9d1e289c2b0f8417ac9967667ef83342e8d1`](https://github.com/NixOS/nixpkgs/commit/8bce9d1e289c2b0f8417ac9967667ef83342e8d1)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37454975198/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- navidrome
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- navidrome
