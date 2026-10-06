@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.caido-server-auth: 0.1.2 -> 0.1.3, python3Packages.caido-sdk-client: 0.3.1 -> 0.3.2
-Date: Tue, 06 Oct 2026 22:12:59 +0000
-Message-ID: <571047.merged.1791324779@nixpkgs.nixlore.dev>
-In-Reply-To: <571047@nixpkgs.nixlore.dev>
-References: <571047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archipelago: 0.6.7 -> 0.6.8
+Date: Tue, 06 Oct 2026 22:15:26 +0000
+Message-ID: <570958.merged.1791324926@nixpkgs.nixlore.dev>
+In-Reply-To: <570958@nixpkgs.nixlore.dev>
+References: <570958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570958
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da14957ea2607a5d2df519cb514e60bf8e54b2f.
+Merged into master as cd44087cf4cdb46604f9edb9de143417e86b897d.
