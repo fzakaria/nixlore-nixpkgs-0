@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart_0_16: 0.16.23 -> 0.16.25
-Date: Tue, 06 Oct 2026 00:23:28 +0000
-Message-ID: <570678.patch.94cfca184fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <570678@nixpkgs.nixlore.dev>
-References: <570678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/paperless: use services.paperless.group option
+Date: Tue, 06 Oct 2026 00:27:09 +0000
+Message-ID: <570679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570678/commits/94cfca184fe57423491ebd15faec683c5a861abf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570679
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart_0_16/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In a previous PR (#550923), many of the changes I made were somehow dropped. I have recovered them from my local dev state and put them into this PR.
 
-diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
-index 6d9ad308b841..4d4018cf561f 100644
---- a/pkgs/by-name/st/stalwart_0_16/package.nix
-+++ b/pkgs/by-name/st/stalwart_0_16/package.nix
-@@ -51,7 +51,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "0.16.23";
-+  version = "0.16.25";
- 
-   __structuredAttrs = true;
- 
-@@ -59,10 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "stalwartlabs";
-     repo = "stalwart";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L6Z1MU/WSC5pOFbTi1hGOjlj5P93uAOHoo0lBOPFqSI=";
-+    hash = "sha256-cIghghMc9IpjFt2L6i36BMruqzabShDnDZWX9Bg0Nzs=";
-   };
- 
--  cargoHash = "sha256-c0egLrYBiq+28Roqeq1L9QShtSHz+zJ3zisrm+Ekjdk=";
-+  cargoHash = "sha256-QKgvkXfU7dpVkqYwUaJdVah+jHOHI8v2OnDTB627wXU=";
- 
-   env = {
-     # https://docs.rs/openssl/latest/openssl/#manual
+## Things done
+
+- The `cfg.group` attribute is now used correctly in all relevant locations, and the `defaultUser` attribute has been clarified to `defaultUsername`
+- The `User`, `Group`, and `SupplementaryGroups` fields are now part of the `defaultServiceConfig` to simplify the module
+- The `paperless-manage` script now explicitly sets the group to `cfg.group`
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570679
+base-commit: 313f3dcea47e26098330bdaf1c1114f7cddc8c75
