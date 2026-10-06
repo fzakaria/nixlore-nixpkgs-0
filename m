@@ -1,49 +1,46 @@
-From: "DPDmancul" <DPDmancul@users.noreply.github.com>
+From: "DPDmancul" <davide.peressoni@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayback-machine-archiver: 3.6.0 -> 4.1.0
-Date: Tue, 06 Oct 2026 19:37:28 +0000
-Message-ID: <570992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayback-machine-archiver: 3.6.0 -> 4.1.0
+Date: Tue, 06 Oct 2026 19:37:29 +0000
+Message-ID: <570992.patch.90084e9af050@nixpkgs.nixlore.dev>
+In-Reply-To: <570992@nixpkgs.nixlore.dev>
+References: <570992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570992/commits/90084e9af050b06086cc77e19d14eb1e1a46b007
 X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update wayback-machine-archiver from 3.6.0 to [4.1.0](https://github.com/agude/wayback-machine-archiver/releases/tag/v4.1.0)
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570992
-base-commit: 70e3a84bb7fad8cf9813ab7fb5a0ccefde4f441d
+ pkgs/by-name/wa/wayback-machine-archiver/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wayback-machine-archiver/package.nix b/pkgs/by-name/wa/wayback-machine-archiver/package.nix
+index c2eb04f449e6..468dfc38e08c 100644
+--- a/pkgs/by-name/wa/wayback-machine-archiver/package.nix
++++ b/pkgs/by-name/wa/wayback-machine-archiver/package.nix
+@@ -6,7 +6,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "wayback-machine-archiver";
+-  version = "3.6.0";
++  version = "4.1.0";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -15,12 +15,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "agude";
+     repo = "wayback-machine-archiver";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YIVrz+TUx2SFIDOCR/P+2R3jpXN1K+SM2xyiVL2Hjfo=";
++    sha256 = "sha256-FrMssgfqR+7mCo18DjaimJK4JREdXIG2dRJjOtAgB9k=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
+ 
+   dependencies = with python3Packages; [
++    defusedxml
+     requests
+     python-dotenv
+   ];
