@@ -1,56 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpstorm: 2026.2.0.1 -> 2026.2.3
-Date: Tue, 06 Oct 2026 03:49:29 +0000
-Message-ID: <570739.patch.23d41ca3d2d4@nixpkgs.nixlore.dev>
-In-Reply-To: <570739@nixpkgs.nixlore.dev>
-References: <570739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: request a minimal flake.nix
+Date: Tue, 06 Oct 2026 03:50:47 +0000
+Message-ID: <570710.c6008959205@nixpkgs.nixlore.dev>
+In-Reply-To: <570710@nixpkgs.nixlore.dev>
+References: <570710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570739/commits/23d41ca3d2d470bcb91e4351130d1b5908441d3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570710#issuecomment-6008959205
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpstorm/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Not sure if having users create one off repos with a flake.nix scales in a way that makes GitHub devs happy. I know that nix has already caused scaling issues https://github.com/NixOS/nix-installer-action/issues/16#issuecomment-5860725250
 
-diff --git a/pkgs/by-name/ph/phpstorm/package.nix b/pkgs/by-name/ph/phpstorm/package.nix
-index 23b0d0b4ccac..a6a14c78a8b7 100644
---- a/pkgs/by-name/ph/phpstorm/package.nix
-+++ b/pkgs/by-name/ph/phpstorm/package.nix
-@@ -14,16 +14,16 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.0.1.tar.gz";
--      hash = "sha256-SZr1Qd3ISuTsMuuoLFc0O79kvPMrSz26PmLeKvRJLbQ=";
-+      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.3.tar.gz";
-+      hash = "sha256-2frTIFkvrCXkR1PvA6j2iob3714Oif/IaZGwRnsae4c=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.0.1-aarch64.tar.gz";
--      hash = "sha256-W+59PmLs47hhAtjbM+4ARb1WQS1MmPiL/GuIoQ887mU=";
-+      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.3-aarch64.tar.gz";
-+      hash = "sha256-mDeMiX3IviQ4xPzMOj5tw87krP0aVEArXDqSqFb8/WY=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.0.1-aarch64.dmg";
--      hash = "sha256-fI60xJ94onmXAzJBy3+GUHnJH+/ukQTCuU2j3s1ZI5o=";
-+      url = "https://download.jetbrains.com/webide/PhpStorm-2026.2.3-aarch64.dmg";
-+      hash = "sha256-kgetXR/G4rb6BvtvQbgk5kWW4bFkdd8i8OIHplT433M=";
-     };
-   };
-   # update-script-end: urls
-@@ -37,8 +37,8 @@ jetbrains.mkJetBrainsProduct {
-   product = "PhpStorm";
- 
-   # update-script-start: version
--  version = "2026.2.0.1";
--  buildNumber = "262.8665.325";
-+  version = "2026.2.3";
-+  buildNumber = "262.10968.76";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+IMO including a code hunk or a pastebin link seems to be a common practice I've seen in other repos. Will defer to reviewers tho as to what would be best for nix. :)
