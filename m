@@ -1,93 +1,30 @@
-From: "Ali Heydari" <aliheidary1381@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: add fermyon-spin support
-Date: Tue, 06 Oct 2026 04:21:36 +0000
-Message-ID: <570747.patch.e9e46ca432df@nixpkgs.nixlore.dev>
-In-Reply-To: <570747@nixpkgs.nixlore.dev>
-References: <570747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes-tui: 0.9.0 -> 1.3.0
+Date: Tue, 06 Oct 2026 04:29:56 +0000
+Message-ID: <570730.c6009357133@nixpkgs.nixlore.dev>
+In-Reply-To: <570730@nixpkgs.nixlore.dev>
+References: <570730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570747/commits/e9e46ca432df2b247cd0f7d6ce1a672da4b841de
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570730#issuecomment-6009357133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crun/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/cr/crun/package.nix b/pkgs/by-name/cr/crun/package.nix
-index 6c0620bb0716..c24fadae5ffa 100644
---- a/pkgs/by-name/cr/crun/package.nix
-+++ b/pkgs/by-name/cr/crun/package.nix
-@@ -19,8 +19,11 @@
-   wasmedge,
-   wasmer,
-   wasmtime,
-+  pkgsStatic,
-+  fermyon-spin ? pkgsStatic.fermyon-spin,
-   withLibkrun ? lib.meta.availableOn stdenv.hostPlatform libkrun,
-   withLibkrunSEV ? false,
-+  withSpin ? false,
-   withWamr ? false,
-   withWasmedge ? false,
-   withWasmer ? false,
-@@ -28,10 +31,6 @@
- }:
- 
- let
--  wamrShared = wamr.overrideAttrs (old: {
--    cmakeFlags = (old.cmakeFlags or [ ]) ++ [ "-DBUILD_SHARED_LIBS=ON" ];
--  });
--
-   # these tests require additional permissions
-   disabledTests = [
-     "test_capabilities.py"
-@@ -101,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wasmedge
-   ]
-   ++ lib.optionals withWamr [
--    wamrShared
-+    wamr
-   ]
-   ++ lib.optionals withWasmer [
-     wasmer
-@@ -122,14 +121,16 @@ stdenv.mkDerivation (finalAttrs: {
-     ]
-     ++ lib.optionals withWasmtime [
-       "--with-wasmtime"
-+    ]
-+    ++ lib.optionals withSpin [
-+      "--with-spin"
-     ];
- 
-   enableParallelBuilding = true;
-   strictDeps = true;
- 
-   env = {
--    # wamr.c calls two functions directly instead of via dlsym (upstream bug)
--    NIX_LDFLAGS = "-lcriu" + lib.optionalString withWamr " -liwasm";
-+    NIX_LDFLAGS = "-lcriu";
-   };
- 
-   # we need this before autoreconfHook does its thing in order to initialize
-@@ -152,7 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString withWamr ''
-     substituteInPlace src/libcrun/handlers/wamr.c \
--      --replace-fail '"libiwasm.so"' '"${wamrShared}/lib/libiwasm.so"'
-+      --replace-fail '"libiwasm.so"' '"${wamr}/lib/libiwasm.so"'
-   ''
-   + lib.optionalString withWasmedge ''
-     substituteInPlace src/libcrun/handlers/wasmedge.c \
-@@ -165,6 +166,10 @@ stdenv.mkDerivation (finalAttrs: {
-   + lib.optionalString withWasmtime ''
-     substituteInPlace src/libcrun/handlers/wasmtime.c \
-       --replace-fail '"libwasmtime.so"' '"${wasmtime.lib}/lib/libwasmtime.so"'
-+  ''
-+  + lib.optionalString withSpin ''
-+    substituteInPlace src/libcrun/handlers/spin.c \
-+      --replace-fail '"/usr/local/bin/spin"' '"${fermyon-spin}/bin/spin"'
-   '';
- 
-   doCheck = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
