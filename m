@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rip2: 0.9.6 -> 0.9.7
-Date: Tue, 06 Oct 2026 05:10:08 +0000
-Message-ID: <570752.patch.19232bab7b65@nixpkgs.nixlore.dev>
-In-Reply-To: <570752@nixpkgs.nixlore.dev>
-References: <570752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartender: 6.5.2 -> 6.6.2
+Date: Tue, 06 Oct 2026 05:12:34 +0000
+Message-ID: <570750.c6009795962@nixpkgs.nixlore.dev>
+In-Reply-To: <570750@nixpkgs.nixlore.dev>
+References: <570750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570752/commits/19232bab7b6591eeb5f30c9caac126b56c06fc17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570750#issuecomment-6009795962
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rip2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
-index f915f223a919..b4f92dab2626 100644
---- a/pkgs/by-name/ri/rip2/package.nix
-+++ b/pkgs/by-name/ri/rip2/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rip2";
--  version = "0.9.6";
-+  version = "0.9.7";
- 
-   src = fetchFromGitHub {
-     owner = "MilesCranmer";
-     repo = "rip2";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cqc9oZSs0JEMEJfHTHBAgN5Y5/zLPInPeQcOthj+EzQ=";
-+    hash = "sha256-vs0t1Ye0M5GwJ0ayzRMutGKHtF806roMdRrW8O8AprQ=";
-   };
- 
--  cargoHash = "sha256-2rlxuxiyPiThOEhwaV3VUGBwKHnPTGKbQ6PPTaP9Rps=";
-+  cargoHash = "sha256-MrXwrxsczSJ2m0Em5/2NRXtkrWKBqXonvOY5L56o/xc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 570750`
+Commit: [`b9f9b760d8fa378fe07ff35a50662146f5de4b11`](https://github.com/NixOS/nixpkgs/commit/b9f9b760d8fa378fe07ff35a50662146f5de4b11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9f9b760d8fa378fe07ff35a50662146f5de4b11..pull/570750/head))
+Merge: [`10427f94d497568b3c55d68e5cedeb32ae5e3229`](https://github.com/NixOS/nixpkgs/commit/10427f94d497568b3c55d68e5cedeb32ae5e3229)
+
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/37417068065/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
+  ' \
+  /nix/store/bj899calgbbjgkr36ar4k4l6jpndc72z-bartender-6.6.2
+```
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- bartender
