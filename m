@@ -1,15 +1,44 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.21.4 -> 2.22.0b2
-Date: Tue, 06 Oct 2026 15:46:30 +0000
-Message-ID: <570826.closed.1791301590@nixpkgs.nixlore.dev>
-In-Reply-To: <570826@nixpkgs.nixlore.dev>
-References: <570826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] searxng: check if we match the required dependencies
+Date: Tue, 06 Oct 2026 15:52:20 +0000
+Message-ID: <570891.c6020071335@nixpkgs.nixlore.dev>
+In-Reply-To: <570891@nixpkgs.nixlore.dev>
+References: <570891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570826
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570891#issuecomment-6020071335
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570891`
+Commit: [`7fda6591154d9509340d203e213f62e4cd4fdab4`](https://github.com/NixOS/nixpkgs/commit/7fda6591154d9509340d203e213f62e4cd4fdab4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fda6591154d9509340d203e213f62e4cd4fdab4..pull/570891/head))
+Merge: [`2b1388b79077ab8261f4abc7369d3bb57eeb97ef`](https://github.com/NixOS/nixpkgs/commit/2b1388b79077ab8261f4abc7369d3bb57eeb97ef)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37490215948/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searxng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- searxng
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- searxng
