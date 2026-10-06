@@ -1,62 +1,78 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: skip sizeof test on musl
-Date: Tue, 06 Oct 2026 16:07:47 +0000
-Message-ID: <570930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: skip sizeof test on musl
+Date: Tue, 06 Oct 2026 16:07:48 +0000
+Message-ID: <570930.patch.1779277ac7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <570930@nixpkgs.nixlore.dev>
+References: <570930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570930/commits/1779277ac7b9271c949f8a59daf6beae43cb370c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libuv 1.53.0 bump (#567464) broke `pkgsMusl.libuv` in checkPhase. That also breaks anything on musl whose build needs cmake, including the `pkgsMusl.pkgsLLVM` toolchain.
+libuv 1.53.0 added test/test-sizeof.c (libuv/libuv#5139), which asserts
+hard-coded sizes for every public struct. The table for __linux__ is
+keyed only on architecture and was recorded against glibc, so it fails
+on musl:
 
-1.53.0 added `test/test-sizeof.c` (libuv/libuv#5139), which checks every public struct against hard-coded sizes. The table for Linux is chosen only by architecture and was recorded against glibc, so it fails on musl:
+    Assertion failed in test/test-sizeof.c on line 871:
+    `sizeof(uv_getnameinfo_t) == (1320)` (544 == 1320)
 
-- **x86_64-musl:** ``sizeof(uv_getnameinfo_t) == (1320)` (544 == 1320)``. `uv_getnameinfo_t` holds `char host[NI_MAXHOST]`. That is 1025 bytes on glibc but 255 on musl, which with padding makes a 776-byte gap. Every other checked size matches glibc on x86_64.
-- **aarch64-musl:** the test aborts earlier, with ``sizeof(uv_loop_t) == (856)` (848 == 856)``. musl's `pthread_mutex_t` is 40 bytes on 64-bit targets, while the aarch64 table expects glibc's 48. I checked this by running the cross-compiled test runner under qemu-user; the same test passes for aarch64-gnu.
+uv_getnameinfo_t embeds `char host[NI_MAXHOST]` and
+`char service[NI_MAXSERV]` (include/uv/unix.h). glibc's netdb.h defines
+NI_MAXHOST as 1025, while musl's defines it as 255 (NI_MAXSERV is 32 in
+both). That is 770 fewer bytes, or 776 after padding the struct to
+8-byte alignment, giving 544 instead of 1320 on x86_64. On x86_64 every
+other checked size matches glibc. On aarch64-musl the test was observed
+to abort earlier, on uv_loop_t:
 
-So correcting the one getnameinfo number would not be enough. This PR skips `sizeof` on musl the same way the package already skips other platform-specific failures. glibc keeps running the test and is not rebuilt.
+    Assertion failed in test/test-sizeof.c on line 842:
+    `sizeof(uv_loop_t) == (856)` (848 == 856)
 
-Skipping the test hides nothing it could catch, but the getnameinfo difference does point at a real upstream problem. 
+This is because musl's pthread_mutex_t is 40 bytes on 64-bit targets,
+while the aarch64 table expects glibc's 48. This was checked by running
+the cross-compiled test runner under qemu-user, where the same test
+passes for aarch64-unknown-linux-gnu. So fixing only the getnameinfo
+number would not be enough.
 
-musl's `netdb.h` only defines `NI_MAXHOST` when `_GNU_SOURCE` or `_BSD_SOURCE` is in effect, and `uv/unix.h` falls back to 1025 otherwise. libuv itself is built with musl's default feature macros (255). A program compiled with, for example, `-D_POSIX_C_SOURCE=200809L` sees a 1320-byte `uv_getnameinfo_t`, with `req->service` and `req->retcode` at other offsets, and reads garbage from them after a synchronous `uv_getnameinfo()`. Building everything from source does not avoid this. glibc is unaffected because its `NI_MAXHOST` matches the fallback. The `sizeof` test is compiled with libuv's own flags, so it cannot detect this on any libc.
+Skipping the test hides nothing it could catch, but the getnameinfo
+difference does point at a real upstream problem. musl's netdb.h only
+defines NI_MAXHOST when _GNU_SOURCE or _BSD_SOURCE is in effect, and
+uv/unix.h falls back to 1025 otherwise. libuv itself is built with
+musl's default feature macros (255), but a consumer compiled with, for
+example, -D_POSIX_C_SOURCE=200809L sees a 1320-byte uv_getnameinfo_t
+with req->service and req->retcode at other offsets, and reads garbage
+from them after a synchronous uv_getnameinfo(). Building everything
+from source does not avoid this, and glibc is unaffected because its
+NI_MAXHOST matches the fallback. The sizeof test is compiled with
+libuv's own flags, so it cannot detect this on any libc.
 
-This PR was LLM assisted.
+Nobody has reported or fixed either issue upstream yet, so skip the
+test on musl the same way the other platform-specific failures are
+skipped.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570930
-base-commit: 4d956f62f6c9fb82f4cfaa197f90a2637cd56196
+ pkgs/by-name/li/libuv/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
+index 2387663eee29..d35e64ead13e 100644
+--- a/pkgs/by-name/li/libuv/package.nix
++++ b/pkgs/by-name/li/libuv/package.nix
+@@ -133,6 +133,13 @@ stdenv.mkDerivation (finalAttrs: {
+         # Aborts (SIGABRT, exit 134)
+         "poll_nested_epoll"
+       ]
++      ++ lib.optionals stdenv.hostPlatform.isMusl [
++        # The expected struct sizes for Linux are recorded against glibc.
++        # uv_getnameinfo_t embeds char host[NI_MAXHOST], which is 1025 on
++        # glibc but 255 on musl, and musl's pthread types differ in size
++        # from glibc's on some architectures (e.g. aarch64).
++        "sizeof"
++      ]
+       ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+         # ENETUNREACH when performed in jailed build env
+         "tcp_connect"
