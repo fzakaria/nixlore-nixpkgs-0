@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: 3.4.16 -> 3.4.18
-Date: Tue, 06 Oct 2026 21:12:18 +0000
-Message-ID: <569951.merged.1791321138@nixpkgs.nixlore.dev>
-In-Reply-To: <569951@nixpkgs.nixlore.dev>
-References: <569951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
+Date: Tue, 06 Oct 2026 21:21:35 +0000
+Message-ID: <569784.c6025685952@nixpkgs.nixlore.dev>
+In-Reply-To: <569784@nixpkgs.nixlore.dev>
+References: <569784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569951
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6025685952
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 28d4abc6bbf51e66211eb4d7fa7d5653df229bb2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569784`
+Commit: `c720063e2145997e7b339ce6316a67635d80e1c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- headroom
+- python314Packages.headroom-ai
+- python313Packages.headroom-ai
