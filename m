@@ -1,19 +1,21 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
-Date: Sun, 04 Oct 2026 07:14:43 +0000
-Message-ID: <534652.rc4176548148@nixpkgs.nixlore.dev>
-In-Reply-To: <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
-References: <534652@nixpkgs.nixlore.dev> <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: 3.2.7 -> 3.2.10
+Date: Tue, 06 Oct 2026 03:12:37 +0000
+Message-ID: <534810.r5423391845@nixpkgs.nixlore.dev>
+In-Reply-To: <534810@nixpkgs.nixlore.dev>
+References: <534810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r4176548148
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534810#pullrequestreview-5423391845
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/stale-conflict.ts b/ci/github-script/stale-conflict.ts
+Approved.
 
-Optional feature, implement it if you want
+`gdcm` is failing on master and this bump fixes it (included in the upstream's update), maybe we can merge this?
 
-You could hide previous nudge comments, like we do this for PRs that cause huge rebuilds (I am not sure if that is true, typing this from memory, but maybe someone else hidden that comment)
+[![](https://hydra-banner.harinn.dev/build/347106367)](https://hydra.nixos.org/build/347106367)
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
