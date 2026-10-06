@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kpt: 1.0.0-beta.55 -> 1.0.1
-Date: Tue, 06 Oct 2026 21:57:30 +0000
-Message-ID: <571082.patch.59fae342e83f@nixpkgs.nixlore.dev>
-In-Reply-To: <571082@nixpkgs.nixlore.dev>
-References: <571082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemdLibs: enable compression
+Date: Tue, 06 Oct 2026 21:57:51 +0000
+Message-ID: <571072.c6026203974@nixpkgs.nixlore.dev>
+In-Reply-To: <571072@nixpkgs.nixlore.dev>
+References: <571072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571082/commits/59fae342e83fe1f4057d43888d513f09dda45c06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571072#issuecomment-6026203974
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kp/kpt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Not sure why the bot requested so many reviewers here, @NixOS/nixpkgs-ci ?
 
-diff --git a/pkgs/by-name/kp/kpt/package.nix b/pkgs/by-name/kp/kpt/package.nix
-index a4a30e4e3057..17f5c9e258a5 100644
---- a/pkgs/by-name/kp/kpt/package.nix
-+++ b/pkgs/by-name/kp/kpt/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kpt";
--  version = "1.0.0-beta.55";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "kptdev";
-     repo = "kpt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MVrJUsMpt1L56ezy2b2G6Aac9kpe4QgfSosR+PeTuBQ=";
-+    hash = "sha256-HHqjBLSS3BYGJEvjgn/42ydRI/rmSrMLIaSZJlVyPV8=";
-   };
- 
--  vendorHash = "sha256-2jJCvBtTiIYmpxA92p8eZnKl1UO74pKr1YFRH14keZY=";
-+  vendorHash = "sha256-G7634QruXFTDEO+hS1GImsvrpMbEn1WabX+E2YW/LlA=";
- 
-   subPackages = [ "." ];
- 
+#516896
