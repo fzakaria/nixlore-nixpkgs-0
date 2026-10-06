@@ -1,87 +1,93 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qt6.qtpim: init at 6.12.0-beta1-unstable-2026-07-06
-Date: Tue, 06 Oct 2026 17:48:00 +0000
-Message-ID: <570955.patch.de59057f71f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] WIP qtorganizer-mkcal: Port to Qt6
+Date: Tue, 06 Oct 2026 17:48:01 +0000
+Message-ID: <570955.patch.86fff23bc984@nixpkgs.nixlore.dev>
 In-Reply-To: <570955@nixpkgs.nixlore.dev>
 References: <570955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955/commits/de59057f71f54ca24ba6ae2ad4b4198a09fb5d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570955/commits/86fff23bc984267480c66717d5d6b4dd45202988
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think they plan on adding this to their release cycle, so it'll be fetched from GitHub & bolted-on like in our Qt5 scope.
+Header changes in Qt6 qtpim, needs a proper patch.
 ---
- pkgs/development/libraries/qt-6/default.nix   | 15 ++++++++++++++
- .../libraries/qt-6/modules/qtpim.nix          | 20 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-6/modules/qtpim.nix
+ pkgs/by-name/qt/qtorganizer-mkcal/package.nix | 40 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 6f1489005a12..be1f1b32e37b 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -6,6 +6,7 @@
-   generateSplicesForMkScope,
-   makeScopeWithSplicing',
-   fetchurl,
-+  fetchFromGitHub,
-   fetchpatch2,
-   makeSetupHook,
-   makeWrapper,
-@@ -24,6 +25,19 @@ let
-   srcs = import ./srcs.nix {
-     inherit fetchurl;
-     mirror = "mirror://qt";
-+  }
-+  // {
-+    # qtpim has no official releases
-+    qtpim = rec {
-+      version = "6.12.0-beta1-unstable-2026-07-06";
-+      src = fetchFromGitHub {
-+        owner = "qt";
-+        repo = "qtpim";
-+        rev = "d03b5f636cd109848eacd8742f972b141805f365";
-+        hash = "sha256-AekhLGv8IOaC4cB1sVmorwiEkj1+fBPpQEMu17S3mNo=";
-+        name = "qtpim-src-${version}";
-+      };
-+    };
+diff --git a/pkgs/by-name/qt/qtorganizer-mkcal/package.nix b/pkgs/by-name/qt/qtorganizer-mkcal/package.nix
+index 15451c6981c4..50a780fff173 100644
+--- a/pkgs/by-name/qt/qtorganizer-mkcal/package.nix
++++ b/pkgs/by-name/qt/qtorganizer-mkcal/package.nix
+@@ -5,7 +5,7 @@
+   unstableGitUpdater,
+   cmake,
+   kdePackages,
+-  libsForQt5,
++  qt6Packages,
+   mkcal,
+   pkg-config,
+   tzdata,
+@@ -22,10 +22,28 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-vycfq5meq+u7Ntv0n1XrcqlZfjU7flfQAi17vZId6Ww=";
    };
  
-   addPackages =
-@@ -93,6 +107,7 @@ let
-       };
-       qtmqtt = callPackage ./modules/qtmqtt.nix { };
-       qtnetworkauth = callPackage ./modules/qtnetworkauth.nix { };
-+      qtpim = callPackage ./modules/qtpim.nix { };
-       qtpositioning = callPackage ./modules/qtpositioning.nix { };
-       qtsensors = callPackage ./modules/qtsensors.nix { };
-       qtserialbus = callPackage ./modules/qtserialbus.nix { };
-diff --git a/pkgs/development/libraries/qt-6/modules/qtpim.nix b/pkgs/development/libraries/qt-6/modules/qtpim.nix
-new file mode 100644
-index 000000000000..0eec9f69e108
---- /dev/null
-+++ b/pkgs/development/libraries/qt-6/modules/qtpim.nix
-@@ -0,0 +1,20 @@
-+{
-+  qtModule,
-+  lib,
-+  qtbase,
-+  qtdeclarative,
-+}:
+-  postPatch = ''
+-    substituteInPlace src/CMakeLists.txt \
+-      --replace-fail 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}/qt5/plugins' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/${libsForQt5.qtbase.qtPluginPrefix}'
+-  '';
++  postPatch =
++    # Use Qt6 things
++    ''
++      substituteInPlace CMakeLists.txt \
++        --replace-fail 'QT_MIN_VERSION "5.6.0"' 'QT_MIN_VERSION "6.0.0"' \
++        --replace-fail 'libmkcal-qt5' 'libmkcal-qt6'
 +
-+qtModule {
-+  pname = "qtpim";
-+
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
-+
-+  cmakeFlags = [
-+    # Does not take part in the release cycles
-+    (lib.cmakeBool "QT_NO_PACKAGE_VERSION_CHECK" true)
-+  ];
-+}
++      substituteInPlace CMakeLists.txt src/CMakeLists.txt tests/CMakeLists.txt \
++        --replace-fail 'Qt5' 'Qt6' \
++        --replace-fail 'KF5' 'KF6'
++    ''
++    # Adapt to Qt6 changes
++    + ''
++      substituteInPlace src/mkcalworker.h \
++        --replace-fail \
++          'QList<QtOrganizer::QOrganizerCollection> collections(QtOrganizer::QOrganizerManager::Error *error) const override' \
++          'QList<QtOrganizer::QOrganizerCollection> collections(QtOrganizer::QOrganizerManager::Error *error) override'
++    ''
++    + ''
++      substituteInPlace src/CMakeLists.txt \
++        --replace-fail 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}/qt5/plugins' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/${qt6Packages.qtbase.qtPluginPrefix}'
++    '';
+ 
+   strictDeps = true;
+ 
+@@ -36,11 +54,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    kdePackages.extra-cmake-modules
+     mkcal
+   ]
+-  ++ (with libsForQt5; [
+-    __internalKF5.kcalendarcore
++  ++ (with kdePackages; [
++    extra-cmake-modules
++    kcalendarcore
++  ])
++  ++ (with qt6Packages; [
+     qtbase
+     qtpim
+   ]);
+@@ -61,8 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       export QT_QPA_PLATFORM=minimal
+       export QT_PLUGIN_PATH=${
+-        listToQtVar libsForQt5.qtbase.qtPluginPrefix (
+-          with libsForQt5;
++        listToQtVar qt6Packages.qtbase.qtPluginPrefix (
++          with qt6Packages;
+           [
+             qtbase
+             qtpim
