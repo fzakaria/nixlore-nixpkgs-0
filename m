@@ -1,15 +1,21 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] php86: init at 8.6.0RC3
-Date: Tue, 06 Oct 2026 19:29:50 +0000
-Message-ID: <570303.c6023904582@nixpkgs.nixlore.dev>
-In-Reply-To: <570303@nixpkgs.nixlore.dev>
-References: <570303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/journald: add namespaces option
+Date: Tue, 06 Oct 2026 19:32:12 +0000
+Message-ID: <570239.r5433635676@nixpkgs.nixlore.dev>
+In-Reply-To: <570239@nixpkgs.nixlore.dev>
+References: <570239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570303#issuecomment-6023904582
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570239#pullrequestreview-5433635676
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I separated trivial cases as they'll be one offs. This PR most likely will have to be tweaked multiple times. It's a pain in a butt keeping it conflict free especially if there are extension updates done in meantime.
+Approved.
+
+Looks good to me.
+
+Would like to give @NixOS/systemd a bit of time to share their thoughts, hence not merging for now.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
