@@ -1,18 +1,46 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sedlex:_3.7_=E2=86=92_3.8.1?=
-Date: Tue, 06 Oct 2026 19:14:16 +0000
-Message-ID: <570981.r5433431019@nixpkgs.nixlore.dev>
-In-Reply-To: <570981@nixpkgs.nixlore.dev>
-References: <570981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tartufo: 6.0.0 -> 6.0.1
+Date: Tue, 06 Oct 2026 19:14:41 +0000
+Message-ID: <570778.c6023645374@nixpkgs.nixlore.dev>
+In-Reply-To: <570778@nixpkgs.nixlore.dev>
+References: <570778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570981#pullrequestreview-5433431019
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570778#issuecomment-6023645374
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 632 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 570778`
+Commit: [`98fc1c880cf29b3512d81a29c962880958be422f`](https://github.com/NixOS/nixpkgs/commit/98fc1c880cf29b3512d81a29c962880958be422f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98fc1c880cf29b3512d81a29c962880958be422f..pull/570778/head))
+Merge: [`a6bb8eac19ad0c09b95b09dc6594989165fb9267`](https://github.com/NixOS/nixpkgs/commit/a6bb8eac19ad0c09b95b09dc6594989165fb9267)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/37516976924/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tartufo
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tartufo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tartufo
