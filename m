@@ -1,16 +1,15 @@
-From: "Mop-u" <Mop-u@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quartus-prime-lite
-Date: Tue, 06 Oct 2026 12:09:26 +0000
-Message-ID: <569588.c6015917959@nixpkgs.nixlore.dev>
-In-Reply-To: <569588@nixpkgs.nixlore.dev>
-References: <569588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greed: 4.5 -> 5.2
+Date: Tue, 06 Oct 2026 12:22:19 +0000
+Message-ID: <569610.merged.1791289339@nixpkgs.nixlore.dev>
+In-Reply-To: <569610@nixpkgs.nixlore.dev>
+References: <569610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569588#issuecomment-6015917959
-X-GitHub-Login: Mop-u
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569610
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you change the user agent to `Alterabot/1.0` the downloads will work again
-https://tangled.org/moppu.dev/moppkgs/blob/main/pkgs/quartus/quartus-unwrapped.nix#L56
+Merged into master as afe869b7192c6caa674e74227031eaa232a062a7.
