@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Tue, 06 Oct 2026 17:44:05 +0000
-Message-ID: <570550.c6022024030@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud*Packages: add eurooffice
+Date: Tue, 06 Oct 2026 17:45:36 +0000
+Message-ID: <570262.c6022049065@nixpkgs.nixlore.dev>
+In-Reply-To: <570262@nixpkgs.nixlore.dev>
+References: <570262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6022024030
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570262#issuecomment-6022049065
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is not related to this. This is a tracking issue about packages that bring along their own crypto libraries.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570262 --package nextcloud35.packages.apps.eurooffice`
+Commit: `918347a6daa1054f37903b8a5c276ec11d734a6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud35.packages.apps.eurooffice
