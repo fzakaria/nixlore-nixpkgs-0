@@ -1,15 +1,218 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyprland-config: use Lua 5.5
-Date: Tue, 06 Oct 2026 23:12:43 +0000
-Message-ID: <570973.merged.1791328363@nixpkgs.nixlore.dev>
-In-Reply-To: <570973@nixpkgs.nixlore.dev>
-References: <570973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.django_6: 6.1.1 -> 6.1.2; python3Packages.django_6_0: 6.0.8 -> 6.0.9
+Date: Tue, 06 Oct 2026 23:21:34 +0000
+Message-ID: <570957.c6027251354@nixpkgs.nixlore.dev>
+In-Reply-To: <570957@nixpkgs.nixlore.dev>
+References: <570957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570973
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570957#issuecomment-6027251354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45bd70431cef0e98257c311f84e3dd456ba41e29.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570957`
+Commit: `d5598334e84dd0e0292a2516d682f09fc1739139`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- python313Packages.pysfcgal
+- python314Packages.pysfcgal
+
+  ✅ 187 packages built:
+
+- healthchecks
+- glitchtip
+- inventree
+- authentik
+- lasuite-docs
+- froide
+- linkding
+- froide-govplan
+- lasuite-drive
+- mailman-web (mailmanPackages.web)
+- mailmanPackages.postorius
+- mailmanPackages.hyperkitty
+- lasuite-meet
+- netbox (netbox_4_7)
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents
+- netboxPlugins.netbox-facts
+- netboxPlugins.netbox-floorplan-plugin
+- netboxPlugins.netbox-fms
+- netboxPlugins.netbox-interface-synchronization
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-notices
+- netboxPlugins.netbox-peering-manager
+- netboxPlugins.netbox-plugin-prometheus-sd
+- netboxPlugins.netbox-qrcode
+- netboxPlugins.netbox-reorder-rack
+- netboxPlugins.netbox-rir-manager
+- netboxPlugins.netbox-routing
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-sqids
+- netboxPlugins.netbox-topology-views
+- netboxPlugins.netbox-wdm
+- netboxPlugins.netbox-attachments
+- netboxPlugins.netbox-bgp
+- netboxPlugins.netbox-cable-labels
+- pdfding
+- netboxPlugins.netbox-contract
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-custom-objects
+- python313Packages.deal
+- python313Packages.django-countries
+- python313Packages.django-allauth
+- python313Packages.django-dynamic-preferences
+- python313Packages.django-filter
+- python313Packages.django-graphiql-debug-toolbar
+- python313Packages.django-i18nfield
+- python313Packages.dj-rest-auth
+- python313Packages.django-login-required-middleware
+- python313Packages.django-mailman3
+- python313Packages.django-mcp-server
+- python313Packages.django-modelcluster
+- python313Packages.django-oauth-toolkit
+- python313Packages.django-payments
+- python313Packages.django-phonenumber-field
+- python313Packages.django-postgresql-netfields
+- python313Packages.django-pydantic-field
+- python313Packages.django-rest-auth
+- python313Packages.django-rest-knox
+- peering-manager
+- python313Packages.django-rest-polymorphic
+- python313Packages.django-lasuite
+- python313Packages.django-tables2
+- python313Packages.django-taggit
+- python313Packages.django-timezone-field
+- python313Packages.django-two-factor-auth
+- python313Packages.django_6
+- python313Packages.django_6_0
+- python313Packages.djangorestframework
+- python313Packages.djangorestframework-api-key
+- python313Packages.djangorestframework-camel-case
+- python313Packages.djangorestframework-csv
+- pretalx
+- python313Packages.djangorestframework-dataclasses
+- python313Packages.djangorestframework-jsonp
+- python313Packages.djangorestframework-recursive
+- python313Packages.djangorestframework-simplejwt
+- python313Packages.djoser
+- python313Packages.django-filingcabinet
+- python313Packages.drf-flex-fields
+- python313Packages.drf-jwt
+- python313Packages.drf-nested-routers
+- python313Packages.drf-orjson-renderer
+- python313Packages.drf-pydantic
+- python313Packages.drf-spectacular
+- python313Packages.drf-standardized-errors
+- python313Packages.drf-ujson2
+- python313Packages.drf-writable-nested
+- python313Packages.drf-yasg
+- python313Packages.drf-extra-fields
+- python313Packages.icontract
+- python313Packages.graphene-django
+- python313Packages.mozilla-django-oidc
+- python313Packages.nested-multipart-parser
+- python313Packages.permissionedforms
+- python313Packages.django-celery-beat
+- python313Packages.django-structlog
+- python313Packages.pylddwrap
+- python313Packages.rules
+- python313Packages.modelsearch
+- python313Packages.pylint-django
+- python313Packages.vaa
+- python313Packages.swh-auth
+- python313Packages.swh-scanner
+- python313Packages.swh-web-client
+- python313Packages.wagtail-factories
+- python313Packages.wagtail-localize
+- python313Packages.wagtail
+- python314Packages.dj-rest-auth
+- python313Packages.wagtail-modeladmin
+- python314Packages.django-countries
+- python314Packages.django-dynamic-preferences
+- python314Packages.django-filingcabinet
+- python314Packages.django-filter
+- python314Packages.django-graphiql-debug-toolbar
+- python314Packages.django-i18nfield
+- python314Packages.django-lasuite
+- python314Packages.django-login-required-middleware
+- python314Packages.django-mailman3
+- python314Packages.django-mcp-server
+- python314Packages.django-modelcluster
+- python314Packages.django-oauth-toolkit
+- python314Packages.django-payments
+- python314Packages.django-phonenumber-field
+- python314Packages.django-postgresql-netfields
+- python314Packages.django-pydantic-field
+- python314Packages.django-rest-auth
+- python314Packages.django-rest-knox
+- python314Packages.django-rest-polymorphic
+- python314Packages.django-rest-registration
+- python314Packages.django-structlog
+- python314Packages.django-tables2
+- python314Packages.django-taggit
+- python314Packages.django-allauth
+- python314Packages.django-timezone-field
+- python314Packages.django_6
+- python314Packages.django-two-factor-auth
+- python314Packages.django_6_0
+- python314Packages.djangorestframework
+- python314Packages.djangorestframework-api-key
+- python314Packages.djangorestframework-camel-case
+- python314Packages.djangorestframework-csv
+- python314Packages.djangorestframework-dataclasses
+- python314Packages.djangorestframework-guardian
+- python314Packages.djangorestframework-jsonp
+- python314Packages.djangorestframework-recursive
+- python314Packages.djangorestframework-simplejwt
+- python314Packages.djoser
+- python314Packages.drf-flex-fields
+- python314Packages.drf-jwt
+- python314Packages.drf-nested-routers
+- python314Packages.drf-orjson-renderer
+- python314Packages.drf-pydantic
+- python314Packages.drf-spectacular
+- python314Packages.drf-standardized-errors
+- python314Packages.drf-ujson2
+- python314Packages.drf-writable-nested
+- python314Packages.drf-yasg
+- python314Packages.graphene-django
+- python314Packages.icontract
+- python313Packages.django-rest-registration
+- python314Packages.modelsearch
+- python314Packages.nested-multipart-parser
+- python314Packages.permissionedforms
+- python314Packages.pylddwrap
+- python314Packages.pylint-django
+- python314Packages.rules
+- python314Packages.deal
+- python314Packages.swh-auth
+- python314Packages.swh-web-client
+- python314Packages.vaa
+- python314Packages.drf-extra-fields
+- python314Packages.django-celery-beat
+- python314Packages.wagtail
+- python314Packages.wagtail-modeladmin
+- python313Packages.djangorestframework-guardian
+- python314Packages.wagtail-localize
+- python314Packages.wagtail-factories
+- python314Packages.swh-scanner
+- python314Packages.mozilla-django-oidc
+- swh
+- paperless-ngx
+- weblate
+- tandoor-recipes
