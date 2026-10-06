@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/37] azure-cli-extensions.new-relic: 1.1.0 -> 1.2.0
-Date: Tue, 06 Oct 2026 09:05:25 +0000
-Message-ID: <570816.patch.f602d186ed41@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/37] azure-cli-extensions.stream-analytics: 1.0.5 -> 1.0.6
+Date: Tue, 06 Oct 2026 09:05:26 +0000
+Message-ID: <570816.patch.af5b710825af@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/f602d186ed41273eea231852af6c6fc37a4f0b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/af5b710825afa4d9e1ec82f3fb6aaebb3c7f5a80
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 609c50b8815b..ccb54878d9f7 100644
+index ccb54878d9f7..048d07ef49fd 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -883,9 +883,9 @@
+@@ -1170,9 +1170,9 @@
    },
-   "new-relic": {
-     "pname": "new-relic",
--    "version": "1.1.0",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/new_relic-1.1.0-py3-none-any.whl",
--    "hash": "sha256-bwmP1OWX9ggv0KHEx8u0C7qS+XR4lJXDpeYykoKm0Y0=",
-+    "version": "1.2.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/new_relic-1.2.0-py3-none-any.whl",
-+    "hash": "sha256-xvT8mSJDNr4u4cfsfBvxRAVld0UCLw6Q9yUHvWfCqQw=",
-     "description": "Microsoft Azure Command-Line Tools NewRelic Extension"
+   "stream-analytics": {
+     "pname": "stream-analytics",
+-    "version": "1.0.5",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/stream_analytics-1.0.5-py3-none-any.whl",
+-    "hash": "sha256-uIGEQu77eRFuo2J7WRhEmytTPO9LJQ4F3Uy+qcbDxQE=",
++    "version": "1.0.6",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/stream_analytics-1.0.6-py3-none-any.whl",
++    "hash": "sha256-4DqtDISA9KFhcLd9QU/5ni9VEp+1t8qHdijjzA1GWqM=",
+     "description": "Microsoft Azure Command-Line Tools StreamAnalyticsManagementClient Extension"
    },
-   "next": {
+   "subscription": {
