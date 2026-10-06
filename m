@@ -1,49 +1,40 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php86Extensions.msgpack: mark broken
-Date: Tue, 06 Oct 2026 20:15:07 +0000
-Message-ID: <571022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php86Extensions.msgpack: mark broken
+Date: Tue, 06 Oct 2026 20:15:08 +0000
+Message-ID: <571022.patch.d61da723d702@nixpkgs.nixlore.dev>
+In-Reply-To: <571022@nixpkgs.nixlore.dev>
+References: <571022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571022/commits/d61da723d7023a0b05613dabeedbce730947fe0a
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In preparation for https://github.com/NixOS/nixpkgs/pull/570303
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571022
-base-commit: da8520a920df7e12c645152773d75db9fdf249eb
+ pkgs/development/php-packages/msgpack/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/php-packages/msgpack/default.nix b/pkgs/development/php-packages/msgpack/default.nix
+index df746a99829b..d5284836973a 100644
+--- a/pkgs/development/php-packages/msgpack/default.nix
++++ b/pkgs/development/php-packages/msgpack/default.nix
+@@ -1,4 +1,8 @@
+-{ buildPecl, lib }:
++{
++  buildPecl,
++  lib,
++  php,
++}:
+ 
+ buildPecl rec {
+   version = "3.0.0";
+@@ -7,6 +11,7 @@ buildPecl rec {
+   sha256 = "sha256-VTBqhHl9OZxrJpGB7EhGNPGL6hMwu9nXQFBDxZfeac0=";
+ 
+   meta = {
++    broken = lib.versionAtLeast php.version "8.6";
+     changelog = "https://pecl.php.net/package-info.php?package=msgpack&version=${version}";
+     description = "PHP extension for interfacing with MessagePack";
+     homepage = "https://github.com/msgpack/msgpack-php";
