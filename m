@@ -1,32 +1,32 @@
 From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] virtualboxGuestAdditions: use package override when loading kernel package
-Date: Tue, 06 Oct 2026 11:04:43 +0000
-Message-ID: <570842.patch.63f351137136@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] virtualboxGuestAdditions: Add support for 6.12.112
+Date: Tue, 06 Oct 2026 11:04:44 +0000
+Message-ID: <570842.patch.db3be44ea6fa@nixpkgs.nixlore.dev>
 In-Reply-To: <570842@nixpkgs.nixlore.dev>
 References: <570842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570842/commits/63f351137136b3686e320226ecc2c25d857f8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570842/commits/db3be44ea6fa546569be4bd3b13476cf47482908
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15c689c7e088d31d793e888043498bcc3047b9d0)
+(cherry picked from commit 84c6abd42a5be6d7945efc40bb073f5a5debf4a4)
 ---
- nixos/modules/hardware/video/virtualbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../virtualization/virtualbox/guest-additions/default.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/hardware/video/virtualbox.nix b/nixos/modules/hardware/video/virtualbox.nix
-index 614613d82d80..f13fcb2fa54c 100644
---- a/nixos/modules/hardware/video/virtualbox.nix
-+++ b/nixos/modules/hardware/video/virtualbox.nix
-@@ -15,7 +15,7 @@ in
-     ];
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 60a5f2b0c454..7818d6ecda30 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -101,6 +101,8 @@ stdenv.mkDerivation {
+     substituteInPlace ./src/vboxguest-${virtualboxVersion}_NixOS/vboxvideo/vbox_fb.c \
+       --replace-fail "RTLNX_VER_MIN(6,19,0) || RTLNX_VER_RANGE(6,12,103, 6,13,0)" \
+       "RTLNX_VER_MIN(6,19,0) || RTLNX_VER_RANGE(6,12,103, 6,13,0) || RTLNX_VER_RANGE(6,6,152, 6,6,999) || RTLNX_VER_RANGE(6,18,44, 6,18,999)"
++
++    sed -i '0,/RTLNX_VER_MIN(6,19,0)/s//RTLNX_VER_MIN(6,19,0) || RTLNX_VER_RANGE(6,12,112, 6,12,999) || RTLNX_VER_RANGE(6,18,55, 6,18,999)/' ./src/vboxguest-${virtualboxVersion}_NixOS/vboxvideo/vbox_main.c
+   '';
  
-     boot.extraModulePackages = [
--      kernelPackages.virtualboxGuestAdditions
-+      config.virtualisation.virtualbox.guest.package
-     ];
-   };
- }
+   buildPhase = ''
