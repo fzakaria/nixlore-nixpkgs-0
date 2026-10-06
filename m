@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: 0.16.4 -> 0.16.5
-Date: Tue, 06 Oct 2026 12:43:08 +0000
-Message-ID: <570493.merged.1791290588@nixpkgs.nixlore.dev>
-In-Reply-To: <570493@nixpkgs.nixlore.dev>
-References: <570493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] signal-desktop: 8.28.0 -> 8.29.0
+Date: Tue, 06 Oct 2026 12:44:04 +0000
+Message-ID: <570504.r5428512391@nixpkgs.nixlore.dev>
+In-Reply-To: <570504@nixpkgs.nixlore.dev>
+References: <570504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570493
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570504#pullrequestreview-5428512391
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d450b0bf7d00cff285bf4b1fa12d29c8364c6143.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
