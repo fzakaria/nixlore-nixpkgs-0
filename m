@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/37] azure-cli-extensions.mission: init at 1.0.0
-Date: Tue, 06 Oct 2026 09:05:14 +0000
-Message-ID: <570816.patch.3938e5a17f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/37] azure-cli-extensions.edgeoperator: init at 1.0.0b1
+Date: Tue, 06 Oct 2026 09:05:15 +0000
+Message-ID: <570816.patch.e3b26b49893a@nixpkgs.nixlore.dev>
 In-Reply-To: <570816@nixpkgs.nixlore.dev>
 References: <570816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/3938e5a17f3e0b7bf48758c083dcdc03754b0be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570816/commits/e3b26b49893ac059a11a46f5027a00f94f3ab322
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,20 +18,20 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 018945631994..1b186a72588a 100644
+index 1b186a72588a..934930c8343e 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -811,6 +811,13 @@
-     "hash": "sha256-ZQAUxctPWu/2a5vqiF2WjcpeYRgO8EP6FGkcs7AgCgs=",
-     "description": "Support for Azure Migrate preview"
+@@ -482,6 +482,13 @@
+     "hash": "sha256-bFIW0MS8t0ggUMfSU/VQki2VcYYQpALAVoPLGWt5aro=",
+     "description": "Microsoft Azure Command-Line Tools Extension for Azure Front Door Edge Actions"
    },
-+  "mission": {
-+    "pname": "mission",
-+    "version": "1.0.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/mission-1.0.0-py3-none-any.whl",
-+    "hash": "sha256-RL9txTK95Y1l9HtdHqGlY2H85Dov/CTZZ7v29hNaQm0=",
-+    "description": "Microsoft Azure Command-Line Tools Mission Extension"
++  "edgeoperator": {
++    "pname": "edgeoperator",
++    "version": "1.0.0b1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/edgeoperator-1.0.0b1-py3-none-any.whl",
++    "hash": "sha256-Tuzyn/qGjEA08u3TmK0CEJE8L1Nc4wD31tPZonUJmFY=",
++    "description": "Microsoft Azure Command-Line Tools ALDO Extension"
 +  },
-   "mixed-reality": {
-     "pname": "mixed-reality",
-     "version": "1.0.0b1",
+   "edgeorder": {
+     "pname": "edgeorder",
+     "version": "0.1.0",
