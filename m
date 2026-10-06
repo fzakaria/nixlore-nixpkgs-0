@@ -1,61 +1,43 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nix-scheduler-hook: 0.8.0 -> 0.11.0
-Date: Tue, 06 Oct 2026 19:44:04 +0000
-Message-ID: <571000.patch.170f7beb45ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-scheduler-hook: build with clangStdenv
+Date: Tue, 06 Oct 2026 19:44:05 +0000
+Message-ID: <571000.patch.b2d8feaf4e10@nixpkgs.nixlore.dev>
 In-Reply-To: <571000@nixpkgs.nixlore.dev>
 References: <571000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571000/commits/170f7beb45ee3f47fbaa73f9535a75bf891853aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571000/commits/b2d8feaf4e101d3d275214ae2cf15e8cdb51a3d0
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Matches upstream default.nix.
+
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ni/nix-scheduler-hook/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/ni/nix-scheduler-hook/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nix-scheduler-hook/package.nix b/pkgs/by-name/ni/nix-scheduler-hook/package.nix
-index 8cb88e08183a..155911b52c9e 100644
+index 155911b52c9e..e92bdd52f8ce 100644
 --- a/pkgs/by-name/ni/nix-scheduler-hook/package.nix
 +++ b/pkgs/by-name/ni/nix-scheduler-hook/package.nix
-@@ -34,17 +34,15 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nix-scheduler-hook";
--  version = "0.8.0";
-+  version = "0.11.0";
- 
-   src = fetchFromCodeberg {
-     owner = "lisanna";
-     repo = "nix-scheduler-hook";
-     tag = "v${version}";
--    hash = "sha256-QMenfkNvn6bBGdu+d6i533/CkHNS7Tmr40cgl/ks5dk=";
-+    hash = "sha256-IyObnqwCUqD6QqfoBRrjmxmmqikKCoEHK/VtOv8bJ5w=";
+@@ -1,7 +1,7 @@
+ {
+   fetchFromGitHub,
+   fetchFromCodeberg,
+-  stdenv,
++  clangStdenv,
+   lib,
+   nixVersions,
+   meson,
+@@ -32,7 +32,7 @@ let
    };
+   nix = nixVersions.nix_2_34;
+ in
+-stdenv.mkDerivation rec {
++clangStdenv.mkDerivation rec {
+   pname = "nix-scheduler-hook";
+   version = "0.11.0";
  
--  sourceRoot = "source/src";
--
-   nativeBuildInputs = [
-     meson
-     cmake
-@@ -70,7 +68,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    mv nsh $out/bin
-+    mv src/nsh $out/bin
-     mkdir -p $out/lib
-     shopt -s extglob
-     mv subprojects/restclient-cpp/librestclient_cpp.so!(*p) $out/lib
-@@ -84,7 +82,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Nix build hook that forwards builds to job schedulers";
--    homepage = "https://github.com/lisanna-dettwyler/nix-scheduler-hook";
-+    homepage = "https://codeberg.org/lisanna/nix-scheduler-hook";
-     license = lib.licenses.lgpl21;
-     mainProgram = "nsh";
-     maintainers = with lib.maintainers; [ lisanna-dettwyler ];
