@@ -1,29 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Tue, 06 Oct 2026 09:22:03 +0000
-Message-ID: <566013.rc4193603047@nixpkgs.nixlore.dev>
-In-Reply-To: <566013.rc4185978846@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev> <566013.rc4185978846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnixxml: fix invalid unstable version scheme
+Date: Tue, 06 Oct 2026 09:31:38 +0000
+Message-ID: <565855.r5426429951@nixpkgs.nixlore.dev>
+In-Reply-To: <565855@nixpkgs.nixlore.dev>
+References: <565855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013#discussion_r4193603047
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565855#pullrequestreview-5426429951
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -287,22 +287,30 @@ Once complete, you can follow with
-> [...]
-> +    This creates an ext4 partition at `/dev/sda1`, adds the label "nixos"
-> +    and `-i` configures our recommended bytes-per-inode ratio. Leave out
-> +    `-i 8192` if your disk does not hold the Nix store.
-> +
-> +    ::: {.note}
-> +    A Nix store contains a huge amount of small files which can exhaust the
-> +    filesystems default inode allocation quickly. Our recommended ratio comes
-> +    at the cost of having roughly 1.6% less available space.
+Approved.
 
-I like this sentence.
-
-The benefit is a bit unclear in the last part: "This recommended reduced ratio prevents the disk filling up early, but comes at the cost ...."
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
