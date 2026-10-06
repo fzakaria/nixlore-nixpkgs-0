@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarqube-cli: 1.8.0.5274 -> 1.9.0.15656
-Date: Tue, 06 Oct 2026 17:01:21 +0000
-Message-ID: <570919.c6021294195@nixpkgs.nixlore.dev>
-In-Reply-To: <570919@nixpkgs.nixlore.dev>
-References: <570919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apm-cli: 0.32.0 -> 0.33.0
+Date: Tue, 06 Oct 2026 17:04:30 +0000
+Message-ID: <570933.c6021348053@nixpkgs.nixlore.dev>
+In-Reply-To: <570933@nixpkgs.nixlore.dev>
+References: <570933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570919#issuecomment-6021294195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570933#issuecomment-6021348053
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kmjayadeep wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kmjayadeep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kmjayadeep is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 570933`
+Commit: [`b22e9fe7d546527eb95843af24ce967a5dcc1483`](https://github.com/NixOS/nixpkgs/commit/b22e9fe7d546527eb95843af24ce967a5dcc1483) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b22e9fe7d546527eb95843af24ce967a5dcc1483..pull/570933/head))
+Merge: [`77ea260d5e9d6839172fc75904aef0d76bae00c2`](https://github.com/NixOS/nixpkgs/commit/77ea260d5e9d6839172fc75904aef0d76bae00c2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/37499994839/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apm-cli
