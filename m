@@ -1,29 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "KoNickss" <KoNickss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
-Date: Tue, 06 Oct 2026 13:06:59 +0000
-Message-ID: <570459.rc4195626826@nixpkgs.nixlore.dev>
-In-Reply-To: <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
-References: <570459@nixpkgs.nixlore.dev> <570459.patch.fa04572db54e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cups-brother-dcpt300: init at 3.0.2-0
+Date: Tue, 06 Oct 2026 13:07:10 +0000
+Message-ID: <570293.c6016936826@nixpkgs.nixlore.dev>
+In-Reply-To: <570293@nixpkgs.nixlore.dev>
+References: <570293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4195626826
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570293#issuecomment-6016936826
+X-GitHub-Login: KoNickss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
-> @@ -55,29 +59,54 @@ buildPythonPackage rec {
-> [...]
-> +    mkdir -p "$TORCH_EXTENSIONS_DIR"
-> +  '';
-> +
-> +  # Packages for tests
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    ninja
-> +    pytest-xdist # <- disable it to perform tests/perf
-
-usually we should just disable any/all benchmarks to not waste compute on the builders
-
-if `pytest-benchmark` is unused, remove it from comments and the args above
+Thank you so so much!
