@@ -1,41 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradio: remove shared.nix
-Date: Tue, 06 Oct 2026 18:32:09 +0000
-Message-ID: <570936.c6022880102@nixpkgs.nixlore.dev>
-In-Reply-To: <570936@nixpkgs.nixlore.dev>
-References: <570936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfal2: fix enablePluginStatus.dcap (don't rely on dcap.meta.broken)
+Date: Tue, 06 Oct 2026 18:32:53 +0000
+Message-ID: <570894.c6022894163@nixpkgs.nixlore.dev>
+In-Reply-To: <570894@nixpkgs.nixlore.dev>
+References: <570894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570936#issuecomment-6022880102
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570894#issuecomment-6022894163
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ah! Thank you for pointing it out.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570936`
-Commit: `7f548148c85c572df775ed685f6bb79464bdd116`
-
----
-### `x86_64-linux`
-
-  ✅ 15 packages built:
-
-- gnss-sdr
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.bladeRF
-- gnuradioPackages.fosphor
-- gnuradioPackages.gr-difi
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.osmosdr
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- gr-dect2
-- inspectrum
-- qradiolink
-- trunk-recorder
+Addressed.
