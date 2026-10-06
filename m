@@ -1,30 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dblab: 0.51.0 -> 0.52.0
-Date: Tue, 06 Oct 2026 08:54:22 +0000
-Message-ID: <570691.c6012822482@nixpkgs.nixlore.dev>
-In-Reply-To: <570691@nixpkgs.nixlore.dev>
-References: <570691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git: support building from source repositories
+Date: Tue, 06 Oct 2026 08:55:58 +0000
+Message-ID: <570813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570691#issuecomment-6012822482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570813
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+~The release tarball that Nixpkgs uses to build Git includes a pre-generated `configure` file which isn't committed to the Git source code repositories themselves.  Passing the path to `curl-config` using a configure flag only works when that pre-generated configure file already exists.~
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+~Instead of setting the path to `curl-config` with a slightly obscure `configure` flag, include it in nativeBuildInputs so it gets picked up both by Nixpkgs' builds using release tarballs, and also in circumstances where `src` refers a source that doesn't include the pre-generated configure file.  This allows downstream users to override the Nixpkgs git package to reference, say, the tip of upstream Git's "next" branch.~
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+~This commit is cherry-picked from an unmerged commit that was originally included in #567961.~
+
+Repurposed this PR to provide a different solution to the same underlying problem.
+
+The release tarball that Nixpkgs uses to build Git includes a pre-generated `configure` file which isn't committed to the Git source code repositories themselves. Building from a source that doesn't include that file fails, in particular because it can't find the appropriate `curl-config` executable.
+
+Resolve this by (re)building the `configure` file so the configure phase can find `curl-config` appropriately. This allows downstream users to override the Nixpkgs git package to reference, say, the tip of upstream Git's "next" branch.
+
+Additionally, while we're looking at this, rejig handling of the `version` attribute to get it from `finalAttrs` rather than having it defined in a `let` block outside the package definition itself.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570813
+base-commit: 3fddc4c58f8a0995ad5f066a4ca11618f6f542e5
