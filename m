@@ -1,86 +1,30 @@
-From: "Raven Hallsby" <raven@hallsby.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] octavePackages.communications: Provide pkg-config for bootstrap
-Date: Tue, 06 Oct 2026 16:47:13 +0000
-Message-ID: <570937.patch.b3453e86044f@nixpkgs.nixlore.dev>
-In-Reply-To: <570937@nixpkgs.nixlore.dev>
-References: <570937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlinkhub: 0.9.1 -> 0.9.2
+Date: Tue, 06 Oct 2026 16:50:18 +0000
+Message-ID: <570812.c6021107518@nixpkgs.nixlore.dev>
+In-Reply-To: <570812@nixpkgs.nixlore.dev>
+References: <570812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937/commits/b3453e86044f54abe95bba9aa62124413632589f
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570812#issuecomment-6021107518
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg-config provides autoconf macros, e.g., PKG_CHECK_MODULES. These
-are used to find the provided HDF5 library.
+@mikaeladev wants to merge this PR.
 
-Run autoreconfHook so we re-generate all Octave-version-dependent
-files. This fixes the "missing #include <octave/gripes.h>" problem.
-The autoconf script detects gripes.h or errwarn.h and chooses the
-right one.
----
- pkgs/by-name/qr/qrupdate/package.nix           |  6 ++++++
- .../octave-modules/communications/default.nix  | 18 ++++++++++++++++++
- 2 files changed, 24 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mikaeladev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: mikaeladev is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/qr/qrupdate/package.nix b/pkgs/by-name/qr/qrupdate/package.nix
-index f7851bf34926..b362bb7f2fb8 100644
---- a/pkgs/by-name/qr/qrupdate/package.nix
-+++ b/pkgs/by-name/qr/qrupdate/package.nix
-@@ -53,6 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     which
-     gfortran
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # work around for `ld: file not found: @rpath/libquadmath.0.dylib`
-+    # when linking C examples against libgfortran, see
-+    # https://github.com/NixOS/nixpkgs/pull/370526
-+    gfortran.cc
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/development/octave-modules/communications/default.nix b/pkgs/development/octave-modules/communications/default.nix
-index 0083b2b12296..649fdd9780b9 100644
---- a/pkgs/development/octave-modules/communications/default.nix
-+++ b/pkgs/development/octave-modules/communications/default.nix
-@@ -2,6 +2,8 @@
-   buildOctavePackage,
-   lib,
-   fetchurl,
-+  autoreconfHook,
-+  pkg-config,
-   signal,
-   hdf5,
- }:
-@@ -15,6 +17,11 @@ buildOctavePackage rec {
-     sha256 = "sha256-UXaoV45mdmA7n2cB8J3S+/8Nt7uhokyv2MVBm+FK5lw=";
-   };
- 
-+  nativeBuildInputs = [
-+    pkg-config
-+    autoreconfHook
-+  ];
-+
-   buildInputs = [
-     hdf5
-   ];
-@@ -23,6 +30,17 @@ buildOctavePackage rec {
-     signal
-   ];
- 
-+  # autoreconfHook provides an autoreconfPhase that is run as a
-+  # preconfigurePhase, which means it runs AFTER the source is un-tarred, and
-+  # before buildOctavePackage's buildPhase re-tars it up into a format for later
-+  # consumption by Octave's "pkg build" command.
-+  preAutoreconf = ''
-+    pushd src
-+  '';
-+  postAutoreconf = ''
-+    popd
-+  '';
-+
-   meta = {
-     homepage = "https://gnu-octave.github.io/packages/communications/";
-     license = lib.licenses.gpl3Plus;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
