@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: fix 32-bit
-Date: Tue, 06 Oct 2026 12:42:51 +0000
-Message-ID: <570857.merged.1791290571@nixpkgs.nixlore.dev>
-In-Reply-To: <570857@nixpkgs.nixlore.dev>
-References: <570857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-rebuild-ng: don't reexec when target system and host system don't match
+Date: Tue, 06 Oct 2026 12:42:53 +0000
+Message-ID: <570837.c6016503642@nixpkgs.nixlore.dev>
+In-Reply-To: <570837@nixpkgs.nixlore.dev>
+References: <570837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570857
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570837#issuecomment-6016503642
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60815e859f0f01981ac3b24cd0c55323448cfd76.
+I still think this failure mode is strange because it means for some reason `nixos-rebuild-ng` failed to cross-compile? Can you give more details how you're cross-compiling your configuration?
