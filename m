@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 2.6.0 -> 2.7.0
-Date: Tue, 06 Oct 2026 02:16:57 +0000
-Message-ID: <570648.merged.1791253017@nixpkgs.nixlore.dev>
-In-Reply-To: <570648@nixpkgs.nixlore.dev>
-References: <570648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 2.4.0 -> 2.4.1
+Date: Tue, 06 Oct 2026 02:17:14 +0000
+Message-ID: <570700.merged.1791253034@nixpkgs.nixlore.dev>
+In-Reply-To: <570700@nixpkgs.nixlore.dev>
+References: <570700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570700
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61933c8e809f178e3c4cc897b9706d3382b3cdb4.
+Merged into master as b0e5fb063835144e008c2bd5727298f333fa7085.
