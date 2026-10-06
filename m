@@ -1,42 +1,24 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.buildRPackage: don't depend on pname for stripping
-Date: Tue, 06 Oct 2026 10:37:22 +0000
-Message-ID: <570833.patch.c0a203c7c0a7@nixpkgs.nixlore.dev>
-In-Reply-To: <570833@nixpkgs.nixlore.dev>
-References: <570833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nextcloud-client: 34.0.3 -> 34.0.4
+Date: Tue, 06 Oct 2026 10:39:31 +0000
+Message-ID: <570834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570833/commits/c0a203c7c0a7ebfccd259fbd113a49a0336b6a44
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/generic-builder.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #565867.
 
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index e05b735d7901..ab3c2d1c7bea 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -102,11 +102,14 @@ stdenv.mkDerivation (
-       runHook postInstall
-     '';
- 
--    stripDebugList = [
--      "library/${attrs.pname}/libs"
--      # Note: this is non-standard, but some packages do place binaries here via custom install logic (e.g. via install.libs.R)
--      "library/${attrs.pname}/bin"
--    ];
-+    preFixup = ''
-+      for path in "$out"/library/*; do
-+        pkg_name="$(basename "$path")"
-+        stripDebugList+=("library/$pkg_name/libs" "library/$pkg_name/bin")
-+        # Note: the bin directory is non-standard, but some packages do place binaries there
-+        # via custom install logic (e.g. via install.libs.R)
-+      done
-+    '';
- 
-     postFixup = ''
-       if test -e $out/nix-support/propagated-build-inputs; then
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570834
+base-commit: 2ddfcb83657f27095c93bb76287ece8897f50c05
