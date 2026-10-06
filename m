@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.10.10 -> 2.10.11
-Date: Tue, 06 Oct 2026 16:24:17 +0000
-Message-ID: <570354.merged.1791303857@nixpkgs.nixlore.dev>
-In-Reply-To: <570354@nixpkgs.nixlore.dev>
-References: <570354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.10 -> 3.7.11; fix GCC build failure
+Date: Tue, 06 Oct 2026 16:27:59 +0000
+Message-ID: <570300.r5431558072@nixpkgs.nixlore.dev>
+In-Reply-To: <570300@nixpkgs.nixlore.dev>
+References: <570300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570354
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570300#pullrequestreview-5431558072
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4a596d4c45eeac8cb17365f90e6eedf2f3096d7.
+Approved.
+
+Works just fine for me.
+
+Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>
