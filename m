@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] fetchgit: respect user-provided derivationArgs.env
-Date: Tue, 06 Oct 2026 15:26:08 +0000
-Message-ID: <570922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchgit: respect user-provided derivationArgs.env
+Date: Tue, 06 Oct 2026 15:26:09 +0000
+Message-ID: <570922.patch.4066953bdf46@nixpkgs.nixlore.dev>
+In-Reply-To: <570922@nixpkgs.nixlore.dev>
+References: <570922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570922/commits/4066953bdf46316598c688bef359f61aac39e5d5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553631.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 43e5eeb5b82b32bed825131024c85fa36afab5ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/570922
-base-commit: c8f9c1db50429d9ece73effeb4d6114ccec73168
+ pkgs/build-support/fetchgit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 5cf447e37a0d..edcf2d476ebb 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -253,7 +253,7 @@ lib.makeOverridable (
+ 
+           inherit preferLocalBuild meta;
+ 
+-          env = {
++          env = derivationArgs.env or { } // {
+             NIX_PREFETCH_GIT_CHECKOUT_HOOK = finalAttrs.postCheckout;
+           };
+ 
