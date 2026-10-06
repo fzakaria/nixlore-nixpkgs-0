@@ -1,162 +1,183 @@
 From: "chemonke" <chemonke@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.python-constraint: fix metadata error, replace rec with finalAttrs
-Date: Tue, 06 Oct 2026 23:23:44 +0000
-Message-ID: <571099.patch.1d1a508cd17b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.qiskit: 2.4.1 -> 2.5.2, add maintainer, add tests, replace rec with finalAttrs
+Date: Tue, 06 Oct 2026 23:23:45 +0000
+Message-ID: <571099.patch.3ab9f315eb3d@nixpkgs.nixlore.dev>
 In-Reply-To: <571099@nixpkgs.nixlore.dev>
 References: <571099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/1d1a508cd17b53bd7d792d75e8aa5e2658ff2271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099/commits/3ab9f315eb3d1328d6ddfc34d6f944bf2acb1978
 X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-constraint/default.nix             | 51 -------------------
- .../python-constraint2/default.nix            | 51 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 53 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-constraint/default.nix
- create mode 100644 pkgs/development/python-modules/python-constraint2/default.nix
+ .../python-modules/qiskit/default.nix         | 55 ++++++++++++-------
+ .../python-modules/qiskit/tests.nix           | 38 +++++++++++++
+ 2 files changed, 72 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/qiskit/tests.nix
 
-diff --git a/pkgs/development/python-modules/python-constraint/default.nix b/pkgs/development/python-modules/python-constraint/default.nix
-deleted file mode 100644
-index 8d077559b5ad..000000000000
---- a/pkgs/development/python-modules/python-constraint/default.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  poetry-core,
--  cython,
--  # Check inputs
--  pytestCheckHook,
--  pytest-cov-stub,
--  tomli,
--  pep440,
--}:
--
--buildPythonPackage rec {
--  pname = "python-constraint";
--  version = "2.5.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "python-constraint";
--    repo = "python-constraint";
--    tag = version;
--    hash = "sha256-VTecK82VSDoUOkPnuC+PnQYPjPBsaPeWCqm2st6Wwvg=";
--  };
--
--  build-system = [
--    setuptools
--    poetry-core
--    cython
--  ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--    tomli
--    pep440
--  ];
--
--  disabledTestPaths = [
--    "tests/test_util_benchmark.py"
--  ];
--
--  meta = {
--    description = "Constraint Solving Problem resolver for Python";
--    homepage = "https://labix.org/doc/constraint/";
--    downloadPage = "https://github.com/python-constraint/python-constraint/releases";
--    license = lib.licenses.bsd2;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/development/python-modules/python-constraint2/default.nix b/pkgs/development/python-modules/python-constraint2/default.nix
-new file mode 100644
-index 000000000000..07e5399f5a7f
---- /dev/null
-+++ b/pkgs/development/python-modules/python-constraint2/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index 384efdcfd8d9..6e71538433d4 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -3,40 +3,46 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  callPackage,
++
++  # build
 +  setuptools,
-+  poetry-core,
-+  cython,
-+  # Check inputs
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  tomli,
-+  pep440,
++  setuptools-rust,
+   cargo,
+   rustPlatform,
+   rustc,
+-  libiconv,
++  libiconv, # Darwin
+ 
++  # runtime dependencies
++  numpy,
++  scipy,
++  rustworkx,
+   dill,
++  stevedore,
++  typing-extensions,
++
++  # optional dependencies
+   matplotlib,
+-  numpy,
+-  pillow,
+   pydot,
++  pillow,
+   pylatexenc,
+-  python-constraint,
+-  rustworkx,
+-  scipy,
+   seaborn,
+-  setuptools,
+-  setuptools-rust,
+-  stevedore,
+-  symengine,
+   sympy,
+-  typing-extensions,
+   z3-solver,
++  python-constraint2,
++  symengine,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "qiskit";
+-  version = "2.4.1";
++  version = "2.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Qiskit";
+     repo = "qiskit";
+-    tag = version;
+-    hash = "sha256-Y5JgapafP3lxR7PMNB7+yDoM6vFvSoMZMrpOE2jeemU=";
++    tag = finalAttrs.version;
++    hash = "sha256-pN2JatI27bX0jEw0Y6QrtFFr+WfO+WMMSBYvKbYrmMg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,8 +59,8 @@ buildPythonPackage rec {
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit src pname version;
+-    hash = "sha256-skyZSoYO9XiwQGkgSxRCB3N0+XgDMM5IM9o6KfSG35k=";
++    inherit (finalAttrs) src pname version;
++    hash = "sha256-9pEvbSm28zTtyw20AzEvTCxobtLOPKFM/3DWA2we7S8=";
+   };
+ 
+   dependencies = [
+@@ -69,8 +75,8 @@ buildPythonPackage rec {
+   optional-dependencies = {
+     visualization = [
+       matplotlib
+-      pillow
+       pydot
++      pillow
+       pylatexenc
+       seaborn
+       sympy
+@@ -79,7 +85,7 @@ buildPythonPackage rec {
+       z3-solver
+     ];
+     csp-layout-pass = [
+-      python-constraint
++      python-constraint2
+     ];
+     qpy-compat = [
+       symengine
+@@ -87,6 +93,13 @@ buildPythonPackage rec {
+     ];
+   };
+ 
++  doCheck = false;
++
++  # qiskit tests depend on qiskit-aer; infinie recursion
++  passthru.tests.withAer = callPackage ./tests.nix {
++    qiskit = finalAttrs.finalPackage;
++  };
++
+   pythonImportsCheck = [
+     "qiskit"
+     "qiskit.circuit"
+@@ -103,6 +116,6 @@ buildPythonPackage rec {
+     downloadPage = "https://github.com/QISKit/qiskit/releases";
+     changelog = "https://docs.quantum.ibm.com/api/qiskit/release-notes";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ chemonke ];
+   };
+-}
++})
+diff --git a/pkgs/development/python-modules/qiskit/tests.nix b/pkgs/development/python-modules/qiskit/tests.nix
+new file mode 100644
+index 000000000000..1aa67ddde6ed
+--- /dev/null
++++ b/pkgs/development/python-modules/qiskit/tests.nix
+@@ -0,0 +1,38 @@
++{
++  buildPythonPackage,
++  qiskit,
++  qiskit-aer,
++  stestrCheckHook,
++  ddt,
++  coverage,
++  threadpoolctl,
++  hypothesis,
++  ipython,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "python-constraint2";
-+  version = "2.5.0";
-+  pyproject = true;
++buildPythonPackage {
++  pname = "qiskit-tests";
++  inherit (qiskit) version src;
++  pyproject = false;
 +
-+  src = fetchFromGitHub {
-+    owner = "python-constraint";
-+    repo = "python-constraint";
-+    tag = finalAttrs.version;
-+    hash = "sha256-VTecK82VSDoUOkPnuC+PnQYPjPBsaPeWCqm2st6Wwvg=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    poetry-core
-+    cython
-+  ];
++  dontBuild = true;
++  dontInstall = true;
 +
 +  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+    tomli
-+    pep440
-+  ];
++    qiskit
++    qiskit-aer
++    stestrCheckHook
++    ddt
++    coverage
++    threadpoolctl
++    hypothesis
++    ipython
++  ]
++  ++ qiskit.optional-dependencies.visualization
++  ++ qiskit.optional-dependencies.crosstalk-pass
++  ++ qiskit.optional-dependencies.csp-layout-pass;
 +
-+  disabledTestPaths = [
-+    "tests/test_util_benchmark.py"
-+  ];
-+
-+  meta = {
-+    description = "Constraint Solving Problem resolver for Python";
-+    homepage = "https://labix.org/doc/constraint/";
-+    downloadPage = "https://github.com/python-constraint/python-constraint/releases";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index d47070fb7594..cec6bae6180b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -629,6 +629,7 @@ mapAliases {
-   python-bring-api = throw "python-bring-api was removed because Home Assistant switched to bring-api"; # added 2025-10-03
-   python-broadlink = throw "python-broadlink was removed because Home Assistant switched to broadlink-async"; # added 2025-07-03
-   python-clementine-remote = throw "'python-clementine-remote' was removed because Home Assistant dropped the integration"; # Added 2026-06-04
-+  python-constraint = python-constraint2; # added 2026-10-20
-   python-djvulibre = djvulibre-python; # Added 2026-08-07
-   python-ethtool = throw "'python-ethtool' has been renamed to/replaced by 'ethtool'"; # Converted to throw 2025-10-29
-   python-igraph = throw "'python-igraph' has been renamed to/replaced by 'igraph'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1afc7fbb722f..d63213ca0265 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16915,7 +16915,7 @@ self: super: with self; {
- 
-   python-coinmarketcap = callPackage ../development/python-modules/python-coinmarketcap { };
- 
--  python-constraint = callPackage ../development/python-modules/python-constraint { };
-+  python-constraint2 = callPackage ../development/python-modules/python-constraint2 { };
- 
-   python-creole = callPackage ../development/python-modules/python-creole { };
- 
++  preCheck = ''
++    mv qiskit qiskit-source
++  '';
++}
