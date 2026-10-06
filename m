@@ -1,19 +1,17 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Tue, 06 Oct 2026 16:37:02 +0000
-Message-ID: <570550.c6020883414@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ly: 1.4.1 -> 1.5.0
+Date: Tue, 06 Oct 2026 16:50:07 +0000
+Message-ID: <570102.c6021104771@nixpkgs.nixlore.dev>
+In-Reply-To: <570102@nixpkgs.nixlore.dev>
+References: <570102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6020883414
-X-GitHub-Login: IQubic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570102#issuecomment-6021104771
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just made a related issue where I am failing to update Archipelago https://github.com/NixOS/nixpkgs/issues/570932 This is a Python package and it seems to be using the default Python 3 SSL bindings everywhere. [Python SSL Bindings](https://docs.python.org/3/library/ssl.html)
+> I tested running the binary in a terminal directly, that didn't work (it has never previously). I ran the nixos test interactively and it works fine, animation included. :)
 
-I'm not sure of the best way to update this package, but I'm willing to get advice.
-@pyrox0 I know you also help maintain the Archipelago package. Perhaps you also have some insight here?
-Archipelago's Upstream repo can be found here: https://github.com/ArchipelagoMW/Archipelago/tree/main
+How did you do that?
