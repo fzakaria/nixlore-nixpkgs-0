@@ -1,61 +1,227 @@
-From: "otaconix" <otaconix@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_git-agecrypt_0-unstable-2024-03-11_=E2=86=92_0.?= =?utf-8?q?5.1?=
-Date: Tue, 06 Oct 2026 17:22:11 +0000
-Message-ID: <570945@nixpkgs.nixlore.dev>
+Subject: Tracking: Vendored copies of libz in Rust crates
+Date: Tue, 06 Oct 2026 17:23:27 +0000
+Message-ID: <570946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570945
-X-GitHub-Login: otaconix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570946
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+**The checklists in this issue are *not* actively being maintained. Updating them is fine, but these fixes are primarily being tracked as build failures. It is okay if your PR is not linked to a given checkbox.**
 
-- Unstable (26.11)
+Tracking issue for pre-active fixing of packages affected by https://github.com/NixOS/nixpkgs/pull/537108
 
-### Package name
+This list might contain false-positives, because cargo-auditable is not 100% accurate at recording dependencies.
 
-git-agecrypt
+# Packages
 
-### Upstream version
-
-5.0.1
-
-### Nixpkgs version
-
-0-unstable-2024-03-11
-
-### Changelog
-
-https://github.com/bartei/git-agecrypt/releases/tag/v0.5.1
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@kuznetsss 
+* [ ] `aiken`
+* [ ] `amber-lang`
+* [ ] `amp`
+* [ ] `asfa`
+* [ ] `ashell`
+* [ ] `autokuma`
+* [ ] `av1an-unwrapped`
+* [ ] `bleur`
+* [ ] `blightmud`
+* [ ] `blightmud-tts`
+* [ ] `blockstream-electrs`
+* [ ] `bootc`
+* [ ] `bounty`
+* [ ] `buckle`
+* [ ] `cargo-bisect-rustc`
+* [ ] `cargo-bitbake`
+* [ ] `cargo-c`
+* [ ] `cargo-cache`
+* [ ] `cargo-crev`
+* [ ] `cargo-geiger`
+* [ ] `cargo-leptos`
+* [ ] `cargo-outdated`
+* [ ] `cargo-plumbing`
+* [ ] `cargo-preflight`
+* [ ] `cargo-public-api`
+* [ ] `cargo-release`
+* [ ] `cargo-tarpaulin`
+* [ ] `cargo-udeps`
+* [ ] `cargo-ui`
+* [ ] `cargo-unused-features`
+* [ ] `cargo-vet`
+* [ ] `clipcat`
+* [ ] `cloud-hypervisor`
+* [ ] `cocogitto`
+* [ ] `code2prompt`
+* [ ] `codeberg-cli`
+* [ ] `commit-notifier`
+* [ ] `committed`
+* [ ] `convco`
+* [ ] `couchbase-shell`
+* [ ] `crabz`
+* [ ] `crates-tui`
+* [ ] `delta`
+* [ ] `deno`
+* [ ] `dioxionary`
+* [ ] `dioxus-cli`
+* [ ] `electrs`
+* [ ] `elmPackages.elm-json`
+* [ ] `emissary`
+* [ ] `ethersync`
+* [ ] `fff-mcp`
+* [ ] `finalfrontier`
+* [ ] `framework-tool`
+* [ ] `framework-tool-tui`
+* [ ] `fselect`
+* [ ] `gephgui-wry`
+* [ ] `gex`
+* [ ] `gfold`
+* [ ] `git-absorb`
+* [ ] `git-branchless`
+* [ ] `git-chain`
+* [ ] `git-cliff`
+* [ ] `git-graph`
+* [ ] `git-instafix`
+* [ ] `git-interactive-rebase-tool`
+* [ ] `git-metrics`
+* [ ] `git-ps-rs`
+* [ ] `git-quickfix`
+* [ ] `git-stack`
+* [ ] `git-statuses`
+* [ ] `git-together`
+* [ ] `git-workspace`
+* [ ] `gitlogue`
+* [ ] `gitoxide`
+* [ ] `gitpulsar`
+* [ ] `gitrs`
+* [ ] `gitui`
+* [ ] `goldboot`
+* [ ] `h5v`
+* [ ] `hayabusa-sec`
+* [ ] `hck`
+* [ ] `heatseeker`
+* [ ] `himalaya`
+* [ ] `hk`
+* [ ] `http-nu`
+* [ ] `hurl`
+* [ ] `iay`
+* [ ] `idescriptor`
+* [ ] `ironbar`
+* [ ] `ivyterm`
+* [ ] `josh`
+* [ ] `joshuto`
+* [ ] `journaldriver`
+* [ ] `kafka-delta-ingest`
+* [ ] `kftray`
+* [ ] `klipper-estimator`
+* [ ] `knope`
+* [ ] `koji`
+* [ ] `komac`
+* [ ] `krankerl`
+* [ ] `lan-mouse`
+* [ ] `lapce`
+* [ ] `leftwm-theme`
+* [ ] `leo-lang`
+* [ ] `libsignal-ffi`
+* [ ] `lighthouse`
+* [ ] `lsd`
+* [ ] `lstr`
+* [ ] `lua51Packages.lux-lua`
+* [ ] `lua52Packages.lux-lua`
+* [ ] `lua53Packages.lux-lua`
+* [ ] `lua54Packages.lux-lua`
+* [ ] `lua55Packages.lux-lua`
+* [ ] `luaPackages.lux-lua`
+* [ ] `luajitPackages.lux-lua`
+* [ ] `lux-cli`
+* [ ] `maa-cli`
+* [ ] `matrix-conduit`
+* [ ] `matrix-continuwuity`
+* [ ] `matrix-tuwunel`
+* [ ] `mdbook-plugins`
+* [ ] `meli`
+* [ ] `nbted`
+* [ ] `nodtool`
+* [ ] `nushell`
+* [ ] `nushellPlugins.gstat`
+* [ ] `nushellPlugins.query`
+* [ ] `oci2git`
+* [ ] `openapi-tui`
+* [ ] `packetry`
+* [ ] `packsquash`
+* [ ] `parseable`
+* [ ] `passless`
+* [ ] `pesde`
+* [ ] `pijul`
+* [ ] `pineflash`
+* [ ] `pls`
+* [ ] `polkadot`
+* [ ] `pr-tracker`
+* [ ] `prefetch-npm-deps`
+* [ ] `prisma-engines`
+* [ ] `prisma-engines_6`
+* [ ] `prisma-engines_7`
+* [ ] `prr`
+* [ ] `pullomatic`
+* [ ] `radicle-artifact`
+* [ ] `radicle-httpd`
+* [ ] `rainfrog`
+* [ ] `refinery-cli`
+* [ ] `reindeer`
+* [ ] `release-plz`
+* [ ] `reth`
+* [ ] `rink`
+* [ ] `ripasso-cursive`
+* [ ] `rover`
+* [ ] `rq`
+* [ ] `rsonpath`
+* [ ] `rucola`
+* [ ] `ruffle`
+* [ ] `rustus`
+* [ ] `rye`
+* [ ] `sail`
+* [ ] `schemamap`
+* [ ] `selfci`
+* [ ] `sentry-cli`
+* [ ] `sequoia-git`
+* [ ] `sheldon`
+* [x] `smeagol` #571265
+* [ ] `snowemu`
+* [ ] `solana-agave`
+* [ ] `solana-cli`
+* [ ] `sonic-server`
+* [ ] `spr`
+* [ ] `stalwart`
+* [ ] `stalwart-mail`
+* [ ] `stalwart_0_15`
+* [ ] `stalwart_0_16`
+* [ ] `starship-jj`
+* [ ] `static-web-server`
+* [ ] `stax`
+* [ ] `steel-language-server`
+* [ ] `stgit`
+* [ ] `teamtype`
+* [ ] `tectonic-unwrapped`
+* [ ] `tenere`
+* [ ] `terminal-typeracer`
+* [ ] `tiny-wii-backup-manager`
+* [ ] `tuicr`
+* [ ] `unftp`
+* [ ] `utpm`
+* [ ] `vector`
+* [ ] `wallust`
+* [ ] `wally`
+* [ ] `warpgate`
+* [ ] `weave`
+* [ ] `windmill`
+* [ ] `workset`
+* [ ] `wyvern`
+* [ ] `yek`
+* [ ] `zed-discord-presence`
+* [ ] `zee`
+* [ ] `zellij-unwrapped`
+* [ ] `zenoh-backend-filesystem`
+* [ ] `zenoh-backend-rocksdb`
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/570945
+GitHub: https://github.com/NixOS/nixpkgs/issues/570946
