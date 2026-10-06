@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
-Date: Tue, 06 Oct 2026 08:36:49 +0000
-Message-ID: <569767.c6012546869@nixpkgs.nixlore.dev>
-In-Reply-To: <569767@nixpkgs.nixlore.dev>
-References: <569767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: fix build
+Date: Tue, 06 Oct 2026 08:51:48 +0000
+Message-ID: <569689.merged.1791276708@nixpkgs.nixlore.dev>
+In-Reply-To: <569689@nixpkgs.nixlore.dev>
+References: <569689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#issuecomment-6012546869
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569689
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569767`
-Commit: `74a11a6a81e0ed87e69e7d523a0fa20446dbb5ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python313Packages.vllm-tt-plugin
+Merged into master as 43629f368cad6fe7e1c4b7ede3d73a8d1a9fcaed.
