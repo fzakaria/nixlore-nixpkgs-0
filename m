@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simdjson: 4.6.8 -> 4.6.11
-Date: Mon, 05 Oct 2026 15:42:07 +0000
-Message-ID: <563649.c5997851399@nixpkgs.nixlore.dev>
-In-Reply-To: <563649@nixpkgs.nixlore.dev>
-References: <563649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libvirt: remove unneeded inputs + cleanup
+Date: Tue, 06 Oct 2026 11:56:51 +0000
+Message-ID: <563882.c6015716983@nixpkgs.nixlore.dev>
+In-Reply-To: <563882@nixpkgs.nixlore.dev>
+References: <563882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563649#issuecomment-5997851399
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563882#issuecomment-6015716983
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-563649-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-563649-to-staging-26.05
-git switch --create backport-563649-to-staging-26.05
-git cherry-pick -x 805abd6d513d1db347824f67ea49c420d7358d0d
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563882`
+Commit: `59efd25dd546c1774d36957188e1b18913826664`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- appvm
+- collectd
+- diffoscope
+- field-monitor
+- gnome-boxes
+- libguestfs (python314Packages.guestfs)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.guestfs
+- python313Packages.libvirt-python
+- python314Packages.libvirt-python
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_3_3.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
