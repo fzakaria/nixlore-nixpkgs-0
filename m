@@ -1,17 +1,51 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-08-06 -> 0-unstable-2026-10-17
-Date: Tue, 06 Oct 2026 12:12:07 +0000
-Message-ID: <570847.c6015960427@nixpkgs.nixlore.dev>
-In-Reply-To: <570847@nixpkgs.nixlore.dev>
-References: <570847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efivar: fix 32-bit
+Date: Tue, 06 Oct 2026 12:14:59 +0000
+Message-ID: <570857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570847#issuecomment-6015960427
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570857
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Pulling in a fix for efivar (which has been in an open PR for 6 months) so that it works properly on 32-bit systems. Once this is merged upstream, this fix can be removed.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7706
+Fixes #388309
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/570857
+base-commit: 23c23af477fb49a96dd3dc3db5fa1016e64ca7a5
