@@ -1,19 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: reject prefix/suffix with an empty path segment
-Date: Tue, 06 Oct 2026 12:50:51 +0000
-Message-ID: <548442.c6016642638@nixpkgs.nixlore.dev>
-In-Reply-To: <548442@nixpkgs.nixlore.dev>
-References: <548442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msi-ec: 0-unstable-2025-09-17 -> 0-unstable-2026-08-02
+Date: Tue, 06 Oct 2026 15:17:19 +0000
+Message-ID: <548470.c6019399437@nixpkgs.nixlore.dev>
+In-Reply-To: <548470@nixpkgs.nixlore.dev>
+References: <548470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548442#issuecomment-6016642638
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548470#issuecomment-6019399437
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I will see to rework it to have the possibility to add local exceptions, that was already in my todo list.
-
-> the same variable can need different handling in different context, and it is not sustainable to have every niche fix to be a mass-rebuild.
-
-To be fair, within nixpkgs they are not that many different usages.
+I don't have this hardware to test, but I will trust this as it is a straight forward update and one person claimed that it worked for them.
