@@ -1,42 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wadptr: init at 3.8
-Date: Tue, 06 Oct 2026 02:01:07 +0000
-Message-ID: <570703.c6007789214@nixpkgs.nixlore.dev>
-In-Reply-To: <570703@nixpkgs.nixlore.dev>
-References: <570703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "treewide: drop unused lua input"
+Date: Tue, 06 Oct 2026 02:02:33 +0000
+Message-ID: <570699.c6007804460@nixpkgs.nixlore.dev>
+In-Reply-To: <570699@nixpkgs.nixlore.dev>
+References: <570699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570703#issuecomment-6007789214
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570699#issuecomment-6007804460
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+merging, as the due diligence hasn't been done to be certain this was correct
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+as always, some form of this change can certainly be relanded *after* the due diligence is done to ensure each package is fine
 
-Command: `nixpkgs-review pr 570703`
-Commit: [`683d2532ad2d12d81989a22a7917d247f9330249`](https://github.com/NixOS/nixpkgs/commit/683d2532ad2d12d81989a22a7917d247f9330249) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/683d2532ad2d12d81989a22a7917d247f9330249..pull/570703/head))
-Merge: [`fec059d61fa62bad940f0d352a4404b797b1d13a`](https://github.com/NixOS/nixpkgs/commit/fec059d61fa62bad940f0d352a4404b797b1d13a)
+for whoever wants to reland this: i highly recommend looking at diffoscope for these sorts of changes (unused dependency removals). the easiest way to ensure a dependency is actually unused is to compare the outputs before and after, which diffoscope is great for. if you can do this and see that for each of these, removing lua makes no change to the output (besides self-referencing store paths), you've demonstrated an extremely strong property and there is very little risk of regressions from this change
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/37401516398/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- wadptr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- wadptr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- wadptr
+also, if you want to remove an unused dependency, please aim to understand why it was present in the first place. for example, even if you can show there is no difference in `diffoscope` output, it might be the case that someone added the `lua` dependency to avoid using a vendored lua, and that's no longer working. the correct course of action might be to switch from a vendored lua to a nixpkgs lua. we don't want to go breaking down Chesterton's fence without knowing why it was put there in the first place.
