@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.43.0 -> 0.47.0
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sedlex:_3.7_=E2=86=92_3.8.1?=
 Date: Tue, 06 Oct 2026 19:14:16 +0000
-Message-ID: <570753.merged.1791314056@nixpkgs.nixlore.dev>
-In-Reply-To: <570753@nixpkgs.nixlore.dev>
-References: <570753@nixpkgs.nixlore.dev>
+Message-ID: <570981.r5433431019@nixpkgs.nixlore.dev>
+In-Reply-To: <570981@nixpkgs.nixlore.dev>
+References: <570981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570753
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570981#pullrequestreview-5433431019
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0ad3a307ee7f0b1f4d9dbe18cdf594cc533eeff.
+The PR's base branch is set to `master`, and this PR causes 632 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
