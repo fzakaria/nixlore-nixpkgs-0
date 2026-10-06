@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored OpenSSL libraries
-Date: Tue, 06 Oct 2026 22:03:37 +0000
-Message-ID: <570550.c6026282076@nixpkgs.nixlore.dev>
-In-Reply-To: <570550@nixpkgs.nixlore.dev>
-References: <570550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] webcord: enable darwin support
+Date: Tue, 06 Oct 2026 22:04:42 +0000
+Message-ID: <570058.c6026296773@nixpkgs.nixlore.dev>
+In-Reply-To: <570058@nixpkgs.nixlore.dev>
+References: <570058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6026282076
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570058#issuecomment-6026296773
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a different issue. The way archipelago works, it currently ships a vendored libssl and libcrypto. We can probably substitute them, but the issue you got was a general build error.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7713
