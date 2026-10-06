@@ -1,17 +1,21 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.4.12 -> 3.4.15
-Date: Tue, 06 Oct 2026 19:25:18 +0000
-Message-ID: <570727.r5433560001@nixpkgs.nixlore.dev>
-In-Reply-To: <570727@nixpkgs.nixlore.dev>
-References: <570727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cgdb: update download URL
+Date: Tue, 06 Oct 2026 19:25:54 +0000
+Message-ID: <570729.rc4199574722@nixpkgs.nixlore.dev>
+In-Reply-To: <570729.patch.f27becf6c71e@nixpkgs.nixlore.dev>
+References: <570729@nixpkgs.nixlore.dev> <570729.patch.f27becf6c71e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570727#pullrequestreview-5433560001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570729#discussion_r4199574722
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cg/cgdb/package.nix b/pkgs/by-name/cg/cgdb/package.nix
+> @@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    version = "0.8.0";
+>  
+>    src = fetchurl {
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Let's use fetchFromGitHub.
