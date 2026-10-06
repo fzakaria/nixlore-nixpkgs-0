@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fuse: 0-unstable-2026-09-06 -> 0-unstable-2026-09-26
-Date: Tue, 06 Oct 2026 07:11:49 +0000
-Message-ID: <570790.patch.ed5f9da18165@nixpkgs.nixlore.dev>
-In-Reply-To: <570790@nixpkgs.nixlore.dev>
-References: <570790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 2.17.0 -> 2.18.0
+Date: Tue, 06 Oct 2026 07:13:11 +0000
+Message-ID: <570633.c6011309663@nixpkgs.nixlore.dev>
+In-Reply-To: <570633@nixpkgs.nixlore.dev>
+References: <570633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570790/commits/ed5f9da18165fa2ab588bf31fd604dd3824f0aa6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570633#issuecomment-6011309663
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fuse.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@giomf wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fuse.nix b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-index 9b71cc4056bf..d94d8ceaa6fe 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fuse.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fuse";
--  version = "0-unstable-2026-09-06";
-+  version = "0-unstable-2026-09-26";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fuse-libretro";
--    rev = "958105a90ad2b5825ad002ba563cc3f9f879d763";
--    hash = "sha256-pJbknBsJRlpNujefW6Oll7Dd1khnOyS0cZeNeiIUb4g=";
-+    rev = "e997e2bc32c888348f862f69f2c53babfedf7791";
-+    hash = "sha256-QAHWuyqmlAvzDzJL6qEvTlCfzltbFPZf/XPCvo/TTcE=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: giomf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
