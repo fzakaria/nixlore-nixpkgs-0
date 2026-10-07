@@ -1,60 +1,45 @@
 From: "wt" <wt@qkzy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] qingjian: enable strictDeps and structuredAttrs in all packages
-Date: Wed, 07 Oct 2026 05:45:26 +0000
-Message-ID: <571185.patch.595fa4fed17d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] qingjian: drop unnecessary rec (nixf-diagnose sema)
+Date: Wed, 07 Oct 2026 05:45:27 +0000
+Message-ID: <571185.patch.858b5c8bf6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <571185@nixpkgs.nixlore.dev>
 References: <571185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/595fa4fed17d1a889bfe7077486da4b255b16147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/858b5c8bf6cac22c75d224115073c7c5ca5a8bd9
 X-GitHub-Login: Aozora-Wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required by nixpkgs-vet (NPV-164 / NPV-166) for new packages.
 ---
- pkgs/by-name/fc/fcitx5-qingjian/package.nix | 2 ++
- pkgs/by-name/qi/qingjian-data/package.nix   | 2 ++
- pkgs/by-name/qi/qingjian-server/package.nix | 2 ++
- 3 files changed, 6 insertions(+)
+ pkgs/by-name/fc/fcitx5-qingjian/package.nix | 2 +-
+ pkgs/by-name/qi/qingjian-server/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fc/fcitx5-qingjian/package.nix b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
-index c514b6c49f99..4e8835995f49 100644
+index 4e8835995f49..28e371fea82d 100644
 --- a/pkgs/by-name/fc/fcitx5-qingjian/package.nix
 +++ b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
-@@ -14,6 +14,8 @@
+@@ -13,7 +13,7 @@
+   fetchFromGitHub,
  }:
  
- stdenv.mkDerivation rec {
-+  strictDeps = true;
-+  __structuredAttrs = true;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   strictDeps = true;
+   __structuredAttrs = true;
    pname = "fcitx5-qingjian";
-   version = "0.1.5-unstable-2026-09-29";
- 
-diff --git a/pkgs/by-name/qi/qingjian-data/package.nix b/pkgs/by-name/qi/qingjian-data/package.nix
-index 28328d5e938a..57f397263480 100644
---- a/pkgs/by-name/qi/qingjian-data/package.nix
-+++ b/pkgs/by-name/qi/qingjian-data/package.nix
-@@ -13,6 +13,8 @@
- }:
- 
- stdenv.mkDerivation {
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   pname = "qingjian-data";
-   version = "3"; # upstream release tag data-v3
- 
 diff --git a/pkgs/by-name/qi/qingjian-server/package.nix b/pkgs/by-name/qi/qingjian-server/package.nix
-index 5583522c2a9d..4a8c9a96b398 100644
+index 4a8c9a96b398..09e4b32b8991 100644
 --- a/pkgs/by-name/qi/qingjian-server/package.nix
 +++ b/pkgs/by-name/qi/qingjian-server/package.nix
-@@ -17,6 +17,8 @@
+@@ -16,7 +16,7 @@
+   fetchFromGitHub,
  }:
  
- rustPlatform.buildRustPackage rec {
-+  strictDeps = true;
-+  __structuredAttrs = true;
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   strictDeps = true;
+   __structuredAttrs = true;
    pname = "qingjian-server";
-   version = "0.1.5-unstable-2026-09-29";
- 
