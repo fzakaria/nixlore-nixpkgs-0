@@ -1,44 +1,38 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helixnotes: init at 1.3.6
-Date: Wed, 07 Oct 2026 09:59:30 +0000
-Message-ID: <565459.c6035556989@nixpkgs.nixlore.dev>
-In-Reply-To: <565459@nixpkgs.nixlore.dev>
-References: <565459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 19.3.2 -> 19.4.1
+Date: Wed, 07 Oct 2026 12:52:02 +0000
+Message-ID: <565473.c6038303716@nixpkgs.nixlore.dev>
+In-Reply-To: <565473@nixpkgs.nixlore.dev>
+References: <565473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565459#issuecomment-6035556989
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565473#issuecomment-6038303716
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 565459`
-Commit: [`b4710854dd24ca468294fdee3be57bd1486ab67b`](https://github.com/NixOS/nixpkgs/commit/b4710854dd24ca468294fdee3be57bd1486ab67b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4710854dd24ca468294fdee3be57bd1486ab67b..pull/565459/head))
-Merge: [`18b2c6dcada94945e9e45d68ed3b1234e49d9cf9`](https://github.com/NixOS/nixpkgs/commit/18b2c6dcada94945e9e45d68ed3b1234e49d9cf9)
-
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/37588760185/attempts/1
+Command: `nixpkgs-review pr 565473`
+Commit: `6cf9bacbaf460154a55305057fecc83d891ecf66`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- helixnotes
+  :fast_forward: 2 packages blacklisted:
 
----
-### `aarch64-linux`
-:x: 1 package failed to build:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-- helixnotes
+  :white_check_mark: 7 packages built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- gitaly
+- gitlab
+- gitlab-ee
+- gitlab-elasticsearch-indexer
+- gitlab-pages
+- gitlab-shell
+- gitlab-workhorse
