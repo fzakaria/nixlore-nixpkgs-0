@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.samsung-exlink: 1.1.1 -> 1.1.2
-Date: Wed, 07 Oct 2026 12:24:06 +0000
-Message-ID: <571296.patch.9e0862532b0f@nixpkgs.nixlore.dev>
-In-Reply-To: <571296@nixpkgs.nixlore.dev>
-References: <571296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: use system-libs instead of bundled-libs
+Date: Wed, 07 Oct 2026 12:24:37 +0000
+Message-ID: <571119.c6037841080@nixpkgs.nixlore.dev>
+In-Reply-To: <571119@nixpkgs.nixlore.dev>
+References: <571119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571296/commits/9e0862532b0fc46e34358eb919bdb4e22bd33972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119#issuecomment-6037841080
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/samsung-exlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/samsung-exlink/default.nix b/pkgs/development/python-modules/samsung-exlink/default.nix
-index fe77b6385127..e5ce1be4ef59 100644
---- a/pkgs/development/python-modules/samsung-exlink/default.nix
-+++ b/pkgs/development/python-modules/samsung-exlink/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "samsung-exlink";
--  version = "1.1.1";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "samsung-exlink";
-     tag = finalAttrs.version;
--    hash = "sha256-JnuHinva05/nG93qNYojIe6c/UkjrN2y16Cwi1BnQQM=";
-+    hash = "sha256-/WaMuB31N8b6I5+A0vuQ260XJmP4HuQdrHlJiVsNTYA=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571119 --additional-package nixosTests.garage_2 --additional-package nixosTests.garage_1`
+Commit: `74dafb7f9eb8de50c42719f3f2f00808b1bc2306`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 tests built:
+
+- nixosTests.garage_1.basic
+- nixosTests.garage_1.with-3node-replication
+- nixosTests.garage_2.basic
+- nixosTests.garage_2.with-3node-replication
+
+  ✅ 2 packages built:
+
+- garage (garage_1)
+- garage_2
