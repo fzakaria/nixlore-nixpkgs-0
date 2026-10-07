@@ -1,17 +1,34 @@
-From: "milkyterasi" <milkyterasi@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
-Date: Wed, 07 Oct 2026 21:50:55 +0000
-Message-ID: <571224.r5448806218@nixpkgs.nixlore.dev>
-In-Reply-To: <571224@nixpkgs.nixlore.dev>
-References: <571224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymediamanager: 5.3.3 -> 5.3.4
+Date: Wed, 07 Oct 2026 21:51:22 +0000
+Message-ID: <571456.c6047568761@nixpkgs.nixlore.dev>
+In-Reply-To: <571456@nixpkgs.nixlore.dev>
+References: <571456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224#pullrequestreview-5448806218
-X-GitHub-Login: milkyterasi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571456#issuecomment-6047568761
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: milkyterasi <milkyterasi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571456`
+Commit: `aa4ed3f3c85fd84f9fea0cb211d0dec5e3a491cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinymediamanager
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinymediamanager
