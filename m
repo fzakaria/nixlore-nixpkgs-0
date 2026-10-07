@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-dns: 1.7.2 -> 1.7.3
-Date: Wed, 07 Oct 2026 16:28:36 +0000
-Message-ID: <571378.c6042203289@nixpkgs.nixlore.dev>
-In-Reply-To: <571378@nixpkgs.nixlore.dev>
-References: <571378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-napalm-plugin: 0.3.6 -> 0.3.7
+Date: Wed, 07 Oct 2026 16:28:37 +0000
+Message-ID: <571381.c6042203593@nixpkgs.nixlore.dev>
+In-Reply-To: <571381@nixpkgs.nixlore.dev>
+References: <571381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571378#issuecomment-6042203289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571381#issuecomment-6042203593
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
