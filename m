@@ -1,76 +1,184 @@
 From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] libp2p: init at unstable-2026-06-05
-Date: Wed, 07 Oct 2026 07:01:03 +0000
-Message-ID: <571200.patch.c306c13daf86@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] vapoursynth-bestsource: 13 -> 23
+Date: Wed, 07 Oct 2026 07:01:04 +0000
+Message-ID: <571200.patch.a7b68db18123@nixpkgs.nixlore.dev>
 In-Reply-To: <571200@nixpkgs.nixlore.dev>
 References: <571200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/c306c13daf86a18bfb690f3df3890c44610c2f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/a7b68db181232a9da1d94c19a774f2ec1e99de45
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libp2p/package.nix | 51 ++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/li/libp2p/package.nix
+ .../va/vapoursynth-bestsource/package.nix     | 64 ----------------
+ .../vapoursynth-bestsource/default.nix        | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 75 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/by-name/va/vapoursynth-bestsource/package.nix
+ create mode 100644 pkgs/development/python-modules/vapoursynth-bestsource/default.nix
 
-diff --git a/pkgs/by-name/li/libp2p/package.nix b/pkgs/by-name/li/libp2p/package.nix
+diff --git a/pkgs/by-name/va/vapoursynth-bestsource/package.nix b/pkgs/by-name/va/vapoursynth-bestsource/package.nix
+deleted file mode 100644
+index bff856f32a55..000000000000
+--- a/pkgs/by-name/va/vapoursynth-bestsource/package.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  vapoursynth,
+-  ffmpeg,
+-  xxhash,
+-  gitUpdater,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "vapoursynth-bestsource";
+-  version = "13";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  src = fetchFromGitHub {
+-    fetchSubmodules = true;
+-    owner = "vapoursynth";
+-    repo = "bestsource";
+-    tag = "R${finalAttrs.version}";
+-    hash = "sha256-c+FMFWICDS8Plj6GE2vvhWPmf56Vk10j41HUK1q20/U=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    vapoursynth
+-    (ffmpeg.override { withLcms2 = true; })
+-    xxhash
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace meson.build \
+-      --replace-fail "vapoursynth_dep.get_variable(pkgconfig: 'libdir')" "get_option('libdir')"
+-  '';
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "R";
+-    ignoredVersions = "*-RC*";
+-  };
+-
+-  meta = {
+-    description = "Wrapper library around FFmpeg that ensures sample and frame accurate access to audio and video";
+-    homepage = "https://github.com/vapoursynth/bestsource";
+-    license = with lib.licenses; [
+-      mit
+-      wtfpl
+-      gpl2Plus
+-    ];
+-    maintainers = with lib.maintainers; [ snaki ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/development/python-modules/vapoursynth-bestsource/default.nix b/pkgs/development/python-modules/vapoursynth-bestsource/default.nix
 new file mode 100644
-index 000000000000..fbe7a40624fc
+index 000000000000..4b57c08796a4
 --- /dev/null
-+++ b/pkgs/by-name/li/libp2p/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/vapoursynth-bestsource/default.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
-+  stdenv,
++  pkgs,
++  buildPythonPackage,
 +  fetchFromGitHub,
++  meson-python,
++  ninja,
++  pkg-config,
++  vapoursynth,
++  ffmpeg,
++  xxhash,
++  libp2p,
++  gitUpdater,
++  vulkan-headers,
++  avisynthplus,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libp2p";
-+  version = "unstable-2026-06-05";
++buildPythonPackage (finalAttrs: {
++  pname = "vapoursynth-bestsource";
++  version = "23";
++
++  pyproject = true;
++
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "sekrit-twc";
-+    repo = "libp2p";
-+    rev = "869fa993041f9f3af7d9ac8b10158920c6ddce66";
-+    sha256 = "sha256-84mCTO8MFWAcQ5WVC5W5w1a7caBQnMZ3pfRF6PbuSZg";
++    fetchSubmodules = true;
++    owner = "vapoursynth";
++    repo = "bestsource";
++    tag = "R${finalAttrs.version}";
++    hash = "sha256-ID0s4eIcRC0RKx6i15vufjq+AdSvSnaaUFjdvsvMzBc=";
 +  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
 +
 +  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'p2p_api.o' 'p2p_api.o v210.o'
++    substituteInPlace meson.build --replace-fail avisynthplus avisynth
 +  '';
 +
-+  postBuild = ''
-+    cat > libp2p.pc <<EOF
-+    Name: libp2p
-+    Description: Pack/unpack pixels
-+    Version: ${finalAttrs.version}
-+    Libs: -L$out/lib -lp2p
-+    Cflags: -I$out/include
-+    EOF
-+  '';
++  build-system = [ meson-python ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dt "$out/lib" libp2p.a
-+    install -Dt "$out/include" *.h
-+    install -Dt "$out/lib/pkgconfig" *.pc
-+    runHook postInstall
-+  '';
++  nativeBuildInputs = [
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    vapoursynth
++    (ffmpeg.override { withLcms2 = true; })
++    pkgs.xxhash
++    libp2p
++    vulkan-headers
++    avisynthplus.dev
++  ];
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "R";
++    ignoredVersions = "*-RC*";
++  };
 +
 +  meta = {
-+    description = "Pack/unpack pixels";
-+    homepage = "https://github.com/sekrit-twc/libp2p";
-+    license = lib.licenses.wtfpl;
-+    platforms = with lib.platforms; unix ++ windows;
-+    maintainers = with lib.maintainers; [ rnhmjoj ];
++    description = "Wrapper library around FFmpeg that ensures sample and frame accurate access to audio and video";
++    homepage = "https://github.com/vapoursynth/bestsource";
++    license = with lib.licenses; [
++      mit
++      wtfpl
++      gpl2Plus
++    ];
++    maintainers = with lib.maintainers; [ snaki ];
++    platforms = lib.platforms.all;
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc81a10d33e8..6ef63482a0f4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22674,6 +22674,8 @@ self: super: with self; {
+ 
+   vapoursynth-eedi3 = callPackage ../development/python-modules/vapoursynth-eedi3 { };
+ 
++  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
++
+   variants = callPackage ../development/python-modules/variants { };
+ 
+   varint = callPackage ../development/python-modules/varint { };
