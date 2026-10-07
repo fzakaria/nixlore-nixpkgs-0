@@ -1,70 +1,36 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] tailscale: enable TestSSH and TestExitCodePassthrough
-Date: Wed, 07 Oct 2026 23:48:13 +0000
-Message-ID: <571544.patch.d703a15cb08f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] tailscale: enable TestConnMemoryOverhead
+Date: Wed, 07 Oct 2026 23:48:14 +0000
+Message-ID: <571544.patch.1763b91cc19f@nixpkgs.nixlore.dev>
 In-Reply-To: <571544@nixpkgs.nixlore.dev>
 References: <571544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/d703a15cb08f1f15d0c7657f73a079df495008f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/1763b91cc19f488415d23dbb83df771bad68b27d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both talk to an in-process tailssh server through the system ssh
-client, so provide openssh for the ssh test group. Sessions use the
-login shell from $SHELL when getent is unavailable, so the build user's
-/noshell is not a problem.
-
-Set CI=true for the group, which makes TestSSH skip the same subtests
-upstream skips in its own CI. TestSSH/env cannot pass in the sandbox:
-it expects the session to start in $HOME, which tailssh only does after
-running /usr/bin/true or /bin/true successfully there.
+The test now runs inside testing/synctest, which makes it deterministic;
+it passed ten runs in a row in the sandbox.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 18ad46f026cf..027342a7f2d9 100644
+index 027342a7f2d9..fab07b11188a 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -17,6 +17,7 @@
-   lsof,
-   # check phase tooling
-   gitMinimal,
-+  openssh,
-   # check phase tooling - darwin
-   unixtools,
- 
-@@ -109,11 +110,6 @@ buildGo127Module (finalAttrs: {
-         # remote udp call to 8.8.8.8
-         "TestDefaultInterfacePortable" # net/netutil
- 
--        # launches an ssh server which works when provided openssh
--        # also requires executing commands but nixbld user has /noshell
--        "TestSSH" # ssh/tailssh
--        "TestExitCodePassthrough" # ssh/tailssh
+@@ -98,9 +98,6 @@ buildGo127Module (finalAttrs: {
+   checkFlags =
+     let
+       skippedTests = [
+-        # self reported potentially flakey test
+-        "TestConnMemoryOverhead" # control/controlbase
 -
-         # test for a dev util which helps to fork golang.org/x/crypto/acme
-         # not necessary and fails to match
-         "TestSyncedToUpstream" # tempfork/acme
-@@ -213,7 +209,15 @@ buildGo127Module (finalAttrs: {
-         k8s-operator = { };
-         kube = { };
-         net = { };
--        ssh = {
-+        ssh = old: {
-+          # TestSSH and TestExitCodePassthrough drive the server with an ssh client.
-+          nativeCheckInputs = old.nativeCheckInputs ++ [ openssh ];
-+          env = old.env // {
-+            # Skip the TestSSH subtests that upstream skips in its own CI;
-+            # TestSSH/env expects sessions to start in $HOME, which tailssh
-+            # only does if /usr/bin/true or /bin/true exists.
-+            CI = "true";
-+          };
-           # SSH sessions otherwise get an FHS-style default PATH, which finds
-           # nothing in the sandbox.
-           preCheck = ''
+         # interacts with `/proc/net/route` and need a default route
+         "TestDefaultRouteInterface" # net/netmon
+         "TestRouteLinuxNetlink" # net/netmon
