@@ -1,56 +1,150 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tendedero: init at 1.5.0
-Date: Wed, 07 Oct 2026 12:01:21 +0000
-Message-ID: <571288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tendedero: init at 1.5.0
+Date: Wed, 07 Oct 2026 12:01:22 +0000
+Message-ID: <571288.patch.a9bbb36713e7@nixpkgs.nixlore.dev>
+In-Reply-To: <571288@nixpkgs.nixlore.dev>
+References: <571288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571288/commits/a9bbb36713e78c59c7c374fb6213469cbbc18773
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Tendedero https://github.com/alejandrobujan/tendedero
-```console
-$ nix-build -A tendedero
-/nix/store/0qa90v9qb29mrr77bn6hgyvwjlx82v7d-tendedero-1.5.0
-```
-https://github.com/user-attachments/assets/f6794f33-79f4-4f90-a240-34a15e0836e6
-
-https://github.com/user-attachments/assets/044aedde-147e-4bf7-8494-cf2da49d9bf3
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571288
-base-commit: 9ee383f7eabd19a536e3070ba7ce50b236c6a56b
+ pkgs/by-name/te/tendedero/package.nix | 125 ++++++++++++++++++++++++++
+ 1 file changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/te/tendedero/package.nix
+
+diff --git a/pkgs/by-name/te/tendedero/package.nix b/pkgs/by-name/te/tendedero/package.nix
+new file mode 100644
+index 000000000000..870d78c14904
+--- /dev/null
++++ b/pkgs/by-name/te/tendedero/package.nix
+@@ -0,0 +1,125 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenv,
++  swift,
++  libicns,
++  nix-update-script,
++}:
++
++let
++  infoPlist =
++    version:
++    lib.generators.toPlist { escape = true; } {
++      CFBundleName = "Tendedero";
++      CFBundleDisplayName = "Tendedero";
++      CFBundleIdentifier = "app.tendedero.Tendedero";
++      CFBundleExecutable = "Tendedero";
++      CFBundleIconFile = "Tendedero";
++      CFBundlePackageType = "APPL";
++      CFBundleShortVersionString = version;
++      CFBundleVersion = "1";
++      CFBundleDevelopmentRegion = "en";
++      CFBundleLocalizations = [ ];
++      LSMinimumSystemVersion = "14.0";
++      LSUIElement = true;
++      NSHighResolutionCapable = true;
++      NSDesktopFolderUsageDescription = "Tendedero watches the folder where macOS saves your screenshots so it can hang them on the line.";
++      NSDocumentsFolderUsageDescription = "Tendedero watches the folder you chose so it can hang new images on the line.";
++      NSDownloadsFolderUsageDescription = "Tendedero watches the folder you chose so it can hang new images on the line.";
++    };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tendedero";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = "alejandrobujan";
++    repo = "tendedero";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-b+9oKoNCJiSGy09zqvI0V+uxZjlVxUwXok74MISncFY=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  dontConfigure = true;
++
++  nativeBuildInputs = [
++    swift
++    libicns
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    swiftFiles=()
++    while IFS= read -r -d "" f; do
++      swiftFiles+=("$f")
++    done < <(find Sources -name '*.swift' -print0)
++
++    buildDir="$PWD/build"
++    mkdir -p "$buildDir"
++
++    swiftc \
++      -O \
++      -swift-version 5 \
++      -module-name Tendedero \
++      -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker 26.0 \
++      -framework AppKit \
++      -framework Carbon \
++      -framework Cocoa \
++      -framework Combine \
++      -framework ServiceManagement \
++      -framework SwiftUI \
++      -framework QuartzCore \
++      -framework UniformTypeIdentifiers \
++      "''${swiftFiles[@]}" \
++      -o "$buildDir/Tendedero"
++
++    mkdir $buildDir/Resources
++
++    # Icon
++    iconPng="$buildDir/icon.png"
++    swift scripts/make-icon.swift $iconPng
++    png2icns $buildDir/Resources/Tendedero.icns $iconPng
++
++    # Info.plist
++    printf '%s' ${lib.escapeShellArg (infoPlist finalAttrs.version)} > $buildDir/Info.plist
++    LANGUAGES=""
++    for dir in Sources/Tendedero/Resources/*.lproj; do
++      cp -R "$dir" "$buildDir/Resources/"
++      LANGUAGES="$LANGUAGES<string>$(basename "$dir" .lproj)</string>"
++    done
++    substituteInPlace $buildDir/Info.plist \
++      --replace-fail $'<key>CFBundleLocalizations</key>\n\t<array>\n\n\t</array>' \
++                     $'<key>CFBundleLocalizations</key>\n\t<array>'"''${LANGUAGES}"$'</array>'
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    contents=$out/Applications/Tendedero.app/Contents
++    mkdir -p $contents/MacOS
++
++    mv $buildDir/Info.plist $contents
++    mv $buildDir/Resources $contents
++    mv $buildDir/Tendedero $contents/MacOS
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tiny native macOS app that hangs every screenshot on a line at the top of your screen";
++    homepage = "https://tendedero.app";
++    changelog = "https://github.com/alejandrobujan/tendedero/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    maintainers = with lib.maintainers; [ DimitarNestorov ];
++  };
++})
