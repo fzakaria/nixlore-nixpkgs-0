@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.subarulink: 0.7.19 -> 0.7.21
-Date: Wed, 07 Oct 2026 16:30:05 +0000
-Message-ID: <571402.patch.3b282c811f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.teslemetry-stream: 0.10.0 -> 1.2.0
+Date: Wed, 07 Oct 2026 16:30:06 +0000
+Message-ID: <571402.patch.5286c007faab@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/3b282c811f80ff5465731dfdc8709cdd5f70de35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/5286c007faab70023d5585063ef4df5e58c49f69
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/G-Two/subarulink/releases/tag/v0.7.21
+https://github.com/Teslemetry/python-teslemetry-stream/releases/tag/v1.2.0
 ---
- pkgs/development/python-modules/subarulink/default.nix | 4 ++--
+ pkgs/development/python-modules/teslemetry-stream/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
-index f6a7d7056211..449b1c794328 100644
---- a/pkgs/development/python-modules/subarulink/default.nix
-+++ b/pkgs/development/python-modules/subarulink/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/teslemetry-stream/default.nix b/pkgs/development/python-modules/teslemetry-stream/default.nix
+index cdc2c0f4e875..8f307988a2cd 100644
+--- a/pkgs/development/python-modules/teslemetry-stream/default.nix
++++ b/pkgs/development/python-modules/teslemetry-stream/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "subarulink";
--  version = "0.7.19";
-+  version = "0.7.21";
+   pname = "teslemetry-stream";
+-  version = "0.10.0";
++  version = "1.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "G-Two";
-     repo = "subarulink";
+   src = fetchFromGitHub {
+     owner = "Teslemetry";
+     repo = "python-teslemetry-stream";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-+huEDrcMjCMUKnzL0wfqnpVjIm8zebV3qAq4OWLZ+GU=";
-+    hash = "sha256-l0mHtdbUOoxJZtALDG0MMkp8wRvn2oT/OBOdOi3HKjI=";
+-    hash = "sha256-ko9H0qhstD9VnR5707E9BUdJG2/KGGLsUxQpQ8F28y4=";
++    hash = "sha256-6Dv00IXc92DRs7llGi9G+aRNnKCvGlbisuqVa5F7TD4=";
    };
  
    build-system = [ setuptools ];
