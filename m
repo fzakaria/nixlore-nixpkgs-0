@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 8 - 2026-09-29
-Date: Wed, 07 Oct 2026 06:18:01 +0000
-Message-ID: <568258.merged.1791353881@nixpkgs.nixlore.dev>
-In-Reply-To: <568258@nixpkgs.nixlore.dev>
-References: <568258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
+Date: Wed, 07 Oct 2026 06:26:48 +0000
+Message-ID: <568349.c6032315753@nixpkgs.nixlore.dev>
+In-Reply-To: <568349@nixpkgs.nixlore.dev>
+References: <568349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-6032315753
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2efa67fd26b6df417c33e4603185c701f260dd83.
+> I'd prefer a custom module for this. If I'm not mistaken, the worker process is optional, but kind of necessary to get acceptable latency for picking up new tasks.
+
+For the package or just add options to Nextcloud services ?
