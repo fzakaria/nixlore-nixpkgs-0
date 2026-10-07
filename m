@@ -1,58 +1,91 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Nishimara" <59232119+Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.aiomealie: 2.0.0 -> 2.1.2
+Subject: [PATCH 1/1] zapret: remove usr directory
 Date: Wed, 07 Oct 2026 16:29:13 +0000
-Message-ID: <571402.patch.201261a999b7@nixpkgs.nixlore.dev>
-In-Reply-To: <571402@nixpkgs.nixlore.dev>
-References: <571402@nixpkgs.nixlore.dev>
+Message-ID: <571403.patch.324298d110e2@nixpkgs.nixlore.dev>
+In-Reply-To: <571403@nixpkgs.nixlore.dev>
+References: <571403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/201261a999b78d652ec078f3e8afa69502276852
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571403/commits/324298d110e28dfbbad8da3b466851cafcf2fb1e
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joostlek/python-mealie/releases/tag/v2.1.2
 ---
- pkgs/development/python-modules/aiomealie/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/za/zapret/package.nix | 44 ++++++++++++++++--------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
-index 645bc19812c0..9d8881904d7e 100644
---- a/pkgs/development/python-modules/aiomealie/default.nix
-+++ b/pkgs/development/python-modules/aiomealie/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   aiohttp,
--  aioresponses,
-+  aiointercept,
-   awesomeversion,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
+index 7f073a745712..c621c5b152cb 100644
+--- a/pkgs/by-name/za/zapret/package.nix
++++ b/pkgs/by-name/za/zapret/package.nix
+@@ -47,44 +47,48 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiomealie";
--  version = "2.0.0";
-+  version = "2.1.2";
-   pyproject = true;
+-    mkdir -p $out/usr/share/zapret/init.d/sysv
+-    mkdir -p $out/usr/share/docs
++    # keep $out/usr for backwards compability
++    mkdir -p $out/share $out/usr
++    ln -s ../share $out/usr/share
++
++    mkdir -p $out/share/zapret/init.d/sysv
++    mkdir -p $out/share/docs
  
-   src = fetchFromGitHub {
-     owner = "joostlek";
-     repo = "python-mealie";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5ndyDoRQLpFB680j9n2uMqZS/RoxmIKYUgbculuWWpk=";
-+    hash = "sha256-F9gl+OdTQe6VxZPvFyo8r5GRxO3Ug4juvqje86djFNw=";
-   };
+     cp $src/blockcheck.sh $out/bin/blockcheck
  
-   build-system = [ hatchling ];
-@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
-   ];
+     substituteInPlace $out/bin/blockcheck \
+-      --replace-fail '$(cd "$EXEDIR"; pwd)' "$out/usr/share/zapret"
++      --replace-fail '$(cd "$EXEDIR"; pwd)' "$out/share/zapret"
  
-   nativeCheckInputs = [
--    aioresponses
-+    aiointercept
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
+-    ln -s ../../../bin/blockcheck $out/usr/share/zapret/blockcheck
++    ln -s ../../bin/blockcheck $out/share/zapret/blockcheck
+ 
+-    cp $src/init.d/sysv/functions $out/usr/share/zapret/init.d/sysv/functions
+-    cp $src/init.d/sysv/zapret $out/usr/share/zapret/init.d/sysv/init.d
++    cp $src/init.d/sysv/functions $out/share/zapret/init.d/sysv/functions
++    cp $src/init.d/sysv/zapret $out/share/zapret/init.d/sysv/init.d
+ 
+-    substituteInPlace $out/usr/share/zapret/init.d/sysv/functions \
+-      --replace-fail "/opt/zapret" "\"$out/usr/share/zapret\""
++    substituteInPlace $out/share/zapret/init.d/sysv/functions \
++      --replace-fail "/opt/zapret" "\"$out/share/zapret\""
+ 
+-    touch $out/usr/share/zapret/config
++    touch $out/share/zapret/config
+ 
+-    cp -r $src/docs/* $out/usr/share/docs
++    cp -r $src/docs/* $out/share/docs
+ 
+-    mkdir -p $out/usr/share/zapret/{common,files/fake,ipset}
++    mkdir -p $out/share/zapret/{common,files/fake,ipset}
+ 
+-    cp $src/common/* $out/usr/share/zapret/common
+-    cp $src/files/fake/* $out/usr/share/zapret/files/fake
+-    cp $src/ipset/* $out/usr/share/zapret/ipset
++    cp $src/common/* $out/share/zapret/common
++    cp $src/files/fake/* $out/share/zapret/files/fake
++    cp $src/ipset/* $out/share/zapret/ipset
+ 
+-    rm -f $out/usr/share/zapret/ipset/zapret-hosts-user-exclude.txt.default
++    rm -f $out/share/zapret/ipset/zapret-hosts-user-exclude.txt.default
+ 
+-    mkdir -p $out/usr/share/zapret/nfq
+-    ln -s ../../../../bin/nfqws $out/usr/share/zapret/nfq/nfqws
++    mkdir -p $out/share/zapret/nfq
++    ln -s ../../../bin/nfqws $out/share/zapret/nfq/nfqws
+ 
+     for i in ip2net mdig tpws
+     do
+-      mkdir -p $out/usr/share/zapret/$i
+-      ln -s ../../../../bin/$i $out/usr/share/zapret/$i/$i
++      mkdir -p $out/share/zapret/$i
++      ln -s ../../../bin/$i $out/share/zapret/$i/$i
+     done
+ 
+-    ln -s ../usr/share/zapret/init.d/sysv/init.d $out/bin/zapret
++    ln -s ../share/zapret/init.d/sysv/init.d $out/bin/zapret
+ 
+     runHook postInstall
+   '';
