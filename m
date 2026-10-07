@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "sass1997" <sass1997@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: 261.3 -> 262
-Date: Wed, 07 Oct 2026 18:10:24 +0000
-Message-ID: <559244.c6043939016@nixpkgs.nixlore.dev>
-In-Reply-To: <559244@nixpkgs.nixlore.dev>
-References: <559244@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: macOS 27 Golden Gate permissions issues
+Date: Wed, 07 Oct 2026 20:56:20 +0000
+Message-ID: <559515.c6046693116@nixpkgs.nixlore.dev>
+In-Reply-To: <559515@nixpkgs.nixlore.dev>
+References: <559515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244#issuecomment-6043939016
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559515#issuecomment-6046693116
+X-GitHub-Login: sass1997
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, is the removal of `0003-add-rootprefix-to-lookup-dir-paths.patch` going to mess with this?
+> FWIW the only thing not done is brave fix is not backported. Interested party can propose a backport and ping me after confirming it works, and I will merge it. I am not going to do the backport myself though.
 
-https://github.com/NixOS/nixpkgs/blob/1fb786117ac2bec70a822a95b3f97c8e159bb876/nixos/modules/system/boot/networkd.nix#L4298-L4300
+What is the Status here. Currently Starting Brave each Day by Terminal which works...but isn't nice. Who can takeover here...can I support somehow.
