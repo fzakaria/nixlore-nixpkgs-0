@@ -1,24 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
-Date: Wed, 07 Oct 2026 16:46:54 +0000
-Message-ID: <571327.rc4209561136@nixpkgs.nixlore.dev>
-In-Reply-To: <571327.rc4208745653@nixpkgs.nixlore.dev>
-References: <571327@nixpkgs.nixlore.dev> <571327.rc4208745653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q2repro: move env variable into env
+Date: Wed, 07 Oct 2026 16:49:15 +0000
+Message-ID: <571351.c6042598875@nixpkgs.nixlore.dev>
+In-Reply-To: <571351@nixpkgs.nixlore.dev>
+References: <571351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4209561136
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571351#issuecomment-6042598875
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-> @@ -211,9 +200,7 @@ let
->      gr-modtool = {
->        cmakeEnableFlag = "GR_MODTOOL";
->        pythonRuntime = with python.pkgs; [
-> -        setuptools
->          click
-> -        click-plugins
+> Thanks for addressing this. Can you please make the matching change in the update script?
 
-there were about 20 CLIs in the `$out/bin,` after removing the 'unused' deps, i observed no import errors or module not found error. So, i think this should be fine.
+Thanks for reviewing. Made the change, I hope correctly.
