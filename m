@@ -1,41 +1,15 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 4.3.0 -> 4.4.0
-Date: Wed, 07 Oct 2026 16:41:19 +0000
-Message-ID: <571394.c6042443588@nixpkgs.nixlore.dev>
-In-Reply-To: <571394@nixpkgs.nixlore.dev>
-References: <571394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-napalm-plugin: 0.3.6 -> 0.3.7
+Date: Wed, 07 Oct 2026 16:42:14 +0000
+Message-ID: <571381.merged.1791391334@nixpkgs.nixlore.dev>
+In-Reply-To: <571381@nixpkgs.nixlore.dev>
+References: <571381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571394#issuecomment-6042443588
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571394`
-Commit: `0b3bd92d352c76c59802a948d3b1342e2e1e22e7`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sqlfluff
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- sqlfluff
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- sqlfluff
+Merged into master as 3a15daa91221f95f39d9d1a38e19465d4822ca9b.
