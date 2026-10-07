@@ -1,31 +1,36 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmk: remove redundant strictDeps
-Date: Wed, 07 Oct 2026 18:13:19 +0000
-Message-ID: <571453.patch.f22bd453d876@nixpkgs.nixlore.dev>
-In-Reply-To: <571453@nixpkgs.nixlore.dev>
-References: <571453@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.luigi: fix makeWrapperArgs
+Date: Wed, 07 Oct 2026 18:13:20 +0000
+Message-ID: <571450.patch.de806a493889@nixpkgs.nixlore.dev>
+In-Reply-To: <571450@nixpkgs.nixlore.dev>
+References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571453/commits/f22bd453d876c50f6c076f4addee243332fcaafb
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/de806a49388975b78cfea7c41f0eefb665b1261f
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPythonApplication already sets this.
 ---
- pkgs/by-name/qm/qmk/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/luigi/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qm/qmk/package.nix b/pkgs/by-name/qm/qmk/package.nix
-index 07ce3589c831..bd78dbf345f9 100644
---- a/pkgs/by-name/qm/qmk/package.nix
-+++ b/pkgs/by-name/qm/qmk/package.nix
-@@ -24,7 +24,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   };
+diff --git a/pkgs/development/python-modules/luigi/default.nix b/pkgs/development/python-modules/luigi/default.nix
+index b13cb826c42a..538da4348504 100644
+--- a/pkgs/development/python-modules/luigi/default.nix
++++ b/pkgs/development/python-modules/luigi/default.nix
+@@ -43,7 +43,12 @@ buildPythonPackage (finalAttrs: {
+   doCheck = false;
  
-   __structuredAttrs = true;
--  strictDeps = true;
+   # This enables accessing modules stored in cwd
+-  makeWrapperArgs = [ "--prefix PYTHONPATH . :" ];
++  makeWrapperArgs = [
++    "--prefix"
++    "PYTHONPATH"
++    "."
++    ":"
++  ];
  
-   build-system = with python3Packages; [
-     setuptools
+   meta = {
+     description = "Python package that helps you build complex pipelines of batch jobs";
