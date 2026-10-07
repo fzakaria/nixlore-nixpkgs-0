@@ -1,18 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored copies of libgit2 in Rust crates
-Date: Wed, 07 Oct 2026 08:06:54 +0000
-Message-ID: <570939.c6033734184@nixpkgs.nixlore.dev>
-In-Reply-To: <570939@nixpkgs.nixlore.dev>
-References: <570939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.34 -> 1.18.35
+Date: Wed, 07 Oct 2026 08:21:00 +0000
+Message-ID: <571044.c6033954214@nixpkgs.nixlore.dev>
+In-Reply-To: <571044@nixpkgs.nixlore.dev>
+References: <571044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570939#issuecomment-6033734184
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571044#issuecomment-6033954214
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `krankerl` false positive
-
-I just had a look at it myself, it vendors libgit2, but the crate version is too old to support forced vendoring.
-https://github.com/rust-lang/git2-rs/commit/59a81cac9ada22b5ea6ca2841f5bd1229f1dd659
+Damn i corrected in my integration branch but not in the PR branch. Sorry about that !
