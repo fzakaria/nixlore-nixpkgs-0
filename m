@@ -1,27 +1,49 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nebula: 1.10.3 -> 1.11.2; nixos/nebula: test UDP echo instead of ping
-Date: Wed, 07 Oct 2026 00:10:31 +0000
-Message-ID: <571107.rc4201653192@nixpkgs.nixlore.dev>
-In-Reply-To: <571107.patch.380dacd894b9@nixpkgs.nixlore.dev>
-References: <571107@nixpkgs.nixlore.dev> <571107.patch.380dacd894b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zee: don't use vendored libgit2
+Date: Wed, 07 Oct 2026 00:13:01 +0000
+Message-ID: <571112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571107#discussion_r4201653192
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571112
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nebula/connectivity.nix b/nixos/tests/nebula/connectivity.nix
-> @@ -429,141 +453,126 @@ in
-> [...]
-> -      allowToLighthouse.fail("ping -c3 -W1 10.0.100.3")
-> -      allowToLighthouse.fail("ping -c3 -W1 2001:db8::3")
-> +      udp_succeeds(allowFromLighthouse, "10.0.100.2")
-> +      udp_succeeds(allowFromLighthouse, "2001:db8::2")
-> 
-> -      # allowAny can ping allowFromLighthouse now that allowFromLighthouse pinged it first
-> -      allowAny.wait_until_succeeds("ping -c1 -W1 10.0.100.3", timeout=10)
-> -      allowAny.wait_until_succeeds("ping -c1 -W1 2001:db8::3", timeout=10)
+https://github.com/NixOS/nixpkgs/issues/570939
 
-Here and in some other places, there are no longer separate statements to check connectivity in the reverse direction, since the UDP echo setup bakes that into all of them. (This actually answered one of my initial confusions about the firewall, which was that it seemed like an asymmetric firewall just went away if you pinged across it even once and there wasn't a way to undo that. It makes more sense for the firewall exception to only last for the duration of the particular UDP or TCP exchange.)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571112
+base-commit: 3bfe16d30536361d4fe5ada69b461401c364bf9e
