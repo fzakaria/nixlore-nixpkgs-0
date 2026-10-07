@@ -1,31 +1,29 @@
 From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] vapoursynth-bestsource: 13 -> 23
-Date: Wed, 07 Oct 2026 07:01:04 +0000
-Message-ID: <571200.patch.a7b68db18123@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] vapoursynth-nnedi3cl: drop
+Date: Wed, 07 Oct 2026 07:01:05 +0000
+Message-ID: <571200.patch.76e382d5b98d@nixpkgs.nixlore.dev>
 In-Reply-To: <571200@nixpkgs.nixlore.dev>
 References: <571200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/a7b68db181232a9da1d94c19a774f2ec1e99de45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/76e382d5b98d1e35f0e0d1360a37c2334a5c49ea
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../va/vapoursynth-bestsource/package.nix     | 64 ----------------
- .../vapoursynth-bestsource/default.nix        | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 75 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/by-name/va/vapoursynth-bestsource/package.nix
- create mode 100644 pkgs/development/python-modules/vapoursynth-bestsource/default.nix
+ .../va/vapoursynth-nnedi3cl/package.nix       | 50 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 50 deletions(-)
+ delete mode 100644 pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
 
-diff --git a/pkgs/by-name/va/vapoursynth-bestsource/package.nix b/pkgs/by-name/va/vapoursynth-bestsource/package.nix
+diff --git a/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix b/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
 deleted file mode 100644
-index bff856f32a55..000000000000
---- a/pkgs/by-name/va/vapoursynth-bestsource/package.nix
+index 7161df33ccfd..000000000000
+--- a/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
 +++ /dev/null
-@@ -1,64 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -33,27 +31,21 @@ index bff856f32a55..000000000000
 -  meson,
 -  ninja,
 -  pkg-config,
+-  boost,
 -  vapoursynth,
--  ffmpeg,
--  xxhash,
--  gitUpdater,
+-  opencl-headers,
+-  ocl-icd,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "vapoursynth-bestsource";
--  version = "13";
--
--  outputs = [
--    "out"
--    "dev"
--  ];
+-  pname = "vapoursynth-nnedi3cl";
+-  version = "8";
 -
 -  src = fetchFromGitHub {
--    fetchSubmodules = true;
--    owner = "vapoursynth";
--    repo = "bestsource";
--    tag = "R${finalAttrs.version}";
--    hash = "sha256-c+FMFWICDS8Plj6GE2vvhWPmf56Vk10j41HUK1q20/U=";
+-    owner = "HomeOfVapourSynthEvolution";
+-    repo = "VapourSynth-NNEDI3CL";
+-    tag = "r${finalAttrs.version}";
+-    hash = "sha256-zW/qEtZTDJOTarXbXhv+nks25eePutLDpLck4TuMKUk=";
 -  };
 -
 -  nativeBuildInputs = [
@@ -63,122 +55,34 @@ index bff856f32a55..000000000000
 -  ];
 -
 -  buildInputs = [
+-    boost
 -    vapoursynth
--    (ffmpeg.override { withLcms2 = true; })
--    xxhash
+-    ocl-icd
+-    opencl-headers
 -  ];
 -
 -  postPatch = ''
 -    substituteInPlace meson.build \
--      --replace-fail "vapoursynth_dep.get_variable(pkgconfig: 'libdir')" "get_option('libdir')"
+-      --replace-fail "vapoursynth_dep.get_pkgconfig_variable('libdir')" "get_option('libdir')"
 -  '';
 -
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "R";
--    ignoredVersions = "*-RC*";
--  };
--
 -  meta = {
--    description = "Wrapper library around FFmpeg that ensures sample and frame accurate access to audio and video";
--    homepage = "https://github.com/vapoursynth/bestsource";
--    license = with lib.licenses; [
--      mit
--      wtfpl
--      gpl2Plus
--    ];
+-    description = "Filter for VapourSynth";
+-    homepage = "https://github.com/HomeOfVapourSynthEvolution/VapourSynth-NNEDI3CL";
+-    license = lib.licenses.gpl2Plus;
 -    maintainers = with lib.maintainers; [ snaki ];
--    platforms = lib.platforms.all;
+-    platforms = lib.platforms.x86_64;
 -  };
 -})
-diff --git a/pkgs/development/python-modules/vapoursynth-bestsource/default.nix b/pkgs/development/python-modules/vapoursynth-bestsource/default.nix
-new file mode 100644
-index 000000000000..4b57c08796a4
---- /dev/null
-+++ b/pkgs/development/python-modules/vapoursynth-bestsource/default.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  pkgs,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  meson-python,
-+  ninja,
-+  pkg-config,
-+  vapoursynth,
-+  ffmpeg,
-+  xxhash,
-+  libp2p,
-+  gitUpdater,
-+  vulkan-headers,
-+  avisynthplus,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "vapoursynth-bestsource";
-+  version = "23";
-+
-+  pyproject = true;
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    fetchSubmodules = true;
-+    owner = "vapoursynth";
-+    repo = "bestsource";
-+    tag = "R${finalAttrs.version}";
-+    hash = "sha256-ID0s4eIcRC0RKx6i15vufjq+AdSvSnaaUFjdvsvMzBc=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace meson.build --replace-fail avisynthplus avisynth
-+  '';
-+
-+  build-system = [ meson-python ];
-+
-+  nativeBuildInputs = [
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    vapoursynth
-+    (ffmpeg.override { withLcms2 = true; })
-+    pkgs.xxhash
-+    libp2p
-+    vulkan-headers
-+    avisynthplus.dev
-+  ];
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "R";
-+    ignoredVersions = "*-RC*";
-+  };
-+
-+  meta = {
-+    description = "Wrapper library around FFmpeg that ensures sample and frame accurate access to audio and video";
-+    homepage = "https://github.com/vapoursynth/bestsource";
-+    license = with lib.licenses; [
-+      mit
-+      wtfpl
-+      gpl2Plus
-+    ];
-+    maintainers = with lib.maintainers; [ snaki ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc81a10d33e8..6ef63482a0f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22674,6 +22674,8 @@ self: super: with self; {
- 
-   vapoursynth-eedi3 = callPackage ../development/python-modules/vapoursynth-eedi3 { };
- 
-+  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
-+
-   variants = callPackage ../development/python-modules/variants { };
- 
-   varint = callPackage ../development/python-modules/varint { };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 714084d5fb76..d78e0b5a2212 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2902,6 +2902,7 @@ mapAliases {
+   valum = throw "'valum' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
+   vamp.vampSDK = throw "'vamp.vampSDK' has been renamed to/replaced by 'vamp-plugin-sdk'"; # Converted to throw 2025-10-27
+   vapoursynth-nnedi3 = throw "'vapoursynth-nnedi3' has been removed per upstream. Use vapoursynth-znedi3 instead."; # Added 2026-04-20
++  vapoursynth-nnedi3cl = throw "'vapoursynth-nnedi3' has been removed as it was archived upstream and no longer supports the latest vapoursynth."; # Added 2026-11-10
+   varnish60 = throw "varnish 6.0 has been removed as it used unmaintaned dependencies. Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-29
+   varnish60Packages = throw "varnish 6.0 has been removed as it used unmaintained dependencies.  Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-29
+   varnish77 = throw "varnish 7.7 is EOL. Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-01
