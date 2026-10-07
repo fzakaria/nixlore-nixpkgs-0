@@ -1,63 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aegisub: 3.4.2 -> 3.5.0
-Date: Wed, 07 Oct 2026 01:26:07 +0000
-Message-ID: <571135.patch.0de44a98cfaa@nixpkgs.nixlore.dev>
-In-Reply-To: <571135@nixpkgs.nixlore.dev>
-References: <571135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.9.0 -> 0.10.0
+Date: Wed, 07 Oct 2026 01:27:43 +0000
+Message-ID: <571133.c6028902485@nixpkgs.nixlore.dev>
+In-Reply-To: <571133@nixpkgs.nixlore.dev>
+References: <571133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571135/commits/0de44a98cfaafc69fb869b93d66912a3472d1a00
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571133#issuecomment-6028902485
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ae/aegisub/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-index 0e9452051f49..1db59dc618fa 100644
---- a/pkgs/by-name/ae/aegisub/package.nix
-+++ b/pkgs/by-name/ae/aegisub/package.nix
-@@ -18,6 +18,7 @@
-   intltool,
-   libGL,
-   libass,
-+  libportal-gtk3,
-   libpulseaudio,
-   libuchardet,
-   luajit,
-@@ -45,13 +46,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aegisub";
--  version = "3.4.2";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "TypesettingTools";
-     repo = "aegisub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ho+JG570FWbiYZ86CbCKa52j6UNyPIUh8fxpM3vVU/M=";
-+    hash = "sha256-Oonk/aDBB6clWeqxNcUtc923dv9eUY5uQyLsWwwVPDw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     wxwidgets_3_2
-     zlib
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libportal-gtk3 ]
-   ++ lib.optionals alsaSupport [ alsa-lib ]
-   ++ lib.optionals (openalSupport && !stdenv.hostPlatform.isDarwin) [ openal ]
-   ++ lib.optionals portaudioSupport [ portaudio ]
-@@ -111,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   postPatch = ''
--    patchShebangs tools/respack.py
-+    patchShebangs tools/combine-config.py tools/respack.py
- 
-     # TODO: Tests require wrapped GoogleTest; upstream support for
-     # system version?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571133`
+Commit: `f151fe570cf040bf8769848fcde01a239c239ac8`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- just-lsp
