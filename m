@@ -1,8 +1,8 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
-Date: Wed, 07 Oct 2026 18:28:21 +0000
-Message-ID: <571454.reopened.1791397701@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 18:28:57 +0000
+Message-ID: <571454.closed.1791397737@nixpkgs.nixlore.dev>
 In-Reply-To: <571454@nixpkgs.nixlore.dev>
 References: <571454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
