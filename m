@@ -1,53 +1,45 @@
 From: "Stanislaw Pitucha" <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] dumppif: init at 1.0.0
-Date: Wed, 07 Oct 2026 04:16:43 +0000
-Message-ID: <571174.patch.baaab590bb48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] swift-build: patch hardcoded paths
+Date: Wed, 07 Oct 2026 04:16:44 +0000
+Message-ID: <571174.patch.dba40ea0155d@nixpkgs.nixlore.dev>
 In-Reply-To: <571174@nixpkgs.nixlore.dev>
 References: <571174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571174/commits/baaab590bb48a3ca6eee2e81701de2400b2140db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571174/commits/dba40ea0155d157790147ec3a1e458f15fcaf5b5
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/dumppif/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/du/dumppif/package.nix
+ .../compilers/swift/by-name/sw/swift-build/package.nix   | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/du/dumppif/package.nix b/pkgs/by-name/du/dumppif/package.nix
-new file mode 100644
-index 000000000000..428198fd7f04
---- /dev/null
-+++ b/pkgs/by-name/du/dumppif/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "dumppif";
-+  version = "1.0.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "viraptor";
-+    repo = "dumppif";
-+    tag = finalAttrs.version;
-+    hash = "sha256-uCWRH40PvLoDTs2RxGc33orOHOljVVXJNh3iODcbvIc=";
-+  };
-+
-+  cargoHash = "sha256-zW9sKyzM9CyWsZ0e3he9lttqwtxGimzIyq0e67+88Bw=";
-+
-+  meta = {
-+    mainProgram = "xcodebuild";
-+    description = "Minimal implementation of xcodebuild which only provides -dumpPIF";
-+    homepage = "https://github.com/viraptor/dumppif";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ viraptor ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+index e13b8b65de2f..bcc4cacde24e 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+@@ -25,6 +25,7 @@
+   xcbuild,
+   swift_release,
+   swift_sources,
++  re-derq,
+ }:
+ 
+ let
+@@ -96,6 +97,14 @@ stdenv.mkDerivation (finalAttrs: {
+     # Use the path to `swift` to find the plugin server binary
+     substituteInPlace Sources/SWBCore/Settings/Settings.swift \
+       --replace-fail '\(toolchain.path.str)/usr/bin/swift-plugin-server' ${lib.getExe' swift.swiftc "swift-plugin-server"}
++    substituteInPlace Sources/SWBTaskConstruction/TaskProducers/OtherTaskProducers/GeneratedFilesTaskProducer.swift \
++      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
++    substituteInPlace Sources/SwiftBuildTestSupport/CoreQualificationTester.swift \
++      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
++    substituteInPlace Tests/SWBTaskConstructionTests/PlatformTaskConstructionTests.swift \
++      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
++    substituteInPlace Sources/SWBCore/SpecImplementations/Tools/MkdirTool.swift \
++      --replace-fail '/bin/mkdir' 'mkdir'
+   '';
+ 
+   strictDeps = true;
