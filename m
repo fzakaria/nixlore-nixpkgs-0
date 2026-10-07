@@ -1,105 +1,39 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] memprocfs: init at v5.19
+Subject: [PATCH 0/1] gluon: init at 0.18.4
 Date: Wed, 07 Oct 2026 16:42:48 +0000
-Message-ID: <571412.patch.964778a2683d@nixpkgs.nixlore.dev>
-In-Reply-To: <571412@nixpkgs.nixlore.dev>
-References: <571412@nixpkgs.nixlore.dev>
+Message-ID: <571413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571412/commits/964778a2683d6686295d6168024bee6431c5c662
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571413
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memprocfs/package.nix | 80 +++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/me/memprocfs/package.nix
+Added a package `gluon`.  Gluon is a pure functional programming language, aimed at being embedded in Rust programs, similarly to how Lua is meant to be embedded in C/C++ programs.
 
-diff --git a/pkgs/by-name/me/memprocfs/package.nix b/pkgs/by-name/me/memprocfs/package.nix
-new file mode 100644
-index 000000000000..85da53545c0e
---- /dev/null
-+++ b/pkgs/by-name/me/memprocfs/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libusb1,
-+  fuse2,
-+  lz4,
-+  leechcore,
-+  openssl,
-+  python3,
-+  versionCheckHook,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "memprocfs";
-+  version = "5.19";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ufrisk";
-+    repo = "MemProcFS";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xWsG01fYu/2hbNwW8dZ3+KIVGTmEF2xmQRRqZjJzs8c=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    libusb1
-+    fuse2
-+    lz4
-+    leechcore
-+    openssl
-+    python3
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace vmm/Makefile \
-+      --replace-fail "../files/leechcore.so" "${leechcore}/lib/leechcore.so"
-+    substituteInPlace memprocfs/Makefile \
-+      --replace-fail "../files/leechcore.so" "${leechcore}/lib/leechcore.so"
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    make -C vmm
-+    make -C memprocfs
-+    make -C m_vmemd
-+    make -C vmmpyc
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 files/leechcore.so -t "$out/lib"
-+
-+    install -Dm755 files/vmm.so -t "$out/lib"
-+    install -Dm644 vmm/vmm.h -t "$out/include"
-+    install -Dm755 files/memprocfs -t "$out/bin"
-+
-+    install -Dm755 files/plugins/m_vmemd.so -t "$out/lib/plugins"
-+
-+    install -Dm755 files/vmmpyc.so -t "$out/lib"
-+    install -Dm644 vmmpyc/vmmpyc.h -t "$out/include"
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Browse and analyze physical memory through a virtual file system";
-+    homepage = "https://github.com/ufrisk/MemProcFS/";
-+    changelog = "https://github.com/ufrisk/MemProcFS/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "memprocfs";
-+  };
-+})
+Gluon is mainly a Rust library (due to its very nature), but also offers a REPL and an interpreter.  This is what is added in this PR.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571413
+base-commit: bb2a5d6ea73b8dedd4fb3fa90bac6f84cda00de4
