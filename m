@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pkgs: 0.20.0 -> 0.21.0
-Date: Wed, 07 Oct 2026 10:59:09 +0000
-Message-ID: <569380.merged.1791370749@nixpkgs.nixlore.dev>
-In-Reply-To: <569380@nixpkgs.nixlore.dev>
-References: <569380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podgrab: drop
+Date: Wed, 07 Oct 2026 12:30:42 +0000
+Message-ID: <569489.c6037943525@nixpkgs.nixlore.dev>
+In-Reply-To: <569489@nixpkgs.nixlore.dev>
+References: <569489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569380
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569489#issuecomment-6037943525
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb3b6a1b2d3b43a1544a2f3aac8cfb4e5f424d3.
+> I'm sorry for all the round trips...
+
+TBH I should have done a better job of correctly squashing my commits myself.
+
+Good point about the release note, made the change.
