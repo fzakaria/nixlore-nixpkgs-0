@@ -1,28 +1,53 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.4.9.13 -> 0.4.9.14
-Date: Wed, 07 Oct 2026 17:22:01 +0000
-Message-ID: <571384.r5445852565@nixpkgs.nixlore.dev>
-In-Reply-To: <571384@nixpkgs.nixlore.dev>
-References: <571384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaffi-tkl: init at 1.0.5-2
+Date: Wed, 07 Oct 2026 17:24:19 +0000
+Message-ID: <571427.c6043131427@nixpkgs.nixlore.dev>
+In-Reply-To: <571427@nixpkgs.nixlore.dev>
+References: <571427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571384#pullrequestreview-5445852565
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571427#issuecomment-6043131427
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-changelog: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.14/ReleaseNotes
-diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.13...tor-0.4.9.14
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-tested, on a mix of {x86_64,aarch64}-linux:
-- running a relay with the NixOS module
-- usage as a SOCKS5 proxy with curl
-- usage as a standalone instance with Tor Browser
-- running a full mini-network in the NixOS test
+Command: `nixpkgs-review pr 571427`
+Commit: `5ce21ea3d90eddca516fdef805bbcf0512de7e4a`
 
-everything looks good. thanks cve :3
+---
+### `x86_64-linux`
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+  ✅ 5 packages built:
+
+- luaPackages.luaffi-tkl (lua52Packages.luaffi-tkl)
+- lua53Packages.luaffi-tkl
+- lua51Packages.luaffi-tkl
+- lua54Packages.luaffi-tkl
+- lua55Packages.luaffi-tkl
+
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- lua51Packages.luaffi-tkl
+- luaPackages.luaffi-tkl (lua52Packages.luaffi-tkl)
+- lua54Packages.luaffi-tkl
+- lua53Packages.luaffi-tkl
+- lua55Packages.luaffi-tkl
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- luaPackages.luaffi-tkl (lua52Packages.luaffi-tkl)
+- lua51Packages.luaffi-tkl
+- lua53Packages.luaffi-tkl
+- lua54Packages.luaffi-tkl
+- lua55Packages.luaffi-tkl
