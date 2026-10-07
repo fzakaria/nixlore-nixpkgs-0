@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitea: 28.0.0 -> 28.1.0
-Date: Wed, 07 Oct 2026 13:41:31 +0000
-Message-ID: <571325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 28.0.0 -> 28.1.0
+Date: Wed, 07 Oct 2026 13:41:32 +0000
+Message-ID: <571325.patch.a23ec9da1342@nixpkgs.nixlore.dev>
+In-Reply-To: <571325@nixpkgs.nixlore.dev>
+References: <571325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571325/commits/a23ec9da13422ca7c1b5aee92c2fb28739dd17c1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/go-gitea/gitea/compare/v28.0.0...v28.1.0-dev
 
 Changelog: https://github.com/go-gitea/gitea/releases/tag/v28.1.0-dev
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571325
-base-commit: 4b81aff48c3a5dbc88e1f221b35be2cf613a38dc
+ pkgs/by-name/gi/gitea/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+index 5d2e4580fc87..714509bd61b8 100644
+--- a/pkgs/by-name/gi/gitea/package.nix
++++ b/pkgs/by-name/gi/gitea/package.nix
+@@ -53,7 +53,7 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "gitea";
+-  version = "28.0.0";
++  version = "28.1.0";
+ 
+   outputs = [
+     "out"
+@@ -64,12 +64,12 @@ buildGo127Module (finalAttrs: {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JJ6AZQWveVmYOnK/wrvcgbFvkKu4Y/0G9llMLZUOkyM=";
++    hash = "sha256-5lJ1ZpQViTOkw8XGwnCjMsKFFcsbnPhR0HyRZjTRQPU=";
+   };
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-m2lkBKsJeJ+SRP7mKDu+uVfaM3yEOpJIyW6xqfaII7A=";
++  vendorHash = "sha256-Khz02FbO01nKwhFfEgAwCRw5YsGS4hW9vl1JJGDS7fs=";
+ 
+   postPatch = ''
+     substituteInPlace modules/setting/server.go \
