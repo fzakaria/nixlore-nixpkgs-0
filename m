@@ -1,17 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspf: fix license
-Date: Wed, 07 Oct 2026 21:12:25 +0000
-Message-ID: <571477.r5448421532@nixpkgs.nixlore.dev>
-In-Reply-To: <571477@nixpkgs.nixlore.dev>
-References: <571477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] whisparr_3: init at 3.6.2-release.1727
+Date: Wed, 07 Oct 2026 21:13:42 +0000
+Message-ID: <571342.r5448433898@nixpkgs.nixlore.dev>
+In-Reply-To: <571342@nixpkgs.nixlore.dev>
+References: <571342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571477#pullrequestreview-5448421532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571342#pullrequestreview-5448433898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
