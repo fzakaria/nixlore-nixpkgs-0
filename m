@@ -1,50 +1,137 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "Jon Bergerandi" <jonbergerandi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typescript-language-server: 5.3.0 -> 6.0.2
-Date: Wed, 07 Oct 2026 20:51:34 +0000
-Message-ID: <571498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typescript-language-server: 5.3.0 -> 6.0.2
+Date: Wed, 07 Oct 2026 20:51:35 +0000
+Message-ID: <571498.patch.7191cc1b2c36@nixpkgs.nixlore.dev>
+In-Reply-To: <571498@nixpkgs.nixlore.dev>
+References: <571498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571498/commits/7191cc1b2c362f2c6f776d9e20689d749957fa34
 X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/typescript-language-server/typescript-language-server/releases/tag/v6.0.2
-Diff: https://github.com/typescript-language-server/typescript-language-server/compare/v5.3.0...v6.0.2
 
-Upstream moved from yarn to pnpm in 6.0.0, so the package now uses `fetchPnpmDeps` with `pnpmConfigHook` and `pnpmBuildHook`. Two things to note:
+Upstream moved from yarn to pnpm in 6.0.0, so build with fetchPnpmDeps
+and the pnpm hooks. The build is a self-contained bundle and, since
+6.0.2, cli.mjs no longer reads ../package.json for its version, so only
+lib/cli.mjs is installed.
 
-- It uses `pnpm_12` (upstream declares `pnpm@12.8.2`). The first version of this PR was for 6.0.1 and needed `pnpm_11`, because pnpm 12.9 rejected that lockfile with `ERR_PNPM_OUTDATED_LOCKFILE`. The 6.0.2 lockfile is in sync with `package.json` and pnpm 12.9 accepts it.
-- Only `lib/cli.mjs` is installed, in `$out/lib`. The build is a single bundle and, since 6.0.2 (typescript-language-server/typescript-language-server#1142, by @MarcelCoding), `cli.mjs` no longer reads `../package.json` for its version. `node_modules` (already empty in the 5.3.0 package) is gone.
-
-6.0.0 requires Node.js >= 22.22.2; `nodejs` is 24. The fallback `tsserver` is still `typescript_5`, as before.
-
-Tested on x86_64-linux, with 6.0.2.
-
-By hand, in Vim with the yegappan/lsp client on a TypeScript file:
-
-- Diagnostics: the type error I put in the file is reported (a string assigned to a `number`).
-- Completion offers the string methods after `s.`.
-
-Scripted:
-
-- Built `typescript-language-server` (with `versionCheckHook`) and `typescript-language-server.tests.version`.
-- Sent `initialize`, `didOpen`, `completion`, `hover`, `definition` and `shutdown` over stdio: diagnostics, completion items, the function signature and the definition location come back as expected, and the server exits with 0.
-
-I used Claude Code (claude-opus-5-5) to rewrite the package for pnpm, run the scripted tests and write this description; I reviewed the diff and did the tests listed as by hand.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
+Co-authored-by: Marcel <me@m4rc3l.de>
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571498
-base-commit: dcbbab0059fe9f9ffcd3001118f2ebafc4b7c7cd
+ .../ty/typescript-language-server/package.nix | 63 +++++++------------
+ 1 file changed, 24 insertions(+), 39 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+index 8a6429ffa84e..b5572ad7980c 100644
+--- a/pkgs/by-name/ty/typescript-language-server/package.nix
++++ b/pkgs/by-name/ty/typescript-language-server/package.nix
+@@ -2,27 +2,28 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchYarnDeps,
+-  fixup-yarn-lock,
++  fetchPnpmDeps,
+   makeWrapper,
+   nodejs,
+-  prefetch-yarn-deps,
++  pnpm_12,
++  pnpmBuildHook,
++  pnpmConfigHook,
+   replaceVars,
+-  yarn,
+   testers,
+   typescript_5,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "typescript-language-server";
+-  version = "5.3.0";
++  version = "6.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "typescript-language-server";
+     repo = "typescript-language-server";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-9xK1maMfWowWlzAtmwoR3CVqQCkUf6i9uBWVsobBQPA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3wZYxzN0yGmofpufw4IjPkQGQe70U58ZZ9zrqamqe7s=";
+   };
+ 
+   patches = [
+@@ -31,53 +32,37 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-68aXoafE/wc1iS7HHwF7g/i8ZREoTj4bV/RL3XYc0Rs=";
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_12;
++    fetcherVersion = 4;
++    hash = "sha256-MUSxDMlbG21KSesGdEvqa2kEpuVfLlXRUX1qV/FGsSo=";
+   };
+ 
+   nativeBuildInputs = [
+-    fixup-yarn-lock
+     makeWrapper
+     nodejs
+-    prefetch-yarn-deps
+-    yarn
++    pnpm_12
++    pnpmBuildHook
++    pnpmConfigHook
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HOME=$(mktemp -d)
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
+-    patchShebangs node_modules
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    yarn --offline build
+-
+-    runHook postBuild
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    yarn --offline --production install
++    # The build is a self-contained bundle: there are no runtime dependencies.
++    mkdir -p "$out/lib"
++    cp lib/cli.mjs "$out/lib"
+ 
+-    mkdir -p "$out/lib/node_modules/typescript-language-server"
+-    cp -r lib node_modules package.json "$out/lib/node_modules/typescript-language-server"
+-
+-    makeWrapper "${nodejs}/bin/node" "$out/bin/typescript-language-server" \
+-      --add-flags "$out/lib/node_modules/typescript-language-server/lib/cli.mjs"
++    makeWrapper "${lib.getExe nodejs}" "$out/bin/typescript-language-server" \
++      --add-flags "$out/lib/cli.mjs"
+ 
+     runHook postInstall
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru = {
+     tests.version = testers.testVersion {
+       package = finalAttrs.finalPackage;
