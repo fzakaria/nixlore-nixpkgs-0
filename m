@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whisper-cpp: 1.9.2 -> 1.9.5
-Date: Wed, 07 Oct 2026 14:26:26 +0000
-Message-ID: <571274.rc4208122483@nixpkgs.nixlore.dev>
-In-Reply-To: <571274.rc4206481445@nixpkgs.nixlore.dev>
-References: <571274@nixpkgs.nixlore.dev> <571274.rc4206481445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-edit: use oniguruma over vendored version
+Date: Wed, 07 Oct 2026 14:29:18 +0000
+Message-ID: <571166.c6040128521@nixpkgs.nixlore.dev>
+In-Reply-To: <571166@nixpkgs.nixlore.dev>
+References: <571166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571274#discussion_r4208122483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571166#issuecomment-6040128521
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisper-cpp/package.nix b/pkgs/by-name/wh/whisper-cpp/package.nix
-> @@ -78,16 +78,25 @@ let
->      vulkan-loader
->    ];
->  
-> +  # whisper-talk-llama fetches llama.cpp at configure time. Keep the tag in
-
-Yep, lets use our llama-cpp
+It does it a CVE drops and then it's not fixed. So keep an eye on https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:oniguruma_project:oniguruma:6.9.10
