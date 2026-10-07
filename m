@@ -1,49 +1,35 @@
-From: "Mop-u" <Mop-u@users.noreply.github.com>
+From: "Quinn Unger" <quinn.unger@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] quartus-prime-lite: fix downloads with new baseURL and UA
-Date: Wed, 07 Oct 2026 12:26:50 +0000
-Message-ID: <571297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add Mop-u
+Date: Wed, 07 Oct 2026 12:26:51 +0000
+Message-ID: <571297.patch.550ba00dc3ad@nixpkgs.nixlore.dev>
+In-Reply-To: <571297@nixpkgs.nixlore.dev>
+References: <571297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571297/commits/550ba00dc3adb11e9ed24019092952e6656d642e
 X-GitHub-Login: Mop-u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Closes #569588
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571297
-base-commit: b912b6be1fea574739e8fd10dcffbbbccdf87f6b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aeb115607db5..1d16be3f7fe4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19683,6 +19683,12 @@
+     githubId = 75925945;
+     name = "Andrew Semeykin";
+   };
++  Mop-u = {
++    email = "moppu@pm.me";
++    github = "Mop-u";
++    githubId = 48605993;
++    name = "Quinn Unger";
++  };
+   moraxyc = {
+     name = "Moraxyc Xu";
+     email = "i@qaq.li";
