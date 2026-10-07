@@ -1,31 +1,42 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] streamrip: remove redundant strictDeps
-Date: Wed, 07 Oct 2026 18:13:03 +0000
-Message-ID: <571451.patch.95ed29d46b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <571451@nixpkgs.nixlore.dev>
-References: <571451@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.typepy: 1.3.4 -> 2.0.0
+Date: Wed, 07 Oct 2026 18:13:04 +0000
+Message-ID: <571450.patch.574d116fec90@nixpkgs.nixlore.dev>
+In-Reply-To: <571450@nixpkgs.nixlore.dev>
+References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571451/commits/95ed29d46b6c619fef8a4e0b37b6c24348648a01
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/574d116fec903b4a498e8a9e70b01b93a4de86f7
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPythonApplication already sets this.
----
- pkgs/by-name/st/streamrip/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Diff: https://github.com/thombashi/typepy/compare/v1.3.4...v2.0.0
 
-diff --git a/pkgs/by-name/st/streamrip/package.nix b/pkgs/by-name/st/streamrip/package.nix
-index 8c67fcc18d0c..39bfa3a62e34 100644
---- a/pkgs/by-name/st/streamrip/package.nix
-+++ b/pkgs/by-name/st/streamrip/package.nix
-@@ -12,7 +12,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "streamrip";
-   version = "2.2.0";
+Changelog: https://github.com/thombashi/typepy/releases/tag/v2.0.0
+---
+ pkgs/development/python-modules/typepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
+index 740e6c19d4a5..76eb69da483a 100644
+--- a/pkgs/development/python-modules/typepy/default.nix
++++ b/pkgs/development/python-modules/typepy/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "typepy";
+-  version = "1.3.4";
++  version = "2.0.0";
    pyproject = true;
--  strictDeps = true;
  
    src = fetchFromGitHub {
-     owner = "nathom";
+     owner = "thombashi";
+     repo = "typepy";
+     tag = "v${version}";
+-    hash = "sha256-lgwXoEtv2nBRKiWQH5bDrAIfikKN3cOqcHLEdnSAMpc=";
++    hash = "sha256-QzfzAWQjKQBIVkgH+dPVVhlk717R71DiOhXZyfooJus=";
+   };
+ 
+   build-system = [ setuptools-scm ];
