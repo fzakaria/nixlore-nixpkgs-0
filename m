@@ -1,72 +1,61 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openroad: pin to boost192 to fix dbSta segfault
-Date: Wed, 07 Oct 2026 17:29:47 +0000
-Message-ID: <571439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openroad: pin to boost192 to fix dbSta segfault
+Date: Wed, 07 Oct 2026 17:29:48 +0000
+Message-ID: <571439.patch.b858904fd156@nixpkgs.nixlore.dev>
+In-Reply-To: <571439@nixpkgs.nixlore.dev>
+References: <571439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571439/commits/b858904fd1569dc5a5bf3f4376b9a2a4bf3e68d0
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Interim fix until the default boost is bumped to 1.92 (#571409, a mass
-rebuild still pending review).
+rebuild still pending review). openroad's default boost (1.91) + gcc16
+segfaults in Boost.JSON's array allocator during dbSta's cell-usage
+report test, breaking openroad and thus librelane. Fixed upstream in
+Boost 1.92. Verified: openroad builds and passes its full CTest suite
+(7631/7631) with this pin.
 
-`openroad`'s default boost (1.91) + `gcc16` segfaults inside Boost.JSON's
-array allocator (`boost::json::array::table::allocate`) during `dbSta`'s
-cell-usage report test, breaking `openroad` and thus `librelane` (which
-depends on it). This is a GCC 16 miscompilation of Boost.JSON 1.91's
-internal array code, not a bug in OpenROAD's code — fixed upstream in
-Boost 1.92. Full bisection (1.91+gcc15 passes, 1.91+gcc16 segfaults,
-1.92+gcc16 passes) was done in the earlier #570254/#570255 PRs.
-
-This pins just `openroad` to `boost192` (already available via #563790)
-as a small, targeted fix, rather than waiting on the full default-boost
-bump in #571409 which touches ~27k packages.
-
-Fixes the `librelane` build failures seen on #570100 and #566725.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - Additionally: confirmed `openroad`'s full CTest suite (7631/7631) passes with this pin, on current master, where it previously segfaulted.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5)
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
 ---
-This contribution involved substantial use of Claude Code (Claude Sonnet 5): investigation/bisection of the root cause and drafting/verifying the patch. I (gonsolo) reviewed the diff and the build results before submitting.
+ pkgs/by-name/op/openroad/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/571439
-base-commit: 8ed9975e69a02e88cb90403c7b5391f6ca007c06
+diff --git a/pkgs/by-name/op/openroad/package.nix b/pkgs/by-name/op/openroad/package.nix
+index b5cf5f46a198..fbc293eadba1 100644
+--- a/pkgs/by-name/op/openroad/package.nix
++++ b/pkgs/by-name/op/openroad/package.nix
+@@ -18,7 +18,7 @@
+   versionCheckHook,
+ 
+   # buildInputs
+-  boost,
++  boost192,
+   cbc,
+   cimg,
+   clp,
+@@ -66,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    boost
++    # boost 1.91 + gcc16 segfaults in dbSta's Boost.JSON cell-usage report; fixed in 1.92.
++    # Drop this override once the default boost is bumped to 1.92 (see #571409).
++    boost192
+     cbc
+     cimg
+     clp
+@@ -151,7 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "CMAKE_RULE_MESSAGES" false)
+     (lib.cmakeFeature "TCL_HEADER" "${tcl}/include/tcl.h")
+     (lib.cmakeFeature "TCL_LIBRARY" "${tcl}/lib/libtcl${stdenv.hostPlatform.extensions.sharedLibrary}")
+-    (lib.cmakeFeature "BOOST_ROOT" "${boost}")
++    (lib.cmakeFeature "BOOST_ROOT" "${boost192}")
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DBOOST_STACKTRACE_GNU_SOURCE_NOT_REQUIRED -Wno-error=deprecated-declarations")
