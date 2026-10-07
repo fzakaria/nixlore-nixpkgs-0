@@ -1,17 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] convos: fix build error
-Date: Wed, 07 Oct 2026 08:24:38 +0000
-Message-ID: <571216.r5439584558@nixpkgs.nixlore.dev>
-In-Reply-To: <571216@nixpkgs.nixlore.dev>
-References: <571216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] podman: 5.8.7 -> 5.8.8
+Date: Wed, 07 Oct 2026 08:24:55 +0000
+Message-ID: <571092.r5439587322@nixpkgs.nixlore.dev>
+In-Reply-To: <571092@nixpkgs.nixlore.dev>
+References: <571092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571216#pullrequestreview-5439584558
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571092#pullrequestreview-5439587322
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+tests pass on x86_64-linux
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
