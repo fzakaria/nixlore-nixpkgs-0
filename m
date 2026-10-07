@@ -1,61 +1,19 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenvAdapters.useWildLinker: make use of `-fuse-ld`
-Date: Wed, 07 Oct 2026 20:33:48 +0000
-Message-ID: <571490.patch.662e6a454947@nixpkgs.nixlore.dev>
-In-Reply-To: <571490@nixpkgs.nixlore.dev>
-References: <571490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloakPlugins.keycloak-magic-link: 0.84 -> 0.89
+Date: Wed, 07 Oct 2026 20:33:49 +0000
+Message-ID: <571292.r5448008997@nixpkgs.nixlore.dev>
+In-Reply-To: <571292@nixpkgs.nixlore.dev>
+References: <571292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571490/commits/662e6a454947650b7ea46631dd9480455e17a646
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571292#pullrequestreview-5448008997
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/adapters.nix | 31 ++++++++++++++++++++++---------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index c8e12c7ede12..8ba82d608b24 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -363,16 +363,29 @@ rec {
-     if !stdenv.targetPlatform.isLinux then
-       throw "Wild only supports building Linux ELF files from Linux hosts."
-     else
--      stdenv.override (prev: {
--        allowedRequisites = null;
--        cc = prev.cc.override {
--          bintools = prev.cc.bintools.override {
--            extraBuildCommands = ''
--              ln -fs ${pkgs.buildPackages.wild}/bin/* "$out/bin"
--            '';
-+      stdenv.override (
-+        prev:
-+        {
-+          allowedRequisites = null;
-+          cc = prev.cc.override {
-+            bintools = prev.cc.bintools.override {
-+              extraBuildCommands = ''
-+                ln -fs ${pkgs.buildPackages.wild}/bin/* "$out/bin"
-+              '';
-+            };
-           };
--        };
--      });
-+        }
-+        //
-+          lib.optionalAttrs
-+            (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "16"))
-+            {
-+              mkDerivationFromStdenv = extendMkDerivationArgs prev (args: {
-+                env = (args.env or { }) // {
-+                  NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -fuse-ld=wild";
-+                };
-+              });
-+            }
-+      );
- 
-   /*
-     Modify a stdenv so that it builds binaries optimized specifically
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
