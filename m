@@ -1,15 +1,17 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored copies of libgit2 in Rust crates
-Date: Wed, 07 Oct 2026 12:10:38 +0000
-Message-ID: <570939.c6037612860@nixpkgs.nixlore.dev>
-In-Reply-To: <570939@nixpkgs.nixlore.dev>
-References: <570939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeberg-cli: fix vendored system deps and modernize
+Date: Wed, 07 Oct 2026 12:19:01 +0000
+Message-ID: <570965.r5442150573@nixpkgs.nixlore.dev>
+In-Reply-To: <570965@nixpkgs.nixlore.dev>
+References: <570965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570939#issuecomment-6037612860
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570965#pullrequestreview-5442150573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo-cache` uses a version of `libgit2-sys` that is too old to support forced un-vendoring.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
