@@ -1,15 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-vm: retain gcroots while qemu is running
-Date: Tue, 06 Oct 2026 17:09:02 +0000
-Message-ID: <440579.c6021431859@nixpkgs.nixlore.dev>
-In-Reply-To: <440579@nixpkgs.nixlore.dev>
-References: <440579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: RFC: change `Machine.systemctl` to use `Machine.succeed`
+Date: Wed, 07 Oct 2026 14:28:20 +0000
+Message-ID: <440661.c6040109219@nixpkgs.nixlore.dev>
+In-Reply-To: <440661@nixpkgs.nixlore.dev>
+References: <440661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440579#issuecomment-6021431859
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440661#issuecomment-6040109219
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nitpick: Have you considered an alternative where the script initialize its own temproots and destroy after the end of the script? There's semi public APIs for this sort of work. An environment variable works equally (only for Lix).
+> wondering if there's legit reasons to have this command failing.
+
+There are. For example:
+
+```console
+$ man systemctl
+     is-active PATTERN...
+         Check whether any of the specified  units  are  active
+         (i.e. running). Returns an exit code 0 if at least one
+         is  active,  or  non-zero otherwise. Unless --quiet is
+         specified, this will also print the current unit state
+         to standard output.
+```
+
+Looks like there are other `is-*` subcommands as well.
