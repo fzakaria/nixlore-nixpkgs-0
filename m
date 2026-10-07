@@ -1,68 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tblite: fix gcc 16 compatibility
-Date: Wed, 07 Oct 2026 12:56:48 +0000
-Message-ID: <571284.c6038384219@nixpkgs.nixlore.dev>
-In-Reply-To: <571284@nixpkgs.nixlore.dev>
-References: <571284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ayugram-desktop: 7.0.9 -> 7.2.9
+Date: Wed, 07 Oct 2026 12:56:54 +0000
+Message-ID: <571310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571284#issuecomment-6038384219
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571310
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 571284`
-Commit: `d8fccc86f9f9afb631a779fa43a8c0145be90306`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ❌ 4 packages failed to build:
-
-- tblite
-- xtb
-- python314Packages.tblite
-- python313Packages.tblite
-
-  ✅ 1 package built:
-
-- cp2k
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- tblite
-- xtb
-- python314Packages.tblite
-- python313Packages.tblite
-
----
-
-tblite
-<pre>[86-90/90] 🌕 unit - tblite:ipea1-xtb                                 1s
-86/90 api - tblite:C-API                              OK              0.95s
-[87-90/90] 🌖 unit - tblite:ipea1-xtb                                 1s
-87/90 unit - tblite:gfn1-xtb                          OK              1.15s
-[88-90/90] 🌗 unit - tblite:ipea1-xtb                                 1s
-88/90 unit - tblite:ipea1-xtb                         OK              1.34s
-[89-90/90] 🌘 unit - tblite:hamiltonian                               1s
-89/90 unit - tblite:coulomb-multipole                 OK              1.50s
-[90/90] 🌑 unit - tblite:hamiltonian                                  1s
-90/90 unit - tblite:hamiltonian                       OK              1.54s
-
-Summary of Failures:
-
-74/90 cli - tblite:xtbml-xyz-cli-arg          FAIL            0.02s   exit status 1
-
-Ok:                82
-Expected Fail:     7
-Fail:              1
-
-Full log written to /build/source/build/meson-logs/testlog.txt</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/571310
+base-commit: a0747b29430e8f75047ecb08d3883975d3f3689b
