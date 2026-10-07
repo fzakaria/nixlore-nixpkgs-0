@@ -1,13 +1,13 @@
-From: "stephsi" <stephsi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ketch: 0.14.0 -> 0.17.0
-Date: Wed, 07 Oct 2026 14:57:04 +0000
-Message-ID: <564213.closed.1791385024@nixpkgs.nixlore.dev>
-In-Reply-To: <564213@nixpkgs.nixlore.dev>
-References: <564213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatfiles: 1.0 -> 2.0
+Date: Wed, 07 Oct 2026 21:33:19 +0000
+Message-ID: <564153.closed.1791408799@nixpkgs.nixlore.dev>
+In-Reply-To: <564153@nixpkgs.nixlore.dev>
+References: <564153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564213
-X-GitHub-Login: stephsi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564153
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
