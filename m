@@ -1,15 +1,27 @@
-From: "heraldofsolace" <heraldofsolace@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openrgb-with-plugins: plugins fail to load
-Date: Tue, 06 Oct 2026 09:12:17 +0000
-Message-ID: <565198.c6013106266@nixpkgs.nixlore.dev>
-In-Reply-To: <565198@nixpkgs.nixlore.dev>
-References: <565198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slskd-api: init at 0.2.4
+Date: Wed, 07 Oct 2026 18:24:23 +0000
+Message-ID: <565090.rc4210462085@nixpkgs.nixlore.dev>
+In-Reply-To: <565090.patch.0de2a917712d@nixpkgs.nixlore.dev>
+References: <565090@nixpkgs.nixlore.dev> <565090.patch.0de2a917712d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565198#issuecomment-6013106266
-X-GitHub-Login: heraldofsolace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565090#discussion_r4210462085
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the same issue. Did you ever figure out what went wrong?
+> diff --git a/pkgs/development/python-modules/slskd-api/default.nix b/pkgs/development/python-modules/slskd-api/default.nix
+> @@ -0,0 +1,41 @@
+> +{
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  lib,
+> +  python,
+> +}:
+> +
+> +buildPythonPackage rec {
+
+Lets use `finalAttrs` nixpkgs pattern instead of `rec` to avoid its drawbacks!
+- #315337
