@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastp: 1.3.7 -> 1.4.0
-Date: Wed, 07 Oct 2026 02:14:27 +0000
-Message-ID: <571149.patch.afb74ceb9055@nixpkgs.nixlore.dev>
-In-Reply-To: <571149@nixpkgs.nixlore.dev>
-References: <571149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ente-desktop: 1.7.27 -> 1.7.29, ente-web: 1.3.61 -> 1.3.65
+Date: Wed, 07 Oct 2026 02:15:22 +0000
+Message-ID: <571150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571149/commits/afb74ceb905569e46de18793f443fd6bfa96afcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571150
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* https://github.com/ente/ente/releases/tag/photos-v1.3.65
+* https://github.com/ente/photos-desktop/releases/tag/v1.7.29
 
-diff --git a/pkgs/by-name/fa/fastp/package.nix b/pkgs/by-name/fa/fastp/package.nix
-index d93a12d9ab0b..70e514d3afd8 100644
---- a/pkgs/by-name/fa/fastp/package.nix
-+++ b/pkgs/by-name/fa/fastp/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastp";
--  version = "1.3.7";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenGene";
-     repo = "fastp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CgsFm05sj+ZQADoQtDbyxsMqwxQTuVtwDdJVPwF2rOs=";
-+    hash = "sha256-PaQ3+Prc9gacZAscgo4Ub5I29J2mqOEMq0yIWniB2TQ=";
-   };
- 
-   buildInputs = [
+ente-desktop relies on changes in ente-web. Therefore, one PR for both packages.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571150
+base-commit: 7dd199b0e2993e37b4775ed66b1c291699608c9f
