@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minuspod: init at 2.98.2
-Date: Wed, 07 Oct 2026 11:13:54 +0000
-Message-ID: <568344.c6036734541@nixpkgs.nixlore.dev>
-In-Reply-To: <568344@nixpkgs.nixlore.dev>
-References: <568344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debcraft: 0.9.4 -> 0.9.5
+Date: Wed, 07 Oct 2026 12:02:55 +0000
+Message-ID: <568071.c6037489253@nixpkgs.nixlore.dev>
+In-Reply-To: <568071@nixpkgs.nixlore.dev>
+References: <568071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568344#issuecomment-6036734541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568071#issuecomment-6037489253
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+tested, works fine for me.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7717
+@NixOS/nixpkgs-merge-bot merge
