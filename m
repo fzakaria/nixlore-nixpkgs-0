@@ -1,60 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.pyschlage: 2026.7.0 -> 2026.9.0
-Date: Wed, 07 Oct 2026 16:29:50 +0000
-Message-ID: <571402.patch.5b94ac0e965b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.pysma: 1.1.2 -> 1.1.9
+Date: Wed, 07 Oct 2026 16:29:51 +0000
+Message-ID: <571402.patch.c93d0659c2d8@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/5b94ac0e965b3e6de9d0ecf82d5c07a29f0f6a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/c93d0659c2d8cf49fefc52b86d5aa4620bdf78cf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dknowles2/pyschlage/releases/tag/2026.9.0
+https://github.com/kellerza/pysma/blob/v1.1.9/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyschlage/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pysma/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index 7fe516cf589c..80f32f15eb7c 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
+index 7795900f8957..cb56c2626847 100644
+--- a/pkgs/development/python-modules/pysma/default.nix
++++ b/pkgs/development/python-modules/pysma/default.nix
+@@ -6,6 +6,7 @@
+   buildPythonPackage,
    fetchFromGitHub,
-   pycognito,
+   jmespath,
++  modbus-connection,
+   pytest-asyncio,
+   pytest-cov-stub,
    pytestCheckHook,
-+  pytest-timeout,
-   requests,
-   setuptools,
-   setuptools-scm,
-@@ -11,14 +12,14 @@
+@@ -14,14 +15,14 @@
  
- buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2026.7.0";
-+  version = "2026.9.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pysma";
+-  version = "1.1.2";
++  version = "1.1.9";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dknowles2";
-     repo = "pyschlage";
-     tag = version;
--    hash = "sha256-I16P37eGjMJ1qYVDu9+mrqOPGiFklNJmhqSLaJTXyoA=";
-+    hash = "sha256-P5YH3v03vWHRkVeOkrfMU/Xy5hPG2sk116/fVZVmsqU=";
+     owner = "kellerza";
+     repo = "pysma";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w+uOmFJkfT0speP5hCdWVwGUbyNlidwunsx3Z9O3X9Q=";
++    hash = "sha256-7KothJZkq2pZGDEvGoCoOvXUnVRMDihL3GXazIKI+cI=";
    };
  
-   build-system = [
-@@ -31,7 +32,10 @@ buildPythonPackage rec {
-     requests
-   ];
+   postPatch = ''
+@@ -33,9 +34,10 @@ buildPythonPackage (finalAttrs: {
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-timeout
-+  ];
+   dependencies = [
+     aiohttp
+-    attrs
+     jmespath
+-  ];
++    modbus-connection
++  ]
++  ++ modbus-connection.optional-dependencies.tmodbus;
  
-   pythonImportsCheck = [ "pyschlage" ];
- 
+   nativeCheckInputs = [
+     aioresponses
