@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ziglint: 0.5.3 -> 0.6.1
-Date: Wed, 07 Oct 2026 18:37:12 +0000
-Message-ID: <571452.merged.1791398232@nixpkgs.nixlore.dev>
-In-Reply-To: <571452@nixpkgs.nixlore.dev>
-References: <571452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] september: 0.5.0 -> 0.5.3
+Date: Wed, 07 Oct 2026 18:37:19 +0000
+Message-ID: <571172.merged.1791398239@nixpkgs.nixlore.dev>
+In-Reply-To: <571172@nixpkgs.nixlore.dev>
+References: <571172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571172
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 504ed6b85931ae8fbc1c2b3467376ba65767c078.
+Merged into master as 42834119010a2e60fb7f3f634a6ce1fe60607cd9.
