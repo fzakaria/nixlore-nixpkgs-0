@@ -1,62 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.aiolibrenms: 0.0.3 -> 0.0.4
+Subject: [PATCH 0/1] zapret: remove usr directory
 Date: Wed, 07 Oct 2026 16:29:12 +0000
-Message-ID: <571402.patch.5bf23428af9e@nixpkgs.nixlore.dev>
-In-Reply-To: <571402@nixpkgs.nixlore.dev>
-References: <571402@nixpkgs.nixlore.dev>
+Message-ID: <571403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/5bf23428af9e963158e6b2cb4ee9ce3125e5349a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571403
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mib1185/aiolibrenms/releases/tag/v0.0.4
----
- .../python-modules/aiolibrenms/default.nix          | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/aiolibrenms/default.nix b/pkgs/development/python-modules/aiolibrenms/default.nix
-index f535b451690a..624a34537a6d 100644
---- a/pkgs/development/python-modules/aiolibrenms/default.nix
-+++ b/pkgs/development/python-modules/aiolibrenms/default.nix
-@@ -8,21 +8,26 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
--  syrupy,
-+  syrupy_6,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiolibrenms";
--  version = "0.0.3";
-+  version = "0.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mib1185";
-     repo = "aiolibrenms";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mfOLB2br4RZHl4ky1vZDcSmh6szzDKvnGawHMpxWihg=";
-+    hash = "sha256-2f52QmCcwk5VX7+Wy21agNmkyjQ94jAs8P5v0n/DAHE=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools==84.0.0" setuptools
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -34,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     aiointercept
-     pytest-asyncio
-     pytestCheckHook
--    syrupy
-+    syrupy_6
-   ];
- 
-   pythonImportsCheck = [ "aiolibrenms" ];
+Move everything from $out/usr to $out/share and create a symbolic link $out/usr/share -> $out/share for backwards compability
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571403
+base-commit: e1a5f8e0f41508e38860cd2ac0b7badbffc4f94d
