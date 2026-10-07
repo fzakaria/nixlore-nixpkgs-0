@@ -1,46 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firewalld: fix filenames under share/locale/*/LC_MESSAGES, enable parallel building
-Date: Wed, 07 Oct 2026 14:49:27 +0000
-Message-ID: <571323.c6040513916@nixpkgs.nixlore.dev>
-In-Reply-To: <571323@nixpkgs.nixlore.dev>
-References: <571323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtier-benchmark: 2.5.1 -> 2.5.2
+Date: Wed, 07 Oct 2026 14:51:01 +0000
+Message-ID: <571329.r5444141568@nixpkgs.nixlore.dev>
+In-Reply-To: <571329@nixpkgs.nixlore.dev>
+References: <571329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571323#issuecomment-6040513916
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571329#pullrequestreview-5444141568
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+## :white_check_mark: `nixpkgs-review` result for [#571329](https://github.com/NixOS/nixpkgs/pull/571329)
 
-Command: `nixpkgs-review pr 571323 -p firewalld -p firewalld-gui -p firewalld.tests`
-Commit: [`0188d5ebada361581ac31ca9a81c7f87d61c85a6`](https://github.com/NixOS/nixpkgs/commit/0188d5ebada361581ac31ca9a81c7f87d61c85a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0188d5ebada361581ac31ca9a81c7f87d61c85a6..pull/571323/head))
-Merge: [`1fb613fda0d02dd09d9351db253f52914eb4062e`](https://github.com/NixOS/nixpkgs/commit/1fb613fda0d02dd09d9351db253f52914eb4062e)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/37639359246/attempts/1
+Command: `nixpkgs-review pr 571329`
+Commit: [`3a54a86dc97a850ac5d41f6ab62733fbaa11143b`](https://github.com/NixOS/nixpkgs/commit/3a54a86dc97a850ac5d41f6ab62733fbaa11143b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a54a86dc97a850ac5d41f6ab62733fbaa11143b..pull/571329/head))
+Merge: [`5619aae115dc931d76ee5ed0dc418a8feef9d422`](https://github.com/NixOS/nixpkgs/commit/5619aae115dc931d76ee5ed0dc418a8feef9d422)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/37639019626/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 tests built:
 
-- firewalld.tests.firewalld
-- firewalld.tests.firewall-firewalld
-:white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- firewalld
-- firewalld-gui
+- memtier-benchmark
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- firewalld
-- firewalld-gui
-:grey_question: 2 packages not supported on this runner:
+  :white_check_mark: 1 package built:
 
-- firewalld.tests.firewalld
-- firewalld.tests.firewall-firewalld
+- memtier-benchmark
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- memtier-benchmark
+
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
