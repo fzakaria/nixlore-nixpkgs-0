@@ -1,15 +1,26 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: gdbHostCpuOnly
-Date: Fri, 25 Sep 2026 06:42:52 +0000
-Message-ID: <467130.c5828108918@nixpkgs.nixlore.dev>
-In-Reply-To: <467130@nixpkgs.nixlore.dev>
-References: <467130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/firefox: make variant librewolf
+Date: Wed, 07 Oct 2026 15:21:41 +0000
+Message-ID: <467398.r5444435605@nixpkgs.nixlore.dev>
+In-Reply-To: <467398@nixpkgs.nixlore.dev>
+References: <467398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467130#issuecomment-5828108918
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467398#pullrequestreview-5444435605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shot in the dark: I think we've seen cases in the past where the `pyc` timestamps were cleaned in one phase (`fixup`?) but additional `pyc`'s were generated in a later phase (`installCheck`?) - would be good to check in what phase these `pyc`'s appear
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
