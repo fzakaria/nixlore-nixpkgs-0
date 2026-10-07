@@ -1,37 +1,30 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] stremio-linux-shell: 1.2.1 -> 1.2.2
-Date: Wed, 07 Oct 2026 22:02:42 +0000
-Message-ID: <571512.c6047738824@nixpkgs.nixlore.dev>
-In-Reply-To: <571512@nixpkgs.nixlore.dev>
-References: <571512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkinstall: 1.6.2 -> 1.8.3
+Date: Wed, 07 Oct 2026 22:02:48 +0000
+Message-ID: <571491.rc4212459943@nixpkgs.nixlore.dev>
+In-Reply-To: <571491.patch.2e28f9685592@nixpkgs.nixlore.dev>
+References: <571491@nixpkgs.nixlore.dev> <571491.patch.2e28f9685592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571512#issuecomment-6047738824
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571491#discussion_r4212459943
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#571512](https://github.com/NixOS/nixpkgs/pull/571512)
+> diff --git a/pkgs/by-name/ch/checkinstall/package.nix b/pkgs/by-name/ch/checkinstall/package.nix
+> @@ -1,69 +1,67 @@
+> [...]
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +
+> +  postPatch = ''
+> +    patchShebangs tests
+> +    # The scripts the tests install with have to run under a shell that
+> +    # installwatch can be preloaded into. The sandbox's /bin/sh may be a
+> +    # static busybox, which LD_PRELOAD cannot reach.
+> +    substituteInPlace tests/tests/*.sh --replace-quiet '#!/bin/sh' '#!${runtimeShell}'
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 571512`
-Commit: [`1627edcf867b4d7bbd1c722db54c92167cc33e97`](https://github.com/NixOS/nixpkgs/commit/1627edcf867b4d7bbd1c722db54c92167cc33e97) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1627edcf867b4d7bbd1c722db54c92167cc33e97..pull/571512/head))
-Merge: [`411a2e2498162a9bb38a884cd19f99e61a98fcae`](https://github.com/NixOS/nixpkgs/commit/411a2e2498162a9bb38a884cd19f99e61a98fcae)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/37691135714/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
+```suggestion
+    # These files embed shell scripts inside HEREDOCS, which patchShebangs doesn't handle
+    substituteInPlace tests/tests/*.sh --replace-quiet '#!/bin/sh' '#!${runtimeShell}'
+```
