@@ -1,30 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.9.1 -> 2026.10.0
-Date: Wed, 07 Oct 2026 07:06:41 +0000
-Message-ID: <570844.c6032832448@nixpkgs.nixlore.dev>
-In-Reply-To: <570844@nixpkgs.nixlore.dev>
-References: <570844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libprojectm: 4.1.7 -> 4.1.8
+Date: Wed, 07 Oct 2026 07:11:58 +0000
+Message-ID: <570901.c6032903603@nixpkgs.nixlore.dev>
+In-Reply-To: <570901@nixpkgs.nixlore.dev>
+References: <570901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570844#issuecomment-6032832448
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570901#issuecomment-6032903603
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spk wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: spk is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 570901`
+Commit: [`db7e69a3510f44032ae59ba5b7a0bdeb49a98bd4`](https://github.com/NixOS/nixpkgs/commit/db7e69a3510f44032ae59ba5b7a0bdeb49a98bd4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db7e69a3510f44032ae59ba5b7a0bdeb49a98bd4..pull/570901/head))
+Merge: [`04ca12d754c6caabf95f0a6113fa94e50a2b2bd8`](https://github.com/NixOS/nixpkgs/commit/04ca12d754c6caabf95f0a6113fa94e50a2b2bd8)
+
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/37493539753/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- libprojectm
+- fooyin
+- projectm-sdl-cpp
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- libprojectm
+- projectm-sdl-cpp
+- fooyin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libprojectm
