@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trimesh: 5.1.0 -> 5.1.1
-Date: Wed, 07 Oct 2026 15:03:03 +0000
-Message-ID: <570651.merged.1791385383@nixpkgs.nixlore.dev>
-In-Reply-To: <570651@nixpkgs.nixlore.dev>
-References: <570651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: passthrough licenses and changelogs
+Date: Wed, 07 Oct 2026 15:35:19 +0000
+Message-ID: <570941.rc4208801109@nixpkgs.nixlore.dev>
+In-Reply-To: <570941.patch.b5b9234b1541@nixpkgs.nixlore.dev>
+References: <570941@nixpkgs.nixlore.dev> <570941.patch.b5b9234b1541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570651
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570941#discussion_r4208801109
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f3d4ab92449c5925812b163870cb0d46a63c176.
+> diff --git a/pkgs/by-name/mp/mpv/package.nix b/pkgs/by-name/mp/mpv/package.nix
+> @@ -173,9 +173,11 @@ symlinkJoin {
+>    meta = {
+>      inherit (mpv-unwrapped.meta)
+>        homepage
+> +      changelogs
+
+```suggestion
+      changelog
+```
