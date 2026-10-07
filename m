@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.zha-quirks: 2.2.2 -> 2.3.0
-Date: Wed, 07 Oct 2026 16:30:20 +0000
-Message-ID: <571402.patch.927c4a478d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] home-assistant.intents: 2026.8.28 -> 2026.10.6
+Date: Wed, 07 Oct 2026 16:30:21 +0000
+Message-ID: <571402.patch.77c330b2038d@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/927c4a478d025dbb5fa645357274a2d6a96fc39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/77c330b2038dc837fe9a7b446c0fb141017303ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zha-device-handlers/releases/tag/2.3.0
+https://github.com/OHF-Voice/intents-package/releases/tag/2026.10.6
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ pkgs/servers/home-assistant/intents.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index fcf272b532eb..bf18e8b92563 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index b11b2f8b77c9..7379fd62d43f 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "2.2.2";
-+  version = "2.3.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "home-assistant-intents";
+-  version = "2026.8.28";
++  version = "2026.10.6";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     tag = version;
--    hash = "sha256-3EcRB412I+0yazAXX2qtqhrSzR8D/52b4HZkuAmQaoM=";
-+    hash = "sha256-F3NUZUepNKef9fJY/eBfbO90ZJXWyzyf5uaZmonaCmc=";
+   src = fetchFromGitHub {
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "intents-package";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-9VVTpMhlbhHVhqZ5ujZZNI+qqkhjRM+B1W3Uruy/bn8=";
++    hash = "sha256-AJepd3qp8pvpWRo8MytSm7jUsEW5QeLJWcjMRXs9Zwg=";
    };
  
-   postPatch = ''
+   build-system = [
