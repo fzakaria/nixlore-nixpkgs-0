@@ -1,42 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-absorb: un-vendor libgit2 and libz, enable __structuredAttrs
-Date: Wed, 07 Oct 2026 23:40:18 +0000
-Message-ID: <571537.c6049062781@nixpkgs.nixlore.dev>
-In-Reply-To: <571537@nixpkgs.nixlore.dev>
-References: <571537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
+Date: Wed, 07 Oct 2026 23:43:37 +0000
+Message-ID: <571541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571537#issuecomment-6049062781
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571541
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- https://github.com/NixOS/nixpkgs/issues/570939
+- https://github.com/NixOS/nixpkgs/issues/570946
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+## Things done
 
-Command: `nixpkgs-review pr 571537`
-Commit: [`16f7cf2ea143c961cbe291266b390e6d3483b5ae`](https://github.com/NixOS/nixpkgs/commit/16f7cf2ea143c961cbe291266b390e6d3483b5ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16f7cf2ea143c961cbe291266b390e6d3483b5ae..pull/571537/head))
-Merge: [`5db198b21d279dd491d3ecfc9c3d43a1f1938c63`](https://github.com/NixOS/nixpkgs/commit/5db198b21d279dd491d3ecfc9c3d43a1f1938c63)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @rntpts (325411005)
-Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/37702873829/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- git-absorb
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- git-absorb
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- git-absorb
+GitHub: https://github.com/NixOS/nixpkgs/pull/571541
+base-commit: cf9005753f893ec27a5835373c4f0ed14299b263
