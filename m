@@ -1,24 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-stack: 0.1.1 -> 0.2.1
-Date: Wed, 07 Oct 2026 21:46:03 +0000
-Message-ID: <571486.rc4212327614@nixpkgs.nixlore.dev>
-In-Reply-To: <571486.patch.3141b43b6501@nixpkgs.nixlore.dev>
-References: <571486@nixpkgs.nixlore.dev> <571486.patch.3141b43b6501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfripper: 1.21.2 -> 1.22.0
+Date: Wed, 07 Oct 2026 21:46:25 +0000
+Message-ID: <571380.merged.1791409585@nixpkgs.nixlore.dev>
+In-Reply-To: <571380@nixpkgs.nixlore.dev>
+References: <571380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571486#discussion_r4212327614
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
-> @@ -34,6 +34,11 @@ buildGoModule (finalAttrs: {
->  
->    nativeCheckInputs = [ gitMinimal ];
->  
-> +  # some tests resolve branches through git and need to run inside a repository
-> +  preCheck = ''
-> +    git init --quiet
-
-i think `gitSetupHook`
+Merged into master as 93de5aa2d5294ee31ae3357a8a271fb278470755.
