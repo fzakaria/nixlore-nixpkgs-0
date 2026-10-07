@@ -1,91 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.radios: 2.0.1 -> 2.0.1
-Date: Wed, 07 Oct 2026 16:30:01 +0000
-Message-ID: <571402.patch.099604b5bd89@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.smart-meter-texas: 0.5.5 -> 0.5.6
+Date: Wed, 07 Oct 2026 16:30:02 +0000
+Message-ID: <571402.patch.b1a4b8862bee@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/099604b5bd8926fed27a6be7c5cb43058e816222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/b1a4b8862bee30c473f4f78525d834dd0a1e4e07
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-radios/releases/tag/v2.0.1
 ---
- .../python-modules/radios/default.nix         | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../python-modules/smart-meter-texas/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/radios/default.nix b/pkgs/development/python-modules/radios/default.nix
-index 0ef264185cd6..1ae09a4c366a 100644
---- a/pkgs/development/python-modules/radios/default.nix
-+++ b/pkgs/development/python-modules/radios/default.nix
-@@ -6,28 +6,29 @@
-   aiodns,
+diff --git a/pkgs/development/python-modules/smart-meter-texas/default.nix b/pkgs/development/python-modules/smart-meter-texas/default.nix
+index 623ac30c6a81..f7f102bf3da8 100644
+--- a/pkgs/development/python-modules/smart-meter-texas/default.nix
++++ b/pkgs/development/python-modules/smart-meter-texas/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
    aiohttp,
-   awesomeversion,
--  backoff,
--  cachetools,
-   mashumaro,
-   orjson,
--  pycountry,
-+  probatio,
-+  pycares,
-   yarl,
--  aresponses,
-+  aioresponses,
-+  pycountry,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  syrupy_6,
- }:
+   asn1,
++  certifi,
+   python-dateutil,
+   setuptools,
+   tenacity,
+@@ -11,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "radios";
--  version = "0.3.2";
-+  version = "2.0.1";
+   pname = "smart-meter-texas";
+-  version = "0.5.5";
++  version = "0.5.6";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-radios";
+     owner = "grahamwetzler";
+     repo = "smart-meter-texas";
      tag = "v${version}";
--    hash = "sha256-GXiLwwjZ/pN3HquzLLWq/2EfhmrJyCXq0sovIGRB3uQ=";
-+    hash = "sha256-AFeW+Pg69ZfRx8AqnfaAjQyMuGGXK6/dfGbSPqVIxjE=";
+-    hash = "sha256-dHWcYrBtmKdEIU45rMy4KvoPX88hnRpd4KBlbJaNvgI=";
++    hash = "sha256-Jk3kWfiidflzLgkp2BGgTfkaYrLwyQx+IimnkzBVwRw=";
    };
  
    postPatch = ''
-@@ -45,19 +46,27 @@ buildPythonPackage rec {
-     aiodns
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+   dependencies = [
      aiohttp
-     awesomeversion
--    backoff
--    cachetools
-     mashumaro
-     orjson
--    pycountry
-+    probatio
-+    pycares
-     yarl
+     asn1
++    certifi
+     python-dateutil
+     tenacity
    ];
- 
-   nativeCheckInputs = [
--    aresponses
-+    aioresponses
-+    pycountry
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
-+    syrupy_6
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_search.py::test_search_more_filters" # AssertionError: assert 'jazz%2Cblues' == 'jazz,blues'
-+    "tests/test_search.py::test_search_lowercases_tags_and_languages" # AssertionError: assert 'jazz%2Cblues' == 'jazz,blues'
-+    "tests/test_stations.py::test_stations_by_uuid" # AssertionError: assert <MultiDictPro...5f7b56c5ec3')> == {'uuids': '6c...35...
-+    "tests/test_stations.py::test_stations_by_url" # AssertionError: assert <MultiDictPro...LPSTR09.mp3')> == {'url': 'http...TL...
-   ];
- 
-   pythonImportsCheck = [ "radios" ];
