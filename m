@@ -1,47 +1,168 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nightfox-gtk-theme: init at 0-unstable-2025-10-23
-Date: Wed, 07 Oct 2026 22:46:14 +0000
-Message-ID: <571528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nightfox-gtk-theme: init at 0-unstable-2025-10-23
+Date: Wed, 07 Oct 2026 22:46:15 +0000
+Message-ID: <571528.patch.55ae24369916@nixpkgs.nixlore.dev>
+In-Reply-To: <571528@nixpkgs.nixlore.dev>
+References: <571528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571528/commits/55ae24369916ba70884260d2aa7ab8c1e31816f9
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571528
-base-commit: 75e05bc3113566a1b3abb29e3f18fa94763d7422
+ .../by-name/ni/nightfox-gtk-theme/package.nix | 130 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 -
+ 2 files changed, 130 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+
+diff --git a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+new file mode 100644
+index 000000000000..fa0016f82e4c
+--- /dev/null
++++ b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+@@ -0,0 +1,130 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gnome-shell,
++  sassc,
++  unstableGitUpdater,
++  colorVariants ? [ ],
++  sizeVariants ? [ ],
++  themeVariants ? [ ],
++  tweakVariants ? [ ],
++  iconVariants ? [ ],
++}:
++
++let
++  pname = "nightfox-gtk-theme";
++  colorVariantList = [
++    "dark"
++    "light"
++  ];
++  sizeVariantList = [
++    "compact"
++    "standard"
++  ];
++  themeVariantList = [
++    "default"
++    "green"
++    "grey"
++    "orange"
++    "pink"
++    "purple"
++    "red"
++    "teal"
++    "yellow"
++    "all"
++  ];
++  tweakVariantList =
++    map (scheme: scheme + "fox") [
++      "carbon"
++      "dusk"
++      "nord"
++      "tera"
++    ]
++    ++ [
++      "black"
++      "float"
++      "outline"
++      "macos"
++    ];
++  iconVariantList = [
++    "Duskfox"
++    "Duskfox-Alt"
++    "Duskfox-Alt-2"
++    "Duskfox-Alt-3"
++  ];
++in
++lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
++  "${pname}: sizeVariants"
++  sizeVariantList
++  sizeVariants
++  lib.checkListOfEnum
++  "${pname}: themeVariants"
++  themeVariantList
++  themeVariants
++  lib.checkListOfEnum
++  "${pname}: tweakVariants"
++  tweakVariantList
++  tweakVariants
++  lib.checkListOfEnum
++  "${pname}: iconVariants"
++  iconVariantList
++  iconVariants
++
++  stdenvNoCC.mkDerivation
++  {
++    inherit pname;
++    version = "0-unstable-2025-10-23";
++
++    src = fetchFromGitHub {
++      owner = "Fausto-Korpsvart";
++      repo = "Nightfox-GTK-Theme";
++      rev = "f0212f2aa0d3d6cc0b313020d2d0122f313eafc9";
++      hash = "sha256-KZR5vuMQnLa7AK77YB11BqgqwQHVVFfIe/rXzcocbwk=";
++    };
++
++    nativeBuildInputs = [
++      gnome-shell
++      sassc
++    ];
++
++    dontBuild = true;
++
++    passthru.updateScript = unstableGitUpdater { };
++
++    postPatch = ''
++      patchShebangs themes/install.sh
++      sed -i \
++        -e '/gtkrc\.sh/d' \
++        -e '/# GTK2 Themes/d' \
++        -e '/"''${THEME_DIR}\/gtk-2.0/d' \
++        -e '/make_gtkrc /d' \
++        themes/install.sh
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/share/themes
++      cd themes
++      ./install.sh -n Nightfox \
++      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
++      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
++      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
++      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
++      -d "$out/share/themes"
++      cd ../icons
++      ${lib.optionalString (iconVariants != [ ]) ''
++        mkdir -p $out/share/icons
++        cp -a ${toString (map (v: "${v}") iconVariants)} $out/share/icons/
++      ''}
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "GTK theme based on the Nightfox colour palette";
++      homepage = "https://github.com/Fausto-Korpsvart/Nightfox-GTK-Theme";
++      license = lib.licenses.gpl3Plus;
++      platforms = lib.platforms.linux;
++      maintainers = with lib.maintainers; [ d3vil0p3r ];
++    };
++  }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 745dbe082e29..7fd99cd5a612 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1872,7 +1872,6 @@ mapAliases {
+   nginxQuic = throw "'nginxQuic' has been removed. QUIC support is now available in the default nginx builds.";
+   ngn-k = throw "'ngn-k' doesn't build with glibc 2.44 and upstream claims that the implementation is no longer supported"; # Added 2026-09-03
+   ngrid = throw "'ngrid' has been removed as it has been unmaintained upstream and broken"; # Added 2025-11-15
+-  nightfox-gtk-theme = throw "'nightfox-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   nim1 = throw "'nim1' has reached EOL, please use 'nim'"; # Added 2026-03-06
+   nim-unwrapped-1 = throw "'nim-unwrapped-1' has reached EOL, please use 'nim-unwrapped'"; # Added 2026-03-06
+   nim-unwrapped-2 = throw "'nim-unwrapped-2' has been upgraded and removed, please use 'nim-unwrapped'"; # Added 2026-03-06
