@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] faad2: enable strictDeps
-Date: Wed, 07 Oct 2026 14:32:58 +0000
-Message-ID: <571344.patch.d3c80d4f5752@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] faad2: enable structuredAttrs, modernize
+Date: Wed, 07 Oct 2026 14:32:59 +0000
+Message-ID: <571344.patch.e2cff35137bd@nixpkgs.nixlore.dev>
 In-Reply-To: <571344@nixpkgs.nixlore.dev>
 References: <571344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571344/commits/d3c80d4f5752f9d3fd4cef792da9abc0b5b5076e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571344/commits/e2cff35137bde2d229d2139d059a9ed287c93572
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/faad2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fa/faad2/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fa/faad2/package.nix b/pkgs/by-name/fa/faad2/package.nix
-index 5b84b12baba9..34fced08e741 100644
+index 34fced08e741..e6b17601fe0a 100644
 --- a/pkgs/by-name/fa/faad2/package.nix
 +++ b/pkgs/by-name/fa/faad2/package.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "knik0";
+     repo = "faad2";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-luBimrRvTMb1yo9ZXka2n2YJqmDtymR7ImbEcXqs7dE=";
+   };
  
-   nativeBuildInputs = [ cmake ];
+@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ocaml-faad = ocamlPackages.faad;
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   passthru.tests = {
-     inherit mpd vlc;
-     inherit (gst_all_1) gst-plugins-bad;
+   meta = {
+     description = "Open source MPEG-4 and MPEG-2 AAC decoder";
+     homepage = "https://sourceforge.net/projects/faac/";
