@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.slskd-api: init at 0.2.4
-Date: Wed, 07 Oct 2026 18:25:17 +0000
-Message-ID: <565090.rc4210470442@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 18:27:43 +0000
+Message-ID: <565090.rc4210493369@nixpkgs.nixlore.dev>
 In-Reply-To: <565090.patch.0de2a917712d@nixpkgs.nixlore.dev>
 References: <565090@nixpkgs.nixlore.dev> <565090.patch.0de2a917712d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565090#discussion_r4210470442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565090#discussion_r4210493369
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/slskd-api/default.nix b/pkgs/development/python-modules/slskd-api/default.nix
 > @@ -0,0 +1,41 @@
-> +{
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  lib,
-> +  python,
+> [...]
+> +  '';
+> +
+> +  dependencies = with python.pkgs; [
+> +    requests
+> +  ];
+> +
+> +  pythonImportsCheck = [ "slskd_api" ];
+> +
 
-Please avoid importing `python` in order to use `with python.pkgs;`. Import the dependencies directly
-```suggestion
-  setuptools,
-  requests,
-```
+Please try to run the test suite, or mark it explicitly as disabled
