@@ -1,41 +1,39 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vips: 8.18.6 -> 8.18.7
-Date: Wed, 07 Oct 2026 10:53:27 +0000
-Message-ID: <571272.patch.29f0d0a08826@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] immich: add passthru.updateScript
+Date: Wed, 07 Oct 2026 10:53:28 +0000
+Message-ID: <571272.patch.07d8a16a79e1@nixpkgs.nixlore.dev>
 In-Reply-To: <571272@nixpkgs.nixlore.dev>
 References: <571272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571272/commits/29f0d0a088264b460de10774af0e620e3360f5a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571272/commits/07d8a16a79e103e28c7e068d500adc23ef2b810c
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libvips/libvips/releases/tag/v8.18.7
 ---
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/im/immich/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index ed33a61cf8ed..af3b6e36f826 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -58,7 +58,7 @@
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index 1ba6f6727185..424a050a49cb 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -9,6 +9,7 @@
+   nodejs,
+   node-gyp,
+   runCommand,
++  nix-update-script,
+   nixosTests,
+   immich-machine-learning,
+   # build-time deps
+@@ -230,6 +231,8 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.18.6";
-+  version = "8.18.7";
- 
-   outputs = [
-     "bin"
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libvips";
-     repo = "libvips";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-x6rreWXZC4DunrDwMTXupIQOcCV73QKKL2e3ER4K610=";
-+    hash = "sha256-6fTHAWHcOt0qhZO6xN2CEKO/5W3MEekc6rlbWUyZbeM=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+   passthru = {
++    updateScript = nix-update-script { };
++
+     tests = {
+       inherit (nixosTests) immich immich-vectorchord-reindex;
+     };
