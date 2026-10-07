@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20260927 -> 20261001
-Date: Wed, 07 Oct 2026 14:08:41 +0000
-Message-ID: <571334.patch.a1687d3fed10@nixpkgs.nixlore.dev>
-In-Reply-To: <571334@nixpkgs.nixlore.dev>
-References: <571334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firewalld: fix filenames under share/locale/*/LC_MESSAGES, enable parallel building
+Date: Wed, 07 Oct 2026 14:08:48 +0000
+Message-ID: <571323.rc4207921215@nixpkgs.nixlore.dev>
+In-Reply-To: <571323.rc4207730733@nixpkgs.nixlore.dev>
+References: <571323@nixpkgs.nixlore.dev> <571323.rc4207730733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571334/commits/a1687d3fed10699d8d3af096d2d1a310cc3e9db4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571323#discussion_r4207921215
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+> @@ -60,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ./respect-xml-catalog-files-var.patch
+>      ./specify-localedir.patch
+>  
+> -    ./gettext-0.25.patch
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 3907cba7a4ac..bca72cdc9a50 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signalbackup-tools";
--  version = "20260927";
-+  version = "20261001";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     tag = finalAttrs.version;
--    hash = "sha256-XkRlSsyHVBgEOfuHlpD9lSPBfY0W3/FozBufWUvg8go=";
-+    hash = "sha256-vMJ+5+sAjQSgmAQxCaiZSNXPrCmlu2lvNRu9m24t5eY=";
-   };
- 
-   nativeBuildInputs = [
+Have upstream fixed this?  If not, open a PR upstream.  Then use fetchpatch2 to add the patch here.
