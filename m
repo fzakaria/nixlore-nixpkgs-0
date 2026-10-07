@@ -1,47 +1,48 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: enable tests
-Date: Wed, 07 Oct 2026 01:57:16 +0000
-Message-ID: <571132.c6029247922@nixpkgs.nixlore.dev>
-In-Reply-To: <571132@nixpkgs.nixlore.dev>
-References: <571132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fromager: 0.97.0 -> 0.101.0
+Date: Wed, 07 Oct 2026 02:06:41 +0000
+Message-ID: <571145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571132#issuecomment-6029247922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571145
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 571132 --package llama-cpp-cuda --package llama-cpp --package llama-cpp-vulkan --package llama-cpp-rocm`
-Commit: `e8348bf941246e575055f8873dac890a6f31522f`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- llama-cpp
-- llama-cpp-cuda
-- llama-cpp-rocm
-- llama-cpp-vulkan
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- llama-cpp
-- llama-cpp-cuda
-- llama-cpp-vulkan
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- llama-cpp
-- llama-cpp-vulkan
+GitHub: https://github.com/NixOS/nixpkgs/pull/571145
+base-commit: 7dd199b0e2993e37b4775ed66b1c291699608c9f
