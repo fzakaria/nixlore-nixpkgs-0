@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {docs,pkgs}: add required ids for documentation nodes
-Date: Wed, 07 Oct 2026 22:12:38 +0000
-Message-ID: <570128.merged.1791411158@nixpkgs.nixlore.dev>
-In-Reply-To: <570128@nixpkgs.nixlore.dev>
-References: <570128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.textual-image: 0.13.2 -> 0.14.1
+Date: Wed, 07 Oct 2026 22:46:33 +0000
+Message-ID: <570272.c6048406998@nixpkgs.nixlore.dev>
+In-Reply-To: <570272@nixpkgs.nixlore.dev>
+References: <570272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570128
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570272#issuecomment-6048406998
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44039ae7899749d826db572e19cc8dcf6bf532ce.
+https://hydra.nixos.org/build/347404278
