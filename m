@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tahuffman1s" <tahuffman1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: fix tests in darwin sandbox
-Date: Wed, 07 Oct 2026 17:40:13 +0000
-Message-ID: <566527.c6043417272@nixpkgs.nixlore.dev>
-In-Reply-To: <566527@nixpkgs.nixlore.dev>
-References: <566527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] durdraw: init at 0.30.1
+Date: Wed, 07 Oct 2026 18:21:04 +0000
+Message-ID: <566366.rc4210426305@nixpkgs.nixlore.dev>
+In-Reply-To: <566366.rc4209872272@nixpkgs.nixlore.dev>
+References: <566366@nixpkgs.nixlore.dev> <566366.rc4209872272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566527#issuecomment-6043417272
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566366#discussion_r4210426305
+X-GitHub-Login: tahuffman1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #571442
+> diff --git a/pkgs/by-name/du/durdraw/package.nix b/pkgs/by-name/du/durdraw/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    (lib.makeBinPath [
+> +      ansilove
+> +      fastfetch
+> +    ])
+> +  ];
+> +
+> +  postInstall = ''
+> +    installManPage durdraw.1 durfetch.1 durview.1
+
+Same!
