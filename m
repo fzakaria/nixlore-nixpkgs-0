@@ -1,15 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tblite: fix gcc 16 compatibility
-Date: Wed, 07 Oct 2026 14:21:18 +0000
-Message-ID: <571284.c6039974398@nixpkgs.nixlore.dev>
-In-Reply-To: <571284@nixpkgs.nixlore.dev>
-References: <571284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firewalld: fix filenames under share/locale/*/LC_MESSAGES, enable parallel building
+Date: Wed, 07 Oct 2026 14:22:12 +0000
+Message-ID: <571323.rc4208075220@nixpkgs.nixlore.dev>
+In-Reply-To: <571323.rc4207730733@nixpkgs.nixlore.dev>
+References: <571323@nixpkgs.nixlore.dev> <571323.rc4207730733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571284#issuecomment-6039974398
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571323#discussion_r4208075220
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If that keeps happening, we could consider disabling selected tests.
+> diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+> @@ -60,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      ./respect-xml-catalog-files-var.patch
+>      ./specify-localedir.patch
+>  
+> -    ./gettext-0.25.patch
+
+Okay, please use fetchpatch2 to fetch the patch, otherwise seems good.
