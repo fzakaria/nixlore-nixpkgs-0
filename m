@@ -1,26 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: drop
-Date: Wed, 07 Oct 2026 07:39:24 +0000
-Message-ID: <571207.r5439108799@nixpkgs.nixlore.dev>
-In-Reply-To: <571207@nixpkgs.nixlore.dev>
-References: <571207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmdbxx: 1.0.2 -> 1.0.3
+Date: Wed, 07 Oct 2026 07:40:23 +0000
+Message-ID: <571153.c6033332113@nixpkgs.nixlore.dev>
+In-Reply-To: <571153@nixpkgs.nixlore.dev>
+References: <571153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571207#pullrequestreview-5439108799
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571153#issuecomment-6033332113
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## :white_check_mark: `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 571153`
+Commit: [`5c7c45e5436844781f3932f4765c2fb079f807ae`](https://github.com/NixOS/nixpkgs/commit/5c7c45e5436844781f3932f4765c2fb079f807ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c7c45e5436844781f3932f4765c2fb079f807ae..pull/571153/head))
+Merge: [`fff6778bb957de48a25b167aa984c8309a21573f`](https://github.com/NixOS/nixpkgs/commit/fff6778bb957de48a25b167aa984c8309a21573f)
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/37587862323/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- nheko
+:white_check_mark: 1 package built:
+
+- lmdbxx
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- nheko
+:white_check_mark: 1 package built:
+
+- lmdbxx
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- nheko
+:white_check_mark: 1 package built:
+
+- lmdbxx
