@@ -1,164 +1,227 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/18]_mpv:_support_vapoursynth_=E2=89=A5_74?=
-Date: Wed, 07 Oct 2026 07:01:00 +0000
-Message-ID: <571200.patch.d3ed0da12c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] vapoursynth-editor: R19-mod-6.8 -> R19-mod-6.10
+Date: Wed, 07 Oct 2026 07:01:01 +0000
+Message-ID: <571200.patch.fcb228432624@nixpkgs.nixlore.dev>
 In-Reply-To: <571200@nixpkgs.nixlore.dev>
 References: <571200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/d3ed0da12c7b9664622445c683496756bc898a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/fcb22843262430a6c34dd8f74f4b0f71d7bdf8ec
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpv-unwrapped/package.nix | 16 +++---
- pkgs/by-name/mp/mpv/package.nix           | 63 +++++++++++------------
- 2 files changed, 39 insertions(+), 40 deletions(-)
+ .../hardcode-libvsscript.patch                |  33 ++++
+ .../by-name/va/vapoursynth-editor/package.nix | 145 ++++++++----------
+ 2 files changed, 96 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/va/vapoursynth-editor/hardcode-libvsscript.patch
 
-diff --git a/pkgs/by-name/mp/mpv-unwrapped/package.nix b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-index be1b21676f77..7ee9b374293f 100644
---- a/pkgs/by-name/mp/mpv-unwrapped/package.nix
-+++ b/pkgs/by-name/mp/mpv-unwrapped/package.nix
-@@ -48,12 +48,12 @@
-   pipewire,
-   pkg-config,
-   python3,
-+  python3Packages,
-   rubberband,
-   shaderc, # instead of spirv-cross
-   stdenv,
-   swift,
-   testers,
--  vapoursynth,
-   vulkan-headers,
-   vulkan-loader,
-   wayland,
-@@ -128,6 +128,11 @@ stdenv.mkDerivation (finalAttrs: {
-       mv mpv_identify mpv_identify.sh
-       popd
-     ''
-+    # Fix location of vapoursynth libvsscript.so
-+    ''
-+      substituteInPlace video/filter/vf_vapoursynth.c --replace-fail libvsscript.so \
-+        '${python3Packages.vapoursynth}/${python3.sitePackages}/vapoursynth/libvsscript.so'
-+    ''
-   ];
- 
-   mesonFlags = [
-@@ -200,7 +205,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals sdl2Support [ SDL2 ]
-   ++ lib.optionals sixelSupport [ libsixel ]
-   ++ lib.optionals vaapiSupport [ libva ]
--  ++ lib.optionals vapoursynthSupport [ vapoursynth ]
-+  ++ lib.optionals vapoursynthSupport [ python3Packages.vapoursynth ]
-   ++ lib.optionals vdpauSupport [ libvdpau ]
-   ++ lib.optionals vulkanSupport [
-     shaderc
-@@ -280,14 +285,11 @@ stdenv.mkDerivation (finalAttrs: {
-       # The wrapper consults luaEnv and lua.version
-       luaEnv
-       lua
--      # In the wrapper, we want to reference vapoursynth which has the `python3`
--      # passthru attribute (which has the `sitePrefix` attribute). This way we'll
--      # be sure that in the wrapper we'll use the same python3.sitePrefix used to
--      # build vapoursynth.
-       vapoursynthSupport
--      vapoursynth
-       ;
- 
-+    inherit (python3Packages) vapoursynth;
+diff --git a/pkgs/by-name/va/vapoursynth-editor/hardcode-libvsscript.patch b/pkgs/by-name/va/vapoursynth-editor/hardcode-libvsscript.patch
+new file mode 100644
+index 000000000000..5bd62f918c94
+--- /dev/null
++++ b/pkgs/by-name/va/vapoursynth-editor/hardcode-libvsscript.patch
+@@ -0,0 +1,33 @@
++commit 8a37b87d26c1421db9aec8d43899f8aa03c565d4
++Author: rnhmjoj <rnhmjoj@eurofusion.eu>
++Date:   Mon Nov 9 02:58:49 2026 +0100
 +
-     tests = {
-       inherit (nixosTests) mpv;
- 
-diff --git a/pkgs/by-name/mp/mpv/package.nix b/pkgs/by-name/mp/mpv/package.nix
-index e78418bec345..f6de1dc5ee78 100644
---- a/pkgs/by-name/mp/mpv/package.nix
-+++ b/pkgs/by-name/mp/mpv/package.nix
-@@ -27,14 +27,9 @@
++    hardcode libvsscript.so path
++
++diff --git a/common-src/vapoursynth/vs_script_library.cpp b/common-src/vapoursynth/vs_script_library.cpp
++index c579abf..a09a5ad 100644
++--- a/common-src/vapoursynth/vs_script_library.cpp
+++++ b/common-src/vapoursynth/vs_script_library.cpp
++@@ -489,7 +489,7 @@ bool VSScriptLibrary::initLibrary2()
++ 	auto load_from_path = [&]()
++ 	{
++ 		m_vsScriptLibrary.unload();
++-		m_vsScriptLibrary.setFileName(libraryNameOld);
+++		m_vsScriptLibrary.setFileName("@vsscriptPath@");
++ 		loaded = m_vsScriptLibrary.load();
++ 		if(loaded)
++ 		{
++@@ -509,12 +509,12 @@ bool VSScriptLibrary::initLibrary2()
++ 	}
++ 	else
++ 	{
+++		if(!loaded) load_from_path();
++ 		if(!loaded) load_from_python();
++ 		if(!loaded) load_from_env();
++ 		if(!loaded) load_from_list2();
++ 		if(!loaded) load_from_list();
++ 		if(!loaded) load_from_registry();
++-		if(!loaded) load_from_path();
++ 	}
++ 
++ 	if(!m_cpVSSAPI)
+diff --git a/pkgs/by-name/va/vapoursynth-editor/package.nix b/pkgs/by-name/va/vapoursynth-editor/package.nix
+index 48763eb91bde..793bb7395e4f 100644
+--- a/pkgs/by-name/va/vapoursynth-editor/package.nix
++++ b/pkgs/by-name/va/vapoursynth-editor/package.nix
+@@ -4,100 +4,81 @@
+   fetchFromGitHub,
+   makeWrapper,
+   runCommand,
+-  python3,
+-  vapoursynth,
++  python3Packages,
+   qt6,
  }:
  
  let
--  binPath = lib.makeBinPath (
--    [
--      mpv-unwrapped.luaEnv
--    ]
--    ++ lib.optionals mpv-unwrapped.vapoursynthSupport [
--      mpv-unwrapped.vapoursynth.python3
--    ]
--  );
-+  binPath = lib.makeBinPath [
-+    mpv-unwrapped.luaEnv
+-  unwrapped = stdenv.mkDerivation rec {
+-    pname = "vapoursynth-editor";
+-    version = "R19-mod-6.8";
++  inherit (python3Packages) vapoursynth;
++  vsPath = "${vapoursynth}/${vapoursynth.pythonModule.sitePackages}/vapoursynth";
++in
+ 
+-    src = fetchFromGitHub {
+-      owner = "YomikoR";
+-      repo = "vapoursynth-editor";
+-      tag = version;
+-      hash = "sha256-eSdyhKRNsZeSRqkn5SzbB5YRuKehgCJD03PYiD5zQ/Y=";
+-    };
++stdenv.mkDerivation rec {
++  pname = "vapoursynth-editor";
++  version = "R19-mod-6.10";
+ 
+-    postPatch = ''
+-      substituteInPlace pro/vsedit/vsedit.pro \
+-        --replace-fail "TARGET = vsedit-32bit" "TARGET = vsedit"
+-    '';
++  src = fetchFromGitHub {
++    owner = "YomikoR";
++    repo = "vapoursynth-editor";
++    tag = version;
++    hash = "sha256-T2pp1kXXc4mvTSKnjRp55xSkJs2jl70JqzshPvyrUIk=";
++  };
+ 
+-    nativeBuildInputs = [
+-      qt6.qmake
+-      qt6.wrapQtAppsHook
+-    ];
++  patches = [
++    ./hardcode-libvsscript.patch
 +  ];
  
-   # With some tools, we want to prioritize tools that are in PATH. For example, users may want
-   # to quickly expose a newer version of yt-dlp through the nix shell because it needs to be
-@@ -57,12 +52,6 @@ let
-       ";"
-       "${mpv-unwrapped.luaEnv}/share/lua/${mpv-unwrapped.lua.luaversion}/?.lua"
-     ]
--    ++ lib.optionals mpv-unwrapped.vapoursynthSupport [
--      "--prefix"
--      "PYTHONPATH"
--      ":"
--      "${mpv-unwrapped.vapoursynth}/${mpv-unwrapped.vapoursynth.python3.sitePackages}"
--    ]
-     ++ lib.optionals (binPath != "") [
-       "--prefix"
-       "PATH"
-@@ -135,26 +124,34 @@ symlinkJoin {
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
--  passthru.unwrapped = mpv-unwrapped;
-+  passthru = {
-+    unwrapped = mpv-unwrapped;
- 
--  passthru.tests.mpv-scripts-should-not-collide = buildEnv {
--    name = "mpv-scripts-env";
--    paths = lib.pipe mpvScripts [
--      # filters "throw" aliases
--      (lib.filterAttrs (key: script: (builtins.tryEval (lib.isDerivation script)).success))
--      # filters "override" "overrideDerivation" "recurseForDerivations"
--      (lib.filterAttrs (key: script: lib.isDerivation script))
--      # filters mpv scripts that opt out of this check
--      (lib.filterAttrs (key: script: !(script.passthru.dontCollideCheck or false)))
--      # replaces unfree and meta.broken scripts with decent placeholders
--      (lib.mapAttrsToList (
--        key: script:
--        if (builtins.tryEval script.outPath).success then
--          script
--        else
--          writeTextDir "share/mpv/scripts/${script.scriptName}" "placeholder of ${script.name}"
--      ))
+-    buildInputs = [
+-      qt6.qtbase
+-      vapoursynth
+-      qt6.qtwebsockets
+-      qt6.qt5compat
 -    ];
-+    tests.mpv-scripts-should-not-collide = buildEnv {
-+      name = "mpv-scripts-env";
-+      paths = lib.pipe mpvScripts [
-+        # filters "throw" aliases
-+        (lib.filterAttrs (key: script: (builtins.tryEval (lib.isDerivation script)).success))
-+        # filters "override" "overrideDerivation" "recurseForDerivations"
-+        (lib.filterAttrs (key: script: lib.isDerivation script))
-+        # filters mpv scripts that opt out of this check
-+        (lib.filterAttrs (key: script: !(script.passthru.dontCollideCheck or false)))
-+        # replaces unfree and meta.broken scripts with decent placeholders
-+        (lib.mapAttrsToList (
-+          key: script:
-+          if (builtins.tryEval script.outPath).success then
-+            script
-+          else
-+            writeTextDir "share/mpv/scripts/${script.scriptName}" "placeholder of ${script.name}"
-+        ))
-+      ];
-+    };
-+  }
-+  // lib.optionalAttrs mpv-unwrapped.vapoursynthSupport {
-+    # Make mpv a python package, so it can be added to
-+    # python3.withPackages to link vapoursynth plugins
-+    pythonModule = mpv-unwrapped.vapoursynth.pythonModule;
-+    requiredPythonModules = [ mpv-unwrapped.vapoursynth ];
-   };
++  postPatch = ''
++    export vsscriptPath='${vsPath}/libvsscript.so'
++    substituteInPlace pro/vsedit/vsedit.pro \
++      --replace-fail "TARGET = vsedit-32bit" "TARGET = vsedit"
++    substituteAllInPlace common-src/vapoursynth/vs_script_library.cpp
++  '';
  
-   postBuild = ''
+-    # ../../common-src/helpers.h:4:10: fatal error: VapourSynth4.h: No such file or directory
+-    env.NIX_CFLAGS_COMPILE = "-I${lib.getInclude vapoursynth}/include/vapoursynth";
++  nativeBuildInputs = [
++    qt6.qmake
++    qt6.wrapQtAppsHook
++  ];
+ 
+-    dontWrapQtApps = true;
++  buildInputs = [
++    qt6.qtbase
++    vapoursynth
++    qt6.qtwebsockets
++    qt6.qt5compat
++  ];
+ 
+-    preConfigure = "cd pro";
++  env.VS_INCLUDE_PATH = "${vsPath}/include";
++  preConfigure = "cd pro";
+ 
+-    preFixup = ''
+-      cd ../build/release*
+-      mkdir -p $out/bin
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      mkdir -p $out/Applications
+-      for bin in vsedit{,-job-server{,-watcher}}; do
+-          mv $bin.app $out/Applications
+-          makeQtWrapper $out/Applications/$bin.app/Contents/MacOS/$bin $out/bin/$bin
+-          wrapQtApp $out/Applications/$bin.app/Contents/MacOS/$bin
+-      done
+-    ''
+-    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-      for bin in vsedit{,-job-server{,-watcher}}; do
+-          mv $bin $out/bin
+-          wrapQtApp $out/bin/$bin
+-      done
+-    '';
++  dontWrapQtApps = true;
++  preFixup = ''
++    cd ../build/release*
++    mkdir -p $out/bin
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    for bin in vsedit{,-job-server{,-watcher}}; do
++        mv $bin.app $out/Applications
++        makeQtWrapper $out/Applications/$bin.app/Contents/MacOS/$bin $out/bin/$bin
++        wrapQtApp $out/Applications/$bin.app/Contents/MacOS/$bin
++    done
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    for bin in vsedit{,-job-server{,-watcher}}; do
++        mv $bin $out/bin
++        wrapQtApp $out/bin/$bin
++    done
++  '';
+ 
+-    passthru = {
+-      inherit withPlugins;
+-    };
++  # Make it a python package, so it can be added to python3.withPackages
++  passthru.pythonModule = vapoursynth.pythonModule;
++  passthru.requiredPythonModules = [ vapoursynth ];
+ 
+-    meta = {
+-      description = "Cross-platform editor for VapourSynth scripts";
+-      homepage = "https://github.com/YomikoR/VapourSynth-Editor";
+-      license = lib.licenses.mit;
+-      maintainers = [ ];
+-      platforms = lib.platforms.all;
+-    };
++  meta = {
++    description = "Cross-platform editor for VapourSynth scripts";
++    homepage = "https://github.com/YomikoR/VapourSynth-Editor";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    platforms = lib.platforms.all;
+   };
+-
+-  withPlugins =
+-    plugins:
+-    let
+-      vapoursynthWithPlugins = vapoursynth.withPlugins plugins;
+-    in
+-    runCommand "${unwrapped.name}-with-plugins"
+-      {
+-        inherit (unwrapped) pname version;
+-        nativeBuildInputs = [ makeWrapper ];
+-        passthru = {
+-          withPlugins = plugins': withPlugins (plugins ++ plugins');
+-        };
+-        meta.license = lib.licenses.mit; # License of wrapper itself
+-      }
+-      ''
+-        mkdir -p $out/bin
+-        for bin in vsedit{,-job-server{,-watcher}}; do
+-            makeWrapper ${unwrapped}/bin/$bin $out/bin/$bin \
+-                --prefix PYTHONPATH : ${vapoursynthWithPlugins}/${python3.sitePackages} \
+-                --prefix LD_LIBRARY_PATH : ${vapoursynthWithPlugins}/lib
+-        done
+-      '';
+-in
+-withPlugins [ ]
++}
