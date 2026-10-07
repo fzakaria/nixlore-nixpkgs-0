@@ -1,15 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
-Date: Wed, 07 Oct 2026 00:32:56 +0000
-Message-ID: <546102.c6028165497@nixpkgs.nixlore.dev>
-In-Reply-To: <546102@nixpkgs.nixlore.dev>
-References: <546102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] python3Packages: enable structuredAttrs for packages needed for Rust
+Date: Wed, 07 Oct 2026 15:26:21 +0000
+Message-ID: <546248.c6041062441@nixpkgs.nixlore.dev>
+In-Reply-To: <546248@nixpkgs.nixlore.dev>
+References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-6028165497
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248#issuecomment-6041062441
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me. Thank you!
+Rebased to fix merge conflict on `hatch-vcs`.
