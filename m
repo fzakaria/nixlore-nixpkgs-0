@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludtwig: 0.13.0 -> 0.14.0
-Date: Wed, 07 Oct 2026 07:06:39 +0000
-Message-ID: <571009.c6032832170@nixpkgs.nixlore.dev>
-In-Reply-To: <571009@nixpkgs.nixlore.dev>
-References: <571009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2026.9.1 -> 2026.10.0
+Date: Wed, 07 Oct 2026 07:06:41 +0000
+Message-ID: <570844.c6032832448@nixpkgs.nixlore.dev>
+In-Reply-To: <570844@nixpkgs.nixlore.dev>
+References: <570844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571009#issuecomment-6032832170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570844#issuecomment-6032832448
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MalteJanz wants to merge this PR.
+@spk wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MalteJanz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: MalteJanz is a maintainer of all touched packages on the master branch.
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: spk is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
