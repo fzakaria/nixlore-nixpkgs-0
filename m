@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ludtwig: 0.13.0 -> 0.14.0
+Subject: Re: [PATCH 0/1] jellyfin: 12.1 -> 12.2
 Date: Wed, 07 Oct 2026 07:12:54 +0000
-Message-ID: <571009.merged.1791357174@nixpkgs.nixlore.dev>
-In-Reply-To: <571009@nixpkgs.nixlore.dev>
-References: <571009@nixpkgs.nixlore.dev>
+Message-ID: <571020.merged.1791357174@nixpkgs.nixlore.dev>
+In-Reply-To: <571020@nixpkgs.nixlore.dev>
+References: <571020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571020
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 428aa8e5abf7bf06d5bd00cf57ac73b3d5ad99b7.
+Merged into master as 492b6b80ecb823855cfd62b473cd7bf72db4ea89.
