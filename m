@@ -1,17 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage: use system-libs instead of bundled-libs
-Date: Wed, 07 Oct 2026 21:03:23 +0000
-Message-ID: <571119.r5448299451@nixpkgs.nixlore.dev>
-In-Reply-To: <571119@nixpkgs.nixlore.dev>
-References: <571119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-cpp: 1.9.2 -> 1.9.5
+Date: Wed, 07 Oct 2026 21:04:07 +0000
+Message-ID: <571274.r5448336059@nixpkgs.nixlore.dev>
+In-Reply-To: <571274@nixpkgs.nixlore.dev>
+References: <571274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119#pullrequestreview-5448299451
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571274#pullrequestreview-5448336059
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other then the lmdb removal (as to not confuse others) it would be good to change the title of the PR.
+Approved.
 
-In general this looks good as far as i can tell. Hoping this is the last thing i notice. Thanks :)
+Tested it locally, works, Nix code looks good.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
