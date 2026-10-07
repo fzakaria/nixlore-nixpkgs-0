@@ -1,31 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] streamrip: use tag instead of rev
-Date: Wed, 07 Oct 2026 18:13:04 +0000
-Message-ID: <571451.patch.a93d04d75b68@nixpkgs.nixlore.dev>
-In-Reply-To: <571451@nixpkgs.nixlore.dev>
-References: <571451@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.pytablewriter: relax typepy
+Date: Wed, 07 Oct 2026 18:13:05 +0000
+Message-ID: <571450.patch.d1aa912a5d7c@nixpkgs.nixlore.dev>
+In-Reply-To: <571450@nixpkgs.nixlore.dev>
+References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571451/commits/a93d04d75b682f15991396a3c75fbf8a45ed6e60
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/d1aa912a5d7c741e22c04b167b14a7053d7e5c85
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/streamrip/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytablewriter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/st/streamrip/package.nix b/pkgs/by-name/st/streamrip/package.nix
-index 39bfa3a62e34..1d737b750fec 100644
---- a/pkgs/by-name/st/streamrip/package.nix
-+++ b/pkgs/by-name/st/streamrip/package.nix
-@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "nathom";
-     repo = "streamrip";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-OeU1KBGcmpryOlDmW1aFNAgSP484ZAcc4CVsgfrsKVI=";
+diff --git a/pkgs/development/python-modules/pytablewriter/default.nix b/pkgs/development/python-modules/pytablewriter/default.nix
+index b85622c3e8de..b2a510836451 100644
+--- a/pkgs/development/python-modules/pytablewriter/default.nix
++++ b/pkgs/development/python-modules/pytablewriter/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage rec {
+     hash = "sha256-YuuSMKTSG3oybvA6TDWNnGg4EiDAw2tRlM0S9mBQlkc=";
    };
  
++  pythonRelaxDeps = [ "typepy" ];
++
+   build-system = [ setuptools-scm ];
+ 
+   dependencies = [
