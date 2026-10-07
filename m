@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-xet: fix vendored system deps
-Date: Wed, 07 Oct 2026 09:06:26 +0000
-Message-ID: <571004.merged.1791363986@nixpkgs.nixlore.dev>
-In-Reply-To: <571004@nixpkgs.nixlore.dev>
-References: <571004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.34 -> 1.18.35
+Date: Wed, 07 Oct 2026 09:37:17 +0000
+Message-ID: <571044.c6035214429@nixpkgs.nixlore.dev>
+In-Reply-To: <571044@nixpkgs.nixlore.dev>
+References: <571044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571004
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571044#issuecomment-6035214429
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e3eaf8a484e2a23b8cfe5d5a452ce5f640d245.
+Thanks.
