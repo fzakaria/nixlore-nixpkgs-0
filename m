@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] m1n1: 1.6.0 -> 1.6.1
-Date: Wed, 07 Oct 2026 03:08:50 +0000
-Message-ID: <571140.c6030086293@nixpkgs.nixlore.dev>
-In-Reply-To: <571140@nixpkgs.nixlore.dev>
-References: <571140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.56.1 -> 0.59.0
+Date: Wed, 07 Oct 2026 03:10:46 +0000
+Message-ID: <571151.merged.1791342646@nixpkgs.nixlore.dev>
+In-Reply-To: <571151@nixpkgs.nixlore.dev>
+References: <571151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571140#issuecomment-6030086293
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571151
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as de06972d054460be24a212cf8165b8fa69bae612.
