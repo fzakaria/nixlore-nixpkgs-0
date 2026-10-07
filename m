@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2026-08-10 -> 0-unstable-2026-10-04
-Date: Wed, 07 Oct 2026 15:30:35 +0000
-Message-ID: <571340.merged.1791387035@nixpkgs.nixlore.dev>
-In-Reply-To: <571340@nixpkgs.nixlore.dev>
-References: <571340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
+Date: Wed, 07 Oct 2026 15:31:22 +0000
+Message-ID: <571327.rc4208758236@nixpkgs.nixlore.dev>
+In-Reply-To: <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
+References: <571327@nixpkgs.nixlore.dev> <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4208758236
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ddd1aed64ff55ef8764d6abd6bc60b2f064806.
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -352,16 +354,19 @@ stdenv.mkDerivation (finalAttrs: {
+>    nativeCheckInputs = [
+>      # To allow easier future test manipulations
+>      ctestCheckHook
+> +    writableTmpDirAsHomeHook
+>    ];
+>  
+>    preCheck = ''
+> -    export HOME=$(mktemp -d)
+
+I'd do that in a separate commit, but no big deal.
