@@ -1,15 +1,15 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziglint: 0.5.3 -> 0.6.1
-Date: Wed, 07 Oct 2026 17:50:24 +0000
-Message-ID: <571298.c6043600509@nixpkgs.nixlore.dev>
-In-Reply-To: <571298@nixpkgs.nixlore.dev>
-References: <571298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipe: fix build with GCC 16, use Lua 5.5
+Date: Wed, 07 Oct 2026 17:50:28 +0000
+Message-ID: <571362.merged.1791395428@nixpkgs.nixlore.dev>
+In-Reply-To: <571362@nixpkgs.nixlore.dev>
+References: <571362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571298#issuecomment-6043600509
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571362
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on `x86_64-linux`. Version output is correct. Ran it against some of my Zig projects and all looks good.
+Merged into master as 0ec45a18ceba0a6f1fcd3ab8680ffc68a7a9f7d3.
