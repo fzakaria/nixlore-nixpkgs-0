@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: use libgit2 over vendored version
-Date: Wed, 07 Oct 2026 03:37:55 +0000
-Message-ID: <571123.c6030387207@nixpkgs.nixlore.dev>
-In-Reply-To: <571123@nixpkgs.nixlore.dev>
-References: <571123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] m1n1: 1.6.0 -> 1.6.1
+Date: Wed, 07 Oct 2026 03:38:18 +0000
+Message-ID: <571140.merged.1791344298@nixpkgs.nixlore.dev>
+In-Reply-To: <571140@nixpkgs.nixlore.dev>
+References: <571140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571123#issuecomment-6030387207
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review-gha darwin failure seems to be transient
+Merged into release-26.05 as 14330ea63a771326a2607503361c1544acae0622.
