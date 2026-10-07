@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 154.0.4258.53 -> 154.0.4258.62
-Date: Wed, 07 Oct 2026 16:21:42 +0000
-Message-ID: <570620.c6042077735@nixpkgs.nixlore.dev>
-In-Reply-To: <570620@nixpkgs.nixlore.dev>
-References: <570620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: use Lua 5.5
+Date: Wed, 07 Oct 2026 16:22:55 +0000
+Message-ID: <570599.c6042099711@nixpkgs.nixlore.dev>
+In-Reply-To: <570599@nixpkgs.nixlore.dev>
+References: <570599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570620#issuecomment-6042077735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570599#issuecomment-6042099711
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #571399
+I believe I had used this software 5 years ago to work around a nautilus crash but couldn't find it anymore haha nice. Starts fine
