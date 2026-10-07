@@ -1,30 +1,53 @@
 From: "wt" <wt@qkzy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] nixos/doc: add services.qingjian to 26.11 release notes
-Date: Wed, 07 Oct 2026 05:45:22 +0000
-Message-ID: <571185.patch.42d26881bb1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] qingjian: split into qingjian-server, qingjian-data, fcitx5-qingjian
+Date: Wed, 07 Oct 2026 05:45:23 +0000
+Message-ID: <571185.patch.3c445bfe9e4e@nixpkgs.nixlore.dev>
 In-Reply-To: <571185@nixpkgs.nixlore.dev>
 References: <571185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/42d26881bb1d85aa402d5bb53a91b3bcf357e3ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/3c445bfe9e4e50218c61cd85951dc8913543bc9c
 X-GitHub-Login: Aozora-Wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2611.section.md | 1 +
- 1 file changed, 1 insertion(+)
+Split the single aggregate attribute into three packages following the
+nixpkgs convention (one attribute per distribution unit):
+- qingjian-server: Rust backend (default buildRustPackage install, no
+  hardcoded target triple; binary qingjian-linux-server)
+- qingjian-data: official data-v3 release asset (dictionary + hanzhang
+  sentence model), versioned against upstream data.lock
+- fcitx5-qingjian: fcitx5 addon
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index b0a90013b325..0e682994cd32 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -48,6 +48,7 @@
- 
- - [scx_loader](https://github.com/sched-ext/scx-loader), a system daemon and DBus-based loader for sched_ext schedulers. `scxctl` is the command-line client for interacting with the loader, allowing users to switch schedulers, modes, and arguments dynamically. Available as [services.scx-loader](#opt-services.scx-loader.enable)
- 
-+- [Qingjian](https://github.com/qingjian-team/qingjian), a local large-model Chinese input method with an fcitx5 addon and offline dictionary/sentence model. Available as [services.qingjian](#opt-services.qingjian.enable).
- - [Renderdoc](https://renderdoc.org/), a graphics debugger for Vulkan, D3D11, D3D12, OpenGL, and OpenGL ES. Available as [programs.renderdoc](#opt-programs.renderdoc.enable).
- 
- - [tap](https://github.com/bluesky-social/indigo/tree/main/cmd/tap), an ATProtocol firehose synchronisation utility. Available as [services.tap](#opt-services.tap.enable).
+The NixOS module now assembles the three packages: fcitx5.addons gets the
+addon, the user service runs qingjian-server and injects
+QINGJIAN_RESOURCES pointing at the data package by default (dataDir
+overrides it).
+---
+ nixos/modules/i18n/input-method/qingjian.nix |  104 +-
+ pkgs/by-name/fc/fcitx5-qingjian/package.nix  |   53 +
+ pkgs/by-name/qi/qingjian-data/package.nix    |   41 +
+ pkgs/by-name/qi/qingjian-server/Cargo.lock   | 4881 ++++++++++++++++++
+ pkgs/by-name/qi/qingjian-server/package.nix  |   65 +
+ pkgs/by-name/qi/qingjian/Cargo.lock          | 4881 ------------------
+ pkgs/by-name/qi/qingjian/package.nix         |  118 -
+ 7 files changed, 5108 insertions(+), 5035 deletions(-)
+ create mode 100755 pkgs/by-name/fc/fcitx5-qingjian/package.nix
+ create mode 100755 pkgs/by-name/qi/qingjian-data/package.nix
+ create mode 100644 pkgs/by-name/qi/qingjian-server/Cargo.lock
+ create mode 100755 pkgs/by-name/qi/qingjian-server/package.nix
+ delete mode 100644 pkgs/by-name/qi/qingjian/Cargo.lock
+ delete mode 100644 pkgs/by-name/qi/qingjian/package.nix
+
+[nixlore: this patch is 266654 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/modules/i18n/input-method/qingjian.nix b/nixos/modules/i18n/input-method/qingjian.nix
+diff --git a/pkgs/by-name/fc/fcitx5-qingjian/package.nix b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
+diff --git a/pkgs/by-name/qi/qingjian-data/package.nix b/pkgs/by-name/qi/qingjian-data/package.nix
+diff --git a/pkgs/by-name/qi/qingjian-server/Cargo.lock b/pkgs/by-name/qi/qingjian-server/Cargo.lock
+diff --git a/pkgs/by-name/qi/qingjian-server/package.nix b/pkgs/by-name/qi/qingjian-server/package.nix
+diff --git a/pkgs/by-name/qi/qingjian/Cargo.lock b/pkgs/by-name/qi/qingjian/Cargo.lock
+diff --git a/pkgs/by-name/qi/qingjian/package.nix b/pkgs/by-name/qi/qingjian/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3c445bfe9e4e50218c61cd85951dc8913543bc9c.patch
