@@ -1,88 +1,30 @@
-From: "Hadi Chokr" <hadichokr@icloud.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myman: fix license, use sourceforge mirror, enable wide-char support, add update script
-Date: Wed, 07 Oct 2026 07:25:06 +0000
-Message-ID: <571206.patch.325073a2da0a@nixpkgs.nixlore.dev>
-In-Reply-To: <571206@nixpkgs.nixlore.dev>
-References: <571206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] blackfire: 2026.9.1 -> 2026.10.0
+Date: Wed, 07 Oct 2026 07:27:13 +0000
+Message-ID: <571205.c6033120258@nixpkgs.nixlore.dev>
+In-Reply-To: <571205@nixpkgs.nixlore.dev>
+References: <571205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571206/commits/325073a2da0a45d6872c43edae8a0841507ebf34
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571205#issuecomment-6033120258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myman/package.nix | 39 +++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+@spk wants to merge this PR.
 
-diff --git a/pkgs/by-name/my/myman/package.nix b/pkgs/by-name/my/myman/package.nix
-index 97f39fce714d..5baa056e6cd4 100644
---- a/pkgs/by-name/my/myman/package.nix
-+++ b/pkgs/by-name/my/myman/package.nix
-@@ -2,7 +2,12 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  groff,
-+  mandoc,
-   ncurses,
-+  nix-update-script,
-+  util-linux,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -10,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "0.7.0";
- 
-   src = fetchurl {
--    url = "https://sourceforge.net/projects/myman/files/myman/myman-${finalAttrs.version}/myman-${finalAttrs.version}.tar.gz";
--    hash = "sha512-elJo+pqSdcjUa1fPcU6InCIVgaXL4Zs4jmpgI2Z/mUH3ZK9r5H+/HxGkMPFJ+/anoLtb4t2SsWwHAg+d6PyYtg==";
-+    url = "mirror://sourceforge/myman/myman/myman-${finalAttrs.version}/myman-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-MalLLIlJo10Y7tNej2hYAfv+txQYo8Aer79xDOlaKSs=";
-   };
- 
-   outputs = [
-@@ -20,19 +25,33 @@ stdenv.mkDerivation (finalAttrs: {
-     "man"
-   ];
- 
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    groff
-+    mandoc
-+    util-linux
-+  ];
-   buildInputs = [ ncurses ];
- 
--  configureFlags = [
--    "--with-xterm"
--    "--with-rxvt"
--    "--with-kterm"
--    "--with-ncurses"
-+  configureFlags = [ "--with-ncursesw" ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-D_XOPEN_SOURCE=600"
-+    "-D_GNU_SOURCE"
-   ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
--    description = "Pacman clone with an ncurses and a 'graphic' interface";
--    homepage = "http://myman.sourceforge.net/";
--    license = lib.licenses.bsd3;
-+    description = "Text-mode videogame inspired by Namco's Pac-Man";
-+    homepage = "https://myman.sourceforge.io/";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ silverhadch ];
-     platforms = lib.platforms.unix;
-     mainProgram = "myman";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: spk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: spk is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
