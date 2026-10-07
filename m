@@ -1,19 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: Prefer `socat` over `telnet` for interactive PDB sessions in NixOS tests
-Date: Tue, 06 Oct 2026 16:40:56 +0000
-Message-ID: <566839.r5431701022@nixpkgs.nixlore.dev>
-In-Reply-To: <566839@nixpkgs.nixlore.dev>
-References: <566839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 9.14.0 -> 9.15.0
+Date: Wed, 07 Oct 2026 01:35:46 +0000
+Message-ID: <566874.c6028993008@nixpkgs.nixlore.dev>
+In-Reply-To: <566874@nixpkgs.nixlore.dev>
+References: <566874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566839#pullrequestreview-5431701022
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566874#issuecomment-6028993008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-I like that, thanks 👍 
-
-One small thing before we merge, would you mind writing out the `socat`-command before we start `RemotePdb` in the test-driver? I guess some people might be used to the telnet-thing now and adding this right above the output from remote-pdb will increase the visibility of this change.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-566874-to-release-26.05 origin/release-26.05
+cd .worktree/backport-566874-to-release-26.05
+git switch --create backport-566874-to-release-26.05
+git cherry-pick -x 7acbd4e9bb73ddac72b069acd7997530ad520f9b
+```
