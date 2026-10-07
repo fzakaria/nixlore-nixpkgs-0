@@ -1,15 +1,29 @@
-From: "LennyPenny" <LennyPenny@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: 2026.3 -> 2026.4
-Date: Wed, 07 Oct 2026 22:08:48 +0000
-Message-ID: <571478.c6047829773@nixpkgs.nixlore.dev>
-In-Reply-To: <571478@nixpkgs.nixlore.dev>
-References: <571478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.160.1 -> 0.161.0
+Date: Wed, 07 Oct 2026 22:15:05 +0000
+Message-ID: <571463.c6047938746@nixpkgs.nixlore.dev>
+In-Reply-To: <571463@nixpkgs.nixlore.dev>
+References: <571463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571478#issuecomment-6047829773
-X-GitHub-Login: LennyPenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571463#issuecomment-6047938746
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571463`
+Commit: `c7a898bd8d3eaa0a89cab472eaa18ff697b4d892`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- codex
+- codex-acp
+- t3code
