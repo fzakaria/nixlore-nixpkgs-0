@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stevenblack-blocklist: 3.16.118 -> 3.16.119
-Date: Wed, 07 Oct 2026 17:44:56 +0000
-Message-ID: <571445.patch.b5f9c3321a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <571445@nixpkgs.nixlore.dev>
-References: <571445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modsecurity_standalone: 2.9.12 -> 2.9.15, use Lua 5.5
+Date: Wed, 07 Oct 2026 17:45:00 +0000
+Message-ID: <571363.rc4210090886@nixpkgs.nixlore.dev>
+In-Reply-To: <571363.patch.da036d986d2c@nixpkgs.nixlore.dev>
+References: <571363@nixpkgs.nixlore.dev> <571363.patch.da036d986d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571445/commits/b5f9c3321a4f6298367dd2cc341a4a66f8bde9ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571363#discussion_r4210090886
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stevenblack-blocklist/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mo/modsecurity_standalone/package.nix b/pkgs/by-name/mo/modsecurity_standalone/package.nix
+> @@ -11,25 +11,26 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "owasp-modsecurity";
+>      repo = "modsecurity";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-scMOiu8oI3+VcXe05gLNQ8ILmnP4iwls8ZZ9r+3ei5Y=";
+> +    hash = "sha256-gxR4OpY0Z9X0o0Bt3Oq921x1djxIUSCCwdXxI2CmhoM=";
+> +    fetchSubmodules = true;
 
-diff --git a/pkgs/by-name/st/stevenblack-blocklist/package.nix b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-index be97984afdbb..58ae5568be8a 100644
---- a/pkgs/by-name/st/stevenblack-blocklist/package.nix
-+++ b/pkgs/by-name/st/stevenblack-blocklist/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stevenblack-blocklist";
--  version = "3.16.118";
-+  version = "3.16.119";
- 
-   src = fetchFromGitHub {
-     owner = "StevenBlack";
-     repo = "hosts";
-     tag = finalAttrs.version;
--    hash = "sha256-WGl+RRNR4daLTxSqzaJFdyned6jEOwGIy26Pk9ZUtFc=";
-+    hash = "sha256-YqEwyvlwH+si0AnhMuGE8irKUcqotrcxTRh27F0DOc8=";
-   };
- 
-   outputs = [
+```suggestion
+    fetchSubmodules = true;
+    hash = "sha256-gxR4OpY0Z9X0o0Bt3Oq921x1djxIUSCCwdXxI2CmhoM=";
+```
+turbo nit
