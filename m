@@ -1,43 +1,51 @@
-From: "Raphael Borun Das Gupta" <jj@raphael.dasgupta.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.pytest-rerunfailures:_16.6_?= =?utf-8?q?=E2=86=92_16.7?=
-Date: Wed, 07 Oct 2026 05:37:51 +0000
-Message-ID: <571182.patch.a121b94f2697@nixpkgs.nixlore.dev>
-In-Reply-To: <571182@nixpkgs.nixlore.dev>
-References: <571182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202610061 -> 0.1.202610071
+Date: Wed, 07 Oct 2026 05:39:40 +0000
+Message-ID: <571183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571182/commits/a121b94f26979b8f09d16ca4f3b4a2b73bd7a76e
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream diff: https://github.com/pytest-dev/pytest-rerunfailures/compare/16.6...16.7
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202610061...v0.1.202610071
 
-upstream changelog:
- * https://github.com/pytest-dev/pytest-rerunfailures/blob/16.7/CHANGES.rst#167-2026-09-17
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202610071
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../python-modules/pytest-rerunfailures/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index 4fbf8c47e1b8..301f235ed58a 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-rerunfailures";
--  version = "16.6";
-+  version = "16.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytest-dev";
-     repo = "pytest-rerunfailures";
-     tag = version;
--    hash = "sha256-VVoBE70KgEQ3NJlJBGFYyC1zPrTG06b92Mhp++yGoH0=";
-+    hash = "sha256-p81k2gT9YZ0Ic696B4nZZS05Tfbzc7qyNzwl++QmKAI=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/571183
+base-commit: 43f27d9653e613193f89b835af97d081f575b6ee
