@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: 1.3.4275.94 -> 1.4.4752.50
-Date: Wed, 07 Oct 2026 18:56:12 +0000
-Message-ID: <571193.c6044701694@nixpkgs.nixlore.dev>
-In-Reply-To: <571193@nixpkgs.nixlore.dev>
-References: <571193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] whisparr_3: init at 3.6.2-release.1727
+Date: Wed, 07 Oct 2026 18:56:29 +0000
+Message-ID: <571342.c6044706740@nixpkgs.nixlore.dev>
+In-Reply-To: <571342@nixpkgs.nixlore.dev>
+References: <571342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571193#issuecomment-6044701694
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571342#issuecomment-6044706740
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571193`
-Commit: `1184185c5e02b407bf4dc1de019c05dc6e8e759e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pritunl-client
+Looks okay, but maybe the release notes change was a mistake, because it'll be missing here.
