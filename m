@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: `enableParallelBuilding`
-Date: Wed, 07 Oct 2026 12:37:32 +0000
-Message-ID: <571028.r5442364417@nixpkgs.nixlore.dev>
-In-Reply-To: <571028@nixpkgs.nixlore.dev>
-References: <571028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.buildRedist: test pkg-config, cmake modules
+Date: Wed, 07 Oct 2026 12:54:31 +0000
+Message-ID: <570754.c6038345857@nixpkgs.nixlore.dev>
+In-Reply-To: <570754@nixpkgs.nixlore.dev>
+References: <570754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571028#pullrequestreview-5442364417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570754#issuecomment-6038345857
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Interesting! I'll have to take a look at what these testers do. I'm specifically interested in case-sensitivity and completeness (i.e., every one we list is accounted for exactly and no additional ones are present, so we can detect addition or removal).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Since these are structured as derivations, I suppose including them in the checkPhase would amount to using whatever logic their derivation builder has (hopefully it's written as a script we can source and call) and manually invoking it. Doable but maybe messy.
+
+Also didn't know about Nixpkgs-review's `--tests` flag, neat!
