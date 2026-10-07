@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rxvt-unicode-unwrapped
-Date: Tue, 06 Oct 2026 22:27:49 +0000
-Message-ID: <568896.closed.1791325669@nixpkgs.nixlore.dev>
-In-Reply-To: <568896@nixpkgs.nixlore.dev>
-References: <568896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{18,19,20,21}.lld: initialize `Symbol` fields in the constructor
+Date: Wed, 07 Oct 2026 07:44:00 +0000
+Message-ID: <568680.r5439162044@nixpkgs.nixlore.dev>
+In-Reply-To: <568680@nixpkgs.nixlore.dev>
+References: <568680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568896
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568680#pullrequestreview-5439162044
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
