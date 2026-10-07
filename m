@@ -1,67 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jontxux" <jontxux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/govee2mqtt: add extraArgs option
-Date: Wed, 07 Oct 2026 21:33:58 +0000
-Message-ID: <571509.patch.7f2f269ecac0@nixpkgs.nixlore.dev>
-In-Reply-To: <571509@nixpkgs.nixlore.dev>
-References: <571509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: 0.35.1 -> 0.40.0
+Date: Wed, 07 Oct 2026 21:34:57 +0000
+Message-ID: <571510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571509/commits/7f2f269ecac01adcffd99959c188cb800fef5455
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571510
+X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/home-automation/govee2mqtt.nix   | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+Changelog: https://github.com/ollama/ollama/releases/tag/v0.40.0
+Diff: https://github.com/ollama/ollama/compare/v0.35.1...v0.40.0
 
-diff --git a/nixos/modules/services/home-automation/govee2mqtt.nix b/nixos/modules/services/home-automation/govee2mqtt.nix
-index 48c676538ddf..1652be980b5d 100644
---- a/nixos/modules/services/home-automation/govee2mqtt.nix
-+++ b/nixos/modules/services/home-automation/govee2mqtt.nix
-@@ -2,6 +2,7 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- 
-@@ -37,6 +38,16 @@ in
-         See upstream documentation <https://github.com/wez/govee2mqtt/blob/main/docs/CONFIG.md>.
-       '';
-     };
-+
-+    extraArgs = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      default = [ ];
-+      example = [ "--http-port=9876" ];
-+      description = ''
-+        Extra arguments to pass to `govee serve`.
-+        See {command}`govee serve --help` for available arguments.
-+      '';
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-@@ -63,9 +74,16 @@ in
-           "GOVEE_CACHE_DIR=/var/cache/govee2mqtt"
-         ];
-         EnvironmentFile = cfg.environmentFile;
--        ExecStart =
--          "${lib.getExe cfg.package} serve --govee-iot-key=/var/lib/govee2mqtt/iot.key --govee-iot-cert=/var/lib/govee2mqtt/iot.cert"
--          + " --amazon-root-ca=${pkgs.cacert.unbundled}/etc/ssl/certs/Amazon_Root_CA_1:66c9fcf99bf8c0a39e2f0788a43e696365bca.crt";
-+        ExecStart = utils.escapeSystemdExecArgs (
-+          [
-+            (lib.getExe cfg.package)
-+            "serve"
-+            "--govee-iot-key=/var/lib/govee2mqtt/iot.key"
-+            "--govee-iot-cert=/var/lib/govee2mqtt/iot.cert"
-+            "--amazon-root-ca=${pkgs.cacert.unbundled}/etc/ssl/certs/Amazon_Root_CA_1:66c9fcf99bf8c0a39e2f0788a43e696365bca.crt"
-+          ]
-+          ++ cfg.extraArgs
-+        );
-         Group = cfg.group;
-         Restart = "on-failure";
-         StateDirectory = "govee2mqtt";
+Updated with the package's `update.sh`: version, source hash, `vendorHash`, and the pinned llama.cpp, which goes from `b11232` to `b11351` (upstream's `LLAMA_CPP_VERSION`).
+
+Tested on x86_64-linux, each time with a separate server on another port and an empty model store.
+
+By hand:
+
+- `ollama-rocm`: `ollama serve`, then `ollama run qwen2.5:0.5b` and a short conversation of three turns. The server reports `library=ROCm compute=gfx1030` for a Radeon RX 6800, loads `rocm_v7_2/libggml-hip.so`, offloads 25/25 layers to the GPU and generates at about 310 tokens/s.
+
+Scripted:
+
+- Built `ollama`, `ollama-rocm` and `ollama-vulkan`.
+- `ollama` (CPU): `ollama pull qwen2.5:0.5b`, then `/api/generate` and `/api/chat` answer; `ollama ps` shows 100% CPU.
+- `ollama-rocm` and `ollama-vulkan`: `/api/generate` and `/api/chat` answer and `ollama ps` shows 100% GPU on the same card (Vulkan through RADV).
+
+Not tested: CUDA, Darwin, aarch64-linux, and the NixOS tests.
+
+I used Claude Code (claude-opus-5-5) to run the update script, the builds and the scripted tests, and to write this description; I reviewed the diff and did the test listed as by hand.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571510
+base-commit: 6a8196756aab924f46fe3be35e931882e0304dd1
