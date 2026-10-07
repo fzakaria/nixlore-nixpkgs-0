@@ -1,38 +1,23 @@
-From: "Joel Holdsworth" <joel@airwebreathe.org.uk>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxcontrib-moderncmakedomain: 3.29.0 -> 4.4.3
-Date: Wed, 07 Oct 2026 17:52:19 +0000
-Message-ID: <571446.patch.983df9dd0576@nixpkgs.nixlore.dev>
-In-Reply-To: <571446@nixpkgs.nixlore.dev>
-References: <571446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: test against lua55Packages.luaexpat
+Date: Wed, 07 Oct 2026 17:52:44 +0000
+Message-ID: <571435.c6043640197@nixpkgs.nixlore.dev>
+In-Reply-To: <571435@nixpkgs.nixlore.dev>
+References: <571435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571446/commits/983df9dd05768039920b15609fd8084926a4058e
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571435#issuecomment-6043640197
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sphinxcontrib-moderncmakedomain/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-index f59288041195..d0cd79a90da3 100644
---- a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-moderncmakedomain";
--  version = "3.29.0";
-+  version = "4.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "sphinxcontrib_moderncmakedomain";
--    hash = "sha256-NYfe8kH/JXfQu+8RgQoILp3sG3ij1LSgZiQLXz3BtbI=";
-+    hash = "sha256-I/gBiLskGk2miG+eSyBNxiuudgYKQapZe5DwTSd0EKg=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571435`
+Commit: `46495c463122bc80598a1473dce94ddbbf046346`
+
+---
+### `x86_64-linux`
