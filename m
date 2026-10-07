@@ -1,19 +1,27 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencpn: 5.14.0 -> 5.14.2
-Date: Wed, 07 Oct 2026 01:32:34 +0000
-Message-ID: <567766.r5436577485@nixpkgs.nixlore.dev>
-In-Reply-To: <567766@nixpkgs.nixlore.dev>
-References: <567766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
+Date: Wed, 07 Oct 2026 02:02:15 +0000
+Message-ID: <567590.rc4202304397@nixpkgs.nixlore.dev>
+In-Reply-To: <567590.patch.b8a39d278df9@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev> <567590.patch.b8a39d278df9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567766#pullrequestreview-5436577485
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4202304397
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/markdown-to-confluence/default.nix b/pkgs/development/python-modules/markdown-to-confluence/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    requests
+> +    truststore
+> +  ];
+> +
+> +  pythonRelaxDeps = [
+> +    "cattrs"
+> +    "orjson"
+> +    "pymdown-extensions"
 
-Tested locally on x86_64-linux.
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+We could update those packages.
