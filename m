@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firecrawl-py: fix license
-Date: Wed, 07 Oct 2026 19:39:44 +0000
-Message-ID: <570132.merged.1791401984@nixpkgs.nixlore.dev>
-In-Reply-To: <570132@nixpkgs.nixlore.dev>
-References: <570132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-optical-flow-sdk: modernize
+Date: Wed, 07 Oct 2026 19:41:53 +0000
+Message-ID: <570209.c6045478609@nixpkgs.nixlore.dev>
+In-Reply-To: <570209@nixpkgs.nixlore.dev>
+References: <570209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570132
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570209#issuecomment-6045478609
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 643c336d1c0c84a3a179f894d7e641026cebee9b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570209`
+Commit: `e7610283d95f0c9dfd7a81bd9a063fe5e2e767ac`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nvidia-optical-flow-sdk
