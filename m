@@ -1,27 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sessiond-hooks: 0.1.0 -> 0.2.0
-Date: Wed, 07 Oct 2026 19:57:44 +0000
-Message-ID: <570687.rc4211353759@nixpkgs.nixlore.dev>
-In-Reply-To: <570687.patch.877a4d08cfac@nixpkgs.nixlore.dev>
-References: <570687@nixpkgs.nixlore.dev> <570687.patch.877a4d08cfac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sessiond-uaccess: 0.1.0 -> 0.1.1
+Date: Wed, 07 Oct 2026 19:58:26 +0000
+Message-ID: <570689.rc4211359739@nixpkgs.nixlore.dev>
+In-Reply-To: <570689.patch.f1d415b12729@nixpkgs.nixlore.dev>
+References: <570689@nixpkgs.nixlore.dev> <570689.patch.f1d415b12729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570687#discussion_r4211353759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570689#discussion_r4211359739
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sessiond-hooks/package.nix b/pkgs/by-name/se/sessiond-hooks/package.nix
-> @@ -1,26 +1,33 @@
+> diff --git a/pkgs/by-name/se/sessiond-uaccess/package.nix b/pkgs/by-name/se/sessiond-uaccess/package.nix
+> @@ -1,24 +1,31 @@
 > [...]
+>    pname = "sessiond-uaccess";
+> -  version = "0.1.0";
+> -
+> -  cargoHash = "sha256-fdsMnG8a6+6ZCeE16vRkpX4BtJsbngvw4QTB3CNnMIM=";
+> +  version = "0.1.1";
+>  
 > -  src = fetchgit {
-> -    url = "https://tangled.org/did:plc:ujej26vte653yzllxk3q2dtf";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-zVEHxDNjF0xRydp2Y+oqM6O5KqM4zZTv0IqlHGXCgsA=";
-> +  src = fetchFromTangled {
-> +    did = "did:plc:vj3bxta3i3cp26nn46yideoh";
-> +    tag = "${finalAttrs.pname}-v${finalAttrs.version}";
-> +    hash = "sha256-X2ePs10hjZNOcHAJuN4J5KeBQaW24E2jMRq0biNdY3E=";
+> -    url = "https://tangled.org/did:plc:dkc53ch7wt7gilra4irpdqol";
 
 is the old repo deprecated?
