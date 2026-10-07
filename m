@@ -1,10 +1,12 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "Jon Bergerandi" <jonbergerandi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libqalculate: 5.13.0 -> 5.13.1
-Date: Wed, 07 Oct 2026 10:43:09 +0000
-Message-ID: <571269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libqalculate: 5.13.0 -> 5.13.1
+Date: Wed, 07 Oct 2026 10:43:10 +0000
+Message-ID: <571269.patch.84f61f771e30@nixpkgs.nixlore.dev>
+In-Reply-To: <571269@nixpkgs.nixlore.dev>
+References: <571269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571269/commits/84f61f771e3010c48a41d0251c5b257bd0074ded
 X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Qalculate/libqalculate/releases/tag/v5.13.1
 
-Library-only bugfix release (fixes a crash calculating `e^x=ln(x)` when `x` is assumed real). `qalculate-gtk` and `qalculate-qt` stay at 5.13.0 upstream, and both still build against it.
-
-Version and hash were bumped with `nix-update`. Tested on x86_64-linux: `qalc --version` reports 5.13.1 and a scripted comparison of 24 expressions (arithmetic, unit conversion, calculus, matrices, bases) gives the same output as 5.12.0; `plot()` opens gnuplot through the hardcoded path.
-
-I used Claude Code (claude-opus-5-5) to prepare the update, run the tests and write this description; I reviewed the diff.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571269
-base-commit: f95df45439a2c201356643a828fdc608ec9b8374
+ pkgs/by-name/li/libqalculate/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
+index 14c66fd64c1c..19cb28538118 100644
+--- a/pkgs/by-name/li/libqalculate/package.nix
++++ b/pkgs/by-name/li/libqalculate/package.nix
+@@ -26,13 +26,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libqalculate";
+-  version = "5.13.0";
++  version = "5.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "libqalculate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-v6Pzdroe7/Rj2/mChf8PgrWy6//aTpmMAJ9+NmvrNR0=";
++    hash = "sha256-hXSH75VUjmXXUJlKqmlWZxFWWBVH2Nbvx4sO+bRkNvE=";
+   };
+ 
+   outputs = [
