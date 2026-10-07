@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: give each registry its own vendor directory and add tests
-Date: Wed, 07 Oct 2026 19:41:39 +0000
-Message-ID: <568880.closed.1791402099@nixpkgs.nixlore.dev>
-In-Reply-To: <568880@nixpkgs.nixlore.dev>
-References: <568880@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zeroc-ice
+Date: Wed, 07 Oct 2026 19:51:15 +0000
+Message-ID: <568863.closed.1791402675@nixpkgs.nixlore.dev>
+In-Reply-To: <568863@nixpkgs.nixlore.dev>
+References: <568863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568880
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/568863
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
