@@ -1,37 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stremio-linux-shell: 1.2.1 -> 1.2.2
-Date: Wed, 07 Oct 2026 20:51:45 +0000
-Message-ID: <571492.c6046619634@nixpkgs.nixlore.dev>
-In-Reply-To: <571492@nixpkgs.nixlore.dev>
-References: <571492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpio: fix license
+Date: Wed, 07 Oct 2026 20:51:48 +0000
+Message-ID: <571485.c6046620498@nixpkgs.nixlore.dev>
+In-Reply-To: <571485@nixpkgs.nixlore.dev>
+References: <571485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571492#issuecomment-6046619634
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571485#issuecomment-6046620498
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#571492](https://github.com/NixOS/nixpkgs/pull/571492)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 571492`
-Commit: [`4a2fdcd43310443ee389901dd98346b7a2bc6853`](https://github.com/NixOS/nixpkgs/commit/4a2fdcd43310443ee389901dd98346b7a2bc6853) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a2fdcd43310443ee389901dd98346b7a2bc6853..pull/571492/head))
-Merge: [`4d70b8d269edd4678fb38637ff8109a23e9f1325`](https://github.com/NixOS/nixpkgs/commit/4d70b8d269edd4678fb38637ff8109a23e9f1325)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/37683554936/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stremio-linux-shell
+The source files themselves also have standard GPL headers:
+```
+# This file is part of GNU cpio
+# Copyright (C) 2003-2024 Free Software Foundation, Inc.
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 3, or (at your option)
+# any later version.
+```
