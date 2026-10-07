@@ -1,21 +1,29 @@
-From: "AidanWelch" <AidanWelch@users.noreply.github.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.49.0 -> 1.55.0
-Date: Wed, 07 Oct 2026 08:19:12 +0000
-Message-ID: <569940.c6033926118@nixpkgs.nixlore.dev>
-In-Reply-To: <569940@nixpkgs.nixlore.dev>
-References: <569940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: document keeping rpc.password out of the Nix store
+Date: Wed, 07 Oct 2026 09:00:41 +0000
+Message-ID: <569891.rc4205007041@nixpkgs.nixlore.dev>
+In-Reply-To: <569891.rc4203453004@nixpkgs.nixlore.dev>
+References: <569891@nixpkgs.nixlore.dev> <569891.rc4203453004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569940#issuecomment-6033926118
-X-GitHub-Login: AidanWelch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569891#discussion_r4205007041
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the commit be split into two commits, one for each update?
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -240,12 +247,12 @@ in
+> [...]
+> -          MINING_ADDRESS=888tNkZrPN6JsEgekjMnABU4TBzc2Dt29EPAvkRxbANsAnjyPbb3iQ1YBRk1UXcdRsiKc9dhwMVgN5S9cQUiyoogDavup3H
+> +          MONERO_RPC_PASSWORD=correct-horse-battery-staple
+>            ```
+>  
+>            ```
+>            # Service config
+> -          services.monero.mining.address = "$MINING_ADDRESS";
+> +          services.monero.rpc.password = "$MONERO_RPC_PASSWORD";
 
-No I think not, that wasn't done for previous versions of these packages
+Done, both examples are removed. The warning on `rpc.password` now carries the placeholder pattern on its own. I rebuilt the NixOS manual from the branch and checked that both options render.
 
-https://github.com/NixOS/nixpkgs/pull/560858
-
-https://github.com/NixOS/nixpkgs/pull/511735
+Disclosure: this comment was drafted with LLM assistance (Claude, via Claude Code). The manual build behind it was run locally by me and I'm accountable for the claims in it.
