@@ -1,26 +1,17 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "TheSunCat" <TheSunCat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrythm: gappsWrapperArgs remove XDG_ICON_DIRS
-Date: Wed, 07 Oct 2026 10:54:07 +0000
-Message-ID: <570791.rc4206012011@nixpkgs.nixlore.dev>
-In-Reply-To: <570791.rc4204505954@nixpkgs.nixlore.dev>
-References: <570791@nixpkgs.nixlore.dev> <570791.rc4204505954@nixpkgs.nixlore.dev>
+Subject: Re: nheko: unusably slow scrolling
+Date: Wed, 07 Oct 2026 10:59:58 +0000
+Message-ID: <570910.c6036497678@nixpkgs.nixlore.dev>
+In-Reply-To: <570910@nixpkgs.nixlore.dev>
+References: <570910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570791#discussion_r4206012011
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570910#issuecomment-6036497678
+X-GitHub-Login: TheSunCat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zr/zrythm/package.nix b/pkgs/by-name/zr/zrythm/package.nix
-> @@ -201,7 +201,7 @@ stdenv.mkDerivation (finalAttrs: {
->    preFixup = ''
->      gappsWrapperArgs+=(
->        --prefix GSETTINGS_SCHEMA_DIR : "$out/share/gsettings-schemas/zrythm-${finalAttrs.version}/glib-2.0/schemas/"
-> -      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${kdePackages.breeze-icons}/share"
-> +      --prefix XDG_DATA_DIRS : "${kdePackages.breeze-icons}/share"
+Yes, I did run nheko patched like this for a while. Unfortunately nheko's build time makes OS rebuilds take significantly longer (especially on weaker machines), hence I would love to have this in the binary cache. Without this patch, nheko is close to unusable with high-resolution scrollwheels, at least on Linux. It should indeed be a subpackage, as breaking the darwin build would suck (does the issue occur on darwin as well?).
 
-Seems like it was removed as a dependency in `1.0.0-beta.6.3.1`
-https://gitlab.zrythm.org/zrythm/zrythm/-/blob/master/CHANGELOG-old.v1.md?plain=1#L200
-
-I'll go ahead and delete the whole `prefix` line
+While I agree that the workaround sucks, the issue has sat in the issue tracker for two years now and no other fix is known. I also agree that the issue should be resolved in Qt6 upstream (though I'm unaware whether an issue is being tracked in Qt6). However, in the meantime it would be really good to be able to use nheko again!
