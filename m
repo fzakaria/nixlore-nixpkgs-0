@@ -1,37 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.pyaml: 25.7.0 -> 26.7.0
-Date: Wed, 07 Oct 2026 18:12:38 +0000
-Message-ID: <571450.patch.ef613d55aca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.pyavm: 0.9.8 -> 0.9.9
+Date: Wed, 07 Oct 2026 18:12:39 +0000
+Message-ID: <571450.patch.35f4cd24ab9d@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/ef613d55aca533b7a058b8842e97267772b37dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/35f4cd24ab9d304b45641b718cc4e7a33321a651
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyavm/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyaml/default.nix b/pkgs/development/python-modules/pyaml/default.nix
-index 6df286d6a75e..706a030c1047 100644
---- a/pkgs/development/python-modules/pyaml/default.nix
-+++ b/pkgs/development/python-modules/pyaml/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyaml";
--  version = "25.7.0";
-+  version = "26.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4ROmTsFogb8rCS4r64S33PG9mAlq0X9fFOj7eCp12Zs=";
-+    hash = "sha256-Ec2jp5bvxtvODVaDa+Vs/SYona0HvNeOmQQIZymSnJM=";
+diff --git a/pkgs/development/python-modules/pyavm/default.nix b/pkgs/development/python-modules/pyavm/default.nix
+index 918fdf203f4e..a3867a6876b1 100644
+--- a/pkgs/development/python-modules/pyavm/default.nix
++++ b/pkgs/development/python-modules/pyavm/default.nix
+@@ -2,12 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-
+-  # build-system
+-  setuptools,
+-  setuptools-scm,
+-
+-  # tests
++  hatch-vcs,
++  hatchling,
+   astropy,
+   numpy,
+   pillow,
+@@ -24,9 +20,9 @@ buildPythonPackage rec {
+     hash = "sha256-vA9gXZV8H9bXdlUj/LqLmnI3esbFFGHCqDj+RGALzZo=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
++  build-system = [
++    hatch-vcs
++    hatchling
+   ];
+ 
+   nativeCheckInputs = [
