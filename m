@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rinf_cli: 8.10.1 -> 8.11.0
-Date: Wed, 07 Oct 2026 20:02:12 +0000
-Message-ID: <571479.patch.8b1115d99a7c@nixpkgs.nixlore.dev>
-In-Reply-To: <571479@nixpkgs.nixlore.dev>
-References: <571479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ipykernel: 7.3.0 -> 7.4.0
+Date: Wed, 07 Oct 2026 20:02:17 +0000
+Message-ID: <571480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571479/commits/8b1115d99a7ca23b1ef01ba67cbabffd50b0f927
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571480
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rinf_cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Upstream release: https://github.com/ipython/ipykernel/releases/tag/v7.4.0
 
-diff --git a/pkgs/by-name/ri/rinf_cli/package.nix b/pkgs/by-name/ri/rinf_cli/package.nix
-index da62fb684284..669d0b1bc12b 100644
---- a/pkgs/by-name/ri/rinf_cli/package.nix
-+++ b/pkgs/by-name/ri/rinf_cli/package.nix
-@@ -5,17 +5,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rinf_cli";
--  version = "8.10.1";
-+  version = "8.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "cunarist";
-     repo = "rinf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4nTpAf+nkf1Y5VmJDZ8RwI+8W/szoDbcsZW3oHI/O/0=";
-+    hash = "sha256-eYcKisEOkSH8RB+BHCBMgGbu4rswiFLq4+jNo/lRaHc=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/rust_crate_cli";
- 
--  cargoHash = "sha256-B7kbwGIr1p1X9xtNOOERVtVKi0kAncvIEQh4YSgqNTc=";
-+  cargoHash = "sha256-POyL32SwjCjOaYKbsYmdhsX8ViRa00aQQaSuoB9+XW8=";
- 
-   meta = {
-     description = "Framework for creating cross-platform Rust apps leveraging Flutter";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571480
+base-commit: b328f0f3fc168ecaf12934456dfb23a4fd82735a
