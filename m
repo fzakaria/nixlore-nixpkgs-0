@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: fix miscompilation on loongarch64-linux
-Date: Wed, 07 Oct 2026 08:42:12 +0000
-Message-ID: <571194.merged.1791362532@nixpkgs.nixlore.dev>
-In-Reply-To: <571194@nixpkgs.nixlore.dev>
-References: <571194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefly-iii: 6.7.6 -> 6.7.7
+Date: Wed, 07 Oct 2026 08:42:23 +0000
+Message-ID: <571098.c6034287390@nixpkgs.nixlore.dev>
+In-Reply-To: <571098@nixpkgs.nixlore.dev>
+References: <571098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571194
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571098#issuecomment-6034287390
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6e9744978a4d35de64194116910d811570cba61b.
+The merge bot seems to have gotten stuck... merging manually
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571098 --tests`
+Commit: `f5db1725e30347e45ac1852f31ac7467c6e4b6ad`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- firefly-iii.tests
+
+  ✅ 1 package built:
+
+- firefly-iii
