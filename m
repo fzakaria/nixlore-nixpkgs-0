@@ -1,36 +1,19 @@
-From: "assawalhy" <assawalhy@users.noreply.github.com>
+From: "mdonoughe" <mdonoughe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] discord: fix Darwin wrapper bypass
-Date: Tue, 06 Oct 2026 10:27:54 +0000
-Message-ID: <532084.c6014308226@nixpkgs.nixlore.dev>
-In-Reply-To: <532084@nixpkgs.nixlore.dev>
-References: <532084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wargus: provide interface for supplying game assets
+Date: Wed, 07 Oct 2026 23:25:50 +0000
+Message-ID: <532473.c6048895283@nixpkgs.nixlore.dev>
+In-Reply-To: <532473@nixpkgs.nixlore.dev>
+References: <532473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532084#issuecomment-6014308226
-X-GitHub-Login: assawalhy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532473#issuecomment-6048895283
+X-GitHub-Login: mdonoughe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the Linux counterpart of the `EIO`/`EPIPE` stdout fix in this PR — filed as #570831.
+I was able to use this, but I have run into a usability problem. Maybe there's already a way to do this and I just don't know about it. Before I build Wargus, I need to put a copy of Warcraft II into my Nix store. The Wargus build uses these files, but the produced Wargus closure does not depend on them. Therefore the Warcraft II files needed to build Wargus are not copied along with Wargus or kept alive by Wargus, and eventually when you try to build Wargus again you don't have Warcraft II in your Nix store and you need to go get it again.
 
-This isn't Darwin-specific. The same crash reproduces on `x86_64-linux` with `discord-1.0.156`, and the Linux wrapper in `linux.nix` has no equivalent of the `--run '[ -t 1 ] || exec > /dev/null 2>&1'` line you added to `darwin.nix`:
+Should Wargus have a dependency on the Warcraft II files so they are kept in the Nix store? Is there a way that this is normally handled? I don't want to check in a copy of Warcraft II into my Git repository with my .nix files.
 
-```console
-$ Discord | head -0        # reader exits immediately, closing the pipe
-Exception ignored on flushing sys.stdout:
-BrokenPipeError: [Errno 32] Broken pipe
-$ echo $?
-120                        # dead in 0s, with the "write EPIPE" modal dialog
-```
-
-A/B'd the same guard on the Linux wrapper (`PIPESTATUS[0]`, `124` = survived):
-
-| wrapper | result |
-|---|---|
-| stock Linux | `rc=120` after 0s — crashed |
-| + `[ -t 1 ] \|\| exec > /dev/null 2>&1` | `rc=124` after 14s — survived |
-
-One detail that may be worth keeping in mind if this ever moves to `linux.nix`: patching only the final `exec -a "$0" …` line does **not** work. `disable-breaking-updates.py` and `discord-stage-modules` run before that exec and inherit the same broken stdout — the Python one dies first with its own `BrokenPipeError`, before Electron starts. A `--run` guard is injected ahead of all of them, which is why it's the right insertion point.
-
-Happy to open a follow-up PR for the Linux side (or add it here) if you'd prefer not to carry it in this one — this PR's Darwin scope seemed deliberate, with the updater/ShipIt work alongside it.
+For other similar cases, I use fixed-output derivations for extracting files from installers etc and then eg /var/lib/games/eduke32 is a symbolic link to that derivation output, providing the files for the game and keeping it alive so I don't need setup_duke_nukem_3d_1.5_28044.exe when building my system. But Wargus uses wartool and I would assume that wartool's behavior may change (although it hasn't in years) and therefore it wouldn't make sense to create a fixed output derivation for that. It's almost like you'd want to have the game files in the Nix store and run wartool during activation or when launching the game?
