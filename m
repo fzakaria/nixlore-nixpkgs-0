@@ -1,12 +1,12 @@
 From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv: passthrough licenses and changelogs
-Date: Wed, 07 Oct 2026 15:35:19 +0000
-Message-ID: <570941.rc4208801109@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 15:35:30 +0000
+Message-ID: <570941.rc4208803394@nixpkgs.nixlore.dev>
 In-Reply-To: <570941.patch.b5b9234b1541@nixpkgs.nixlore.dev>
 References: <570941@nixpkgs.nixlore.dev> <570941.patch.b5b9234b1541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570941#discussion_r4208801109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570941#discussion_r4208803394
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,11 @@ Content-Transfer-Encoding: 8bit
 >      inherit (mpv-unwrapped.meta)
 >        homepage
 > +      changelogs
+>        description
+>        longDescription
+>        maintainers
+> +      licenses
 
 ```suggestion
-      changelog
+      license
 ```
