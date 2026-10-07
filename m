@@ -1,62 +1,49 @@
-From: "rntpts" <git@rntpts.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-c: un-vendor libgit2, sqlite and libz, enable __structuredAttrs
-Date: Wed, 07 Oct 2026 22:59:02 +0000
-Message-ID: <571529.patch.984f515888cd@nixpkgs.nixlore.dev>
-In-Reply-To: <571529@nixpkgs.nixlore.dev>
-References: <571529@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] staging-nixos merge for 2026-10-
+Date: Wed, 07 Oct 2026 23:00:32 +0000
+Message-ID: <571530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571529/commits/984f515888cdc48a181ef7754f2bf673601af39c
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571530
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-c/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Not for merging yet, just checking rebuild count.
 
-diff --git a/pkgs/by-name/ca/cargo-c/package.nix b/pkgs/by-name/ca/cargo-c/package.nix
-index 159334080752..695dcc0156da 100644
---- a/pkgs/by-name/ca/cargo-c/package.nix
-+++ b/pkgs/by-name/ca/cargo-c/package.nix
-@@ -4,6 +4,9 @@
-   fetchCrate,
-   pkg-config,
-   curl,
-+  libgit2,
-+  libz,
-+  sqlite,
-   openssl,
-   stdenv,
-   libiconv,
-@@ -18,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-c";
-   version = "0.10.22";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchCrate {
-     inherit (finalAttrs) pname;
-     version = "${finalAttrs.version}+cargo-${cargoVersion}";
-@@ -26,11 +31,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-yeJWZtkgCRB0ipyTslsGcJi9Fi/XoWziuv74exRhAIk=";
- 
-+  env = {
-+    LIBGIT2_NO_VENDOR = 1;
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = 1;
-+    LIBZ_SYS_STATIC = 0;
-+  };
-+
-   nativeBuildInputs = [
-     pkg-config
-     (lib.getDev curl)
-   ];
-   buildInputs = [
-+    libgit2
-+    libz
-+    sqlite
-     openssl
-     curl
-   ]
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571530
+base-commit: dc34ca0413e91163e0007a09d77b4f2caf7465bd
