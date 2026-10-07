@@ -1,15 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] convertx: 0.18.0 -> 0.19.0
-Date: Wed, 07 Oct 2026 10:24:22 +0000
-Message-ID: <571261.c6035959433@nixpkgs.nixlore.dev>
-In-Reply-To: <571261@nixpkgs.nixlore.dev>
-References: <571261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.2.0
+Date: Wed, 07 Oct 2026 10:24:27 +0000
+Message-ID: <571093.r5440931384@nixpkgs.nixlore.dev>
+In-Reply-To: <571093@nixpkgs.nixlore.dev>
+References: <571093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571261#issuecomment-6035959433
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571093#pullrequestreview-5440931384
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+This is a major version bump, we should look at the changelog and/or do some manual tests to make sure this still works.
