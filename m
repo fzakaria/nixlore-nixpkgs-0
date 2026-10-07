@@ -1,26 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/mitmdump: init module
-Date: Tue, 06 Oct 2026 21:46:40 +0000
-Message-ID: <430912.r5434924758@nixpkgs.nixlore.dev>
-In-Reply-To: <430912@nixpkgs.nixlore.dev>
-References: <430912@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 12:11:23 +0000
+Message-ID: <430912.rc4206700744@nixpkgs.nixlore.dev>
+In-Reply-To: <430912.patch.d1a85fa112f9@nixpkgs.nixlore.dev>
+References: <430912@nixpkgs.nixlore.dev> <430912.patch.d1a85fa112f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430912#pullrequestreview-5434924758
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/430912#discussion_r4206700744
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/networking/mitmdump/manual.md b/nixos/modules/services/networking/mitmdump/manual.md
+> @@ -0,0 +1,200 @@
+> +# Mitmdump {#module-services-mitmdump}
+> +
+> +[mitmproxy][] is a set of tools that provide an interactive, SSL/TLS-capable intercepting proxy for HTTP/1, HTTP/2, and WebSockets.
+> +[mitmdump][] is the command-line non-interactive version of mitmproxy.
+> +
+> +This module sets up one or multiple instances of mitmdump in [reverse proxy][] mode
+> +which allows to intercept network graphic and dump the HTTP requests and responses.
+> +It is particularly useful to debug interaction between two services.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```suggestion
+Use it to debug interaction between two services.
+```
