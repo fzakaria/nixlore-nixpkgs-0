@@ -1,17 +1,54 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] mongodb-compass: 1.49.7 -> 1.49.12
-Date: Wed, 07 Oct 2026 09:21:18 +0000
-Message-ID: <568170.c6034932132@nixpkgs.nixlore.dev>
-In-Reply-To: <568170@nixpkgs.nixlore.dev>
-References: <568170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stirling-pdf: 2.14.3 -> 3.1.0
+Date: Wed, 07 Oct 2026 09:46:39 +0000
+Message-ID: <568090.c6035360348@nixpkgs.nixlore.dev>
+In-Reply-To: <568090@nixpkgs.nixlore.dev>
+References: <568090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568170#issuecomment-6034932132
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568090#issuecomment-6035360348
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## :white_check_mark: `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3383
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 568090`
+Commit: [`a631692d891af749fb6475a4e25e9a30091df24e`](https://github.com/NixOS/nixpkgs/commit/a631692d891af749fb6475a4e25e9a30091df24e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a631692d891af749fb6475a4e25e9a30091df24e..pull/568090/head))
+Merge: [`8b33004b46a0e6a2cad188cdebb22d7c6845b849`](https://github.com/NixOS/nixpkgs/commit/8b33004b46a0e6a2cad188cdebb22d7c6845b849)
+
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/37594710717/attempts/2
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 4 packages built:
+
+- nixpkgs-manual
+- stirling-pdf
+- stirling-pdf-desktop
+- stirling-pdf-free
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 4 packages built:
+
+- nixpkgs-manual
+- stirling-pdf
+- stirling-pdf-desktop
+- stirling-pdf-free
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
