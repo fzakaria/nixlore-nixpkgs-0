@@ -1,22 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: add magic-wormhole to runtimeExecDeps (p2p pairing)
-Date: Wed, 07 Oct 2026 18:38:46 +0000
-Message-ID: <571270.c6044411320@nixpkgs.nixlore.dev>
-In-Reply-To: <571270@nixpkgs.nixlore.dev>
-References: <571270@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vikunja-frontend (on aarch64-linux)
+Date: Wed, 07 Oct 2026 18:39:02 +0000
+Message-ID: <571208.c6044415852@nixpkgs.nixlore.dev>
+In-Reply-To: <571208@nixpkgs.nixlore.dev>
+References: <571208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571270#issuecomment-6044411320
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571208#issuecomment-6044415852
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git-annex.branchable.com/git-annex-p2p/
+We just updated to 2.7.0, so I suspect upstream is the likely culprit here. They probably added new tests that are timing sensitive. Looking at one of your timeouts, https://github.com/go-vikunja/vikunja/blob/e7d7f173e40627eb35c913752507ba61c2b895d8/frontend/src/views/user/settings/Mcp.test.ts#L69 , I don't see an obvious timeout control here.
 
->  This uses [Magic Wormhole](https://github.com/warner/magic-wormhole)
->  to verify the code phrases and securely communicate the P2P addresses of
->  the repositories, so you will need it installed on both computers that are
->  being paired.
-
-I also tested this of course. It didn't work and having magic wormhole in its path made it work.
+Hydra had also timed out on some tests, so I re-ran them and they passed this time. This should mean they're cached now. If you're not deliberately attempting to build these, then you should be able to use cache.nixos.org now.
