@@ -1,13 +1,13 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Init phrog package and displayManager module
-Date: Wed, 07 Oct 2026 12:19:24 +0000
-Message-ID: <558022.rc4206775260@nixpkgs.nixlore.dev>
-In-Reply-To: <558022.patch.b254741691c1@nixpkgs.nixlore.dev>
-References: <558022@nixpkgs.nixlore.dev> <558022.patch.b254741691c1@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 14:01:03 +0000
+Message-ID: <558022.rc4207837482@nixpkgs.nixlore.dev>
+In-Reply-To: <558022.rc4206775260@nixpkgs.nixlore.dev>
+References: <558022@nixpkgs.nixlore.dev> <558022.rc4206775260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558022#discussion_r4206775260
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558022#discussion_r4207837482
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = "Package providing the `squeekboard` OSK binary.";
 > +      };
 
-Do you think it would be possible to use a different keyboard as well (such as stevia)?
+I thought not, but https://github.com/samcday/phrog/pull/136 makes me think it's possible - I'll make an attempt this afternoon.
