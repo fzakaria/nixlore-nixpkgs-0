@@ -1,23 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: use oniguruma over vendored version
-Date: Wed, 07 Oct 2026 13:36:58 +0000
-Message-ID: <571166.c6039135294@nixpkgs.nixlore.dev>
-In-Reply-To: <571166@nixpkgs.nixlore.dev>
-References: <571166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trafilatura: 2.3.0 -> 2.3.1
+Date: Wed, 07 Oct 2026 13:38:28 +0000
+Message-ID: <571257.merged.1791380308@nixpkgs.nixlore.dev>
+In-Reply-To: <571257@nixpkgs.nixlore.dev>
+References: <571257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571166#issuecomment-6039135294
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571257
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `oniguruma` still supported?
-
-> This project ended on April 24, 2025.
-
-It says on the repo at:
-
-https://github.com/kkos/oniguruma
-
-Does that matter to us as the maintainers?
+Merged into master as 4b81aff48c3a5dbc88e1f221b35be2cf613a38dc.
