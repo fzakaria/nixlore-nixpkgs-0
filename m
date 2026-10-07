@@ -1,48 +1,65 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] romm: fix reported version
-Date: Wed, 07 Oct 2026 03:15:42 +0000
-Message-ID: <571163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] romm: fix reported version
+Date: Wed, 07 Oct 2026 03:15:43 +0000
+Message-ID: <571163.patch.060ffd2f2c27@nixpkgs.nixlore.dev>
+In-Reply-To: <571163@nixpkgs.nixlore.dev>
+References: <571163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163/commits/060ffd2f2c2718d22e1aea2caf002e3433385d89
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571163
-base-commit: de06972d054460be24a212cf8165b8fa69bae612
+ nixos/tests/romm.nix             | 7 +++++--
+ pkgs/by-name/ro/romm/package.nix | 6 ++++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/romm.nix b/nixos/tests/romm.nix
+index 175fa6bf0b53..a81db816ec8c 100644
+--- a/nixos/tests/romm.nix
++++ b/nixos/tests/romm.nix
+@@ -1,4 +1,4 @@
+-{ lib, ... }:
++{ config, lib, ... }:
+ 
+ {
+   name = "romm";
+@@ -26,6 +26,8 @@
+   };
+ 
+   testScript = ''
++    import json
++
+     machine.start()
+ 
+     with subtest("services come up"):
+@@ -39,7 +41,8 @@
+         machine.wait_for_unit("nginx.service")
+ 
+     with subtest("backend API answers"):
+-        machine.succeed("curl -sf http://127.0.0.1:8080/api/heartbeat")
++        heartbeat = json.loads(machine.succeed("curl -sf http://127.0.0.1:8080/api/heartbeat"))
++        assert heartbeat["SYSTEM"]["VERSION"] == ${builtins.toJSON config.nodes.machine.services.romm.package.version}
+ 
+     with subtest("nginx serves the frontend and proxies the API"):
+         machine.succeed("curl -sf http://localhost/ | grep -iq romm")
+diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
+index 3f452d602518..b877fa38cacd 100644
+--- a/pkgs/by-name/ro/romm/package.nix
++++ b/pkgs/by-name/ro/romm/package.nix
+@@ -32,6 +32,12 @@ stdenvNoCC.mkDerivation (
+ 
+     nativeBuildInputs = [ makeWrapper ];
+ 
++    # Upstream stamps this placeholder during its container release build.
++    postPatch = ''
++      substituteInPlace backend/__version__.py \
++        --replace-fail '<version>' '${finalAttrs.version}'
++    '';
++
+     dontConfigure = true;
+     dontBuild = true;
+ 
