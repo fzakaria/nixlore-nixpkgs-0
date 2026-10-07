@@ -1,42 +1,50 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ayugram-desktop: 7.0.9 -> 7.2.9
-Date: Wed, 07 Oct 2026 12:56:56 +0000
-Message-ID: <571310.patch.644ea847dd29@nixpkgs.nixlore.dev>
-In-Reply-To: <571310@nixpkgs.nixlore.dev>
-References: <571310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-leptos: enable __structuredAttrs
+Date: Wed, 07 Oct 2026 12:57:50 +0000
+Message-ID: <571136.c6038401555@nixpkgs.nixlore.dev>
+In-Reply-To: <571136@nixpkgs.nixlore.dev>
+References: <571136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571310/commits/644ea847dd29b2747a2810bc5fe619c9de121e44
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571136#issuecomment-6038401555
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ay/ayugram-desktop/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-index 0228b5cb060d..5781bb56663a 100644
---- a/pkgs/by-name/ay/ayugram-desktop/package.nix
-+++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
-@@ -12,16 +12,13 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "ayugram-desktop-unwrapped";
--      version = "7.0.9";
-+      version = "7.2.9";
- 
-       src = fetchFromGitHub {
-         owner = "AyuGram";
-         repo = "AyuGramDesktop";
--        # tag = "v${finalAttrs.version}";
--        # v7.0.9 tag contains a codegen bug due to an outdated submodule
--        # https://github.com/AyuGram/codegen/pull/3
--        rev = "db3b9891cb0b04ebb7d8c0e71ada3bcc669b910a";
--        hash = "sha256-JSx6qPpVul3NX8stNZzZX/ckNBQ3uXZP7lofb6eWauM=";
-+        tag = "v${finalAttrs.version}";
-+        hash = "sha256-JlZWJ+fWdJqgDMpPFLfkfFp/O65eQaA8GQD6ZY/SI/k=";
-         fetchSubmodules = true;
-       };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 571136`
+Commit: [`d36e77ca9c40859cf0d44829f74f1f43c82b25ac`](https://github.com/NixOS/nixpkgs/commit/d36e77ca9c40859cf0d44829f74f1f43c82b25ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d36e77ca9c40859cf0d44829f74f1f43c82b25ac..pull/571136/head))
+Merge: [`a72c6c7a446cdaa910636b6a049490aa3a06e401`](https://github.com/NixOS/nixpkgs/commit/a72c6c7a446cdaa910636b6a049490aa3a06e401)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37620262760/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-leptos
+- idmail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cargo-leptos
+- idmail
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- idmail
+
+  :white_check_mark: 1 package built:
+
+- cargo-leptos
