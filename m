@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trafilatura: 2.3.0 -> 2.3.1
-Date: Wed, 07 Oct 2026 10:08:16 +0000
-Message-ID: <571257.patch.9dbe37fd8294@nixpkgs.nixlore.dev>
-In-Reply-To: <571257@nixpkgs.nixlore.dev>
-References: <571257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] convertx: 0.17.0 -> 0.18.0
+Date: Wed, 07 Oct 2026 10:11:19 +0000
+Message-ID: <571258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571257/commits/9dbe37fd8294b6284dd4bd95987f9763e2fceb11
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adbar/trafilatura/compare/v2.3.0...v2.3.1
+Bot-based backport to `release-26.05`, triggered by a label in #534056.
 
-Changelog: https://github.com/adbar/trafilatura/blob/v2.3.1/HISTORY.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/trafilatura/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
-index 1e571031ccd3..2b3093d1c988 100644
---- a/pkgs/development/python-modules/trafilatura/default.nix
-+++ b/pkgs/development/python-modules/trafilatura/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "trafilatura";
--  version = "2.3.0";
-+  version = "2.3.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "adbar";
-     repo = "trafilatura";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bf50Q+rJaRy3SoWyInzNWs37slDBfSlWxRddf3eqqLM=";
-+    hash = "sha256-VcS0x7lU7bHIyJJm+tQVa8Eypyu5cvXjZ+i3tG/N7z0=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/571258
+base-commit: 7cc12a30d5d34c8f023d12a17ec2612904acaf89
