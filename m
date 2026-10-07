@@ -1,138 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.caldav_2: drop
-Date: Wed, 07 Oct 2026 16:30:25 +0000
-Message-ID: <571402.patch.179e60c9d5bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.homeassistant-stubs: drop
+Date: Wed, 07 Oct 2026 16:30:26 +0000
+Message-ID: <571402.patch.49cdfe951218@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/179e60c9d5bfd73d9fc373b1364f2291f01af578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/49cdfe95121862bf621b10acdd3d09b50d93c294
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last consumer migrated off, so bye bye.
+Upstream archived the project.
 ---
- pkgs/development/python-modules/caldav/2.nix | 85 --------------------
- pkgs/top-level/python-aliases.nix            |  1 +
- pkgs/top-level/python-packages.nix           |  2 -
- 3 files changed, 1 insertion(+), 87 deletions(-)
- delete mode 100644 pkgs/development/python-modules/caldav/2.nix
+ pkgs/servers/home-assistant/stubs.nix | 51 ---------------------------
+ pkgs/top-level/python-aliases.nix     |  1 +
+ pkgs/top-level/python-packages.nix    |  2 --
+ 3 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/servers/home-assistant/stubs.nix
 
-diff --git a/pkgs/development/python-modules/caldav/2.nix b/pkgs/development/python-modules/caldav/2.nix
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
 deleted file mode 100644
-index f96cff3b0806..000000000000
---- a/pkgs/development/python-modules/caldav/2.nix
+index 444cb1d759e6..000000000000
+--- a/pkgs/servers/home-assistant/stubs.nix
 +++ /dev/null
-@@ -1,85 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
--  buildPythonPackage,
--  dnspython,
--  fetchFromGitHub,
--  hatch-vcs,
--  hatchling,
--  icalendar,
--  icalendar-searcher,
 -  lib,
--  lxml,
--  manuel,
--  niquests,
--  proxy-py,
--  pyfakefs,
--  pytest-asyncio,
--  pytestCheckHook,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  hatchling,
+-  hatch-vcs,
+-  home-assistant,
 -  python,
--  python-dateutil,
--  pyyaml,
--  radicale,
--  recurring-ical-events,
--  toPythonModule,
--  tzlocal,
--  vobject,
--  writableTmpDirAsHomeHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "caldav";
--  version = "2.2.6";
+-  pname = "homeassistant-stubs";
+-  version = "2026.9.4";
 -  pyproject = true;
 -
+-  disabled = python.version != home-assistant.python3Packages.python.version;
+-
 -  src = fetchFromGitHub {
--    owner = "python-caldav";
--    repo = "caldav";
--    tag = "v${version}";
--    hash = "sha256-xtxWDlYESIwkow/YdjaUAkJ/x2jdUyhqfSRycJVLncY=";
+-    owner = "KapJI";
+-    repo = "homeassistant-stubs";
+-    tag = version;
+-    hash = "sha256-EO1X4HPz6dDLjvstacr9YF0I1xrpe4MYTkOEkqm55YM=";
 -  };
 -
 -  build-system = [
--    hatch-vcs
 -    hatchling
+-    hatch-vcs
+-    home-assistant
 -  ];
 -
--  dependencies = [
--    dnspython
--    lxml
--    niquests
--    icalendar
--    icalendar-searcher
--    recurring-ical-events
--    python-dateutil
--    pyyaml
+-  postPatch = ''
+-    # Relax constraint to year and month
+-    substituteInPlace pyproject.toml --replace-fail \
+-      'homeassistant==${version}' \
+-      'homeassistant~=${lib.versions.majorMinor home-assistant.version}'
+-  '';
+-
+-  pythonImportsCheck = [
+-    "homeassistant-stubs"
 -  ];
 -
--  pythonImportsCheck = [ "caldav" ];
--
--  nativeCheckInputs = [
--    manuel
--    proxy-py
--    pyfakefs
--    pytestCheckHook
--    (toPythonModule (radicale.override { python3 = python; }))
--    tzlocal
--    vobject
--    writableTmpDirAsHomeHook
--  ];
--
--  disabledTests = [
--    # test contacts CalDAV servers on the internet
--    "test_rfc8764_test_conf"
--    # succeeds with Xandikos but fails with Radicale
--    "testConfigfile"
--  ];
--
--  __darwinAllowLocalNetworking = true;
+-  doCheck = false;
 -
 -  meta = {
--    changelog = "https://github.com/python-caldav/caldav/blob/${src.tag}/CHANGELOG.md";
--    description = "CalDAV (RFC4791) client library";
--    homepage = "https://github.com/python-caldav/caldav";
--    license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.dotlambda ];
+-    description = "Typing stubs for Home Assistant Core";
+-    homepage = "https://github.com/KapJI/homeassistant-stubs";
+-    changelog = "https://github.com/KapJI/homeassistant-stubs/releases/tag/${src.tag}";
+-    license = lib.licenses.mit;
+-    teams = [ lib.teams.home-assistant ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b4aa4346970b..e1fdc81c10c0 100644
+index e1fdc81c10c0..2017277d6ec3 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -154,6 +154,7 @@ mapAliases {
-   bumpfontversion = throw "'bumpfontversion' has been removed as its no longer used"; # added 2026-08-09
-   bunch = throw "bunch has been removed as it is unmaintained since inception"; # added 2025-05-31
-   bz2file = throw "'bz2file' has beem removed, as it was not longed maintained upstream since 2020"; # added 2025-08-26
-+  caldav_2 = throw "'caldav_2' has been removed, use 'caldav' instead."; # added 2026-10-07
-   calysto-scheme = throw "'calysto-scheme' has been removed as it is no longer maintained upstream"; # Added 2026-01-31
-   can = throw "'can' has been renamed to/replaced by 'python-can'"; # Converted to throw 2025-10-29
-   capa = flare-capa; # added 2026-09-29
+@@ -321,6 +321,7 @@ mapAliases {
+   holistic-trace-analysis = throw "'holistic-trace-analysis' was removed because there is no such package on PyPI"; # added 2026-02-28
+   hologram = throw "'hologram' has been removed as it was unmaintained upstream"; # Added 2026-03-22
+   homeassistant-bring-api = throw "'homeassistant-bring-api' has been renamed to/replaced by 'bring-api'"; # Converted to throw 2025-10-29
++  homeassistant-stubs = throw "'homeassistant-stubs' has been archived upstream. Use the full 'home-assistant' package instead for typing information."; # added 2026-10-07"
+   homepluscontrol = throw "'homepluscontrol' has been removed as it was unmaintained upstream"; # Added 2026-03-22
+   howdoi = throw "'howdoi' has been removed as it was unmaintained upstream"; # Added 2026-04-19
+   HTSeq = throw "'HTSeq' has been renamed to/replaced by 'htseq'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5bfce65067d..23023cc21ee6 100644
+index 23023cc21ee6..d6a7e1df162d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2851,8 +2851,6 @@ self: super: with self; {
+@@ -7769,8 +7769,6 @@ self: super: with self; {
  
-   caldav = callPackage ../development/python-modules/caldav { };
+   home-connect-async = callPackage ../development/python-modules/home-connect-async { };
  
--  caldav_2 = callPackage ../development/python-modules/caldav/2.nix { };
+-  homeassistant-stubs = callPackage ../servers/home-assistant/stubs.nix { };
 -
-   callee = callPackage ../development/python-modules/callee { };
+   homeconnect = callPackage ../development/python-modules/homeconnect { };
  
-   calmjs = callPackage ../development/python-modules/calmjs { };
+   homekit-audio-proxy = callPackage ../development/python-modules/homekit-audio-proxy { };
