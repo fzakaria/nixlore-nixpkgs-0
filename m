@@ -1,47 +1,35 @@
-From: "sachin-sankar" <sachin-sankar@users.noreply.github.com>
+From: "Sachin Sankar" <mail.sachinsankar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pineconemc: init at 11.1.1
-Date: Wed, 07 Oct 2026 08:17:09 +0000
-Message-ID: <571215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sachin-sankar
+Date: Wed, 07 Oct 2026 08:17:10 +0000
+Message-ID: <571215.patch.0a78bd9e6773@nixpkgs.nixlore.dev>
+In-Reply-To: <571215@nixpkgs.nixlore.dev>
+References: <571215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215/commits/0a78bd9e6773b553ea1c9046c101f945f31d7344
 X-GitHub-Login: sachin-sankar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571215
-base-commit: a0747b29430e8f75047ecb08d3883975d3f3689b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f3254c6d38d6..6525758effc2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25829,6 +25829,12 @@
+     github = "saadndm";
+     githubId = 88615188;
+   };
++  sachin-sankar = {
++    name = "Sachin Sankar";
++    email = "mail.sachinsankar@gmail.com";
++    github = "sachin-sankar";
++    githubId = 73470743;
++  };
+   sagikazarmark = {
+     name = "Mark Sagi-Kazar";
+     email = "mark.sagikazar@gmail.com";
