@@ -1,54 +1,43 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {dftd4,multicharge,simple-dftd3}: allow ILP64 math
-Date: Wed, 07 Oct 2026 14:41:27 +0000
-Message-ID: <571347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] simple-dftd3: allow ILP64 math
+Date: Wed, 07 Oct 2026 14:41:28 +0000
+Message-ID: <571347.patch.720660563807@nixpkgs.nixlore.dev>
+In-Reply-To: <571347@nixpkgs.nixlore.dev>
+References: <571347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571347/commits/720660563807dfd81a3ac14621903c694918edbc
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the DFT and DFTB related packages to be built with ILP64 versions of LAPACK and BLAS, namely
-
-* simple-dftd3
-* dftd4
-* multicharge
-* tblite
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571347
-base-commit: 4fa2ef30902ac967d575b45b25433fd414bb0379
+ .../libraries/science/chemistry/simple-dftd3/default.nix      | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
+index f319315eca2b..9ee66c772175 100644
+--- a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
++++ b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
+@@ -11,10 +11,11 @@
+   mstore,
+   toml-f,
+   blas,
++  lapack,
+   buildType ? "meson",
+ }:
+ 
+-assert !blas.isILP64;
++assert blas.isILP64 == lapack.isILP64;
+ assert (
+   builtins.elem buildType [
+     "meson"
+@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
+     mstore
+     toml-f
+     blas
++    lapack
+   ];
+ 
+   outputs = [
