@@ -1,15 +1,26 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins: migrate to `packagesFromDirectoryRecursive`
-Date: Thu, 01 Oct 2026 20:00:47 +0000
-Message-ID: <535755.merged.1790884847@nixpkgs.nixlore.dev>
-In-Reply-To: <535755@nixpkgs.nixlore.dev>
-References: <535755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hebbot: 2.1 -> 3.0
+Date: Wed, 07 Oct 2026 21:30:30 +0000
+Message-ID: <535558.r5448602242@nixpkgs.nixlore.dev>
+In-Reply-To: <535558@nixpkgs.nixlore.dev>
+References: <535558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535755
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535558#pullrequestreview-5448602242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f4d3d6683802ccd69158244979c642752303615.
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
