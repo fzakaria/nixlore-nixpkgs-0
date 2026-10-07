@@ -1,17 +1,15 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "MartenBE" <MartenBE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
-Date: Wed, 07 Oct 2026 06:26:48 +0000
-Message-ID: <568349.c6032315753@nixpkgs.nixlore.dev>
-In-Reply-To: <568349@nixpkgs.nixlore.dev>
-References: <568349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkslides: init at 2.0.21
+Date: Wed, 07 Oct 2026 06:54:04 +0000
+Message-ID: <568383.c6032663483@nixpkgs.nixlore.dev>
+In-Reply-To: <568383@nixpkgs.nixlore.dev>
+References: <568383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-6032315753
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568383#issuecomment-6032663483
+X-GitHub-Login: MartenBE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer a custom module for this. If I'm not mistaken, the worker process is optional, but kind of necessary to get acceptable latency for picking up new tasks.
-
-For the package or just add options to Nextcloud services ?
+@NixOS/nixpkgs-merge-bot merge
