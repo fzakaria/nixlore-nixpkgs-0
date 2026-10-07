@@ -1,49 +1,59 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi-unwrapped: use system `oniguruma`
-Date: Wed, 07 Oct 2026 07:43:34 +0000
-Message-ID: <571211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi-unwrapped: use system `oniguruma`
+Date: Wed, 07 Oct 2026 07:43:35 +0000
+Message-ID: <571211.patch.4a4818cab037@nixpkgs.nixlore.dev>
+In-Reply-To: <571211@nixpkgs.nixlore.dev>
+References: <571211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571211/commits/4a4818cab037b7fa025da4ecc1fc982930914bb1
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #570943.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571211
-base-commit: 94e098373dd61ef133268ab3da045639bdad6afd
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 0f2f74418061..f6f39fa9699e 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -3,7 +3,9 @@
+   fetchFromGitHub,
+   lib,
+ 
++  pkg-config,
+   installShellFiles,
++  oniguruma,
+   rust-jemalloc-sys,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -16,12 +18,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-V69VxhMiTY1Tgo4aW06AjwBIoXjK0Ov6oIahxk0NzGg=";
+ 
+-  env.YAZI_GEN_COMPLETIONS = true;
+-  env.VERGEN_GIT_SHA = "Nixpkgs";
+-  env.VERGEN_BUILD_DATE = "2026-09-1";
++  env = {
++    YAZI_GEN_COMPLETIONS = true;
++    VERGEN_GIT_SHA = "Nixpkgs";
++    VERGEN_BUILD_DATE = "2026-09-1";
++    RUSTONIG_SYSTEM_LIBONIG = 1;
++  };
+ 
+-  nativeBuildInputs = [ installShellFiles ];
+-  buildInputs = [ rust-jemalloc-sys ];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++  buildInputs = [
++    oniguruma
++    rust-jemalloc-sys
++  ];
+ 
+   postInstall = ''
+     installShellCompletion --cmd yazi \
