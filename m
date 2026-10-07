@@ -1,50 +1,24 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-edit: use oniguruma over vendored version
-Date: Wed, 07 Oct 2026 03:47:49 +0000
-Message-ID: <571166.patch.9da0cf852e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <571166@nixpkgs.nixlore.dev>
-References: <571166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] m1n1: 1.6.1 -> 2.0.0
+Date: Wed, 07 Oct 2026 03:48:19 +0000
+Message-ID: <571167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571166/commits/9da0cf852e2dcf21ff39bb384054a59c35dd5fe9
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-edit/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #569446.
 
-diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
-index e916377eb3e7..a8eba227a604 100644
---- a/pkgs/by-name/co/cosmic-edit/package.nix
-+++ b/pkgs/by-name/co/cosmic-edit/package.nix
-@@ -10,6 +10,7 @@
-   libinput,
-   fontconfig,
-   freetype,
-+  oniguruma,
-   nixosTests,
-   nix-update-script,
- }:
-@@ -35,7 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   separateDebugInfo = true;
-   __structuredAttrs = true;
- 
--  env.VERGEN_GIT_SHA = finalAttrs.src.tag;
-+  env = {
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+    VERGEN_GIT_SHA = finalAttrs.src.tag;
-+  };
- 
-   nativeBuildInputs = [
-     just
-@@ -48,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libinput
-     fontconfig
-     freetype
-+    oniguruma
-   ];
- 
-   dontUseJustBuild = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571167
+base-commit: 14330ea63a771326a2607503361c1544acae0622
