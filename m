@@ -1,88 +1,63 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corsix-th: 0.69.2 -> 0.70.1
-Date: Wed, 07 Oct 2026 15:18:51 +0000
-Message-ID: <571365.patch.7945a5f163d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] corsix-th: use Lua 5.5
+Date: Wed, 07 Oct 2026 15:18:52 +0000
+Message-ID: <571365.patch.f02dacde8610@nixpkgs.nixlore.dev>
 In-Reply-To: <571365@nixpkgs.nixlore.dev>
 References: <571365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571365/commits/7945a5f163d7ddb6f58962ffc5b87fc64aab9278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571365/commits/f02dacde861049ed6884722b0d91aa8acce84fa1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/CorsixTH/CorsixTH/releases/tag/v0.70.0
-https://github.com/CorsixTH/CorsixTH/releases/tag/v0.70.1
+Select Lua 5.5 instead of the generic Lua 5.2 compatibility input.
+CorsixTH 0.70.0 added Lua 5.5 support, including the runtime version
+check in CorsixTH.lua, and its CMake build has no upper version bound.
+The bundled Lua modules come from the matching Lua 5.5 package set.
 
-0.70.0 adds optional MIDI device output through RtMidi and enables it by
-default. Keep it disabled for now: RtMidi's CMake package requires ALSA,
-which the rtmidi package does not propagate, so enabling it needs extra
-inputs beyond this update. Audio through SDL_mixer is unchanged.
+https://github.com/CorsixTH/CorsixTH/pull/3184
+https://github.com/CorsixTH/CorsixTH/blob/v0.70.1/CorsixTH/CorsixTH.lua#L76
 
-0.70.0 also links zlib and libpng directly. They were only found through
-freetype's propagated inputs, so list them explicitly.
+Built on x86_64-linux; the binary links liblua.so.5.5 and the wrapper
+points LUA_PATH and LUA_CPATH at the 5.5 module directories. Upstream's
+busted suite in CorsixTH/Luatest passed 63 tests under Lua 5.5. Started
+under Xvfb without game data, the game log reports "Lua 5.5 run with api
+version 2717" and the OpenGL renderer, matching the 0.69.2 baseline's
+behavior on Lua 5.2. lfs and lpeg were also loaded and exercised from
+the installed binary's interpreter.
 
-Built on x86_64-linux with the existing Lua 5.2 input. The darwin patch
-still applies.
+Related to NixOS/nixpkgs#570322.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/co/corsix-th/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/corsix-th/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/co/corsix-th/package.nix b/pkgs/by-name/co/corsix-th/package.nix
-index 3e8a1ee8607e..c5320ceada34 100644
+index c5320ceada34..c8753306e57d 100644
 --- a/pkgs/by-name/co/corsix-th/package.nix
 +++ b/pkgs/by-name/co/corsix-th/package.nix
-@@ -7,11 +7,13 @@
-   doxygen,
+@@ -8,7 +8,7 @@
    ffmpeg,
    freetype,
-+  libpng,
-   lua5_2_compat,
+   libpng,
+-  lua5_2_compat,
++  lua5_5,
    makeWrapper,
    SDL2,
    SDL2_mixer,
-   timidity,
-+  zlib,
+@@ -17,10 +17,10 @@
    # Update
    nix-update-script,
  }:
-@@ -21,13 +23,13 @@ in
- 
++
+ let
+-  lua = lua5_2_compat;
++  lua = lua5_5;
+ in
+-
  stdenv.mkDerivation (finalAttrs: {
    pname = "corsix-th";
--  version = "0.69.2";
-+  version = "0.70.1";
- 
-   src = fetchFromGitHub {
-     owner = "CorsixTH";
-     repo = "CorsixTH";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Dohql0AJspcnGhoDKvszw84/YKGy7IlIfk4pWvjG+8o=";
-+    hash = "sha256-yS1SsmCyKOhYyCQxGcMImmYCe8Dv62FFMwAU/jQd2hI=";
-   };
- 
-   patches = [
-@@ -55,14 +57,19 @@ stdenv.mkDerivation (finalAttrs: {
-       curl
-       ffmpeg
-       freetype
-+      libpng
-       lua
-       luaEnv
-       SDL2
-       SDL2_mixer
-       timidity
-+      zlib
-     ];
- 
--  cmakeFlags = [ "-Wno-dev" ];
-+  cmakeFlags = [
-+    "-Wno-dev"
-+    (lib.cmakeBool "WITH_MIDI_DEVICE" false)
-+  ];
- 
-   postInstall =
-     lib.optionalString stdenv.hostPlatform.isLinux ''
+   version = "0.70.1";
