@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jontxux" <jontxux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-allauth: 65.19.4 -> 65.19.7
-Date: Wed, 07 Oct 2026 11:14:44 +0000
-Message-ID: <571277.patch.acd2c8f3d06c@nixpkgs.nixlore.dev>
-In-Reply-To: <571277@nixpkgs.nixlore.dev>
-References: <571277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.13.0 -> 5.13.1
+Date: Wed, 07 Oct 2026 11:16:29 +0000
+Message-ID: <571269.c6036774713@nixpkgs.nixlore.dev>
+In-Reply-To: <571269@nixpkgs.nixlore.dev>
+References: <571269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571277/commits/acd2c8f3d06cf123afab19e357057cac1ee5c3b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571269#issuecomment-6036774713
+X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-allauth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the review. I ran `qalc` 5.13.1 from this PR by hand in a terminal:
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 67a5b25d9b71..2a3c3cc431e1 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -41,14 +41,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.19.4";
-+  version = "65.19.7";
-   pyproject = true;
- 
-   src = fetchFromCodeberg {
-     owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-7p04T5hebexHMlqYg+DZD4v/P2wyChrG7EcARMgrJkQ=";
-+    hash = "sha256-AqwlJZQz9uzsQtQBTZq3F9RSyUVX1p5EWBbfonzMK+s=";
-   };
- 
-   nativeBuildInputs = [ gettext ];
+- `2+2*3` → 8
+- `100 km/h to m/s` → 27.78 m/s
+- `30 °C to °F` → 86 °F
+- `solve(x^2-5x+6=0)` → [3 2]
+- `100 EUR to USD` → asked to update the exchange rates, downloaded them and gave 112.69 $
+
+All of that behaves as I expect and the same as the version I use daily.
+
+One correction to the description: the scripted comparison was against 5.12.0 (what my system has), not 5.13.0, and one of its 25 expressions (`15% of 240`) is not valid qalc syntax, so it only showed that both versions print the same error. I have reworded that line.
+
+(English is not my first language; Claude helped me translate this.)
