@@ -1,44 +1,51 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] himalaya: 2.1.0 -> 2.2.1
-Date: Wed, 07 Oct 2026 13:39:54 +0000
-Message-ID: <571321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] himalaya: 2.1.0 -> 2.2.1
+Date: Wed, 07 Oct 2026 13:39:55 +0000
+Message-ID: <571321.patch.d89f987be9ca@nixpkgs.nixlore.dev>
+In-Reply-To: <571321@nixpkgs.nixlore.dev>
+References: <571321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571321/commits/d89f987be9ca12a6c615a84f979aeee494463e60
 X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pimalaya/himalaya/releases/tag/v2.2.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571321
-base-commit: 4b81aff48c3a5dbc88e1f221b35be2cf613a38dc
+ pkgs/by-name/hi/himalaya/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/hi/himalaya/package.nix b/pkgs/by-name/hi/himalaya/package.nix
+index 94bb988dd0bf..3185b5b3297f 100644
+--- a/pkgs/by-name/hi/himalaya/package.nix
++++ b/pkgs/by-name/hi/himalaya/package.nix
+@@ -23,14 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   inherit buildFeatures buildNoDefaultFeatures;
+ 
+   pname = "himalaya";
+-  version = "2.1.0";
+-  cargoHash = "sha256-aBNgXnAjyNYe3FHQ5GhHek5OMWyc3+6h/CIg9qXejYU=";
++  version = "2.2.1";
++  cargoHash = "sha256-KDsvF8wHMIEw+rjBJpUTgX6QIhcCMVjLWcPWklpxG3Q=";
+ 
+   src = fetchFromGitHub {
+     owner = "pimalaya";
+     repo = "himalaya";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-m+eJqHJ9tTHP6dqHyjDxe/fexoEX736Qs8KcrnCqku8=";
++    hash = "sha256-fYspChAGb0PLdsgP5GViAwp4NdmDXDyait0mpqIkGfQ=";
+   };
+ 
+   # openssl should not be provided by vendors, not even on windows
+@@ -54,8 +54,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ''
+       mkdir -p $out/share/{completions,man,schemas}
+       ${exe} completion -d "$out"/share/completions bash elvish fish powershell zsh
+-      ${exe} manual "$out"/share/man
+-      ${exe} json-schema "$out"/share/schemas
++      ${exe} manual -d "$out"/share/man
++      ${exe} json-schema -d "$out"/share/schemas
+     ''
+     + lib.optionalString installManPages ''
+       installManPage "$out"/share/man/*
