@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] graphicsmagick: add patch for CVE-2026-103118
-Date: Wed, 07 Oct 2026 14:32:42 +0000
-Message-ID: <571343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphicsmagick: add patch for CVE-2026-103118
+Date: Wed, 07 Oct 2026 14:32:43 +0000
+Message-ID: <571343.patch.62d88411b6f7@nixpkgs.nixlore.dev>
+In-Reply-To: <571343@nixpkgs.nixlore.dev>
+References: <571343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571343/commits/62d88411b6f78e137eee931cae965b14d802e731
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #570125.
+see https://github.com/NixOS/nixpkgs/issues/569075
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 112d01b3253d556fc8f0969a58339a3aeab07420)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571343
-base-commit: 546219dfb244b95b180b21427f44867eb160f12c
+ pkgs/by-name/gr/graphicsmagick/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
+index c1bf5eef1084..d7798e6c67b0 100644
+--- a/pkgs/by-name/gr/graphicsmagick/package.nix
++++ b/pkgs/by-name/gr/graphicsmagick/package.nix
+@@ -4,6 +4,7 @@
+   callPackage,
+   coreutils,
+   fetchurl,
++  fetchpatch2,
+   fixDarwinDylibNames,
+   freetype,
+   ghostscript,
+@@ -35,6 +36,21 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-khjreBeREPkTcQZqt1yztN0DS5u0ZLKc6bq3oRl5Iys=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://foss.heptapod.net/graphicsmagick/graphicsmagick/-/commit/627b5b1b2fc2.patch";
++      hash = "sha256-J9T5+nxwzWp3DgaLeEXcu9XM1SwBUpIUqGPHpyfgcgE=";
++      name = "CVE-2026-103118.patch";
++      excludes = [
++        "magick/version.h"
++        "magick/gm_messages.mc"
++        "www/*"
++        "ChangeLog"
++        "VisualMagick/*"
++      ];
++    })
++  ];
++
+   outputs = [
+     "out"
+     "man"
