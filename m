@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lrzsz before 0.13.0 Path Traversal via lrz Restricted Mode checkpath()
-Date: Wed, 07 Oct 2026 09:53:17 +0000
-Message-ID: <571245@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?In_ConvertX_before_0.19.0,_converters/calibre.ts_does_not_block?= =?utf-8?q?_recipe_files,_=E2=80=A6?=
+Date: Wed, 07 Oct 2026 09:53:19 +0000
+Message-ID: <571246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571246
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2916)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2917)
 
-## [CVE-2026-105840](https://tracker.security.nixos.org/suggestions/by-id/49207) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105840))
+## [CVE-2026-105080](https://tracker.security.nixos.org/suggestions/by-id/49232) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-105080))
 
-**7.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**9.4 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): High (H)
+- Subsequent System Impact Availability (SA): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
+- Modified Subsequent System Impact Availability (MSA): High (H)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,18 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**lrzsz before 0.13.0 Path Traversal via lrz Restricted Mode checkpath()**
-lrzsz before 0.13.0 contains a path traversal vulnerability in the lrz receive utility's restricted mode that allows malicious ZMODEM senders to write files outside the current directory using absolute pathnames. Because checkpath() in src/lrz.c only rejects '../' sequences unless built with --enable-pubdir, attackers can send files named with absolute paths to overwrite any file writable by the receiving user.
+**In ConvertX before 0.19.0, converters/calibre.ts does not block recipe files, …**
+In ConvertX before 0.19.0, converters/calibre.ts does not block recipe files, and instead passes them to the ebook-convert program from Calibre. This affects executable code in a .recipe or .downloaded_recipe file.
 
 ### References
 
-- [lrzsz 0.13.0 security changes](https://ohse.de/uwe/software/lrzsz/NEWS-0.13.0.html) (`vendor-advisory`)
-- https://ohse.de/uwe/software/lrzsz.html (`product`)
-- [VulnCheck Advisory: lrzsz before 0.13.0 Path Traversal via lrz Restricted Mode checkpath()](https://www.vulncheck.com/advisories/lrzsz-before-0.13.0-path-traversal-via-lrz-restricted-mode-checkpath) (`third-party-advisory`)
+- https://github.com/C4illin/ConvertX/releases/tag/v0.19.0
+- https://github.com/C4illin/ConvertX/security/advisories/GHSA-m4hh-rqmf-c8hw
+- https://github.com/C4illin/ConvertX/commit/0ca17dad7fa65e2e34823b59b95dd00bb1066b66
 
 ## Affected packages
 
-- `lrzsz` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lrzsz+in%3Atitle+-%3E+in%3Atitle))
+- `convertx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+convertx+in%3Atitle+-%3E+in%3Atitle))
+- `pkgsRocm.convertx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.convertx+in%3Atitle+-%3E+in%3Atitle))
+
+## Affected package maintainers
+
+@EpicEric
 
 # Next steps
 
@@ -68,4 +73,4 @@ lrzsz before 0.13.0 contains a path traversal vulnerability in the lrz receive u
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571245
+GitHub: https://github.com/NixOS/nixpkgs/issues/571246
