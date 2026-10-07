@@ -1,48 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.internetarchive: 5.10.1 -> 5.11.1
-Date: Wed, 07 Oct 2026 18:12:52 +0000
-Message-ID: <571450.patch.d4315bfa22f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.json-repair: 0.55.2 -> 0.63.4
+Date: Wed, 07 Oct 2026 18:12:53 +0000
+Message-ID: <571450.patch.61740c844c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/d4315bfa22f0c4570979bb2486809f1d170c75ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/61740c844c0bf998e421fe8c4ef9caf69c80cb99
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jjjake/internetarchive/blob/v5.11.1/HISTORY.rst
+Changelog: https://github.com/mangiucugna/json_repair/releases/tag/v0.63.4
 ---
- pkgs/development/python-modules/internetarchive/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/json-repair/default.nix    | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index 2db98133d285..0eb3574e6c96 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/json-repair/default.nix b/pkgs/development/python-modules/json-repair/default.nix
+index bc22f0b4c49e..4cbd32f70b8c 100644
+--- a/pkgs/development/python-modules/json-repair/default.nix
++++ b/pkgs/development/python-modules/json-repair/default.nix
+@@ -2,25 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  jsonschema,
++  pydantic,
+   pytestCheckHook,
++  setuptools,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "internetarchive";
--  version = "5.10.1";
-+  version = "5.11.1";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "json-repair";
+-  version = "0.55.2";
++  version = "0.63.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jjjake";
-     repo = "internetarchive";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OVjvx7Ne2NLXl5eA1HP89HyoTttR9XAx2AJdXiWMkqY=";
-+    hash = "sha256-K7QTpC8DwRYLzGYu6LPNamleUCFv5os/WZ47WKHH4dA=";
+     owner = "mangiucugna";
+     repo = "json_repair";
+-    tag = "v${version}";
+-    hash = "sha256-CzoGu6JNOaqdLZK4DyDUv+TMIA+k9AlZZy1fKnpMbkE=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-VRRtL8X9egdqdz6Celw1CGGTuWd9YMVbq/uHwHtmv64=";
    };
  
    build-system = [ setuptools ];
-@@ -42,6 +42,7 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # Tests require network access
-     "test_get_item_with_kwargs"
-+    "test_get_item_request_kwargs_timeout"
-     "test_upload"
-     "test_upload_metadata"
-     "test_upload_queue_derive"
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    schema = [
++      jsonschema
++      pydantic
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   disabledTestPaths = [
+     # Disable benchmark tests
+@@ -32,9 +44,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module to repair invalid JSON, commonly used to parse the output of LLMs";
+     homepage = "https://github.com/mangiucugna/json_repair/";
+-    changelog = "https://github.com/mangiucugna/json_repair/releases/tag/${src.tag}";
++    changelog = "https://github.com/mangiucugna/json_repair/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ greg ];
+     mainProgram = "json_repair";
+   };
+-}
++})
