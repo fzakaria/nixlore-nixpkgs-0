@@ -1,43 +1,30 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script: fix maintainer merge tip
-Date: Wed, 07 Oct 2026 17:08:49 +0000
-Message-ID: <571420.patch.8ccd132695f9@nixpkgs.nixlore.dev>
-In-Reply-To: <571420@nixpkgs.nixlore.dev>
-References: <571420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-speed-cli: 1.0.8 -> 1.0.9
+Date: Wed, 07 Oct 2026 17:09:00 +0000
+Message-ID: <571161.c6042849773@nixpkgs.nixlore.dev>
+In-Reply-To: <571161@nixpkgs.nixlore.dev>
+References: <571161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571420/commits/8ccd132695f99f191ebaca6453f496152d282f30
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571161#issuecomment-6042849773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Show the eligible maintainer tip only when the third checklist
-condition passes. This prevents the tip from suggesting that
-maintainers can merge a pull request that needs committer approval.
+@KristijanZic wants to merge this PR.
 
-Fix https://github.com/NixOS/nixpkgs/issues/566503.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: KristijanZic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: KristijanZic is a maintainer of all touched packages on the master branch.
 
-Assisted-by: OpenAI Codex (GPT-6)
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- ci/github-script/merge.ts | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/ci/github-script/merge.ts b/ci/github-script/merge.ts
-index 3abb9363ce2f..f726f34952f6 100644
---- a/ci/github-script/merge.ts
-+++ b/ci/github-script/merge.ts
-@@ -416,7 +416,11 @@ export async function handleMerge({
-       '',
-     ]
- 
--    if (eligible.size > 0 && !eligible.has(comment.user.id)) {
-+    if (
-+      Object.values(checklist['PR is at least one of:']).some(Boolean) &&
-+      eligible.size > 0 &&
-+      !eligible.has(comment.user.id)
-+    ) {
-       const users = await Promise.all(
-         Array.from(eligible, async (id) => (await getUser(id))?.login),
-       )
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
