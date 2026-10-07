@@ -1,51 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.peewee-migrate: migrate to finalAttrs
-Date: Wed, 07 Oct 2026 18:12:43 +0000
-Message-ID: <571450.patch.6d1ee3dbb989@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.impacket: fix makeWrapperArgs
+Date: Wed, 07 Oct 2026 18:12:44 +0000
+Message-ID: <571450.patch.e1053a61f978@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/6d1ee3dbb989be6e0e894e338a94bbc8d00743ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/e1053a61f978c78de5ec1cdfc70206a478e2a584
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/peewee-migrate/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/impacket/default.nix       | 33 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/peewee-migrate/default.nix b/pkgs/development/python-modules/peewee-migrate/default.nix
-index 2f720ea38fea..043cb886666d 100644
---- a/pkgs/development/python-modules/peewee-migrate/default.nix
-+++ b/pkgs/development/python-modules/peewee-migrate/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
+index fef60de66c75..2194216166be 100644
+--- a/pkgs/development/python-modules/impacket/default.nix
++++ b/pkgs/development/python-modules/impacket/default.nix
+@@ -14,14 +14,33 @@
+   setuptools,
    pytestCheckHook,
+   six,
++  writeText,
  }:
- 
 -buildPythonPackage rec {
++let
++  opensslConf = writeText "openssl.conf" ''
++    openssl_conf = openssl_init
++
++    [openssl_init]
++    providers = provider_sect
++
++    [provider_sect]
++    default = default_sect
++    legacy = legacy_sect
++
++    [default_sect]
++    activate = 1
++
++    [legacy_sect]
++    activate = 1
++  '';
++in
 +buildPythonPackage (finalAttrs: {
-   pname = "peewee-migrate";
-   version = "2.3.0";
+   pname = "impacket";
+   version = "0.13.1";
    pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "klen";
-     repo = "peewee_migrate";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-YWkEXTqzPVJbNK4117spYl8hOhu4kl7QhlXDONtlgSA=";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-7ZHIAra+/2VGr9ImKUK8GhiLRnH7kex1HUah1m0ows8=";
    };
  
-@@ -51,8 +51,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Simple migration engine for Peewee";
-     homepage = "https://github.com/klen/peewee_migrate";
--    changelog = "https://github.com/klen/peewee_migrate/blob/${version}/Changelog";
-+    changelog = "https://github.com/klen/peewee_migrate/blob/${finalAttrs.src.tag}/Changelog";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ hexa ];
+@@ -45,6 +64,12 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  makeWrapperArgs = [
++    "--set-default"
++    "OPENSSL_CONF"
++    "${opensslConf}"
++  ];
++
+   pythonImportsCheck = [
+     "impacket"
+     "impacket.msada_guids"
+@@ -61,9 +86,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/SecureAuthCorp/impacket";
+     changelog =
+       "https://github.com/fortra/impacket/releases/tag/impacket_"
+-      + lib.replaceStrings [ "." ] [ "_" ] version;
++      + lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
+     # Modified Apache Software License, Version 1.1
+     license = lib.licenses.free;
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
