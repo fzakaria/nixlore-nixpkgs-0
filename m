@@ -1,26 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
-Date: Wed, 07 Oct 2026 15:25:51 +0000
-Message-ID: <571327.rc4208697644@nixpkgs.nixlore.dev>
-In-Reply-To: <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
-References: <571327@nixpkgs.nixlore.dev> <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: 26.10.0 -> 26.11.0
+Date: Wed, 07 Oct 2026 15:26:12 +0000
+Message-ID: <571349.c6041059395@nixpkgs.nixlore.dev>
+In-Reply-To: <571349@nixpkgs.nixlore.dev>
+References: <571349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4208697644
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571349#issuecomment-6041059395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-> @@ -398,24 +361,15 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optionals (hasFeature "gr-uhd") [ "share/gnuradio/examples/uhd" ]
->    ++ lib.optionals (hasFeature "gr-qtgui") [ "share/gnuradio/examples/qt-gui" ];
->  
-> -  # NOTE: Other outputs are disabled due to upstream not using GNU InstallDIrs
-> -  # cmake  module. It's not that bad since it's a development package for most
-> -  # purposes. If closure size needs to be reduced, features should be disabled
-> -  # via an override.
-> -  outputs = [
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Why this is not a good place to specify `outputs`?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-571349-to-release-26.05 origin/release-26.05
+cd .worktree/backport-571349-to-release-26.05
+git switch --create backport-571349-to-release-26.05
+git cherry-pick -x 2ce5dd7396e46ebed08c909d416091a04faf1c48
+```
