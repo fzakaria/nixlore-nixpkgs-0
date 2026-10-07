@@ -1,54 +1,66 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: Drop unneeded `vim` build input
-Date: Wed, 07 Oct 2026 21:18:47 +0000
-Message-ID: <570311.c6047057274@nixpkgs.nixlore.dev>
-In-Reply-To: <570311@nixpkgs.nixlore.dev>
-References: <570311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.textual-image: 0.13.2 -> 0.14.1
+Date: Wed, 07 Oct 2026 21:21:49 +0000
+Message-ID: <570272.c6047105499@nixpkgs.nixlore.dev>
+In-Reply-To: <570272@nixpkgs.nixlore.dev>
+References: <570272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570311#issuecomment-6047057274
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570272#issuecomment-6047105499
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-Command: `nixpkgs-review pr 570311`
-Commit: `4c07fc4ef7ea1ef09821b84048096ece32191869`
+Command: `nixpkgs-review pr 570272`
+Commit: [`6d0427cd54399566111a17272a4b683d2afaffbd`](https://github.com/NixOS/nixpkgs/commit/6d0427cd54399566111a17272a4b683d2afaffbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d0427cd54399566111a17272a4b683d2afaffbd..pull/570272/head))
+Merge: [`691035a889e802fad07b6866eb1817a76b960a9b`](https://github.com/NixOS/nixpkgs/commit/691035a889e802fad07b6866eb1817a76b960a9b)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/37686919031/attempts/1
 
 ---
 ### `x86_64-linux`
+:x: 2 packages failed to build:
 
-  ✅ 28 packages built:
+- python313Packages.sendspin
+- python314Packages.sendspin
+:white_check_mark: 5 packages built:
 
-- faust (faust2)
-- faust2csound
-- faust2ladspa
-- faust2firefox
-- faust2alqt
-- faust2sndfile
-- faustlive
-- kapitonov-plugins-pack
-- faust-benchmark-tools
-- faust2jaqt
-- faust2jackrust
-- faust2lv2
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.ConstantDetuneChorus
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- moospace
-- open-music-kontrollers.mephisto
-- tambura
-- faust-physicalmodeling
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.CompBus
-- faust2jack
-- faust2sc
-- magnetophonDSP.VoiceOfFaust
+- jiratui
+- python313Packages.textual-image
+- python314Packages.textual-image
+- oterm
+- rclip
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- python313Packages.sendspin
+- python314Packages.sendspin
+:white_check_mark: 5 packages built:
+
+- jiratui
+- python313Packages.textual-image
+- python314Packages.textual-image
+- oterm
+- rclip
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- jiratui
+- oterm
+- python313Packages.textual-image
+- python314Packages.textual-image
+- rclip
