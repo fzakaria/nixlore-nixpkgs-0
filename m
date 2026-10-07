@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamrip: remove redundant strictDeps, modernize
-Date: Wed, 07 Oct 2026 19:51:50 +0000
-Message-ID: <571451.c6045639139@nixpkgs.nixlore.dev>
-In-Reply-To: <571451@nixpkgs.nixlore.dev>
-References: <571451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: 3.2.4 -> 3.3.1
+Date: Wed, 07 Oct 2026 19:52:47 +0000
+Message-ID: <571272.rc4211308398@nixpkgs.nixlore.dev>
+In-Reply-To: <571272.patch.032dcde4fa54@nixpkgs.nixlore.dev>
+References: <571272@nixpkgs.nixlore.dev> <571272.patch.032dcde4fa54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571451#issuecomment-6045639139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571272#discussion_r4211308398
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@quantenzitrone wants to merge this PR.
+> diff --git a/pkgs/by-name/im/immich-machine-learning/immich-models.nix b/pkgs/by-name/im/immich-machine-learning/immich-models.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  pname = "immich-models";
+> +  version = "0-unstable-2026-10-06";
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "immich-app";
+> +    repo = "ml-models";
+> +    rev = "8bf3fd1b44b0c8608f52fb6e50ddff52826576d8";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: quantenzitrone is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: quantenzitrone is a maintainer of all touched packages on the master branch.
+Hey @mertalev, sorry for pinging you
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Do you know if there are plans to either make tagged releases of `immich-models` or eventually move it into the immich-app/immich repo?
+
+It would help us avoid accidentally shipping an outdated version of `immich-models` in the future
+
+Thanks!
