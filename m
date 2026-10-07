@@ -1,49 +1,58 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zapret: remove usr directory
-Date: Wed, 07 Oct 2026 16:29:12 +0000
-Message-ID: <571403@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.aiomealie: 2.0.0 -> 2.1.2
+Date: Wed, 07 Oct 2026 16:29:13 +0000
+Message-ID: <571402.patch.201261a999b7@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571403
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/201261a999b78d652ec078f3e8afa69502276852
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Move everything from $out/usr to $out/share and create a symbolic link $out/usr/share -> $out/share for backwards compability
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/joostlek/python-mealie/releases/tag/v2.1.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571403
-base-commit: e1a5f8e0f41508e38860cd2ac0b7badbffc4f94d
+ pkgs/development/python-modules/aiomealie/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index 645bc19812c0..9d8881904d7e 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aioresponses,
++  aiointercept,
+   awesomeversion,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiomealie";
+-  version = "2.0.0";
++  version = "2.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "joostlek";
+     repo = "python-mealie";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5ndyDoRQLpFB680j9n2uMqZS/RoxmIKYUgbculuWWpk=";
++    hash = "sha256-F9gl+OdTQe6VxZPvFyo8r5GRxO3Ug4juvqje86djFNw=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    aioresponses
++    aiointercept
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
