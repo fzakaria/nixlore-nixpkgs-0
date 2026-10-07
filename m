@@ -1,56 +1,26 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "kewiechecki" <kewiechecki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jsonschema-cli: use system aws-lc
-Date: Wed, 07 Oct 2026 12:34:10 +0000
-Message-ID: <571300.patch.75396e39b773@nixpkgs.nixlore.dev>
-In-Reply-To: <571300@nixpkgs.nixlore.dev>
-References: <571300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: fix build when config.st.conf is set
+Date: Wed, 07 Oct 2026 12:35:12 +0000
+Message-ID: <571283.c6038019442@nixpkgs.nixlore.dev>
+In-Reply-To: <571283@nixpkgs.nixlore.dev>
+References: <571283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571300/commits/75396e39b773e3547191d7ab6f049906441cbba8
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571283#issuecomment-6038019442
+X-GitHub-Login: kewiechecki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AWS_LC_SYS_USE_SYSTEM appears to be available since aws-lc-sys 0.42.0,
-so this change should work with jsonschema-cli 0.58.6 or later.
+cc @qusic (maintainer), @KAction (author of #556392)
 
-aws-lc-sys version mappings:
-0.41.0: https://crates.io/crates/jsonschema-cli/0.58.5/code/Cargo.lock#L138-L148
-0.45.0: https://crates.io/crates/jsonschema-cli/0.58.6/code/Cargo.lock#L138-L149
----
- pkgs/by-name/js/jsonschema-cli/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Note on the empty eval diff: `conf` defaults to `null`, so the changed fragment evaluates to `""` for every attribute in the tree. Hence 0 rebuilds and the skipped `Eval / report` — CI structurally can't exercise this path, since it only triggers when a user sets `config.st.conf`.
 
-diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index aff4f1214a6b..03a24d54c4ee 100644
---- a/pkgs/by-name/js/jsonschema-cli/package.nix
-+++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   fetchCrate,
-   rustPlatform,
-+  pkg-config,
-+  aws-lc,
-   cacert,
-   versionCheckHook,
-   nix-update-script,
-@@ -20,6 +22,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-aAuBbdAgO9AW2TtHyVsR0o0DOZYZ7ixaGQRQS4eeFl4=";
- 
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-+  env = {
-+    AWS_LC_SYS_USE_SYSTEM = true;
-+  };
-+
-   preCheck = ''
-     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-   '';
+Verified locally on `x86_64-linux`, against master at f811c4ba4157:
+
+- `nix-build -E 'with import ./. { config.st.conf = builtins.readFile ./st-config.h; }; st'` — fails on master in `patchPhase` with `cp: unrecognized option '--replace-fail'`, builds with this patch
+- `nix-build -A st` — builds (unaffected, `conf == null`)
+- `nix-build -A pkgsStatic.st` — builds, `statically linked`, confirming the fix from #556392 still holds with the newline added
+- `pkgsStatic.st` with `config.st.conf` set — builds; this combination was broken before as well
+
+`nixfmt --check` on the changed file is clean.
