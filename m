@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] stremio-linux-shell: 1.2.1 -> 1.2.2
-Date: Wed, 07 Oct 2026 22:08:20 +0000
-Message-ID: <571512.merged.1791410900@nixpkgs.nixlore.dev>
-In-Reply-To: <571512@nixpkgs.nixlore.dev>
-References: <571512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domoticz: 2026.3 -> 2026.4
+Date: Wed, 07 Oct 2026 22:08:48 +0000
+Message-ID: <571478.c6047829773@nixpkgs.nixlore.dev>
+In-Reply-To: <571478@nixpkgs.nixlore.dev>
+References: <571478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571512
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571478#issuecomment-6047829773
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f9bc8c856ea9cabbaedfad58d521a240ec71b3b6.
+@NixOS/nixpkgs-merge-bot merge
