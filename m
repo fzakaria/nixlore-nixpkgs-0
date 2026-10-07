@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot: 1.27.0 -> 1.27.1
-Date: Wed, 07 Oct 2026 02:43:05 +0000
-Message-ID: <571157.patch.8b540ae5dd71@nixpkgs.nixlore.dev>
-In-Reply-To: <571157@nixpkgs.nixlore.dev>
-References: <571157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vampire: 5.0.1 -> 5.1.0
+Date: Wed, 07 Oct 2026 02:46:23 +0000
+Message-ID: <571139.c6029825268@nixpkgs.nixlore.dev>
+In-Reply-To: <571139@nixpkgs.nixlore.dev>
+References: <571139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571157/commits/8b540ae5dd718e12c4b3fe09edfbb167672bdcaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571139#issuecomment-6029825268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coroot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@sempiternal-aurora wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
-index 0bc90511d7da..3adcb5ae2df5 100644
---- a/pkgs/by-name/co/coroot/package.nix
-+++ b/pkgs/by-name/co/coroot/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "coroot";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-06DvjcUnr36Ae7ivSlXPwdgjiXjbGwCOKvZIa+NtfA8=";
-+    hash = "sha256-A+9oh2agOkWLCgDdFQxeyPdGask3Goh+LStE6WLwNyk=";
-   };
- 
-   vendorHash = "sha256-QB5jz+ks9naRM7KvlxXUkMcTTtmy0SQXkfxGx/vh3W4=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sempiternal-aurora is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: sempiternal-aurora is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
