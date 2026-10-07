@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] m1n1: 1.6.0 -> 1.6.1
-Date: Wed, 07 Oct 2026 03:32:45 +0000
-Message-ID: <571140.c6030332012@nixpkgs.nixlore.dev>
-In-Reply-To: <571140@nixpkgs.nixlore.dev>
-References: <571140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel-language-server: use openssl over vendored version
+Date: Wed, 07 Oct 2026 03:33:03 +0000
+Message-ID: <571148.rc4202788746@nixpkgs.nixlore.dev>
+In-Reply-To: <571148.rc4202699867@nixpkgs.nixlore.dev>
+References: <571148@nixpkgs.nixlore.dev> <571148.rc4202699867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571140#issuecomment-6030332012
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571148#discussion_r4202788746
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sempiternal-aurora wants to merge this PR.
+> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
+> @@ -14,11 +15,15 @@ rustPlatform.buildRustPackage {
+>      postPatch
+>      ;
+>  
+> +  env.OPENSSL_NO_VENDOR = 1;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: sempiternal-aurora is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: sempiternal-aurora is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+I know, I just think having it `true` is more readable, also makes it consistent with the main `steel` package
