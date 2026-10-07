@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphicsmagick: add patch for CVE-2026-103118
-Date: Wed, 07 Oct 2026 14:32:46 +0000
-Message-ID: <570125.c6040194874@nixpkgs.nixlore.dev>
-In-Reply-To: <570125@nixpkgs.nixlore.dev>
-References: <570125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyro-ppl: 1.9.1 -> 1.9.2
+Date: Wed, 07 Oct 2026 14:44:33 +0000
+Message-ID: <570459.rc4208329243@nixpkgs.nixlore.dev>
+In-Reply-To: <570459.rc4199300130@nixpkgs.nixlore.dev>
+References: <570459@nixpkgs.nixlore.dev> <570459.rc4199300130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570125#issuecomment-6040194874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570459#discussion_r4208329243
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #571343
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -55,29 +58,46 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> +  # Added for the tests/distributions/test_spanning_tree.py
+> +  preCheck = ''
+> +    export TORCH_EXTENSIONS_DIR=$(mktemp -d)
+> +  '';
+> +
+> +  # Packages for tests
+
+yes,  you can remove it.
