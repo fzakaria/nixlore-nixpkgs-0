@@ -1,29 +1,27 @@
-From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: document keeping rpc.password out of the Nix store
-Date: Wed, 07 Oct 2026 09:00:41 +0000
-Message-ID: <569891.rc4205007041@nixpkgs.nixlore.dev>
-In-Reply-To: <569891.rc4203453004@nixpkgs.nixlore.dev>
-References: <569891@nixpkgs.nixlore.dev> <569891.rc4203453004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helix, steelix: fix Haskell grammar heap corruption with GCC 16
+Date: Wed, 07 Oct 2026 09:26:34 +0000
+Message-ID: <569589.rc4205241292@nixpkgs.nixlore.dev>
+In-Reply-To: <569589.patch.5f8720ba2e73@nixpkgs.nixlore.dev>
+References: <569589@nixpkgs.nixlore.dev> <569589.patch.5f8720ba2e73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569891#discussion_r4205007041
-X-GitHub-Login: EnovaMaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569589#discussion_r4205241292
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -240,12 +247,12 @@ in
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -66,22 +66,36 @@ let
 > [...]
-> -          MINING_ADDRESS=888tNkZrPN6JsEgekjMnABU4TBzc2Dt29EPAvkRxbANsAnjyPbb3iQ1YBRk1UXcdRsiKc9dhwMVgN5S9cQUiyoogDavup3H
-> +          MONERO_RPC_PASSWORD=correct-horse-battery-staple
->            ```
->  
->            ```
->            # Service config
-> -          services.monero.mining.address = "$MINING_ADDRESS";
-> +          services.monero.rpc.password = "$MONERO_RPC_PASSWORD";
+> +      # Avoid a collision with glibc 2.44's bsearch macro.
+> +      # Remove once the pinned Perl grammar includes:
+> +      # https://github.com/tree-sitter-perl/tree-sitter-perl/pull/220
+> +      postPatch = ''
+> +        rm src/bsearch.c
+> +        substituteInPlace src/tsp_unicode.h \
+> +          --replace-fail '#include "bsearch.c"' ""
+> +      '';
 
-Done, both examples are removed. The warning on `rpc.password` now carries the placeholder pattern on its own. I rebuilt the NixOS manual from the branch and checked that both options render.
-
-Disclosure: this comment was drafted with LLM assistance (Claude, via Claude Code). The manual build behind it was run locally by me and I'm accountable for the claims in it.
+I have seen people use compiler flag to compile under C++17. Does that have any pros/cons over this one?
