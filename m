@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 1.4.0 -> 1.5.0
-Date: Wed, 07 Oct 2026 19:25:15 +0000
-Message-ID: <570850.merged.1791401115@nixpkgs.nixlore.dev>
-In-Reply-To: <570850@nixpkgs.nixlore.dev>
-References: <570850@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored copies of system libraries in Rust crates
+Date: Wed, 07 Oct 2026 19:41:50 +0000
+Message-ID: <570943.c6045477775@nixpkgs.nixlore.dev>
+In-Reply-To: <570943@nixpkgs.nixlore.dev>
+References: <570943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570850
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570943#issuecomment-6045477775
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82f33bce476855a0cd994483315f0d4e682ca278.
+Any chance this can be added as a hook to `buildRustPackage` that can be turned off if needed so that it's obvious that there's a hidden vendored package while the derivation is being initially made/tested?
