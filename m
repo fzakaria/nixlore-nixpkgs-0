@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Qusic" <Qusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] lib45d: gcc153 fix
-Date: Wed, 07 Oct 2026 16:52:36 +0000
-Message-ID: <571386.merged.1791391956@nixpkgs.nixlore.dev>
-In-Reply-To: <571386@nixpkgs.nixlore.dev>
-References: <571386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: fix build when config.st.conf is set
+Date: Wed, 07 Oct 2026 17:00:53 +0000
+Message-ID: <571283.r5445568988@nixpkgs.nixlore.dev>
+In-Reply-To: <571283@nixpkgs.nixlore.dev>
+References: <571283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571386
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571283#pullrequestreview-5445568988
+X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 298129ba5659913af39088e5ab7bcaed4c13f26f.
+Approved.
+
+Reviewed-by: Qusic <Qusic@users.noreply.github.com>
