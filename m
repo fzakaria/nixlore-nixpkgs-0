@@ -1,15 +1,24 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] romm: fix reported version
-Date: Wed, 07 Oct 2026 10:54:58 +0000
-Message-ID: <571163.merged.1791370498@nixpkgs.nixlore.dev>
-In-Reply-To: <571163@nixpkgs.nixlore.dev>
-References: <571163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] romm: fix reported version
+Date: Wed, 07 Oct 2026 10:55:28 +0000
+Message-ID: <571273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69368e8bf2d7813d24b3bbd8f9035edb301f76d4.
+Bot-based backport to `release-26.05`, triggered by a label in #571163.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571273
+base-commit: edf2026e86287941def2a68e1a7ca245969facc3
