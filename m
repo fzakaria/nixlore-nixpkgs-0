@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.31-unstable-2026-09-21 -> 0.0.33-unstable-2026-09-30
-Date: Wed, 07 Oct 2026 08:41:14 +0000
-Message-ID: <569281.merged.1791362474@nixpkgs.nixlore.dev>
-In-Reply-To: <569281@nixpkgs.nixlore.dev>
-References: <569281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pkgs: 0.20.0 -> 0.21.0
+Date: Wed, 07 Oct 2026 10:37:41 +0000
+Message-ID: <569380.c6036164789@nixpkgs.nixlore.dev>
+In-Reply-To: <569380@nixpkgs.nixlore.dev>
+References: <569380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569281
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569380#issuecomment-6036164789
+X-GitHub-Login: bnjmnt4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4abfec202037b6f4cd971f536ac2a2c79a2c1e1.
+@NixOS/nixpkgs-merge-bot merge
