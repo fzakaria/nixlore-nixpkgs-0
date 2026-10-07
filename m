@@ -1,51 +1,99 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luaffi-tkl: init at 1.0.5-2
-Date: Wed, 07 Oct 2026 17:17:59 +0000
-Message-ID: <571427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luaffi-tkl: init at 1.0.5-2
+Date: Wed, 07 Oct 2026 17:18:00 +0000
+Message-ID: <571427.patch.c97d3c02701b@nixpkgs.nixlore.dev>
+In-Reply-To: <571427@nixpkgs.nixlore.dev>
+References: <571427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571427/commits/c97d3c02701b81c8d0f9ffd9e82d68599d0d8a65
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [luaffi-tkl](https://github.com/Tekenlight/luaffifb), the maintained fork of the archived luaffifb, with tagged releases and an aarch64 backend.
-
-Part of #570322.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Maintained fork of the archived luaffifb with tagged releases and an
+aarch64 backend. It works on Lua 5.1 to 5.5 on x86_64 and aarch64.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571427
-base-commit: 8ed9975e69a02e88cb90403c7b5391f6ca007c06
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 33 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 10 ++++++
+ 3 files changed, 44 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 219de5e4eaee..dacbee764352 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -91,6 +91,7 @@ luaepnf,,,,,,
+ luaevent,,,,,,
+ luaexpat,,,,,,arobyn flosse
+ luaffi,,,https://luarocks.org/dev,,,
++luaffi-tkl,,,,,,
+ luafilesystem,,,,,,flosse alerque
+ lualdap,,,,,,aanderse
+ lualine.nvim,,,https://luarocks.org/dev,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index b8357f642fa2..fe6d44bbdcd7 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3418,6 +3418,39 @@ final: prev: {
+     }
+   ) { };
+ 
++  luaffi-tkl = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchFromGitHub,
++      fetchurl,
++      luaOlder,
++    }:
++    buildLuarocksPackage {
++      pname = "luaffi-tkl";
++      version = "1.0.5-2";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/luaffi-tkl-1.0.5-2.rockspec";
++          sha256 = "1b87mqkvw36bxmdj79mqpna8ydwif23cryr574q2c6f07jaqi6jc";
++        }).outPath;
++      src = fetchFromGitHub {
++        owner = "Tekenlight";
++        repo = "luaffifb";
++        tag = "v1.0.5-2";
++        hash = "sha256-6XBWjm7sNoN96uv9lC64dlF43QuF9NE2ky0bycxBkHY=";
++      };
++
++      disabled = luaOlder "5.1";
++
++      meta = {
++        homepage = "https://github.com/Tekenlight/luaffifb";
++        license = lib.licenses.free;
++        description = "FFI library for calling C functions from lua";
++        longDescription = "";
++      };
++    }
++  ) { };
++
+   luafilesystem = callPackage (
+     {
+       buildLuarocksPackage,
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 18ff3379737d..8163bf09be04 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -675,6 +675,16 @@ in
+     };
+   });
+ 
++  luaffi-tkl = prev.luaffi-tkl.overrideAttrs (old: {
++    meta = (old.meta or { }) // {
++      broken = isLuaJIT;
++      license = lib.licenses.AND [
++        lib.licenses.bsd3
++        lib.licenses.mit
++      ];
++    };
++  });
++
+   lualdap = prev.lualdap.overrideAttrs (_: {
+     externalDeps = [
+       {
