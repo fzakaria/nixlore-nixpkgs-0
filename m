@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sessiond-hooks: 0.1.0 -> 0.2.0
-Date: Wed, 07 Oct 2026 20:45:53 +0000
-Message-ID: <570687.merged.1791405953@nixpkgs.nixlore.dev>
-In-Reply-To: <570687@nixpkgs.nixlore.dev>
-References: <570687@nixpkgs.nixlore.dev>
+Subject: Re: unifi: standalone version is EOL
+Date: Wed, 07 Oct 2026 20:46:25 +0000
+Message-ID: <570927.c6046535652@nixpkgs.nixlore.dev>
+In-Reply-To: <570927@nixpkgs.nixlore.dev>
+References: <570927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570687
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570927#issuecomment-6046535652
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9902b76223cc349663af9a053a6e737496d5ff6d.
+interesting reading https://www.unihosted.com/blog/running-unifi-os-server-in-docker and https://github.com/unihosted/unifi-os-server-docker
