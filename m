@@ -1,73 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.librouteros: 4.1.1 -> 4.2.2
-Date: Wed, 07 Oct 2026 16:29:33 +0000
-Message-ID: <571402.patch.2d4d2a04c037@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.lyngdorf: 1.10.0 -> 2.2.1
+Date: Wed, 07 Oct 2026 16:29:34 +0000
+Message-ID: <571402.patch.6523ad38c4c3@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/2d4d2a04c0372b2bd226cd7a14ad738210383d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/6523ad38c4c37606cb23a29a3961feec325be7c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/luqasz/librouteros/blob/4.2.2/CHANGELOG.rst
+https://github.com/fishloa/lyngdorf/releases/tag/v2.2.1
 ---
- .../python-modules/librouteros/default.nix    | 22 +++++++++----------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/lyngdorf/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/librouteros/default.nix b/pkgs/development/python-modules/librouteros/default.nix
-index 1c0eee697fbc..e5e9cd4f2453 100644
---- a/pkgs/development/python-modules/librouteros/default.nix
-+++ b/pkgs/development/python-modules/librouteros/default.nix
-@@ -6,23 +6,28 @@
-   pytest-asyncio,
-   pytest-xdist,
-   pytestCheckHook,
--  uv-build,
-   stamina,
-+  uv-build,
-   toml,
- }:
+diff --git a/pkgs/development/python-modules/lyngdorf/default.nix b/pkgs/development/python-modules/lyngdorf/default.nix
+index df4610c850f5..357e81982d59 100644
+--- a/pkgs/development/python-modules/lyngdorf/default.nix
++++ b/pkgs/development/python-modules/lyngdorf/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aiohttp,
+   attrs,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -10,19 +11,22 @@
  
- buildPythonPackage rec {
-   pname = "librouteros";
--  version = "4.1.1";
-+  version = "4.2.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "lyngdorf";
+-  version = "1.10.0";
++  version = "2.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "luqasz";
-     repo = "librouteros";
-     tag = version;
--    hash = "sha256-iqpaHSA+1AuN+VBfDfpxSjl5/g24yjbPmZd+dG32izQ=";
-+    hash = "sha256-PbRnHsZSSbr7dkVb3F+1CB5TH30wgoGGXEcRBVjuN5Y=";
+     owner = "fishloa";
+     repo = "lyngdorf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CXKDXaCwn9n3VprpS5JuKXI/zOEPPgv94cyhEtDEknw=";
++    hash = "sha256-bCQKKr8woaFM06DYbGz5RmRtZzwQk1MAmYrSIZTzAn8=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build==0.12.*" uv_build
-+  '';
-+
-   build-system = [ uv-build ];
+   build-system = [ poetry-core ];
  
-   dependencies = [ toml ];
-@@ -35,15 +40,8 @@ buildPythonPackage rec {
-     stamina
-   ];
+-  dependencies = [ attrs ];
++  dependencies = [
++    aiohttp
++    attrs
++  ];
  
--  disabledTests = [
--    # Disable tests which require QEMU to run
--    "test_login"
--    "test_long_word"
--    "test_query"
--    "test_add_then_remove"
--    "test_add_then_update"
--    "test_generator_ditch"
--  ];
-+  # Disable tests which require QEMU to run
-+  enabledTestPaths = [ "tests/unit" ];
- 
-   pythonImportsCheck = [ "librouteros" ];
- 
+   nativeCheckInputs = [
+     pytest-asyncio
