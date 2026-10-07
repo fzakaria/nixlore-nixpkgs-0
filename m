@@ -1,52 +1,147 @@
-From: "alexeyabel" <alexeyabel@users.noreply.github.com>
+From: "Alexey Abel" <dev@abelonline>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ente-desktop: 1.7.27 -> 1.7.29, ente-web: 1.3.61 -> 1.3.65
-Date: Wed, 07 Oct 2026 02:15:22 +0000
-Message-ID: <571150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ente-web: 1.3.61 -> 1.3.65
+Date: Wed, 07 Oct 2026 02:15:23 +0000
+Message-ID: <571150.patch.420cf4aeb22c@nixpkgs.nixlore.dev>
+In-Reply-To: <571150@nixpkgs.nixlore.dev>
+References: <571150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571150/commits/420cf4aeb22cea6366b4b22af83385c839abfa9b
 X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/ente/ente/releases/tag/photos-v1.3.65
-* https://github.com/ente/photos-desktop/releases/tag/v1.7.29
+- Upstream split the WASM bindings into per-application npm workspaces.
+  Patch their build scripts to use nixpkgs' wasm-pack instead of the
+  npm wrapper, which downloads its executable.
+- The new Cast bindings rebuild Rust's standard library without WASM
+  reference types for Chromecast compatibility. Supply matching Rust
+  sources in the compiler's sysroot and vendor std's dependencies.
+  Enable -Z build-std with the packaged stable toolchain.
+- Merge std's dependencies through cargoDepsHook, keeping cargoDeps
+  as a fixed-output derivation so nix-update can refresh its hash.
 
-ente-desktop relies on changes in ente-web. Therefore, one PR for both packages.
+https://github.com/ente/ente/releases/tag/photos-v1.3.65
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571150
-base-commit: 7dd199b0e2993e37b4775ed66b1c291699608c9f
+ pkgs/by-name/en/ente-web/package.nix | 53 +++++++++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+index b45dbe3bd26f..99ede09173c8 100644
+--- a/pkgs/by-name/en/ente-web/package.nix
++++ b/pkgs/by-name/en/ente-web/package.nix
+@@ -8,6 +8,7 @@
+   rustPlatform,
+   rustc,
+   sd,
++  symlinkJoin,
+   wasm-bindgen-cli_0_2_125,
+   wasm-pack,
+   writeScript,
+@@ -21,10 +22,24 @@
+   enteMainUrl ? null,
+   nixosTests,
+ }:
+-
++let
++  # Chromecast does not support WASM reference types. The cast module therefore
++  # rebuilds std with them disabled instead of using the precompiled library.
++  # wasm-pack expects the matching Rust sources in the compiler's sysroot.
++  rustcWithLibSrc = rustc.override {
++    sysroot = symlinkJoin {
++      name = "ente-web-rust-sysroot";
++      paths = [ rustc.unwrapped ];
++      postBuild = ''
++        mkdir -p $out/lib/rustlib/src/rust
++        ln -s ${rustPlatform.rustLibSrc} $out/lib/rustlib/src/rust/library
++      '';
++    };
++  };
++in
+ buildNpmPackage (finalAttrs: {
+   pname = "ente-web-${enteApp}";
+-  version = "1.3.61";
++  version = "1.3.65";
+ 
+   src = fetchFromGitHub {
+     owner = "ente";
+@@ -35,7 +50,7 @@ buildNpmPackage (finalAttrs: {
+     ];
+     tag = "photos-v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-ZLcjrauIdQdLCbMafYVpJVhc13DE7XBOt5awiQmnBnk=";
++    hash = "sha256-1THljsm/fET0kuVo4foZPDOdiS6qqjYWa9gX4ivWDOg=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/web";
+ 
+@@ -47,17 +62,32 @@ buildNpmPackage (finalAttrs: {
+       sourceRoot
+       cargoRoot
+       ;
+-    hash = "sha256-NMqkShAHqCcx25rlmWyvoZf/BqeIgzwWZT4Pzhajfr0=";
++    hash = "sha256-Luqg2g6aY2u6EY7G2KspNlsVU1x3zXfRgfMjoTR8s/o=";
+   };
+   cargoRoot = "../rust";
+ 
+-  npmDepsHash = "sha256-7kE2tT7/vfJIoAbg3up+Uao2+fmP6ccr+bYNFXxU174=";
++  # Rebuilding std needs crates beyond the application's Cargo.lock.
++  # Add Rust's vendored crates here so the build can run offline, while leaving
++  # cargoDeps as a fixed-output derivation whose hash nix-update can refresh.
++  cargoDepsHook = ''
++    cargoDeps=${
++      symlinkJoin {
++        name = "${finalAttrs.pname}-cargo-deps-with-std";
++        paths = [ finalAttrs.cargoDeps ];
++        postBuild = ''
++          cp -rsn ${rustPlatform.rustVendorSrc}/* $out/source-registry-0/
++        '';
++      }
++    }
++  '';
++
++  npmDepsHash = "sha256-hhiWmNPSU2UDsRscfcdEawVB4ucqgk2T42upy5qCO0A=";
+ 
+   nativeBuildInputs = [
+     binaryen
+     cargo
+     rustPlatform.cargoSetupHook
+-    rustc
++    rustcWithLibSrc
+     rustc.llvmPackages.lld
+     nodejs
+     wasm-bindgen-cli_0_2_125
+@@ -65,7 +95,12 @@ buildNpmPackage (finalAttrs: {
+   ];
+ 
+   # See: https://github.com/ente/ente/blob/main/web/apps/photos/.env
+-  env = extraBuildEnv;
++  env = {
++    # Allow -Z build-std and std's unstable features with the stable Rust toolchain,
++    # so we do not need upstream's pinned nightly toolchain.
++    RUSTC_BOOTSTRAP = "1";
++  }
++  // extraBuildEnv;
+ 
+   postPatch =
+     # The Rust workspace lives in `../rust`, outside the `web` sourceRoot, so it
+@@ -78,7 +113,7 @@ buildNpmPackage (finalAttrs: {
+     # just a wrapper that tries to download the actual binary
+     + ''
+       substituteInPlace \
+-        packages/wasm/package.json \
++        $(grep -lF 'wasm-pack ' packages/wasm/*/package.json) \
+         --replace-fail "wasm-pack " ${lib.escapeShellArg "${wasm-pack}/bin/wasm-pack "}
+     ''
+     # Replace hardcoded links pointing to the public ente instance so that
+@@ -137,7 +172,7 @@ buildNpmPackage (finalAttrs: {
+       echo "Updated to version $new_version, checking wasm-bindgen..."
+ 
+       # Fetch Cargo.lock from GitHub instead of cloning repository
+-      cargo_lock_url="https://raw.githubusercontent.com/ente-io/ente/photos-v$new_version/rust/Cargo.lock"
++      cargo_lock_url="https://raw.githubusercontent.com/ente/ente/photos-v$new_version/rust/Cargo.lock"
+ 
+       wasm_bindgen_version=$(curl -s "$cargo_lock_url" | tr -d '\r' | grep -A1 '^name = "wasm-bindgen"$' | grep -oP 'version = "\K[^"]+' | head -n1)
+ 
