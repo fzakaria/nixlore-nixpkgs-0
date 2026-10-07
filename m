@@ -1,81 +1,53 @@
-From: "Cole Michaels" <cmichaelsd@gmail.com>
+From: "9Prestidigitator" <9Prestidigitator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] warlock: init at 0.1.2
-Date: Wed, 07 Oct 2026 23:57:43 +0000
-Message-ID: <571547.patch.64bd03fc3ece@nixpkgs.nixlore.dev>
-In-Reply-To: <571547@nixpkgs.nixlore.dev>
-References: <571547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tone3000: init at 0.0.12
+Date: Wed, 07 Oct 2026 23:58:29 +0000
+Message-ID: <571548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571547/commits/64bd03fc3ecea755ead4087b6859f61ae462fee8
-X-GitHub-Login: asinglesprinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571548
+X-GitHub-Login: 9Prestidigitator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/wa/warlock/package.nix | 55 +++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/wa/warlock/package.nix
+Tone 3000 plugin(s) (vst3/lv2/clap) and standalone desktop application. This derivation pulls from officially distributed binaries, it is not source based.
 
-diff --git a/pkgs/by-name/wa/warlock/package.nix b/pkgs/by-name/wa/warlock/package.nix
-new file mode 100644
-index 000000000000..8a7d4575a37e
---- /dev/null
-+++ b/pkgs/by-name/wa/warlock/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "warlock";
-+  version = "0.1.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Genetic-Pottery";
-+    repo = "warlock";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xt3waRTEAsauCDTnYCj8gKOJMToSq6tpJL60UhrHEcg=";
-+  };
-+
-+  cargoHash = "sha256-5kLF1wvsrhsCmlS5PmM9eLivOoLS2276e5RA8x2banE=";
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "warlock-tui"
-+  ];
-+  cargoTestFlags = [ "--workspace" ];
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal UI that keeps AI-readable documentation of a codebase current";
-+    longDescription = ''
-+      Warlock writes a .warlock.md document for each directory of a
-+      repository and tracks whether each one is still true of the code
-+      beside it. It can also file briefs to Linear, cut them into tickets,
-+      and work tickets to pull requests.
-+
-+      Warlock runs the `claude` command-line tool at runtime, which this
-+      package does not provide.
-+    '';
-+    homepage = "https://github.com/Genetic-Pottery/warlock";
-+    changelog = "https://github.com/Genetic-Pottery/warlock/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ asinglesprinkle ];
-+    mainProgram = "warlock";
-+  };
-+})
+Credit to @hatch01 for a source based derivation [here](https://github.com/NixOS/nixpkgs/pull/559444).
+
+This PR was assisted by `GPT-6-Astra` via `codex`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571548
+base-commit: 03d281ee022f4976b5be9f79badaebadc5d23e7e
