@@ -1,47 +1,24 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vue-language-server: 3.3.11 -> 3.3.12
-Date: Wed, 07 Oct 2026 01:32:09 +0000
-Message-ID: <571138.patch.a67e66f6f8db@nixpkgs.nixlore.dev>
-In-Reply-To: <571138@nixpkgs.nixlore.dev>
-References: <571138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vampire: 5.0.1 -> 5.1.0
+Date: Wed, 07 Oct 2026 01:35:35 +0000
+Message-ID: <571139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571138/commits/a67e66f6f8dbdce827fdb41b2201e7088c062b3c
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vu/vue-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #553227.
 
-diff --git a/pkgs/by-name/vu/vue-language-server/package.nix b/pkgs/by-name/vu/vue-language-server/package.nix
-index f4e0b28769c1..6fed01c5ed81 100644
---- a/pkgs/by-name/vu/vue-language-server/package.nix
-+++ b/pkgs/by-name/vu/vue-language-server/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vue-language-server";
--  version = "3.3.11";
-+  version = "3.3.12";
- 
-   src = fetchFromGitHub {
-     owner = "vuejs";
-     repo = "language-tools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-a8gs53zcq5qssqnxlMGjxfZaBICisdjqkLfzqZStPfQ=";
-+    hash = "sha256-JISymYGk10A2wyjKuJ6c3YKNKQkuN0/PCWFDYOnsy/Q=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-aUxUw3PjlSyUATb2FFQstpq+3P3ymPGZnmdiuYUQ3AE=";
-+    hash = "sha256-XTcLYnVgWl/CZExeumDsFMKqyq8pS37X7Mo/kwmz9HM=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571139
+base-commit: 02888832ed4b0d047728e8b310ca94bf47a603a0
