@@ -1,106 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.smart-open: 7.5.0 -> 8.0.1
-Date: Wed, 07 Oct 2026 18:12:15 +0000
-Message-ID: <571450.patch.7e434cfd16ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.pathy: 0.10.0 -> 0.14.2
+Date: Wed, 07 Oct 2026 18:12:16 +0000
+Message-ID: <571450.patch.2898f4d8876b@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/7e434cfd16adcbce29b53fd1fc0d0222f6c1c5dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/2898f4d8876b60a1cc2f1b6dfb7c184eac6d7fe2
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RaRe-Technologies/smart_open/compare/v7.5.0...v8.0.1
-
-Changelog: https://github.com/piskvorky/smart_open/releases/tag/v8.0.1
+Changelog: https://github.com/justindujardin/pathy/releases/tag/v0.14.2
 ---
- .../python-modules/smart-open/default.nix     | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ .../python-modules/pathy/default.nix          | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart-open/default.nix b/pkgs/development/python-modules/smart-open/default.nix
-index 29cf71efd35f..3899aea4dbc8 100644
---- a/pkgs/development/python-modules/smart-open/default.nix
-+++ b/pkgs/development/python-modules/smart-open/default.nix
-@@ -1,39 +1,40 @@
- {
+diff --git a/pkgs/development/python-modules/pathy/default.nix b/pkgs/development/python-modules/pathy/default.nix
+index 3caa08365335..90a6d06d6e21 100644
+--- a/pkgs/development/python-modules/pathy/default.nix
++++ b/pkgs/development/python-modules/pathy/default.nix
+@@ -2,38 +2,48 @@
    lib,
--  backports-zstd,
--  buildPythonPackage,
--  fetchFromGitHub,
-   awscli2,
-   azure-common,
-   azure-core,
-   azure-storage-blob,
-+  backports-zstd,
-   boto3,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-   google-cloud-storage,
--  requests,
-+  lz4,
-   moto,
-   numpy,
-   paramiko,
-+  pyopenssl,
-   pytest-cov-stub,
-   pytest-timeout,
-   pytest-xdist,
+   buildPythonPackage,
+   fetchPypi,
++  hatchling,
+   mock,
++  google-cloud-storage,
+   pathlib-abc,
++  azure-storage-blob,
++  boto3,
    pytestCheckHook,
--  pyopenssl,
-+  requests,
-   responses,
 -  setuptools,
-   setuptools-scm,
-+  setuptools,
-   wrapt,
+   smart-open,
+   typer,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "smart-open";
--  version = "7.5.0";
-+  version = "8.0.1";
+   pname = "pathy";
+   version = "0.14.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "RaRe-Technologies";
-     repo = "smart_open";
--    tag = "v${version}";
--    hash = "sha256-MKQvvz75PBUZwQ9e/vR+XGdaT+pD2agZtdHOV0Gw9Kk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Qr2GzmRDCCvR6Q/msSC8F2i8EDYmCIuQP8f593aIisI=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-GOW+uudNalbgnq0a3JLYeUweejP0VBHAgPef8qTDH64=";
    };
  
-   build-system = [
-@@ -52,6 +53,7 @@ buildPythonPackage rec {
-       azure-core
-     ];
-     http = [ requests ];
-+    lz4 = [ lz4 ];
-     webhdfs = [ requests ];
-     ssh = [ paramiko ];
-     zst = [ backports-zstd ];
-@@ -71,7 +73,7 @@ buildPythonPackage rec {
-     responses
-   ]
-   ++ moto.optional-dependencies.server
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+   pythonRelaxDeps = [ "smart-open" ];
  
-   enabledTestPaths = [ "tests" ];
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
  
-@@ -84,9 +86,10 @@ buildPythonPackage rec {
+   dependencies = [
+     pathlib-abc
+     smart-open
+-    typer
    ];
  
++  optional-dependencies = {
++    cli = [ typer ];
++    gcs = [ google-cloud-storage ];
++    s3 = [ boto3 ];
++    azure = [ azure-storage-blob ];
++  };
++
+   nativeCheckInputs = [
+     mock
+     pytestCheckHook
+-  ];
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   disabledTestPaths = [
+     # Exclude tests that require provider credentials
+@@ -45,12 +55,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pathy" ];
+ 
    meta = {
--    changelog = "https://github.com/piskvorky/smart_open/releases/tag/${src.tag}";
-     description = "Library for efficient streaming of very large file";
-     homepage = "https://github.com/piskvorky/smart_open";
-+    changelog = "https://github.com/piskvorky/smart_open/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
+-    # Marked broken 2025-11-28 because it has failed on Hydra for at least one year.
+-    broken = true;
+-    # https://github.com/justindujardin/pathy/issues/113
+     description = "Path interface for local and cloud bucket storage";
+-    mainProgram = "pathy";
+     homepage = "https://github.com/justindujardin/pathy";
++    changelog = "https://github.com/justindujardin/pathy/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
 +    maintainers = [ ];
++    mainProgram = "pathy";
    };
 -}
 +})
