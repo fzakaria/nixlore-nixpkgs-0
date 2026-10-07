@@ -1,57 +1,102 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "ooonea" <35407790+ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] throttled: use buildPythonApplication
-Date: Wed, 07 Oct 2026 20:32:45 +0000
-Message-ID: <571489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] throttled: use buildPythonApplication
+Date: Wed, 07 Oct 2026 20:32:46 +0000
+Message-ID: <571489.patch.0f6b2793eb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <571489@nixpkgs.nixlore.dev>
+References: <571489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571489/commits/0f6b2793eb3e0f2bf45399a57a2421f09db1f000
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build the upstream wheel with `buildPythonApplication` instead of installing and wrapping the Python modules manually. Use the upstream `throttled` console entry point in the systemd unit.
+Build the upstream wheel and use its console entry point instead of
+manually installing and wrapping Python modules. Relax the exact
+dbus-fast pin to use the version packaged in nixpkgs.
 
-Relax the upstream exact `dbus-fast` pin so the package can use the version in nixpkgs.
-
-On x86_64-linux, the package builds and its import, version and help checks pass. A read-only UPower query and the UPower and login1 signal APIs also work with dbus-fast 5.2.0.
-
-Assisted by OpenAI Codex (GPT-6 for the original contribution; GPT-6.1 Sol and GPT-6.1 Terra for this update).
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenAI Codex (GPT-6)
+Assisted-by: OpenAI Codex (GPT-6.1 Sol)
+Assisted-by: OpenAI Codex (GPT-6.1 Terra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571489
-base-commit: 451f31cb6e510db1c19ca493e37abd4e33c84596
+ pkgs/by-name/th/throttled/package.nix | 29 ++++++++++++---------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/th/throttled/package.nix b/pkgs/by-name/th/throttled/package.nix
+index 04e391a94d28..f12ba30193a8 100644
+--- a/pkgs/by-name/th/throttled/package.nix
++++ b/pkgs/by-name/th/throttled/package.nix
+@@ -1,15 +1,15 @@
+ {
+   lib,
+-  stdenv,
+   fetchFromGitHub,
+   python3Packages,
+   pciutils,
+   versionCheckHook,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "throttled";
+   version = "0.13";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "erpalma";
+@@ -18,43 +18,40 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-k3Lp9FusGA+VPnRBM4ObhXNf6l7JDJaLyJPDeLla0r8=";
+   };
+ 
+-  nativeBuildInputs = [ python3Packages.wrapPython ];
++  build-system = [ python3Packages.setuptools ];
+ 
+-  pythonPath = [ python3Packages.dbus-fast ];
++  dependencies = with python3Packages; [
++    configparser
++    dbus-fast
++  ];
++
++  pythonRelaxDeps = [ "dbus-fast" ];
+ 
+   # The upstream unit assumes the /opt/throttled venv install location
+   postPatch = ''
+     substituteInPlace systemd/throttled.service \
+       --replace-fail '/opt/throttled/venv/bin/throttled' \
+-      '${placeholder "out"}/bin/throttled.py'
++      '${placeholder "out"}/bin/throttled'
+ 
+     substituteInPlace throttled.py --replace-fail "'setpci'" "'${lib.getExe' pciutils "setpci"}'"
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -m755 -t $out/bin throttled.py
+-    install -D -m644 -t $out/${python3Packages.python.sitePackages} mmio.py throttled_version.py
++  postInstall = ''
+     install -D -m644 -t $out/etc etc/*
+     install -D -m644 -t $out/lib/systemd/system systemd/*
+-
+-    runHook postInstall
+   '';
+ 
+-  postFixup = "wrapPythonPrograms";
++  pythonImportsCheck = [ "throttled" ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+-  env.PYTHONDONTWRITEBYTECODE = "1";
+-  versionCheckKeepEnvironment = "PYTHONDONTWRITEBYTECODE";
+ 
+   meta = {
+     description = "Fix for Intel CPU throttling issues";
+     homepage = "https://github.com/erpalma/throttled";
+     changelog = "https://github.com/erpalma/throttled/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+-    mainProgram = "throttled.py";
++    mainProgram = "throttled";
+     platforms = [ "x86_64-linux" ];
+     maintainers = [ ];
+   };
