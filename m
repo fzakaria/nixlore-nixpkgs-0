@@ -1,61 +1,15 @@
-From: "wensimehrp" <wensimehrp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_openloco_26.04_=E2=86=92_26.09?=
-Date: Wed, 07 Oct 2026 21:56:38 +0000
-Message-ID: <571516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.17.0 -> 1.17.1
+Date: Wed, 07 Oct 2026 21:58:12 +0000
+Message-ID: <571316.merged.1791410292@nixpkgs.nixlore.dev>
+In-Reply-To: <571316@nixpkgs.nixlore.dev>
+References: <571316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571516
-X-GitHub-Login: wensimehrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Package name
-
-openloco
-
-### Upstream version
-
-26.09
-
-### Nixpkgs version
-
-26.04
-
-### Changelog
-
-https://openloco.io/news/2026/09/openloco-v26.09.html
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/571516
+Merged into master as ff7fb62786ed5898900fe12e836275599b207f16.
