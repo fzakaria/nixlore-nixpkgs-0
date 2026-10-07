@@ -1,17 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.34 -> 1.18.35
-Date: Wed, 07 Oct 2026 09:37:22 +0000
-Message-ID: <571044.r5440422798@nixpkgs.nixlore.dev>
-In-Reply-To: <571044@nixpkgs.nixlore.dev>
-References: <571044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openspec-reviewer: init at 1.0.1
+Date: Wed, 07 Oct 2026 09:41:43 +0000
+Message-ID: <570972.rc4205380150@nixpkgs.nixlore.dev>
+In-Reply-To: <570972.patch.360c00f14537@nixpkgs.nixlore.dev>
+References: <570972@nixpkgs.nixlore.dev> <570972.patch.360c00f14537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571044#pullrequestreview-5440422798
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570972#discussion_r4205380150
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openspec-reviewer/package.nix b/pkgs/by-name/op/openspec-reviewer/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  cargoHash = "sha256-kKQ+COtzHPqmH4v9dAnusjQ6FKecLTSjQTfvRcJVBCA=";
+> +
+> +  nativeCheckInputs = [ gitMinimal ];
+> +
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+use `writableTmpDirAsHomeHook`, please
