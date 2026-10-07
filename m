@@ -1,55 +1,58 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mle: use Lua 5.5
-Date: Wed, 07 Oct 2026 15:17:48 +0000
-Message-ID: <571360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mle: use Lua 5.5
+Date: Wed, 07 Oct 2026 15:17:49 +0000
+Message-ID: <571360.patch.5fb014c65cde@nixpkgs.nixlore.dev>
+In-Reply-To: <571360@nixpkgs.nixlore.dev>
+References: <571360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571360/commits/5fb014c65cde28a99d0986f80a3826ca7b57b9d8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select Lua 5.5 instead of 5.4. mle 1.8.1 only uses `luaL_newstate`/`luaL_openlibs`, and the existing `postPatch` already maps upstream's hardcoded `lua5.4` names to the generic ones. Upstream master made the same switch without C changes ([3325a1b](https://github.com/adsr/mle/commit/3325a1b73d546201c419d9150ff3a10d13ebcb6d)).
+Select Lua 5.5 instead of Lua 5.4. mle 1.8.1 creates its state with
+luaL_newstate and opens libraries with luaL_openlibs, so the Lua 5.5
+C API changes do not affect it. The existing postPatch already rewrites
+upstream's hardcoded lua5.4 header and library names to the generic
+names provided by the selected interpreter.
 
-Related to #570322.
+Upstream master has since switched those names to Lua 5.5 without any
+C changes.
 
-Built on x86_64-linux with all 79 upstream tests passing. A user script run through `mle -x` reported Lua 5.5 and saw the `mle` API table.
+https://github.com/adsr/mle/commit/3325a1b73d546201c419d9150ff3a10d13ebcb6d
 
-## Things done
+Built on x86_64-linux with all 79 upstream tests passing, and the
+binary links liblua.so.5.5. A user script run through `mle -x` reported
+Lua 5.5 and saw the mle API table.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Related to NixOS/nixpkgs#570322.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-PR description assisted by Claude Code (Claude Opus 5.5).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571360
-base-commit: 69ddd1aed64ff55ef8764d6abd6bc60b2f064806
+ pkgs/by-name/ml/mle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ml/mle/package.nix b/pkgs/by-name/ml/mle/package.nix
+index fb843782406d..4bc355aa62cb 100644
+--- a/pkgs/by-name/ml/mle/package.nix
++++ b/pkgs/by-name/ml/mle/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pcre2,
+   uthash,
+-  lua5_4,
++  lua5_5,
+   makeWrapper,
+   installShellFiles,
+ }:
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     pcre2
+     uthash
+-    lua5_4
++    lua5_5
+   ];
+ 
+   doCheck = true;
