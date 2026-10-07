@@ -1,184 +1,109 @@
 From: "git@71rd.net" <git@71rd.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/alerta: remove module
-Date: Wed, 07 Oct 2026 14:20:06 +0000
-Message-ID: <571339.patch.fbb972c0c254@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alerta-server: drop
+Date: Wed, 07 Oct 2026 14:20:07 +0000
+Message-ID: <571339.patch.ce6251b80329@nixpkgs.nixlore.dev>
 In-Reply-To: <571339@nixpkgs.nixlore.dev>
 References: <571339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571339/commits/fbb972c0c254c03335a79657dc840a184b766b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571339/commits/ce6251b80329c920f0d0d5fcfcaf20f430b34d69
 X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 -
- nixos/modules/rename.nix                      |   3 +
- nixos/modules/services/monitoring/alerta.nix  | 117 ------------------
- 4 files changed, 5 insertions(+), 118 deletions(-)
- delete mode 100644 nixos/modules/services/monitoring/alerta.nix
+ doc/release-notes/rl-2611.section.md      |  2 +
+ pkgs/by-name/al/alerta-server/package.nix | 57 -----------------------
+ pkgs/top-level/aliases.nix                |  1 +
+ 3 files changed, 3 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/by-name/al/alerta-server/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 0bd05ef80140..0e7de1af2ca2 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -312,6 +312,8 @@
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 36f2eda94a47..ce14d2de2a14 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -267,6 +267,8 @@
  
- - The COSMIC desktop module now enables by default `system76-power` and `system76-scheduler` following upstream recommended packages. The previous power managment service can be enabled back by setting `services.power-profiles-daemon.enable = true`.
+ - `super-productivity` has been updated. The binary has been renamed from `super-productivity` to `superproductivity`. A symlink from the old name is provided for backward compatibility.
  
-+- `services.alerta` was removed, as the `alerta-server` was removed due to being unmaintained and being marked as broken due to unfixed security vulnerabilities.
++- `alerta-server` has been removed, due to being unmaintained and marked as broken due to security vulnerabilities.
 +
- - The `programs.dms-shell.enableVPN`, `enableDynamicTheming`, `enableAudioWavelength`, and `enableCalendarEvents` options have been removed. `matugen` and `cava` are now included in the default DMS environment and can be excluded with `programs.dms-shell.excludePackages`. Networking and calendar backends are configured separately.
- - `programs.dms-shell` no longer enables `services.power-profiles-daemon` by default. Configure a power profile provider separately.
+ - `buildFHSEnv`, `appimageTools.wrapAppImage`, and `appimageTools.wrapType2` now support the `finalAttrs` pattern. When using `wrapAppImage`, it is now recommended to pass the extracted AppImage to the `contents` attribute (instead of `src`), to avoid shadowing `src`. Passing the extracted contents to `src` is now deprecated and will be removed in a future release.
  
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 141722e2e2d7..cce0a931c777 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1039,7 +1039,6 @@
-   ./services/misc/ytdl-sub.nix
-   ./services/misc/zoneminder.nix
-   ./services/misc/zookeeper.nix
--  ./services/monitoring/alerta.nix
-   ./services/monitoring/alloy.nix
-   ./services/monitoring/amazon-cloudwatch-agent.nix
-   ./services/monitoring/apcupsd.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 1c59dccae9e1..83fda5808908 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -132,6 +132,9 @@ in
-       The hidepid module was removed, since the underlying machinery
-       is broken when using cgroups-v2.
-     '')
-+    (mkRemovedOptionModule [ "services" "alerta" ]
-+      "Was removed,as the `alerta-server` package has been removed after having been marked as insecure, as no new maintainer stepped up to update the package to a fixed version."
-+    )
-     (mkRemovedOptionModule [ "services" "antennas" ]
-       "The antennas package and the corresponding module have been removed as they only work with tvheadend, which nobody was willing to maintain and was stuck on an unmaintained version that required FFmpeg 4; please see https://github.com/NixOS/nixpkgs/pull/332259 if you are interested in maintaining a newer version."
-     )
-diff --git a/nixos/modules/services/monitoring/alerta.nix b/nixos/modules/services/monitoring/alerta.nix
+ - All databases of the MySQL family – `mysql`, `mariadb` and `percona` – now provide a client-only package `client` sub-attribute. Use the `<dbname>.client` package if the server components are not needed. The main package continues to ship the client binaries as well.
+diff --git a/pkgs/by-name/al/alerta-server/package.nix b/pkgs/by-name/al/alerta-server/package.nix
 deleted file mode 100644
-index 702bc3f90150..000000000000
---- a/nixos/modules/services/monitoring/alerta.nix
+index b774ec203cbf..000000000000
+--- a/pkgs/by-name/al/alerta-server/package.nix
 +++ /dev/null
-@@ -1,117 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
--  config,
 -  lib,
--  pkgs,
--  ...
+-  python3,
+-  fetchPypi,
 -}:
--let
--  cfg = config.services.alerta;
 -
--  alertaConf = pkgs.writeTextFile {
--    name = "alertad.conf";
--    text = ''
--      DATABASE_URL = '${cfg.databaseUrl}'
--      DATABASE_NAME = '${cfg.databaseName}'
--      LOG_FILE = '${cfg.logDir}/alertad.log'
--      LOG_FORMAT = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
--      CORS_ORIGINS = [ ${lib.concatMapStringsSep ", " (s: "\"" + s + "\"") cfg.corsOrigins} ];
--      AUTH_REQUIRED = ${if cfg.authenticationRequired then "True" else "False"}
--      SIGNUP_ENABLED = ${if cfg.signupEnabled then "True" else "False"}
--      ${cfg.extraConfig}
--    '';
--  };
--in
--{
--  options.services.alerta = {
--    enable = lib.mkEnableOption "alerta";
+-python3.pkgs.buildPythonApplication (finalAttrs: {
+-  pname = "alerta-server";
+-  version = "9.0.1";
+-  pyproject = true;
 -
--    port = lib.mkOption {
--      type = lib.types.port;
--      default = 5000;
--      description = "Port of Alerta";
--    };
--
--    bind = lib.mkOption {
--      type = lib.types.str;
--      default = "0.0.0.0";
--      description = "Address to bind to. The default is to bind to all addresses";
--    };
--
--    logDir = lib.mkOption {
--      type = lib.types.path;
--      description = "Location where the logfiles are stored";
--      default = "/var/log/alerta";
--    };
--
--    databaseUrl = lib.mkOption {
--      type = lib.types.str;
--      description = "URL of the MongoDB or PostgreSQL database to connect to";
--      default = "mongodb://localhost";
--    };
--
--    databaseName = lib.mkOption {
--      type = lib.types.str;
--      description = "Name of the database instance to connect to";
--      default = "monitoring";
--    };
--
--    corsOrigins = lib.mkOption {
--      type = lib.types.listOf lib.types.str;
--      description = "List of URLs that can access the API for Cross-Origin Resource Sharing (CORS)";
--      default = [
--        "http://localhost"
--        "http://localhost:5000"
--      ];
--    };
--
--    authenticationRequired = lib.mkOption {
--      type = lib.types.bool;
--      description = "Whether users must authenticate when using the web UI or command-line tool";
--      default = false;
--    };
--
--    signupEnabled = lib.mkOption {
--      type = lib.types.bool;
--      description = "Whether to prevent sign-up of new users via the web UI";
--      default = true;
--    };
--
--    extraConfig = lib.mkOption {
--      description = "These lines go into alertad.conf verbatim.";
--      default = "";
--      type = lib.types.lines;
--    };
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-v4+0l5Sx9RTxmNFnKCoKrWFl1xu1JIRZ/kiI6zi/y0I=";
 -  };
 -
--  config = lib.mkIf cfg.enable {
--    systemd.tmpfiles.settings."10-alerta".${cfg.logDir}.d = {
--      user = "alerta";
--      group = "alerta";
--    };
+-  build-system = [ python3.pkgs.setuptools_80 ];
 -
--    systemd.services.alerta = {
--      description = "Alerta Monitoring System";
--      wantedBy = [ "multi-user.target" ];
--      after = [ "network.target" ];
--      environment = {
--        ALERTA_SVR_CONF_FILE = alertaConf;
--      };
--      serviceConfig = {
--        ExecStart = "${pkgs.alerta-server}/bin/alertad run --port ${toString cfg.port} --host ${cfg.bind}";
--        User = "alerta";
--        Group = "alerta";
--      };
--    };
+-  dependencies = with python3.pkgs; [
+-    bcrypt
+-    blinker
+-    cryptography
+-    flask
+-    flask-compress
+-    flask-cors
+-    mohawk
+-    psycopg2
+-    pyjwt
+-    pymongo
+-    pyparsing
+-    python-dateutil
+-    pytz
+-    pyyaml
+-    requests
+-    requests-hawk
+-    sentry-sdk
+-    setuptools
+-  ];
 -
--    environment.systemPackages = [ pkgs.alerta ];
+-  # We can't run the tests from Nix, because they rely on the presence of a working MongoDB server
+-  doCheck = false;
 -
--    users.users.alerta = {
--      uid = config.ids.uids.alerta;
--      description = "Alerta user";
--    };
+-  pythonImportsCheck = [
+-    "alerta"
+-  ];
 -
--    users.groups.alerta = {
--      gid = config.ids.gids.alerta;
--    };
+-  meta = {
+-    homepage = "https://alerta.io";
+-    description = "Alerta Monitoring System server";
+-    mainProgram = "alertad";
+-    license = lib.licenses.asl20;
+-    maintainers = [ ];
+-    knownVulnerabilities = [
+-      "CVE-2026-34400: vulnerable to SQL injection via the Postgres query parser, which built WHERE clauses by interpolating user-supplied search terms directly into SQL strings via f-strings. This issue has been patched in version 9.1.0." # 505619 in nixpkgs
+-    ];
 -  };
--}
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4d652df3ba29..2ada2b1c684c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -288,6 +288,7 @@ mapAliases {
+   akkoma-frontends.admin-fe = throw "'akkoma-frontends.admin-fe' has been renamed to/replaced by 'akkoma-admin-fe'"; # Converted to throw 2025-10-27
+   akkoma-frontends.akkoma-fe = throw "'akkoma-frontends.akkoma-fe' has been renamed to/replaced by 'akkoma-fe'"; # Converted to throw 2025-10-27
+   alac = throw "'alac' has been removed, as it was unmaintained and contains several vulnerabilities"; # Added 2026-09-26
++  alerta-server = throw "'alerta-server' has been removed, due to being unmaintained and being marked as broken due to unfixed CVEs in the packaged version"; # Added 2026-10-01
+   alexandria = throw "'alexandria' has been removed as it was unmaintained upstream and depended on webkitgtk 4.0 and libsoup 2.4 via Tauri v1"; # Added 2026-06-07
+   amazon-ecs-cli = throw "'amazon-ecs-cli' has been removed due to being unmaintained upstream"; # Added 2026-01-19
+   amazon-qldb-shell = throw "'amazon-qldb-shell' has been removed due to being unmaintained upstream"; # Added 2025-07-30
