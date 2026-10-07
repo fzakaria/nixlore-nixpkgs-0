@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2026-08-10 -> 0-unstable-2026-10-04
-Date: Wed, 07 Oct 2026 15:24:20 +0000
-Message-ID: <571340.c6041023526@nixpkgs.nixlore.dev>
-In-Reply-To: <571340@nixpkgs.nixlore.dev>
-References: <571340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
+Date: Wed, 07 Oct 2026 15:24:49 +0000
+Message-ID: <571327.rc4208686875@nixpkgs.nixlore.dev>
+In-Reply-To: <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
+References: <571327@nixpkgs.nixlore.dev> <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571340#issuecomment-6041023526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4208686875
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -64,39 +68,32 @@ let
+> [...]
+>        cmakeEnableFlag = "POSTINSTALL";
+>      };
+>      gnuradio-runtime = {
+>        cmakeEnableFlag = "GNURADIO_RUNTIME";
+> -      pythonRuntime = [
+> -        python.pkgs.pybind11
+> -      ];
+> +      pythonRuntime = [ python.pkgs.pybind11 ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This is redundant.
