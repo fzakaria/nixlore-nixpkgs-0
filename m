@@ -1,36 +1,38 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] tailscale: enable TestTaildropIntegration{,_Fresh}
-Date: Wed, 07 Oct 2026 23:48:05 +0000
-Message-ID: <571544.patch.84f0e44936f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] tailscale: enable synctest-based tests
+Date: Wed, 07 Oct 2026 23:48:06 +0000
+Message-ID: <571544.patch.1e7abbdde572@nixpkgs.nixlore.dev>
 In-Reply-To: <571544@nixpkgs.nixlore.dev>
 References: <571544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/84f0e44936f290a4de5bd7086ede15c48918b671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/1e7abbdde57272b8d4d268794cae62661c2f8a9b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These no longer time out; both pass in the sandbox in about 6 seconds.
+TestDNSTrampleRecovery and TestOnPolicyChangeSkipsPreAuthConns no longer
+trip over testing/synctest's bubble and pass in the sandbox.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 34acf9eac71d..7fd99e02c70a 100644
+index 7fd99e02c70a..e18285a4ddf0 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -135,10 +135,6 @@ buildGo127Module (finalAttrs: {
-         # flaky: https://github.com/tailscale/tailscale/issues/11762
-         "TestTwoDevicePing"
- 
--        # timeout 10m
--        "TestTaildropIntegration"
--        "TestTaildropIntegration_Fresh"
+@@ -144,11 +144,6 @@ buildGo127Module (finalAttrs: {
+         # Runs `go test -race`, which requires cgo, but we build with CGO_ENABLED=0
+         "TestRaceAttributedToPassingTest" # cmd/testwrapper
+         "TestRaceSuppressesFlakyRetry" # cmd/testwrapper
 -
-         # Requires `go` to be installed with the `go tool` system which we don't use
-         "TestGoVersion"
- 
+-        # Uses testing/synctest which spawns goroutines that block on syscalls
+-        # incompatible with synctest's bubble mechanism
+-        "TestDNSTrampleRecovery"
+-        "TestOnPolicyChangeSkipsPreAuthConns" # ssh/tailssh
+       ]
+       ++ lib.optionals stdenv.hostPlatform.isDarwin [
+         # syscall default route interface en0 differs from netstat
