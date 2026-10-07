@@ -1,66 +1,58 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ibus-engines.libpinyin: 1.16.5 -> 1.16.6
-Date: Wed, 07 Oct 2026 15:18:04 +0000
-Message-ID: <571364.patch.ee345f3310f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ibus-engines.libpinyin: use Lua 5.5
+Date: Wed, 07 Oct 2026 15:18:05 +0000
+Message-ID: <571364.patch.dc9b88075142@nixpkgs.nixlore.dev>
 In-Reply-To: <571364@nixpkgs.nixlore.dev>
 References: <571364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571364/commits/ee345f3310f976b17ca2e6df193d63edc013a50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571364/commits/dc9b8807514218c5a8e7c99f276abec798a2ca48
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libpinyin/ibus-libpinyin/compare/1.16.5...v1.16.6
+Select Lua 5.5 instead of the generic Lua 5.2 compatibility input.
+configure accepts any Lua from 5.1 onward, and the plugin uses the
+Lua 5.2+ C API paths. 1.16.6 also stops reassigning a for-loop variable
+in lua/base.lua, which Lua 5.5 makes read-only: 1.16.5's base.lua fails
+luac -p with Lua 5.5.
 
-Upstream now prefixes release tags with "v". Drop the opencc 1.4 build
-fix, which is included in this release.
+https://github.com/libpinyin/ibus-libpinyin/commit/9264c2fdb731516f803ca66e84c6ec17ab1cfbf7
 
-Built on x86_64-linux with the existing Lua input.
+Built on x86_64-linux; the engine links liblua.so.5.5 and the installed
+base.lua passes luac -p. Upstream's check suite passed in a temporary
+doCheck build. A small C probe linked upstream's Lua plugin library,
+created a plugin through ibus_engine_plugin_new, loaded the installed
+base.lua and called get_chinese_non_math_num, which returned the
+expected Chinese digits under Lua 5.5.
+
+Related to NixOS/nixpkgs#570322.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
+Assisted-by: Codex (GPT-6.1-Sol)
 ---
- .../ibus-engines/ibus-libpinyin/default.nix      | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../inputmethods/ibus-engines/ibus-libpinyin/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
-index 68ec32c5fb7d..49bd1505d569 100644
+index 49bd1505d569..55f001834920 100644
 --- a/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
 +++ b/pkgs/tools/inputmethods/ibus-engines/ibus-libpinyin/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   autoreconfHook,
-   gettext,
-   gobject-introspection,
-@@ -27,24 +26,15 @@ in
+@@ -14,14 +14,14 @@
+   glib,
+   gtk3,
+   python3,
+-  lua5_2_compat,
++  lua5_5,
+   opencc,
+   libsoup_3,
+   json-glib,
+   libnotify,
+ }:
+ let
+-  lua = lua5_2_compat;
++  lua = lua5_5;
+ in
  
  stdenv.mkDerivation rec {
-   pname = "ibus-libpinyin";
--  version = "1.16.5";
-+  version = "1.16.6";
- 
-   src = fetchFromGitHub {
-     owner = "libpinyin";
-     repo = "ibus-libpinyin";
--    tag = version;
--    hash = "sha256-3QZHovjzGifWLFVudCnJOwMn/M3Nzfn8CZ1HpQwzUVw=";
-+    tag = "v${version}";
-+    hash = "sha256-uPYqMtppo+lLq035Tny0zYQA4NkfJ7H5EL0U78iSRAM=";
-   };
- 
--  patches = [
--    # Drop -std=c++0x, fix build with opencc >= 1.4.0 header files, which require C++17
--    (fetchpatch2 {
--      name = "fix-build-with-opencc-1.4.patch";
--      url = "https://github.com/libpinyin/ibus-libpinyin/commit/42ad7d20b803c10ce6d8921ccff5c6282bb4818c.patch?full_index=1";
--      hash = "sha256-ndAJd+EEyluvjZL1gXM8HbfgEtwQETw0Lu1WAwcou4M=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     autoreconfHook
-     gettext
