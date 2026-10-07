@@ -1,47 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
-Date: Wed, 07 Oct 2026 18:50:40 +0000
-Message-ID: <571454.c6044609099@nixpkgs.nixlore.dev>
-In-Reply-To: <571454@nixpkgs.nixlore.dev>
-References: <571454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aclpubcheck: remove redundant strictDeps
+Date: Wed, 07 Oct 2026 18:50:46 +0000
+Message-ID: <571374.r5446863519@nixpkgs.nixlore.dev>
+In-Reply-To: <571374@nixpkgs.nixlore.dev>
+References: <571374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571454#issuecomment-6044609099
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571374#pullrequestreview-5446863519
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571454`
-Commit: `ea8d758c83667ee122acad5991b39f6a9f859899`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- tilemaker
-- osm2pgsql
-- nominatim
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- tilemaker
-- nominatim
-- osm2pgsql
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- osm2pgsql
-- tilemaker
-- nominatim
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
