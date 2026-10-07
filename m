@@ -1,27 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gungraun-runner: init at 0.20.0
-Date: Wed, 07 Oct 2026 18:17:29 +0000
-Message-ID: <561565.c6044056606@nixpkgs.nixlore.dev>
-In-Reply-To: <561565@nixpkgs.nixlore.dev>
-References: <561565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.foundrytools-cli: init at 2.1.1
+Date: Wed, 07 Oct 2026 18:31:25 +0000
+Message-ID: <561803.r5446645395@nixpkgs.nixlore.dev>
+In-Reply-To: <561803@nixpkgs.nixlore.dev>
+References: <561803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561565#issuecomment-6044056606
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561803#pullrequestreview-5446645395
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561565`
-Commit: `b29f9414bdede5c272bbd543e74d5cd4f9eb8ce4`
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- gungraun-runner
+Although this is a python package, it's seems that it's intended use is only to be a CLI, so it would fit better within `pkgs/by-name` :)
