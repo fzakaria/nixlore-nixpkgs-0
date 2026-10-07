@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] convertx: 0.18.0 -> 0.19.0
-Date: Wed, 07 Oct 2026 10:36:21 +0000
-Message-ID: <571261.merged.1791369381@nixpkgs.nixlore.dev>
-In-Reply-To: <571261@nixpkgs.nixlore.dev>
-References: <571261@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_In_ConvertX_before_0.19.0,_converters/calibre.ts_does_not_b?= =?utf-8?q?lock_recipe_files,_=E2=80=A6?=
+Date: Wed, 07 Oct 2026 10:38:51 +0000
+Message-ID: <571246.c6036182252@nixpkgs.nixlore.dev>
+In-Reply-To: <571246@nixpkgs.nixlore.dev>
+References: <571246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571261
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571246#issuecomment-6036182252
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as edf2026e86287941def2a68e1a7ca245969facc3.
+0.19.0 has been backported
