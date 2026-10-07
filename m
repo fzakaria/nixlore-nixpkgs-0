@@ -1,17 +1,17 @@
-From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbx-desktop: init at 0.6.14
-Date: Wed, 07 Oct 2026 06:43:48 +0000
-Message-ID: <564128.r5438596893@nixpkgs.nixlore.dev>
-In-Reply-To: <564128@nixpkgs.nixlore.dev>
-References: <564128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iwd: load pkcs8_key_parser kernel module
+Date: Wed, 07 Oct 2026 09:04:37 +0000
+Message-ID: <564146.r5440047895@nixpkgs.nixlore.dev>
+In-Reply-To: <564146@nixpkgs.nixlore.dev>
+References: <564146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564128#pullrequestreview-5438596893
-X-GitHub-Login: wangxiaoerYah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564146#pullrequestreview-5440047895
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
+Reviewed-by: jadewilk <jadewilk@users.noreply.github.com>
