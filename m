@@ -1,44 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] q2repro: move env variable into env
-Date: Wed, 07 Oct 2026 14:52:35 +0000
-Message-ID: <571351.patch.eca0bcf6be8a@nixpkgs.nixlore.dev>
-In-Reply-To: <571351@nixpkgs.nixlore.dev>
-References: <571351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtier-benchmark: 2.5.1 -> 2.5.2
+Date: Wed, 07 Oct 2026 14:55:06 +0000
+Message-ID: <571329.c6040623753@nixpkgs.nixlore.dev>
+In-Reply-To: <571329@nixpkgs.nixlore.dev>
+References: <571329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571351/commits/eca0bcf6be8ac34eac10125796a59d41bed42fa7
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571329#issuecomment-6040623753
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not strictly necessary since stdenv explicitly exports SOURCE_DATE_EPOCH
-regardless, but as an environment variable this morally belongs in env anyway.
----
- pkgs/by-name/q2/q2repro/package.nix | 2 +-
- pkgs/by-name/q2/q2repro/update.sh   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+@debtquity wants to merge this PR.
 
-diff --git a/pkgs/by-name/q2/q2repro/package.nix b/pkgs/by-name/q2/q2repro/package.nix
-index e4bb0ef08079..10e5b6d2b67e 100644
---- a/pkgs/by-name/q2/q2repro/package.nix
-+++ b/pkgs/by-name/q2/q2repro/package.nix
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # build date and rev number is displayed in the game's console
-   revCount = "4613"; # git rev-list --count ${src.rev}
--  SOURCE_DATE_EPOCH = "1790475158"; # git show -s --format=%ct ${src.rev}
-+  env.SOURCE_DATE_EPOCH = "1790475158"; # git show -s --format=%ct ${src.rev}
- 
-   nativeBuildInputs = [
-     meson
-diff --git a/pkgs/by-name/q2/q2repro/update.sh b/pkgs/by-name/q2/q2repro/update.sh
-index 654be0644d67..07b414a85e1e 100755
---- a/pkgs/by-name/q2/q2repro/update.sh
-+++ b/pkgs/by-name/q2/q2repro/update.sh
-@@ -20,4 +20,4 @@ echo "Updating q2repro to version $version (rev: $rev, date: $sourceDateEpoch)"
- 
- update-source-version "$attr" "$version" --rev="${rev}"
- update-source-version "$attr" "$revCount" --ignore-same-hash --version-key=revCount
--update-source-version "$attr" "$sourceDateEpoch" --ignore-same-hash --version-key=SOURCE_DATE_EPOCH
-+update-source-version "$attr" "$sourceDateEpoch" --ignore-same-hash --version-key=env.SOURCE_DATE_EPOCH
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
