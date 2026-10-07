@@ -1,15 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paratest: 7.25.0 -> 7.26.0
-Date: Wed, 07 Oct 2026 12:50:13 +0000
-Message-ID: <571282.c6038272873@nixpkgs.nixlore.dev>
-In-Reply-To: <571282@nixpkgs.nixlore.dev>
-References: <571282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 2.5.2.0 -> 2.6.3.0
+Date: Wed, 07 Oct 2026 12:51:55 +0000
+Message-ID: <571295.merged.1791377515@nixpkgs.nixlore.dev>
+In-Reply-To: <571295@nixpkgs.nixlore.dev>
+References: <571295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571282#issuecomment-6038272873
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571295
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7453c74e8843a9ea1721cec13ea87fded8acced5.
