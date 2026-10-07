@@ -1,56 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.lyngdorf: 1.10.0 -> 2.2.1
-Date: Wed, 07 Oct 2026 16:29:34 +0000
-Message-ID: <571402.patch.6523ad38c4c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.midea-local: 11.0.1 -> 12.2.0
+Date: Wed, 07 Oct 2026 16:29:35 +0000
+Message-ID: <571402.patch.f7d5e22dca62@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/6523ad38c4c37606cb23a29a3961feec325be7c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/f7d5e22dca6287c355e1365595139e110de3c4ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fishloa/lyngdorf/releases/tag/v2.2.1
+https://github.com/midea-lan/midea-local/releases/tag/v12.2.0
 ---
- pkgs/development/python-modules/lyngdorf/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/midea-local/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lyngdorf/default.nix b/pkgs/development/python-modules/lyngdorf/default.nix
-index df4610c850f5..357e81982d59 100644
---- a/pkgs/development/python-modules/lyngdorf/default.nix
-+++ b/pkgs/development/python-modules/lyngdorf/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aiohttp,
-   attrs,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -10,19 +11,22 @@
+diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
+index ecf4aa2adbce..c9e2850d33d5 100644
+--- a/pkgs/development/python-modules/midea-local/default.nix
++++ b/pkgs/development/python-modules/midea-local/default.nix
+@@ -5,6 +5,7 @@
+   setuptools,
+   aiofiles,
+   aiohttp,
++  anyio,
+   colorlog,
+   defusedxml,
+   ifaddr,
+@@ -17,14 +18,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "lyngdorf";
--  version = "1.10.0";
-+  version = "2.2.1";
+   pname = "midea-local";
+-  version = "11.0.1";
++  version = "12.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "fishloa";
-     repo = "lyngdorf";
+     owner = "midea-lan";
+     repo = "midea-local";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-CXKDXaCwn9n3VprpS5JuKXI/zOEPPgv94cyhEtDEknw=";
-+    hash = "sha256-bCQKKr8woaFM06DYbGz5RmRtZzwQk1MAmYrSIZTzAn8=";
+-    hash = "sha256-9Yx3i/zZvVqZrlsbLxkWWFAITFnwOAaaiBoFfjaYbKw=";
++    hash = "sha256-zaEVje2/whWj8PtKNO1WnpKkTdfwG+wor2raNrlAc4w=";
    };
  
-   build-system = [ poetry-core ];
- 
--  dependencies = [ attrs ];
-+  dependencies = [
-+    aiohttp
-+    attrs
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
+   build-system = [ setuptools ];
+@@ -32,6 +33,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiofiles
+     aiohttp
++    anyio
+     colorlog
+     defusedxml
+     ifaddr
