@@ -1,19 +1,26 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podgrab: drop
-Date: Wed, 07 Oct 2026 12:30:42 +0000
-Message-ID: <569489.c6037943525@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 12:31:21 +0000
+Message-ID: <569489.r5442293864@nixpkgs.nixlore.dev>
 In-Reply-To: <569489@nixpkgs.nixlore.dev>
 References: <569489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569489#issuecomment-6037943525
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569489#pullrequestreview-5442293864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sorry for all the round trips...
+Thanks for contributing to the documentation
 
-TBH I should have done a better job of correctly squashing my commits myself.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Good point about the release note, made the change.
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
