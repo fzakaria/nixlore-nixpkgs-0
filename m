@@ -1,15 +1,15 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: 0.2.1 -> 0.2.2
-Date: Fri, 18 Sep 2026 09:06:21 +0000
-Message-ID: <453208.closed.1789722381@nixpkgs.nixlore.dev>
-In-Reply-To: <453208@nixpkgs.nixlore.dev>
-References: <453208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
+Date: Wed, 07 Oct 2026 20:38:50 +0000
+Message-ID: <453273.c6046411069@nixpkgs.nixlore.dev>
+In-Reply-To: <453273@nixpkgs.nixlore.dev>
+References: <453273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453208
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#issuecomment-6046411069
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ShamrockLee follow up: https://github.com/NixOS/nixpkgs/pull/571493
