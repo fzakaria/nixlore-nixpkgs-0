@@ -1,42 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.optimum: 2.1.0 -> 2.3.0
-Date: Wed, 07 Oct 2026 18:12:09 +0000
-Message-ID: <571450.patch.57238d3e6536@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.pandas-datareader: 0.10.0 -> 0.11.1
+Date: Wed, 07 Oct 2026 18:12:10 +0000
+Message-ID: <571450.patch.91e9f17f20d1@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/57238d3e65368d6f92413fed5b69d4bed819be84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/91e9f17f20d12b5a47164eeb298d443331f431f2
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/optimum/compare/v2.1.0...v2.3.0
-
-Changelog: https://github.com/huggingface/optimum/releases/tag/v2.3.0
+Changelog: https://github.com/pydata/pandas-datareader/releases/tag/v0.11.1
 ---
- pkgs/development/python-modules/optimum/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pandas-datareader/default.nix             | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
-index 8a884f4dfef4..fcb417a251af 100644
---- a/pkgs/development/python-modules/optimum/default.nix
-+++ b/pkgs/development/python-modules/optimum/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/pandas-datareader/default.nix b/pkgs/development/python-modules/pandas-datareader/default.nix
+index 33f8d11f4f21..fab285f6b8a8 100644
+--- a/pkgs/development/python-modules/pandas-datareader/default.nix
++++ b/pkgs/development/python-modules/pandas-datareader/default.nix
+@@ -1,27 +1,34 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonAtLeast,
+   fetchPypi,
+-  setuptools,
+-  pandas,
+   lxml,
++  pandas,
+   requests,
++  setuptools-scm,
++  setuptools,
+ }:
  
- buildPythonPackage rec {
-   pname = "optimum";
--  version = "2.1.0";
-+  version = "2.3.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pandas-datareader";
+   version = "0.11.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "optimum";
-     tag = "v${version}";
--    hash = "sha256-nA73afFr9wqJWmobBw5hOIjRvQ6I8QvVZoRJnYnXzUc=";
-+    hash = "sha256-NBMo0oTKRVkYZMJ0lfDiLiehMjvlthrQbmFHfX8fFJY=";
+-  disabled = pythonAtLeast "3.12";
+-
+   src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-4erbbSzKpLeodqHIG2/wMH+noItW93mYYqUCB8LmWgU=";
++    pname = "pandas_datareader";
++    inherit (finalAttrs) version;
++    hash = "sha256-4erbbSzKpLeodqHIG2/wMH+noItW93mYYqUCB8LmWgU=";
    };
  
-   build-system = [ setuptools ];
+-  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools_scm>=8,<9" "setuptools_scm"
++  '';
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   dependencies = [
+     pandas
+@@ -31,13 +38,15 @@ buildPythonPackage rec {
+ 
+   # Tests are trying to load data over the network
+   doCheck = false;
++
+   pythonImportsCheck = [ "pandas_datareader" ];
+ 
+   meta = {
+     description = "Up to date remote data access for pandas, works for multiple versions of pandas";
+     homepage = "https://github.com/pydata/pandas-datareader";
++    changelog = "https://github.com/pydata/pandas-datareader/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ evax ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
