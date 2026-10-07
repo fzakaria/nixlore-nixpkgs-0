@@ -1,58 +1,53 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "LATAR-web" <LATAR-web@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fromager: 0.97.0 -> 0.101.0
-Date: Wed, 07 Oct 2026 02:06:42 +0000
-Message-ID: <571145.patch.77d31d564785@nixpkgs.nixlore.dev>
-In-Reply-To: <571145@nixpkgs.nixlore.dev>
-References: <571145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inir: init at 2.33.0
+Date: Wed, 07 Oct 2026 02:07:55 +0000
+Message-ID: <571146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571145/commits/77d31d56478587ce8a805f4eb1d3653809b44082
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571146
+X-GitHub-Login: LATAR-web
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fromager/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+This PR adds `inir`, a complete desktop shell for the Niri Wayland compositor built on Quickshell with Material You dynamic color theming.
 
-diff --git a/pkgs/by-name/fr/fromager/package.nix b/pkgs/by-name/fr/fromager/package.nix
-index d11b51be70e5..75b89555f9ac 100644
---- a/pkgs/by-name/fr/fromager/package.nix
-+++ b/pkgs/by-name/fr/fromager/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "fromager";
--  version = "0.97.0";
-+  version = "0.101.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-wheel-build";
-     repo = "fromager";
-     tag = finalAttrs.version;
--    hash = "sha256-u+avrDFOWhpPMXjY5ZlAprjinkUxY1nUqbGtndrbMkY=";
-+    hash = "sha256-3zDHBVwjPCwqGFuwXw6+l1tZH4aguoVuwh8O7HuZG2M=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -55,15 +55,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  # Some tests launch ignored background requests to placeholder URLs. Avoid
--  # backoff retries: https://github.com/python-wheel-build/fromager/pull/1348
-+  # Bootstrap tests leave resolver cache warm-up requests unmocked. Avoid
-+  # HTTP retry backoffs when those requests fail in the sandbox.
-+  # Remove after https://github.com/python-wheel-build/fromager/pull/1362
-   env.FROMAGER_HTTP_RETRIES = 0;
- 
--  # Tests share repository directories and race during setup:
--  # https://github.com/python-wheel-build/fromager/pull/1349
--  dontUsePytestXdist = true;
--  pytestFlags = [ "--numprocesses=0" ];
--
-   pythonImportsCheck = [
-     "fromager"
-   ];
+- **Homepage:** https://github.com/LATAR-web/inir
+- **License:** GPL-3.0-only
+- **Main program:** `inir`
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571146
+base-commit: 7d31ff59a6938e8f41b89f94694007db997424a4
