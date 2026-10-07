@@ -1,51 +1,62 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] streamrip: remove redundant strictDeps, modernize
-Date: Wed, 07 Oct 2026 18:13:02 +0000
-Message-ID: <571451@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.logfire: 4.37.0 -> 4.41.0
+Date: Wed, 07 Oct 2026 18:13:03 +0000
+Message-ID: <571450.patch.4107c2eb48f1@nixpkgs.nixlore.dev>
+In-Reply-To: <571450@nixpkgs.nixlore.dev>
+References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571451
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/4107c2eb48f148646f3258eb297148ca20fdbc1a
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildPythonApplication already sets this.
-
-Cf. https://github.com/NixOS/nixpkgs/pull/564651
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://logfire.pydantic.dev/docs/release-notes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571451
-base-commit: 5d8246672e45895fcf5482802f11609d557bf488
+ .../python-modules/logfire/default.nix           | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/logfire/default.nix b/pkgs/development/python-modules/logfire/default.nix
+index 1441643ed0ac..fe194f648d4f 100644
+--- a/pkgs/development/python-modules/logfire/default.nix
++++ b/pkgs/development/python-modules/logfire/default.nix
+@@ -3,7 +3,6 @@
+   callPackage,
+   fetchFromGitHub,
+   lib,
+-  fetchpatch2,
+ 
+   # build-system
+   hatchling,
+@@ -65,7 +64,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "logfire";
+-  version = "4.37.0";
++  version = "4.41.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -73,20 +72,9 @@ buildPythonPackage (finalAttrs: {
+     owner = "pydantic";
+     repo = "logfire";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o6qtMiwXcfUuYkUrM+Iy6WhtwBOLK3q/nqPDC5QMmg0=";
++    hash = "sha256-0k0xfsnNwtdmI8Pfh6kBhTwG8J31ybsd7mN9vjsIwk4=";
+   };
+ 
+-  patches = [
+-    # https://github.com/pydantic/logfire/pull/2042
+-    (fetchpatch2 {
+-      url = "https://github.com/pydantic/logfire/commit/c7ff8beec3a674a2b096fcd9395159723de4cc67.patch";
+-      hash = "sha256-HdPT1cYOUiyjJBUYC5yoVRjC+gWyCMvo1MpOSL32lPM=";
+-      excludes = [
+-        "uv.lock"
+-      ];
+-    })
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [
