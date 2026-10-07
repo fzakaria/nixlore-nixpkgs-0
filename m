@@ -1,80 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.lifx-async: 5.6.0 -> 7.8.1
-Date: Wed, 07 Oct 2026 16:30:34 +0000
-Message-ID: <571402.patch.580ad50a038c@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] home-assistant-custom-components.blitzortung: 1.7.2 -> 1.7.3
+Date: Wed, 07 Oct 2026 16:30:35 +0000
+Message-ID: <571402.patch.9d779de55086@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/580ad50a038c55269bb3b56876b5c383bbe65590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/9d779de55086a9eb550b3c0a8da30415f22ef664
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Djelibeybi/lifx-async/compare/v5.6.0...v7.8.1
+https://github.com/mrk-its/homeassistant-blitzortung/releases/tag/v1.7.3
 ---
- .../python-modules/lifx-async/default.nix        | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ .../home-assistant/custom-components/blitzortung/package.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lifx-async/default.nix b/pkgs/development/python-modules/lifx-async/default.nix
-index c6560a4bbf00..de738cafb0a5 100644
---- a/pkgs/development/python-modules/lifx-async/default.nix
-+++ b/pkgs/development/python-modules/lifx-async/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  coverage,
-   fetchFromGitHub,
-   hatchling,
-   lifx-emulator-core,
-@@ -9,20 +10,19 @@
-   pytest-cov-stub,
-   pytest-retry,
-   pytest-timeout,
--  pytest-xdist,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lifx-async";
--  version = "5.6.0";
-+  version = "7.8.1";
-   pyproject = true;
+diff --git a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
+index 41b968f9e13c..9275eec79a3f 100644
+--- a/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/blitzortung/package.nix
+@@ -10,13 +10,13 @@
+ buildHomeAssistantComponent (finalAttrs: {
+   owner = "mrk-its";
+   domain = "blitzortung";
+-  version = "1.7.2";
++  version = "1.7.3";
  
    src = fetchFromGitHub {
-     owner = "Djelibeybi";
-     repo = "lifx-async";
+     owner = "mrk-its";
+     repo = "homeassistant-blitzortung";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-MFXWleTbyrmw29s/s4j3ypRbL6g5/ibImrhuu25i8OA=";
-+    hash = "sha256-GZZy58gRrR+D8plarDibdYyzBq68tz50RMRW/d9Pxm0=";
+-    hash = "sha256-tvrHykntBzbMBPmat7Q/NsjraA1/RwAU95C1TJRFupk=";
++    hash = "sha256-h0a/VGdBgmtm4iUgfg0ScIVwboP25N+43H+RlmD6/0M=";
    };
  
-   build-system = [ hatchling ];
-@@ -30,16 +30,24 @@ buildPythonPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
-+    coverage # undocumented, indirect dependency of pytest-cov
-     lifx-emulator-core
-     pytest-asyncio
-     pytest-benchmark
-     pytest-cov-stub
-     pytest-retry
-     pytest-timeout
--    pytest-xdist
-     pytestCheckHook
-   ];
- 
-+  disabledTestPaths = [
-+    # those tests require ruff formatter
-+    "tests/test_products/test_product_generator.py::TestFormatGeneratedFiles::test_formats_generated_file_in_place"
-+    "tests/test_protocol/test_protocol_generator.py::TestFormatGeneratedFiles::test_formats_generated_file_in_place"
-+    "tests/test_theme/test_theme_generator.py::TestMainAtomicWrite::test_success_replaces_target_and_leaves_no_stray_file"
-+    "tests/test_theme/test_theme_generator.py::TestMainAtomicWrite::test_generated_module_is_world_readable_under_any_umask"
-+  ];
-+
-   pythonImportsCheck = [ "lifx" ];
- 
-   meta = {
+   dependencies = [
