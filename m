@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] durdraw: init at 0.30.1
-Date: Wed, 07 Oct 2026 20:08:18 +0000
-Message-ID: <566366.closed.1791403698@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 20:08:23 +0000
+Message-ID: <566366.reopened.1791403703@nixpkgs.nixlore.dev>
 In-Reply-To: <566366@nixpkgs.nixlore.dev>
 References: <566366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
