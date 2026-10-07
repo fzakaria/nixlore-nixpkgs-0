@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gfal2: fix enablePluginStatus.dcap (don't rely on dcap.meta.broken)
-Date: Wed, 07 Oct 2026 11:29:56 +0000
-Message-ID: <571280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gfal2: fix enablePluginStatus.dcap (don't rely on dcap.meta.broken)
+Date: Wed, 07 Oct 2026 11:29:57 +0000
+Message-ID: <571280.patch.895139f1127d@nixpkgs.nixlore.dev>
+In-Reply-To: <571280@nixpkgs.nixlore.dev>
+References: <571280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571280/commits/895139f1127dd35a9b3cebefb95c1007622c21f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #570894.
+meta.broken will be flipped true
+under certain Nixpkgs configuration (allowBroken),
+so specify the condition directly.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c7d198be58e58df706cd46d5509445054003ddd6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571280
-base-commit: edf2026e86287941def2a68e1a7ca245969facc3
+ pkgs/by-name/gf/gfal2/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
+index 9d18aa943cea..7a1c0ce65b5c 100644
+--- a/pkgs/by-name/gf/gfal2/package.nix
++++ b/pkgs/by-name/gf/gfal2/package.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.enablePluginStatus = {
+     # TODO: Change back to `true` once dcap is fixed on Darwin.
+-    dcap = !dcap.meta.broken;
++    dcap = !stdenv.hostPlatform.isDarwin;
+     file = true;
+     gridftp = false;
+     # davix-copy's dependency gsoap is currently only available on Linux.
