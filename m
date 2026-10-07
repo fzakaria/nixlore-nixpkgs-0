@@ -1,40 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.aiointercept: 0.1.9 -> 0.1.12
-Date: Wed, 07 Oct 2026 16:29:11 +0000
-Message-ID: <571402.patch.a8bb7554d50a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.aiolibrenms: 0.0.3 -> 0.0.4
+Date: Wed, 07 Oct 2026 16:29:12 +0000
+Message-ID: <571402.patch.5bf23428af9e@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/a8bb7554d50af9a73ed8289b8a16fed5ce44abba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/5bf23428af9e963158e6b2cb4ee9ce3125e5349a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Polandia94/aiointercept/blob/v0.1.12/CHANGELOG.md
+https://github.com/mib1185/aiolibrenms/releases/tag/v0.0.4
 ---
- pkgs/development/python-modules/aiointercept/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiolibrenms/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiointercept/default.nix b/pkgs/development/python-modules/aiointercept/default.nix
-index 1893fccfe4ff..ea706617a05c 100644
---- a/pkgs/development/python-modules/aiointercept/default.nix
-+++ b/pkgs/development/python-modules/aiointercept/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/aiolibrenms/default.nix b/pkgs/development/python-modules/aiolibrenms/default.nix
+index f535b451690a..624a34537a6d 100644
+--- a/pkgs/development/python-modules/aiolibrenms/default.nix
++++ b/pkgs/development/python-modules/aiolibrenms/default.nix
+@@ -8,21 +8,26 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
+-  syrupy,
++  syrupy_6,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "aiointercept";
--  version = "0.1.9";
-+  version = "0.1.12";
+   pname = "aiolibrenms";
+-  version = "0.0.3";
++  version = "0.0.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Polandia94";
-     repo = "aiointercept";
+     owner = "mib1185";
+     repo = "aiolibrenms";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ivWdPw7irgrl0mH+mxChRt6ZITey9w/QB9TIxGu5XeU=";
-+    hash = "sha256-siO1Oey2Qu4pFpOZpQFjtNvZa9muo96OOaMeZwaBx1I=";
+-    hash = "sha256-mfOLB2br4RZHl4ky1vZDcSmh6szzDKvnGawHMpxWihg=";
++    hash = "sha256-2f52QmCcwk5VX7+Wy21agNmkyjQ94jAs8P5v0n/DAHE=";
    };
  
-   build-system = [ hatchling ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools==84.0.0" setuptools
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -34,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+     aiointercept
+     pytest-asyncio
+     pytestCheckHook
+-    syrupy
++    syrupy_6
+   ];
+ 
+   pythonImportsCheck = [ "aiolibrenms" ];
