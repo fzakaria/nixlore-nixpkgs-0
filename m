@@ -1,19 +1,27 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-speed-cli: 1.0.8 -> 1.0.9
-Date: Wed, 07 Oct 2026 17:04:07 +0000
-Message-ID: <571161.r5445623301@nixpkgs.nixlore.dev>
-In-Reply-To: <571161@nixpkgs.nixlore.dev>
-References: <571161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
+Date: Wed, 07 Oct 2026 17:06:05 +0000
+Message-ID: <571327.rc4209689456@nixpkgs.nixlore.dev>
+In-Reply-To: <571327.rc4208739618@nixpkgs.nixlore.dev>
+References: <571327@nixpkgs.nixlore.dev> <571327.rc4208739618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571161#pullrequestreview-5445623301
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4209689456
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -170,15 +160,14 @@ let
+> [...]
+>          libiio
+>          libad9361
+>        ];
+>      };
+> -    gr-iio = {
+> -      cmakeEnableFlag = "GR_IIO";
+> -      runtime = [ libiio ];
+> -    };
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
+`libad9361` was moved from `gr-pdu` to `gr-iio` in the process of cutting unused dependency (since gr-pdu does not use it).
