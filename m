@@ -1,27 +1,27 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] multicharge: allow ILP64 math
-Date: Wed, 07 Oct 2026 14:41:29 +0000
-Message-ID: <571347.patch.654c0f7d6de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dftd4: allow ILP64 math
+Date: Wed, 07 Oct 2026 14:41:30 +0000
+Message-ID: <571347.patch.73a8c247e4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <571347@nixpkgs.nixlore.dev>
 References: <571347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571347/commits/654c0f7d6de6a852789eb44e6d4246e328d56c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571347/commits/73a8c247e4aa098627b2786131e90a63b3bbf1c6
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/multicharge/package.nix | 27 ++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+ pkgs/by-name/df/dftd4/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mu/multicharge/package.nix b/pkgs/by-name/mu/multicharge/package.nix
-index 625263e9d163..8005d47dd9ea 100644
---- a/pkgs/by-name/mu/multicharge/package.nix
-+++ b/pkgs/by-name/mu/multicharge/package.nix
-@@ -15,7 +15,7 @@
-   mstore,
+diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
+index 26cd71b5ecc0..3da069cd74a3 100644
+--- a/pkgs/by-name/df/dftd4/package.nix
++++ b/pkgs/by-name/df/dftd4/package.nix
+@@ -17,7 +17,7 @@
+   multicharge,
  }:
  
 -assert !blas.isILP64 && !lapack.isILP64;
@@ -29,15 +29,10 @@ index 625263e9d163..8005d47dd9ea 100644
  assert (
    builtins.elem buildType [
      "meson"
-@@ -64,6 +64,31 @@ stdenv.mkDerivation (finalAttrs: {
-     mstore
+@@ -73,8 +73,22 @@ stdenv.mkDerivation (finalAttrs: {
+     multicharge
    ];
  
-+  # For the Meson build, the `ilp64` option sets the -DIK=i8 preprocessor flag
-+  # for 64-bit integer BLAS/LAPACK calls.  Because nixpkgs always provides the
-+  # BLAS library as `libblas` (regardless of the integer size), the `custom`
-+  # LAPACK vendor is used with explicit library names when ILP64 is enabled,
-+  # instead of the upstream default which would look for `libblas64`.
 +  mesonFlags = [
 +    "-Dilp64=${if blas.isILP64 then "true" else "false"}"
 +  ]
@@ -46,18 +41,14 @@ index 625263e9d163..8005d47dd9ea 100644
 +    "-Dcustom_libraries=blas,lapack"
 +  ];
 +
-+  cmakeFlags = [
+   cmakeFlags = [
+     (lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
 +    (lib.cmakeBool "WITH_ILP64" blas.isILP64)
 +  ]
 +  ++ lib.optionals blas.isILP64 [
 +    "-DBLAS_LIBRARIES=${lib.getLib blas}/lib/libblas${
 +      if stdenv.hostPlatform.isStatic then ".a" else stdenv.hostPlatform.extensions.sharedLibrary
 +    }"
-+    "-DLAPACK_LIBRARIES=${lib.getLib lapack}/lib/liblapack${
-+      if stdenv.hostPlatform.isStatic then ".a" else stdenv.hostPlatform.extensions.sharedLibrary
-+    }"
-+  ];
-+
+   ];
+ 
    outputs = [
-     "out"
-     "dev"
