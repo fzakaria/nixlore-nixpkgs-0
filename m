@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] python3Packages.openai: 2.53.0 -> 3.14.1
-Date: Wed, 07 Oct 2026 21:18:45 +0000
-Message-ID: <564353.c6047056870@nixpkgs.nixlore.dev>
-In-Reply-To: <564353@nixpkgs.nixlore.dev>
-References: <564353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dynacat: init module
+Date: Wed, 07 Oct 2026 23:14:22 +0000
+Message-ID: <564403.r5449538824@nixpkgs.nixlore.dev>
+In-Reply-To: <564403@nixpkgs.nixlore.dev>
+References: <564403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353#issuecomment-6047056870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564403#pullrequestreview-5449538824
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I pushed to many commit on the first rebase try and then corrected it. I think it is correct now and I did not mess something up 😅 👍🏼
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
