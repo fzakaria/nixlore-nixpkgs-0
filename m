@@ -1,34 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.libpinyin: 1.16.5 -> 1.16.6, use Lua 5.5
-Date: Wed, 07 Oct 2026 15:47:14 +0000
-Message-ID: <571364.c6041454619@nixpkgs.nixlore.dev>
-In-Reply-To: <571364@nixpkgs.nixlore.dev>
-References: <571364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: use libgit2 over vendored version
+Date: Wed, 07 Oct 2026 15:47:43 +0000
+Message-ID: <571110.r5444776297@nixpkgs.nixlore.dev>
+In-Reply-To: <571110@nixpkgs.nixlore.dev>
+References: <571110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571364#issuecomment-6041454619
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571110#pullrequestreview-5444776297
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+my terminal aint looking great with my wallpaper :(
+https://github.com/user-attachments/assets/2fd3db78-ae54-4c18-afc8-a5c31033a436
 
-Command: `nixpkgs-review pr 571364`
-Commit: `39254151b57ba56db0d54e61a7aed859bb374f46`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ibus-engines.libpinyin
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- ibus-engines.libpinyin
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
