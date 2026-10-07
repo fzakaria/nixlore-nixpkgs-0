@@ -1,34 +1,30 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkinstall: 1.6.2 -> 1.8.3
-Date: Wed, 07 Oct 2026 22:20:22 +0000
-Message-ID: <571491.rc4212601102@nixpkgs.nixlore.dev>
-In-Reply-To: <571491.patch.2e28f9685592@nixpkgs.nixlore.dev>
-References: <571491@nixpkgs.nixlore.dev> <571491.patch.2e28f9685592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domoticz: 2026.3 -> 2026.4
+Date: Wed, 07 Oct 2026 22:21:49 +0000
+Message-ID: <571478.c6048053295@nixpkgs.nixlore.dev>
+In-Reply-To: <571478@nixpkgs.nixlore.dev>
+References: <571478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571491#discussion_r4212601102
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571478#issuecomment-6048053295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/checkinstall/package.nix b/pkgs/by-name/ch/checkinstall/package.nix
-> @@ -74,14 +72,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +  installCheckPhase = ''
-> +    runHook preInstallCheck
-> +
-> +    # The sandbox has no /var/tmp, which is where checkinstall puts its
-> +    # scratch files by default.
-> +    mkdir -p "$NIX_BUILD_TOP/ck-tmp"
-> +    sed "s|^BASE_TMP_DIR=.*|BASE_TMP_DIR=$NIX_BUILD_TOP/ck-tmp|" \
-> +      $out/lib/checkinstall/checkinstallrc-dist > "$NIX_BUILD_TOP/checkinstallrc"
+@LennyPenny wants to merge this PR.
 
-```suggestion
-    sed "s|^BASE_TMP_DIR=/var/tmp|BASE_TMP_DIR=$TMPDIR|" \
-      $out/lib/checkinstall/checkinstallrc-dist > "$NIX_BUILD_TOP/checkinstallrc"
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: LennyPenny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: LennyPenny is a maintainer of all touched packages on the master branch.
 
-the "sandbox" comment is misleading: even if you built with sandboxing disabled, the same concern would apply -- it's one of the reasons to use `TMPDIR` instead of hardcoding a path to begin with.
-
-if you use TMPDIR, you can actually just fold this into other substitution you apply to this file, in postPatch (just leave `'$TMPDIR'` unexpanded there).
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
