@@ -1,40 +1,26 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] vmTools: correct comment about Ubuntu snapshot hashes
-Date: Wed, 07 Oct 2026 23:44:15 +0000
-Message-ID: <571542.patch.0c5664f660dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vmTools: refresh distribution images
+Date: Wed, 07 Oct 2026 23:44:46 +0000
+Message-ID: <571542.r5449734212@nixpkgs.nixlore.dev>
 In-Reply-To: <571542@nixpkgs.nixlore.dev>
 References: <571542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571542/commits/0c5664f660dd7244aeb7a54de4ffa4e6e4e9cd53
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571542#pullrequestreview-5449734212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment claimed the snapshot service returns the same data for 22.04
-whatever the timestamp. That only holds for the frozen release pockets;
-the -updates and -security lists change, as the last snapshot bump
-showed.
+Thanks for contributing to the documentation
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/build-support/vm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 50881e8ab417..22da6a6b3aea 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -1269,8 +1269,9 @@ let
-   # The set of supported Dpkg-based distributions.
- 
-   debDistros = {
--    # Ubuntu's snapshot service returns the same data for 22.04 regardless of the timestamp in the
--    # URL. The hashes don't change between mirror://ubuntu and snapshot.ubuntu.com, so this is fine.
-+    # The Ubuntu images pin package lists from snapshot.ubuntu.com. A release pocket (e.g. `jammy`)
-+    # is frozen, so its hash stays put when the snapshot timestamp moves; the `-updates` and
-+    # `-security` pockets keep changing, so their hashes need refreshing along with the timestamp.
-     ubuntu2204i386 = {
-       name = "ubuntu-22.04-jammy-i386";
-       fullName = "Ubuntu 22.04 Jammy (i386)";
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
