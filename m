@@ -1,47 +1,75 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tclPackages.lg2: init at 0.2
-Date: Wed, 07 Oct 2026 06:52:52 +0000
-Message-ID: <571197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclPackages.lg2: init at 0.2
+Date: Wed, 07 Oct 2026 06:52:53 +0000
+Message-ID: <571197.patch.04b172d39b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <571197@nixpkgs.nixlore.dev>
+References: <571197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571197/commits/04b172d39b5e1c5160d9aeb1461bba5cc61cde12
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571197
-base-commit: 201477e463cc5a85ad5550453659abda2989672f
+ .../tcl-modules/by-name/lg/lg2/package.nix    | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/development/tcl-modules/by-name/lg/lg2/package.nix
+
+diff --git a/pkgs/development/tcl-modules/by-name/lg/lg2/package.nix b/pkgs/development/tcl-modules/by-name/lg/lg2/package.nix
+new file mode 100644
+index 000000000000..ae6af9bc25e6
+--- /dev/null
++++ b/pkgs/development/tcl-modules/by-name/lg/lg2/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  mkTclDerivation,
++  fetchzip,
++  cffi,
++  libgit2,
++}:
++
++mkTclDerivation (finalAttrs: {
++  pname = "lg2";
++  version = "0.2";
++
++  src = fetchzip {
++    url = "mirror://sourceforge/magicsplat/lg2/lg2-${finalAttrs.version}.zip";
++    hash = "sha256-vxbXywKFojMi7e6irmvzRi2sfCdq6yzBUqWqpa687oo=";
++  };
++
++  propagatedBuildInputs = [
++    cffi
++  ];
++
++  tclRequiresCheck = [
++    "lg2"
++  ];
++
++  postPatch = ''
++    substituteInPlace lg2.tcl \
++      --replace-fail 'proc lg2_locate_libgit2 {}' 'proc lg2_locate_libgit2 {} {return ${lib.getLib libgit2}/lib/libgit2.so}
++        # "comment out" the original proc
++        string cat'
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 -t $out/lib/lg2 *.tcl
++    mkdir -p $out/share/doc/lg2
++    cp -r README.md LICENSE examples $out/share/doc/lg2
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Tcl bindings to the libgit2 library";
++    downloadPage = "https://sourceforge.net/projects/magicsplat/files/lg2";
++    homepage = "https://sourceforge.net/projects/magicsplat/files/lg2";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ fgaz ];
++  };
++})
