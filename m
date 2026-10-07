@@ -1,34 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.google-air-quality-api: disable failing tests
-Date: Wed, 07 Oct 2026 18:12:24 +0000
-Message-ID: <571450.patch.5574a07b5d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.google-air-quality-api: migrate to pyprojectVersionPatchHook
+Date: Wed, 07 Oct 2026 18:12:25 +0000
+Message-ID: <571450.patch.791daa5a0a33@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/5574a07b5d7457a99cb9c8335f1680152a4e6052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/791daa5a0a33c61d49fed1fc9cffd76e63f87b30
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-air-quality-api/default.nix        | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/google-air-quality-api/default.nix     | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-air-quality-api/default.nix b/pkgs/development/python-modules/google-air-quality-api/default.nix
-index a8125736d2da..ad8c192ab24b 100644
+index ad8c192ab24b..fb137d552b54 100644
 --- a/pkgs/development/python-modules/google-air-quality-api/default.nix
 +++ b/pkgs/development/python-modules/google-air-quality-api/default.nix
-@@ -54,6 +54,11 @@ buildPythonPackage (finalAttrs: {
+@@ -7,6 +7,7 @@
+   mashumaro,
+   poetry-core,
+   poetry-dynamic-versioning,
++  pyprojectVersionPatchHook,
+   pytest-aiohttp,
+   pytest-asyncio,
+   pytest-cov-stub,
+@@ -27,16 +28,13 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-hgdK7Rrw/iELRE+vSuwsRUzLDT8qE2Dhxqd4bAgxays=";
+   };
  
-   pythonImportsCheck = [ "google_air_quality_api" ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+-  '';
+-
+   build-system = [
+     poetry-core
+     poetry-dynamic-versioning
+   ];
  
-+  disabledTests = [
-+    # Snapshots are failing
-+    "test_air_quality_current_conditions_snapshot"
-+  ];
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-   meta = {
-     changelog = "https://github.com/Thomas55555/python-google-air-quality-api/releases/tag/${finalAttrs.version}";
-     description = "Python client library for the Google Air Quality API";
+   dependencies = [
+     aiohttp
+     mashumaro
