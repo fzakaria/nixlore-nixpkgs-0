@@ -1,50 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.glyphsets: migrate to finalAttrs
-Date: Wed, 07 Oct 2026 18:12:28 +0000
-Message-ID: <571450.patch.67364b02cca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.airgradient: migrate to finalAttrs
+Date: Wed, 07 Oct 2026 18:12:29 +0000
+Message-ID: <571450.patch.e5d020006bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/67364b02cca375888a0c97352c1cdf2c21ff2f14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/e5d020006bd71ac2d0fc7713cc77f077c98ae887
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glyphsets/default.nix | 8 ++++----
+ pkgs/development/python-modules/airgradient/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
-index 448a3481c048..5150e1aaadc2 100644
---- a/pkgs/development/python-modules/glyphsets/default.nix
-+++ b/pkgs/development/python-modules/glyphsets/default.nix
-@@ -16,13 +16,13 @@
-   youseedee,
+diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
+index ab4c912ac7ee..4f347b81d2f5 100644
+--- a/pkgs/development/python-modules/airgradient/default.nix
++++ b/pkgs/development/python-modules/airgradient/default.nix
+@@ -15,7 +15,7 @@
+   yarl,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "glyphsets";
-   version = "1.1.3";
+   pname = "airgradient";
+   version = "0.10.0";
    pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-YJ5hNq2QgIgQFnMJ+yJGOzsLRpUabSqJttVEWsRDBaQ=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "airgradienthq";
+     repo = "python-airgradient";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OlCCImVvoDqOA/LiSShCXwQACHw5Hmwc10BXaMz1DD8=";
    };
  
-@@ -66,9 +66,9 @@ buildPythonPackage rec {
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Google Fonts glyph set metadata";
-     homepage = "https://github.com/googlefonts/glyphsets";
--    changelog = "https://github.com/googlefonts/glyphsets/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/googlefonts/glyphsets/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ danc86 ];
-     mainProgram = "glyphsets";
+     description = "Module for AirGradient";
+     homepage = "https://github.com/airgradienthq/python-airgradient";
+-    changelog = "https://github.com/airgradienthq/python-airgradient/releases/tag/v${version}";
++    changelog = "https://github.com/airgradienthq/python-airgradient/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
    };
 -}
 +})
