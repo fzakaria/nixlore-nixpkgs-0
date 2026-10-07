@@ -1,45 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.pynina: 1.0.2 -> 1.0.3
-Date: Wed, 07 Oct 2026 16:29:47 +0000
-Message-ID: <571402.patch.72dc75d54291@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.pyportainer: 1.0.45 -> 1.0.49
+Date: Wed, 07 Oct 2026 16:29:48 +0000
+Message-ID: <571402.patch.3eb74b9a4ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/72dc75d54291d9377320668929508a106358ba2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/3eb74b9a4ceb48ed45deda52b81440deebbc5f4f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/DeerMaximum/pynina/-/releases/v1.0.3
+https://github.com/erwindouna/pyportainer/releases/tag/v1.0.49
 ---
- pkgs/development/python-modules/pynina/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyportainer/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynina/default.nix b/pkgs/development/python-modules/pynina/default.nix
-index 73d3f3a23807..c074d7e43cbb 100644
---- a/pkgs/development/python-modules/pynina/default.nix
-+++ b/pkgs/development/python-modules/pynina/default.nix
-@@ -8,14 +8,19 @@
+diff --git a/pkgs/development/python-modules/pyportainer/default.nix b/pkgs/development/python-modules/pyportainer/default.nix
+index 8cc8543f3dc4..9e72a812357b 100644
+--- a/pkgs/development/python-modules/pyportainer/default.nix
++++ b/pkgs/development/python-modules/pyportainer/default.nix
+@@ -8,6 +8,7 @@
+   lib,
+   mashumaro,
+   orjson,
++  pyprojectVersionPatchHook,
+   pytest-cov-stub,
+   pytestCheckHook,
+   syrupy,
+@@ -17,16 +18,18 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pynina";
--  version = "1.0.2";
-+  version = "1.0.3";
+   pname = "pyportainer";
+-  version = "1.0.45";
++  version = "1.0.49";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-ypbfvhXKu4pKr/DrWFnAhwMoqShJzWLqlA7/YQzJ9r4=";
-+    hash = "sha256-dLY+rAGN2oO7AN+Q02YYYvB9XtdtGSyNrGiJ4fe1GOc=";
+   src = fetchFromGitHub {
+     owner = "erwindouna";
+     repo = "pyportainer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JQ17DT8NIqMpeNSlXUgSTB2Q4jCJpfaoYTsR8jLNDvY=";
++    hash = "sha256-EnrLaPiJM8TUzJDw1c2rfa33sd2NQlv1PO4vYQwK81Y=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools >= 84.0.0" setuptools
-+  '';
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 +
-   pythonRelaxDeps = [ "aiohttp" ];
+   build-system = [ hatchling ];
  
-   build-system = [ setuptools ];
+   dependencies = [
