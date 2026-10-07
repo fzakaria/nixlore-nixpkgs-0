@@ -1,51 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.pycoolmasternet-async: 0.2.4 -> 0.2.6
-Date: Wed, 07 Oct 2026 16:29:44 +0000
-Message-ID: <571402.patch.23d06ebff500@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.pymiele: 0.6.2 -> 0.6.3
+Date: Wed, 07 Oct 2026 16:29:45 +0000
+Message-ID: <571402.patch.dab953bf17d9@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/23d06ebff5008d3131f0e5c5de8ab59928a6251e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/dab953bf17d912b24e2581955f92c7b1fa115a55
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/astrandb/pymiele/releases/tag/v0.6.3
 ---
- .../python-modules/pycoolmasternet-async/default.nix   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymiele/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycoolmasternet-async/default.nix b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
-index f8018b98ab1d..d0dd7060d33f 100644
---- a/pkgs/development/python-modules/pycoolmasternet-async/default.nix
-+++ b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
-@@ -3,21 +3,25 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  setuptools-scm,
- }:
+diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
+index c36ce4a4ee97..2796bf234b77 100644
+--- a/pkgs/development/python-modules/pymiele/default.nix
++++ b/pkgs/development/python-modules/pymiele/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "pycoolmasternet-async";
--  version = "0.2.4";
-+  version = "0.2.6";
+   pname = "pymiele";
+-  version = "0.6.2";
++  version = "0.6.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "OnFreund";
-     repo = "pycoolmasternet-async";
-     tag = "v${version}";
--    hash = "sha256-C2JNAg7FdZ0Sfr7HGCQaBOQdWbeDtpBIIhCq3Htsx84=";
-+    hash = "sha256-4UZdFQ/4+hHAv4zu5A4w/Lcnbtdul8cDvL3YYUgJ8AE=";
+   disabled = pythonOlder "3.13";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jf1132tFwrP2yXtq9lRIq4rMLwQtz5U7p67Dke7FYaQ=";
++    hash = "sha256-3GNjfRenX3fNGk1GVv9wMzZr7z+OhEGYmvJebQ0WsJ4=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   # no tests implemented
-   doCheck = false;
+   build-system = [ setuptools ];
