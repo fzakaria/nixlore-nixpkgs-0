@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.pytablewriter: relax typepy
+Subject: [PATCH 0/1] [Backport release-26.05] ziglint: 0.5.3 -> 0.6.1
 Date: Wed, 07 Oct 2026 18:13:05 +0000
-Message-ID: <571450.patch.d1aa912a5d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <571450@nixpkgs.nixlore.dev>
-References: <571450@nixpkgs.nixlore.dev>
+Message-ID: <571452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/d1aa912a5d7c741e22c04b167b14a7053d7e5c85
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytablewriter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #571298.
 
-diff --git a/pkgs/development/python-modules/pytablewriter/default.nix b/pkgs/development/python-modules/pytablewriter/default.nix
-index b85622c3e8de..b2a510836451 100644
---- a/pkgs/development/python-modules/pytablewriter/default.nix
-+++ b/pkgs/development/python-modules/pytablewriter/default.nix
-@@ -33,6 +33,8 @@ buildPythonPackage rec {
-     hash = "sha256-YuuSMKTSG3oybvA6TDWNnGg4EiDAw2tRlM0S9mBQlkc=";
-   };
- 
-+  pythonRelaxDeps = [ "typepy" ];
-+
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571452
+base-commit: 9c3f5210be8b3e0fc423a96c9fda713bdf8f1a6f
