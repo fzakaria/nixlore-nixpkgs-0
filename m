@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/18]_linux:_trivial_builder_clean=E2=80=90ups?=
-Date: Wed, 07 Oct 2026 05:06:08 +0000
-Message-ID: <571141.closed.1791349568@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 05:06:09 +0000
+Message-ID: <571141.reopened.1791349569@nixpkgs.nixlore.dev>
 In-Reply-To: <571141@nixpkgs.nixlore.dev>
 References: <571141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
