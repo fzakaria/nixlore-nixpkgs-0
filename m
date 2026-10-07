@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] home-assistant.intents: 2026.8.28 -> 2026.10.6
-Date: Wed, 07 Oct 2026 16:30:21 +0000
-Message-ID: <571402.patch.77c330b2038d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.aioamazondevices: 16.3.1 -> 16.3.2
+Date: Wed, 07 Oct 2026 16:30:22 +0000
+Message-ID: <571402.patch.18bb36447f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/77c330b2038dc837fe9a7b446c0fb141017303ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/18bb36447f5a460cb5b47cc8c247e20e0081168c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OHF-Voice/intents-package/releases/tag/2026.10.6
+https://github.com/chemelli74/aioamazondevices/blob/v16.3.2/CHANGELOG.md
 ---
- pkgs/servers/home-assistant/intents.nix | 4 ++--
+ pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index b11b2f8b77c9..7379fd62d43f 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
+index 4f16067c1149..9bf27fdab2b4 100644
+--- a/pkgs/development/python-modules/aioamazondevices/default.nix
++++ b/pkgs/development/python-modules/aioamazondevices/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "home-assistant-intents";
--  version = "2026.8.28";
-+  version = "2026.10.6";
+   pname = "aioamazondevices";
+-  version = "16.3.1";
++  version = "16.3.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "intents-package";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-9VVTpMhlbhHVhqZ5ujZZNI+qqkhjRM+B1W3Uruy/bn8=";
-+    hash = "sha256-AJepd3qp8pvpWRo8MytSm7jUsEW5QeLJWcjMRXs9Zwg=";
+     owner = "chemelli74";
+     repo = "aioamazondevices";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S7F1BXU56ILODRjZha+zdh4PQKyW9iqnVBh5chsNnGA=";
++    hash = "sha256-2ToEnoaOJvbW/34DsndV2w8qZAfRX0a4tRh5B5k/PNQ=";
    };
  
-   build-system = [
+   build-system = [ poetry-core ];
