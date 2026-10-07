@@ -1,37 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airlock: add missing runtime QML dependencies
-Date: Wed, 07 Oct 2026 14:29:39 +0000
-Message-ID: <571239.c6040135514@nixpkgs.nixlore.dev>
-In-Reply-To: <571239@nixpkgs.nixlore.dev>
-References: <571239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] whisparr_3: init at 3.6.2-release.1727
+Date: Wed, 07 Oct 2026 14:30:03 +0000
+Message-ID: <571342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571239#issuecomment-6040135514
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571342
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Manual backport of #541612.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Assisted-by: Claude Code (Claude Opus 4.8)
 
-Command: `nixpkgs-review pr 571239`
-Commit: [`935469f5d515de415f1605f4bf0e82b303c57721`](https://github.com/NixOS/nixpkgs/commit/935469f5d515de415f1605f4bf0e82b303c57721) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/935469f5d515de415f1605f4bf0e82b303c57721..pull/571239/head))
-Merge: [`47a3da7e6b1081f4cbc8cbce5c9725bf860a4972`](https://github.com/NixOS/nixpkgs/commit/47a3da7e6b1081f4cbc8cbce5c9725bf860a4972)
+## Things done
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37636540228/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- airlock
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- airlock
+GitHub: https://github.com/NixOS/nixpkgs/pull/571342
+base-commit: 018d9c44b597691ab166ccbb8a05f14399f68a19
