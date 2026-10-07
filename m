@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porn-vault: 0.30.0-rc.11 -> 0.40.7
-Date: Wed, 07 Oct 2026 14:29:15 +0000
-Message-ID: <570237.merged.1791383355@nixpkgs.nixlore.dev>
-In-Reply-To: <570237@nixpkgs.nixlore.dev>
-References: <570237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata, tcl: only use bashNonInteractive where available
+Date: Wed, 07 Oct 2026 14:29:35 +0000
+Message-ID: <570196.c6040134263@nixpkgs.nixlore.dev>
+In-Reply-To: <570196@nixpkgs.nixlore.dev>
+References: <570196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570237
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570196#issuecomment-6040134263
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd7fa778133e1c3fb9fe855d068b9f8c307e89e.
+> Should be self-explanatory.
+> 
+> CC @SFrijters please keep this in mind going forward! :)
+
+Thanks, I (obviously) didn't realize this was a thing...
+
+`bashNonInteractive` is present in `buildInputs` a bunch more packages (even before I started adding them for patching with `strictDeps`) - is the reason that (only) these now got fixed that these are so low-level that they break the world immediately, and the others are untested / rarely used?
+
+The new pattern is a bit annoying / verbose though - do you think it would be possible to co-opt `runtimeShell(Package)` to abstract this away? It's currently always (?) `runtimeShellPackage = bashNonInteractive;`, but maybe it could be some different shell on platforms that don't have it?
