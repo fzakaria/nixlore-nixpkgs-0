@@ -1,37 +1,53 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusesoc: 2.4.6 -> 2.4.7
-Date: Wed, 07 Oct 2026 15:57:05 +0000
-Message-ID: <570336.c6041639448@nixpkgs.nixlore.dev>
-In-Reply-To: <570336@nixpkgs.nixlore.dev>
-References: <570336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ledfx: 2.1.9 -> 2.2.1
+Date: Wed, 07 Oct 2026 15:57:45 +0000
+Message-ID: <570245.c6041651286@nixpkgs.nixlore.dev>
+In-Reply-To: <570245@nixpkgs.nixlore.dev>
+References: <570245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570336#issuecomment-6041639448
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570245#issuecomment-6041651286
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+## :x: `nixpkgs-review` result
 
-On Wed, Oct 7, 2026 at 8:55 AM Peder Bergebakken Sundt <
-***@***.***> wrote:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-> #570336 <https://github.com/NixOS/nixpkgs/pull/570336> was added to the merge
-> queue <https://github.com/NixOS/nixpkgs/queue/master>.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/570336?email_source=notifications&email_token=A3QHV6LVC3QNS2NOKXBO7BL5SZRQRA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTGMRXGA2DONJTGQ3DHJTSMVQXG33OVRZXIYLUMVPWG2DBNZTWLJLFOZSW45FMMZXW65DFOJPWG3DJMNVQ#event-32704753463>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6OA4LREUHGDT7DZYHL5SZRQRAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GU3TANBYGY4DIMRRUF3AE>
-> .
-> Triage notifications, keep track of coding agent tasks and review pull
-> requests on the go with GitHub Mobile for iOS
-> <https://github.com/notifications/mobile/ios/A3QHV6OPBJSWYHJFO4OJJZL5SZRQRA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTGMRXGA2DONJTGQ3DHJTSMVQXG33OVRZXIYLUMVPWG2DBNZTWLJLFOZSW45FKMZXW65DFOJPWS33T>
-> and Android
-> <https://github.com/notifications/mobile/android/A3QHV6NFV376XBKVQTQDNHD5SZRQRA5CNFSNUABQM5UWIORPF5TWS5BNNB2WEL2JONZXKZKFOZSW45CON52GSZTJMNQXI2LPNYXTGMRXGA2DONJTGQ3DHJTSMVQXG33OVRZXIYLUMVPWG2DBNZTWLJLFOZSW45FOMZXW65DFOJPWC3TEOJXWSZA>.
-> Download it today!
-> You are receiving this because you modified the open/close state.Message
-> ID: ***@***.***>
->
+Command: `nixpkgs-review pr 570245`
+Commit: [`69f0ec79bed2ca28b9c54bcd251d2b5e3a09491d`](https://github.com/NixOS/nixpkgs/commit/69f0ec79bed2ca28b9c54bcd251d2b5e3a09491d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69f0ec79bed2ca28b9c54bcd251d2b5e3a09491d..pull/570245/head))
+Merge: [`cfb15a009475e9229fe7f5b9d428f22277b49e46`](https://github.com/NixOS/nixpkgs/commit/cfb15a009475e9229fe7f5b9d428f22277b49e46)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37646758112/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pyfastnoiselite-ledfx
+- python313Packages.pyfastnoiselite-ledfx
+- ledfx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python314Packages.pyfastnoiselite-ledfx
+- python313Packages.pyfastnoiselite-ledfx
+- ledfx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- ledfx
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyfastnoiselite-ledfx
+- python314Packages.pyfastnoiselite-ledfx
