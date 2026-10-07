@@ -1,56 +1,48 @@
-From: "wsk2007" <wangshengkai2007@gmail.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] osu-lazer: fix SDL3 runtime dependency
-Date: Wed, 07 Oct 2026 23:33:17 +0000
-Message-ID: <571538.patch.f2086b0f4991@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] osu-lazer-bin: 2026.920.0 -> 2026.921.0
+Date: Wed, 07 Oct 2026 23:33:18 +0000
+Message-ID: <571538.patch.dd086a3ce9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <571538@nixpkgs.nixlore.dev>
 References: <571538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571538/commits/f2086b0f4991d7ecbbf545dd8793793d7e6d5acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571538/commits/dd086a3ce9c8d1395ff84dcbaf0eb7555f779dfc
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-osu-lazer now uses SDL3 by default on Linux, since version
-2026.511.0, but the nixpkgs package still only provides the
-old SDL2 compatibility layer, causing startup to fail.
-
-This commit adds SDL3 as a runtime dependency as well as
-replaces the bundled libSDL3.so with the nixpkgs-provided
-one, while keeping SDL2 compatibility, as upstream still
-keeps it.
-
-(cherry picked from commit 36ccc939deca82890ad5408ca3f76e0d245b62c6)
+(cherry picked from commit 3b34e8c1f0ef8fdb1a800eaca0a5263de92e3f18)
 ---
- pkgs/by-name/os/osu-lazer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index 2684164d1be4..d4927bb6dbf7 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -10,6 +10,7 @@
-   ffmpeg,
-   alsa-lib,
-   SDL2,
-+  sdl3,
-   lttng-ust,
-   numactl,
-   libglvnd,
-@@ -46,6 +47,7 @@ buildDotnetModule rec {
-     ffmpeg
-     alsa-lib
-     SDL2
-+    sdl3
-     lttng-ust
-     numactl
+diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+index 21742ff66416..71e3bfd009fe 100644
+--- a/pkgs/by-name/os/osu-lazer-bin/package.nix
++++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
+@@ -10,13 +10,13 @@
  
-@@ -84,6 +86,7 @@ buildDotnetModule rec {
-     done
+ let
+   pname = "osu-lazer-bin";
+-  version = "2026.920.0";
++  version = "2026.921.0";
  
-     ln -sft $out/lib/${pname} ${SDL2}/lib/libSDL2${stdenvNoCC.hostPlatform.extensions.sharedLibrary}
-+    ln -sft $out/lib/${pname} ${sdl3}/lib/libSDL3${stdenvNoCC.hostPlatform.extensions.sharedLibrary}
- 
-     runHook postFixup
-   '';
+   src =
+     {
+       aarch64-darwin = fetchzip {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
+-        hash = "sha256-+wL6J8r2LvS/eKmG5pyNUWs6IYPWaS3yu9JP8/UksQc=";
++        hash = "sha256-Sa00VJXc9RX42s0HKIwZ4vjifHKgERKC6wfiH/bePzY=";
+         stripRoot = false;
+       };
+       x86_64-darwin = fetchzip {
+@@ -26,7 +26,7 @@ let
+       };
+       x86_64-linux = fetchurl {
+         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
+-        hash = "sha256-D+iFOmBRx/wTfFHvg83stol+hl4SNES2DiC4L5pWYGw=";
++        hash = "sha256-3O2UY7UBAJyV2+2JGr0vCswu+4TuQzb1scw7fASl/H0=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
