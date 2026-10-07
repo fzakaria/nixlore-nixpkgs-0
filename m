@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_aegisub_3.4.2_=E2=86=92_3.5.0?=
-Date: Wed, 07 Oct 2026 07:42:58 +0000
-Message-ID: <570748.closed.1791358978@nixpkgs.nixlore.dev>
-In-Reply-To: <570748@nixpkgs.nixlore.dev>
-References: <570748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 1.0.20 -> 1.1.1
+Date: Wed, 07 Oct 2026 07:57:29 +0000
+Message-ID: <570675.c6033590950@nixpkgs.nixlore.dev>
+In-Reply-To: <570675@nixpkgs.nixlore.dev>
+References: <570675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570748
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570675#issuecomment-6033590950
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
