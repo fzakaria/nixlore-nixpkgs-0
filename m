@@ -1,51 +1,48 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerd-font-patcher: move path fixing to fixup phase
-Date: Wed, 07 Oct 2026 14:55:29 +0000
-Message-ID: <571352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerd-font-patcher: move path fix to fixup phase
+Date: Wed, 07 Oct 2026 14:55:30 +0000
+Message-ID: <571352.patch.fb04a900f056@nixpkgs.nixlore.dev>
+In-Reply-To: <571352@nixpkgs.nixlore.dev>
+References: <571352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571352/commits/fb04a900f056c5a618538047cba0da3976f6870a
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One fix requested in a post-merge review in #508732: moving some packaging code to a phase where it more rightly belongs.
-
-*Edit*: This PR originally contained another fix, but that change had already been made in f6a92f8f6e8d696f40286353db4e3ebf6a945c96. I just hadn't picked it up because I was working off my old #508732 branch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran ~`nixpkgs-review`~ [`npb`](https://github.com/samestep/npb) on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fix the path to the `glyphnames.json` file in the pre-fixup phase rather
+than post-patch, and provide the full explicit path rather than a
+relative path.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571352
-base-commit: 095a331b872ba5ce73b3e7052cad038bc110ec55
+ pkgs/by-name/ne/nerd-font-patcher/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerd-font-patcher/package.nix b/pkgs/by-name/ne/nerd-font-patcher/package.nix
+index e338473924c7..f26d812555a2 100644
+--- a/pkgs/by-name/ne/nerd-font-patcher/package.nix
++++ b/pkgs/by-name/ne/nerd-font-patcher/package.nix
+@@ -21,10 +21,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   patches = [
+     ./use-nix-paths.patch
+   ];
+-  postPatch = ''
+-    substituteInPlace font-patcher \
+-      --replace-fail "'glyphnames.json'" "'../share/glyphnames.json'"
+-  '';
+ 
+   dontBuild = true;
+ 
+@@ -36,6 +32,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     cp -ra bin/scripts/name_parser $out/lib/
+   '';
+ 
++  preFixup = ''
++    substituteInPlace "$out"/bin/nerd-font-patcher \
++        --replace-fail "'glyphnames.json'" "'$out/share/glyphnames.json'"
++  '';
++
+   meta = {
+     description = "Font patcher to generate Nerd font";
+     mainProgram = "nerd-font-patcher";
