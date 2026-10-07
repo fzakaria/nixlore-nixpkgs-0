@@ -1,133 +1,45 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] tailscale: split passthru Go tests by top-level directory
-Date: Wed, 07 Oct 2026 23:48:02 +0000
-Message-ID: <571544.patch.056a6ea8981a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] tailscale: drop skips for tests that no longer exist
+Date: Wed, 07 Oct 2026 23:48:03 +0000
+Message-ID: <571544.patch.eb4609020372@nixpkgs.nixlore.dev>
 In-Reply-To: <571544@nixpkgs.nixlore.dev>
 References: <571544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/056a6ea8981ab05a82e556dd67887385e1b3be1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571544/commits/eb4609020372da69745088d3119f7eff3c492801
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running every Go test in one derivation made `tailscale.tests.tests`
-slow to build and hard to rerun: a single flaky test anywhere meant
-rebuilding and rerunning the whole suite, and because buildGoModule's
-check phase tests one package at a time and stops at the first failure,
-each attempt only surfaced one broken package.
-
-Give each large top-level directory its own `go-<dir>` derivation, plus
-`go-other` for everything else so that new upstream directories are
-still covered. Each derivation skips building the binaries and runs a
-single `go test` over its packages, which reports every failure at once.
-
-The split derivations run the same 301 packages as before.
+Test_generate and TestSafeFuncHappyPath have been removed upstream.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/ta/tailscale/package.nix | 83 +++++++++++++++++++++++++--
- 1 file changed, 77 insertions(+), 6 deletions(-)
+ pkgs/by-name/ta/tailscale/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 5813a86844e4..6d226f86479c 100644
+index 6d226f86479c..f7b334eb3d72 100644
 --- a/pkgs/by-name/ta/tailscale/package.nix
 +++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -89,7 +89,7 @@ buildGo127Module (finalAttrs: {
-   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-   __darwinAllowLocalNetworking = true;
+@@ -107,9 +107,6 @@ buildGo127Module (finalAttrs: {
+         # tries to start tailscaled
+         "TestContainerBoot" # cmd/containerboot
  
--  # Tests are in the `tests` passthru derivation because they are flaky, frequently causing build failures.
-+  # Tests are in the `go-*` passthru derivations because they are flaky, frequently causing build failures.
-   doCheck = false;
+-        # just part of a tool which generates yaml for k8s CRDs
+-        # requires helm
+-        "Test_generate" # cmd/k8s-operator/generate
+         # self reported potentially flakey test
+         "TestConnMemoryOverhead" # control/controlbase
  
-   preCheck = ''
-@@ -252,11 +252,82 @@ buildGo127Module (finalAttrs: {
-       --zsh <($out/bin/tailscale completion zsh)
-   '';
+@@ -174,9 +171,6 @@ buildGo127Module (finalAttrs: {
+         "TestListenUnspecifiedAddr" # tsnet
+         "TestListenMultipleEphemeralPorts" # tsnet
  
--  passthru.tests = {
--    inherit (nixosTests) headscale;
--    inherit tailscale-nginx-auth;
--    tests = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
--  };
-+  passthru.tests =
-+    let
-+      # Top-level directories whose Go tests get a derivation of their own.
-+      # Packages in every other directory are tested by `go-other`.
-+      goTestGroups = [
-+        "client"
-+        "cmd"
-+        "control"
-+        "derp"
-+        "drive"
-+        "feature"
-+        "ipn"
-+        "k8s-operator"
-+        "kube"
-+        "net"
-+        "ssh"
-+        "tsnet"
-+        "tstest"
-+        "tsweb"
-+        "types"
-+        "util"
-+        "wgengine"
-+      ];
-+
-+      mkGoTests =
-+        name: pattern: excludedDirs:
-+        let
-+          excludeRegex = "^tailscale\\.com/(${
-+            lib.concatMapStringsSep "|" lib.escapeRegex (
-+              [ "tool" ] ++ finalAttrs.excludedPackages ++ excludedDirs
-+            )
-+          })(/|$)";
-+        in
-+        finalAttrs.finalPackage.overrideAttrs (old: {
-+          pname = "${old.pname}-go-tests-${name}";
-+          outputs = [ "out" ];
-+          dontBuild = true;
-+          doCheck = true;
-+
-+          # A single `go test` invocation for the whole group, so that every
-+          # failing package is reported rather than only the first.
-+          checkPhase = ''
-+            runHook preCheck
-+            # We do not set trimpath for tests, in case they reference test assets
-+            export GOFLAGS=''${GOFLAGS//-trimpath/}
-+
-+            tags=${lib.escapeShellArg (lib.concatStringsSep "," finalAttrs.tags)}
-+            packages=$(go list -tags="$tags" ${pattern} | { grep -v -E ${lib.escapeShellArg excludeRegex} || true; })
-+            if [[ -z $packages ]]; then
-+              echo "error: no Go packages matched ${pattern}" >&2
-+              exit 1
-+            fi
-+
-+            go test -vet=off -p "$NIX_BUILD_CORES" -tags="$tags" \
-+              -ldflags=${lib.escapeShellArg (toString finalAttrs.ldflags)} \
-+              $checkFlags $packages
-+
-+            runHook postCheck
-+          '';
-+
-+          installPhase = ''
-+            runHook preInstall
-+            touch $out
-+            runHook postInstall
-+          '';
-+          postInstall = "";
-+        });
-+    in
-+    {
-+      inherit (nixosTests) headscale;
-+      inherit tailscale-nginx-auth;
-+      go-other = mkGoTests "other" "./..." goTestGroups;
-+    }
-+    // lib.genAttrs' goTestGroups (
-+      dir: lib.nameValuePair "go-${dir}" (mkGoTests dir "./${dir}/..." [ ])
-+    );
+-        # flaky: https://github.com/tailscale/tailscale/issues/15348
+-        "TestSafeFuncHappyPath"
+-
+         # Requires `go` to be installed with the `go tool` system which we don't use
+         "TestGoVersion"
  
-   meta = {
-     homepage = "https://tailscale.com";
