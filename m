@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 8 - 2026-09-29
-Date: Wed, 07 Oct 2026 04:55:23 +0000
-Message-ID: <568258.c6031216280@nixpkgs.nixlore.dev>
-In-Reply-To: <568258@nixpkgs.nixlore.dev>
-References: <568258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudPackages: add assistant
+Date: Wed, 07 Oct 2026 05:27:10 +0000
+Message-ID: <568349.c6031598274@nixpkgs.nixlore.dev>
+In-Reply-To: <568349@nixpkgs.nixlore.dev>
+References: <568349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568258#issuecomment-6031216280
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568349#issuecomment-6031598274
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.social-auth-core` seems to be in a tough situation, mixing "security" bullets with breaking changes in their releases.  Following semantic versioning is nice, but freezing an old vulnerable version isn't a great alternative to upgrading.  Also failures: the current version here fails tests, but if I upgrade, it complains that `python3Packages.requests` is too old 😢 
-
-I personally give up on this one and it will just break.  Anyone is welcome to do better.
+I'd prefer a custom module for this. If I'm not mistaken, the worker process is optional, but kind of necessary to get acceptable latency for picking up new tasks.
