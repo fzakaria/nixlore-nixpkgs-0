@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] romm: fix reported version
-Date: Wed, 07 Oct 2026 10:48:10 +0000
-Message-ID: <571163.r5441171420@nixpkgs.nixlore.dev>
-In-Reply-To: <571163@nixpkgs.nixlore.dev>
-References: <571163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.13.0 -> 5.13.1
+Date: Wed, 07 Oct 2026 10:49:01 +0000
+Message-ID: <571269.c6036334031@nixpkgs.nixlore.dev>
+In-Reply-To: <571269@nixpkgs.nixlore.dev>
+References: <571269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163#pullrequestreview-5441171420
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571269#issuecomment-6036334031
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Please manually test that this tool actually works as you (as a human) expect.
