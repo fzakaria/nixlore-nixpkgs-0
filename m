@@ -1,47 +1,47 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prettier: 3.9.6 -> 3.9.9
-Date: Wed, 07 Oct 2026 16:12:49 +0000
-Message-ID: <571393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettier: 3.9.6 -> 3.9.9
+Date: Wed, 07 Oct 2026 16:12:50 +0000
+Message-ID: <571393.patch.39c6d49ba8dd@nixpkgs.nixlore.dev>
+In-Reply-To: <571393@nixpkgs.nixlore.dev>
+References: <571393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571393/commits/39c6d49ba8dd308366a835fd216568ef8d5c37be
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571393
-base-commit: 9fd230389a12de467575c1e520c6ff95fe56c6f3
+ pkgs/by-name/pr/prettier/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+index b364900e52a0..bac7123aaafc 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
++++ b/pkgs/by-name/pr/prettier/package.nix
+@@ -75,7 +75,7 @@ let
+         pathAbsoluteFallback -> ${pathAbsoluteFallback}
+       '' throw "${plugin.pname}: does not provide parse-able entry point";
+ 
+-  yarnHash = "sha256-OjJbhIVea5fnPWJsPynBYTPmPVZZz9gB/nHFmQJCAJc=";
++  yarnHash = "sha256-ItLl8OwgeVahBtMvI2z8uA9EvPgS3tNWG8Q/uHGtDy0=";
+ 
+   prettier-oxc-wasm-parser = stdenv.mkDerivation (finalAttrs: {
+     pname = "binding-wasm32-wasi";
+@@ -135,13 +135,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prettier";
+-  version = "3.9.6";
++  version = "3.9.9";
+ 
+   src = fetchFromGitHub {
+     owner = "prettier";
+     repo = "prettier";
+     tag = finalAttrs.version;
+-    hash = "sha256-wuc6f8axnXPpdAyuH/YWgSC2HlrB4B/OATe6+lxD314=";
++    hash = "sha256-gze2a42OGrEEInH4ca9V8rcNWMiaAcDo+TZ2Wq/KYJE=";
+   };
+ 
+   missingHashes = ./missing-hashes.json;
