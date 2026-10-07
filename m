@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: fix "ignoring duplicate name" errors
-Date: Wed, 07 Oct 2026 05:03:58 +0000
-Message-ID: <549241.r5437837335@nixpkgs.nixlore.dev>
-In-Reply-To: <549241@nixpkgs.nixlore.dev>
-References: <549241@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
+Date: Wed, 07 Oct 2026 05:18:00 +0000
+Message-ID: <549372.c6031484790@nixpkgs.nixlore.dev>
+In-Reply-To: <549372@nixpkgs.nixlore.dev>
+References: <549372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549241#pullrequestreview-5437837335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6031484790
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+The deterministic module signing work is up in https://github.com/NixOS/nixpkgs/pull/571141, https://github.com/NixOS/nixpkgs/pull/571142, https://github.com/NixOS/nixpkgs/pull/571170, and https://github.com/NixOS/nixpkgs/pull/571181, based on the new [kmodigest](https://github.com/emilazy/boot-security-tools/tree/main/kmodigest) tool.
