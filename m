@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firefly-iii: 6.7.6 -> 6.7.7
-Date: Wed, 07 Oct 2026 09:44:47 +0000
-Message-ID: <571220.merged.1791366287@nixpkgs.nixlore.dev>
-In-Reply-To: <571220@nixpkgs.nixlore.dev>
-References: <571220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardian: 1.7.0 -> 1.8.0
+Date: Wed, 07 Oct 2026 09:47:36 +0000
+Message-ID: <571137.r5440528937@nixpkgs.nixlore.dev>
+In-Reply-To: <571137@nixpkgs.nixlore.dev>
+References: <571137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571137#pullrequestreview-5440528937
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7cc12a30d5d34c8f023d12a17ec2612904acaf89.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
