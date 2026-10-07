@@ -1,40 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.aioamazondevices: 16.3.1 -> 16.3.2
-Date: Wed, 07 Oct 2026 16:30:22 +0000
-Message-ID: <571402.patch.18bb36447f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.zinvolt: 1.0.0 -> 1.0.1
+Date: Wed, 07 Oct 2026 16:30:23 +0000
+Message-ID: <571402.patch.30d85acb5392@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/18bb36447f5a460cb5b47cc8c247e20e0081168c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/30d85acb5392075966e415ce680bbb719f11ab41
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/chemelli74/aioamazondevices/blob/v16.3.2/CHANGELOG.md
+https://github.com/joostlek/python-zinvolt/releases/tag/v1.0.1
 ---
- pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zinvolt/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index 4f16067c1149..9bf27fdab2b4 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/zinvolt/default.nix b/pkgs/development/python-modules/zinvolt/default.nix
+index 975cd9506391..e8f83954d639 100644
+--- a/pkgs/development/python-modules/zinvolt/default.nix
++++ b/pkgs/development/python-modules/zinvolt/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aioresponses,
++  aiointercept,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "aioamazondevices";
--  version = "16.3.1";
-+  version = "16.3.2";
+   pname = "zinvolt";
+-  version = "1.0.0";
++  version = "1.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
+     owner = "joostlek";
+     repo = "python-zinvolt";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-S7F1BXU56ILODRjZha+zdh4PQKyW9iqnVBh5chsNnGA=";
-+    hash = "sha256-2ToEnoaOJvbW/34DsndV2w8qZAfRX0a4tRh5B5k/PNQ=";
+-    hash = "sha256-e4kbAEUxJzc2qOnXhtNMFUeDcsUc/G1Wo0LHwTQcgXs=";
++    hash = "sha256-BFdvRQMVXeTkh0TidvwH8vu/rpdE+xWDsKSx6Pc+c+4=";
    };
  
-   build-system = [ poetry-core ];
+   nativeBuildInputs = [
+@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    aioresponses
++    aiointercept
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
