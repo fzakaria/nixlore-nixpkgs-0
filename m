@@ -1,43 +1,35 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gnuradio: drop six
-Date: Wed, 07 Oct 2026 13:45:21 +0000
-Message-ID: <571327.patch.d9a8bb192289@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] gnuradio: drop setuptools from gr-modtool
+Date: Wed, 07 Oct 2026 13:45:22 +0000
+Message-ID: <571327.patch.1fd442e4ef5e@nixpkgs.nixlore.dev>
 In-Reply-To: <571327@nixpkgs.nixlore.dev>
 References: <571327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327/commits/d9a8bb192289869e82a9babee6d117a5ebf5abc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327/commits/1fd442e4ef5e123293493df7c57e3fd6b62a03ff
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream removed every use of six before 3.9.0.0, including the CMake
-check for it:
+It was needed for pkg_resources. Since 3.10.11.0, modtool uses
+importlib.metadata and falls back to pkg_resources only on Python < 3.8:
 
-- https://github.com/gnuradio/gnuradio/commit/671b785c3b09769234c43476ae50e3a1ca75df4a
-- https://github.com/gnuradio/gnuradio/commit/92c770f19f1bc8f42c57be2483a697195cce9f22
+- https://github.com/gnuradio/gnuradio/commit/2996846b6f8206baf584eccc208cf3e828925f11
+- https://github.com/gnuradio/gnuradio/commit/8cd6dcd1d3e4985fc04163e50bf755766df7e85d
 ---
- pkgs/applications/radio/gnuradio/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/radio/gnuradio/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index 6f9b25f23e92..28ad66d84986 100644
+index 28ad66d84986..270d463ae273 100644
 --- a/pkgs/applications/radio/gnuradio/default.nix
 +++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -66,7 +66,6 @@ let
-       ++ lib.optionals (!(hasFeature "gr-qtgui")) [ icu ];
-       pythonNative = with python.pythonOnBuildForHost.pkgs; [
-         mako
--        six
-       ];
+@@ -222,7 +222,6 @@ let
      };
-     doxygen = {
-@@ -77,7 +76,6 @@ let
-       cmakeEnableFlag = "MANPAGES";
-     };
-     python-support = {
--      pythonRuntime = [ python.pkgs.six ];
-       native = [
-         python
-       ];
+     gr-modtool = {
+       pythonRuntime = with python.pkgs; [
+-        setuptools
+         click
+         click-plugins
+         pygccxml
