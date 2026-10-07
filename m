@@ -1,88 +1,166 @@
 From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] vapoursynth-nnedi3cl: drop
-Date: Wed, 07 Oct 2026 07:01:05 +0000
-Message-ID: <571200.patch.76e382d5b98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] vapoursynth-znedi3: move under pythonPackages
+Date: Wed, 07 Oct 2026 07:01:06 +0000
+Message-ID: <571200.patch.4673aa552da6@nixpkgs.nixlore.dev>
 In-Reply-To: <571200@nixpkgs.nixlore.dev>
 References: <571200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/76e382d5b98d1e35f0e0d1360a37c2334a5c49ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/4673aa552da6b6cc84a3d395502d7d15a9fd27a8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../va/vapoursynth-nnedi3cl/package.nix       | 50 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 2 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
+ .../by-name/va/vapoursynth-znedi3/package.nix | 55 ------------------
+ .../vapoursynth-znedi3/default.nix            | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +-
+ 3 files changed, 61 insertions(+), 57 deletions(-)
+ delete mode 100644 pkgs/by-name/va/vapoursynth-znedi3/package.nix
+ create mode 100644 pkgs/development/python-modules/vapoursynth-znedi3/default.nix
 
-diff --git a/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix b/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
+diff --git a/pkgs/by-name/va/vapoursynth-znedi3/package.nix b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
 deleted file mode 100644
-index 7161df33ccfd..000000000000
---- a/pkgs/by-name/va/vapoursynth-nnedi3cl/package.nix
+index c2beb5c92dfc..000000000000
+--- a/pkgs/by-name/va/vapoursynth-znedi3/package.nix
 +++ /dev/null
-@@ -1,50 +0,0 @@
+@@ -1,55 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  meson,
--  ninja,
--  pkg-config,
--  boost,
 -  vapoursynth,
--  opencl-headers,
--  ocl-icd,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "vapoursynth-nnedi3cl";
--  version = "8";
+-  pname = "vapoursynth-znedi3";
+-  version = "3.3";
 -
 -  src = fetchFromGitHub {
--    owner = "HomeOfVapourSynthEvolution";
--    repo = "VapourSynth-NNEDI3CL";
+-    fetchSubmodules = true;
+-    owner = "sekrit-twc";
+-    repo = "znedi3";
 -    tag = "r${finalAttrs.version}";
--    hash = "sha256-zW/qEtZTDJOTarXbXhv+nks25eePutLDpLck4TuMKUk=";
+-    hash = "sha256-47QqqNkN1FuEaOrhhOOPFUGeXh2GJ3Vj35K271CFyoA=";
 -  };
 -
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--  ];
--
--  buildInputs = [
--    boost
--    vapoursynth
--    ocl-icd
--    opencl-headers
--  ];
+-  buildInputs = [ vapoursynth ];
 -
 -  postPatch = ''
--    substituteInPlace meson.build \
--      --replace-fail "vapoursynth_dep.get_pkgconfig_variable('libdir')" "get_option('libdir')"
+-    rm -rf vsxx/vapoursynth
+-    ln -s ${vapoursynth}/include/vapoursynth vsxx/vapoursynth
+-  '';
+-
+-  makeFlags = [
+-    "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isx86 [
+-    "X86=1"
+-    "X86_AVX512=1"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D -t $out/lib/vapoursynth vsznedi3.so
+-    install -D -m644 -t $out/share/nnedi3 nnedi3_weights.bin
+-
+-    runHook postInstall
 -  '';
 -
 -  meta = {
+-    inherit (vapoursynth.meta) platforms;
 -    description = "Filter for VapourSynth";
--    homepage = "https://github.com/HomeOfVapourSynthEvolution/VapourSynth-NNEDI3CL";
--    license = lib.licenses.gpl2Plus;
+-    homepage = "https://github.com/sekrit-twc/znedi3";
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      wtfpl
+-      lgpl21
+-    ];
 -    maintainers = with lib.maintainers; [ snaki ];
--    platforms = lib.platforms.x86_64;
 -  };
 -})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 714084d5fb76..d78e0b5a2212 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2902,6 +2902,7 @@ mapAliases {
-   valum = throw "'valum' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
-   vamp.vampSDK = throw "'vamp.vampSDK' has been renamed to/replaced by 'vamp-plugin-sdk'"; # Converted to throw 2025-10-27
-   vapoursynth-nnedi3 = throw "'vapoursynth-nnedi3' has been removed per upstream. Use vapoursynth-znedi3 instead."; # Added 2026-04-20
-+  vapoursynth-nnedi3cl = throw "'vapoursynth-nnedi3' has been removed as it was archived upstream and no longer supports the latest vapoursynth."; # Added 2026-11-10
-   varnish60 = throw "varnish 6.0 has been removed as it used unmaintaned dependencies. Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-29
-   varnish60Packages = throw "varnish 6.0 has been removed as it used unmaintained dependencies.  Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-29
-   varnish77 = throw "varnish 7.7 is EOL. Please upgrade to 'varnish80' or 'vinyl-cache_9'."; # Added 2026-05-01
+diff --git a/pkgs/development/python-modules/vapoursynth-znedi3/default.nix b/pkgs/development/python-modules/vapoursynth-znedi3/default.nix
+new file mode 100644
+index 000000000000..1feaa708aafe
+--- /dev/null
++++ b/pkgs/development/python-modules/vapoursynth-znedi3/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  toPythonModule,
++  python,
++  fetchFromGitHub,
++  buildPythonPackage,
++  vapoursynth,
++}:
++
++toPythonModule (
++  stdenv.mkDerivation (finalAttrs: {
++    pname = "vapoursynth-znedi3";
++    version = "3.3";
++
++    src = fetchFromGitHub {
++      fetchSubmodules = true;
++      owner = "sekrit-twc";
++      repo = "znedi3";
++      rev = "r${finalAttrs.version}";
++      hash = "sha256-47QqqNkN1FuEaOrhhOOPFUGeXh2GJ3Vj35K271CFyoA=";
++    };
++
++    buildInputs = [ vapoursynth ];
++
++    postPatch = ''
++      ln -s $(vapoursynth get-include) vsxx/vapoursynth
++    '';
++
++    makeFlags = [
++      "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isx86 [
++      "X86=1"
++      "X86_AVX512=1"
++    ];
++
++    installPhase = ''
++      runHook preInstall
++      install -Dt "$out/${python.sitePackages}/vapoursynth/plugins" vsznedi3.so
++      install -m644 -Dt "$out/share/nnedi3" nnedi3_weights.bin
++      runHook postInstall
++    '';
++
++    meta = {
++      inherit (vapoursynth.meta) platforms;
++      description = "Filter for VapourSynth";
++      homepage = "https://github.com/sekrit-twc/znedi3";
++      license = with lib.licenses; [
++        gpl2Plus
++        wtfpl
++        lgpl21
++      ];
++      maintainers = with lib.maintainers; [ snaki ];
++    };
++  })
++)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ef63482a0f4..6044d70e0e17 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22670,11 +22670,13 @@ self: super: with self; {
+ 
+   vapoursynth = callPackage ../development/python-modules/vapoursynth { };
+ 
+-  vapoursynth-mvtools = callPackage ../development/python-modules/vapoursynth-mvtools { };
++  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
+ 
+   vapoursynth-eedi3 = callPackage ../development/python-modules/vapoursynth-eedi3 { };
+ 
+-  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
++  vapoursynth-mvtools = callPackage ../development/python-modules/vapoursynth-mvtools { };
++
++  vapoursynth-znedi3 = callPackage ../development/python-modules/vapoursynth-znedi3 { };
+ 
+   variants = callPackage ../development/python-modules/variants { };
+ 
