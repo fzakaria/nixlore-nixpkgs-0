@@ -1,40 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faad2: enable structuredAttrs, modernize
-Date: Wed, 07 Oct 2026 14:32:59 +0000
-Message-ID: <571344.patch.e2cff35137bd@nixpkgs.nixlore.dev>
-In-Reply-To: <571344@nixpkgs.nixlore.dev>
-References: <571344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 2.0.2 -> 2.0.3
+Date: Wed, 07 Oct 2026 14:34:03 +0000
+Message-ID: <571255.c6040219342@nixpkgs.nixlore.dev>
+In-Reply-To: <571255@nixpkgs.nixlore.dev>
+References: <571255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571344/commits/e2cff35137bde2d229d2139d059a9ed287c93572
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571255#issuecomment-6040219342
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faad2/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/faad2/package.nix b/pkgs/by-name/fa/faad2/package.nix
-index 34fced08e741..e6b17601fe0a 100644
---- a/pkgs/by-name/fa/faad2/package.nix
-+++ b/pkgs/by-name/fa/faad2/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "knik0";
-     repo = "faad2";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-luBimrRvTMb1yo9ZXka2n2YJqmDtymR7ImbEcXqs7dE=";
-   };
- 
-@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ocaml-faad = ocamlPackages.faad;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Open source MPEG-4 and MPEG-2 AAC decoder";
-     homepage = "https://sourceforge.net/projects/faac/";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 571255`
+Commit: [`c9b24fb1b4c15b29eea1c16a6b3bb981ada0242f`](https://github.com/NixOS/nixpkgs/commit/c9b24fb1b4c15b29eea1c16a6b3bb981ada0242f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c9b24fb1b4c15b29eea1c16a6b3bb981ada0242f..pull/571255/head))
+Merge: [`822773e77d0446e4d6605922b869aecebc3d179d`](https://github.com/NixOS/nixpkgs/commit/822773e77d0446e4d6605922b869aecebc3d179d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37636578540/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rectangle
