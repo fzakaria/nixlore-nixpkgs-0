@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ziglint: 0.5.3 -> 0.6.1
-Date: Wed, 07 Oct 2026 18:13:05 +0000
-Message-ID: <571452@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.docstring-parser: 0.17.0 -> 0.18.0
+Date: Wed, 07 Oct 2026 18:13:06 +0000
+Message-ID: <571450.patch.00de0cdbf496@nixpkgs.nixlore.dev>
+In-Reply-To: <571450@nixpkgs.nixlore.dev>
+References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571452
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/00de0cdbf49679863e33cb1b64f97a8f37eb7e1f
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #571298.
+Diff: https://github.com/rr-/docstring_parser/compare/0.17.0...0.18.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/rr-/docstring_parser/blob/0.18.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571452
-base-commit: 9c3f5210be8b3e0fc423a96c9fda713bdf8f1a6f
+ pkgs/development/python-modules/docstring-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docstring-parser/default.nix b/pkgs/development/python-modules/docstring-parser/default.nix
+index 7c432645e7b9..4e34c6d9d3f7 100644
+--- a/pkgs/development/python-modules/docstring-parser/default.nix
++++ b/pkgs/development/python-modules/docstring-parser/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "docstring-parser";
+-  version = "0.17.0";
++  version = "0.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rr-";
+     repo = "docstring_parser";
+     tag = version;
+-    hash = "sha256-hR+i1HU/ZpN6I3a8k/Wv2OrXgB4ls/A5OHZRqxEZS78=";
++    hash = "sha256-6jkPo3GPV8lfkLayVb6l+kD5DV/rAmtmSyi3VV/FoFc=";
+   };
+ 
+   build-system = [ hatchling ];
