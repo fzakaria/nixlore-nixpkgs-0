@@ -1,17 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsonschema-cli: 0.58.5 -> 0.58.6, use system aws-lc
-Date: Wed, 07 Oct 2026 15:45:57 +0000
-Message-ID: <571300.r5444754814@nixpkgs.nixlore.dev>
-In-Reply-To: <571300@nixpkgs.nixlore.dev>
-References: <571300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modsecurity_standalone: 2.9.12 -> 2.9.15, use Lua 5.5
+Date: Wed, 07 Oct 2026 15:46:36 +0000
+Message-ID: <571363.c6041442686@nixpkgs.nixlore.dev>
+In-Reply-To: <571363@nixpkgs.nixlore.dev>
+References: <571363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571300#pullrequestreview-5444754814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571363#issuecomment-6041442686
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571363`
+Commit: `04c2b3c7da60dc493a5a61933a15767bff848cef`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- modsecurity_standalone
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- modsecurity_standalone
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- modsecurity_standalone
