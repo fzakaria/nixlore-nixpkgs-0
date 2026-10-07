@@ -1,104 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.aiobotocore: 3.1.1 -> 3.9.1
+Subject: [PATCH 1/1] qmk: remove redundant strictDeps
 Date: Wed, 07 Oct 2026 18:13:19 +0000
-Message-ID: <571450.patch.43ffb032bf6f@nixpkgs.nixlore.dev>
-In-Reply-To: <571450@nixpkgs.nixlore.dev>
-References: <571450@nixpkgs.nixlore.dev>
+Message-ID: <571453.patch.f22bd453d876@nixpkgs.nixlore.dev>
+In-Reply-To: <571453@nixpkgs.nixlore.dev>
+References: <571453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/43ffb032bf6f3249cdf96e2f9c7c2e0b2d7a9399
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571453/commits/f22bd453d876c50f6c076f4addee243332fcaafb
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aio-libs/aiobotocore/blob/3.9.1/CHANGES.rst
+buildPythonApplication already sets this.
 ---
- .../python-modules/aiobotocore/default.nix    | 42 +++++++++++--------
- 1 file changed, 25 insertions(+), 17 deletions(-)
+ pkgs/by-name/qm/qmk/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index dc1d07992c2e..4e5a08530b4e 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -1,37 +1,41 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchFromGitHub,
-   aiohttp,
-   aioitertools,
--  botocore,
--  python-dateutil,
--  jmespath,
--  multidict,
--  urllib3,
--  wrapt,
-   anyio,
--  dill,
--  moto,
--  time-machine,
--  werkzeug,
-   awscli,
-   boto3,
-+  botocore,
-+  buildPythonPackage,
-+  dill,
-+  fetchFromGitHub,
-+  hatch-fancy-pypi-readme,
-+  hatchling,
-   httpx,
--  setuptools,
-+  jmespath,
-+  moto,
-+  multidict,
-+  pytest-mock,
-   pytestCheckHook,
-+  python-dateutil,
-+  time-machine,
-+  tiny-proxy,
-+  trustme,
-+  urllib3,
-+  werkzeug,
-+  wrapt,
- }:
- 
- buildPythonPackage rec {
-   pname = "aiobotocore";
--  version = "3.1.1";
-+  version = "3.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiobotocore";
-     tag = version;
--    hash = "sha256-/Yf2rt/5FH1WiD2VV2hEksM1XleEl4YRBqGQI4GVa8Q=";
-+    hash = "sha256-VlQS47FmjFHq3Q2VGa4nGPPnG7qhFgEVxovhCuh7rxI=";
+diff --git a/pkgs/by-name/qm/qmk/package.nix b/pkgs/by-name/qm/qmk/package.nix
+index 07ce3589c831..bd78dbf345f9 100644
+--- a/pkgs/by-name/qm/qmk/package.nix
++++ b/pkgs/by-name/qm/qmk/package.nix
+@@ -24,7 +24,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
    };
  
-   # Relax version constraints: aiobotocore works with newer botocore versions
-@@ -39,7 +43,8 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [ "botocore" ];
+   __structuredAttrs = true;
+-  strictDeps = true;
  
-   build-system = [
--    setuptools
-+    hatch-fancy-pypi-readme
-+    hatchling
-   ];
- 
-   dependencies = [
-@@ -63,9 +68,12 @@ buildPythonPackage rec {
-     anyio
-     dill
-     moto
-+    pytest-mock
-+    pytestCheckHook
-     time-machine
-+    tiny-proxy
-+    trustme
-     werkzeug
--    pytestCheckHook
-   ]
-   ++ moto.optional-dependencies.server;
- 
+   build-system = with python3Packages; [
+     setuptools
