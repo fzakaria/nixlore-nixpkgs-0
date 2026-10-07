@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: 2026.3 -> 2026.4
-Date: Wed, 07 Oct 2026 21:24:45 +0000
-Message-ID: <571478.c6047149878@nixpkgs.nixlore.dev>
-In-Reply-To: <571478@nixpkgs.nixlore.dev>
-References: <571478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: 0.28.0 -> 0.29.0
+Date: Wed, 07 Oct 2026 21:24:50 +0000
+Message-ID: <571401.rc4212144400@nixpkgs.nixlore.dev>
+In-Reply-To: <571401.rc4211611739@nixpkgs.nixlore.dev>
+References: <571401@nixpkgs.nixlore.dev> <571401.rc4211611739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571478#issuecomment-6047149878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571401#discussion_r4212144400
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LennyPenny wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -405,14 +405,17 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
+> [...]
+>    patches = [
+>      ./0002-setup.py-nix-support-respect-cmakeFlags.patch
+>      ./0003-propagate-pythonpath.patch
+>      ./0005-drop-intel-reqs.patch
+>      ./0006-drop-rocm-extra-reqs.patch
+> +    # Fix MoE models on RDNA3 (gfx1100)
+> +    # https://github.com/vllm-project/vllm/pull/55522
+> +    ./0007-fix-rdna3-wna16-moe-intermediate-size.patch
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: LennyPenny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: LennyPenny is a maintainer of all touched packages on the master branch.
+Hi,
 
-:x: Pull Request could not be merged (#305350)
+Sorry not easily.
+
+Best Regards
