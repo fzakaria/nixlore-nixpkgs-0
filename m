@@ -1,61 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.pysma: 1.1.2 -> 1.1.9
-Date: Wed, 07 Oct 2026 16:29:51 +0000
-Message-ID: <571402.patch.c93d0659c2d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.pysmartthings: 4.0.1 -> 4.0.3
+Date: Wed, 07 Oct 2026 16:29:52 +0000
+Message-ID: <571402.patch.078187a741a1@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/c93d0659c2d8cf49fefc52b86d5aa4620bdf78cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/078187a741a1b5dece34bf82540031fa38d7f85c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kellerza/pysma/blob/v1.1.9/CHANGELOG.md
+https://github.com/andrewsayre/pysmartthings/releases/tag/v4.0.3
 ---
- pkgs/development/python-modules/pysma/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pysmartthings/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysma/default.nix b/pkgs/development/python-modules/pysma/default.nix
-index 7795900f8957..cb56c2626847 100644
---- a/pkgs/development/python-modules/pysma/default.nix
-+++ b/pkgs/development/python-modules/pysma/default.nix
-@@ -6,6 +6,7 @@
+diff --git a/pkgs/development/python-modules/pysmartthings/default.nix b/pkgs/development/python-modules/pysmartthings/default.nix
+index 217f4efb3492..1b63ccd195af 100644
+--- a/pkgs/development/python-modules/pysmartthings/default.nix
++++ b/pkgs/development/python-modules/pysmartthings/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   aiohttp,
+-  aioresponses,
++  aiointercept,
    buildPythonPackage,
    fetchFromGitHub,
-   jmespath,
-+  modbus-connection,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-@@ -14,14 +15,14 @@
+   mashumaro,
+@@ -18,7 +18,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pysma";
--  version = "1.1.2";
-+  version = "1.1.9";
+   pname = "pysmartthings";
+-  version = "4.0.1";
++  version = "4.0.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kellerza";
-     repo = "pysma";
+   disabled = pythonOlder "3.13";
+@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "andrewsayre";
+     repo = "pysmartthings";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-w+uOmFJkfT0speP5hCdWVwGUbyNlidwunsx3Z9O3X9Q=";
-+    hash = "sha256-7KothJZkq2pZGDEvGoCoOvXUnVRMDihL3GXazIKI+cI=";
+-    hash = "sha256-yxGrtEMWMargZ9i0b4DqxSh/x3pbK1J8unL7goGnURY=";
++    hash = "sha256-CltBrBmyNfCz0Ogpu2/NAZzH6zEk69mhBbanB4h0Abg=";
    };
  
-   postPatch = ''
-@@ -33,9 +34,10 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     aiohttp
--    attrs
-     jmespath
--  ];
-+    modbus-connection
-+  ]
-+  ++ modbus-connection.optional-dependencies.tmodbus;
+   build-system = [ hatchling ];
+@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+   ];
  
    nativeCheckInputs = [
-     aioresponses
+-    aioresponses
++    aiointercept
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
