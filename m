@@ -1,41 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corsix-th: 0.69.2 -> 0.70.1, use Lua 5.5
-Date: Wed, 07 Oct 2026 15:45:52 +0000
-Message-ID: <571365.c6041429420@nixpkgs.nixlore.dev>
-In-Reply-To: <571365@nixpkgs.nixlore.dev>
-References: <571365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 160.5 -> 160.6
+Date: Wed, 07 Oct 2026 15:45:55 +0000
+Message-ID: <571354.c6041430302@nixpkgs.nixlore.dev>
+In-Reply-To: <571354@nixpkgs.nixlore.dev>
+References: <571354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571365#issuecomment-6041429420
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571354#issuecomment-6041430302
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571365`
-Commit: `ffd4fead9c023bf6ca7ec85894ef68a6ce50576b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- corsix-th
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- corsix-th
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- corsix-th
+Should’ve fixed it, I’m attempting to build it now
