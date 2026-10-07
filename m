@@ -1,27 +1,30 @@
-From: "mads256h" <mads256h@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3netsrv: 20220813 -> 20260913
-Date: Wed, 07 Oct 2026 13:26:42 +0000
-Message-ID: <571306.c6038935929@nixpkgs.nixlore.dev>
-In-Reply-To: <571306@nixpkgs.nixlore.dev>
-References: <571306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] technitium-dns-server: 15.5.1 -> 15.6.0
+Date: Wed, 07 Oct 2026 13:29:39 +0000
+Message-ID: <571263.c6038989210@nixpkgs.nixlore.dev>
+In-Reply-To: <571263@nixpkgs.nixlore.dev>
+References: <571263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571306#issuecomment-6038935929
-X-GitHub-Login: mads256h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571263#issuecomment-6038989210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@FabianRig wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: FabianRig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: FabianRig is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 571306`
-Commit: `393b6a87c48a3df6c0da20fc7defaaabb0ebb350`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ps3netsrv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
