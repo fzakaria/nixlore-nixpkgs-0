@@ -1,51 +1,26 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.einops: remove unused test dependencies
-Date: Wed, 07 Oct 2026 16:37:58 +0000
-Message-ID: <571407.patch.40529d79a5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <571407@nixpkgs.nixlore.dev>
-References: <571407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
+Date: Wed, 07 Oct 2026 16:38:25 +0000
+Message-ID: <571327.rc4209477950@nixpkgs.nixlore.dev>
+In-Reply-To: <571327.rc4208697644@nixpkgs.nixlore.dev>
+References: <571327@nixpkgs.nixlore.dev> <571327.rc4208697644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571407/commits/40529d79a5cce3a097451a9f3e3b441adc4df846
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4209477950
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are not executing juypter notebook playbooks (see comment at disabledTestPaths), so we don't need those
----
- pkgs/development/python-modules/einops/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+> @@ -398,24 +361,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optionals (hasFeature "gr-uhd") [ "share/gnuradio/examples/uhd" ]
+>    ++ lib.optionals (hasFeature "gr-qtgui") [ "share/gnuradio/examples/qt-gui" ];
+>  
+> -  # NOTE: Other outputs are disabled due to upstream not using GNU InstallDIrs
+> -  # cmake  module. It's not that bad since it's a development package for most
+> -  # purposes. If closure size needs to be reduced, features should be disabled
+> -  # via an override.
+> -  outputs = [
 
-diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
-index d240ce0c43d9..ffeefb46a57e 100644
---- a/pkgs/development/python-modules/einops/default.nix
-+++ b/pkgs/development/python-modules/einops/default.nix
-@@ -7,13 +7,8 @@
-   hatchling,
- 
-   # tests
--  jupyter,
--  nbconvert,
-   numpy,
--  parameterized,
--  pillow,
-   pytestCheckHook,
--  torch,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -33,13 +28,8 @@ buildPythonPackage (finalAttrs: {
-   build-system = [ hatchling ];
- 
-   nativeCheckInputs = [
--    jupyter
--    nbconvert
-     numpy
--    parameterized
--    pillow
-     pytestCheckHook
--    torch
-     writableTmpDirAsHomeHook
-   ];
- 
+I thought surfacing the output at the top is a good idea, just like how we place `__structuredAttrs` and `strictDeps`. I can also move it back if you wanted :)
