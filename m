@@ -1,17 +1,49 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whisper-cpp: 1.9.2 -> 1.9.5
-Date: Wed, 07 Oct 2026 11:27:06 +0000
-Message-ID: <571274.c6036937555@nixpkgs.nixlore.dev>
-In-Reply-To: <571274@nixpkgs.nixlore.dev>
-References: <571274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
+Date: Wed, 07 Oct 2026 11:27:10 +0000
+Message-ID: <571215.c6036938626@nixpkgs.nixlore.dev>
+In-Reply-To: <571215@nixpkgs.nixlore.dev>
+References: <571215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571274#issuecomment-6036937555
-X-GitHub-Login: jontxux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215#issuecomment-6036938626
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also ran it by hand: `whisper-cli` from `whisper-cpp-vulkan` with the `large-v3-turbo` model on a 30 s Spanish recording of mine. It picked the Vulkan backend (Radeon RX 6800, RADV), finished in under a second and the transcript is what I said in the recording.
+## :x: `nixpkgs-review` result
 
-(English is not my first language; Claude helped me translate this.)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 571215`
+Commit: [`3840167084e78c579204ff4daf8b34fca9596073`](https://github.com/NixOS/nixpkgs/commit/3840167084e78c579204ff4daf8b34fca9596073) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3840167084e78c579204ff4daf8b34fca9596073..pull/571215/head))
+Merge: [`e5fe85264bc972bc65dc1be0d5e92b3035bca071`](https://github.com/NixOS/nixpkgs/commit/e5fe85264bc972bc65dc1be0d5e92b3035bca071)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/37610451682/attempts/1
+
+---
+### `x86_64-linux`
+:x: 2 packages failed to build:
+
+- pineconemc-unwrapped
+- pineconemc
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- pineconemc-unwrapped
+- pineconemc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- pineconemc
+- pineconemc-unwrapped
