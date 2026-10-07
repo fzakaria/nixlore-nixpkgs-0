@@ -1,96 +1,124 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] vmTools: drop Debian 11
-Date: Wed, 07 Oct 2026 23:44:12 +0000
-Message-ID: <571542.patch.73edf962291a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] vmTools: update Debian snapshot timestamps to 20261006T082722Z
+Date: Wed, 07 Oct 2026 23:44:13 +0000
+Message-ID: <571542.patch.64527e4a5d16@nixpkgs.nixlore.dev>
 In-Reply-To: <571542@nixpkgs.nixlore.dev>
 References: <571542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571542/commits/73edf962291af79125aba07e27f36cebd1fd1df8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571542/commits/64527e4a5d16b79f9698fde848ec57ea62a43e48
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian 11 "Bullseye" LTS ended on 2026-08-31.
+This moves Debian 12 to 12.15 and Debian 13 to 13.7.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- doc/build-helpers/special/vm-tools.section.md |  2 --
- doc/release-notes/rl-2611.section.md          |  2 +-
- pkgs/build-support/vm/default.nix             | 22 -------------------
- pkgs/build-support/vm/test.nix                |  2 --
- 4 files changed, 1 insertion(+), 27 deletions(-)
+ pkgs/build-support/vm/default.nix | 56 +++++++++++++++----------------
+ 1 file changed, 28 insertions(+), 28 deletions(-)
 
-diff --git a/doc/build-helpers/special/vm-tools.section.md b/doc/build-helpers/special/vm-tools.section.md
-index f3c576269288..084723db3784 100644
---- a/doc/build-helpers/special/vm-tools.section.md
-+++ b/doc/build-helpers/special/vm-tools.section.md
-@@ -127,8 +127,6 @@ A set of functions that build a predefined set of minimal Linux distributions im
-   * `ubuntu2204x86_64`
-   * `ubuntu2404x86_64`
- * Debian
--  * `debian11i386`
--  * `debian11x86_64`
-   * `debian12i386`
-   * `debian12x86_64`
-   * `debian13i386`
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index e019b9d59c28..8548bf9b87ea 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -151,7 +151,7 @@
-   Additionally, the kernel module tree used inside the VM has been split out of the `kernel` argument into a new `kernelModules` argument (defaulting to `kernel`).
-   Callers that overrode `kernel` with a module tree (e.g. from `pkgs.aggregateModules`) to make extra modules available must now pass it via `kernelModules` instead, keeping `kernel` pointing at a bootable kernel derivation.
- 
--- `vmTools` no longer provides disk images for end-of-life distributions: `fedora42x86_64` has been removed.
-+- `vmTools` no longer provides disk images for end-of-life distributions: `fedora42x86_64`, `debian11i386` and `debian11x86_64` have been removed.
- 
- - The JetBrains IDEs have all been moved to the top-level:
-   - `jetbrains.idea` and `jetbrains.idea-oss` have been renamed to `intellij-idea` and `intellij-idea-oss` respectively.
 diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 574bd195e278..c72b75a14816 100644
+index c72b75a14816..50881e8ab417 100644
 --- a/pkgs/build-support/vm/default.nix
 +++ b/pkgs/build-support/vm/default.nix
-@@ -1415,28 +1415,6 @@ let
-       ];
+@@ -1416,70 +1416,70 @@ let
      };
  
--    debian11i386 = {
--      name = "debian-11.11-bullseye-i386";
--      fullName = "Debian 11.11 Bullseye (i386)";
--      packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bullseye/main/binary-i386/Packages.xz";
--        hash = "sha256-kUg1VBUO6co/5bKloxncta49191oCeF05Hm399+UuDA=";
--      };
--      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
--      packages = commonDebianPackages;
--    };
--
--    debian11x86_64 = {
--      name = "debian-11.11-bullseye-amd64";
--      fullName = "Debian 11.11 Bullseye (amd64)";
--      packagesList = fetchurl {
--        url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bullseye/main/binary-amd64/Packages.xz";
--        hash = "sha256-HDQFREKX6thkcRwY5kvOSBDbY7SDQKL52BGC2fI1rXE=";
--      };
--      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
--      packages = commonDebianPackages;
--    };
--
      debian12i386 = {
-       name = "debian-12.12-bookworm-i386";
-       fullName = "Debian 12.12 Bookworm (i386)";
-diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
-index 80ccbe8db58f..4e0d696fc1bf 100644
---- a/pkgs/build-support/vm/test.nix
-+++ b/pkgs/build-support/vm/test.nix
-@@ -75,8 +75,6 @@ in
-   testAmazon2023Image = makeImageTestScript diskImages.amazon2023x86_64;
+-      name = "debian-12.12-bookworm-i386";
+-      fullName = "Debian 12.12 Bookworm (i386)";
++      name = "debian-12.15-bookworm-i386";
++      fullName = "Debian 12.15 Bookworm (i386)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bookworm/main/binary-i386/Packages.xz";
+-          hash = "sha256-nIijsNoHUYkrL6eiwN4FCLHnJy/Bv/RMvnbMIHvieVI=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/bookworm/main/binary-i386/Packages.xz";
++          hash = "sha256-kAc58601tonSP0qX7i3HlDvrs3Y8fEH5oDBy1jlETk0=";
+         })
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bookworm-backports/main/binary-i386/Packages.xz";
+-          hash = "sha256-/ja7+DNIKc2ZUIXiocTjLbaD2EPsfeyZcd5ndEMapp4=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/bookworm-backports/main/binary-i386/Packages.xz";
++          hash = "sha256-mmG7BkW2ukVZ78fRKVOHMVtfMHl4scuPW8qWYSNoXyw=";
+         })
+       ];
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20261006T082722Z";
+       packages = commonDebianPackages;
+     };
  
-   # Debian-based distros
--  testDebian11i386Image = makeImageTestScript diskImages.debian11i386;
--  testDebian11x86_64Image = makeImageTestScript diskImages.debian11x86_64;
-   testDebian12i386Image = makeImageTestScript diskImages.debian12i386;
-   testDebian12x86_64Image = makeImageTestScript diskImages.debian12x86_64;
-   testDebian13i386Image = makeImageTestScript diskImages.debian13i386;
+     debian12x86_64 = {
+-      name = "debian-12.12-bookworm-amd64";
+-      fullName = "Debian 12.12 Bookworm (amd64)";
++      name = "debian-12.15-bookworm-amd64";
++      fullName = "Debian 12.15 Bookworm (amd64)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bookworm/main/binary-amd64/Packages.xz";
+-          hash = "sha256-PfjQeu3tXmXZhH7foSD6WyFrvY4PfwSN/v5pBeShIBE=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/bookworm/main/binary-amd64/Packages.xz";
++          hash = "sha256-ngtaq7JGWz0uen/if5kThGJ3gz96KCbndnrMz/W1iMU=";
+         })
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/bookworm-backports/main/binary-amd64/Packages.xz";
+-          hash = "sha256-S3NSvw1kX2zxzMh+WYhY58VUR7iLrTEIuXwwSK6itIs=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/bookworm-backports/main/binary-amd64/Packages.xz";
++          hash = "sha256-t0tbvKb0cB32xdtUeTpoRJ+yZ6wQqTFOdhuXKsY7N2A=";
+         })
+       ];
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20261006T082722Z";
+       packages = commonDebianPackages;
+     };
+ 
+     debian13i386 = {
+-      name = "debian-13.2-trixie-i386";
+-      fullName = "Debian 13.2 Trixie (i386)";
++      name = "debian-13.7-trixie-i386";
++      fullName = "Debian 13.7 Trixie (i386)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/trixie/main/binary-i386/Packages.xz";
+-          hash = "sha256-9zozvFZoWiv3wNe9rb+kPwSOgc5G5f4zmNpdoet5A78=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/trixie/main/binary-i386/Packages.xz";
++          hash = "sha256-HoZLBcwazJN3YN3N/Yz3JDR9cbm5np/7ykdos5JjTzQ=";
+         })
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/trixie-backports/main/binary-i386/Packages.xz";
+-          hash = "sha256-hEBAQ73Jnv8zp9YvNXWLEObyrSlQNBNBj/XoofJL7eI=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/trixie-backports/main/binary-i386/Packages.xz";
++          hash = "sha256-YDKi5w1LsFq8GpY7+z6UM5BFB0TRvPIlZTbZ5jei3DU=";
+         })
+       ];
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20261006T082722Z";
+       packages = commonDebianPackages;
+     };
+ 
+     debian13x86_64 = {
+-      name = "debian-13.2-trixie-amd64";
+-      fullName = "Debian 13.2 Trixie (amd64)";
++      name = "debian-13.7-trixie-amd64";
++      fullName = "Debian 13.7 Trixie (amd64)";
+       packagesLists = [
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/trixie/main/binary-amd64/Packages.xz";
+-          hash = "sha256-g7f+tKljUXAC4gxJfzSC8+j0GbiwRZjonv25tYuvxtU=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/trixie/main/binary-amd64/Packages.xz";
++          hash = "sha256-d3jT4/MDt924zg/nyNV0c6B2xr8ujyQfdUIdI5Y1JJg=";
+         })
+         (fetchurl {
+-          url = "https://snapshot.debian.org/archive/debian/20260105T082626Z/dists/trixie-backports/main/binary-amd64/Packages.xz";
+-          hash = "sha256-9OoR36FsyK7MQMLHLFMRJ9O11WKq9JCfGwnprpztxNw=";
++          url = "https://snapshot.debian.org/archive/debian/20261006T082722Z/dists/trixie-backports/main/binary-amd64/Packages.xz";
++          hash = "sha256-0yHZ3aB0k85hHSNQpY62XbTX9FTVGyfVUDtXO70RGao=";
+         })
+       ];
+-      urlPrefix = "https://snapshot.debian.org/archive/debian/20260105T082626Z";
++      urlPrefix = "https://snapshot.debian.org/archive/debian/20261006T082722Z";
+       packages = commonDebianPackages;
+     };
+   };
