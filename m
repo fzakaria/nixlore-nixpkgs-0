@@ -1,19 +1,27 @@
-From: "vaavaav" <vaavaav@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autenticacao-gov-pt-bin: 3.14.0 -> 3.15.0; cleanup
-Date: Tue, 06 Oct 2026 23:45:47 +0000
-Message-ID: <569608.r5435761448@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 00:02:56 +0000
+Message-ID: <569608.c6027800257@nixpkgs.nixlore.dev>
 In-Reply-To: <569608@nixpkgs.nixlore.dev>
 References: <569608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569608#pullrequestreview-5435761448
-X-GitHub-Login: vaavaav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569608#issuecomment-6027800257
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I'm not proficient enough in Nix to comment meaningfully on the code structure, but the changes make sense to me and I've confirmed the update works as expected.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: vaavaav <vaavaav@users.noreply.github.com>
+Command: `nixpkgs-review pr 569608`
+Commit: `dbed9a4c47a964a50a70036628e5e52add30ee3c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- autenticacao-gov-pt-bin
