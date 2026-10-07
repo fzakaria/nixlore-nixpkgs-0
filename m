@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jalaziz" <jalaziz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnx: 1.22.0 -> 1.23.2
-Date: Wed, 07 Oct 2026 21:36:23 +0000
-Message-ID: <564853.merged.1791408983@nixpkgs.nixlore.dev>
-In-Reply-To: <564853@nixpkgs.nixlore.dev>
-References: <564853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
+Date: Wed, 07 Oct 2026 22:02:28 +0000
+Message-ID: <565040.c6047735777@nixpkgs.nixlore.dev>
+In-Reply-To: <565040@nixpkgs.nixlore.dev>
+References: <565040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564853
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#issuecomment-6047735777
+X-GitHub-Login: jalaziz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb6df879b6bedf924deede1575b53735e900d8f.
+@06kellyjac gentle poke on this since you request changes.
