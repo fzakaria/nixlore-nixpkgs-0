@@ -1,85 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.knx-telegram-store: 0.12.0 -> 0.14.0
-Date: Wed, 07 Oct 2026 16:29:32 +0000
-Message-ID: <571402.patch.c4017e471fe0@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.librouteros: 4.1.1 -> 4.2.2
+Date: Wed, 07 Oct 2026 16:29:33 +0000
+Message-ID: <571402.patch.2d4d2a04c037@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/c4017e471fe0f0bfc054c8639a6f1d15d0e25382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/2d4d2a04c0372b2bd226cd7a14ad738210383d1b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/knx-telegram-store/releases/tag/v0.14.0
+https://github.com/luqasz/librouteros/blob/4.2.2/CHANGELOG.rst
 ---
- .../python-modules/knx-telegram-store/default.nix  | 14 ++++++++++++--
- .../knx-telegram-store/preserve-pythonpath.patch   | 13 +++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/knx-telegram-store/preserve-pythonpath.patch
+ .../python-modules/librouteros/default.nix    | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-telegram-store/default.nix b/pkgs/development/python-modules/knx-telegram-store/default.nix
-index 39140fc6b66c..57b1532c72bc 100644
---- a/pkgs/development/python-modules/knx-telegram-store/default.nix
-+++ b/pkgs/development/python-modules/knx-telegram-store/default.nix
-@@ -2,6 +2,7 @@
-   aiosqlite,
-   asyncpg,
-   buildPythonPackage,
-+  defusedxml,
-   fetchFromGitHub,
-   lib,
+diff --git a/pkgs/development/python-modules/librouteros/default.nix b/pkgs/development/python-modules/librouteros/default.nix
+index 1c0eee697fbc..e5e9cd4f2453 100644
+--- a/pkgs/development/python-modules/librouteros/default.nix
++++ b/pkgs/development/python-modules/librouteros/default.nix
+@@ -6,23 +6,28 @@
    pytest-asyncio,
-@@ -13,7 +14,7 @@
+   pytest-xdist,
+   pytestCheckHook,
+-  uv-build,
+   stamina,
++  uv-build,
+   toml,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "knx-telegram-store";
--  version = "0.12.0";
-+  version = "0.14.0";
+ buildPythonPackage rec {
+   pname = "librouteros";
+-  version = "4.1.1";
++  version = "4.2.2";
    pyproject = true;
  
-   __structuredAttrs = true;
-@@ -22,13 +23,22 @@ buildPythonPackage (finalAttrs: {
-     owner = "XKNX";
-     repo = "knx-telegram-store";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-otHKGgWjo8j6jlWlD7ojh/3LGlR41hQQGueCxvocCM4=";
-+    hash = "sha256-1IXoFZ2owTTmV9WEhS8ss5s049ciV4tsnJUHtVQN51c=";
+   src = fetchFromGitHub {
+     owner = "luqasz";
+     repo = "librouteros";
+     tag = version;
+-    hash = "sha256-iqpaHSA+1AuN+VBfDfpxSjl5/g24yjbPmZd+dG32izQ=";
++    hash = "sha256-PbRnHsZSSbr7dkVb3F+1CB5TH30wgoGGXEcRBVjuN5Y=";
    };
  
-+  patches = [
-+    # Preserve PYTHONPATH when calling sys.executable
-+    ./preserve-pythonpath.patch
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build==0.12.*" uv_build
++  '';
 +
-   build-system = [
-     setuptools
+   build-system = [ uv-build ];
+ 
+   dependencies = [ toml ];
+@@ -35,15 +40,8 @@ buildPythonPackage rec {
+     stamina
    ];
  
-+  dependencies = [
-+    defusedxml
-+  ];
-+
-   optional-dependencies = {
-     postgres = [
-       asyncpg
-diff --git a/pkgs/development/python-modules/knx-telegram-store/preserve-pythonpath.patch b/pkgs/development/python-modules/knx-telegram-store/preserve-pythonpath.patch
-new file mode 100644
-index 000000000000..552fdc7f903d
---- /dev/null
-+++ b/pkgs/development/python-modules/knx-telegram-store/preserve-pythonpath.patch
-@@ -0,0 +1,13 @@
-+diff --git a/tests/test_optional_dependencies.py b/tests/test_optional_dependencies.py
-+index 77c0002..affdd05 100644
-+--- a/tests/test_optional_dependencies.py
-++++ b/tests/test_optional_dependencies.py
-+@@ -22,7 +22,7 @@ sys.meta_path.insert(0, BlockSQLAlchemy())
-+ 
-+ def _run_script(script: str) -> None:
-+     env = os.environ.copy()
-+-    env["PYTHONPATH"] = str(_PROJECT_ROOT / "src")
-++    env["PYTHONPATH"] = env["PYTHONPATH"] + f":{_PROJECT_ROOT / 'src'}"
-+     result = subprocess.run(
-+         [sys.executable, "-c", script],
-+         cwd=_PROJECT_ROOT,
+-  disabledTests = [
+-    # Disable tests which require QEMU to run
+-    "test_login"
+-    "test_long_word"
+-    "test_query"
+-    "test_add_then_remove"
+-    "test_add_then_update"
+-    "test_generator_ditch"
+-  ];
++  # Disable tests which require QEMU to run
++  enabledTestPaths = [ "tests/unit" ];
+ 
+   pythonImportsCheck = [ "librouteros" ];
+ 
