@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: use oniguruma over vendored version
-Date: Wed, 07 Oct 2026 14:29:18 +0000
-Message-ID: <571166.c6040128521@nixpkgs.nixlore.dev>
-In-Reply-To: <571166@nixpkgs.nixlore.dev>
-References: <571166@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.dunamai` fails if Git has `withBreakingChanges = true`
+Date: Wed, 07 Oct 2026 14:29:19 +0000
+Message-ID: <571330.c6040128990@nixpkgs.nixlore.dev>
+In-Reply-To: <571330@nixpkgs.nixlore.dev>
+References: <571330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571166#issuecomment-6040128521
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571330#issuecomment-6040128990
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does it a CVE drops and then it's not fixed. So keep an eye on https://nvd.nist.gov/products/cpe/search/results?keyword=cpe:2.3:a:oniguruma_project:oniguruma:6.9.10
+Tagging @jmgilman as the package owner.
