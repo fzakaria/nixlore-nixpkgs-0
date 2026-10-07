@@ -1,58 +1,82 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] aegisub: 3.4.2 -> 3.5.0
-Date: Wed, 07 Oct 2026 08:26:37 +0000
-Message-ID: <571210.c6034039993@nixpkgs.nixlore.dev>
-In-Reply-To: <571210@nixpkgs.nixlore.dev>
-References: <571210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: use system `oniguruma`
+Date: Wed, 07 Oct 2026 08:30:35 +0000
+Message-ID: <571211.c6034103605@nixpkgs.nixlore.dev>
+In-Reply-To: <571211@nixpkgs.nixlore.dev>
+References: <571211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571210#issuecomment-6034039993
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571211#issuecomment-6034103605
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-Command: `nixpkgs-review pr 571210`
-Commit: [`6546ce2975e1b5f2c05ebe71eda4cd71b3a12835`](https://github.com/NixOS/nixpkgs/commit/6546ce2975e1b5f2c05ebe71eda4cd71b3a12835) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6546ce2975e1b5f2c05ebe71eda4cd71b3a12835..pull/571210/head))
-Merge: [`bfbcdb1d713864ff35e691ce337d0c653e7094f9`](https://github.com/NixOS/nixpkgs/commit/bfbcdb1d713864ff35e691ce337d0c653e7094f9)
+Command: `nixpkgs-review pr 571211`
+Commit: [`4a4818cab037b7fa025da4ecc1fc982930914bb1`](https://github.com/NixOS/nixpkgs/commit/4a4818cab037b7fa025da4ecc1fc982930914bb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a4818cab037b7fa025da4ecc1fc982930914bb1..pull/571211/head))
+Merge: [`816c6d84ed6099245d76582f910965510de9803a`](https://github.com/NixOS/nixpkgs/commit/816c6d84ed6099245d76582f910965510de9803a)
 
-Triggered by @wegank (9713184)
-Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/37592915163/attempts/1
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/37591325073/attempts/1
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
   ' \
-  /nix/store/9x91wff9yb3im9idwz092s3gwfrqp8sz-aegisub-3.5.0
+  /nix/store/ff44zn2sjmgaddp1fgsj2dl4l05s4bza-yazi-26.9.1 \
+  /nix/store/6xv6b1bx0fyqpj3x9asgv4g2ac3zdgkg-yazi-26.9.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/cc5blfllbl0x7412dpb8x9skgg1mghll-yazi-26.9.1 \
+  /nix/store/b4zamf9bfvi08c5044j813w3phf3v7z5-yazi-26.9.1
 ```
 - `aarch64-darwin`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
   ' \
-  /nix/store/y2fnzxgaqzmidi6176w29qwd25ysiwb6-aegisub-3.5.0
+  /nix/store/6i6vpwgsr582jdzv5cb99d1ndy1kvxxd-yazi-26.9.1 \
+  /nix/store/j5nhzb85dnffk8zv0yiwwrgjm1hs1srp-yazi-26.9.1
 ```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- aegisub
+  :white_check_mark: 2 packages built:
+
+- yazi-unwrapped
+- yazi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- yazi-unwrapped
+- yazi
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- aegisub
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped
