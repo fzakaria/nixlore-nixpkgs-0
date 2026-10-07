@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-java: fix license
-Date: Wed, 07 Oct 2026 09:33:27 +0000
-Message-ID: <571223.merged.1791365607@nixpkgs.nixlore.dev>
-In-Reply-To: <571223@nixpkgs.nixlore.dev>
-References: <571223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lucidgrasp: init at 1.3.0
+Date: Wed, 07 Oct 2026 09:37:05 +0000
+Message-ID: <571218.c6035211036@nixpkgs.nixlore.dev>
+In-Reply-To: <571218@nixpkgs.nixlore.dev>
+References: <571218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571218#issuecomment-6035211036
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92559d34fc4ee5513c1be6029a8be7b76772ca70.
+please use the default pr template
