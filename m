@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LennyPenny" <LennyPenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] whisparr_3: init at 3.6.2-release.1727
-Date: Wed, 07 Oct 2026 21:13:42 +0000
-Message-ID: <571342.r5448433898@nixpkgs.nixlore.dev>
-In-Reply-To: <571342@nixpkgs.nixlore.dev>
-References: <571342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domoticz: 2026.3 -> 2026.4
+Date: Wed, 07 Oct 2026 21:13:47 +0000
+Message-ID: <571478.c6046973632@nixpkgs.nixlore.dev>
+In-Reply-To: <571478@nixpkgs.nixlore.dev>
+References: <571478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571342#pullrequestreview-5448433898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571478#issuecomment-6046973632
+X-GitHub-Login: LennyPenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+@NixOS/nixpkgs-merge-bot merge
