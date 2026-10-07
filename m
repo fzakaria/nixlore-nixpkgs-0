@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.sensi: 2.2.0 -> 2.2.1
-Date: Wed, 07 Oct 2026 17:37:42 +0000
-Message-ID: <571441.patch.58f9faace8a1@nixpkgs.nixlore.dev>
-In-Reply-To: <571441@nixpkgs.nixlore.dev>
-References: <571441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor: 0.4.9.13 -> 0.4.9.14
+Date: Wed, 07 Oct 2026 17:38:10 +0000
+Message-ID: <571438.r5446052457@nixpkgs.nixlore.dev>
+In-Reply-To: <571438@nixpkgs.nixlore.dev>
+References: <571438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571441/commits/58f9faace8a14606a8770c2a2087bb18cf8f9a32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571438#pullrequestreview-5446052457
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/sensi/package.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/sensi/package.nix b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-index c2fc8581f799..8548ea2bbbe3 100644
---- a/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/sensi/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "iprak";
-   domain = "sensi";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-n9KjZDWyuucNdvPVl34gfye4LrqyasOMiO6M+5Vh4Kw=";
-+    hash = "sha256-RvSj2a2vjdLUCzCjl2xK4gfn8IqJkPCnmCFaMDd16V8=";
-   };
- 
-   postPatch = ''
+Tested basic SOCKS5 functionality alongside a `nixpkgs-review` run on aarch64-darwin.
+Works as expected.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571438`
+Commit: `76c902c5247ca5babc0833824d2c1a041bb514ea`
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- wahay
+
+  ✅ 2 packages built:
+
+- tor
+- onionshare
+
+Reviewed-by: cvengler <cvengler@users.noreply.github.com>
