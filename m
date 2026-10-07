@@ -1,15 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stremio-linux-shell: 1.2.1 -> 1.2.2
-Date: Wed, 07 Oct 2026 21:39:24 +0000
-Message-ID: <571492.merged.1791409164@nixpkgs.nixlore.dev>
-In-Reply-To: <571492@nixpkgs.nixlore.dev>
-References: <571492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfripper: 1.21.2 -> 1.22.0
+Date: Wed, 07 Oct 2026 21:39:43 +0000
+Message-ID: <571380.r5448693454@nixpkgs.nixlore.dev>
+In-Reply-To: <571380@nixpkgs.nixlore.dev>
+References: <571380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571492
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571380#pullrequestreview-5448693454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f48ad27583764370438bb63ea8a8fd36992631bb.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
