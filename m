@@ -1,26 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
-Date: Wed, 07 Oct 2026 18:48:53 +0000
-Message-ID: <571402.rc4210696568@nixpkgs.nixlore.dev>
-In-Reply-To: <571402.patch.8e7470dcbb7b@nixpkgs.nixlore.dev>
-References: <571402@nixpkgs.nixlore.dev> <571402.patch.8e7470dcbb7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
+Date: Wed, 07 Oct 2026 18:50:40 +0000
+Message-ID: <571454.c6044609099@nixpkgs.nixlore.dev>
+In-Reply-To: <571454@nixpkgs.nixlore.dev>
+References: <571454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#discussion_r4210696568
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571454#issuecomment-6044609099
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-> @@ -17,7 +17,7 @@
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "zigpy-znp";
-> -  version = "1.1.0";
-> +  version = "1.1.1";
->    pyproject = true;
->  
->    src = fetchFromGitHub {
+## `nixpkgs-review` result
 
-hash update missing
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571454`
+Commit: `ea8d758c83667ee122acad5991b39f6a9f859899`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- tilemaker
+- osm2pgsql
+- nominatim
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- tilemaker
+- nominatim
+- osm2pgsql
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- osm2pgsql
+- tilemaker
+- nominatim
