@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] qrupdate: 1.2.0 -> 1.3.0, octavePackages.{general,strings,communications}: Updates & fixes
-Date: Wed, 07 Oct 2026 07:40:16 +0000
-Message-ID: <570937.merged.1791358816@nixpkgs.nixlore.dev>
-In-Reply-To: <570937@nixpkgs.nixlore.dev>
-References: <570937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_aegisub_3.4.2_=E2=86=92_3.5.0?=
+Date: Wed, 07 Oct 2026 07:42:58 +0000
+Message-ID: <570748.closed.1791358978@nixpkgs.nixlore.dev>
+In-Reply-To: <570748@nixpkgs.nixlore.dev>
+References: <570748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570937
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570748
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da1878198e3c516382fcbc73df1895f7ba32be46.
+Closed.
