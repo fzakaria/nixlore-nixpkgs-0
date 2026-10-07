@@ -1,63 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.pyblackbird: 0.6 -> 0.10
-Date: Wed, 07 Oct 2026 16:29:43 +0000
-Message-ID: <571402.patch.896e9f8b6d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.pycoolmasternet-async: 0.2.4 -> 0.2.6
+Date: Wed, 07 Oct 2026 16:29:44 +0000
+Message-ID: <571402.patch.23d06ebff500@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/896e9f8b6d46ce11c31cf8bc9d90a916f18e51ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/23d06ebff5008d3131f0e5c5de8ab59928a6251e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/koolsb/pyblackbird/releases/tag/0.10
 ---
- .../python-modules/pyblackbird/default.nix    | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../python-modules/pycoolmasternet-async/default.nix   | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyblackbird/default.nix b/pkgs/development/python-modules/pyblackbird/default.nix
-index b8689e83a0d7..6409bc53c1b0 100644
---- a/pkgs/development/python-modules/pyblackbird/default.nix
-+++ b/pkgs/development/python-modules/pyblackbird/default.nix
-@@ -2,29 +2,28 @@
-   lib,
+diff --git a/pkgs/development/python-modules/pycoolmasternet-async/default.nix b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
+index f8018b98ab1d..d0dd7060d33f 100644
+--- a/pkgs/development/python-modules/pycoolmasternet-async/default.nix
++++ b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
+@@ -3,21 +3,25 @@
    buildPythonPackage,
    fetchFromGitHub,
--  pyserial,
--  pyserial-asyncio,
-+  serialx,
-+  setuptools,
-+  pytestCheckHook,
+   setuptools,
++  setuptools-scm,
  }:
  
  buildPythonPackage rec {
-   pname = "pyblackbird";
--  version = "0.6";
--  format = "setuptools";
-+  version = "0.10";
-+  pyproject = true;
+   pname = "pycoolmasternet-async";
+-  version = "0.2.4";
++  version = "0.2.6";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "koolsb";
-     repo = "pyblackbird";
-     tag = version;
--    hash = "sha256-+ehzrr+RrwFKOOuxBq3+mwnuMPxZFV4QTZG1IRgsbLc=";
-+    hash = "sha256-0XkHSRLHKAaem9qMr4Qac1YA2txci/SDgA0kfXMeiM0=";
+     owner = "OnFreund";
+     repo = "pycoolmasternet-async";
+     tag = "v${version}";
+-    hash = "sha256-C2JNAg7FdZ0Sfr7HGCQaBOQdWbeDtpBIIhCq3Htsx84=";
++    hash = "sha256-4UZdFQ/4+hHAv4zu5A4w/Lcnbtdul8cDvL3YYUgJ8AE=";
    };
  
--  propagatedBuildInputs = [
--    pyserial
--    pyserial-asyncio
--  ];
-+  build-system = [ setuptools ];
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
  
--  # Test setup try to create a serial port
--  doCheck = false;
-+  dependencies = [ serialx ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pyblackbird" ];
- 
+   # no tests implemented
+   doCheck = false;
