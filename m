@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: 2.72.2 -> 2.73.0
-Date: Wed, 07 Oct 2026 03:20:28 +0000
-Message-ID: <571165.patch.3f40e2584ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <571165@nixpkgs.nixlore.dev>
-References: <571165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel-language-server: use openssl over vendored version
+Date: Wed, 07 Oct 2026 03:23:38 +0000
+Message-ID: <571148.rc4202746301@nixpkgs.nixlore.dev>
+In-Reply-To: <571148.rc4202699867@nixpkgs.nixlore.dev>
+References: <571148@nixpkgs.nixlore.dev> <571148.rc4202699867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571165/commits/3f40e2584ea6f05d22c187d2334a7f81bf93f61e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571148#discussion_r4202746301
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/st/steel-language-server/package.nix b/pkgs/by-name/st/steel-language-server/package.nix
+> @@ -14,11 +15,15 @@ rustPlatform.buildRustPackage {
+>      postPatch
+>      ;
+>  
+> +  env.OPENSSL_NO_VENDOR = 1;
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index c1faeb19d227..6b58c693e0d5 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "chezmoi";
--  version = "2.72.2";
-+  version = "2.73.0";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ne64WoPZ+pICSG78jI63NjxaR9cTveFQFlA42VOHxzw=";
-+    hash = "sha256-AqwWZExlbPCSUM5kwzfkf/+dNVC5CRNwUK3flpbrjJw=";
-   };
- 
--  vendorHash = "sha256-xp5wzXAEF6qaxdCU2NGlD36ltGsTnxlfrneBAtTN+g4=";
-+  vendorHash = "sha256-/y93llHXz/pSA0BgOTmT8s83RR/EJb/wzFqguEEuy/Q=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+its the same thing.... no thanks.
+```
+rg "OPENSSL_NO_VENDOR = true" | wc -l 
+      92
+rg "OPENSSL_NO_VENDOR = 1" | wc -l 
+      83
+```
+both are equally valid ;)
