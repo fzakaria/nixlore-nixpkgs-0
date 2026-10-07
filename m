@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.tuya-device-handlers: 0.0.27 -> 0.0.31
-Date: Wed, 07 Oct 2026 16:30:07 +0000
-Message-ID: <571402.patch.d640573a8a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.uiprotect: 16.14.1 -> 23.0.1
+Date: Wed, 07 Oct 2026 16:30:08 +0000
+Message-ID: <571402.patch.3ab8f9db2966@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/d640573a8a76475486943328ab8cb49054e75adf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/3ab8f9db29660999032f5af67af741f57f6841a5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/tuya-device-handlers/releases/tag/v0.0.31
+https://github.com/uilibs/uiprotect/blob/v23.0.1/CHANGELOG.md
 ---
- .../python-modules/tuya-device-handlers/default.nix           | 4 ++--
+ pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tuya-device-handlers/default.nix b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-index 6235485e20e8..63ea83f189ee 100644
---- a/pkgs/development/python-modules/tuya-device-handlers/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-handlers/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 49b54d3e2745..dc28f55f7160 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -39,14 +39,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "tuya-device-handlers";
--  version = "0.0.27";
-+  version = "0.0.31";
+   pname = "uiprotect";
+-  version = "16.14.1";
++  version = "23.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "tuya-device-handlers";
+     owner = "uilibs";
+     repo = "uiprotect";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-O5rRzUrNEQvaX4BK+n8V8/tWXHwmf0ZiJ9LEBOFY5eo=";
-+    hash = "sha256-p9/PVw4QgVvqFKGJw/xQihBSbwxBVvErPaXvVyjm0z4=";
+-    hash = "sha256-LY8q3SHImyo/T7jYNThg2aYUWzY2y24L8cy94ZDfvCc=";
++    hash = "sha256-xpp55ROfErXDk/+rbowGTEHvl6DTbTToC0b0GwNyGvg=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ poetry-core ];
