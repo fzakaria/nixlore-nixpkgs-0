@@ -1,31 +1,47 @@
-From: "RTUnreal" <unreal@rtinf.net>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot-with-plugins: passthrough meta
-Date: Wed, 07 Oct 2026 16:04:02 +0000
-Message-ID: <571385.patch.790a7a97d582@nixpkgs.nixlore.dev>
-In-Reply-To: <571385@nixpkgs.nixlore.dev>
-References: <571385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] lib45d: gcc153 fix
+Date: Wed, 07 Oct 2026 16:04:55 +0000
+Message-ID: <571386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571385/commits/790a7a97d582e4c5a39da385c086448cef257b9e
-X-GitHub-Login: RTUnreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571386
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/buildbot/master.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-index 8be52f704a3c..8ad4ceb1d98b 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/master.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-@@ -48,7 +48,7 @@ let
-     plugins:
-     buildPythonApplication rec {
-       pname = "${buildbot.pname}-with-plugins";
--      inherit (buildbot) version;
-+      inherit (buildbot) version meta;
-       pyproject = false;
- 
-       dontUnpack = true;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571386
+base-commit: 018d9c44b597691ab166ccbb8a05f14399f68a19
