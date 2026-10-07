@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rover: 2026.2.1 -> 2026.2.3
-Date: Wed, 07 Oct 2026 11:48:00 +0000
-Message-ID: <570745.c6037257127@nixpkgs.nixlore.dev>
-In-Reply-To: <570745@nixpkgs.nixlore.dev>
-References: <570745@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored copies of libgit2 in Rust crates
+Date: Wed, 07 Oct 2026 11:50:08 +0000
+Message-ID: <570939.c6037289727@nixpkgs.nixlore.dev>
+In-Reply-To: <570939@nixpkgs.nixlore.dev>
+References: <570939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570745#issuecomment-6037257127
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570939#issuecomment-6037289727
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+`cargo-geiger` uses a version of `libgit2-sys` too old for our `libgit2`
