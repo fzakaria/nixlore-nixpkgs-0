@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] romm: fix reported version
-Date: Wed, 07 Oct 2026 03:26:40 +0000
-Message-ID: <571163.c6030270313@nixpkgs.nixlore.dev>
-In-Reply-To: <571163@nixpkgs.nixlore.dev>
-References: <571163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utpm: use libgit2 over vendored version
+Date: Wed, 07 Oct 2026 03:30:05 +0000
+Message-ID: <571123.c6030305124@nixpkgs.nixlore.dev>
+In-Reply-To: <571123@nixpkgs.nixlore.dev>
+References: <571123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163#issuecomment-6030270313
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571123#issuecomment-6030305124
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571163 --package nixosTests.romm`
-Commit: `060ffd2f2c2718d22e1aea2caf002e3433385d89`
+Command: `nixpkgs-review pr 571123 --tests`
+Commit: `668e4550eeb87de7b57fb89eb6f000ea2ad993df`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  ✅ 1 package built:
 
-- nixosTests.romm
+- utpm
