@@ -1,118 +1,64 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ipe: use Lua 5.5
+Subject: [PATCH 0/2] modsecurity_standalone: 2.9.12 -> 2.9.15, use Lua 5.5
 Date: Wed, 07 Oct 2026 15:18:00 +0000
-Message-ID: <571362.patch.2284e68c3914@nixpkgs.nixlore.dev>
-In-Reply-To: <571362@nixpkgs.nixlore.dev>
-References: <571362@nixpkgs.nixlore.dev>
+Message-ID: <571363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571362/commits/2284e68c3914c535b21e18e128af7fa46019c0e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571363
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Select Lua 5.5 instead of the generic Lua 5.2 compatibility input.
-ipe 7.2.30's C++ Lua bindings already compile against Lua 5.5, but two
-of its Lua scripts reassign generic for-loop variables, which Lua 5.5
-makes read-only. With Lua 5.5 the GUI aborted at startup in main.lua,
-and the update-styles script failed to load.
+Update ModSecurity v2 and move its optional Lua support from the 5.2 compatibility input to Lua 5.5, which 2.9.13 supports ([#3527](https://github.com/owasp-modsecurity/ModSecurity/pull/3527)).
 
-Copy the loop variables into locals before reassigning them. This is
-the change upstream made to main.lua for the 7.3.1 beta, vendored
-because that commit does not apply to 7.2.30. Upstream has not fixed
-update-styles.lua yet.
+2.9.15 fixes GHSA-cxqf-vgrr-xxrv, GHSA-2vqc-36qp-ccmw, GHSA-jx3r-phvx-2jmj, GHSA-qrch-pjfr-9g47, GHSA-4j47-8qcr-jf59 and GHSA-5pww-8rfg-9crf, so the version bump commit is worth backporting on its own. Other changes worth knowing about:
+- 2.9.13 removed the NGINX connector, so the `nginx` output (a copy of the source tree for building it) is dropped. Nothing in Nixpkgs uses it; `nginxModules.modsecurity` uses libmodsecurity 3.x.
+- 2.9.14 removed the deprecated `REQBODY_PROCESSOR_ERROR` and `REQBODY_PROCESSOR_ERROR_MSG` variables.
+- libinjection is now a submodule.
 
-https://github.com/otfried/ipe/commit/4c4f13ddd70f4c1d56470a455df596b9c59ae8fd
+Lua stays off by default, so the default package doesn't change from the Lua switch.
 
-Built on x86_64-linux; libipelua links liblua.so.5.5 and all 23 installed
-Lua files pass luac -p. ipescript ran a probe reporting Lua 5.5 with
-working ipe bindings, the GUI started offscreen with IPELETPATH and
-IPESTYLES set without Lua errors, and `ipescript update-styles` updated a
-copy of the bundled ipe_logo.ipe.
+Changelogs: [2.9.13](https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.13), [2.9.14](https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.14), [2.9.15](https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.15).
 
-Related to NixOS/nixpkgs#570322.
+Related to #570322.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Built on x86_64-linux with Lua off and on, at both commits; the upstream check and `mlogc` version check passed. With `luaSupport = true`, Apache httpd 2.4.69 loaded `mod_security2.so` with a `SecRuleScript` rule using `m.getvar`: a matching request got 403 and logged "ModSecurity rule executed with Lua 5.5", a non-matching one got 200.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+PR description assisted by Claude Code (Claude Opus 5.5).
+
 ---
- .../ip/ipe/lua55-for-loop-variables.patch     | 38 +++++++++++++++++++
- pkgs/by-name/ip/ipe/package.nix               |  7 +++-
- 2 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ip/ipe/lua55-for-loop-variables.patch
-
-diff --git a/pkgs/by-name/ip/ipe/lua55-for-loop-variables.patch b/pkgs/by-name/ip/ipe/lua55-for-loop-variables.patch
-new file mode 100644
-index 000000000000..56ff1f8a138e
---- /dev/null
-+++ b/pkgs/by-name/ip/ipe/lua55-for-loop-variables.patch
-@@ -0,0 +1,38 @@
-+diff --git a/scripts/update-styles.lua b/scripts/update-styles.lua
-+index 1265fcf..910f1a4 100644
-+--- a/scripts/update-styles.lua
-++++ b/scripts/update-styles.lua
-+@@ -20,7 +20,8 @@ local home = os.getenv("HOME")
-+ 
-+ if ipestyles then
-+   styleDirs = { "." }
-+-  for w in string.gmatch(ipestyles, "[^:;]+") do
-++  for dir in string.gmatch(ipestyles, "[^:;]+") do
-++    local w = dir
-+     if w == "_" then w = config.system_styles end
-+     styleDirs[#styleDirs + 1] = w
-+   end
-+diff --git a/src/ipe/lua/main.lua b/src/ipe/lua/main.lua
-+index 7f724bb..07de184 100644
-+--- a/src/ipe/lua/main.lua
-++++ b/src/ipe/lua/main.lua
-+@@ -363,7 +363,8 @@ local home = os.getenv("HOME")
-+ local ipeletpath = os.getenv("IPELETPATH")
-+ if ipeletpath then
-+   config.ipeletDirs = {}
-+-  for w in string.gmatch(ipeletpath, prefs.fname_pattern) do
-++  for ipelet in string.gmatch(ipeletpath, prefs.fname_pattern) do
-++    local w = ipelet
-+     if w == "_" then w = config.system_ipelets end
-+     if w:sub(1,4) == "ipe:" then
-+       w = config.ipedrive .. w:sub(5)
-+@@ -388,7 +389,8 @@ end
-+ local ipestyles = os.getenv("IPESTYLES")
-+ if ipestyles then
-+   config.styleDirs = {}
-+-  for w in string.gmatch(ipestyles, prefs.fname_pattern) do
-++  for dir in string.gmatch(ipestyles, prefs.fname_pattern) do
-++    local w = dir
-+     if w == "_" then w = config.system_styles end
-+     if w:sub(1,4) == "ipe:" then
-+       w = config.ipedrive .. w:sub(5)
-diff --git a/pkgs/by-name/ip/ipe/package.nix b/pkgs/by-name/ip/ipe/package.nix
-index 95e16bb49303..6beaaefadcb0 100644
---- a/pkgs/by-name/ip/ipe/package.nix
-+++ b/pkgs/by-name/ip/ipe/package.nix
-@@ -13,7 +13,7 @@
-   libjpeg,
-   libpng,
-   libspiro,
--  lua5,
-+  lua5_5,
-   qt6Packages,
-   texliveSmall,
-   qhull,
-@@ -40,6 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://salsa.debian.org/science-team/ipe/-/raw/e6dc9db1e2d889e86bfa21a95775e778f82ae802/debian/patches/0002-include-stding.patch";
-       hash = "sha256-E5F7+qL0ZFTkfixO2+yIhNvKZKW0kltkHDfN+EcB/w8=";
-     })
-+    # Backport of https://github.com/otfried/ipe/commit/4c4f13ddd70f4c1d56470a455df596b9c59ae8fd,
-+    # extended to update-styles.lua
-+    ./lua55-for-loop-variables.patch
-   ];
- 
-   nativeBuildInputs = [
-@@ -56,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libpng
-     libspiro
--    lua5
-+    lua5_5
-   ]
-   ++ (with qt6Packages; [
-     qtbase
+GitHub: https://github.com/NixOS/nixpkgs/pull/571363
+base-commit: 00c50f8dc7701b234729cd0f6dea57bcd2c6d5d8
