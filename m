@@ -1,31 +1,29 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vllm-tt-plugin: init at 0.1.0-unstable-2026-10-09
-Date: Wed, 07 Oct 2026 14:06:32 +0000
-Message-ID: <569767.rc4207896641@nixpkgs.nixlore.dev>
-In-Reply-To: <569767.rc4207865818@nixpkgs.nixlore.dev>
-References: <569767@nixpkgs.nixlore.dev> <569767.rc4207865818@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 14:28:19 +0000
+Message-ID: <569767.c6040109132@nixpkgs.nixlore.dev>
+In-Reply-To: <569767@nixpkgs.nixlore.dev>
+References: <569767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#discussion_r4207896641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569767#issuecomment-6040109132
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm-tt-plugin/default.nix b/pkgs/development/python-modules/vllm-tt-plugin/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    owner = "tenstorrent";
-> +    repo = "vllm-tt-plugin";
-> +    rev = "3506696ccada3881862a5fc52cebe10ab5becf4c";
-> +    hash = "sha256-ZJw8/PEsFYMsSBAihKjHhf0lb+XT8L/PCTkK7Pu46PI=";
-> +  };
-> +
-> +  patches = lib.optionals (vllmVersion == "0.28") [ 
-> +    ./vllm-0.28.patch
+## `nixpkgs-review` result
 
-Hi,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-nop is going to use 0.29 by default.
+Command: `nixpkgs-review pr 569767`
+Commit: `3381dcdf4e362f55732e5e91d0267ffd180a94ca`
 
-Best Regards
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.ttnn
+- python313Packages.vllm-tt-plugin
+- python314Packages.ttnn
