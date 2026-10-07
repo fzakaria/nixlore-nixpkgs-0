@@ -1,49 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jontxux" <jontxux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
-Date: Wed, 07 Oct 2026 12:46:31 +0000
-Message-ID: <571215.c6038210256@nixpkgs.nixlore.dev>
-In-Reply-To: <571215@nixpkgs.nixlore.dev>
-References: <571215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlnavigator: 0.6.3 -> 0.8.20
+Date: Wed, 07 Oct 2026 12:47:55 +0000
+Message-ID: <571307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215#issuecomment-6038210256
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571307
+X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changelog: https://github.com/bscan/PerlNavigator/blob/v0.8.20/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Upstream now builds the server with webpack and `bin` points at `server/dist/serverMain.js`, so `npmBuildScript` changes from `compile` to `package`; with `compile` the package builds but the wrapper points at a file that does not exist.
 
-Command: `nixpkgs-review pr 571215`
-Commit: [`417ebd1cbbb3818092ab1ce9ecc29eb4f3432710`](https://github.com/NixOS/nixpkgs/commit/417ebd1cbbb3818092ab1ce9ecc29eb4f3432710) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/417ebd1cbbb3818092ab1ce9ecc29eb4f3432710..pull/571215/head))
-Merge: [`69daf24fb0d2ec6023804bf9bd0d0cba4f916cd0`](https://github.com/NixOS/nixpkgs/commit/69daf24fb0d2ec6023804bf9bd0d0cba4f916cd0)
+`server/package.json` gained `typescript` as a dev dependency, which made the output grow from 6 to 76 MiB. It is only needed at build time, so `postInstall` removes it (and `@types`) from the installed `server/node_modules`; the output is 10 MiB.
 
-Triggered by @sheeeng (305414)
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/37620964687/attempts/1
+Tested on x86_64-linux, by hand in Vim (yegappan/lsp) on a two-file Perl project, comparing with 0.6.3:
 
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+- the syntax error is reported as a diagnostic
+- hover on a sub from another module shows `(subroutine) Mi::saluda`
+- go to definition opens the module, the same as 0.6.3
 
-- pineconemc-unwrapped
-- pineconemc
+One behaviour difference found with a scripted LSP client: with `use lib '.'` (a relative `@INC` entry) 0.8.20 does not resolve definitions in other files, while 0.6.3 did. With an absolute path such as `use lib "$FindBin::Bin/lib"` both versions agree. The server published on npm (`perlnavigator-server` 0.8.20) behaves the same, so it is upstream behaviour and not the packaging.
 
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
+I do not write Perl myself; I am sending this because the package has no maintainer and its last version bump was in 2023. I used Claude Code (claude-opus-5-5) to adapt the build, write the LSP test client and this description; I reviewed the diff and did the Vim testing myself.
 
-- pineconemc-unwrapped
-- pineconemc
+## Things done
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- pineconemc
-- pineconemc-unwrapped
+GitHub: https://github.com/NixOS/nixpkgs/pull/571307
+base-commit: f5fce10d0ebd5aede300ec7303f01310d00bbe86
