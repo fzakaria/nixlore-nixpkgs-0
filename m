@@ -1,21 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 07 Oct 2026 11:03:31 +0000
-Message-ID: <567960.c6036571818@nixpkgs.nixlore.dev>
-In-Reply-To: <567960@nixpkgs.nixlore.dev>
-References: <567960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
+Date: Wed, 07 Oct 2026 12:52:37 +0000
+Message-ID: <567590.rc4207100049@nixpkgs.nixlore.dev>
+In-Reply-To: <567590.rc4195150875@nixpkgs.nixlore.dev>
+References: <567590@nixpkgs.nixlore.dev> <567590.rc4195150875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6036571818
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4207100049
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `lld_21` issue #571232 should be addressed before 26.11 releases.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2446,6 +2450,8 @@ with pkgs;
+>  
+>    marimo = with python3Packages; toPythonApplication marimo;
+>  
+> +  mcp-atlassian = with python3Packages; toPythonApplication mcp-atlassian;
 
-- #571232
+Move `pkgs/development/python-modules/mcp-attlassian` to `pkgs/by-name/mc/mcp-attlassian` (default.nix -> package.nix) and remove the entry from `pkgs/top-level/all-packages.nix`.
 
-If the upstream doesn't backport the fix to `lld_21` in time, we could fetch the patch for `lld_21`.
+> Also, where do I learn more about such best-practices?
 
-Update: Issue #571232 is addressed by `staging` PR #568680, and the fix will land `master` with PR #571813
+I don't or just look at other accepted PRs or codes merged in? maybe? In this case there lots of packages match above are defined in this way.
+https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+buildPythonApplication+path%3Apkgs%2Fby-name&type=code
