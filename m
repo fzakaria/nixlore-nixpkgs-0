@@ -1,45 +1,27 @@
-From: "wt" <wt@qkzy.net>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] qingjian: drop unnecessary rec (nixf-diagnose sema)
-Date: Wed, 07 Oct 2026 05:45:27 +0000
-Message-ID: <571185.patch.858b5c8bf6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <571185@nixpkgs.nixlore.dev>
-References: <571185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.20.0 -> 1.21.0
+Date: Wed, 07 Oct 2026 05:46:23 +0000
+Message-ID: <571090.c6031818479@nixpkgs.nixlore.dev>
+In-Reply-To: <571090@nixpkgs.nixlore.dev>
+References: <571090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/858b5c8bf6cac22c75d224115073c7c5ca5a8bd9
-X-GitHub-Login: Aozora-Wings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571090#issuecomment-6031818479
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fc/fcitx5-qingjian/package.nix | 2 +-
- pkgs/by-name/qi/qingjian-server/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fc/fcitx5-qingjian/package.nix b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
-index 4e8835995f49..28e371fea82d 100644
---- a/pkgs/by-name/fc/fcitx5-qingjian/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
-@@ -13,7 +13,7 @@
-   fetchFromGitHub,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   strictDeps = true;
-   __structuredAttrs = true;
-   pname = "fcitx5-qingjian";
-diff --git a/pkgs/by-name/qi/qingjian-server/package.nix b/pkgs/by-name/qi/qingjian-server/package.nix
-index 4a8c9a96b398..09e4b32b8991 100644
---- a/pkgs/by-name/qi/qingjian-server/package.nix
-+++ b/pkgs/by-name/qi/qingjian-server/package.nix
-@@ -16,7 +16,7 @@
-   fetchFromGitHub,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage {
-   strictDeps = true;
-   __structuredAttrs = true;
-   pname = "qingjian-server";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571090`
+Commit: `055690a6dca1f522b472945614b64f298cec4a60`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- hyperfine
