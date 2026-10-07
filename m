@@ -1,10 +1,12 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "Jon Bergerandi" <jonbergerandi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] newsraft: 0.37 -> 0.38
-Date: Wed, 07 Oct 2026 09:09:40 +0000
-Message-ID: <571227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newsraft: 0.37 -> 0.38
+Date: Wed, 07 Oct 2026 09:09:41 +0000
+Message-ID: <571227.patch.7295256fbbf5@nixpkgs.nixlore.dev>
+In-Reply-To: <571227@nixpkgs.nixlore.dev>
+References: <571227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571227/commits/7295256fbbf54401ab983320b1572a73fef42b56
 X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://codeberg.org/newsraft/newsraft/releases/tag/newsraft-0.38
 
-Bugfix release (pager position reset, tab-indented lines drifting in the HTML pager, terminal resize detection) plus a new `toggle-read-menu` action.
-
-Version and hash were bumped with `nix-update`. I used Claude Code (claude-opus-5-5) to drive the update and to write this description; I reviewed the diff and tested the resulting binary myself with my own feeds.
-
-Also built on aarch64-linux (Raspberry Pi 4) and checked there that `-e reload-all` fetches a real feed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571227
-base-commit: e8e3eaf8a484e2a23b8cfe5d5a452ce5f640d245
+ pkgs/by-name/ne/newsraft/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/newsraft/package.nix b/pkgs/by-name/ne/newsraft/package.nix
+index 1b62b923904c..663cfb5d0afb 100644
+--- a/pkgs/by-name/ne/newsraft/package.nix
++++ b/pkgs/by-name/ne/newsraft/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "newsraft";
+-  version = "0.37";
++  version = "0.38";
+ 
+   src = fetchFromCodeberg {
+     owner = "newsraft";
+     repo = "newsraft";
+     rev = "newsraft-${finalAttrs.version}";
+-    hash = "sha256-vbAS/iN6cfsjsx7IZebDLzdV0DH18uzjXGolIHPIuNI=";
++    hash = "sha256-rYiCD3mzNNiSra25VgiFl01cRYfHo/2E+j1N8RiJAkM=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
