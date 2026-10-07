@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatten-references-graph: split_paths always returns all three keys
-Date: Wed, 07 Oct 2026 14:14:12 +0000
-Message-ID: <570081.merged.1791382452@nixpkgs.nixlore.dev>
-In-Reply-To: <570081@nixpkgs.nixlore.dev>
-References: <570081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages.clang: remove Perl and Python from out and lib for the Darwin bootstrap
+Date: Wed, 07 Oct 2026 14:20:36 +0000
+Message-ID: <570320.c6039960920@nixpkgs.nixlore.dev>
+In-Reply-To: <570320@nixpkgs.nixlore.dev>
+References: <570320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570081
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570320#issuecomment-6039960920
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f442513d21c660f564bb93b5266aac9fb58a675e.
+Thanks for the fix and the quick merge, Darwin remains a bit of a blind spot for me and I don't have much time for followups at the moment.
