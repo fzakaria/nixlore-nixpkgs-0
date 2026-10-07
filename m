@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: 4.3.0 -> 4.4.0
-Date: Wed, 07 Oct 2026 21:40:14 +0000
-Message-ID: <571394.r5448699050@nixpkgs.nixlore.dev>
-In-Reply-To: <571394@nixpkgs.nixlore.dev>
-References: <571394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-stack: 0.1.1 -> 0.2.1
+Date: Wed, 07 Oct 2026 21:40:25 +0000
+Message-ID: <571486.r5448700954@nixpkgs.nixlore.dev>
+In-Reply-To: <571486@nixpkgs.nixlore.dev>
+References: <571486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571394#pullrequestreview-5448699050
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571486#pullrequestreview-5448700954
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: antoineco <antoineco@users.noreply.github.com>
