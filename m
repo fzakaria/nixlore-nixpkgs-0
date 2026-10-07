@@ -1,45 +1,58 @@
-From: "Stanislaw Pitucha" <git@viraptor.info>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] swift-build: patch hardcoded paths
-Date: Wed, 07 Oct 2026 04:16:44 +0000
-Message-ID: <571174.patch.dba40ea0155d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sigtool2: init at 0.2.1
+Date: Wed, 07 Oct 2026 04:16:45 +0000
+Message-ID: <571174.patch.17cde59c7ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <571174@nixpkgs.nixlore.dev>
 References: <571174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571174/commits/dba40ea0155d157790147ec3a1e458f15fcaf5b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571174/commits/17cde59c7ba9174c6df34ade09ba1ed8057094b1
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift/by-name/sw/swift-build/package.nix   | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../darwin/by-name/si/sigtool2/package.nix    | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/by-name/si/sigtool2/package.nix
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-index e13b8b65de2f..bcc4cacde24e 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-@@ -25,6 +25,7 @@
-   xcbuild,
-   swift_release,
-   swift_sources,
-+  re-derq,
- }:
- 
- let
-@@ -96,6 +97,14 @@ stdenv.mkDerivation (finalAttrs: {
-     # Use the path to `swift` to find the plugin server binary
-     substituteInPlace Sources/SWBCore/Settings/Settings.swift \
-       --replace-fail '\(toolchain.path.str)/usr/bin/swift-plugin-server' ${lib.getExe' swift.swiftc "swift-plugin-server"}
-+    substituteInPlace Sources/SWBTaskConstruction/TaskProducers/OtherTaskProducers/GeneratedFilesTaskProducer.swift \
-+      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
-+    substituteInPlace Sources/SwiftBuildTestSupport/CoreQualificationTester.swift \
-+      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
-+    substituteInPlace Tests/SWBTaskConstructionTests/PlatformTaskConstructionTests.swift \
-+      --replace-fail '/usr/bin/derq' ${lib.getExe re-derq}
-+    substituteInPlace Sources/SWBCore/SpecImplementations/Tools/MkdirTool.swift \
-+      --replace-fail '/bin/mkdir' 'mkdir'
-   '';
- 
-   strictDeps = true;
+diff --git a/pkgs/os-specific/darwin/by-name/si/sigtool2/package.nix b/pkgs/os-specific/darwin/by-name/si/sigtool2/package.nix
+new file mode 100644
+index 000000000000..ca3318e8d3da
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/si/sigtool2/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  libplist,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "sigtool";
++  version = "0.2.2";
++
++  src = fetchFromGitHub {
++    owner = "nix-community";
++    repo = "sigtool";
++    rev = "v${version}";
++    sha256 = "sha256-czprDpXy+wflnzqIeCIqxwPewYIYv8xlKzRp6eEhcqw=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl libplist ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "Tool for working with embedded signatures in Mach-O files";
++    homepage = "https://github.com/thefloweringash/sigtool";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    mainProgram = "sigtool";
++  };
++}
