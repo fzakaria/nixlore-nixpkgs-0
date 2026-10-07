@@ -1,51 +1,42 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripser: fix license
-Date: Wed, 07 Oct 2026 09:32:51 +0000
-Message-ID: <571234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripser: fix license
+Date: Wed, 07 Oct 2026 09:32:52 +0000
+Message-ID: <571234.patch.50755d85ae87@nixpkgs.nixlore.dev>
+In-Reply-To: <571234@nixpkgs.nixlore.dev>
+References: <571234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571234/commits/50755d85ae87ec9b49d074d6baee69f71aee0d70
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Ripser/ripser/tree/v1.2.1#license
-
-Related to https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571234
-base-commit: fed5f36a7aea65e624b14c4ca490834dc997d1fb
+ pkgs/by-name/ri/ripser/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ri/ripser/package.nix b/pkgs/by-name/ri/ripser/package.nix
+index 0246723e5882..67ebcc82a29f 100644
+--- a/pkgs/by-name/ri/ripser/package.nix
++++ b/pkgs/by-name/ri/ripser/package.nix
+@@ -55,7 +55,17 @@ stdenv.mkDerivation {
+     description = "Lean C++ code for the computation of Vietoris–Rips persistence barcodes";
+     mainProgram = "ripser";
+     homepage = "https://github.com/Ripser/ripser";
+-    license = lib.licenses.lgpl3;
++    license =
++      with lib.licenses;
++      AND [
++        mit
++        {
++          fullName = "Ripser extra clause";
++          url = "https://github.com/Ripser/ripser/blob/v${version}/CONTRIBUTING.txt";
++          licenseType = "simple";
++          free = true;
++        }
++      ];
+     maintainers = with lib.maintainers; [ erikryb ];
+     platforms = lib.platforms.linux;
+   };
