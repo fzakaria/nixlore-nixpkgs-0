@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroc-ice: 3.7.10 -> 3.7.11; fix GCC build failure
-Date: Wed, 07 Oct 2026 19:51:35 +0000
-Message-ID: <570300.c6045635280@nixpkgs.nixlore.dev>
-In-Reply-To: <570300@nixpkgs.nixlore.dev>
-References: <570300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tikz-editor: 0.5.2 -> 0.6.0
+Date: Wed, 07 Oct 2026 19:53:45 +0000
+Message-ID: <570158.merged.1791402825@nixpkgs.nixlore.dev>
+In-Reply-To: <570158@nixpkgs.nixlore.dev>
+References: <570158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570300#issuecomment-6045635280
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570158
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #571474
+Merged into master as 3dc9e915b8780bcfdee33d232935aa0ba3c2e3a3.
