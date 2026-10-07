@@ -1,19 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "xqtc161" <xqtc161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: remove redundant strictDeps
-Date: Wed, 07 Oct 2026 18:20:56 +0000
-Message-ID: <571453.r5446524047@nixpkgs.nixlore.dev>
-In-Reply-To: <571453@nixpkgs.nixlore.dev>
-References: <571453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ziglint: 0.5.3 -> 0.6.1
+Date: Wed, 07 Oct 2026 18:23:36 +0000
+Message-ID: <571452.c6044158103@nixpkgs.nixlore.dev>
+In-Reply-To: <571452@nixpkgs.nixlore.dev>
+References: <571452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571453#pullrequestreview-5446524047
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571452#issuecomment-6044158103
+X-GitHub-Login: xqtc161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Whoops, thanks.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
