@@ -1,22 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
-Date: Wed, 07 Oct 2026 15:27:25 +0000
-Message-ID: <571327.rc4208714918@nixpkgs.nixlore.dev>
-In-Reply-To: <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
-References: <571327@nixpkgs.nixlore.dev> <571327.patch.c72983ba1c29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: 3.2.4 -> 3.3.1
+Date: Wed, 07 Oct 2026 15:27:31 +0000
+Message-ID: <571272.rc4208716127@nixpkgs.nixlore.dev>
+In-Reply-To: <571272.patch.29f0d0a08826@nixpkgs.nixlore.dev>
+References: <571272@nixpkgs.nixlore.dev> <571272.patch.29f0d0a08826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4208714918
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571272#discussion_r4208716127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-> @@ -424,6 +378,37 @@ stdenv.mkDerivation (finalAttrs: {
->      export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
->    '';
->  
-> +  passthru = {
+> diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
+> @@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      owner = "libvips";
+>      repo = "libvips";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-x6rreWXZC4DunrDwMTXupIQOcCV73QKKL2e3ER4K610=";
+> +    hash = "sha256-6fTHAWHcOt0qhZO6xN2CEKO/5W3MEekc6rlbWUyZbeM=";
 
-Could you maybe split this 3rd commit to a commit that simply reorders `stdenv.mkDerivation` arguments based upon your standard? (I assume https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887 ?)
+I am surprised that this does not trigger a mass rebuild, so sure why not
