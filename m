@@ -1,17 +1,15 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.61.0 -> 2.63.0
-Date: Wed, 07 Oct 2026 18:52:41 +0000
-Message-ID: <570652.r5446884692@nixpkgs.nixlore.dev>
-In-Reply-To: <570652@nixpkgs.nixlore.dev>
-References: <570652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: `enableParallelBuilding`
+Date: Wed, 07 Oct 2026 18:57:32 +0000
+Message-ID: <571028.merged.1791399452@nixpkgs.nixlore.dev>
+In-Reply-To: <571028@nixpkgs.nixlore.dev>
+References: <571028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570652#pullrequestreview-5446884692
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571028
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
+Merged into staging as ec059cadab2d18ea45eeef8b1cf49e61293a97b6.
