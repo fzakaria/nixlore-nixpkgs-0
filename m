@@ -1,62 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quint: 0.32.0 -> 0.33.0
-Date: Wed, 07 Oct 2026 13:04:08 +0000
-Message-ID: <571312.patch.a1425256cccd@nixpkgs.nixlore.dev>
-In-Reply-To: <571312@nixpkgs.nixlore.dev>
-References: <571312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paratest: 7.25.0 -> 7.26.0
+Date: Wed, 07 Oct 2026 13:04:53 +0000
+Message-ID: <571282.c6038533587@nixpkgs.nixlore.dev>
+In-Reply-To: <571282@nixpkgs.nixlore.dev>
+References: <571282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571312/commits/a1425256cccd4ec1d7190dc73fcfe19edc493fd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571282#issuecomment-6038533587
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quint/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/qu/quint/package.nix b/pkgs/by-name/qu/quint/package.nix
-index 3a011886acc9..5739c9251684 100644
---- a/pkgs/by-name/qu/quint/package.nix
-+++ b/pkgs/by-name/qu/quint/package.nix
-@@ -18,9 +18,9 @@
- }:
- 
- let
--  version = "0.32.0";
--  apalacheVersion = "0.56.1";
--  evaluatorVersion = "0.6.0";
-+  version = "0.33.0";
-+  apalacheVersion = "0.62.1";
-+  evaluatorVersion = "0.7.0";
- 
-   metaCommon = {
-     description = "Formal specification language with TLA+ semantics";
-@@ -34,7 +34,7 @@ let
-     owner = "quint-co";
-     repo = "quint";
-     tag = "v${version}";
--    hash = "sha256-GTbphBmALx/gDc/iV/wtE1ovpK43VtCQoneN5AqUmvg=";
-+    hash = "sha256-ywcK3GahcA/GWoKTAYr9lSU7k2r1OfA5OALp4f04Vxs=";
-   };
- 
-   # Build the Quint CLI from source
-@@ -44,7 +44,7 @@ let
- 
-     sourceRoot = "${src.name}/quint";
- 
--    npmDepsHash = "sha256-6vKu9OTw68A92uhk1vHYDld5ixUln2tZav8pi55/l4c=";
-+    npmDepsHash = "sha256-IsiIdfQQL0XvlB79EHCH9WNM7/5I8zg9CZKtO7L9hno=";
- 
-     npmBuildScript = "compile";
- 
-@@ -90,7 +90,7 @@ let
-   # Download Apalache. It runs on the JVM, so no need to build it from source.
-   apalacheDist = fetchzip {
-     url = "https://github.com/apalache-mc/apalache/releases/download/v${apalacheVersion}/apalache.tgz";
--    hash = "sha256-2Gy+wQOUyuauiGedDNPPHatwcphll3BuL3SD4D12XMI=";
-+    hash = "sha256-/BLs3nfUuYeGhBmiA/Fa0mzOyKibMHdnG9rU/6ZU6ZM=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
