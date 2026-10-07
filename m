@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: don't use vendored libgit2
-Date: Wed, 07 Oct 2026 05:04:52 +0000
-Message-ID: <571129.c6031316188@nixpkgs.nixlore.dev>
-In-Reply-To: <571129@nixpkgs.nixlore.dev>
-References: <571129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: don't use vendored libgit2
+Date: Wed, 07 Oct 2026 05:04:53 +0000
+Message-ID: <571130.c6031316350@nixpkgs.nixlore.dev>
+In-Reply-To: <571130@nixpkgs.nixlore.dev>
+References: <571130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571129#issuecomment-6031316188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571130#issuecomment-6031316350
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
