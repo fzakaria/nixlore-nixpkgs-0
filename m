@@ -1,17 +1,24 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] streamrip: remove redundant strictDeps, modernize
-Date: Wed, 07 Oct 2026 19:50:25 +0000
-Message-ID: <571451.r5447537246@nixpkgs.nixlore.dev>
-In-Reply-To: <571451@nixpkgs.nixlore.dev>
-References: <571451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zeroc-ice: 3.7.10 -> 3.7.11; fix GCC build failure
+Date: Wed, 07 Oct 2026 19:51:33 +0000
+Message-ID: <571474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571451#pullrequestreview-5447537246
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #570300.
 
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571474
+base-commit: 504ed6b85931ae8fbc1c2b3467376ba65767c078
