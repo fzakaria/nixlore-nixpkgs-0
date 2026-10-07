@@ -1,18 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Harbiinger" <Harbiinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nspawn-container: move sandbox workarounds to testing module
-Date: Tue, 06 Oct 2026 17:23:02 +0000
-Message-ID: <560992.r5432172754@nixpkgs.nixlore.dev>
-In-Reply-To: <560992@nixpkgs.nixlore.dev>
-References: <560992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pumpkin: 0.1.0-unstable-2026-07-25 -> 0.2.0+26.3-26.51
+Date: Wed, 07 Oct 2026 12:08:48 +0000
+Message-ID: <560973.c6037583911@nixpkgs.nixlore.dev>
+In-Reply-To: <560973@nixpkgs.nixlore.dev>
+References: <560973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560992#pullrequestreview-5432172754
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560973#issuecomment-6037583911
+X-GitHub-Login: Harbiinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking fine for me.
-
-@kmein @tfc do you have feelings on this being used outsidfe of the test-driver context?
-I'm not opposed since that's also done for qemu-vm.nix, just making sure we share the same view on how this is being used inside the maintainer-team :)
+I also ran out of RAM when I tried to build. 
+Isn't it already outdated? Could it be updated to Release 0.2.0+26.3-26.51 instead?
