@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update Ruby Packages
-Date: Wed, 07 Oct 2026 22:50:07 +0000
-Message-ID: <571527.r5449363908@nixpkgs.nixlore.dev>
-In-Reply-To: <571527@nixpkgs.nixlore.dev>
-References: <571527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkinstall: 1.6.2 -> 1.8.3
+Date: Wed, 07 Oct 2026 22:50:43 +0000
+Message-ID: <571491.merged.1791413443@nixpkgs.nixlore.dev>
+In-Reply-To: <571491@nixpkgs.nixlore.dev>
+References: <571491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571527#pullrequestreview-5449363908
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571491
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 1159 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 6733f135ed595c2b8fd45c5bcb457e82261014f1.
