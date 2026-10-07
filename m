@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gnome: 50.4 -> 51.0
-Date: Wed, 07 Oct 2026 05:01:00 +0000
-Message-ID: <559510.c6031275675@nixpkgs.nixlore.dev>
-In-Reply-To: <559510@nixpkgs.nixlore.dev>
-References: <559510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: 261.3 -> 262
+Date: Wed, 07 Oct 2026 18:10:24 +0000
+Message-ID: <559244.c6043939016@nixpkgs.nixlore.dev>
+In-Reply-To: <559244@nixpkgs.nixlore.dev>
+References: <559244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510#issuecomment-6031275675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244#issuecomment-6043939016
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔  I think 47dd164970b79 is notable for missing in this branch yet?  It would make sense to me to include it, though probability of interaction of those changes is low at a glance (hopefully).
+Hm, is the removal of `0003-add-rootprefix-to-lookup-dir-paths.patch` going to mess with this?
+
+https://github.com/NixOS/nixpkgs/blob/1fb786117ac2bec70a822a95b3f97c8e159bb876/nixos/modules/system/boot/networkd.nix#L4298-L4300
