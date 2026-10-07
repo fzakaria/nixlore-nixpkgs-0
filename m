@@ -1,60 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.besen: 0.3.4 -> 0.4.7
-Date: Wed, 07 Oct 2026 16:29:16 +0000
-Message-ID: <571402.patch.2b264fdcec6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.bleak-retry-connector: 4.7.0 -> 4.7.1
+Date: Wed, 07 Oct 2026 16:29:17 +0000
+Message-ID: <571402.patch.ff1f1715e962@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/2b264fdcec6e7ccfa337b8df56b891787d492df1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/ff1f1715e9622b47e801924ea57a63e3b2176717
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/moryoav/besen/releases/tag/library-v0.4.7
+https://github.com/Bluetooth-Devices/bleak-retry-connector/releases/tag/v4.7.1
 ---
- .../python-modules/besen/default.nix           | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/besen/default.nix b/pkgs/development/python-modules/besen/default.nix
-index 6545379143f0..445cdbc6dc39 100644
---- a/pkgs/development/python-modules/besen/default.nix
-+++ b/pkgs/development/python-modules/besen/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index 5bb97948c6d6..fd90630266a1 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "besen";
--  version = "0.3.4";
-+  version = "0.4.7";
+   pname = "bleak-retry-connector";
+-  version = "4.7.0";
++  version = "4.7.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "moryoav";
-     repo = "besen";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-abWF9v1snIscua2PzesuxYS4IYKYrq8dSfjbnzT4P/A=";
-+    tag = "library-v${finalAttrs.version}";
-+    hash = "sha256-qXvp0tP+KoSdm+Hbq+TAFodvEJK8M0x1YrZiMYv5CPY=";
+     owner = "Bluetooth-Devices";
+     repo = "bleak-retry-connector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r3aBADooshin8Gkkf2EVFEHz82ENB07F+XMPzaGO/9I=";
++    hash = "sha256-wYzK0to0XZb+njjRDcce2q1rEztntC4NNtcZbE+ufQA=";
    };
  
-   build-system = [ setuptools ];
-@@ -29,12 +29,12 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
--  # The other tests are for the bundled Home Assistant integration
--  pytestFlags = [
--    "tests/test_client.py"
--    "tests/test_models.py"
--    "tests/test_protocol.py"
--  ];
-+  preCheck = ''
-+    # specific to the custom component tests
-+    rm tests/conftest.py
-+  '';
-+
-+  enabledTestPaths = [ "tests/library" ];
- 
-   pythonImportsCheck = [ "besen" ];
- 
+   build-system = [ poetry-core ];
