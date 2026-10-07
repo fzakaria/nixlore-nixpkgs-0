@@ -1,12 +1,12 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mcp-atlassian: init at 0.24.4
-Date: Wed, 07 Oct 2026 20:42:25 +0000
-Message-ID: <567590.rc4211764440@nixpkgs.nixlore.dev>
+Date: Wed, 07 Oct 2026 20:52:03 +0000
+Message-ID: <567590.rc4211855437@nixpkgs.nixlore.dev>
 In-Reply-To: <567590.rc4195308089@nixpkgs.nixlore.dev>
 References: <567590@nixpkgs.nixlore.dev> <567590.rc4195308089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4211764440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567590#discussion_r4211855437
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # See https://github.com/ronaldoussoren/pyobjc/pull/641. Unfortunately, we
 
-I think it was fixed indeed, so I'll attempt to update `pyobjc-core` to `12.2.2` using nix-update, then we should be able to remove these patches from other modules as well.
-
-With the current nixpkgs `pyobjc-core` the patch is still necessary.
+That seems to have worked, but it needs updating all these `framework-` packages in one go, so I'll prepare a separate PR with the `pyobjc-core` and `pyobjc-framework-*` updates only.
