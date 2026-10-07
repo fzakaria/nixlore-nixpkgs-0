@@ -1,27 +1,19 @@
-From: "xqtc161" <xqtc161@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ziglint: 0.5.3 -> 0.6.1
-Date: Wed, 07 Oct 2026 18:20:19 +0000
-Message-ID: <571452.c6044103438@nixpkgs.nixlore.dev>
-In-Reply-To: <571452@nixpkgs.nixlore.dev>
-References: <571452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: remove redundant strictDeps
+Date: Wed, 07 Oct 2026 18:20:56 +0000
+Message-ID: <571453.r5446524047@nixpkgs.nixlore.dev>
+In-Reply-To: <571453@nixpkgs.nixlore.dev>
+References: <571453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571452#issuecomment-6044103438
-X-GitHub-Login: xqtc161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571453#pullrequestreview-5446524047
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Whoops, thanks.
 
-Command: `nixpkgs-review pr 571452`
-Commit: `140f9907a77bb6d472a824bd578d3f4106dca744`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ziglint
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
