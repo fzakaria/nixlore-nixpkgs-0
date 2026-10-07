@@ -1,25 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nixpkgs: Unclear semantics for `config.allowUnfreePredicate`
-Date: Tue, 06 Oct 2026 19:32:55 +0000
-Message-ID: <545644.c6023955439@nixpkgs.nixlore.dev>
-In-Reply-To: <545644@nixpkgs.nixlore.dev>
-References: <545644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssdp: fix build failure
+Date: Wed, 07 Oct 2026 05:36:09 +0000
+Message-ID: <545739.rc4203446675@nixpkgs.nixlore.dev>
+In-Reply-To: <545739.patch.741ec72eb349@nixpkgs.nixlore.dev>
+References: <545739@nixpkgs.nixlore.dev> <545739.patch.741ec72eb349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545644#issuecomment-6023955439
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545739#discussion_r4203446675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we move unfree over to problems you could do something like this, but that does not support a custom message only the predefined one, but currently it does not make use of problems so that something for the future.
+> diff --git a/pkgs/development/python-modules/ssdp/default.nix b/pkgs/development/python-modules/ssdp/default.nix
+> @@ -36,6 +36,11 @@ buildPythonPackage (finalAttrs: {
+>      flit-scm
+>    ];
+>  
+> +  dependencies = [
+> +    click
+> +    pygments
+> +  ];
+> +
 
-```nix
-{
-  problems.matchers = [
-    {
-      kind = "unfree";
-      handler = "warn";
-    }
-  ];
-}
+Those are the optional dependencies.
+
+```suggestion
+```
