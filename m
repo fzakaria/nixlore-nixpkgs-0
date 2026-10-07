@@ -1,15 +1,19 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.9.1 -> 2026.10.0
-Date: Wed, 07 Oct 2026 06:50:19 +0000
-Message-ID: <570844.c6032614963@nixpkgs.nixlore.dev>
-In-Reply-To: <570844@nixpkgs.nixlore.dev>
-References: <570844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio: remove shared.nix
+Date: Wed, 07 Oct 2026 06:51:14 +0000
+Message-ID: <570936.r5438663665@nixpkgs.nixlore.dev>
+In-Reply-To: <570936@nixpkgs.nixlore.dev>
+References: <570936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570844#issuecomment-6032614963
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570936#pullrequestreview-5438663665
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Looks good to me! Tho, I did see a few potential places where we could modernize it by using nixpkgs' lib and a few other things. I'll open that PR as a follow-up to this one then :)
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
