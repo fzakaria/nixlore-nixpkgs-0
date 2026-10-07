@@ -1,67 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-smartctl-exporter: 0.14.0 -> 0.15.0
-Date: Wed, 07 Oct 2026 09:07:37 +0000
-Message-ID: <571225.patch.1755791cb1ac@nixpkgs.nixlore.dev>
-In-Reply-To: <571225@nixpkgs.nixlore.dev>
-References: <571225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] laszip: fix license
+Date: Wed, 07 Oct 2026 09:08:37 +0000
+Message-ID: <571226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571225/commits/1755791cb1acc08ef08bbc90c3aad540bc82b58b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571226
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prometheus-community/smartctl_exporter/releases/tag/v0.15.0
+https://github.com/LASzip/LASzip/tree/3.5.0#license
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+Related to https://github.com/NixOS/nixpkgs/issues/564638
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/prometheus-exporters.nix                     | 2 +-
- pkgs/by-name/pr/prometheus-smartctl-exporter/package.nix | 7 ++++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 3a87fe348c9d..41a036598822 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -1742,7 +1742,7 @@ let
-         };
-         exporterTest = ''
-           wait_until_succeeds(
--              'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Unable to detect device type"'
-+              'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep -q "devices=/dev/vda"'
-           )
-         '';
-       };
-diff --git a/pkgs/by-name/pr/prometheus-smartctl-exporter/package.nix b/pkgs/by-name/pr/prometheus-smartctl-exporter/package.nix
-index c0a0b6fb67bf..c9c64d011058 100644
---- a/pkgs/by-name/pr/prometheus-smartctl-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-smartctl-exporter/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "smartctl_exporter";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = "smartctl_exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9woQgqkPYKMu8p35aeSv3ua1l35BuMzFT4oCVpmyG2E=";
-+    hash = "sha256-HwyVczHaXjc7e53mKr0TQ5JgGaFKiuRK7b6K+Z1kucw=";
-   };
- 
--  vendorHash = "sha256-bDO7EgCjmObNaYHllczDKuFyKTKH0iCFDSLke6VMsHI=";
-+  vendorHash = "sha256-Grw8k8nSJYBWQCfSf9HSNjIuyk2UIUaRoFQYtnG8668=";
- 
-   postPatch = ''
-     substituteInPlace main.go README.md \
-@@ -31,6 +31,7 @@ buildGoModule (finalAttrs: {
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) smartctl; };
- 
-   meta = {
-+    changelog = "https://github.com/prometheus-community/smartctl_exporter/releases/tag/${finalAttrs.src.tag}";
-     description = "Export smartctl statistics for Prometheus";
-     mainProgram = "smartctl_exporter";
-     homepage = "https://github.com/prometheus-community/smartctl_exporter";
+GitHub: https://github.com/NixOS/nixpkgs/pull/571226
+base-commit: e8e3eaf8a484e2a23b8cfe5d5a452ce5f640d245
