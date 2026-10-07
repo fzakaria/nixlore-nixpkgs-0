@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-graph: use libgit2, modernize
-Date: Wed, 07 Oct 2026 05:13:15 +0000
-Message-ID: <571106.c6031417436@nixpkgs.nixlore.dev>
-In-Reply-To: <571106@nixpkgs.nixlore.dev>
-References: <571106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/18]_linux:_trivial_builder_clean=E2=80=90ups?=
+Date: Wed, 07 Oct 2026 05:14:57 +0000
+Message-ID: <571141.r5437910514@nixpkgs.nixlore.dev>
+In-Reply-To: <571141@nixpkgs.nixlore.dev>
+References: <571141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571106#issuecomment-6031417436
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571141#pullrequestreview-5437910514
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `staging-nixos`, but this PR causes 1942 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
