@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porn-vault: 0.30.0-rc.11 -> 0.40.7
-Date: Wed, 07 Oct 2026 14:14:11 +0000
-Message-ID: <570237.r5443637649@nixpkgs.nixlore.dev>
-In-Reply-To: <570237@nixpkgs.nixlore.dev>
-References: <570237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatten-references-graph: split_paths always returns all three keys
+Date: Wed, 07 Oct 2026 14:14:12 +0000
+Message-ID: <570081.merged.1791382452@nixpkgs.nixlore.dev>
+In-Reply-To: <570081@nixpkgs.nixlore.dev>
+References: <570081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570237#pullrequestreview-5443637649
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570081
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as f442513d21c660f564bb93b5266aac9fb58a675e.
