@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage: use system-libs instead of bundled-libs
-Date: Wed, 07 Oct 2026 18:01:30 +0000
-Message-ID: <571119.reopened.1791396090@nixpkgs.nixlore.dev>
-In-Reply-To: <571119@nixpkgs.nixlore.dev>
-References: <571119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilspie2: use lua5_5
+Date: Wed, 07 Oct 2026 18:02:15 +0000
+Message-ID: <571430.merged.1791396135@nixpkgs.nixlore.dev>
+In-Reply-To: <571430@nixpkgs.nixlore.dev>
+References: <571430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571430
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 00c50f8dc7701b234729cd0f6dea57bcd2c6d5d8.
