@@ -1,49 +1,78 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] garage: use system-libs instead of bundled-libs
-Date: Wed, 07 Oct 2026 00:58:54 +0000
-Message-ID: <571119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] garage: use system-libs instead of bundled-libs
+Date: Wed, 07 Oct 2026 00:58:55 +0000
+Message-ID: <571119.patch.6e85f28cd81b@nixpkgs.nixlore.dev>
+In-Reply-To: <571119@nixpkgs.nixlore.dev>
+References: <571119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571119/commits/6e85f28cd81b22c7de89eb41b98b04c162fad96d
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/570943
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Tom Herbers <mail@tomherbers.de>
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571119
-base-commit: bd300ddea7f7416d32ef31c77413eda77818c093
+ pkgs/tools/filesystems/garage/default.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index c6285a42adc1..e2af01d8fcc2 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -4,9 +4,12 @@
+   fetchFromGitea,
+   fetchpatch2,
+   installShellFiles,
++  libsodium,
+   openssl,
+   pkg-config,
+   protobuf,
++  sqlite,
++  zstd,
+   cacert,
+   nix-update-script,
+   nixosTests,
+@@ -30,7 +33,7 @@ let
+         domain = "git.deuxfleurs.fr";
+         owner = "Deuxfleurs";
+         repo = "garage";
+-        rev = "v${version}";
++        tag = "v${version}";
+         inherit hash;
+       };
+ 
+@@ -43,19 +46,28 @@ let
+       ];
+ 
+       buildInputs = [
++        libsodium
+         openssl
++        sqlite
++        zstd
+       ];
+ 
+       checkInputs = [
+         cacert
+       ];
+ 
+-      env.OPENSSL_NO_VENDOR = true;
++      env = {
++        OPENSSL_NO_VENDOR = true;
++        SODIUM_USE_PKG_CONFIG = true;
++        LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++        ZSTD_SYS_USE_PKG_CONFIG = true;
++      };
+ 
+-      # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.3.0/nix/compile.nix#L71-L78
++      # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.4.1/nix/compile.nix#L71-L78
+       # on version changes for checking if changes are required here
++      buildNoDefaultFeatures = true;
+       buildFeatures = [
+-        "bundled-libs"
++        "system-libs"
+         "consul-discovery"
+         "fjall"
+         "journald"
