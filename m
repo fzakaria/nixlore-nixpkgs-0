@@ -1,55 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.ical: 14.1.1 -> 14.3.0
-Date: Wed, 07 Oct 2026 16:29:29 +0000
-Message-ID: <571402.patch.63bc177f33d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.infrared-protocols: 9.0.0 -> 10.2.0
+Date: Wed, 07 Oct 2026 16:29:30 +0000
+Message-ID: <571402.patch.0fab7f8e6fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <571402@nixpkgs.nixlore.dev>
 References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/63bc177f33d5d4095a41cc4b291db3ff05f7d952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402/commits/0fab7f8e6fe1874b7f07835ba69a56da73f98e95
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/ical/releases/tag/14.3.0
+https://github.com/home-assistant-libs/infrared-protocols/releases/tag/10.2.0
 ---
- pkgs/development/python-modules/ical/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../development/python-modules/infrared-protocols/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
-index 1c7cc73bcb63..a01f90770c19 100644
---- a/pkgs/development/python-modules/ical/default.nix
-+++ b/pkgs/development/python-modules/ical/default.nix
-@@ -13,19 +13,19 @@
-   pytestCheckHook,
-   python-dateutil,
-   setuptools,
--  syrupy,
-+  syrupy_6,
- }:
+diff --git a/pkgs/development/python-modules/infrared-protocols/default.nix b/pkgs/development/python-modules/infrared-protocols/default.nix
+index b1576b41955e..cf6355613015 100644
+--- a/pkgs/development/python-modules/infrared-protocols/default.nix
++++ b/pkgs/development/python-modules/infrared-protocols/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "ical";
--  version = "14.1.1";
-+  version = "14.3.0";
+   pname = "infrared-protocols";
+-  version = "9.0.0";
++  version = "10.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "ical";
+     owner = "home-assistant-libs";
+     repo = "infrared-protocols";
      tag = finalAttrs.version;
--    hash = "sha256-Rl/tEOG+n7MCd/kHmoluBS4YI8+Jd4pxgvmUyp9eOag=";
-+    hash = "sha256-u7LaDj+ZcV3AUNInTTDHHfQmPjwBilyCZR/dXitreQs=";
+-    hash = "sha256-0WcpnZDUX+SMMd3d5V3V9BRqZpEa/bs3LwgoSrlC06w=";
++    hash = "sha256-WYSITY08808zxMmO6FWuWSxtyQ0V+eISbLfyd5D7UjE=";
    };
  
-   build-system = [ setuptools ];
-@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-aiohttp
-     pytest-benchmark
-     pytestCheckHook
--    syrupy
-+    syrupy_6
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
+   postPatch = ''
