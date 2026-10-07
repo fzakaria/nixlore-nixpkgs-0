@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sciline: 26.8.0 -> 26.9.0
-Date: Wed, 07 Oct 2026 10:18:55 +0000
-Message-ID: <571162.merged.1791368335@nixpkgs.nixlore.dev>
-In-Reply-To: <571162@nixpkgs.nixlore.dev>
-References: <571162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] convertx: fix eval on unsupported systems
+Date: Wed, 07 Oct 2026 10:19:03 +0000
+Message-ID: <571256.merged.1791368343@nixpkgs.nixlore.dev>
+In-Reply-To: <571256@nixpkgs.nixlore.dev>
+References: <571256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571162
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 937da0e79177359484275e20b0c006633af48395.
+Merged into release-26.05 as dd2051fd115a57acd9991742118231ef29093fc0.
