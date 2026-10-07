@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.0 -> 23.1.2
-Date: Tue, 06 Oct 2026 18:57:24 +0000
-Message-ID: <563016.closed.1791313044@nixpkgs.nixlore.dev>
-In-Reply-To: <563016@nixpkgs.nixlore.dev>
-References: <563016@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Wed, 07 Oct 2026 00:27:54 +0000
+Message-ID: <562905.c6028102780@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563016
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6028102780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/37552009975).
