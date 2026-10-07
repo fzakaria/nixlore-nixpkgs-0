@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2026.9.1 -> 2026.10.0
+Subject: Re: [PATCH 0/1] ludtwig: 0.13.0 -> 0.14.0
 Date: Wed, 07 Oct 2026 07:12:54 +0000
-Message-ID: <570844.merged.1791357174@nixpkgs.nixlore.dev>
-In-Reply-To: <570844@nixpkgs.nixlore.dev>
-References: <570844@nixpkgs.nixlore.dev>
+Message-ID: <571009.merged.1791357174@nixpkgs.nixlore.dev>
+In-Reply-To: <571009@nixpkgs.nixlore.dev>
+References: <571009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571009
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 256f255ccc55fcbc8b6fc59fe7a608ba1fdfd122.
+Merged into master as 428aa8e5abf7bf06d5bd00cf57ac73b3d5ad99b7.
