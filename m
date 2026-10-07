@@ -1,36 +1,60 @@
 From: "wt" <wt@qkzy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] qingjian: fix option doc build (no config interpolation in descriptions)
-Date: Wed, 07 Oct 2026 05:45:25 +0000
-Message-ID: <571185.patch.15a521db3619@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] qingjian: enable strictDeps and structuredAttrs in all packages
+Date: Wed, 07 Oct 2026 05:45:26 +0000
+Message-ID: <571185.patch.595fa4fed17d@nixpkgs.nixlore.dev>
 In-Reply-To: <571185@nixpkgs.nixlore.dev>
 References: <571185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/15a521db3619590d17cc1e141797b85317711c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571185/commits/595fa4fed17d1a889bfe7077486da4b255b16147
 X-GitHub-Login: Aozora-Wings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dataDir description interpolated ${cfg.dataPackage}, which forces
-evaluation of config.services during the sandboxed option-doc build.
-Describe the default in words instead.
+Required by nixpkgs-vet (NPV-164 / NPV-166) for new packages.
 ---
- nixos/modules/i18n/input-method/qingjian.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fc/fcitx5-qingjian/package.nix | 2 ++
+ pkgs/by-name/qi/qingjian-data/package.nix   | 2 ++
+ pkgs/by-name/qi/qingjian-server/package.nix | 2 ++
+ 3 files changed, 6 insertions(+)
 
-diff --git a/nixos/modules/i18n/input-method/qingjian.nix b/nixos/modules/i18n/input-method/qingjian.nix
-index 06b291d7cabe..8ec3e234d1bd 100644
---- a/nixos/modules/i18n/input-method/qingjian.nix
-+++ b/nixos/modules/i18n/input-method/qingjian.nix
-@@ -69,8 +69,8 @@ in
-         Optional custom resource root (a directory with data/generated,
-         data/models/hanzhang-*, assets, ... as expected by the official layout).
-         Defaults to null, in which case QINGJIAN_RESOURCES points at
--        ${cfg.dataPackage}/share/qingjian/resources. Setting this overrides the
--        data package.
-+        `share/qingjian/resources` inside the selected data package (see
-+        `dataPackage`). Setting this overrides the data package.
-       '';
-     };
+diff --git a/pkgs/by-name/fc/fcitx5-qingjian/package.nix b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
+index c514b6c49f99..4e8835995f49 100644
+--- a/pkgs/by-name/fc/fcitx5-qingjian/package.nix
++++ b/pkgs/by-name/fc/fcitx5-qingjian/package.nix
+@@ -14,6 +14,8 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
++  strictDeps = true;
++  __structuredAttrs = true;
+   pname = "fcitx5-qingjian";
+   version = "0.1.5-unstable-2026-09-29";
+ 
+diff --git a/pkgs/by-name/qi/qingjian-data/package.nix b/pkgs/by-name/qi/qingjian-data/package.nix
+index 28328d5e938a..57f397263480 100644
+--- a/pkgs/by-name/qi/qingjian-data/package.nix
++++ b/pkgs/by-name/qi/qingjian-data/package.nix
+@@ -13,6 +13,8 @@
+ }:
+ 
+ stdenv.mkDerivation {
++  strictDeps = true;
++  __structuredAttrs = true;
+   pname = "qingjian-data";
+   version = "3"; # upstream release tag data-v3
+ 
+diff --git a/pkgs/by-name/qi/qingjian-server/package.nix b/pkgs/by-name/qi/qingjian-server/package.nix
+index 5583522c2a9d..4a8c9a96b398 100644
+--- a/pkgs/by-name/qi/qingjian-server/package.nix
++++ b/pkgs/by-name/qi/qingjian-server/package.nix
+@@ -17,6 +17,8 @@
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
++  strictDeps = true;
++  __structuredAttrs = true;
+   pname = "qingjian-server";
+   version = "0.1.5-unstable-2026-09-29";
  
