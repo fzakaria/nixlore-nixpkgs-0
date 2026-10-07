@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
-Date: Tue, 06 Oct 2026 21:08:09 +0000
-Message-ID: <524417.merged.1791320889@nixpkgs.nixlore.dev>
-In-Reply-To: <524417@nixpkgs.nixlore.dev>
-References: <524417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Wed, 07 Oct 2026 06:35:17 +0000
+Message-ID: <524420.rc4203823408@nixpkgs.nixlore.dev>
+In-Reply-To: <524420.rc4174330959@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev> <524420.rc4174330959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r4203823408
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89b1f4c200371fbeab06ea18d6803a0704848bb0.
+> diff --git a/pkgs/by-name/pe/pelican-panel/package.nix b/pkgs/by-name/pe/pelican-panel/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +    };
+> +
+> +    tests = {
+> +      inherit (nixosTests) pelican-panel;
+> +    };
+> +  };
+> +
+> +  strictDeps = true;
+
+“meta and then nothing [after it]” means the same as “meta should always be last”
+
+Regardless, the meta attribute ordering guidelines are here: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
