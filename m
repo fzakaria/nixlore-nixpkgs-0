@@ -1,74 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ayugram-desktop: 7.0.9 -> 7.2.9
-Date: Wed, 07 Oct 2026 17:17:30 +0000
-Message-ID: <571310.c6043015112@nixpkgs.nixlore.dev>
-In-Reply-To: <571310@nixpkgs.nixlore.dev>
-References: <571310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.luaffi-tkl: init at 1.0.5-2
+Date: Wed, 07 Oct 2026 17:17:59 +0000
+Message-ID: <571427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571310#issuecomment-6043015112
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571427
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adds [luaffi-tkl](https://github.com/Tekenlight/luaffifb), the maintained fork of the archived luaffifb, with tagged releases and an aarch64 backend.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Part of #570322.
 
-Command: `nixpkgs-review pr 571310`
-Commit: [`644ea847dd29b2747a2810bc5fe619c9de121e44`](https://github.com/NixOS/nixpkgs/commit/644ea847dd29b2747a2810bc5fe619c9de121e44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/644ea847dd29b2747a2810bc5fe619c9de121e44..pull/571310/head))
-Merge: [`40f7e6405508fe76403f6d84c48d013f33eae913`](https://github.com/NixOS/nixpkgs/commit/40f7e6405508fe76403f6d84c48d013f33eae913)
+## Things done
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/37626589876/attempts/2
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://prince213.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    prince213.cachix.org-1:/IaNJqdZLM9GDpvGnsTAu2t+I9jbKzM5ZElQUz+9JXw=
-  ' \
-  /nix/store/29j3i9h838yk7g0p595dcglkkc0w9saq-ayugram-desktop-7.2.9
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://prince213.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    prince213.cachix.org-1:/IaNJqdZLM9GDpvGnsTAu2t+I9jbKzM5ZElQUz+9JXw=
-  ' \
-  /nix/store/p9yiv86a560avihp6s62q68hvaj97rjr-ayugram-desktop-7.2.9
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://prince213.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    prince213.cachix.org-1:/IaNJqdZLM9GDpvGnsTAu2t+I9jbKzM5ZElQUz+9JXw=
-  ' \
-  /nix/store/k1bqimiq1ilfm7v1w8kj8bwy9s33h81y-ayugram-desktop-7.2.9
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ayugram-desktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ayugram-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- ayugram-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/571427
+base-commit: 8ed9975e69a02e88cb90403c7b5391f6ca007c06
