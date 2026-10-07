@@ -1,45 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages.elm-watch: 1.2.6 -> 1.2.8
-Date: Wed, 07 Oct 2026 18:33:13 +0000
-Message-ID: <571458.patch.45dc6709acd4@nixpkgs.nixlore.dev>
-In-Reply-To: <571458@nixpkgs.nixlore.dev>
-References: <571458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
+Date: Wed, 07 Oct 2026 18:34:44 +0000
+Message-ID: <571454.c6044343804@nixpkgs.nixlore.dev>
+In-Reply-To: <571454@nixpkgs.nixlore.dev>
+References: <571454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571458/commits/45dc6709acd4a490c1b08335bc0e5f92ed70a466
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571454#issuecomment-6044343804
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/elm/packages/elm-watch/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Wait, why don't we just keep the "lua" dependency? It will be updated when someone makes it point to a more recent lua, and we'll be happy right?
 
-diff --git a/pkgs/development/compilers/elm/packages/elm-watch/default.nix b/pkgs/development/compilers/elm/packages/elm-watch/default.nix
-index a3509b89192d..7ed7f0d6d4ae 100644
---- a/pkgs/development/compilers/elm/packages/elm-watch/default.nix
-+++ b/pkgs/development/compilers/elm/packages/elm-watch/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "elm-watch";
--  version = "1.2.6";
-+  version = "1.2.8";
- 
-   inherit nodejs;
- 
-@@ -16,11 +16,11 @@ buildNpmPackage (finalAttrs: {
-     owner = "lydell";
-     repo = "elm-watch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qfKXbONIqlfv9joAMhAxGMinfHaZvKEz2FL6YFl7OSI=";
-+    hash = "sha256-AosI/d9sFHI/vRXNE0xNwsewYeSntfgpgAEwyu0isns=";
-     fetchSubmodules = true;
-   };
- 
--  npmDepsHash = "sha256-ae4bUl5/GGAtYR7cc8om3C4/XjCUe8v3sWpIhIXBGV8=";
-+  npmDepsHash = "sha256-zZsddyXGff3mKGAhg0az41I27mH0TApkRU38KBf8bQM=";
- 
-   npmFlags = [ "--ignore-scripts" ];
- 
+Now, we have an additional burden each time we upgrade these packages (do we need to bump lua as well? And we need not to forget).
+
+From the linked issue:
+
+> In https://github.com/NixOS/nixpkgs/pull/569839, I'm converting every dependency on lua, lua5, or luaPackages into the explicit lua5_2_compat or lua52Packages, to allow for pkgs.lua to be updated to a newer version of the programming language without introducing any backwards incompatibilities.
+
+well I'm not familiar with the lua ecosystem, but I kinda expect people to depend on lua when they don't really care about the version. Like depending on rust for instance, or libX. There would be breakage of course, sometimes. Do you expect that the amount of breakage will be big?
