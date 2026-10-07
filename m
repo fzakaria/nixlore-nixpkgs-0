@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {h,ste}elix: Haskell grammar causes heap corruption
-Date: Wed, 07 Oct 2026 16:18:59 +0000
-Message-ID: <569011.closed.1791389939@nixpkgs.nixlore.dev>
-In-Reply-To: <569011@nixpkgs.nixlore.dev>
-References: <569011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.11.9 -> 3.13.0
+Date: Wed, 07 Oct 2026 17:03:57 +0000
+Message-ID: <568793.c6042743333@nixpkgs.nixlore.dev>
+In-Reply-To: <568793@nixpkgs.nixlore.dev>
+References: <568793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569011
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568793#issuecomment-6042743333
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is now a dependency of https://github.com/NixOS/nixpkgs/pull/567590. Thanks for the update!
