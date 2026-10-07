@@ -1,15 +1,17 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pure-prompt: 1.28.3 -> 1.28.4
-Date: Wed, 07 Oct 2026 16:17:14 +0000
-Message-ID: <571387.c6041996964@nixpkgs.nixlore.dev>
-In-Reply-To: <571387@nixpkgs.nixlore.dev>
-References: <571387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: move cuda licenses into it
+Date: Wed, 07 Oct 2026 16:18:09 +0000
+Message-ID: <571372.r5445144043@nixpkgs.nixlore.dev>
+In-Reply-To: <571372@nixpkgs.nixlore.dev>
+References: <571372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571387#issuecomment-6041996964
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571372#pullrequestreview-5445144043
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
