@@ -1,27 +1,19 @@
-From: "aidandenlinger" <aidandenlinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghtkn: init at 0.4.1
-Date: Wed, 07 Oct 2026 18:26:55 +0000
-Message-ID: <569935.rc4210485730@nixpkgs.nixlore.dev>
-In-Reply-To: <569935.patch.7dce9aa13f1f@nixpkgs.nixlore.dev>
-References: <569935@nixpkgs.nixlore.dev> <569935.patch.7dce9aa13f1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toss: modernize
+Date: Wed, 07 Oct 2026 18:28:33 +0000
+Message-ID: <570045.c6044239717@nixpkgs.nixlore.dev>
+In-Reply-To: <570045@nixpkgs.nixlore.dev>
+References: <570045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569935#discussion_r4210485730
-X-GitHub-Login: aidandenlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570045#issuecomment-6044239717
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghtkn/package.nix b/pkgs/by-name/gh/ghtkn/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  buildGo127Module,
-> +  fetchFromGitHub,
-> +  installShellFiles,
-> +  versionCheckHook,
-> +  nix-update-script,
-> +}:
-> +
-> +buildGo127Module (finalAttrs: {
+https://repology.org/project/toss/versions
 
-`ghtkn` [requires go 1.27](https://github.com/suzuki-shunsuke/ghtkn/blob/d481c1237134859ba5946589e7490f410f461c02/go.mod#L3), `buildGoModule` is currently on go 1.26. I'll swap this in a future PR to `buildGoModule` [once it's bumped.](https://github.com/NixOS/nixpkgs/pull/570062)
+Ah, i assumed this was like some old unix utility that every distro had :sweat_smile: 
+
+dropping it is okay by me
