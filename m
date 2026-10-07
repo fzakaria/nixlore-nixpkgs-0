@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beads: 1.3.0 -> 1.3.1
-Date: Wed, 07 Oct 2026 14:16:46 +0000
-Message-ID: <571338.patch.cdb251aad7ba@nixpkgs.nixlore.dev>
-In-Reply-To: <571338@nixpkgs.nixlore.dev>
-References: <571338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.42.1 -> 3.0.0
+Date: Wed, 07 Oct 2026 14:18:25 +0000
+Message-ID: <571336.c6039919567@nixpkgs.nixlore.dev>
+In-Reply-To: <571336@nixpkgs.nixlore.dev>
+References: <571336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571338/commits/cdb251aad7baf3f264d3408b95772abcdbedaf12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571336#issuecomment-6039919567
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beads/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is pretty much ready to merge, all of our linking tests pass. The only thing left is mold's test suite itself: unfortunately I don't have time right now to debug [this part](https://github.com/rui314/mold/blob/418dbb773413b8103a8a6e6bd0518cf7494402c2/cli/integration.rs#L5), help would be appreciated.
 
-diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
-index 05b606e354b6..3d784b31fc92 100644
---- a/pkgs/by-name/be/beads/package.nix
-+++ b/pkgs/by-name/be/beads/package.nix
-@@ -15,16 +15,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "beads";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "gastownhall";
-     repo = "beads";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QryUnK04c9Wm9/VgWoaOJW9M2HoZVZzSDMSMBtjKiyc=";
-+    hash = "sha256-k3WUy0FWPoO7Ymu+FFgS2yYZ4u10Fb7mPBYqs17IP2U=";
-   };
- 
--  vendorHash = "sha256-DFS9dSZX3v3q3Yk6+bfnoEN1uIULs2h8t/P9W2tk6l8=";
-+  vendorHash = "sha256-mnQo3S7JLrx0nY5EIP3qQVqWLTlisYhjJFzqgPD/xu8=";
- 
-   subPackages = [ "cmd/bd" ];
- 
+```
+mold-unwrapped>      Running integration.rs (target/x86_64-unknown-linux-gnu/release/deps/integration-7e722bbecc03d518)
+mold-unwrapped> skipping targets without both compiler and QEMU: i686, aarch64, aarch64_be, arm, armeb, riscv64, riscv32, ppc, ppc64, ppc64le, sparc64, s390x, sh4, sh4aeb, m68k, loongarch64
+mold-unwrapped> abs-reloc-out-of-range: cannot run /build/source/tests/abs-reloc-out-of-range.sh: No such file or directory (os error 2)
+mold-unwrapped> abs-reloc-promotion: cannot run /build/source/tests/abs-reloc-promotion.sh: No such file or directory (os error 2)
+mold-unwrapped> arch-x86_64-apx-tlsdesc: cannot run /build/source/tests/arch-x86_64-apx-tlsdesc.sh: No such file or directory (os error 2)
+```
+
+This probably can be fixed with a simple `cp` or `ln`.
