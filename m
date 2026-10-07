@@ -1,45 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.rocksdict: fix maturinBuildFlags
-Date: Wed, 07 Oct 2026 18:13:35 +0000
-Message-ID: <571450.patch.a49b1fb6010a@nixpkgs.nixlore.dev>
-In-Reply-To: <571450@nixpkgs.nixlore.dev>
-References: <571450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/upki: change timer trigger
+Date: Wed, 07 Oct 2026 18:13:54 +0000
+Message-ID: <571447.c6043997242@nixpkgs.nixlore.dev>
+In-Reply-To: <571447@nixpkgs.nixlore.dev>
+References: <571447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/a49b1fb6010a885ca723b048d4e600b65db1f83f
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571447#issuecomment-6043997242
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/rocksdict/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rocksdict/default.nix b/pkgs/development/python-modules/rocksdict/default.nix
-index e235785e3b85..894930838754 100644
---- a/pkgs/development/python-modules/rocksdict/default.nix
-+++ b/pkgs/development/python-modules/rocksdict/default.nix
-@@ -46,17 +46,15 @@ buildPythonPackage (finalAttrs: {
-     # Disable all default features to get rid of "lto"
-     "--no-default-features"
-     # Manually re-enable bindgen-runtime
--    "--features bindgen-runtime"
-+    "--features"
-+    "bindgen-runtime"
-   ];
- 
-   pythonImportsCheck = [ "rocksdict" ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
--  enabledTestPaths = [
--    "test"
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  enabledTestPaths = [ "test" ];
- 
-   # Trace/BPT Trap 5 calling `pytest` on darwin.
-   doCheck = !stdenv.hostPlatform.isDarwin;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571447`
+Commit: `5b37bf041f79ba77ff533ebdad90a47ba181b688`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
