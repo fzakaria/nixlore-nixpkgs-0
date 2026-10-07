@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ziglint: 0.5.3 -> 0.6.1
-Date: Wed, 07 Oct 2026 12:30:41 +0000
-Message-ID: <571298.patch.6f7b67dbe059@nixpkgs.nixlore.dev>
-In-Reply-To: <571298@nixpkgs.nixlore.dev>
-References: <571298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stax: use libgit2 over vendored version
+Date: Wed, 07 Oct 2026 12:31:03 +0000
+Message-ID: <571102.c6037949601@nixpkgs.nixlore.dev>
+In-Reply-To: <571102@nixpkgs.nixlore.dev>
+References: <571102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571298/commits/6f7b67dbe05994ff41477edf06ae5972213bfcfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571102#issuecomment-6037949601
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/ziglint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
-index 36de1a77f914..1d7f3d98032a 100644
---- a/pkgs/by-name/zi/ziglint/package.nix
-+++ b/pkgs/by-name/zi/ziglint/package.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ziglint";
--  version = "0.5.3";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "rockorager";
-     repo = "ziglint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kLcUIFMDJHuCA0rn3l5a3h/E6TUwNWA5mWRADCDB1cw=";
-+    hash = "sha256-P1Ti5wVsznddZ2ZdkidRKAdKkPAUXSbsQp7DyFBa9Co=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 571102`
+Commit: [`ba413b80958762b8177c779cb543e0e284d50ab4`](https://github.com/NixOS/nixpkgs/commit/ba413b80958762b8177c779cb543e0e284d50ab4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba413b80958762b8177c779cb543e0e284d50ab4..pull/571102/head))
+Merge: [`8c3a2d1c347394b7ad5f2d4c2ad4e17f8d09d9a9`](https://github.com/NixOS/nixpkgs/commit/8c3a2d1c347394b7ad5f2d4c2ad4e17f8d09d9a9)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37620177328/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stax
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stax
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stax
