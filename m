@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nvbroadcast: init at 1.5.2
-Date: Mon, 05 Oct 2026 18:31:30 +0000
-Message-ID: <538136.r5418958887@nixpkgs.nixlore.dev>
-In-Reply-To: <538136@nixpkgs.nixlore.dev>
-References: <538136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xfstests: 2023.05.14 -> 2026.05.17
+Date: Wed, 07 Oct 2026 22:35:20 +0000
+Message-ID: <538315.c6048260341@nixpkgs.nixlore.dev>
+In-Reply-To: <538315@nixpkgs.nixlore.dev>
+References: <538315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538136#pullrequestreview-5418958887
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538315#issuecomment-6048260341
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7719
