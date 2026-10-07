@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raygui: 4.0 -> 5.0
-Date: Wed, 07 Oct 2026 21:35:14 +0000
-Message-ID: <544053.closed.1791408914@nixpkgs.nixlore.dev>
-In-Reply-To: <544053@nixpkgs.nixlore.dev>
-References: <544053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
+Date: Wed, 07 Oct 2026 23:41:36 +0000
+Message-ID: <543971.r5449715097@nixpkgs.nixlore.dev>
+In-Reply-To: <543971@nixpkgs.nixlore.dev>
+References: <543971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544053
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#pullrequestreview-5449715097
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
