@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano-syntax-highlighting: 2026.08.01 -> 2026.10.01
-Date: Wed, 07 Oct 2026 13:14:29 +0000
-Message-ID: <571313.patch.185708455063@nixpkgs.nixlore.dev>
-In-Reply-To: <571313@nixpkgs.nixlore.dev>
-References: <571313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
+Date: Wed, 07 Oct 2026 13:15:08 +0000
+Message-ID: <571215.c6038731051@nixpkgs.nixlore.dev>
+In-Reply-To: <571215@nixpkgs.nixlore.dev>
+References: <571215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571313/commits/185708455063739de204de627b6fd6da7cc43710
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215#issuecomment-6038731051
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nano-syntax-highlighting/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nano-syntax-highlighting/package.nix b/pkgs/by-name/na/nano-syntax-highlighting/package.nix
-index c2c7bda000ad..37129bb16840 100644
---- a/pkgs/by-name/na/nano-syntax-highlighting/package.nix
-+++ b/pkgs/by-name/na/nano-syntax-highlighting/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: rec {
-   pname = "nano-syntax-highlighting";
--  version = "2026.08.01";
-+  version = "2026.10.01";
- 
-   src = fetchFromGitHub {
-     owner = "galenguyer";
-     repo = "nano-syntax-highlighting";
-     tag = version;
--    hash = "sha256-MKqbXd65v+VdCS0D177R+5xzwGHoOFZJgr1ji/TzxYM=";
-+    hash = "sha256-qw4TzqceY+0fSxUFl+TsNMhsmt/9r/Z6vJlIFdJ5ujY=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 571215`
+Commit: [`0d6890d118b19eff49eecae539347ce81190583b`](https://github.com/NixOS/nixpkgs/commit/0d6890d118b19eff49eecae539347ce81190583b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d6890d118b19eff49eecae539347ce81190583b..pull/571215/head))
+Merge: [`99353ae780c2b93cf474653ba2b59bb0aef6294a`](https://github.com/NixOS/nixpkgs/commit/99353ae780c2b93cf474653ba2b59bb0aef6294a)
+
+Triggered by @sachin-sankar (73470743)
+Logs: https://github.com/sachin-sankar/nixpkgs-review-gha/actions/runs/37625065160/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- pineconemc-unwrapped
+- pineconemc
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- pineconemc-unwrapped
+- pineconemc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- pineconemc
+- pineconemc-unwrapped
