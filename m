@@ -1,45 +1,56 @@
-From: "Adriel Velazquez" <AdrielVelazquez@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fleet-{orbit,desktop}: add lucasmrod and nulmete as maintainers
-Date: Wed, 07 Oct 2026 14:35:55 +0000
-Message-ID: <571345.patch.7fbba158f8c9@nixpkgs.nixlore.dev>
-In-Reply-To: <571345@nixpkgs.nixlore.dev>
-References: <571345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uproot: 5.7.6 -> 5.7.7
+Date: Wed, 07 Oct 2026 14:36:48 +0000
+Message-ID: <571294.c6040271721@nixpkgs.nixlore.dev>
+In-Reply-To: <571294@nixpkgs.nixlore.dev>
+References: <571294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571345/commits/7fbba158f8c9d025d2972cf6c4139cbbd45b6ba7
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571294#issuecomment-6040271721
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fleet-desktop/package.nix | 2 ++
- pkgs/by-name/fl/fleet-orbit/package.nix   | 2 ++
- 2 files changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fleet-desktop/package.nix b/pkgs/by-name/fl/fleet-desktop/package.nix
-index 162dc3617700..04a8ff5bcb0b 100644
---- a/pkgs/by-name/fl/fleet-desktop/package.nix
-+++ b/pkgs/by-name/fl/fleet-desktop/package.nix
-@@ -57,6 +57,8 @@ buildGoModule {
-     maintainers = with lib.maintainers; [
-       adrielvelazquez
-       faukah
-+      lucasmrod
-+      nulmete
-     ];
-     platforms = lib.platforms.linux;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-diff --git a/pkgs/by-name/fl/fleet-orbit/package.nix b/pkgs/by-name/fl/fleet-orbit/package.nix
-index a655ea0a218c..895f454ab1b2 100644
---- a/pkgs/by-name/fl/fleet-orbit/package.nix
-+++ b/pkgs/by-name/fl/fleet-orbit/package.nix
-@@ -66,6 +66,8 @@ buildGoModule (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       adrielvelazquez
-       faukah
-+      lucasmrod
-+      nulmete
-     ];
-     platforms = lib.platforms.linux;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571294`
+Commit: `6e23f821163c08e0138c1cf0f4323fc438813e7b`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python313Packages.mplhep
+- python313Packages.uproot
+- python314Packages.uproot
+- python314Packages.mplhep
+- python313Packages.coffea
+- python314Packages.coffea
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.mplhep
+- python313Packages.uproot
+- python314Packages.uproot
+- python313Packages.mplhep
+- python314Packages.coffea
+- python313Packages.coffea
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.uproot
+- python314Packages.mplhep
+- python313Packages.uproot
+- python313Packages.mplhep
+- python313Packages.coffea
+- python314Packages.coffea
