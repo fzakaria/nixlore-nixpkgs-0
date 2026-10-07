@@ -1,36 +1,30 @@
-From: "Nia" <hakase@litdevs.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shottr: 1.9.2 -> 1.9.3b
-Date: Wed, 07 Oct 2026 12:37:58 +0000
-Message-ID: <571302.patch.a99eec1472e2@nixpkgs.nixlore.dev>
-In-Reply-To: <571302@nixpkgs.nixlore.dev>
-References: <571302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 2.5.2.0 -> 2.6.3.0
+Date: Wed, 07 Oct 2026 12:38:43 +0000
+Message-ID: <571295.c6038077299@nixpkgs.nixlore.dev>
+In-Reply-To: <571295@nixpkgs.nixlore.dev>
+References: <571295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571302/commits/a99eec1472e22aea79b59751c73228bf6b99cd3d
-X-GitHub-Login: nyakase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571295#issuecomment-6038077299
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shottr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shottr/package.nix b/pkgs/by-name/sh/shottr/package.nix
-index 80ffb6c9a61d..30b6cff269b5 100644
---- a/pkgs/by-name/sh/shottr/package.nix
-+++ b/pkgs/by-name/sh/shottr/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "shottr";
--  version = "1.9.2";
-+  version = "1.9.3b";
- 
-   src = fetchurl {
-     url = "https://shottr.cc/dl/Shottr-${finalAttrs.version}.dmg";
--    hash = "sha256-iaZMZhXNOVUzYijpT/rx10zGne+IxwAW5X35tI2sI6U=";
-+    hash = "sha256-nevrubkanf4sST3B9d3HiirSWtXrus/KYLeYXcFYIN4=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 571295`
+Commit: [`d5bacbfbfe7f39f84198d3c48bdb825c2fe46d85`](https://github.com/NixOS/nixpkgs/commit/d5bacbfbfe7f39f84198d3c48bdb825c2fe46d85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5bacbfbfe7f39f84198d3c48bdb825c2fe46d85..pull/571295/head))
+Merge: [`27f327831d9be2d3782630fcd108b8acce200c32`](https://github.com/NixOS/nixpkgs/commit/27f327831d9be2d3782630fcd108b8acce200c32)
+
+Triggered by @stepbrobd (81826728)
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/37621978974/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- raycast
