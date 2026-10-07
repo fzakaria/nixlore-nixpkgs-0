@@ -1,44 +1,19 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/reminders: improve style guide reminder
-Date: Wed, 07 Oct 2026 13:20:27 +0000
-Message-ID: <571317.patch.ec81376b20c2@nixpkgs.nixlore.dev>
-In-Reply-To: <571317@nixpkgs.nixlore.dev>
-References: <571317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus-prime-lite: fix downloads with new baseURL and UA
+Date: Wed, 07 Oct 2026 13:22:26 +0000
+Message-ID: <571297.r5442936152@nixpkgs.nixlore.dev>
+In-Reply-To: <571297@nixpkgs.nixlore.dev>
+References: <571297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571317/commits/ec81376b20c2a896250b87f093172522042d348b
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571297#pullrequestreview-5442936152
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/github-script/reminders/docs-styleguide.md | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/ci/github-script/reminders/docs-styleguide.md b/ci/github-script/reminders/docs-styleguide.md
-index 7947d5fac888..db30873ca5bf 100644
---- a/ci/github-script/reminders/docs-styleguide.md
-+++ b/ci/github-script/reminders/docs-styleguide.md
-@@ -1,12 +1,12 @@
--Thanks for contributing to the documentation
-+Thanks for contributing to the documentation.
- 
--Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
- 
--- Show, don't tell: lead with a minimal working example; explanation follows the code.
--- No meta-commentary: don't write "This section explains how to…", just do it.
--- Imperative mood and active voice: "Run the command", not "The user should run the following command".
--- Present tense: "This creates a folder", not "This will create a folder".
--- Be confident: no hedging with "should", "might", "typically", "usually".
--- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-+- Show, don’t tell. Start with a minimal working example. Explain after the code.
-+- Avoid meta-commentary. Don’t write "This section explains how to…".
-+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-+- Be direct. Avoid "should", "might", "typically", and "usually".
-+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
- 
--For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
-+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Looks great to me, will give others a few hours to reply before merging.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
