@@ -1,166 +1,130 @@
 From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] vapoursynth-znedi3: move under pythonPackages
-Date: Wed, 07 Oct 2026 07:01:06 +0000
-Message-ID: <571200.patch.4673aa552da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] av1an: 0.5.2 -> 0.6.0
+Date: Wed, 07 Oct 2026 07:01:07 +0000
+Message-ID: <571200.patch.f6bfea0e4e38@nixpkgs.nixlore.dev>
 In-Reply-To: <571200@nixpkgs.nixlore.dev>
 References: <571200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/4673aa552da6b6cc84a3d395502d7d15a9fd27a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571200/commits/f6bfea0e4e381894ed0c72835119ac0c5a3eb30d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/va/vapoursynth-znedi3/package.nix | 55 ------------------
- .../vapoursynth-znedi3/default.nix            | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +-
- 3 files changed, 61 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/by-name/va/vapoursynth-znedi3/package.nix
- create mode 100644 pkgs/development/python-modules/vapoursynth-znedi3/default.nix
+ pkgs/by-name/av/av1an-unwrapped/package.nix | 18 ++++++------------
+ pkgs/by-name/av/av1an/package.nix           | 15 ++++++++-------
+ 2 files changed, 14 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/va/vapoursynth-znedi3/package.nix b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
-deleted file mode 100644
-index c2beb5c92dfc..000000000000
---- a/pkgs/by-name/va/vapoursynth-znedi3/package.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
+diff --git a/pkgs/by-name/av/av1an-unwrapped/package.nix b/pkgs/by-name/av/av1an-unwrapped/package.nix
+index 985f9076ccab..302ad2715a04 100644
+--- a/pkgs/by-name/av/av1an-unwrapped/package.nix
++++ b/pkgs/by-name/av/av1an-unwrapped/package.nix
+@@ -10,22 +10,22 @@
+   pkg-config,
+   rav1e,
+   rustPlatform,
 -  vapoursynth,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "vapoursynth-znedi3";
--  version = "3.3";
--
--  src = fetchFromGitHub {
--    fetchSubmodules = true;
--    owner = "sekrit-twc";
--    repo = "znedi3";
--    tag = "r${finalAttrs.version}";
--    hash = "sha256-47QqqNkN1FuEaOrhhOOPFUGeXh2GJ3Vj35K271CFyoA=";
--  };
--
--  buildInputs = [ vapoursynth ];
--
--  postPatch = ''
--    rm -rf vsxx/vapoursynth
--    ln -s ${vapoursynth}/include/vapoursynth vsxx/vapoursynth
++  python3Packages,
+   versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "av1an-unwrapped";
+-  version = "0.5.2";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-av";
+     repo = "Av1an";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JwYnDl9ZSSE+dD+ZAxuN7ywqFN314Ib/9Flh52kL3do=";
++    hash = "sha256-eNkQdeBksjoJEkNwWEd8LtBSxvdinEhJgK1AaO4BntE=";
+   };
+ 
+-  cargoHash = "sha256-mxWYXujwp7tYAj9bM/ZhqbyISMjvX+AYG07otcB67pg=";
++  cargoHash = "sha256-YMLkoG8RFUpUPqmZKOCWymUxmejEzU+3hslclOYMfes=";
+ 
+   nativeBuildInputs = [
+     nasm
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     ffmpeg_7
+     libgit2
+-    vapoursynth
++    python3Packages.vapoursynth
+   ];
+ 
+   nativeCheckInputs = [
+@@ -55,18 +55,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--bins"
+   ];
+ 
+-  # libvapoursynth-script spins up an embedded Python and runs
+-  # `import vapoursynth`; without this the VSScript API fails to
+-  # initialize during unit tests that exercise the vapoursynth code path.
+-  preCheck = ''
+-    export PYTHONPATH=${vapoursynth}/${vapoursynth.python3.sitePackages}''${PYTHONPATH:+:$PYTHONPATH}
 -  '';
 -
--  makeFlags = [
--    "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isx86 [
--    "X86=1"
--    "X86_AVX512=1"
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D -t $out/lib/vapoursynth vsznedi3.so
--    install -D -m644 -t $out/share/nnedi3 nnedi3_weights.bin
--
--    runHook postInstall
--  '';
--
--  meta = {
--    inherit (vapoursynth.meta) platforms;
--    description = "Filter for VapourSynth";
--    homepage = "https://github.com/sekrit-twc/znedi3";
--    license = with lib.licenses; [
--      gpl2Plus
--      wtfpl
--      lgpl21
--    ];
--    maintainers = with lib.maintainers; [ snaki ];
--  };
--})
-diff --git a/pkgs/development/python-modules/vapoursynth-znedi3/default.nix b/pkgs/development/python-modules/vapoursynth-znedi3/default.nix
-new file mode 100644
-index 000000000000..1feaa708aafe
---- /dev/null
-+++ b/pkgs/development/python-modules/vapoursynth-znedi3/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  toPythonModule,
-+  python,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  vapoursynth,
-+}:
-+
-+toPythonModule (
-+  stdenv.mkDerivation (finalAttrs: {
-+    pname = "vapoursynth-znedi3";
-+    version = "3.3";
-+
-+    src = fetchFromGitHub {
-+      fetchSubmodules = true;
-+      owner = "sekrit-twc";
-+      repo = "znedi3";
-+      rev = "r${finalAttrs.version}";
-+      hash = "sha256-47QqqNkN1FuEaOrhhOOPFUGeXh2GJ3Vj35K271CFyoA=";
-+    };
-+
-+    buildInputs = [ vapoursynth ];
-+
-+    postPatch = ''
-+      ln -s $(vapoursynth get-include) vsxx/vapoursynth
-+    '';
-+
-+    makeFlags = [
-+      "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isx86 [
-+      "X86=1"
-+      "X86_AVX512=1"
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+      install -Dt "$out/${python.sitePackages}/vapoursynth/plugins" vsznedi3.so
-+      install -m644 -Dt "$out/share/nnedi3" nnedi3_weights.bin
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      inherit (vapoursynth.meta) platforms;
-+      description = "Filter for VapourSynth";
-+      homepage = "https://github.com/sekrit-twc/znedi3";
-+      license = with lib.licenses; [
-+        gpl2Plus
-+        wtfpl
-+        lgpl21
-+      ];
-+      maintainers = with lib.maintainers; [ snaki ];
-+    };
-+  })
-+)
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ef63482a0f4..6044d70e0e17 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22670,11 +22670,13 @@ self: super: with self; {
+   # These unit tests load blank_1080p.mkv via core.lsmas.LWLibavSource,
+   # which needs the L-SMASH Works plugin.
+   checkFlags = [
+     "--skip=chunk::tests::apply_photon_noise_args_with_noise"
+     "--skip=scenes::tests::validate_zones_target_quality"
++    "--skip=encoder::tests::ffmpeg_probe_uses_fps_mode_passthrough"
+   ];
  
-   vapoursynth = callPackage ../development/python-modules/vapoursynth { };
+   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
+index 10b53cb9ad4c..b146a5dece15 100644
+--- a/pkgs/by-name/av/av1an/package.nix
++++ b/pkgs/by-name/av/av1an/package.nix
+@@ -8,12 +8,11 @@
+   libvpx,
+   makeBinaryWrapper,
+   mkvtoolnix-cli,
+-  python3,
+   rav1e,
+   svt-av1,
+   symlinkJoin,
+   testers,
+-  vapoursynth,
++  python3Packages,
+   x264,
+   x265,
+   withAom ? true, # AV1 reference encoder
+@@ -47,7 +46,7 @@ symlinkJoin {
+   postBuild =
+     let
+       runtimePrograms = [
+-        vapoursynth
++        python3Packages.vapoursynth
+         (ffmpeg.override { inherit withVmaf; })
+       ]
+       ++ lib.optional withAom libaom
+@@ -60,10 +59,8 @@ symlinkJoin {
+       ++ lib.optional withX265 x265;
+     in
+     ''
+-      wrapProgram $out/bin/av1an \
+-        --prefix LD_LIBRARY_PATH : ${vapoursynth}/lib \
+-        --prefix PATH : ${lib.makeBinPath runtimePrograms} \
+-        --prefix PYTHONPATH : ${vapoursynth}/${python3.sitePackages}
++      wrapProgram "$out/bin/av1an" \
++        --prefix PATH : ${lib.makeBinPath runtimePrograms}
+     '';
  
--  vapoursynth-mvtools = callPackage ../development/python-modules/vapoursynth-mvtools { };
-+  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
+   passthru = {
+@@ -71,6 +68,10 @@ symlinkJoin {
+       package = av1an;
+       inherit (av1an-unwrapped) version;
+     };
++    # Make av1an a python package, so it can be added to
++    # python3.withPackages to link vapoursynth plugins
++    pythonModule = python3Packages.vapoursynth.pythonModule;
++    requiredPythonModules = [ python3Packages.vapoursynth ];
+   };
  
-   vapoursynth-eedi3 = callPackage ../development/python-modules/vapoursynth-eedi3 { };
- 
--  vapoursynth-bestsource = callPackage ../development/python-modules/vapoursynth-bestsource { };
-+  vapoursynth-mvtools = callPackage ../development/python-modules/vapoursynth-mvtools { };
-+
-+  vapoursynth-znedi3 = callPackage ../development/python-modules/vapoursynth-znedi3 { };
- 
-   variants = callPackage ../development/python-modules/variants { };
- 
+   meta = {
