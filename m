@@ -1,65 +1,30 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ssl:_0.7.0_=E2=86=92_0.8.0?=
-Date: Wed, 07 Oct 2026 08:33:57 +0000
-Message-ID: <571217.patch.392d4985f93d@nixpkgs.nixlore.dev>
-In-Reply-To: <571217@nixpkgs.nixlore.dev>
-References: <571217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: use system `oniguruma`
+Date: Wed, 07 Oct 2026 08:34:41 +0000
+Message-ID: <571211.c6034168738@nixpkgs.nixlore.dev>
+In-Reply-To: <571211@nixpkgs.nixlore.dev>
+References: <571211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571217/commits/392d4985f93d00a82be832471ff0b63103be08a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571211#issuecomment-6034168738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ssl/default.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/ocaml-modules/ssl/default.nix b/pkgs/development/ocaml-modules/ssl/default.nix
-index 7b86332a77d1..842a0b351179 100644
---- a/pkgs/development/ocaml-modules/ssl/default.nix
-+++ b/pkgs/development/ocaml-modules/ssl/default.nix
-@@ -9,17 +9,17 @@
-   pkg-config,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "ssl";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
--  duneVersion = "3";
-+  minimalOCamlVersion = "4.12";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-ssl";
--    rev = "v${version}";
--    hash = "sha256-gi80iwlKaI4TdAVnCyPG03qRWFa19DHdTrA0KMFBAc4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bju77cRwfzxer1VlRN+GLt0wkKbjPIsIQcOTT4zpgU8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -27,12 +27,8 @@ buildDunePackage rec {
-   propagatedBuildInputs = [ openssl ];
- 
-   __darwinAllowLocalNetworking = true;
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = lib.versionAtLeast ocaml.version "4.14";
-   checkInputs = [ alcotest ];
--  preCheck = ''
--    mkdir -p _build/default/tests/
--    cp tests/digicert_certificate.pem _build/default/tests/
--  '';
- 
-   meta = {
-     homepage = "https://www.liquidsoap.info/ocaml-ssl/ssl/index.html";
-@@ -45,4 +41,4 @@ buildDunePackage rec {
-       dandellion
-     ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
