@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-atlas: 0.14.12 -> 0.16.3
-Date: Wed, 07 Oct 2026 19:35:10 +0000
-Message-ID: <570054.c6045369233@nixpkgs.nixlore.dev>
-In-Reply-To: <570054@nixpkgs.nixlore.dev>
-References: <570054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shc: modernize
+Date: Wed, 07 Oct 2026 19:41:55 +0000
+Message-ID: <570053.merged.1791402115@nixpkgs.nixlore.dev>
+In-Reply-To: <570053@nixpkgs.nixlore.dev>
+References: <570053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570054#issuecomment-6045369233
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570053
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 570054`
-Commit: `49804fc01bbbeb7001df63f446923cba1c8eee74`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nim-atlas
+Merged into master as a0e693d7eacccb220c1401a38499bec706dd7fc1.
