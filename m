@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David-Moody" <David-Moody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netboxPlugins.netbox-dns: 1.7.2 -> 1.7.3
-Date: Wed, 07 Oct 2026 15:56:30 +0000
-Message-ID: <571378.patch.00e1e748f8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <571378@nixpkgs.nixlore.dev>
-References: <571378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.04.4 -> 26.04.6
+Date: Wed, 07 Oct 2026 15:57:45 +0000
+Message-ID: <571369.c6041651501@nixpkgs.nixlore.dev>
+In-Reply-To: <571369@nixpkgs.nixlore.dev>
+References: <571369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571378/commits/00e1e748f8cab29b4cffa885852bc1f64ebf7fd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571369#issuecomment-6041651501
+X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbox/plugins/netbox-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-dns/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-dns/package.nix
-index 762e3da0c2a7..cfc49a794839 100644
---- a/pkgs/by-name/ne/netbox/plugins/netbox-dns/package.nix
-+++ b/pkgs/by-name/ne/netbox/plugins/netbox-dns/package.nix
-@@ -9,14 +9,14 @@ buildPythonPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "netbox-plugin-dns";
--  version = "1.7.2";
-+  version = "1.7.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "peteeckel";
-     repo = "netbox-plugin-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-oHR5bZG3ycFm6dWqStJTq9Dzl8I1/rKRCG+GYmTy+i0=";
-+    hash = "sha256-SfBV76A7v2mF16Xmkjojy7BrqAcPKczstXb6tyuZBPs=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571369`
+Commit: `99ce598663ee77d27369b85a73c71652b0bd87a7`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- nextflow
+- nf-test
