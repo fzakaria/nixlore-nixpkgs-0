@@ -1,58 +1,41 @@
-From: "Jon Bergerandi" <jonbergerandi@gmail.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vdirsyncer: 0.20.0 -> 0.21.0
-Date: Wed, 07 Oct 2026 09:48:16 +0000
-Message-ID: <571238.patch.224377c37429@nixpkgs.nixlore.dev>
-In-Reply-To: <571238@nixpkgs.nixlore.dev>
-References: <571238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airlock: add missing runtime QML dependencies
+Date: Wed, 07 Oct 2026 09:49:00 +0000
+Message-ID: <571239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571238/commits/224377c37429a39f7b4d801939843a650b7a7224
-X-GitHub-Login: jontxux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571239
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pimutils/vdirsyncer/blob/v0.21.0/CHANGELOG.rst
+Airlock's QML components (`LavaLamp.qml`, `Colours.qml`, `LoadingIndicator.qml`, `SchemePickerModal.qml`) depend on `M3Shapes` and Caelestia QML plugins provided by `caelestia-shell`. Without these in `QML2_IMPORT_PATH`, `astra-airlock` fails to launch with errors such as:
+```
+ERROR: caused by @components/LavaLamp.qml[5:1]: module "M3Shapes" is not installed
+```
 
-tenacity is a new required dependency.
+This PR adds `caelestia-shell` to `airlock`'s inputs and adds its plugin and `m3shapesModule` paths to `QML2_IMPORT_PATH`.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in `nixos/tests`.
+  - [x] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+
 ---
- pkgs/development/python-modules/vdirsyncer/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index 92a51a2f0678..5615c50bf653 100644
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -14,6 +14,7 @@
-   aiostream,
-   aiohttp-oauthlib,
-   aiohttp,
-+  tenacity,
-   pytest-asyncio,
-   trustme,
-   aioresponses,
-@@ -23,12 +24,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "vdirsyncer";
--  version = "0.20.0";
-+  version = "0.21.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-/rGlM1AKlcFP0VVzOhBW/jWRklU9gsB8a6BPy/xAsS0=";
-+    hash = "sha256-tqwEC4gNpnWPZcF6NpVy9i5zI76NIc0zDCb6E00bE3M=";
-   };
- 
-   build-system = [
-@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
-     requests
-     aiostream
-     aiohttp
-+    tenacity
-   ];
- 
-   optional-dependencies = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/571239
+base-commit: e499c555cfea18eda4e06cf0aae9fb45ed25cb7e
