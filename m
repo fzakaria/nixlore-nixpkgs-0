@@ -1,31 +1,47 @@
-From: "RTUnreal" <unreal@rtinf.net>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certbot-full: passthrough meta
-Date: Wed, 07 Oct 2026 16:19:35 +0000
-Message-ID: <571398.patch.4e5c92eb9b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <571398@nixpkgs.nixlore.dev>
-References: <571398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: 3.9.6 -> 3.9.9
+Date: Wed, 07 Oct 2026 16:20:43 +0000
+Message-ID: <571393.c6042058529@nixpkgs.nixlore.dev>
+In-Reply-To: <571393@nixpkgs.nixlore.dev>
+References: <571393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571398/commits/4e5c92eb9b9b0fe411c92456d33faf9a8f788208
-X-GitHub-Login: RTUnreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571393#issuecomment-6042058529
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certbot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index 8895a3ca2c9f..45516eac8c82 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -89,7 +89,7 @@ buildPythonPackage (finalAttrs: {
-     in
-     runCommand "certbot-with-plugins-${finalAttrs.version}"
-       {
--        inherit (finalAttrs) pname version;
-+        inherit (finalAttrs) pname version meta;
-       }
-       ''
-         mkdir -p $out/bin
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571393`
+Commit: `39c6d49ba8dd308366a835fd216568ef8d5c37be`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- prettier
+- jxscout
+- bat-extras.prettybat
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- prettier
+- jxscout
+- bat-extras.prettybat
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- prettier
+- bat-extras.prettybat
+- jxscout
