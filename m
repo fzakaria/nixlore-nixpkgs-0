@@ -1,19 +1,17 @@
-From: "fabiob" <fabiob@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains-toolbox 3.8.1-88030: Download 404s for x86_64-linux
-Date: Wed, 07 Oct 2026 20:43:45 +0000
-Message-ID: <571434.c6046492464@nixpkgs.nixlore.dev>
-In-Reply-To: <571434@nixpkgs.nixlore.dev>
-References: <571434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
+Date: Wed, 07 Oct 2026 20:44:45 +0000
+Message-ID: <571493.r5448126683@nixpkgs.nixlore.dev>
+In-Reply-To: <571493@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571434#issuecomment-6046492464
-X-GitHub-Login: fabiob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#pullrequestreview-5448126683
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until someone approves, you can test with:
-
-```
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:fabiob/nixpkgs/jetbrains-toolbox-non-cdn-links#jetbrains-toolbox
-```
+The PR's base branch is set to `master`, but this PR causes 64462 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
