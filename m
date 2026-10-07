@@ -1,65 +1,29 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] romm: fix reported version
-Date: Wed, 07 Oct 2026 03:15:43 +0000
-Message-ID: <571163.patch.060ffd2f2c27@nixpkgs.nixlore.dev>
-In-Reply-To: <571163@nixpkgs.nixlore.dev>
-References: <571163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnox: use openssl over vendored version
+Date: Wed, 07 Oct 2026 03:16:48 +0000
+Message-ID: <571125.rc4202714794@nixpkgs.nixlore.dev>
+In-Reply-To: <571125.patch.e1a291a18af1@nixpkgs.nixlore.dev>
+References: <571125@nixpkgs.nixlore.dev> <571125.patch.e1a291a18af1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571163/commits/060ffd2f2c2718d22e1aea2caf002e3433385d89
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571125#discussion_r4202714794
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/romm.nix             | 7 +++++--
- pkgs/by-name/ro/romm/package.nix | 6 ++++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fn/fnox/package.nix b/pkgs/by-name/fn/fnox/package.nix
+> @@ -33,13 +34,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    ];
+>  
+>    nativeCheckInputs = [ cacert ];
+> -  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +
+> +  env = {
+> +    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +    OPENSSL_NO_VENDOR = 1;
 
-diff --git a/nixos/tests/romm.nix b/nixos/tests/romm.nix
-index 175fa6bf0b53..a81db816ec8c 100644
---- a/nixos/tests/romm.nix
-+++ b/nixos/tests/romm.nix
-@@ -1,4 +1,4 @@
--{ lib, ... }:
-+{ config, lib, ... }:
- 
- {
-   name = "romm";
-@@ -26,6 +26,8 @@
-   };
- 
-   testScript = ''
-+    import json
-+
-     machine.start()
- 
-     with subtest("services come up"):
-@@ -39,7 +41,8 @@
-         machine.wait_for_unit("nginx.service")
- 
-     with subtest("backend API answers"):
--        machine.succeed("curl -sf http://127.0.0.1:8080/api/heartbeat")
-+        heartbeat = json.loads(machine.succeed("curl -sf http://127.0.0.1:8080/api/heartbeat"))
-+        assert heartbeat["SYSTEM"]["VERSION"] == ${builtins.toJSON config.nodes.machine.services.romm.package.version}
- 
-     with subtest("nginx serves the frontend and proxies the API"):
-         machine.succeed("curl -sf http://localhost/ | grep -iq romm")
-diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
-index 3f452d602518..b877fa38cacd 100644
---- a/pkgs/by-name/ro/romm/package.nix
-+++ b/pkgs/by-name/ro/romm/package.nix
-@@ -32,6 +32,12 @@ stdenvNoCC.mkDerivation (
- 
-     nativeBuildInputs = [ makeWrapper ];
- 
-+    # Upstream stamps this placeholder during its container release build.
-+    postPatch = ''
-+      substituteInPlace backend/__version__.py \
-+        --replace-fail '<version>' '${finalAttrs.version}'
-+    '';
-+
-     dontConfigure = true;
-     dontBuild = true;
- 
+```suggestion
+    OPENSSL_NO_VENDOR = true;
+```
