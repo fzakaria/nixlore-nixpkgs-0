@@ -1,42 +1,45 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jsonschema-cli: modernize
-Date: Wed, 07 Oct 2026 12:34:08 +0000
-Message-ID: <571300.patch.09484b263368@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jsonschema-cli: 0.58.5 -> 0.58.6
+Date: Wed, 07 Oct 2026 12:34:09 +0000
+Message-ID: <571300.patch.6cfcc65a8c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <571300@nixpkgs.nixlore.dev>
 References: <571300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571300/commits/09484b263368135761eb818a919af4d75e611a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571300/commits/6cfcc65a8c2a4f7f470be1d836ced13111c2e76e
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* enable __structuredAttrs
-* add meta.platforms
+Diff: https://github.com/Stranger6667/jsonschema/compare/rust-v0.58.5...rust-v0.58.6
 
-Based on the CI runner matrix:
-https://github.com/Stranger6667/jsonschema/blob/rust-v0.58.5/.github/workflows/cli-release.yml#L28-L54
+Release: https://github.com/Stranger6667/jsonschema/releases/tag/rust-v0.58.6
 ---
- pkgs/by-name/js/jsonschema-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/js/jsonschema-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/js/jsonschema-cli/package.nix b/pkgs/by-name/js/jsonschema-cli/package.nix
-index 79f8aafc5a9b..c25c5cba2a89 100644
+index c25c5cba2a89..aff4f1214a6b 100644
 --- a/pkgs/by-name/js/jsonschema-cli/package.nix
 +++ b/pkgs/by-name/js/jsonschema-cli/package.nix
-@@ -10,6 +10,7 @@
+@@ -9,16 +9,16 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "jsonschema-cli";
-   version = "0.58.5";
-+  __structuredAttrs = true;
+-  version = "0.58.5";
++  version = "0.58.6";
+   __structuredAttrs = true;
  
    src = fetchCrate {
      pname = "jsonschema-cli";
-@@ -39,5 +40,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       kachick
-     ];
-     mainProgram = "jsonschema-cli";
-+    platforms = with lib.platforms; unix ++ windows;
+     inherit (finalAttrs) version;
+-    hash = "sha256-/EjWzfXH8SfOPePipwwJCpItO/fvNLpRsybkNaMJyfQ=";
++    hash = "sha256-QiJK8SDVun44n6eDBERFXH9UMI/NHBXB/6J7pRqH/8E=";
    };
- })
+ 
+-  cargoHash = "sha256-jdPLVMvW5G0emMl6YHYdSxSsm77E9HKkiPsKZQ1DTwU=";
++  cargoHash = "sha256-aAuBbdAgO9AW2TtHyVsR0o0DOZYZ7ixaGQRQS4eeFl4=";
+ 
+   preCheck = ''
+     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
