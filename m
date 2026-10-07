@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: fix build with GCC 16
-Date: Wed, 07 Oct 2026 19:22:43 +0000
-Message-ID: <569947.c6045163819@nixpkgs.nixlore.dev>
-In-Reply-To: <569947@nixpkgs.nixlore.dev>
-References: <569947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sview: fix license
+Date: Wed, 07 Oct 2026 19:29:41 +0000
+Message-ID: <569948.merged.1791401381@nixpkgs.nixlore.dev>
+In-Reply-To: <569948@nixpkgs.nixlore.dev>
+References: <569948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569947#issuecomment-6045163819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569948
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the comment above now seems confused, can you move it?
+Merged into master as fca6871aa8a8952789cd1c07782a1d94ae51cf38.
