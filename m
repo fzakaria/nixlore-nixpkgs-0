@@ -1,30 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] smpmgr: add click
-Date: Wed, 07 Oct 2026 18:12:26 +0000
-Message-ID: <571450.patch.ee3925280891@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.glyphsets: fix build
+Date: Wed, 07 Oct 2026 18:12:27 +0000
+Message-ID: <571450.patch.5247220d9554@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/ee3925280891bb0f9e226b00f44adc173fbbb8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571450/commits/5247220d95548f0ef3f06d9f38968dd5652cae44
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sm/smpmgr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/glyphsets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
-index c1db7ee8c0d9..5d1506b9789d 100644
---- a/pkgs/by-name/sm/smpmgr/package.nix
-+++ b/pkgs/by-name/sm/smpmgr/package.nix
-@@ -30,6 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   dependencies =
-     with python3Packages;
-     [
-+      click
-       readchar
-       smpclient
-       typer
+diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
+index 27fbeff1b852..448a3481c048 100644
+--- a/pkgs/development/python-modules/glyphsets/default.nix
++++ b/pkgs/development/python-modules/glyphsets/default.nix
+@@ -27,8 +27,8 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "setuptools_scm>=8.1.0,<8.2" setuptools_scm
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools_scm[toml]>=8.1.0,<8.2" "setuptools_scm"
+   '';
+ 
+   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
