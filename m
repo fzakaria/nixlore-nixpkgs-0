@@ -1,25 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {docs,pkgs}: add required ids for documentation nodes
-Date: Wed, 07 Oct 2026 09:18:48 +0000
-Message-ID: <570128.rc4205169638@nixpkgs.nixlore.dev>
-In-Reply-To: <570128.rc4177454145@nixpkgs.nixlore.dev>
-References: <570128@nixpkgs.nixlore.dev> <570128.rc4177454145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bidsschematools: 1.2.7 -> 2.0.0
+Date: Wed, 07 Oct 2026 09:18:59 +0000
+Message-ID: <570332.merged.1791364739@nixpkgs.nixlore.dev>
+In-Reply-To: <570332@nixpkgs.nixlore.dev>
+References: <570332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570128#discussion_r4205169638
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-> @@ -617,24 +617,26 @@ def included_options(self, token: Token, tokens: Sequence[Token], i: int) -> str
->  def _to_base26(n: int) -> str:
->      return (_to_base26(n // 26) if n > 26 else "") + chr(ord("A") + n % 26)
->  
-> +# lowercase words joined by dashes
-> +_ID_SEGMENT = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-
-Updated the regex. No leading numbers, no tailing dashes allowed, also added some more tests for that.
-
--> See: https://regex101.com/r/3huqxp/2
+Merged into master as 191b9b09e8443ddc942e089bf5ac99fd92fe677d.
