@@ -1,19 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
-Date: Wed, 07 Oct 2026 05:00:17 +0000
-Message-ID: <557626.c6031267728@nixpkgs.nixlore.dev>
-In-Reply-To: <557626@nixpkgs.nixlore.dev>
-References: <557626@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_16.4_?= =?utf-8?q?=E2=86=92_16.6?=
+Date: Wed, 07 Oct 2026 05:38:23 +0000
+Message-ID: <557958.c6031725392@nixpkgs.nixlore.dev>
+In-Reply-To: <557958@nixpkgs.nixlore.dev>
+References: <557958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626#issuecomment-6031267728
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557958#issuecomment-6031725392
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat You were clear enough about the reboot.
-
-My entire problem seems to be unrelated to this GH issue.
-
-@CallMeEchoCodes the minecraft thing seems to be a caching problem. Also upstream Vicinae already has a open PR to update the nix inputs (currently unmerged, due to MacOS build problems).
+closing in favor of #557958
