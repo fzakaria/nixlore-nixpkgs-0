@@ -1,49 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 28.0.0 -> 28.1.0
-Date: Wed, 07 Oct 2026 13:41:32 +0000
-Message-ID: <571325.patch.a23ec9da1342@nixpkgs.nixlore.dev>
-In-Reply-To: <571325@nixpkgs.nixlore.dev>
-References: <571325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.13.0 -> 5.13.1
+Date: Wed, 07 Oct 2026 13:42:00 +0000
+Message-ID: <571269.c6039228978@nixpkgs.nixlore.dev>
+In-Reply-To: <571269@nixpkgs.nixlore.dev>
+References: <571269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571325/commits/a23ec9da13422ca7c1b5aee92c2fb28739dd17c1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571269#issuecomment-6039228978
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/go-gitea/gitea/compare/v28.0.0...v28.1.0-dev
-
-Changelog: https://github.com/go-gitea/gitea/releases/tag/v28.1.0-dev
----
- pkgs/by-name/gi/gitea/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index 5d2e4580fc87..714509bd61b8 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -53,7 +53,7 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "gitea";
--  version = "28.0.0";
-+  version = "28.1.0";
- 
-   outputs = [
-     "out"
-@@ -64,12 +64,12 @@ buildGo127Module (finalAttrs: {
-     owner = "go-gitea";
-     repo = "gitea";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JJ6AZQWveVmYOnK/wrvcgbFvkKu4Y/0G9llMLZUOkyM=";
-+    hash = "sha256-5lJ1ZpQViTOkw8XGwnCjMsKFFcsbnPhR0HyRZjTRQPU=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-m2lkBKsJeJ+SRP7mKDu+uVfaM3yEOpJIyW6xqfaII7A=";
-+  vendorHash = "sha256-Khz02FbO01nKwhFfEgAwCRw5YsGS4hW9vl1JJGDS7fs=";
- 
-   postPatch = ''
-     substituteInPlace modules/setting/server.go \
+I checked that with this PR, `nix run -Lf. libqalculate -- 'solve(e^x = ln(x))'` doesn't crash. I also have a running nixpkgs-review process that's choking on leaf packages long beyond `libqalculate`. I think this is good to go.
