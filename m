@@ -1,17 +1,27 @@
-From: "bcyran" <bcyran@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-chain: un-vendor libz, enable __structuredAttrs
-Date: Thu, 08 Oct 2026 17:07:27 +0000
-Message-ID: <571546.r5460249695@nixpkgs.nixlore.dev>
-In-Reply-To: <571546@nixpkgs.nixlore.dev>
-References: <571546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.6.4 -> 1.6.5
+Date: Thu, 08 Oct 2026 17:21:54 +0000
+Message-ID: <571500.c6065312853@nixpkgs.nixlore.dev>
+In-Reply-To: <571500@nixpkgs.nixlore.dev>
+References: <571500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571546#pullrequestreview-5460249695
-X-GitHub-Login: bcyran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571500#issuecomment-6065312853
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bcyran <bcyran@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571500`
+Commit: `16db9734471c9e0a9f50e1d61006b68c311aaf52`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rapidraw
