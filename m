@@ -1,10 +1,12 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mole-cleaner: 1.46.0 -> 1.58.0
-Date: Thu, 08 Oct 2026 00:24:01 +0000
-Message-ID: <571553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mole-cleaner: 1.46.0 -> 1.58.0
+Date: Thu, 08 Oct 2026 00:24:02 +0000
+Message-ID: <571553.patch.3db33796c371@nixpkgs.nixlore.dev>
+In-Reply-To: <571553@nixpkgs.nixlore.dev>
+References: <571553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571553/commits/3db33796c371e9356799d79595464184cc190e9e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,48 +15,45 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/tw93/Mole/releases/tag/V1.58.0
 Diff: https://github.com/tw93/Mole/compare/V1.46.0...V1.58.0
 
-General improvements in the second commit:
-- Use `writeShellScriptBin` for `duForTests` which allows us to then use `nativeCheckInputs`, instead of overwriting the `checkPhase`. Accordingly, we can use `checkFlags` to skip tests.
-- Add `CGO_ENABLED=0` and `LDFLAGS=-s -w` matching upstream.
-- Add bash to `buildInputs` to actually patch shebangs in scripts. The manual `patchShebangs` call in the `installPhase` isn't necessary, since `patchShebangs` is automatically called on executable scripts.
-- Install shell completions
-- Remove custom `buildPhase`. Adapt the source path of the `analyze` and `status` binaries in the `installPhase` accordingly.
-- Remove custom `installCheckPhase`.
-- Remove unnecessary `versionCheckProgramArg`.
-- use `--prefix PATH` in `makeWrapper` to add runtime deps instead of manual export.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Skip tests requiring access to `ps`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571553
-base-commit: 7a6d1645bbb958e898ca1227e35e1c82902176e2
+ pkgs/by-name/mo/mole-cleaner/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/mole-cleaner/package.nix b/pkgs/by-name/mo/mole-cleaner/package.nix
+index bd5380f824d0..0096d857e595 100644
+--- a/pkgs/by-name/mo/mole-cleaner/package.nix
++++ b/pkgs/by-name/mo/mole-cleaner/package.nix
+@@ -33,16 +33,16 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "mole-cleaner";
+-  version = "1.46.0";
++  version = "1.58.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tw93";
+     repo = "Mole";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-rIoVXEz4K0RFb1ir1gRCyDw5euNwQvLS0GwBsJhuApE=";
++    hash = "sha256-fk77PqWiRQu1q5c7VFpyS0HdfGhhfuPVOjPjmg2m+Xs=";
+   };
+ 
+-  vendorHash = "sha256-hLFlAy4AE1eNOxd4d75Mbo3ZKlwvNK7QV2DNVPd7NHc=";
++  vendorHash = "sha256-iGwtKV6mJfSgZ5rMB5ASXzdKTPBy9RqoysM4JRh0dts=";
+ 
+   __structuredAttrs = true;
+ 
+@@ -105,7 +105,11 @@ buildGoModule (finalAttrs: {
+     export GOFLAGS="''${GOFLAGS//-trimpath/}"
+     mkdir -p "$TMPDIR/mole-test-bin"
+     ln -s ${duForTests} "$TMPDIR/mole-test-bin/du"
+-    PATH="$TMPDIR/mole-test-bin:$PATH" go test ./...
++    # No usable ps in the build sandbox: /usr/bin is not mounted and nixpkgs'
++    # ps (adv_cmds) lacks entitlements, so %mem/rss are empty for foreign
++    # processes and exit 1. Upstream CI runs these against the system ps.
++    PATH="$TMPDIR/mole-test-bin:$PATH" go test \
++      -skip='AcceptsCurrentDarwinOutput|CollectProcessesUnderCommaLocale' ./...
+     runHook postCheck
+   '';
+ 
