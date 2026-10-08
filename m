@@ -1,49 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: M17n-lib: heap use-after-free write in re_init_ic()
-Date: Thu, 08 Oct 2026 08:09:55 +0000
-Message-ID: <571642@nixpkgs.nixlore.dev>
+Subject: Cyrus-sasl: heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise digest-md5 clients
+Date: Thu, 08 Oct 2026 08:09:56 +0000
+Message-ID: <571643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571643
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2930)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2931)
 
-## [CVE-2026-107167](https://tracker.security.nixos.org/suggestions/by-id/49745) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107167))
+## [CVE-2026-107161](https://tracker.security.nixos.org/suggestions/by-id/49778) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107161))
 
-**6.2 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
+- Modified Integrity (MI): High (H)
 - Modified Availability (MA): High (H)
 
-**M17n-lib: heap use-after-free write in re_init_ic()**
-A flaw was found in m17n-lib. A user providing specially crafted text input can trigger a heap use-after-free condition during input-method state transitions. Under specific conditions, the library frees an internal input context object but subsequently attempts to write to that freed memory. This issue can cause applications relying on the library to crash, leading to a Denial of Service (DoS), or potentially allow arbitrary code execution.
+**Cyrus-sasl: heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise digest-md5 clients**
+A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge() function in the DIGEST-MD5 plugin computes the size of the buffer needed for a challenge/response field before DIGEST-MD5 quoting is applied, but does not recompute that size when quoting (escaping special characters) makes the value longer. The under-sized buffer is then passed to strcat(), causing a heap-based out-of-bounds write whose size depends on attacker-controlled input. A malicious or on-path DIGEST-MD5 (or HTTP Digest) server can trigger this flaw in a connecting client by supplying a crafted challenge field, such as realm or nonce, most likely resulting in a crash of the client application.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-107167 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2547408](https://bugzilla.redhat.com/show_bug.cgi?id=2547408) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://access.redhat.com/security/cve/CVE-2026-107161 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2460420](https://bugzilla.redhat.com/show_bug.cgi?id=2460420) (`x_refsource_REDHAT`, `issue-tracking`)
 
 ## Affected packages
 
-- `m17n_lib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+m17n_lib+in%3Atitle+-%3E+in%3Atitle))
+- `cyrus_sasl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cyrus_sasl+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -51,4 +51,4 @@ A flaw was found in m17n-lib. A user providing specially crafted text input can 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571642
+GitHub: https://github.com/NixOS/nixpkgs/issues/571643
