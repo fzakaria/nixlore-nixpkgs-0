@@ -1,13 +1,13 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.6.4 -> 1.6.5
-Date: Thu, 08 Oct 2026 02:32:39 +0000
-Message-ID: <571500.c6050977559@nixpkgs.nixlore.dev>
-In-Reply-To: <571500@nixpkgs.nixlore.dev>
-References: <571500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: update download URLs to non-CDN links
+Date: Thu, 08 Oct 2026 02:33:54 +0000
+Message-ID: <571448.c6050992302@nixpkgs.nixlore.dev>
+In-Reply-To: <571448@nixpkgs.nixlore.dev>
+References: <571448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571500#issuecomment-6050977559
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571448#issuecomment-6050992302
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571500`
-Commit: `16db9734471c9e0a9f50e1d61006b68c311aaf52`
+Command: `nixpkgs-review pr 571448`
+Commit: `1d27ee7ba186eeb840c9c0db3e2b6b82f987dd1c`
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+### `x86_64-linux`
