@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/48] githooks: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 18:33:19 +0000
-Message-ID: <571819.patch.fb203563f855@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/48] github-act-runner: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 18:33:20 +0000
+Message-ID: <571819.patch.31e3dd80c60d@nixpkgs.nixlore.dev>
 In-Reply-To: <571819@nixpkgs.nixlore.dev>
 References: <571819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/fb203563f855a62d5901b0473e55d27c5a5e33bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/31e3dd80c60d295aaf5210bcadc954dd990c50fc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/githooks/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/gi/github-act-runner/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/githooks/package.nix b/pkgs/by-name/gi/githooks/package.nix
-index cfc7f23c4f97..052e6b585563 100644
---- a/pkgs/by-name/gi/githooks/package.nix
-+++ b/pkgs/by-name/gi/githooks/package.nix
-@@ -25,8 +25,6 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/gi/github-act-runner/package.nix b/pkgs/by-name/gi/github-act-runner/package.nix
+index d1c1a04cc61c..45ead4c5b7a6 100644
+--- a/pkgs/by-name/gi/github-act-runner/package.nix
++++ b/pkgs/by-name/gi/github-act-runner/package.nix
+@@ -40,7 +40,6 @@ buildGoModule (finalAttrs: {
+   '';
  
-   buildInputs = [ git ];
- 
+   __structuredAttrs = true;
 -  strictDeps = true;
--
-   ldflags = [
-     "-s" # Disable symbole table.
-     "-w" # Disable DWARF generation.
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
