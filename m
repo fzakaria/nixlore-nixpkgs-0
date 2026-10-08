@@ -1,32 +1,19 @@
-From: "yaya" <github@uwu.is>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitlab-assets: Download more RAM
-Date: Thu, 08 Oct 2026 06:20:16 +0000
-Message-ID: <571621.patch.96605bec0f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <571621@nixpkgs.nixlore.dev>
-References: <571621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbtui: init at 0.5.0
+Date: Thu, 08 Oct 2026 06:32:12 +0000
+Message-ID: <571612.c6053920812@nixpkgs.nixlore.dev>
+In-Reply-To: <571612@nixpkgs.nixlore.dev>
+References: <571612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571621/commits/96605bec0f4b7c1fa663f910a23c7ca4eda0d4ba
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571612#issuecomment-6053920812
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6cf9bacbaf460154a55305057fecc83d891ecf66)
----
- pkgs/by-name/gi/gitlab/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index 13b2c589ce27..b1ebf3b39840 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -346,7 +346,7 @@ let
-       SKIP_FRONTEND_ISLANDS_BUILD = lib.optionalString (!gitlabEnterprise) "true";
- 
-       SKIP_YARN_INSTALL = 1;
--      NODE_OPTIONS = "--max-old-space-size=8192";
-+      NODE_OPTIONS = "--max-old-space-size=16384";
-     };
- 
-     postConfigure = ''
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, you could make your own public repo with a `flake.nix` file, which anyone can easily incorporate into their config. The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
