@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: SourcelessFileLoader does not use io.open_code()
-Date: Tue, 15 Sep 2026 09:54:59 +0000
-Message-ID: <496940.closed.1789466099@nixpkgs.nixlore.dev>
-In-Reply-To: <496940@nixpkgs.nixlore.dev>
-References: <496940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkd-dispatcher: use pygobject3 without cairo
+Date: Thu, 08 Oct 2026 21:43:00 +0000
+Message-ID: <497018.c6069617736@nixpkgs.nixlore.dev>
+In-Reply-To: <497018@nixpkgs.nixlore.dev>
+References: <497018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496940
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497018#issuecomment-6069617736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yeah, not sure how that happened 😅
