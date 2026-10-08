@@ -1,17 +1,17 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
-Date: Thu, 08 Oct 2026 14:47:36 +0000
-Message-ID: <571541.c6062462004@nixpkgs.nixlore.dev>
-In-Reply-To: <571541@nixpkgs.nixlore.dev>
-References: <571541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
+Date: Thu, 08 Oct 2026 14:48:02 +0000
+Message-ID: <571402.c6062469831@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571541#issuecomment-6062462004
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#issuecomment-6062469831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryango The PR wasn't automatically assigned the “2.status: merge-bot eligible” label, so no.
+> The av update was extracted from this PR into #571616.
 
-EDIT: See https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#merge-bot-constraints for the criteria.
+That was undone here, not by me https://github.com/NixOS/nixpkgs/pull/571402#event-32751145320
