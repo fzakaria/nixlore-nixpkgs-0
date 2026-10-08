@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amqpcat: 1.1.0 -> 1.1.1
-Date: Thu, 08 Oct 2026 13:05:49 +0000
-Message-ID: <571720.patch.201fd41bca8d@nixpkgs.nixlore.dev>
-In-Reply-To: <571720@nixpkgs.nixlore.dev>
-References: <571720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gravit: drop
+Date: Thu, 08 Oct 2026 13:06:22 +0000
+Message-ID: <571717.c6060536207@nixpkgs.nixlore.dev>
+In-Reply-To: <571717@nixpkgs.nixlore.dev>
+References: <571717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571720/commits/201fd41bca8d08402cc0675199ae0b32f33f9533
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571717#issuecomment-6060536207
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amqpcat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/am/amqpcat/package.nix b/pkgs/by-name/am/amqpcat/package.nix
-index 662df6c45b03..4b82db18b9f7 100644
---- a/pkgs/by-name/am/amqpcat/package.nix
-+++ b/pkgs/by-name/am/amqpcat/package.nix
-@@ -9,13 +9,13 @@
- 
- crystal.buildCrystalPackage rec {
-   pname = "amqpcat";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudamqp";
-     repo = "amqpcat";
-     tag = "v${version}";
--    hash = "sha256-wUsDqatZVcfvtTlK4eOYvFFCyyO8nkrBksvN6Od4DG0=";
-+    hash = "sha256-YGrXgiEqhNbx7RDclxMgVGB2UkaaR2sk0JggXgZ86I0=";
-   };
- 
-   format = "shards";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 571717`
+Commit: [`a98314592946332f25ee186deac1a250b0c67995`](https://github.com/NixOS/nixpkgs/commit/a98314592946332f25ee186deac1a250b0c67995) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a98314592946332f25ee186deac1a250b0c67995..pull/571717/head))
+Merge: [`a340758d8975088b7affb41ca2982ff80ff5022e`](https://github.com/NixOS/nixpkgs/commit/a340758d8975088b7affb41ca2982ff80ff5022e)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/37781065454/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gravit
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
