@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] grimmory,nixos/grimmory: init at 3.5.0, init module
-Date: Thu, 08 Oct 2026 03:36:10 +0000
-Message-ID: <549682.r5451036506@nixpkgs.nixlore.dev>
-In-Reply-To: <549682@nixpkgs.nixlore.dev>
-References: <549682@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 03:37:07 +0000
+Message-ID: <549682.rc4214321710@nixpkgs.nixlore.dev>
+In-Reply-To: <549682.rc4115808598@nixpkgs.nixlore.dev>
+References: <549682@nixpkgs.nixlore.dev> <549682.rc4115808598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#pullrequestreview-5451036506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4214321710
+X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/services/web-apps/grimmory.nix b/nixos/modules/services/web-apps/grimmory.nix
+> @@ -0,0 +1,285 @@
+> [...]
+> +
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    services.grimmory.environment = {
+> +      BOOKLORE_PORT = mkDefault (toString cfg.port);
+> +      DATABASE_URL = mkDefault "jdbc:mariadb://localhost:3306/${cfg.database.name}";
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+i changed the database option to allow using external hosts/ports and specifically choose to create the database locally (default true)
