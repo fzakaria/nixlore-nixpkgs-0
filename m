@@ -1,17 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance-agent: init at 0.1.0
-Date: Thu, 08 Oct 2026 17:57:30 +0000
-Message-ID: <568524.r5460824010@nixpkgs.nixlore.dev>
-In-Reply-To: <568524@nixpkgs.nixlore.dev>
-References: <568524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav_2: 2.1.8 -> 2.2.3
+Date: Thu, 08 Oct 2026 18:24:33 +0000
+Message-ID: <568553.merged.1791483873@nixpkgs.nixlore.dev>
+In-Reply-To: <568553@nixpkgs.nixlore.dev>
+References: <568553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568524#pullrequestreview-5460824010
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568553
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+Merged into master as a06310451a217d1557d029c82c8937ce1fc10a6c.
