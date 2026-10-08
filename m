@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overpush: 0.4.7 -> 0.4.8
-Date: Thu, 08 Oct 2026 15:41:47 +0000
-Message-ID: <571289.r5459225593@nixpkgs.nixlore.dev>
-In-Reply-To: <571289@nixpkgs.nixlore.dev>
-References: <571289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Cinnamon updates 2026-10-07
+Date: Thu, 08 Oct 2026 15:42:13 +0000
+Message-ID: <571259.merged.1791474133@nixpkgs.nixlore.dev>
+In-Reply-To: <571259@nixpkgs.nixlore.dev>
+References: <571259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571289#pullrequestreview-5459225593
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571259
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f66faf5e058a79e64b307b9785495a225f69bf76.
