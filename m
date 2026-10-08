@@ -1,27 +1,27 @@
 From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] grimmory,nixos/grimmory: init at 3.5.0, init module
-Date: Thu, 08 Oct 2026 03:37:34 +0000
-Message-ID: <549682.rc4214323921@nixpkgs.nixlore.dev>
-In-Reply-To: <549682.rc4115819352@nixpkgs.nixlore.dev>
-References: <549682@nixpkgs.nixlore.dev> <549682.rc4115819352@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 03:38:48 +0000
+Message-ID: <549682.rc4214329464@nixpkgs.nixlore.dev>
+In-Reply-To: <549682.rc4121770358@nixpkgs.nixlore.dev>
+References: <549682@nixpkgs.nixlore.dev> <549682.rc4121770358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4214323921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4214329464
 X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grimmory.nix b/nixos/modules/services/web-apps/grimmory.nix
-> @@ -0,0 +1,285 @@
+> diff --git a/pkgs/by-name/gr/grimmory/package.nix b/pkgs/by-name/gr/grimmory/package.nix
+> @@ -0,0 +1,160 @@
 > [...]
-> +        "network-online.target"
-> +        "mysql.service"
-> +      ];
+> +    strictDeps = true;
+> +    __structuredAttrs = true;
 > +
-> +      environment = cfg.environment;
-> +
-> +      script = mkIf (cfg.database.passwordFile != null) ''
-> +        DATABASE_PASSWORD="$(cat ''${CREDENTIALS_DIRECTORY}/db-password)" ${lib.getExe cfg.package} ${lib.concatStringsSep " " cfg.extraArgs}
+> +    pnpmDeps = fetchPnpmDeps {
+> +      inherit (finalAttrs) pname version src;
+> +      inherit pnpm;
+> +      fetcherVersion = 4;
+> +      hash = "sha256-S/Q4+kSOIrL7JSebH0XWGCCMaegre9Fx63RbuIs5P9s=";
 
-I feel I had this for a reason, but couldn't remember why, so I used your suggestion.
+i've updated to 3.5.0, hopefully this isn't an issue going forward
