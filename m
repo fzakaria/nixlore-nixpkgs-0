@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libeconf: 0.8.4 -> 0.8.5
-Date: Thu, 08 Oct 2026 19:20:13 +0000
-Message-ID: <571358.closed.1791487213@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 19:20:18 +0000
+Message-ID: <571358.reopened.1791487218@nixpkgs.nixlore.dev>
 In-Reply-To: <571358@nixpkgs.nixlore.dev>
 References: <571358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
