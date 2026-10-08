@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjpeg: fix CVE-2026-6192
-Date: Thu, 08 Oct 2026 21:16:41 +0000
-Message-ID: <571874.closed.1791494201@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 21:16:43 +0000
+Message-ID: <571874.reopened.1791494203@nixpkgs.nixlore.dev>
 In-Reply-To: <571874@nixpkgs.nixlore.dev>
 References: <571874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
