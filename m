@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keka: 1.6.7 -> 1.6.8
-Date: Thu, 08 Oct 2026 18:36:12 +0000
-Message-ID: <571716.r5461246780@nixpkgs.nixlore.dev>
-In-Reply-To: <571716@nixpkgs.nixlore.dev>
-References: <571716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amqpcat: 1.1.0 -> 1.1.1
+Date: Thu, 08 Oct 2026 18:36:39 +0000
+Message-ID: <571720.r5461252725@nixpkgs.nixlore.dev>
+In-Reply-To: <571720@nixpkgs.nixlore.dev>
+References: <571720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571716#pullrequestreview-5461246780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571720#pullrequestreview-5461252725
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
