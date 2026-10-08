@@ -1,20 +1,34 @@
-From: "a-hassanin" <a-hassanin@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bosh-cli: add maintainer a-hassanin
-Date: Thu, 08 Oct 2026 14:20:48 +0000
-Message-ID: <571744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add a-hassanin
+Date: Thu, 08 Oct 2026 14:20:49 +0000
+Message-ID: <571744.patch.286faaa04fab@nixpkgs.nixlore.dev>
+In-Reply-To: <571744@nixpkgs.nixlore.dev>
+References: <571744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571744/commits/286faaa04fabb8c64434ae321c78abdc5e8e9189
 X-GitHub-Login: a-hassanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the maintainer is no longer a bosh user, I am able to take over here:
-https://github.com/NixOS/nixpkgs/pull/423021#issuecomment-3049811510
-
-Thanks @h0nIg for bringing this to my attention.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571744
-base-commit: ce048a78b94a9ec72310a7a4e1a266f3451750aa
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aeb115607db5..ee98003f5eb5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -401,6 +401,11 @@
+     github = "a-camarillo";
+     githubId = 58638902;
+   };
++  a-hassanin = {
++    github = "a-hassanin";
++    name = "Ahmed Hassanin";
++    githubId = 112945643;
++  };
+   a-jay98 = {
+     email = "ali@jamadi.me";
+     github = "A-jay98";
