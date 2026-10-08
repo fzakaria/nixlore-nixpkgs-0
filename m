@@ -1,17 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
-Date: Wed, 07 Oct 2026 23:58:51 +0000
-Message-ID: <571224.r5449818969@nixpkgs.nixlore.dev>
-In-Reply-To: <571224@nixpkgs.nixlore.dev>
-References: <571224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.09.17-e27a85c -> 2026.10.05-5c3fd25
+Date: Thu, 08 Oct 2026 00:00:11 +0000
+Message-ID: <571543.c6049287423@nixpkgs.nixlore.dev>
+In-Reply-To: <571543@nixpkgs.nixlore.dev>
+References: <571543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224#pullrequestreview-5449818969
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571543#issuecomment-6049287423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ethancedwards8 wants to merge this PR.
 
-What attribute path and nixpkgs commit do you use when you get the error? On nixpkgs master (44039ae7899749d826db572e19cc8dcf6bf532ce) building `pkgsi686Linux.unixodbcDrivers.sqlite`, the build succeeds for me.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
