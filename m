@@ -1,31 +1,27 @@
-From: "Davy" <me@davy.tw>
+From: "MishowHD" <MishowHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: update email to davy-tw
-Date: Thu, 08 Oct 2026 14:08:58 +0000
-Message-ID: <571739.patch.df13d24e9eac@nixpkgs.nixlore.dev>
-In-Reply-To: <571739@nixpkgs.nixlore.dev>
-References: <571739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.6.2 -> 1.6.3
+Date: Thu, 08 Oct 2026 14:11:12 +0000
+Message-ID: <571738.c6061743064@nixpkgs.nixlore.dev>
+In-Reply-To: <571738@nixpkgs.nixlore.dev>
+References: <571738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571739/commits/df13d24e9eacb9d417bc2be77530dc14817ca021
-X-GitHub-Login: davy-tw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571738#issuecomment-6061743064
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7096c1914600..3bffeb820239 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6697,7 +6697,7 @@
-     name = "David Sánchez";
-   };
-   davy-tw = {
--    email = "me@davy.tw";
-+    email = "nixpkgs@id.davy.tw";
-     github = "davy-tw";
-     githubId = 841969;
-     name = "Tzu-Te \"Davy\" Kuo";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571738`
+Commit: `abd4db9f24d278e21d5a5b99307b09323cf0fe9e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dms-shell
