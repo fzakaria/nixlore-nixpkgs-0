@@ -1,15 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Thu, 08 Oct 2026 16:15:34 +0000
-Message-ID: <571580.c6064169898@nixpkgs.nixlore.dev>
-In-Reply-To: <571580@nixpkgs.nixlore.dev>
-References: <571580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.80.4 -> 1.80.5
+Date: Thu, 08 Oct 2026 16:19:18 +0000
+Message-ID: <571747.c6064235537@nixpkgs.nixlore.dev>
+In-Reply-To: <571747@nixpkgs.nixlore.dev>
+References: <571747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#issuecomment-6064169898
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571747#issuecomment-6064235537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git` is a [release-critical package](https://github.com/NixOS/nixpkgs/blob/6fe854f0a3933f9e4b7af9f2ced715476c981f3a/pkgs/top-level/release.nix#L126), and changes to it will be blocked in 4 days. IMO it would be better to go for 27.05 on this
+@DavSanchez wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DavSanchez is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DavSanchez is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
