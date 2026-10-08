@@ -1,19 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppp: 2.5.2 -> 2.5.4
-Date: Thu, 08 Oct 2026 15:56:00 +0000
-Message-ID: <565218.r5459411339@nixpkgs.nixlore.dev>
-In-Reply-To: <565218@nixpkgs.nixlore.dev>
-References: <565218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] typedb, typedb-console, nixos/typedb: init at 3.13.0
+Date: Thu, 08 Oct 2026 21:15:02 +0000
+Message-ID: <565068.c6069186737@nixpkgs.nixlore.dev>
+In-Reply-To: <565068@nixpkgs.nixlore.dev>
+References: <565068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565218#pullrequestreview-5459411339
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068#issuecomment-6069186737
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, I wasn't trying to hide it. I believe it is mentioned in the body of the PR.
 
-Diff LGTM, sadly don't have the build capabilities to build the whole world.
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+The messaging here is fully automated for now, will clean it up before requesting for review
