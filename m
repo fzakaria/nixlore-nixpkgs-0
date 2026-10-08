@@ -1,15 +1,18 @@
-From: "lmdevv" <lmdevv@users.noreply.github.com>
+From: "capsudo" <capsudo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vercel: init at 59.11.7
-Date: Tue, 06 Oct 2026 14:42:49 +0000
-Message-ID: <561169.c6018736404@nixpkgs.nixlore.dev>
-In-Reply-To: <561169@nixpkgs.nixlore.dev>
-References: <561169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.73 -> 4.3.160
+Date: Thu, 08 Oct 2026 21:59:01 +0000
+Message-ID: <561494.c6069841149@nixpkgs.nixlore.dev>
+In-Reply-To: <561494@nixpkgs.nixlore.dev>
+References: <561494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561169#issuecomment-6018736404
-X-GitHub-Login: lmdevv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561494#issuecomment-6069841149
+X-GitHub-Login: capsudo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done, ty!
+I tested this with no issue except for the badge count that does not work, as previously described in PR #529945.
+I tested basic functionality on Google Messages, Whatsapp and Signal chats.
+
+see suggested change below:
