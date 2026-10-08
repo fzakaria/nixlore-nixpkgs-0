@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.09.17-e27a85c -> 2026.10.05-5c3fd25
-Date: Thu, 08 Oct 2026 00:00:11 +0000
-Message-ID: <571543.c6049287423@nixpkgs.nixlore.dev>
-In-Reply-To: <571543@nixpkgs.nixlore.dev>
-References: <571543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-chain: un-vendor libz, enable __structuredAttrs
+Date: Thu, 08 Oct 2026 00:03:37 +0000
+Message-ID: <571546.c6049327693@nixpkgs.nixlore.dev>
+In-Reply-To: <571546@nixpkgs.nixlore.dev>
+References: <571546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571543#issuecomment-6049287423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571546#issuecomment-6049327693
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 571546`
+Commit: [`386abe03802b86e5ab4aed537741e4a2832f5007`](https://github.com/NixOS/nixpkgs/commit/386abe03802b86e5ab4aed537741e4a2832f5007) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/386abe03802b86e5ab4aed537741e4a2832f5007..pull/571546/head))
+Merge: [`67b089e0f0c6f77ae5fad3c706d10f64544b70e3`](https://github.com/NixOS/nixpkgs/commit/67b089e0f0c6f77ae5fad3c706d10f64544b70e3)
+
+Triggered by @rntpts (325411005)
+Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/37705073230/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- git-chain
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- git-chain
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
