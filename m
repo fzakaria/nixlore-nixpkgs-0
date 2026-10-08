@@ -1,49 +1,75 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argo-expr: drop
-Date: Thu, 08 Oct 2026 13:41:00 +0000
-Message-ID: <571731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argo-expr: drop
+Date: Thu, 08 Oct 2026 13:41:01 +0000
+Message-ID: <571731.patch.9f002e9bb269@nixpkgs.nixlore.dev>
+In-Reply-To: <571731@nixpkgs.nixlore.dev>
+References: <571731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571731/commits/9f002e9bb2694f6742f1a4ecd6127a01bdf062b0
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 It is not longer maintained upstream since three years.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571731
-base-commit: 0e343f0dbbdb4d25946583d8cc889154b45b89e6
+ pkgs/by-name/ar/argo-expr/package.nix | 36 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ 2 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/argo-expr/package.nix
+
+diff --git a/pkgs/by-name/ar/argo-expr/package.nix b/pkgs/by-name/ar/argo-expr/package.nix
+deleted file mode 100644
+index 6f28f38b18de..000000000000
+--- a/pkgs/by-name/ar/argo-expr/package.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  versionCheckHook,
+-}:
+-
+-buildGoModule (finalAttrs: {
+-  pname = "argo-expr";
+-  version = "1.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "blacha";
+-    repo = "argo-expr";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-XQnPFzT3PRmKeAQXLzBE5R2VvXotzxmsq+u9u5iE1QA=";
+-  };
+-
+-  vendorHash = "sha256-HGmJVxmAj9ijsWX+qJ7J9l3uO7WvXtRU2gvx2G7N7/M=";
+-
+-  ldflags = [ "-X main.Version=v${finalAttrs.version}" ];
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-
+-  doInstallCheck = true;
+-
+-  meta = {
+-    description = "Argo expression tester";
+-    homepage = "https://github.com/blacha/argo-expr";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ l0b0 ];
+-    mainProgram = "argo-expr";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1d272a3d725b..b5f334360f36 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -346,6 +346,7 @@ mapAliases {
+   arduinoOTA = warnAlias "'arduinoOTA' has been renamed to 'arduino-ota'" arduino-ota; # Added 2026-02-08
+   arena = throw "'arena' has been removed because it relies on gtk2 and appears unmaintained upstream."; # Added 2026-08-08
+   argo = throw "'argo' has been renamed to/replaced by 'argo-workflows'"; # Converted to throw 2025-10-27
++  argo-expr = throw "'argo-expr' has been removed since the application has been unmaintained upstream since July 2023"; # Added 2026-10-08
+   aria = throw "'aria' has been renamed to/replaced by 'aria2'"; # Converted to throw 2025-10-27
+   arrayfire = throw "arrayfire was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+   artha = throw "'artha' has been removed, as the packaged GTK 2 application is unmaintained upstream. Consider using 'wordnet' instead."; # Added 2026-05-22
