@@ -1,58 +1,37 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.imageio: 2.37.2 -> 2.38.0
-Date: Thu, 08 Oct 2026 18:09:31 +0000
-Message-ID: <571813.patch.f0502be1d946@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Revert "python3Packages.imageio: disable failing test"
+Date: Thu, 08 Oct 2026 18:09:32 +0000
+Message-ID: <571813.patch.dd63dfd92ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/f0502be1d94670b81aab3fee9d0d4bb935b9a727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/dd63dfd92ca264e933150b19c2b8346500319eb6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/imageio/imageio/compare/v2.37.2...v2.38.0
+No longer needed with the update.
 
-Changelog: https://github.com/imageio/imageio/blob/v2.38.0/CHANGELOG.md
+This reverts commit 26600d671a5f1e735fcd73f0755c3a02b722ce80.
 ---
- pkgs/development/python-modules/imageio/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/imageio/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index c1662cfe148f..c36dceec354b 100644
+index c36dceec354b..9c7a9349d22b 100644
 --- a/pkgs/development/python-modules/imageio/default.nix
 +++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -21,6 +21,7 @@
-   imageio-ffmpeg,
-   pillow-heif,
-   psutil,
-+  pydicom,
-   tifffile,
+@@ -102,11 +102,6 @@ buildPythonPackage rec {
  
-   # tests
-@@ -43,14 +44,14 @@ in
+   disabledTestMarks = [ "needs_internet" ];
  
- buildPythonPackage rec {
-   pname = "imageio";
--  version = "2.37.2";
-+  version = "2.38.0";
-   pyproject = true;
+-  disabledTests = [
+-    # AssertionError
+-    "test_planarconfig"
+-  ];
+-
+   # These tests require the old and vulnerable freeimage binaries; skip.
+   disabledTestPaths = [ "tests/test_freeimage.py" ];
  
-   src = fetchFromGitHub {
-     owner = "imageio";
-     repo = "imageio";
-     tag = "v${version}";
--    hash = "sha256-8wKTcmnep67zBMYgd6Gpr3wRCIrzYaqfytL1o7iBNAk=";
-+    hash = "sha256-gSQLSIDygNUUofKKdrAxIUJr859G1tdPKkMKZGP5wyY=";
-   };
- 
-   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-@@ -78,6 +79,7 @@ buildPythonPackage rec {
-     lytro = [ ];
-     numpy = [ ];
-     pillow = [ ];
-+    pydicom = [ pydicom ];
-     simpleitk = [ ];
-     spe = [ ];
-     swf = [ ];
