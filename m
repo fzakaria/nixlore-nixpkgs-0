@@ -1,58 +1,68 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protonmail-bridge: 3.25.0 -> 3.27.1
-Date: Thu, 08 Oct 2026 15:41:01 +0000
-Message-ID: <571770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protonmail-bridge: 3.25.0 -> 3.27.1
+Date: Thu, 08 Oct 2026 15:41:02 +0000
+Message-ID: <571770.patch.13579ba4b5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <571770@nixpkgs.nixlore.dev>
+References: <571770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571770/commits/13579ba4b5ee67b987d93b3d9965f6516c5002e9
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ProtonMail/proton-bridge/blob/v3.27.1/Changelog.md
-Diff: https://github.com/ProtonMail/proton-bridge/compare/v3.25.0...v3.27.1
 
-`protonmail-bridge-gui` inherits `version` and `src`, so it is bumped too. Its `9b282369` patch (`FILENAME_VARIABLE` -> `OUTPUT_SCRIPT`) is upstream since 3.26.0 and no longer applies, so it is dropped; the `7823fe49` Qt 6.10 patch is still needed and kept.
+protonmail-bridge-gui inherits version and src, so it is bumped too.
+Drop the qt6_generate_deploy_app_script patch (9b282369): upstream
+switched FILENAME_VARIABLE to OUTPUT_SCRIPT in 3.26.0, so it no
+longer applies.
 
-Supersedes #556740, which bumps only the CLI and would break the GUI build (CI does not build `protonmail-bridge-gui`).
-
-Tested on x86_64-linux (NixOS): both packages build, the GUI launches and syncs mail over IMAP/SMTP, and the bundled CLI reports `Proton Mail Bridge 3.27.1`.
-
-AI disclosure: prepared with Claude Code (Claude Opus 5.5); the commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571770
-base-commit: ce048a78b94a9ec72310a7a4e1a266f3451750aa
+ pkgs/by-name/pr/protonmail-bridge-gui/package.nix | 6 ------
+ pkgs/by-name/pr/protonmail-bridge/package.nix     | 6 +++---
+ 2 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
+index 483c09a3210e..263573a4d9b4 100644
+--- a/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
++++ b/pkgs/by-name/pr/protonmail-bridge-gui/package.nix
+@@ -26,12 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Use `gtest` from Nixpkgs to allow an offline build
+     ./use-nix-googletest.patch
+-    # fix: qt6_generate_deploy_app_script deprecated keyword
+-    (fetchpatch2 {
+-      url = "https://github.com/daniel-fahey/proton-bridge/commit/9b282369523ce2aabcf95369a2ed3867efb5a4ac.patch?full_index=1";
+-      relative = guiSourcePath;
+-      hash = "sha256-CGBelsplAqLI+6GtDR+VELfVsLoHPN0324gfZ3obKpI=";
+-    })
+     # fix: make libQt6WaylandEglClientHwIntegration conditional for Qt 6.10
+     (fetchpatch2 {
+       url = "https://github.com/daniel-fahey/proton-bridge/commit/7823fe4904186253798fc633724988d43dd642e0.patch?full_index=1";
+diff --git a/pkgs/by-name/pr/protonmail-bridge/package.nix b/pkgs/by-name/pr/protonmail-bridge/package.nix
+index 2b8fc22c03da..ec8b47b6e3e2 100644
+--- a/pkgs/by-name/pr/protonmail-bridge/package.nix
++++ b/pkgs/by-name/pr/protonmail-bridge/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "protonmail-bridge";
+-  version = "3.25.0";
++  version = "3.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonMail";
+     repo = "proton-bridge";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-kKwsfFns5eKOEyljUB5DRozb0N6sabY4RGYt9MeePOo=";
++    hash = "sha256-hQuIaL4t/FaihXvKHrRJhZ90va4uOgAC0h9beQQVN4A=";
+   };
+ 
+-  vendorHash = "sha256-Ox/Y6aVkL14YkN2kasT7DtBZkcUA1qcrsb0Yoa4Oizw=";
++  vendorHash = "sha256-mfDtRWyT5MAK7Z56RuA8BOyTdPv7h8ovkuATrtIl/Gs=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
