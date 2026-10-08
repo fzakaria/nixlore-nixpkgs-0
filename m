@@ -1,49 +1,47 @@
-From: "Rolando Cobis" <128267567+cRolandoJr@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: unify cRolandoJr identifier
-Date: Thu, 08 Oct 2026 19:00:33 +0000
-Message-ID: <571829.patch.abc0bb1791e5@nixpkgs.nixlore.dev>
-In-Reply-To: <571829@nixpkgs.nixlore.dev>
-References: <571829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 154.0.4258.62 -> 155.0.4283.45
+Date: Thu, 08 Oct 2026 19:02:33 +0000
+Message-ID: <571828.c6067014167@nixpkgs.nixlore.dev>
+In-Reply-To: <571828@nixpkgs.nixlore.dev>
+References: <571828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571829/commits/abc0bb1791e5d3df22e428a8a93873676d38b2df
-X-GitHub-Login: cRolandoJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571828#issuecomment-6067014167
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Match the maintainer identifier used by boundary-desktop in PR #568712.
-Update the ChatGPT Linux maintainer reference accordingly.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Codex (OpenAI GPT-6)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 571828`
+Commit: [`72212ae6f1bfbcf46f5a1177a99d6c790f351943`](https://github.com/NixOS/nixpkgs/commit/72212ae6f1bfbcf46f5a1177a99d6c790f351943) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/72212ae6f1bfbcf46f5a1177a99d6c790f351943..pull/571828/head))
+Merge: [`b707e1e2be7808776833ff1ba1f4e97603e4a365`](https://github.com/NixOS/nixpkgs/commit/b707e1e2be7808776833ff1ba1f4e97603e4a365)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/37828019495/attempts/1
+
 ---
- maintainers/maintainer-list.nix   | 2 +-
- pkgs/by-name/ch/chatgpt/linux.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 190ea8bf8cb7..0a55208fb13d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6033,7 +6033,7 @@
-     githubId = 4162215;
-     keys = [ { fingerprint = "CE97 9DEE 904C 26AA 3716  78C2 96A4 38F9 EE72 572F"; } ];
-   };
--  crolandojr = {
-+  cRolandoJr = {
-     name = "Rolando Cobis";
-     email = "cobiscalleja@gmail.com";
-     github = "cRolandoJr";
-diff --git a/pkgs/by-name/ch/chatgpt/linux.nix b/pkgs/by-name/ch/chatgpt/linux.nix
-index daafedd26b5e..c04ce2a01ddc 100644
---- a/pkgs/by-name/ch/chatgpt/linux.nix
-+++ b/pkgs/by-name/ch/chatgpt/linux.nix
-@@ -144,7 +144,7 @@ stdenvNoCC.mkDerivation {
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-       wattmto
--      crolandojr
-+      cRolandoJr
-     ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+  :white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
