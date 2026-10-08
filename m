@@ -1,74 +1,32 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcxr: remove $out/bin/print_performance_info
-Date: Thu, 08 Oct 2026 08:16:03 +0000
-Message-ID: <571648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcxr: remove $out/bin/print_performance_info
+Date: Thu, 08 Oct 2026 08:16:04 +0000
+Message-ID: <571648.patch.d0432415e8ee@nixpkgs.nixlore.dev>
+In-Reply-To: <571648@nixpkgs.nixlore.dev>
+References: <571648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571648/commits/d0432415e8ee34462d0fc3c518461a2dbc8a1ed4
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`print_performance_info` is an internal tool added in v0.4.2: https://github.com/evcxr/evcxr/commit/7709877234453fca3203f66b186fc56f299587fd
-
-Before
-```console
-> tree -ah ./result
-[  56]  ./result
-└── [4.0K]  bin
-    ├── [ 33M]  .evcxr-wrapped
-    ├── [ 33M]  .evcxr_jupyter-wrapped
-    ├── [1.2K]  evcxr
-    ├── [1.2K]  evcxr_jupyter
-    └── [ 23M]  print_performance_info
-
-2 directories, 5 files
-```
-After
-```console
-> tree -ah ./result
-[  56]  ./result
-└── [4.0K]  bin
-    ├── [ 33M]  .evcxr-wrapped
-    ├── [ 33M]  .evcxr_jupyter-wrapped
-    ├── [1.2K]  evcxr
-    └── [1.2K]  evcxr_jupyter
-
-2 directories, 4 files
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. # Tested `$out/bin/evcxr`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+print_performance_info is an internal tool added in v0.4.2:
+https://github.com/evcxr/evcxr/commit/7709877234453fca3203f66b186fc56f299587fd
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571648
-base-commit: a4731cfdb529126495875d1fa0e5a59d41550104
+ pkgs/by-name/ev/evcxr/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ev/evcxr/package.nix b/pkgs/by-name/ev/evcxr/package.nix
+index dff502b54bf8..e4b098db3731 100644
+--- a/pkgs/by-name/ev/evcxr/package.nix
++++ b/pkgs/by-name/ev/evcxr/package.nix
+@@ -85,6 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ${wrap "evcxr"}
+       ${wrap "evcxr_jupyter"}
+       rm $out/bin/testing_runtime
++      rm $out/bin/print_performance_info
+     '';
+ 
+   passthru.updateScript = nix-update-script { };
