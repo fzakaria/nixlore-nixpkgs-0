@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] moonshine: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 13:37:42 +0000
-Message-ID: <571730.patch.92c65f53c46a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mslicer: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 13:37:43 +0000
+Message-ID: <571730.patch.ae9074bfaced@nixpkgs.nixlore.dev>
 In-Reply-To: <571730@nixpkgs.nixlore.dev>
 References: <571730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/92c65f53c46affba3d66b228479d465f25f38fe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/ae9074bfaced84ca9f1fe438d93c072e1eed65b0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/moonshine/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ms/mslicer/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
-index b76ffa4001d3..a28ce0329bc4 100644
---- a/pkgs/by-name/mo/moonshine/package.nix
-+++ b/pkgs/by-name/mo/moonshine/package.nix
-@@ -39,7 +39,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/ms/mslicer/package.nix b/pkgs/by-name/ms/mslicer/package.nix
+index 9ca44c3ef6c7..f062635b7ee5 100644
+--- a/pkgs/by-name/ms/mslicer/package.nix
++++ b/pkgs/by-name/ms/mslicer/package.nix
+@@ -61,8 +61,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Build all binaries (e.g. the cli `slicer`) -- not just the default `mslicer` GUI application:
+   cargoBuildFlags = [ "--workspace" ];
  
-   __structuredAttrs = true;
 -  strictDeps = true;
+-
+   passthru.updateScript = nix-update-script { };
  
-   cargoHash = "sha256-g9X9tiO+mUW4eTYi16nvesHIvWsQgAft7ZLEK1/CQHg=";
- 
+   meta = {
