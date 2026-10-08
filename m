@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podgrab Unauthenticated DoS via Concurrent Map Access in WebSocket Handler
-Date: Thu, 08 Oct 2026 15:54:44 +0000
-Message-ID: <569360.closed.1791474884@nixpkgs.nixlore.dev>
-In-Reply-To: <569360@nixpkgs.nixlore.dev>
-References: <569360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: {fix build by disabling some warnings, remove superfluous installPhase}
+Date: Thu, 08 Oct 2026 15:59:02 +0000
+Message-ID: <569464.merged.1791475142@nixpkgs.nixlore.dev>
+In-Reply-To: <569464@nixpkgs.nixlore.dev>
+References: <569464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569360
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5529a2f1cf53ce0c63e767447b1273c16fdab7da.
