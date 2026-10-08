@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libraw: meta additions (specify CPE identifier, pkgConfigModules and changelog)
-Date: Thu, 08 Oct 2026 16:30:02 +0000
-Message-ID: <570475.merged.1791477002@nixpkgs.nixlore.dev>
-In-Reply-To: <570475@nixpkgs.nixlore.dev>
-References: <570475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.ImageExifTool: fix license
+Date: Thu, 08 Oct 2026 17:23:12 +0000
+Message-ID: <570101.merged.1791480192@nixpkgs.nixlore.dev>
+In-Reply-To: <570101@nixpkgs.nixlore.dev>
+References: <570101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570475
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570101
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c2e162be3a3be26217c08e55017a647d5ffbf5d.
+Merged into master as 3138df544865d11f3151df347704e07325a35877.
