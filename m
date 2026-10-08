@@ -1,31 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.ini2toml: disable failing test
-Date: Thu, 08 Oct 2026 18:09:42 +0000
-Message-ID: <571813.patch.c88c436ddc1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.py-key-value-aio: relax uv-build constraint
+Date: Thu, 08 Oct 2026 18:09:43 +0000
+Message-ID: <571813.patch.e73537c263d7@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/c88c436ddc1a1ac04f11b5e86147d877da822d91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/e73537c263d7f6577901a1da60c996071abc4de2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ini2toml/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/py-key-value-aio/default.nix          | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ini2toml/default.nix b/pkgs/development/python-modules/ini2toml/default.nix
-index eb2bcfae6ac5..e0f80f92afd0 100644
---- a/pkgs/development/python-modules/ini2toml/default.nix
-+++ b/pkgs/development/python-modules/ini2toml/default.nix
-@@ -86,6 +86,8 @@ buildPythonPackage (finalAttrs: {
-     [
-       "test_handle_license"
-       "test_handle_license_and_files"
-+      # test args indent mismatch
-+      "test_pytest"
-     ]
-     ++ lib.concatMap (example: [
-       "test_examples_api[${example}]"
+diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
+index 1347c520d6e9..55601d9f4916 100644
+--- a/pkgs/development/python-modules/py-key-value-aio/default.nix
++++ b/pkgs/development/python-modules/py-key-value-aio/default.nix
+@@ -75,12 +75,11 @@ buildPythonPackage (finalAttrs: {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail \
+-        '"-n=auto",' \
+-        ""
+-    substituteInPlace pyproject.toml \
++        '"-n=auto",' "" \
++      --replace-fail \
++        '"--dist=loadfile",' "" \
+       --replace-fail \
+-        '"--dist=loadfile",' \
+-        ""
++        "uv_build>=0.11.4,<0.12" uv_build
+   '';
+ 
+   build-system = [
