@@ -1,48 +1,91 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.time-machine: fix build on exotic platforms
-Date: Thu, 08 Oct 2026 18:10:17 +0000
-Message-ID: <571813.patch.663137ef9bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.phonemizer: refresh patches for v3.4.0
+Date: Thu, 08 Oct 2026 18:10:18 +0000
+Message-ID: <571813.patch.bedbecd5cf68@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/663137ef9bba4e85ad75267eb93a6f070ec22b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/bedbecd5cf688b5ceb22e017822f925161e0e239
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/time-machine/default.nix          | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../phonemizer/backend-paths.patch            | 23 ++++++++++++-------
+ .../python-modules/phonemizer/default.nix     |  9 --------
+ 2 files changed, 15 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 2568dc6bbffe..88eb06d6cd87 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+diff --git a/pkgs/development/python-modules/phonemizer/backend-paths.patch b/pkgs/development/python-modules/phonemizer/backend-paths.patch
+index 4b9f1fb4a70b..d605d4b07f47 100644
+--- a/pkgs/development/python-modules/phonemizer/backend-paths.patch
++++ b/pkgs/development/python-modules/phonemizer/backend-paths.patch
+@@ -1,18 +1,25 @@
+ diff --git a/phonemizer/backend/espeak/wrapper.py b/phonemizer/backend/espeak/wrapper.py
+-index 84a79f5..8abcae1 100644
++index 8679043a7d..3a511baae9 100644
+ --- a/phonemizer/backend/espeak/wrapper.py
+ +++ b/phonemizer/backend/espeak/wrapper.py
+-@@ -143,12 +143,7 @@ class EspeakWrapper:
+-                     f'is not a readable file')
++@@ -190,19 +190,7 @@ def library(cls):
++                 )
+              return library.resolve()
+  
+ -        library = (
+--                ctypes.util.find_library('espeak-ng') or
+--                ctypes.util.find_library('espeak'))
++-            _find_library("espeak-ng")
++-            or _find_library("espeak")
++-            # The official espeak-ng Windows installer ships the DLL as
++-            # "libespeak-ng.dll". ctypes.util.find_library does not add a
++-            # "lib" prefix on Windows (unlike Linux, where it resolves
++-            # "espeak-ng" to "libespeak-ng.so"), so the two names above miss
++-            # a perfectly normal installation that is already on PATH.
++-            or _find_library("libespeak-ng")
++-            or _find_library("libespeak")
++-        )
+ -        if not library:  # pragma: nocover
+--            raise RuntimeError(
+--                'failed to find espeak library')
+-+        library = '@libespeak@'
++-            raise RuntimeError("failed to find espeak library")
+++        library = "@libespeak@"
+          return library
+  
+      def _fetch_version_and_path(self):
+diff --git a/pkgs/development/python-modules/phonemizer/default.nix b/pkgs/development/python-modules/phonemizer/default.nix
+index 5fcb812064a0..4737dcf8853e 100644
+--- a/pkgs/development/python-modules/phonemizer/default.nix
++++ b/pkgs/development/python-modules/phonemizer/default.nix
+@@ -4,7 +4,6 @@
+   replaceVars,
    buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   freezegun,
-   hypothesis,
-   pytestCheckHook,
-@@ -23,6 +24,17 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-9ocj5RsjmHtXjcueDJE4v9QvpeFXgPSNam1Wct0q89o=";
-   };
+   fetchPypi,
+-  fetchpatch2,
+   joblib,
+   segments,
+   attrs,
+@@ -12,7 +11,6 @@
+   typing-extensions,
+   espeak-ng,
+   setuptools,
+-  pytest,
+ }:
  
-+  # Only use -mno-omit-leaf-frame-pointer where supported
-+  # https://github.com/adamchainz/time-machine/pull/692
-+  # FIXME: remove in next update
-+  patches = lib.optionals (!stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.isAarch64) [
-+    (fetchpatch2 {
-+      url = "https://github.com/adamchainz/time-machine/commit/42b65d0bc3c08fc4647ecf3375b6119a2be56b34.patch?full_index=1";
-+      excludes = [ "docs/changelog.rst" ];
-+      hash = "sha256-dlmOk7zwHF7/SVawmrwXHc7+BEqBrk37uT7GcZwVz+E=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
+ buildPythonPackage rec {
+@@ -32,13 +30,6 @@ buildPythonPackage rec {
+       libespeak = "${lib.getLib espeak-ng}/lib/libespeak-ng${stdenv.hostPlatform.extensions.sharedLibrary}";
+       # FIXME package festival
+     })
+-    # This patch is needed for python3Packages.misaki. See https://github.com/thewh1teagle/espeakng-loader?tab=readme-ov-file#usage-with-phonemizer
+-    # and https://github.com/bootphon/phonemizer/pull/191.
+-    (fetchpatch2 {
+-      name = "pr191-add-option-to-use-custom-espeak-data-path.patch";
+-      url = "https://github.com/bootphon/phonemizer/commit/cc1db4bfaf688fdfb8275fd83d218f06411455e6.patch?full_index=1";
+-      hash = "sha256-PMeX7A9BBVLS3Sk/Lum85GpJzKXM5tULTWSURq3MD8E=";
+-    })
+   ];
  
-   dependencies = [ python-dateutil ];
+   propagatedBuildInputs = [
