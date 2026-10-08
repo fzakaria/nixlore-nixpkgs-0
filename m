@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.8 -> 1.26.9
-Date: Thu, 08 Oct 2026 17:51:14 +0000
-Message-ID: <571801.c6065813457@nixpkgs.nixlore.dev>
-In-Reply-To: <571801@nixpkgs.nixlore.dev>
-References: <571801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.3.7 -> 0.4.0
+Date: Thu, 08 Oct 2026 17:53:22 +0000
+Message-ID: <571561.r5460779597@nixpkgs.nixlore.dev>
+In-Reply-To: <571561@nixpkgs.nixlore.dev>
+References: <571561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571801#issuecomment-6065813457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571561#pullrequestreview-5460779597
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #571809
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
