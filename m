@@ -1,31 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wormt" <wormt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] napari: unpin python3
-Date: Thu, 08 Oct 2026 16:03:56 +0000
-Message-ID: <571779.patch.6ab0786e794a@nixpkgs.nixlore.dev>
-In-Reply-To: <571779@nixpkgs.nixlore.dev>
-References: <571779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-azure-native: 2.13.0 -> 3.28.0
+Date: Thu, 08 Oct 2026 16:04:10 +0000
+Message-ID: <571604.c6063962511@nixpkgs.nixlore.dev>
+In-Reply-To: <571604@nixpkgs.nixlore.dev>
+References: <571604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571779/commits/6ab0786e794a845a18b5d92d623edcae04e694f6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571604#issuecomment-6063962511
+X-GitHub-Login: wormt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c22f3dc78d56..bc7cdf8af942 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9557,7 +9557,7 @@ with pkgs;
-     withGui = false;
-   };
- 
--  napari = with python312Packages; toPythonApplication napari;
-+  napari = with python3Packages; toPythonApplication napari;
- 
-   pycoin = with python3Packages; toPythonApplication pycoin;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571604`
+Commit: `62e46317720a722217e8368379006d2bd988c36c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- pulumiPackages.pulumi-aws-native
+- pulumiPackages.pulumi-azure-native
+- pulumiPackages.pulumi-command
+- pulumiPackages.pulumi-hcloud
+- pulumiPackages.pulumi-kubernetes
+- pulumiPackages.pulumi-linode
+- pulumiPackages.pulumi-random
+- pulumiPackages.pulumi-yandex-unofficial
+- pulumiPackages.pulumiverse-talos
+- python314Packages.pulumi-azure-native
