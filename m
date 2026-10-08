@@ -1,15 +1,21 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcec: split outputs
-Date: Thu, 08 Oct 2026 13:20:49 +0000
-Message-ID: <570484.merged.1791465649@nixpkgs.nixlore.dev>
-In-Reply-To: <570484@nixpkgs.nixlore.dev>
-References: <570484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libraw: meta additions (specify CPE identifier, pkgConfigModules and changelog)
+Date: Thu, 08 Oct 2026 14:43:38 +0000
+Message-ID: <570475.r5458397941@nixpkgs.nixlore.dev>
+In-Reply-To: <570475@nixpkgs.nixlore.dev>
+References: <570475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570484
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570475#pullrequestreview-5458397941
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d02a70711c7a2a3b1b1f9d886afb0537e1b263ae.
+Approved.
+
+everything here seems fine :D
+
+you can just send this to master if you'd like, but no big deal either way.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
