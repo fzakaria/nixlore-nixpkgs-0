@@ -1,54 +1,95 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tiny-cuda-nn: cleanup, fix build with CUDA 13
-Date: Thu, 08 Oct 2026 07:47:12 +0000
-Message-ID: <571633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tiny-cuda-nn: cleanup
+Date: Thu, 08 Oct 2026 07:47:13 +0000
+Message-ID: <571633.patch.6daea668c8cb@nixpkgs.nixlore.dev>
+In-Reply-To: <571633@nixpkgs.nixlore.dev>
+References: <571633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571633/commits/6daea668c8cbe9d46db325dd61a3bdc8cc749fd4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **tiny-cuda-nn: cleanup**
-- **tiny-cuda-nn: fix build with CUDA 13**
-
-See #488766
-
-cc @nixos/cuda-maintainers
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571633
-base-commit: 6ff6fee566a20fcee151ef4b85a3ebfdad56e676
+ pkgs/by-name/ti/tiny-cuda-nn/package.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+index f8109356aaee..515e1f1ec25b 100644
+--- a/pkgs/by-name/ti/tiny-cuda-nn/package.nix
++++ b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+@@ -7,7 +7,6 @@
+   ninja,
+   python3Packages ? { },
+   pythonSupport ? false,
+-  stdenv,
+   symlinkJoin,
+   which,
+ }:
+@@ -44,9 +43,11 @@ let
+ 
+   cudaArchitecturesString = strings.concatMapStringsSep ";" flags.dropDots cudaCapabilities;
+ in
+-stdenv.mkDerivation (finalAttrs: {
++backendStdenv.mkDerivation (finalAttrs: {
+   pname = "tiny-cuda-nn";
+   version = "2.0";
++
++  __structuredAttrs = true;
+   strictDeps = true;
+ 
+   format = strings.optionalString pythonSupport "setuptools";
+@@ -98,20 +99,18 @@ stdenv.mkDerivation (finalAttrs: {
+     ]
+   );
+ 
++  env = {
++    TCNN_CUDA_ARCHITECTURES = cudaArchitecturesString;
++    CUDA_HOME = cuda-native-redist.outPath;
++    LIBRARY_PATH = "${cuda-native-redist}/lib/stubs";
++  };
++
+   # NOTE: We cannot use pythonImportsCheck for this module because it uses torch to immediately
+   #   initialize CUDA and GPU access is not allowed in the nix build environment.
+   # NOTE: There are no tests for the C++ library or the python bindings, so we just skip the check
+   #   phase -- we're not missing anything.
+   doCheck = false;
+ 
+-  preConfigure = ''
+-    export TCNN_CUDA_ARCHITECTURES="${cudaArchitecturesString}"
+-    export CUDA_HOME="${cuda-native-redist}"
+-    export LIBRARY_PATH="${cuda-native-redist}/lib/stubs:$LIBRARY_PATH"
+-    export CC="${backendStdenv.cc}/bin/cc"
+-    export CXX="${backendStdenv.cc}/bin/c++"
+-  '';
+-
+   # When building the python bindings, we cannot re-use the artifacts from the C++ build so we
+   # skip the CMake configurePhase and the buildPhase.
+   dontUseCmakeConfigure = pythonSupport;
+@@ -120,13 +119,16 @@ stdenv.mkDerivation (finalAttrs: {
+   # need to change directories to the source directory.
+   configurePhase = strings.optionalString pythonSupport ''
+     runHook preConfigure
++
+     mkdir -p "$NIX_BUILD_TOP/build"
+     cd "$NIX_BUILD_TOP/build"
++
+     runHook postConfigure
+   '';
+ 
+   buildPhase = strings.optionalString pythonSupport ''
+     runHook preBuild
++
+     python -m pip wheel \
+       --no-build-isolation \
+       --no-clean \
+@@ -135,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --verbose \
+       --wheel-dir "$NIX_BUILD_TOP/build" \
+       "$NIX_BUILD_TOP/source/bindings/torch"
++
+     runHook postBuild
+   '';
+ 
