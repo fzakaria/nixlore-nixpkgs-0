@@ -1,42 +1,24 @@
-From: "Otto Sabart" <seberm@seberm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lndinit: 0.1.22-beta -> 0.1.38-beta
-Date: Thu, 08 Oct 2026 21:56:10 +0000
-Message-ID: <571891.patch.783d6e6ba8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <571891@nixpkgs.nixlore.dev>
-References: <571891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] _7zz: 26.02 -> 26.04
+Date: Thu, 08 Oct 2026 22:04:09 +0000
+Message-ID: <571892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571891/commits/783d6e6ba8a03af814aab45592a328578ef13fa4
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ln/lndinit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571053.
 
-diff --git a/pkgs/by-name/ln/lndinit/package.nix b/pkgs/by-name/ln/lndinit/package.nix
-index 70ba0944074a..c2c322448a49 100644
---- a/pkgs/by-name/ln/lndinit/package.nix
-+++ b/pkgs/by-name/ln/lndinit/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lndinit";
--  version = "0.1.22-beta";
-+  version = "0.1.38-beta";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "lndinit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KXCObRUhXTEeb48hnQYrnb55g+nJomr52IIVpFDn+nY=";
-+    hash = "sha256-O1sC6wFqfnC9sKsiNBurPI/vhJugmOJjG/7MLVrp0cQ=";
-   };
- 
--  vendorHash = "sha256-peyLhDEH9DKHAQfxVCvv92DErHjidA3DSjpN357Px6M=";
-+  vendorHash = "sha256-Z/7PFoyTcZv6+T4fbNffXOPfeIP8f4+WEjFwDqMJutU";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571892
+base-commit: 74e6d4e70f7e59a1cdfa76da4cecc966406ec071
