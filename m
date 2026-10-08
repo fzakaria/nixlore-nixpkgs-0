@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/48] tsgolint: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 18:33:41 +0000
-Message-ID: <571819.patch.3d5a1841c473@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/48] vulnx: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 18:33:42 +0000
+Message-ID: <571819.patch.99f91199c979@nixpkgs.nixlore.dev>
 In-Reply-To: <571819@nixpkgs.nixlore.dev>
 References: <571819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/3d5a1841c4733b8b82699423690da375ceadf9ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/99f91199c979a4b0038315cfcb5f1768f675d1d2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ts/tsgolint/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/vu/vulnx/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ts/tsgolint/package.nix b/pkgs/by-name/ts/tsgolint/package.nix
-index 3dff2d4856b5..dfbe838d9af0 100644
---- a/pkgs/by-name/ts/tsgolint/package.nix
-+++ b/pkgs/by-name/ts/tsgolint/package.nix
-@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/vu/vulnx/package.nix b/pkgs/by-name/vu/vulnx/package.nix
+index 5389fa78b6ac..752533009c0e 100644
+--- a/pkgs/by-name/vu/vulnx/package.nix
++++ b/pkgs/by-name/vu/vulnx/package.nix
+@@ -25,8 +25,6 @@ buildGoModule (finalAttrs: {
  
-   __structuredAttrs = true;
+   ldflags = [ "-s" ];
+ 
 -  strictDeps = true;
+-
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
-   nativeBuildInputs = [ findutils ];
- 
+   doInstallCheck = true;
