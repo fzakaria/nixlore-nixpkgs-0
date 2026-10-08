@@ -1,17 +1,17 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-desktop: 1.14.0 -> 1.15.1
-Date: Thu, 08 Oct 2026 17:42:55 +0000
-Message-ID: <568315.r5460663691@nixpkgs.nixlore.dev>
-In-Reply-To: <568315@nixpkgs.nixlore.dev>
-References: <568315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bind: use service type notify-reload, always restart
+Date: Thu, 08 Oct 2026 19:01:57 +0000
+Message-ID: <568072.c6067003614@nixpkgs.nixlore.dev>
+In-Reply-To: <568072@nixpkgs.nixlore.dev>
+References: <568072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568315#pullrequestreview-5460663691
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568072#issuecomment-6067003614
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7726
