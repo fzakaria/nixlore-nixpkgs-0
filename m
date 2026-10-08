@@ -1,70 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opensubdiv: cleanup, fix build on CUDA 13
-Date: Thu, 08 Oct 2026 18:52:53 +0000
-Message-ID: <571724.c6066848845@nixpkgs.nixlore.dev>
-In-Reply-To: <571724@nixpkgs.nixlore.dev>
-References: <571724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft-edge: 154.0.4258.62 -> 155.0.4283.45
+Date: Thu, 08 Oct 2026 18:54:56 +0000
+Message-ID: <571828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571724#issuecomment-6066848845
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571828
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 571724`
-Commit: `1dbbf32e97bd45219e1bcb4df3610539cda47e95`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  ✅ 12 packages built:
-
-- opensubdiv
-- python313Packages.openusd
-- blender
-- python314Packages.openusd
-- blender-oneapi
-- exhibit
-- f3d
-- python313Packages.f3d
-- blendfarm
-- vtk_9_6
-- openusd
-- python314Packages.f3d
-
----
-### `aarch64-linux`
-
-  ✅ 11 packages built:
-
-- opensubdiv
-- python314Packages.openusd
-- python313Packages.f3d
-- python313Packages.openusd
-- exhibit
-- blendfarm
-- blender
-- python314Packages.f3d
-- openusd
-- f3d
-- vtk_9_6
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 9 packages built:
-
-- blender
-- python313Packages.openusd
-- openusd
-- opensubdiv
-- python313Packages.f3d
-- f3d
-- python314Packages.openusd
-- python314Packages.f3d
-- vtk_9_6
+GitHub: https://github.com/NixOS/nixpkgs/pull/571828
+base-commit: 6dc4903206e153f20d0bf2a3c192b5860d4fdb77
