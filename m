@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {skyemu,hawkthorne-journey,pdns-recursor}: drop unused lua input
-Date: Thu, 08 Oct 2026 00:21:42 +0000
-Message-ID: <570799.r5449962036@nixpkgs.nixlore.dev>
-In-Reply-To: <570799@nixpkgs.nixlore.dev>
-References: <570799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.57.4 -> 0.60.1
+Date: Thu, 08 Oct 2026 01:54:38 +0000
+Message-ID: <570789.c6050565941@nixpkgs.nixlore.dev>
+In-Reply-To: <570789@nixpkgs.nixlore.dev>
+References: <570789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570799#pullrequestreview-5449962036
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570789#issuecomment-6050565941
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Thank you for approving and merging!
