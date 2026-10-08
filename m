@@ -1,40 +1,30 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grist-core: don't set phases explicitly in enterprise fetcher
-Date: Thu, 08 Oct 2026 22:23:51 +0000
-Message-ID: <571901.patch.970ad465fdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <571901@nixpkgs.nixlore.dev>
-References: <571901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1307.4 -> 1.1308.0
+Date: Thu, 08 Oct 2026 22:25:23 +0000
+Message-ID: <571888.c6070270044@nixpkgs.nixlore.dev>
+In-Reply-To: <571888@nixpkgs.nixlore.dev>
+References: <571888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571901/commits/970ad465fdb10af0fd3d150e0408ab7cffb82658
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571888#issuecomment-6070270044
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use dontUnpack/dontFixup instead of overriding `phases`.
+@iamanaws wants to merge this PR.
 
-See https://github.com/NixOS/nixpkgs/issues/28910
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-Assisted-by: claude-opus-5-5
----
- pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix b/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix
-index a6c481d8bdad..d851fe936d07 100644
---- a/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix
-+++ b/pkgs/by-name/gr/grist-core/fetch-grist-enterprise.nix
-@@ -19,10 +19,8 @@ rec {
- 
-     src = gristSrc;
- 
--    phases = [
--      "buildPhase"
--      "installPhase"
--    ];
-+    dontUnpack = true;
-+    dontFixup = true;
- 
-     nativeBuildInputs = [
-       curl
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
