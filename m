@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/48] termsonic: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 18:33:39 +0000
-Message-ID: <571819.patch.b1d27e1d7f5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/48] tfctl: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 18:33:40 +0000
+Message-ID: <571819.patch.39ef20de5dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <571819@nixpkgs.nixlore.dev>
 References: <571819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/b1d27e1d7f5b0cbe7dac559c0f02470b36a793a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/39ef20de5dd1b3d75be25dc78633ed4ed85c786f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/termsonic/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/tf/tfctl/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-index 6f402ed9a573..6705c84302de 100644
---- a/pkgs/by-name/te/termsonic/package.nix
-+++ b/pkgs/by-name/te/termsonic/package.nix
-@@ -20,8 +20,6 @@ buildGoModule {
- 
-   buildInputs = [ alsa-lib ];
+diff --git a/pkgs/by-name/tf/tfctl/package.nix b/pkgs/by-name/tf/tfctl/package.nix
+index 245d2b93954a..6e259b0df01f 100644
+--- a/pkgs/by-name/tf/tfctl/package.nix
++++ b/pkgs/by-name/tf/tfctl/package.nix
+@@ -42,7 +42,6 @@ buildGoModule (finalAttrs: {
+     installShellCompletion tfctl.{bash,zsh,fish}
+   '';
  
 -  strictDeps = true;
--
+   __structuredAttrs = true;
+ 
    meta = {
-     homepage = "https://git.sixfoisneuf.fr/termsonic";
-     description = "Subsonic client running in your terminal";
