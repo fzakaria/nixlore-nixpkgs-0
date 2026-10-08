@@ -1,15 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-dart: 25.0.0 -> 25.1.0
-Date: Wed, 07 Oct 2026 23:10:54 +0000
-Message-ID: <562757.closed.1791414654@nixpkgs.nixlore.dev>
-In-Reply-To: <562757@nixpkgs.nixlore.dev>
-References: <562757@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Thu, 08 Oct 2026 00:26:41 +0000
+Message-ID: <562905.c6049600162@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562757
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6049600162
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/37707707188).
