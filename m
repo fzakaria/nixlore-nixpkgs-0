@@ -1,15 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
-Date: Thu, 08 Oct 2026 05:43:42 +0000
-Message-ID: <571541.c6053217388@nixpkgs.nixlore.dev>
-In-Reply-To: <571541@nixpkgs.nixlore.dev>
-References: <571541@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.pyoxipng
+Date: Thu, 08 Oct 2026 05:47:24 +0000
+Message-ID: <571539.c6053266332@nixpkgs.nixlore.dev>
+In-Reply-To: <571539@nixpkgs.nixlore.dev>
+References: <571539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571541#issuecomment-6053217388
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571539#issuecomment-6053266332
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Have you tested the binary? Does it work normally? Currently I don't have the resources to build and test...
+Thanks for the report. I also noticed this issue a couple days ago. I plan to investigate it a bit more tomorrow.
