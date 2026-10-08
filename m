@@ -1,15 +1,15 @@
-From: "edror12" <edror12@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellium-desktop: init at 0-unstable-2026-07-23
-Date: Thu, 08 Oct 2026 05:46:23 +0000
-Message-ID: <546102.c6053253002@nixpkgs.nixlore.dev>
-In-Reply-To: <546102@nixpkgs.nixlore.dev>
-References: <546102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/48] python3Packages: enable structuredAttrs for packages needed for Rust
+Date: Thu, 08 Oct 2026 16:09:23 +0000
+Message-ID: <546248.c6064058260@nixpkgs.nixlore.dev>
+In-Reply-To: <546248@nixpkgs.nixlore.dev>
+References: <546248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546102#issuecomment-6053253002
-X-GitHub-Login: edror12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546248#issuecomment-6064058260
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Can we have a re-review please?
+Stripped the PR down a little bit: all commits that remain, when individually picked onto master, do not change the CA hashes of the outputs of the changed package.
