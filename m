@@ -1,38 +1,92 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.flutter-tools-nvim: 3.1.0 -> 3.2.0
-Date: Thu, 08 Oct 2026 20:02:20 +0000
-Message-ID: <571852.patch.b12d1eebc9e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2026-10-08
+Date: Thu, 08 Oct 2026 20:02:21 +0000
+Message-ID: <571852.c6068024215@nixpkgs.nixlore.dev>
 In-Reply-To: <571852@nixpkgs.nixlore.dev>
 References: <571852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571852/commits/b12d1eebc9e157b3f287287c78f364326d687238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571852#issuecomment-6068024215
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 8624e7336f5e..f74b3715ef09 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6262,12 +6262,12 @@ final: prev: {
- 
-   flutter-tools-nvim = buildVimPlugin {
-     pname = "flutter-tools.nvim";
--    version = "3.1.0";
-+    version = "3.2.0";
-     src = fetchFromGitHub {
-       owner = "nvim-flutter";
-       repo = "flutter-tools.nvim";
--      tag = "v3.1.0";
--      hash = "sha256-eJPZSO7ioKULD66n5A7Yb6lpKQft+p3R4h4AriybA0s=";
-+      tag = "v3.2.0";
-+      hash = "sha256-SE2cvjPJ/jDrRuUWG7AibUMLZsCyqopqRbExrNzjoMo=";
-     };
-     meta.homepage = "https://github.com/nvim-flutter/flutter-tools.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `f8285321948836d520852c38cf44f9e7480ef698`
+
+---
+### `x86_64-linux`
+
+  ✅ 18 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.black-metal-theme-neovim
+- vimPlugins.coc-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.fastaction-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.lightline-vim
+- vimPlugins.neoconf-nvim
+- vimPlugins.nvim-lint
+- vimPlugins.outline-nvim
+- vimPlugins.toggable-term-nvim
+- vimPlugins.vim-DetectSpellLang
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.vim-fern
+- vimPlugins.vim-signify
+- vimPlugins.yanky-nvim
+- vimPlugins.yats-vim
+- vimPlugins.vim-agda
+
+---
+### `aarch64-linux`
+
+  ✅ 18 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.black-metal-theme-neovim
+- vimPlugins.coc-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fastaction-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.lightline-vim
+- vimPlugins.neoconf-nvim
+- vimPlugins.nvim-lint
+- vimPlugins.outline-nvim
+- vimPlugins.toggable-term-nvim
+- vimPlugins.vim-DetectSpellLang
+- vimPlugins.vim-agda
+- vimPlugins.vim-fern
+- vimPlugins.vim-signify
+- vimPlugins.yats-vim
+- vimPlugins.yanky-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 18 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.coc-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.fastaction-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.lightline-vim
+- vimPlugins.neoconf-nvim
+- vimPlugins.nvim-lint
+- vimPlugins.outline-nvim
+- vimPlugins.toggable-term-nvim
+- vimPlugins.vim-DetectSpellLang
+- vimPlugins.black-metal-theme-neovim
+- vimPlugins.vim-fern
+- vimPlugins.vim-signify
+- vimPlugins.yanky-nvim
+- vimPlugins.yats-vim
+- vimPlugins.vim-agda
