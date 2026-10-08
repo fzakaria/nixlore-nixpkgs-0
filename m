@@ -1,42 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ty: add passthru to ensure no test-driver regression
-Date: Thu, 08 Oct 2026 09:37:34 +0000
-Message-ID: <571664.patch.4fd54eba00c0@nixpkgs.nixlore.dev>
-In-Reply-To: <571664@nixpkgs.nixlore.dev>
-References: <571664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.8.1 -> 3.8.3
+Date: Thu, 08 Oct 2026 09:40:37 +0000
+Message-ID: <571626.c6057078885@nixpkgs.nixlore.dev>
+In-Reply-To: <571626@nixpkgs.nixlore.dev>
+References: <571626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571664/commits/4fd54eba00c07f16997e92d62235ced9aa8eca77
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571626#issuecomment-6057078885
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/ty/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 8465175cf9b8..32be3bc337dd 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -13,6 +13,7 @@
-   buildPackages,
-   versionCheckHook,
-   nix-update-script,
-+  nixosTests,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -95,6 +96,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     updateScript = nix-update-script { };
-+
-+    # ensure that an update doesn't break the test-driver.
-+    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+      nixos-test-driver-busybox = nixosTests.nixos-test-driver.busybox;
-+    };
-   };
- 
-   requiredSystemFeatures = [ "big-parallel" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571626`
+Commit: `94feb961336a0b0c595d323c56ee2217407eeb69`
+
+---
+### `aarch64-linux`
+
+  ✅ 13 packages built:
+
+- radicale
+- python314Packages.radicale-infcloud
+- python313Packages.radicale-infcloud
+- etesync-dav
+- python313Packages.caldav_2
+- python314Packages.caldav
+- calendar-cli
+- python313Packages.caldav
+- gtg
+- python314Packages.caldav_2
+- open-web-calendar
+- errands
+- tests.home-assistant-components.caldav
