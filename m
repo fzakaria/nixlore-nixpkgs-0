@@ -1,48 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.wandb: disable tests failing with click 8.4
-Date: Thu, 08 Oct 2026 18:10:20 +0000
-Message-ID: <571813.patch.99daae4e2364@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_064/100]_[staging-next]_python3Packages.wandb:_disable_t?= =?utf-8?q?ests_failing_with_clic=E2=80=A6?=
+Date: Thu, 08 Oct 2026 18:10:21 +0000
+Message-ID: <571813.patch.34291eeaa53f@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/99daae4e236491c94cf53effc1bae3d6e1d22a43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/34291eeaa53f5d0e09fe498bd99560c081e5952d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a regression in click 8.4 leads to ansi escapes not being stripped in
-output. since this output is asserted on in tests, we get failures to
-match strings.
-
-i tried a great many things to fix this in a way that wasn't just
-disabling tests: patching the instantiation of the click runner,
-several ways of disabling color, even monkeypatching. but these four
-tests ain't worth it, disabling them is Good Enough.
----
- pkgs/development/python-modules/wandb/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 8296857bb556..19285f1d70a5 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -411,6 +411,17 @@ buildPythonPackage (finalAttrs: {
- 
-     # AssertionError: Not all requests have been executed
-     "test_image_refs"
-+
-+    # cursed regression in click 8.4 leads to ansi escapes not being stripped
-+    # in output. since this output is asserted on in tests, we get failures to
-+    # match strings.
-+    # remove when updating to click >= 3.5.0
-+    # https://github.com/pallets/click/issues/3572
-+    # https://github.com/wandb/wandb/blob/v0.30.0/requirements/requirements_dev.txt#L3-L4
-+    "test_finds_synced_runs"
-+    "test_include_unsynced"
-+    "test_include_unsynced_mixed"
-+    "test_reports_rmtree_errors"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # AssertionError: assert not copy2_mock.called
+[nixlore: commit 34291eeaa53f5d0e09fe498bd99560c081e5952d is a merge and has no patch of its own.]
