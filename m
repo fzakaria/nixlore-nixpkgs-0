@@ -1,19 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.42.3 -> 2.42.4
-Date: Thu, 08 Oct 2026 00:17:40 +0000
-Message-ID: <569995.r5449935367@nixpkgs.nixlore.dev>
-In-Reply-To: <569995@nixpkgs.nixlore.dev>
-References: <569995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: document keeping rpc.password out of the Nix store
+Date: Thu, 08 Oct 2026 00:20:43 +0000
+Message-ID: <569891.r5449955166@nixpkgs.nixlore.dev>
+In-Reply-To: <569891@nixpkgs.nixlore.dev>
+References: <569891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569995#pullrequestreview-5449935367
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569891#pullrequestreview-5449955166
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+Looks good, thank you!
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
