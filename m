@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.2.163 -> 0.2.164
+Subject: [PATCH 0/1] Revert "treewide: build journal readers against systemdLibs with compression"
 Date: Thu, 08 Oct 2026 12:33:12 +0000
-Message-ID: <571704.patch.4402d193ac6e@nixpkgs.nixlore.dev>
-In-Reply-To: <571704@nixpkgs.nixlore.dev>
-References: <571704@nixpkgs.nixlore.dev>
+Message-ID: <571705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571704/commits/4402d193ac6eee5993206f9fd3c21d0c410767d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571705
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropics/claude-agent-sdk-python/compare/v0.2.163...v0.2.164
+This reverts commit bb78d36b795063426d18eebb1289360e2ba62be4.
 
-Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.164/CHANGELOG.md
+It was a temporary fix on master while waiting for e1435844ada43e9634d8491f6e1501820620aeac.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index fbae3b45e47c..115ec47d364b 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.2.163";
-+  version = "0.2.164";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QG6y0/VGhyqBMiBarGfHxwF61qieDhzveQtA3cNWPok=";
-+    hash = "sha256-1lY2Fmu4dPdNIX+ApkQA7Zvnsa0EusmfwpJ5g7De/5E=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/571705
+base-commit: b6397f25edd9895e5dab6992624661d3e9295d7f
