@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
-Date: Thu, 08 Oct 2026 12:50:09 +0000
-Message-ID: <571402.c6060241343@nixpkgs.nixlore.dev>
-In-Reply-To: <571402@nixpkgs.nixlore.dev>
-References: <571402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-googlesheets-datasource: 2.6.1 -> 2.7.0
+Date: Thu, 08 Oct 2026 12:58:21 +0000
+Message-ID: <571499.r5456926314@nixpkgs.nixlore.dev>
+In-Reply-To: <571499@nixpkgs.nixlore.dev>
+References: <571499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#issuecomment-6060241343
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571499#pullrequestreview-5456926314
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The av update made the update for imageio necessary.
+Approved.
+
+Reviewed-by: nagisa <nagisa@users.noreply.github.com>
