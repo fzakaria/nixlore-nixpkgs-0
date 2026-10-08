@@ -1,40 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Thu, 08 Oct 2026 11:20:58 +0000
-Message-ID: <571418.c6058739964@nixpkgs.nixlore.dev>
-In-Reply-To: <571418@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 11:25:45 +0000
+Message-ID: <571418.rc4218305075@nixpkgs.nixlore.dev>
+In-Reply-To: <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev> <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#issuecomment-6058739964
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4218305075
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    libxi
+> +    wayland
+> +    vulkan-loader
+> +  ];
+> +
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    install -Dm444 $sourceRoot/packaging/linux/ai.storyteller.photocraft.desktop \
+> +      $out/share/applications/ai.storyteller.photocraft.desktop
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Hi, thanks for the work. [Running `nixpkgs-review` on this PR](https://github.com/airone01/nixpkgs-review-gha/actions/runs/37766611088/job/113275783842), I get the following error.
 
-Command: `nixpkgs-review pr 571418`
-Commit: [`7818e393b05c029e3d4a3d50fc65e7a6e020bca9`](https://github.com/NixOS/nixpkgs/commit/7818e393b05c029e3d4a3d50fc65e7a6e020bca9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7818e393b05c029e3d4a3d50fc65e7a6e020bca9..pull/571418/head))
-Merge: [`954fd0a9da096b64bc5a57103d9b263a0d1fab63`](https://github.com/NixOS/nixpkgs/commit/954fd0a9da096b64bc5a57103d9b263a0d1fab63)
-
-Triggered by @airone01 (21955960)
-Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/37766611088/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- photocraft
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- photocraft
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```
+  photocraft> Finished cargoCheckHook
+  photocraft> checkPhase completed in 9 minutes 12 seconds
+  photocraft> Running phase: installPhase
+  photocraft> Executing cargoInstallHook
+  photocraft> install: cannot stat 'source/packaging/linux/ai.storyteller.photocraft.desktop': No such file or directory
+```
