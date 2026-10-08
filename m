@@ -1,26 +1,23 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nvidia-cutlass-dsl: use the CUTLASS DSLs license
-Date: Thu, 08 Oct 2026 19:46:37 +0000
-Message-ID: <571842.patch.cd93248a0455@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cuda-bindings: use the CUDA Python license before 13.4
+Date: Thu, 08 Oct 2026 19:46:38 +0000
+Message-ID: <571842.patch.ad6467b100d2@nixpkgs.nixlore.dev>
 In-Reply-To: <571842@nixpkgs.nixlore.dev>
 References: <571842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571842/commits/cd93248a045555f8547b3ff39212421e585dc1fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571842/commits/ad6467b100d2a4f02dc7945ca61dcfa33f8cd445
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nvidia-cutlass-dsl and nvidia-cutlass-dsl-libs-base wheels ship the
-NVIDIA Software License Agreement for the NVIDIA CUTLASS DSLs (identical
-to EULA.txt in NVIDIA/cutlass), not a generic redistributable license.
-It permits redistributing only Python source files incorporated into an
-application (section 1.1d) and otherwise forbids distribution (section
-2.2), so the binary wheels are not redistributable.
+Releases of cuda-bindings before 13.4 are licensed under the NVIDIA
+Software License for NVIDIA CUDA Python (cuda_bindings/LICENSE), which
+permits redistribution subject to its distribution requirements.
 
-Add lib.licenses.nvidiaCutlassDsl and accept it in
-allowUnfreeCudaPredicate, so that packages depending on the CUTLASS DSL,
+Add lib.licenses.nvidiaCudaPython and accept it in
+allowUnfreeCudaPredicate, so that packages depending on cuda-bindings,
 such as python3Packages.transformer-engine, evaluate with the CUDA
 predicate instead of requiring allowUnfree.
 
@@ -28,64 +25,54 @@ Assisted-by: Claude Code (Claude Opus 5.5)
 ---
  lib/licenses/licenses.nix                                 | 8 ++++++++
  pkgs/development/cuda-modules/_cuda/lib/cuda.nix          | 1 +
- .../nvidia-cutlass-dsl-libs-base/default.nix              | 2 +-
- .../python-modules/nvidia-cutlass-dsl/default.nix         | 2 +-
- 4 files changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cuda-bindings/default.nix | 6 +-----
+ 3 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 8bb82110a372..786a9f65ff8a 100644
+index 786a9f65ff8a..1b54bff4c484 100644
 --- a/lib/licenses/licenses.nix
 +++ b/lib/licenses/licenses.nix
-@@ -1259,6 +1259,14 @@ lib.mapAttrs mkLicense (
-       redistributable = false;
+@@ -1235,6 +1235,14 @@ lib.mapAttrs mkLicense (
+       redistributable = true;
      };
  
-+    nvidiaCutlassDsl = {
-+      shortName = "CUTLASS DSLs SLA";
-+      fullName = "NVIDIA Software License Agreement for the NVIDIA CUTLASS DSLs";
-+      url = "https://github.com/NVIDIA/cutlass/blob/main/EULA.txt";
++    nvidiaCudaPython = {
++      shortName = "CUDA Python License";
++      fullName = "NVIDIA Software License for NVIDIA CUDA Python";
++      url = "https://github.com/NVIDIA/cuda-python/blob/v12.9.7/cuda_bindings/LICENSE";
 +      free = false;
-+      redistributable = false;
++      redistributable = true;
 +    };
 +
-     nvidiaTensorrt = {
-       shortName = "TensorRT EULA";
-       fullName = "TensorRT SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
+     nvidiaCudnn = {
+       shortName = "cuDNN EULA";
+       fullName = "cuDNN SUPPLEMENT TO SOFTWARE LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS";
 diff --git a/pkgs/development/cuda-modules/_cuda/lib/cuda.nix b/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
-index 820ff539dcdc..58877330f929 100644
+index 58877330f929..b0c3bdfc923d 100644
 --- a/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
 +++ b/pkgs/development/cuda-modules/_cuda/lib/cuda.nix
-@@ -127,6 +127,7 @@
+@@ -124,6 +124,7 @@
+       cudaLicenses = [
+         lib.licenses.nvidiaCuda
+         lib.licenses.nvidiaCudaRedist
++        lib.licenses.nvidiaCudaPython
          lib.licenses.nvidiaCudnn
          lib.licenses.nvidiaCusparse_lt
          lib.licenses.nvidiaCutensor
-+        lib.licenses.nvidiaCutlassDsl
-         lib.licenses.nvidiaTensorrt
-         lib.licenses.nvidiaMath_sdk_sla
-         lib.licenses.nvidiaCudaRedist
-diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
-index ef3ce5cc8f60..94db2b8b9417 100644
---- a/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
-+++ b/pkgs/development/python-modules/nvidia-cutlass-dsl-libs-base/default.nix
-@@ -190,7 +190,7 @@ buildPythonPackage {
-     homepage = "https://github.com/NVIDIA/cutlass";
-     changelog = "https://github.com/NVIDIA/cutlass/blob/v${version}/CHANGELOG.md";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary
-+    license = lib.licenses.nvidiaCutlassDsl;
+diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
+index 74c8fd12a55a..1ad0600740ed 100644
+--- a/pkgs/development/python-modules/cuda-bindings/default.nix
++++ b/pkgs/development/python-modules/cuda-bindings/default.nix
+@@ -220,11 +220,7 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://nvidia.github.io/cuda-python/cuda-bindings/latest/release/${finalAttrs.version}-notes.html";
+     license =
+       # Relicensed from the NVIDIA Software License to Apache-2.0 in 13.4
+-      if cudaAtLeast "13.4" then
+-        lib.licenses.asl20
+-      # NVIDIA Proprietary Software
+-      else
+-        lib.licenses.unfreeRedistributable;
++      if cudaAtLeast "13.4" then lib.licenses.asl20 else lib.licenses.nvidiaCudaPython;
      maintainers = with lib.maintainers; [ GaetanLepage ];
-     platforms = lib.platforms.linux;
    };
-diff --git a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-index b2a39d7ff114..0daa0d5df1de 100644
---- a/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-+++ b/pkgs/development/python-modules/nvidia-cutlass-dsl/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     description = "NVIDIA CUTLASS Python DSL";
-     homepage = "https://github.com/NVIDIA/cutlass";
-     changelog = "https://github.com/NVIDIA/cutlass/blob/v${finalAttrs.version}/CHANGELOG.md";
--    license = lib.licenses.unfreeRedistributable; # NVIDIA Proprietary
-+    license = lib.licenses.nvidiaCutlassDsl;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     platforms = lib.platforms.linux;
-   };
+ })
