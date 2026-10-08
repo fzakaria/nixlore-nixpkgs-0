@@ -1,47 +1,34 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tuios: 0.8.5 -> 0.9.1
-Date: Thu, 08 Oct 2026 14:31:59 +0000
-Message-ID: <571748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuios: add adamcstephens as maintainer
+Date: Thu, 08 Oct 2026 14:32:00 +0000
+Message-ID: <571748.patch.acd1c628febb@nixpkgs.nixlore.dev>
+In-Reply-To: <571748@nixpkgs.nixlore.dev>
+References: <571748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571748/commits/acd1c628febb43bda6af0086223e674ad163b722
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571748
-base-commit: 6dc4903206e153f20d0bf2a3c192b5860d4fdb77
+ pkgs/by-name/tu/tuios/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tu/tuios/package.nix b/pkgs/by-name/tu/tuios/package.nix
+index 6cfb71ad5831..acaff4fbf088 100644
+--- a/pkgs/by-name/tu/tuios/package.nix
++++ b/pkgs/by-name/tu/tuios/package.nix
+@@ -63,7 +63,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/Gaurav-Gosain/tuios";
+     changelog = "https://github.com/Gaurav-Gosain/tuios/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kpbaks ];
++    maintainers = with lib.maintainers; [
++      kpbaks
++      adamcstephens
++    ];
+     mainProgram = "tuios";
+   };
+ })
