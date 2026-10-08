@@ -1,15 +1,27 @@
-From: "minegameYTB" <minegameYTB@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Thu, 08 Oct 2026 13:44:20 +0000
-Message-ID: <537215.c6061233789@nixpkgs.nixlore.dev>
-In-Reply-To: <537215@nixpkgs.nixlore.dev>
-References: <537215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
+Date: Thu, 08 Oct 2026 16:13:03 +0000
+Message-ID: <537108.rc4221402046@nixpkgs.nixlore.dev>
+In-Reply-To: <537108.patch.44cddf92c432@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev> <537108.patch.44cddf92c432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-6061233789
-X-GitHub-Login: minegameYTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4221402046
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, I'll add Pipewire (and also update claude-desktop).
+> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+> @@ -86,6 +86,67 @@ cargoSetupPostPatchHook() {
+> [...]
+> +
+> +  # https://github.com/rust-openssl/rust-openssl/blob/b46d5ec06144795e8f9e118c44bebd392956917a/openssl-sys/build/main.rs#L53
+> +  export OPENSSL_NO_VENDOR="1"
+> +
+> +  # 1 = Links statically to the vendored one
+> +  # 0 = Use pkg-config
+> +  # https://github.com/rust-lang/libz-sys/blob/2ce3271849d85329b668e0bac9f21427ecf8aef9/build.rs#L256
+> +  export LIBZ_SYS_STATIC="0"
+
+What about pkgsStatic? Would it break that?
