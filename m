@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Thu, 08 Oct 2026 19:12:58 +0000
-Message-ID: <537108.rc4223118757@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 21:05:50 +0000
+Message-ID: <537108.rc4224128448@nixpkgs.nixlore.dev>
 In-Reply-To: <537108.rc4221402046@nixpkgs.nixlore.dev>
 References: <537108@nixpkgs.nixlore.dev> <537108.rc4221402046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4223118757
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4224128448
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/rust-lang/libz-sys/blob/2ce3271849d85329b668e0bac9f21427ecf8aef9/build.rs#L256
 > +  export LIBZ_SYS_STATIC="0"
 
-I believe so
+Seems fine since zlib is self-sufficient. Though it's mighty annoying that these -sys crates are such a pain.
