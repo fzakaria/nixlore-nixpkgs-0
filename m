@@ -1,35 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.hass-nabucasa: disable failing test
-Date: Thu, 08 Oct 2026 18:09:27 +0000
-Message-ID: <571813.patch.b2ff712d90b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] home-assistant: fix makeWrapperArgs
+Date: Thu, 08 Oct 2026 18:09:28 +0000
+Message-ID: <571813.patch.5e51a11f3d88@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/b2ff712d90b849c9d4fcba52b64f34718b42a096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/5e51a11f3d880f2f049228d3401910e1da28c40d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting of the snapshotted stuff changed.
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/home-assistant/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index c4bb88c3c594..9cdb5a41c542 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -83,6 +83,11 @@ buildPythonPackage (finalAttrs: {
-     xmltodict
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index a075201e6b16..a26ea2103545 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -401,7 +401,10 @@ python3Packages.buildPythonApplication rec {
+     pyqrcode
    ];
  
-+  disabledTests = [
-+    # snapshot formatting changed
-+    "test_subscribe_and_publish"
+-  makeWrapperArgs = lib.optional skipPip "--add-flags --skip-pip";
++  makeWrapperArgs = lib.optionals skipPip [
++    "--add-flags"
++    "--skip-pip"
 +  ];
-+
-   pythonImportsCheck = [ "hass_nabucasa" ];
  
-   meta = {
+   # upstream only tests on Linux, so do we.
+   doCheck = stdenv.hostPlatform.isLinux;
