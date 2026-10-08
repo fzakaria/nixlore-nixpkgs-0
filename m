@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] do-agent: 3.18.14 -> 3.18.16
-Date: Thu, 08 Oct 2026 17:53:51 +0000
-Message-ID: <571566.r5460784932@nixpkgs.nixlore.dev>
-In-Reply-To: <571566@nixpkgs.nixlore.dev>
-References: <571566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadowenv: 3.5.1 -> 3.5.2
+Date: Thu, 08 Oct 2026 17:54:25 +0000
+Message-ID: <571568.r5460791119@nixpkgs.nixlore.dev>
+In-Reply-To: <571568@nixpkgs.nixlore.dev>
+References: <571568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571566#pullrequestreview-5460784932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571568#pullrequestreview-5460791119
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
