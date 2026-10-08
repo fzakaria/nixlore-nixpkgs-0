@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amqpcat: 1.1.0 -> 1.1.1
-Date: Thu, 08 Oct 2026 18:36:39 +0000
-Message-ID: <571720.r5461252725@nixpkgs.nixlore.dev>
-In-Reply-To: <571720@nixpkgs.nixlore.dev>
-References: <571720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav: 1.7.53.3 -> 1.7.53.5
+Date: Thu, 08 Oct 2026 18:37:00 +0000
+Message-ID: <571816.merged.1791484620@nixpkgs.nixlore.dev>
+In-Reply-To: <571816@nixpkgs.nixlore.dev>
+References: <571816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571720#pullrequestreview-5461252725
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9833fa491fab36cb2bff6cede3a24da42abb71a2.
