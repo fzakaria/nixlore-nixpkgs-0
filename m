@@ -1,44 +1,56 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "Jon Bergerandi" <jonbergerandi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim-full: fix wayland support without a GUI
-Date: Thu, 08 Oct 2026 21:40:09 +0000
-Message-ID: <571887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-full: fix wayland support without a GUI
+Date: Thu, 08 Oct 2026 21:40:10 +0000
+Message-ID: <571887.patch.d74d1bddbeca@nixpkgs.nixlore.dev>
+In-Reply-To: <571887@nixpkgs.nixlore.dev>
+References: <571887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571887/commits/d74d1bddbecae30894565f2dc5201cddfc654e12
 X-GitHub-Login: jontxux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `guiSupport = "no"` and `waylandSupport = true`, `vim-full` is built without Wayland clipboard support: configure prints `checking for wayland... no` and the result has `-wayland -wayland_clipboard`. The default GTK 3 build does get `+wayland_clipboard`, so this only shows up without a GUI.
+With guiSupport = "no" and waylandSupport = true, configure reported
+"checking for wayland... no" and vim was built with -wayland
+-wayland_clipboard: libwayland-client only reached the build through
+GTK's propagated inputs. Add wayland to buildInputs when waylandSupport
+is set.
 
-This adds `wayland` to `buildInputs` when `waylandSupport` is set. It also passes `--with-wayland` / `--without-wayland` instead of `--enable-wayland`, which configure reports as an unrecognized option, so `waylandSupport = false` now really turns it off.
-
-Tested on x86_64-linux, building from this branch:
-
-| variant | `vim --version` |
-| --- | --- |
-| `guiSupport = "no"`, `waylandSupport = true` | `+wayland +wayland_clipboard` (was `-wayland -wayland_clipboard`) |
-| `guiSupport = "no"`, `waylandSupport = false` | `-wayland -wayland_clipboard` |
-| default (`gtk3`) | `+wayland +wayland_clipboard +X11`, same as before |
-
-With the no-GUI build I checked by hand under sway that `v:clipmethod` is `wayland` and that `"+y` / `"+p` exchange text with `wl-copy` / `wl-paste`. I did not build the `gtk3` + `waylandSupport = false` combination.
-
-I used Claude Code (claude-opus-5-5) to find the cause, prepare the change, run the builds and write this description; I reviewed the diff and tested the clipboard myself.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
+Also pass --with-wayland/--without-wayland instead of --enable-wayland,
+which configure does not recognize, so waylandSupport = false really
+disables it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571887
-base-commit: 0271e501710a407761f7a2b84900691ac343afcc
+ pkgs/applications/editors/vim/full.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/full.nix b/pkgs/applications/editors/vim/full.nix
+index 83f68e1946a2..df4e1bafe83d 100644
+--- a/pkgs/applications/editors/vim/full.nix
++++ b/pkgs/applications/editors/vim/full.nix
+@@ -26,6 +26,7 @@
+   libxmu,
+   libsodium,
+   libice,
++  wayland,
+   wayland-scanner,
+   vimPlugins,
+   makeWrapper,
+@@ -124,7 +125,7 @@ stdenv.mkDerivation {
+     "--disable-nextaf_check"
+     "--disable-carbon_check"
+     "--disable-gtktest"
+-    (lib.strings.enableFeature waylandSupport "wayland")
++    (lib.strings.withFeature waylandSupport "wayland")
+   ]
+   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "vim_cv_toupper_broken=no"
+@@ -191,6 +192,7 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optional (guiSupport == "gtk2") gtk2-x11
+   ++ lib.optional (guiSupport == "gtk3") gtk3-x11
++  ++ lib.optional waylandSupport wayland
+   ++ lib.optional luaSupport lua
+   ++ lib.optional pythonSupport python3
+   ++ lib.optional tclSupport tcl
