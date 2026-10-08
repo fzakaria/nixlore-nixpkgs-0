@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.smartthings-local: 0.1.21 -> 0.1.23
-Date: Thu, 08 Oct 2026 11:57:18 +0000
-Message-ID: <571661.r5456187963@nixpkgs.nixlore.dev>
-In-Reply-To: <571661@nixpkgs.nixlore.dev>
-References: <571661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mutmut: 3.2.0 -> 3.8.0
+Date: Thu, 08 Oct 2026 12:00:00 +0000
+Message-ID: <571695.r5456217398@nixpkgs.nixlore.dev>
+In-Reply-To: <571695@nixpkgs.nixlore.dev>
+References: <571695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571661#pullrequestreview-5456187963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571695#pullrequestreview-5456217398
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 26575 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
