@@ -1,113 +1,20 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheus.exporters.nvidia-gpu: allow customization of exec
-Date: Thu, 08 Oct 2026 16:52:57 +0000
-Message-ID: <571798.patch.f0f819072ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <571798@nixpkgs.nixlore.dev>
-References: <571798@nixpkgs.nixlore.dev>
+Subject: Re: authelia: build error due to hash mismatch
+Date: Thu, 08 Oct 2026 16:53:24 +0000
+Message-ID: <571789.c6064823977@nixpkgs.nixlore.dev>
+In-Reply-To: <571789@nixpkgs.nixlore.dev>
+References: <571789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571798/commits/f0f819072ec06c26e0d5084f6710e428bc7cc369
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571789#issuecomment-6064823977
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prometheus/exporters/nvidia-gpu.nix       | 72 ++++++++++++++++---
- 1 file changed, 63 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
-index ad70f3e90ccd..12537816ef07 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
-@@ -2,27 +2,81 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- 
- let
-   cfg = config.services.prometheus.exporters.nvidia-gpu;
-   inherit (lib)
-+    cli
-     concatStringsSep
-+    filterAttrs
-+    mkOption
-+    mkPackageOption
-+    types
-     ;
- in
- {
-   port = 9835;
--  serviceOpts = {
--    serviceConfig = {
--      ExecStart = ''
--        ${pkgs.prometheus-nvidia-gpu-exporter}/bin/nvidia_gpu_exporter \
--          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--          --nvidia-smi-command ${config.hardware.nvidia.package.bin}/bin/nvidia-smi \
--          ${concatStringsSep " " cfg.extraFlags}
--      '';
--      PrivateDevices = false;
-+  extraOpts = {
-+    package = mkPackageOption pkgs "prometheus-nvidia-gpu-exporter" { };
-+    settings = mkOption {
-+      type = types.submodule {
-+        freeformType = types.attrsOf (
-+          types.oneOf [
-+            types.bool
-+            types.str
-+            (types.listOf types.str)
-+          ]
-+        );
-+        options = {
-+          "collect.backend" = mkOption {
-+            type = types.enum [
-+              "exec"
-+              "nvml"
-+              "demo"
-+            ];
-+            default = "exec";
-+            description = "How to collect GPU metrics.";
-+          };
-+          "nvidia-smi-command" = mkOption {
-+            type = types.str;
-+            default = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi";
-+            defaultText = lib.literalExpression ''
-+              "''${config.hardware.nvidia.package.bin}/bin/nvidia-smi"
-+            '';
-+            description = "Path or command to be used for the nvidia-smi executable.";
-+          };
-+          "web.listen-address" = mkOption {
-+            type = types.str;
-+            default = "${cfg.listenAddress}:${toString cfg.port}";
-+            defaultText = lib.literalExpression ''
-+              "''${config.services.prometheus.exporters.nvidia-gpu.listenAddress}:''${toString config.services.prometheus.exporters.nvidia-gpu.port}"
-+            '';
-+            description = "Addresses on which to expose metrics and web interface.";
-+          };
-+        };
-+      };
-+      description = "Command line flags from the --help text of the exporter.";
-     };
-+  };
-+  serviceOpts = {
-+    serviceConfig =
-+      let
-+        settings = filterAttrs (
-+          # specifying nvidia-smi-command when collect.backend isn't 'exec' errors
-+          n: v: if n == "nvidia-smi-command" && cfg.settings."collect.backend" != "exec" then false else true
-+        ) cfg.settings;
-+      in
-+      {
-+        ExecStart = ''
-+          ${lib.getExe cfg.package} \
-+            ${utils.escapeSystemdExecArgs (cli.toCommandLineGNU { explicitBool = false; } settings)} \
-+            ${concatStringsSep " " cfg.extraFlags}
-+        '';
-+        PrivateDevices = false;
-+      };
-     wantedBy = [ "multi-user.target" ];
-   };
- }
+Doing a bisect, I found that this is not related to the version `4.39.28` of authelia, but to the pnpm version update (commit 214068de1f050f96e947f508135eb67589d67185):
+- For the following, I modified the `pnpmDepsHash` in `sources.nix` to make sure it re-downloaded the dependencies:
+  - On the parent commit (cdf5e08ba2833ba11844afc22930783e6ba8ac81), when trying to build `authelia.web` (version `4.39.27`), it shows the hash `sha256-uX7+TtZSiVheK7JoZ3mhX2/vcddPezgQ0vY22NF7gNI=`
+    - This is the one originally specified in `sources.nix`, which is correct
+  - On commit 214068de1f050f96e947f508135eb67589d67185, when trying to build `authelia.web` (still on version `4.39.27`), it shows the hash `sha256-73/znAE0sF8M5Xs+89Qdl0He0q1bOixOAZYGOFUJFR8=`
+    - This is a totally different hash!
