@@ -1,88 +1,84 @@
 From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] platformio-core: use python3Packages.marshmallow_3
-Date: Thu, 08 Oct 2026 13:02:05 +0000
-Message-ID: <571719.patch.529fa6342e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.azure-mgmt-resourcegraph: init at 8.0.1
+Date: Thu, 08 Oct 2026 13:02:06 +0000
+Message-ID: <571719.patch.421fec627b3b@nixpkgs.nixlore.dev>
 In-Reply-To: <571719@nixpkgs.nixlore.dev>
 References: <571719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571719/commits/529fa6342e8f270231b13439ee6438eae8471007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571719/commits/421fec627b3b6628fce3295c1c89e82ea06da25f
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the private python package set that pinned marshmallow 3.26.1
-with the shared marshmallow_3 attribute (3.26.2). Nothing else in
-platformio's closure depends on marshmallow, so no package set override
-is needed anymore.
-
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/pl/platformio-core/package.nix | 32 +++------------------
- 1 file changed, 4 insertions(+), 28 deletions(-)
+ .../azure-mgmt-resourcegraph/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-resourcegraph/default.nix
 
-diff --git a/pkgs/by-name/pl/platformio-core/package.nix b/pkgs/by-name/pl/platformio-core/package.nix
-index 13412ef77db5..dd2c354be6b2 100644
---- a/pkgs/by-name/pl/platformio-core/package.nix
-+++ b/pkgs/by-name/pl/platformio-core/package.nix
-@@ -11,31 +11,7 @@
-   udevCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-resourcegraph/default.nix b/pkgs/development/python-modules/azure-mgmt-resourcegraph/default.nix
+new file mode 100644
+index 000000000000..38b5ace92a67
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-mgmt-resourcegraph/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  azure-mgmt-core,
++  msrest,
++  setuptools,
++  typing-extensions,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "azure-mgmt-resourcegraph";
++  version = "8.0.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "azure_mgmt_resourcegraph";
++    inherit (finalAttrs) version;
++    hash = "sha256-VaIdZtprKKCA2QPsoZLQL8HP0HdeE5sw1EEXykumrR8=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    azure-mgmt-core
++    msrest
++    typing-extensions
++  ];
++
++  # Tests are only available in mono repo
++  doCheck = false;
++
++  pythonNamespaces = [ "azure.mgmt" ];
++
++  pythonImportsCheck = [ "azure.mgmt.resourcegraph" ];
++
++  meta = {
++    description = "Microsoft Azure Resource Graph Client Library for Python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/resources/azure-mgmt-resourcegraph";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-resourcegraph_${finalAttrs.version}/sdk/resources/azure-mgmt-resourcegraph/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bryanhonof ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b3e7e30d9ce7..ff53efd28e8d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2032,6 +2032,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/azure-mgmt-resource-templatespecs
+       { };
  
--let
--  python = python3.override {
--    self = python;
--    packageOverrides = self: super: {
--      marshmallow = super.marshmallow.overridePythonAttrs (oldAttrs: rec {
--        version = "3.26.1";
--        src = fetchFromGitHub {
--          owner = "marshmallow-code";
--          repo = "marshmallow";
--          tag = version;
--          hash = "sha256-l5pEhv8D6jRlU24SlsGQEkXda/b7KUdP9mAqrZCbl38=";
--        };
--
--        dependencies = with python3.pkgs; [ packaging ];
--
--        disabledTests = [
--          # 'year must be in 1..9999, not 292278994' instead of 'out of range'
--          "test_from_timestamp_with_overflow_value"
--        ];
--      });
--    };
--  };
--  python3Packages = python.pkgs;
--in
--with python3Packages;
-+with python3.pkgs;
- buildPythonApplication rec {
-   pname = "platformio";
-   version = "6.1.19";
-@@ -56,7 +32,7 @@ buildPythonApplication rec {
++  azure-mgmt-resourcegraph = callPackage ../development/python-modules/azure-mgmt-resourcegraph { };
++
+   azure-mgmt-scheduler = callPackage ../development/python-modules/azure-mgmt-scheduler { };
  
-   patches = [
-     (replaceVars ./interpreter.patch {
--      interpreter = (python3Packages.python.withPackages (_: dependencies)).interpreter;
-+      interpreter = (python3.withPackages (_: dependencies)).interpreter;
-     })
-     (replaceVars ./use-local-spdx-license-list.patch {
-       spdx_license_list_data = spdx-license-list-data.json;
-@@ -100,7 +76,7 @@ buildPythonApplication rec {
-     git
-     intelhex
-     lockfile
--    marshmallow
-+    marshmallow_3
-     packaging
-     pip
-     pyelftools
-@@ -243,7 +219,7 @@ buildPythonApplication rec {
-   ];
- 
-   passthru = {
--    python = python3Packages.python;
-+    python = python3;
-   };
- 
-   meta = {
+   azure-mgmt-search = callPackage ../development/python-modules/azure-mgmt-search { };
