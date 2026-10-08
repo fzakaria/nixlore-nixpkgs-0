@@ -1,15 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerd-font-patcher: move path fixing to fixup phase
-Date: Thu, 08 Oct 2026 06:42:00 +0000
-Message-ID: <571352.merged.1791441720@nixpkgs.nixlore.dev>
-In-Reply-To: <571352@nixpkgs.nixlore.dev>
-References: <571352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
+Date: Thu, 08 Oct 2026 06:51:13 +0000
+Message-ID: <571501.c6054233701@nixpkgs.nixlore.dev>
+In-Reply-To: <571501@nixpkgs.nixlore.dev>
+References: <571501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571352
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501#issuecomment-6054233701
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f0d8ea55680b32d17e499fd5da41e500864e9e7.
+I'm retrying the failing builds on Darwin, on first glance they seem to be unrelated.
