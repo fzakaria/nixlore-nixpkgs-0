@@ -1,49 +1,50 @@
-From: "greaka" <greaka@users.noreply.github.com>
+From: "Greaka" <git@greaka.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: allow overriding versions.json
-Date: Thu, 08 Oct 2026 10:03:54 +0000
-Message-ID: <571669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: allow overriding versions.json
+Date: Thu, 08 Oct 2026 10:03:55 +0000
+Message-ID: <571669.patch.a41611c8cc4c@nixpkgs.nixlore.dev>
+In-Reply-To: <571669@nixpkgs.nixlore.dev>
+References: <571669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571669/commits/a41611c8cc4c7f118fc48dc78747574e1c532c2f
 X-GitHub-Login: greaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding the versions.json is the easiest way to support any git revision defined by the downstream consumer. This PR adds the versions.json to the package attribute list
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Overriding the versions.json is the easiest way to support any
+git revision defined by the downstream consumer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571669
-base-commit: 364ac81d3639e7017e10cdd087c74dce4d3a3595
+ pkgs/by-name/du/duckdb/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index 555ba3a1cf12..44a33297fa8e 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -6,6 +6,7 @@
+   ninja,
+   openssl,
+   python3,
++  versionsJson ? ./versions.json,
+   versionCheckHook,
+ }:
+ 
+@@ -32,7 +33,7 @@ let
+           "i686";
+     in
+     "${os}_${arch}${lib.optionalString stdenv.hostPlatform.isMusl "_musl"}${lib.optionalString stdenv.hostPlatform.isMinGW "_mingw"}";
+-  versions = lib.importJSON ./versions.json;
++  versions = lib.importJSON versionsJson;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "duckdb";
+@@ -44,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (versions) hash;
+     owner = "duckdb";
+     repo = "duckdb";
+-    tag = "v${finalAttrs.version}";
++    rev = "${finalAttrs.rev}";
+   };
+ 
+   outputs = [
