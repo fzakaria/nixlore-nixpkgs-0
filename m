@@ -1,12 +1,12 @@
 From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] simit: init at 0.8.0
-Date: Thu, 08 Oct 2026 14:11:18 +0000
-Message-ID: <522962.c6061745000@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 23:45:21 +0000
+Message-ID: <522962.c6071266088@nixpkgs.nixlore.dev>
 In-Reply-To: <522962@nixpkgs.nixlore.dev>
 References: <522962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522962#issuecomment-6061745000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522962#issuecomment-6071266088
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,9 @@ Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-
 
 Command: `nixpkgs-review pr 522962 --eval github --additional-package simit`
 Commit: [`82595ae42248cb5ca46cecb5fbe4bb01228cf2ff`](https://github.com/NixOS/nixpkgs/commit/82595ae42248cb5ca46cecb5fbe4bb01228cf2ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82595ae42248cb5ca46cecb5fbe4bb01228cf2ff..pull/522962/head))
-Merge: [`888967597abd8407cd4346827488a9b669b9d376`](https://github.com/NixOS/nixpkgs/commit/888967597abd8407cd4346827488a9b669b9d376)
+Merge: [`be08f67bdb0f04dc397e3a79e323f7a81eef913a`](https://github.com/NixOS/nixpkgs/commit/be08f67bdb0f04dc397e3a79e323f7a81eef913a)
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37767693513
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37859967041
 
 Download packages from cache:
 
