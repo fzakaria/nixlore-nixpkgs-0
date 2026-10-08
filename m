@@ -1,108 +1,49 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] go_1_27: 1.27.1 -> 1.27.2
-Date: Thu, 08 Oct 2026 22:21:08 +0000
-Message-ID: <571871.r5463557014@nixpkgs.nixlore.dev>
-In-Reply-To: <571871@nixpkgs.nixlore.dev>
-References: <571871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.hermes-nvim, grist-core: remove `phases`
+Date: Thu, 08 Oct 2026 22:23:49 +0000
+Message-ID: <571901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571871#pullrequestreview-5463557014
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571901
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+part of #28910
 
-built `go_1_27` and `go_1_27.tests` on all three major platforms. everything seems fine.
+## Things done
 
-also did the nixpkgs-review dance, and it seems fine. ghui failure is in their npm deps hash, unrelated to go.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-## `nixpkgs-review` result
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571871`
-Commit: `423bc95d0ed475b23dada7d1f9a6a6b66e9bede3`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- ghui
-
-  ✅ 70 packages built:
-
-- aider-chat-with-help
-- blowfish-tools
-- gh (github-cli)
-- gh-contribs
-- gh-f
-- gh-notify
-- gh-signoff
-- gitfetch
-- go_1_27
-- gsd
-- hugo
-- libretranslate (python313Packages.libretranslate)
-- navidrome
-- aider-chat-full
-- pocket-id
-- python313Packages.argos-translate-files
-- python313Packages.argostranslate
-- newelle
-- python313Packages.cltk
-- python313Packages.fastai
-- python313Packages.kokoro
-- alpaca
-- python313Packages.k-diffusion
-- python313Packages.llama-cloud
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-core
-- python313Packages.llama-index-embeddings-google-genai
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.lerobot
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.spacy
-- python313Packages.spacy-curated-transformers
-- python313Packages.spacy-loggers
-- python313Packages.spacy-lookups-data
-- python313Packages.spacy-transformers
-- python313Packages.skrl
-- python313Packages.textnets
-- python313Packages.translatehtml
-- python313Packages.wandb
-- python313Packages.textacy
-- python314Packages.spacy-loggers
-- tts
-- victoriametrics
-- python314Packages.k-diffusion
-- vmagent
-- python314Packages.wandb
-- vikunja
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/571901
+base-commit: 8d1a6bb5ee4843b9e607693c29a72695ad71cb96
