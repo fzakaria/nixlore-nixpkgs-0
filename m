@@ -1,15 +1,19 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-spreed-signaling: add aarch64-linux & riscv64-linux
-Date: Thu, 08 Oct 2026 14:02:24 +0000
-Message-ID: <571712.c6061573397@nixpkgs.nixlore.dev>
-In-Reply-To: <571712@nixpkgs.nixlore.dev>
-References: <571712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap: 2.6.13 -> 2.7.1
+Date: Thu, 08 Oct 2026 14:03:05 +0000
+Message-ID: <571736.r5457801535@nixpkgs.nixlore.dev>
+In-Reply-To: <571736@nixpkgs.nixlore.dev>
+References: <571736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571712#issuecomment-6061573397
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571736#pullrequestreview-5457801535
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark thx
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 2200 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
