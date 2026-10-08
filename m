@@ -1,53 +1,59 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensubdiv: backport fix for occasional CUDA build failure
-Date: Thu, 08 Oct 2026 20:25:53 +0000
-Message-ID: <571864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensubdiv: backport fix for occasional CUDA build failure
+Date: Thu, 08 Oct 2026 20:25:54 +0000
+Message-ID: <571864.patch.c6af72530794@nixpkgs.nixlore.dev>
+In-Reply-To: <571864@nixpkgs.nixlore.dev>
+References: <571864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571864/commits/c6af72530794929338e0e948967a7141865606cc
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 And remove the corresponding non-deterministic workaround.
-
-Tested by doing 50 runs on 64 cores.
-
-Draft as this breaks openusd build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571864
-base-commit: 74f6368049b0be892414cdb93f941dd75fa5827e
+ pkgs/by-name/op/opensubdiv/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
+index abcfd764bfa6..748bea3597a2 100644
+--- a/pkgs/by-name/op/opensubdiv/package.nix
++++ b/pkgs/by-name/op/opensubdiv/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   pkg-config,
+   libxxf86vm,
+@@ -42,6 +43,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Prevent CMake from generating a redundant nested path like /nix/store/.../nix/store/...
+     ./cmake-config.patch
++    (fetchpatch2 {
++      # Fix https://github.com/PixarAnimationStudios/OpenSubdiv/issues/1313
++      url = "https://github.com/PixarAnimationStudios/OpenSubdiv/commit/44829e1f4b3cac5b5f3c01874eaa32c8135d48eb.patch?full_index=1";
++      hash = "sha256-//GLW/2qF5US+93jFEnZh3k+QFqvjUe/H5ZPh9/rBd4=";
++    })
+   ];
+ 
+   # cudaThreadSynchronize was deprecated and removed in CUDA 13
+@@ -111,15 +117,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+       (lib.cmakeFeature "OSD_CUDA_NVCC_FLAGS" (lib.concatStringsSep " " cudaPackages.flags.gencode))
+     ];
+ 
+-  preBuild =
+-    let
+-      maxBuildCores = 12;
+-    in
+-    # https://github.com/PixarAnimationStudios/OpenSubdiv/issues/1313
+-    lib.optionalString cudaSupport ''
+-      NIX_BUILD_CORES=$(( NIX_BUILD_CORES < ${toString maxBuildCores} ? NIX_BUILD_CORES : ${toString maxBuildCores} ))
+-    '';
+-
+   postInstall =
+     if hostPlatform.isWindows then
+       ''
