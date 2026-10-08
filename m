@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriatraces: 0.11.1 -> 0.12.0
-Date: Thu, 08 Oct 2026 08:44:45 +0000
-Message-ID: <571654.patch.3ee76c6657c7@nixpkgs.nixlore.dev>
-In-Reply-To: <571654@nixpkgs.nixlore.dev>
-References: <571654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.av: 17.0.1 -> 19.0.1
+Date: Thu, 08 Oct 2026 08:47:49 +0000
+Message-ID: <571616.c6056215164@nixpkgs.nixlore.dev>
+In-Reply-To: <571616@nixpkgs.nixlore.dev>
+References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571654/commits/3ee76c6657c712d0b0835999e55cd8d1bd12f8a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616#issuecomment-6056215164
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victoriatraces/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
-index ef3c71ef8275..1df8cf2d294b 100644
---- a/pkgs/by-name/vi/victoriatraces/package.nix
-+++ b/pkgs/by-name/vi/victoriatraces/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaTraces";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaTraces";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ignzNm0s3pvBrU7g4lOSJQW2Qcse1mj4cJBMqLN8YbA=";
-+    hash = "sha256-rl97K4Vy7Xkziopm1HVAPG+L58zsNO4YJN+3yhoSgkg=";
-   };
- 
-   vendorHash = null;
+I wonder if we have to introduce av_19 and overlay it into the home-assistant package set. Looked e.g. at daft, and they pin 17 and there is API breakage.
