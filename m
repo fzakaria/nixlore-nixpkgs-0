@@ -1,27 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Thu, 08 Oct 2026 13:37:41 +0000
-Message-ID: <571418.rc4219628525@nixpkgs.nixlore.dev>
-In-Reply-To: <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev> <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: init at 0-unstable-2025-10-23
+Date: Thu, 08 Oct 2026 13:37:55 +0000
+Message-ID: <571528.c6061111273@nixpkgs.nixlore.dev>
+In-Reply-To: <571528@nixpkgs.nixlore.dev>
+References: <571528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4219628525
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571528#issuecomment-6061111273
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    hash = "sha256-MpvMiONXNd3w/NUQI3xZ8SKJFor42w0sxHHEFHnXgGw=";
-> +  };
-> +
-> +  cargoHash = "sha256-GytJ3eaPf18GDgAPxbKCZ6ibrxzLcnht4KLC/0UxrbM=";
-> +
-> +  cargoBuildFlags = [
-> +    "--package"
-> +    "photocraft"
+## `nixpkgs-review` result
 
-Nit: use `"--package=photocraft"` to keep each option together on one line
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571528`
+Commit: `55ae24369916ba70884260d2aa7ab8c1e31816f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nightfox-gtk-theme
