@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.publicsuffixlist: 1.0.2.20261003 -> 1.0.2.20261007
-Date: Thu, 08 Oct 2026 10:30:02 +0000
-Message-ID: <571677.patch.e7594cbd0820@nixpkgs.nixlore.dev>
-In-Reply-To: <571677@nixpkgs.nixlore.dev>
-References: <571677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: remove $out/bin/print_performance_info
+Date: Thu, 08 Oct 2026 10:31:53 +0000
+Message-ID: <571648.c6057931749@nixpkgs.nixlore.dev>
+In-Reply-To: <571648@nixpkgs.nixlore.dev>
+References: <571648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571677/commits/e7594cbd0820d85395b02372474df4332991bca5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571648#issuecomment-6057931749
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20261007-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index d1e358c5b7b0..15fa35bb6edf 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20261003";
-+  version = "1.0.2.20261007";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-2IM51HUthmpb5mykI0JXyh6Cd1QchRj25mFdWBqNiwM=";
-+    hash = "sha256-TxvtwsLFzEsLYLJwxXnUdcdYDmRB0mLR/Pxi89RaWOA=";
-   };
- 
-   postPatch = ''
+Thank you for merging!
