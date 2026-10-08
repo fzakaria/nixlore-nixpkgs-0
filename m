@@ -1,47 +1,48 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] systemd: save rebuilds, ty: revert update breaking test_driver
-Date: Thu, 08 Oct 2026 09:37:31 +0000
-Message-ID: <571664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] systemd: work around rebuild count
+Date: Thu, 08 Oct 2026 09:37:32 +0000
+Message-ID: <571664.patch.c3adfa486d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <571664@nixpkgs.nixlore.dev>
+References: <571664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571664/commits/c3adfa486d5a58aec777819c2de42f3b22fef80e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Don't set meson flags for nsresourced/mountfsd to avoid rebuilds of
+pkgs.systemd. Will be reverted on staging.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This gives 1840 rebuilds compare to upstream/master.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571664
-base-commit: fa8e2a7b9c02f6889711d8fab5b53760541dcfb5
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 16b3be82a8f0..b2e9e731c107 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -552,8 +552,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "hwdb" withHwdb)
+     (lib.mesonBool "timedated" withTimedated)
+     (lib.mesonBool "timesyncd" withTimesyncd)
+-    (lib.mesonBool "nsresourced" withNsresourced)
+-    (lib.mesonBool "mountfsd" withMountfsd)
+     (lib.mesonBool "userdb" withUserDb)
+     (lib.mesonBool "coredump" withCoredump)
+     (lib.mesonBool "firstboot" withFirstboot)
+@@ -571,6 +569,12 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonBool "smack" true)
+     (lib.mesonBool "b_pie" true)
+   ]
++  ++ lib.optionals withNsresourced [
++    (lib.mesonBool "nsresourced" withNsresourced)
++  ]
++  ++ lib.optionals withMountfsd [
++    (lib.mesonBool "mountfsd" withMountfsd)
++  ]
+   ++ lib.optionals (withLibBPF && vmlinux-btf != null) [
+     (lib.mesonOption "vmlinux-h" "provided")
+     (lib.mesonOption "vmlinux-h-path" "${vmlinux-btf}/vmlinux.h")
