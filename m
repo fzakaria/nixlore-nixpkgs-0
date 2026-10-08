@@ -1,35 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] mailutils: disable tests on linux
-Date: Thu, 08 Oct 2026 18:10:26 +0000
-Message-ID: <571813.patch.3b2597f7101f@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] man-db: nixfmt
+Date: Thu, 08 Oct 2026 18:10:27 +0000
+Message-ID: <571813.patch.83aab478ae1c@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/3b2597f7101f8abe48ad5369c68b66a6791bab52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/83aab478ae1cba6e10a4010c3abb8ba482bf2ee7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're requiring lots of manual restarts persistently,
-and there's even no .meta.maintainers who could do something about it.
-I'm leaving them on darwin, so that I don't revert the recent PR #548624
 ---
- pkgs/by-name/ma/mailutils/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ma/man-db/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mailutils/package.nix b/pkgs/by-name/ma/mailutils/package.nix
-index 420b72b5ff02..225a5ec475ae 100644
---- a/pkgs/by-name/ma/mailutils/package.nix
-+++ b/pkgs/by-name/ma/mailutils/package.nix
-@@ -123,7 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mkpasswd
-   ];
+diff --git a/pkgs/by-name/ma/man-db/package.nix b/pkgs/by-name/ma/man-db/package.nix
+index 45469fe2882f..080978cc0302 100644
+--- a/pkgs/by-name/ma/man-db/package.nix
++++ b/pkgs/by-name/ma/man-db/package.nix
+@@ -128,10 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
  
--  doCheck = true;
-+  # On Hydra the *-linux tests are very flaky.  Maybe they're sensitive to load.
-+  doCheck = stdenv.hostPlatform.isDarwin;
+   enableParallelBuilding = true;
  
-   meta = {
-     description = "Rich and powerful protocol-independent mail framework";
+-  doCheck = with stdenv.hostPlatform;
++  doCheck =
++    with stdenv.hostPlatform;
+     !isMusl # iconv binary
+-    && !isDarwin
+-  ;
++    && !isDarwin;
+ 
+   passthru = {
+     tests = {
