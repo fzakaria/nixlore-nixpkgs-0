@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-component-ld: 0.5.30 -> 0.5.31
-Date: Thu, 08 Oct 2026 16:57:17 +0000
-Message-ID: <571615.c6064890747@nixpkgs.nixlore.dev>
-In-Reply-To: <571615@nixpkgs.nixlore.dev>
-References: <571615@nixpkgs.nixlore.dev>
+Subject: Re: ArtCraft legal status
+Date: Thu, 08 Oct 2026 16:59:31 +0000
+Message-ID: <571683.c6064929783@nixpkgs.nixlore.dev>
+In-Reply-To: <571683@nixpkgs.nixlore.dev>
+References: <571683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571615#issuecomment-6064890747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571683#issuecomment-6064929783
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sepointon wants to merge this PR.
+So, I went to analyse the Git history. Vectorcraft did not exist 10 days (that’s obviously some vibe-coded software, not that I have any problem with that). That said, the pattern are consistent with an implementation from scratch.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: sepointon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: sepointon is a maintainer of all touched packages on the master branch.
+I’d arguee there is no credible proof of this being decompilation, and that caching it should be fine.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@Cleboost you should make sure to document the licenses of the non-code assets, that being said.
+
+@thesn10 I have some doubt that decompilation can be in another language. Althought we get into the point of fuzzy difference between copyrighteable code and uncopyrighteable algorithm. I’d personally arguee for the later, but I do not have the legal knowledge to ascertain this.
