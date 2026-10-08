@@ -1,28 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.53 -> 0.3.54
-Date: Thu, 08 Oct 2026 12:53:15 +0000
-Message-ID: <571702.c6060298542@nixpkgs.nixlore.dev>
-In-Reply-To: <571702@nixpkgs.nixlore.dev>
-References: <571702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: drop the msg about structuredAttrs being enabled
+Date: Thu, 08 Oct 2026 12:53:51 +0000
+Message-ID: <571700.c6060309744@nixpkgs.nixlore.dev>
+In-Reply-To: <571700@nixpkgs.nixlore.dev>
+References: <571700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571702#issuecomment-6060298542
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571700#issuecomment-6060309744
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No, I don't even know if something exist yet !
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Perhaps something like this would be enough ?
 
-Command: `nixpkgs-review pr 571702`
-Commit: `533823994517273b49c96fcdfe838c07e6639e71`
+```
+structuredAttrs is NOT enabled.
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.mitogen
-- python314Packages.mitogen
+To enable it, add `__structuredAttrs = true;`.
+```
