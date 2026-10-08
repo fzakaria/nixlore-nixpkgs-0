@@ -1,55 +1,79 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] protontricks: fix build under structuredAttrs
-Date: Thu, 08 Oct 2026 18:10:12 +0000
-Message-ID: <571813.patch.cb59bcb36acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.flower: 2.1.0 -> 2.2.0
+Date: Thu, 08 Oct 2026 18:10:13 +0000
+Message-ID: <571813.patch.239e82972ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/cb59bcb36acde27b04bbe6e36d4dafb16565db43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/239e82972ed73cdeb530325a663a621330f66e4a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mher/flower/releases/tag/v2.2.0
 ---
- pkgs/by-name/pr/protontricks/package.nix | 25 +++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ .../python-modules/flower/default.nix         | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/pr/protontricks/package.nix b/pkgs/by-name/pr/protontricks/package.nix
-index fdd8383fe85f..7c56133cf359 100644
---- a/pkgs/by-name/pr/protontricks/package.nix
-+++ b/pkgs/by-name/pr/protontricks/package.nix
-@@ -61,16 +61,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
+diff --git a/pkgs/development/python-modules/flower/default.nix b/pkgs/development/python-modules/flower/default.nix
+index eb563f8dc022..375987284c8f 100644
+--- a/pkgs/development/python-modules/flower/default.nix
++++ b/pkgs/development/python-modules/flower/default.nix
+@@ -8,16 +8,18 @@
+   tornado,
+   prometheus-client,
+   pytestCheckHook,
++  redis,
++  setuptools,
+ }:
  
-   makeWrapperArgs = [
--    "--prefix PATH : ${
--      lib.makeBinPath [
--        winetricks
--        yad
--      ]
--    }"
--    # Steam Runtime does not work outside of steam-run, so don't use it
--    "--set STEAM_RUNTIME 0"
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      winetricks
-+      yad
-+    ]) # Steam Runtime does not work outside of steam-run, so don't use it
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "flower";
+-  version = "2.1.0";
+-  format = "setuptools";
++  version = "2.2.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-7Oef0ZC/0ZiUfjBHDEsmptXfGGHVQwlDDdkm7VFjAv8=";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-xPR1GUL/i1Bp5mBKE24HO4YJcbdliFm9xh2h3BekuzI=";
+   };
+ 
+   postPatch = ''
+@@ -26,7 +28,9 @@ buildPythonPackage rec {
+     rm tests/load.py
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-+    "--set"
-+    "STEAM_RUNTIME"
-+    "0"
-   ]
--  ++ lib.optional (extraCompatPaths != "") "--set STEAM_EXTRA_COMPAT_TOOLS_PATHS ${extraCompatPaths}";
-+  ++ lib.optionals (extraCompatPaths != "") [
-+    "--set"
-+    "STEAM_EXTRA_COMPAT_TOOLS_PATHS"
-+    extraCompatPaths
++  dependencies = [
+     celery
+     humanize
+     prometheus-client
+@@ -36,14 +40,18 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    redis
 +  ];
  
-   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+   pythonImportsCheck = [ "flower" ];
  
+   meta = {
++    changelog = "https://github.com/mher/flower/releases/tag/v${finalAttrs.version}";
+     description = "Real-time monitor and web admin for Celery distributed task queue";
+     homepage = "https://github.com/mher/flower";
+     license = lib.licenses.bsdOriginal;
+     maintainers = [ ];
+   };
+-}
++})
