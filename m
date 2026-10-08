@@ -1,31 +1,30 @@
-From: "Jonas Drotleff" <jonas.drotleff@3j14.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltspice: fix source hash
-Date: Thu, 08 Oct 2026 18:07:24 +0000
-Message-ID: <571812.patch.fd2091b938c2@nixpkgs.nixlore.dev>
-In-Reply-To: <571812@nixpkgs.nixlore.dev>
-References: <571812@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-10-08
+Date: Thu, 08 Oct 2026 18:09:17 +0000
+Message-ID: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571812/commits/fd2091b938c2b1186501858d0989494178f94d86
-X-GitHub-Login: 3j14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltspice/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+##### Helpful links
 
-diff --git a/pkgs/by-name/lt/ltspice/package.nix b/pkgs/by-name/lt/ltspice/package.nix
-index f7d3efdf47bd..71de42732b57 100644
---- a/pkgs/by-name/lt/ltspice/package.nix
-+++ b/pkgs/by-name/lt/ltspice/package.nix
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   version = "26.1.1";
-   src = fetchurl {
-     url = "https://ltspice.analog.com/download/${finalAttrs.version}/LTspice64.msi";
--    hash = "sha256-JJ6948hOAfTOW1/3jGx1iPBJusha4WNfloz9vk9OzQM=";
-+    hash = "sha256-IQxrgX5kcwhBGWlSzWj9HmkMlzwCou+EsE8k92qU9EY=";
-   };
-   dontUnpack = true;
-   dontConfigure = true;
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/566094
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571813
+base-commit: c7b7ac894031c083b124a7adaab8e1a8e8771eb3
