@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.tensorflow: set libtensorflow to null after its removal
-Date: Thu, 08 Oct 2026 10:05:48 +0000
-Message-ID: <571628.c6057498345@nixpkgs.nixlore.dev>
-In-Reply-To: <571628@nixpkgs.nixlore.dev>
-References: <571628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiny-cuda-nn: cleanup, fix build with CUDA 13
+Date: Thu, 08 Oct 2026 10:06:33 +0000
+Message-ID: <571633.r5454943403@nixpkgs.nixlore.dev>
+In-Reply-To: <571633@nixpkgs.nixlore.dev>
+References: <571633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571628#issuecomment-6057498345
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571633#pullrequestreview-5454943403
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7k added lines into `transitive-broken.yaml`?  That surely isn't right, right?  (I hope the tensorflow change did not break that many packages.)
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
