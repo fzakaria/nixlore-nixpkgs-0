@@ -1,62 +1,139 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] buzz-desktop: init at 0.5.28
-Date: Thu, 08 Oct 2026 13:10:45 +0000
-Message-ID: <571723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] buzz-cli: 0.1.0-unstable-2026-09-02 -> 0.5.28
+Date: Thu, 08 Oct 2026 13:10:46 +0000
+Message-ID: <571723.patch.9ec5187fd3d6@nixpkgs.nixlore.dev>
+In-Reply-To: <571723@nixpkgs.nixlore.dev>
+References: <571723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571723/commits/9ec5187fd3d60ea67754d0684e624570e2d9a2c1
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #577535 (`buzz-cli` -> 0.5.28) and #570552 (the Buzz packages, built at the same release; the app bundles their binaries). Until they merge, this PR also shows their commits; please review only the last one, `buzz-desktop: init at 0.5.28`.
+https://github.com/block/buzz/compare/47d068e2109d077414cbf2f4f1c927f6d051037a...desktop-v0.5.28
 
-Adds `buzz-desktop` 0.5.28, the [Buzz](https://github.com/block/buzz) desktop app (Tauri), built from source at the `desktop-v0.5.28` tag, for x86_64-linux, aarch64-linux and aarch64-darwin.
+The CLI crates have no releases of their own (their crate version stays
+0.1.0); Buzz releases ship them with the desktop app. Build the workspace at
+Buzz Desktop releases (desktop-v* tags) instead of main, and name the version
+after the release.
 
-Continues #549345 by @sebfried, which they closed in favour of #569165 (closed since; superseded by this PR). Their two patches and their macOS signing recipe are included, credited below. The review points from #549345 are addressed: both platforms build from source, patches are fetched from upstream or kept as files with a comment on why, `disallowedReferences` instead of string checks.
+update.sh lists the releases through the GitHub API: mobile releases tag the
+same repository far more often, so the release feed nix-update reads rarely
+shows a desktop release.
 
-**How it's built:**
-- The frontend is built with pnpm inside the main derivation.
-- The bundled sidecars (`buzz`, `buzz-acp`, `buzz-agent`, `buzz-backend-kubernetes`, `buzz-dev-mcp`, `git-credential-nostr`) are the packages from #570552: they build the workspace at the same desktop release, and the app takes its `src` and version from `buzz-cli` (like `mullvad-vpn` with `mullvad`), so they always match.
-- App and sidecars live in `libexec/buzz-desktop/`, and `bin/` contains only the `buzz-desktop` wrapper, so nothing collides with the standalone `buzz-cli`, `buzz-agent`, etc.
-- Speech recognition links nixpkgs' `sherpa-onnx` and `onnxruntime` (the crates' `shared` feature) instead of downloading prebuilt static archives.
-- GStreamer includes `gst-plugins-bad`, which WebKit's MediaRecorder needs for voice notes (`uritranscodebin`).
+Add a persona-pack test (buzz pack runs without a relay) and the changelog.
 
-**Compute sharing** (MeshLLM, upstream's `mesh-llm` feature) comes in a follow-up PR once Buzz and nixpkgs use the same MeshLLM release: mesh-llm (#571722) arrives with its next release, while Buzz still pins 0.76.2 and first needs a port to that release's new SDK API (block/buzz#8557). Until then this builds without it, like upstream's Intel macOS and Windows builds; everything else in Buzz works the same.
-
-**Agent installs:** when installing an agent adapter, Buzz downloads Node.js from nodejs.org, which can't run on NixOS. Two upstream commits from block/buzz#7153 (fetched with `fetchpatch2`) add `BUZZ_NODE_BIN_DIR`, and the wrapper points it at nixpkgs' `nodejs_24` (the override accepts only Node.js 24).
-
-**Updates:** `buzz-cli`'s `update.sh` (also this package's `updateScript`) moves all Buzz packages to the newest desktop release and refreshes this package's hashes.
-
-**Smoke test:**
-```
-nix-build -A buzz-desktop && ./result/bin/buzz-desktop
-```
-**macOS:**
-- The bundle's executable is a binary wrapper, so the environment (PATH with ffmpeg/git/bash, `BUZZ_NODE_BIN_DIR`) also applies when Buzz is started from Finder.
-- The bundle is ad-hoc signed with rcodesign: the hardened runtime and upstream's `Entitlements.plist` on the app binary (after @sebfried's recipe in #549345), plain ad-hoc signatures on the wrapper and sidecars.
-- Only built via nixpkgs-review-gha; not run on a Mac by me.
-
-@sebfried, you have a Mac and wrote the signing recipe this follows: could you launch it once when you have a moment? Mainly whether it opens from Finder and asks for microphone and camera access. No rush.
-
-Learned from other packaging, with thanks: @mulatta's buzz.nix (binary wrapper inside the bundle, install checks).
-
-Co-maintainers are welcome.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
-*Prepared with Claude Code (claude-opus-5-5); the commits carry `Assisted-by:` trailers.*
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571723
-base-commit: 86621d45826059b3b4e96742fb25bfe234e475d7
+ pkgs/by-name/bu/buzz-cli/package.nix | 43 ++++++++++++++++++++++++----
+ pkgs/by-name/bu/buzz-cli/update.sh   | 18 ++++++++++++
+ 2 files changed, 55 insertions(+), 6 deletions(-)
+ create mode 100755 pkgs/by-name/bu/buzz-cli/update.sh
+
+diff --git a/pkgs/by-name/bu/buzz-cli/package.nix b/pkgs/by-name/bu/buzz-cli/package.nix
+index 88349638da3f..cba8ed7b4822 100644
+--- a/pkgs/by-name/bu/buzz-cli/package.nix
++++ b/pkgs/by-name/bu/buzz-cli/package.nix
+@@ -2,24 +2,28 @@
+   cacert,
+   fetchFromGitHub,
+   lib,
++  runCommand,
+   rustPlatform,
+   stdenv,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "buzz-cli";
+-  version = "0.1.0-unstable-2026-09-02";
++  # The CLI crates have no releases of their own (their crate version stays
++  # 0.1.0, https://github.com/block/buzz/issues/8553): Buzz releases ship them
++  # with the desktop app, so this follows Buzz Desktop releases (desktop-v* tags).
++  version = "0.5.28";
+   __structuredAttrs = true;
+   __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
+     owner = "block";
+     repo = "buzz";
+-    rev = "47d068e2109d077414cbf2f4f1c927f6d051037a";
+-    hash = "sha256-sLIyStOy330KzzVF9QnIn27loT5QXCRz0U4NN9bxU40=";
++    tag = "desktop-v${finalAttrs.version}";
++    hash = "sha256-NEsLQwcoQ2zTgznFgGFGNgYPnoclicNVycSEjl7I0Wo=";
+   };
+ 
+-  cargoHash = "sha256-q8FUmTHnPfy/Ub+TNs3UK3exOoX1GdZGwHkH5pDteKE=";
++  cargoHash = "sha256-UQ8qNqoeDwkwhmVZebi++gb2GP61dr1Zv2QU9mJ6KJ8=";
+   cargoBuildFlags = [ "--package=buzz-cli" ];
+   cargoTestFlags = [ "--package=buzz-cli" ];
+ 
+@@ -39,9 +43,36 @@ rustPlatform.buildRustPackage {
+     export NIX_CFLAGS_COMPILE="-ffile-prefix-map=$NIX_BUILD_TOP=/build ''${NIX_CFLAGS_COMPILE:-}"
+   '';
+ 
++  passthru = {
++    updateScript = ./update.sh;
++    # `buzz pack` works without a relay: a minimal persona pack validates and
++    # inspects, and one that points at a missing persona file is rejected.
++    tests.persona-pack = runCommand "buzz-cli-persona-pack" { } ''
++      mkdir -p pack/.plugin pack/agents
++      cat > pack/.plugin/plugin.json <<'EOF'
++      {"id": "org.nixos.test", "name": "Test", "version": "1.0.0", "personas": ["agents/tester.persona.md"]}
++      EOF
++      cat > pack/agents/tester.persona.md <<'EOF'
++      ---
++      name: tester
++      display_name: Tester
++      description: Checks the package.
++      ---
++      You test the nixpkgs package.
++      EOF
++      buzz=${lib.getExe finalAttrs.finalPackage}
++      $buzz pack validate pack | grep -qx Valid.
++      $buzz pack inspect pack | grep -q 'Display: Tester'
++      sed -i s/tester.persona/missing.persona/ pack/.plugin/plugin.json
++      ! $buzz pack validate pack
++      touch $out
++    '';
++  };
++
+   meta = {
+     description = "Agent-first CLI for Buzz relay";
+     homepage = "https://github.com/block/buzz";
++    changelog = "https://github.com/block/buzz/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     mainProgram = "buzz";
+     maintainers = with lib.maintainers; [
+@@ -50,4 +81,4 @@ rustPlatform.buildRustPackage {
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
+diff --git a/pkgs/by-name/bu/buzz-cli/update.sh b/pkgs/by-name/bu/buzz-cli/update.sh
+new file mode 100755
+index 000000000000..5406c012ad00
+--- /dev/null
++++ b/pkgs/by-name/bu/buzz-cli/update.sh
+@@ -0,0 +1,18 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts nix-update
++# shellcheck shell=bash
++
++# Buzz Desktop releases (desktop-v* tags) ship the CLI, which has no releases of
++# its own (https://github.com/block/buzz/issues/8553). Mobile releases tag the
++# same repository far more often, so GitHub's release feed, which nix-update
++# reads, rarely shows a desktop release: list the releases through the API.
++
++set -euo pipefail
++
++cd "$(git rev-parse --show-toplevel)"
++
++tag="$(curl -sSfL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/block/buzz/releases?per_page=100" |
++  jq -r '[.[] | select((.draft or .prerelease) | not) | .tag_name | select(test("^desktop-v[0-9.]+$"))][0]')"
++
++update-source-version buzz-cli "${tag#desktop-v}"
++nix-update buzz-cli --version skip
