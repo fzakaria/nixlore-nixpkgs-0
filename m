@@ -1,22 +1,17 @@
-From: "Vagahbond" <vagahbond@pm.me>
+From: "first1st-hash" <first1st-hash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/affine: init module
-Date: Thu, 08 Oct 2026 02:33:48 +0000
-Message-ID: <571591.patch.1991f5692977@nixpkgs.nixlore.dev>
-In-Reply-To: <571591@nixpkgs.nixlore.dev>
-References: <571591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlyoffice-desktopeditors: fix update script
+Date: Thu, 08 Oct 2026 02:34:40 +0000
+Message-ID: <571590.r5450718360@nixpkgs.nixlore.dev>
+In-Reply-To: <571590@nixpkgs.nixlore.dev>
+References: <571590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571591/commits/1991f5692977225c11125ebcfac77f7c770fdc4e
-X-GitHub-Login: Vagahbond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571590#pullrequestreview-5450718360
+X-GitHub-Login: first1st-hash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/toeverything/AFFiNE/releases/tag/v0.27.4
+Approved.
 
-module: rename to affine-server
----
-[nixlore: this commit changes 54861 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1991f5692977225c11125ebcfac77f7c770fdc4e.patch
+Reviewed-by: first1st-hash <first1st-hash@users.noreply.github.com>
