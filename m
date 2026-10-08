@@ -1,68 +1,24 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cliff: un-vendor libgit2, libz and zstd, enable __structuredAttrs
-Date: Thu, 08 Oct 2026 00:09:24 +0000
-Message-ID: <571550.patch.ed33e936164c@nixpkgs.nixlore.dev>
-In-Reply-To: <571550@nixpkgs.nixlore.dev>
-References: <571550@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ci/github-script:_only_tri?= =?utf-8?q?gger_Maintainers_eligible_to_merge_message_=E2=80=A6?=
+Date: Thu, 08 Oct 2026 00:12:34 +0000
+Message-ID: <571551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571550/commits/ed33e936164cfcf7981a062778eb12e1ed7484c3
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-cliff/package.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #566539.
 
-diff --git a/pkgs/by-name/gi/git-cliff/package.nix b/pkgs/by-name/gi/git-cliff/package.nix
-index 6b5c45d3a98a..826784a7a7fe 100644
---- a/pkgs/by-name/gi/git-cliff/package.nix
-+++ b/pkgs/by-name/gi/git-cliff/package.nix
-@@ -4,12 +4,18 @@
-   fetchFromGitHub,
-   rustPlatform,
-   installShellFiles,
-+  pkg-config,
-+  libgit2,
-+  libz,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "git-cliff";
-   version = "2.14.2";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "git-cliff";
-@@ -19,10 +25,25 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-yO8Ov2+cJky3JqePy2mnOd4AFEKJRuAirm/iozTwArU=";
- 
-+  env = {
-+    LIBGIT2_NO_VENDOR = 1;
-+    LIBZ_SYS_STATIC = 0;
-+    ZSTD_SYS_USE_PKG_CONFIG = 1;
-+  };
-+
-   # attempts to run the program on .git in src which is not deterministic
-   doCheck = false;
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libgit2
-+    libz
-+    zstd
-+  ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     export OUT_DIR=$(mktemp -d)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571551
+base-commit: 9899670111a84753fb931d4bd410369862e2d086
