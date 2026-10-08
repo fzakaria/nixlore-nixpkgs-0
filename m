@@ -1,15 +1,16 @@
-From: "ArisoN-ext" <ArisoN-ext@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-music: init at 0.29.1
-Date: Thu, 08 Oct 2026 02:49:28 +0000
-Message-ID: <568278.c6051158598@nixpkgs.nixlore.dev>
-In-Reply-To: <568278@nixpkgs.nixlore.dev>
-References: <568278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zammad: 7.1.3 -> 7.2.2
+Date: Thu, 08 Oct 2026 09:14:45 +0000
+Message-ID: <568263.c6056658986@nixpkgs.nixlore.dev>
+In-Reply-To: <568263@nixpkgs.nixlore.dev>
+References: <568263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568278#issuecomment-6051158598
-X-GitHub-Login: ArisoN-ext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568263#issuecomment-6056658986
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The review comments have been addressed and the PR is approved. Since `mpv-music` is a new package without a maintainer, could a committer please take a look and merge it?
+zammad 7.2.1 and 7.2.2 have been released https://zammad.com/en/product/releases/7-2-1 https://zammad.com/en/product/releases/7-2-2 and include
+ security fixes as well.
