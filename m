@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.10.2 -> 1.10.3
-Date: Thu, 08 Oct 2026 03:38:05 +0000
-Message-ID: <571465.merged.1791430685@nixpkgs.nixlore.dev>
-In-Reply-To: <571465@nixpkgs.nixlore.dev>
-References: <571465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openapv: 0.2.1.3 -> 1.1.2.0
+Date: Thu, 08 Oct 2026 03:42:09 +0000
+Message-ID: <571443.c6051707854@nixpkgs.nixlore.dev>
+In-Reply-To: <571443@nixpkgs.nixlore.dev>
+References: <571443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571465
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571443#issuecomment-6051707854
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b50e4b021a52034e6297014856339416d389695.
+Not able to build ffmpeg because it would require building 400+ deps including rustc and a bunch of other compilers. Should be fine though, and hoping this doesn't change the rebuild counts too much(but ffmpeg changing means this is gonna rebuild a lot of stuff already :upside_down_face: )
