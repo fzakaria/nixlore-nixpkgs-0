@@ -1,17 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.115.1 -> 0.116.0
-Date: Thu, 08 Oct 2026 19:28:29 +0000
-Message-ID: <571757.r5461836624@nixpkgs.nixlore.dev>
-In-Reply-To: <571757@nixpkgs.nixlore.dev>
-References: <571757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-09-17 -> 0-unstable-2026-10-08
+Date: Thu, 08 Oct 2026 19:28:33 +0000
+Message-ID: <571638.merged.1791487713@nixpkgs.nixlore.dev>
+In-Reply-To: <571638@nixpkgs.nixlore.dev>
+References: <571638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571757#pullrequestreview-5461836624
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571638
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Yethal <Yethal@users.noreply.github.com>
+Merged into master as 06812b5980d9de80c4c3c80dd89aa3c9cee29606.
