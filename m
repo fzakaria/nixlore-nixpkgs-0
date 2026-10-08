@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/48] gittuf: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 18:33:21 +0000
-Message-ID: <571819.patch.08a0cbe2ff4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/48] glooctl: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 18:33:22 +0000
+Message-ID: <571819.patch.0a008b3fcc4b@nixpkgs.nixlore.dev>
 In-Reply-To: <571819@nixpkgs.nixlore.dev>
 References: <571819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/08a0cbe2ff4a7bd0fe2b2e2f7759b8f9ddd3aabd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571819/commits/0a008b3fcc4b3a4a36408bd805255f062316247b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gittuf/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/gl/glooctl/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
-index c64a299fcf94..1cab2af51aed 100644
---- a/pkgs/by-name/gi/gittuf/package.nix
-+++ b/pkgs/by-name/gi/gittuf/package.nix
-@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
-   ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${finalAttrs.version}" ];
+diff --git a/pkgs/by-name/gl/glooctl/package.nix b/pkgs/by-name/gl/glooctl/package.nix
+index 609a0465e4ae..bef29f4d8d5e 100644
+--- a/pkgs/by-name/gl/glooctl/package.nix
++++ b/pkgs/by-name/gl/glooctl/package.nix
+@@ -23,8 +23,6 @@ buildGoModule (finalAttrs: {
  
-   __structuredAttrs = true;
+   nativeBuildInputs = [ installShellFiles ];
+ 
 -  strictDeps = true;
- 
-   nativeCheckInputs = [
-     git
+-
+   ldflags = [
+     "-s"
+     "-X github.com/solo-io/gloo/pkg/version.Version=${finalAttrs.version}"
