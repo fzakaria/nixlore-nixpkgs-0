@@ -1,40 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.levenshtein: pin to cython_3_2
-Date: Thu, 08 Oct 2026 18:09:39 +0000
-Message-ID: <571813.patch.d8ea82354cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.python-frontmatter: relax uv-build constraint
+Date: Thu, 08 Oct 2026 18:09:40 +0000
+Message-ID: <571813.patch.d23af48a8906@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/d8ea82354cdf96abef8d4824b5c3c53cd5caa669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/d23af48a890695a1118d852701bd21246d1ee309
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/levenshtein/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-frontmatter/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/levenshtein/default.nix b/pkgs/development/python-modules/levenshtein/default.nix
-index 6d81e2d45e23..bffe7e36ce9b 100644
---- a/pkgs/development/python-modules/levenshtein/default.nix
-+++ b/pkgs/development/python-modules/levenshtein/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   cmake,
--  cython,
-+  cython_3_2,
-   ninja,
-   scikit-build-core,
-   rapidfuzz-cpp,
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAtts: {
+diff --git a/pkgs/development/python-modules/python-frontmatter/default.nix b/pkgs/development/python-modules/python-frontmatter/default.nix
+index a2342e797227..c43a7d2f1a99 100644
+--- a/pkgs/development/python-modules/python-frontmatter/default.nix
++++ b/pkgs/development/python-modules/python-frontmatter/default.nix
+@@ -27,6 +27,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-b/ruWPPiKvDzMjcVhxiBtnAaMNWnWvy1v8GZxGeibyY=";
+   };
  
-   build-system = [
-     cmake
--    cython
-+    cython_3_2
-     ninja
-     scikit-build-core
-   ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.11.15,<0.12" uv_build
++  '';
++
+   build-system = [ uv-build ];
+ 
+   dependencies = [ pyyaml ];
