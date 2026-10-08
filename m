@@ -1,31 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/kdeconnect: enable uinput
-Date: Thu, 08 Oct 2026 14:16:11 +0000
-Message-ID: <571742.patch.bc4ca6f2bbee@nixpkgs.nixlore.dev>
-In-Reply-To: <571742@nixpkgs.nixlore.dev>
-References: <571742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] adw-bluetooth: 1.1.2 -> 1.2.0
+Date: Thu, 08 Oct 2026 14:19:39 +0000
+Message-ID: <571743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571742/commits/bc4ca6f2bbee6019a7936a7720aafa535ffe7bfb
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/kdeconnect.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #568433.
 
-diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-index c1029c46b4ce..c582e756938e 100644
---- a/nixos/modules/programs/kdeconnect.nix
-+++ b/nixos/modules/programs/kdeconnect.nix
-@@ -28,6 +28,8 @@
-       environment.systemPackages = lib.optionals (cfg.package != null) [
-         cfg.package
-       ];
-+      # digitizer plugin requires uinput
-+      hardware.uinput.enable = lib.mkDefault true;
-       networking.firewall = rec {
-         allowedTCPPortRanges = [
-           {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571743
+base-commit: 55afc4c3adc7194df3b96d43b7d18bf8131bfcfa
