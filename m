@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.11.0 -> 26.11.1
-Date: Thu, 08 Oct 2026 08:24:51 +0000
-Message-ID: <571552.merged.1791447891@nixpkgs.nixlore.dev>
-In-Reply-To: <571552@nixpkgs.nixlore.dev>
-References: <571552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cattrs: 26.1.0 -> 26.2.1
+Date: Thu, 08 Oct 2026 08:27:51 +0000
+Message-ID: <571488.c6055893429@nixpkgs.nixlore.dev>
+In-Reply-To: <571488@nixpkgs.nixlore.dev>
+References: <571488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571552
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571488#issuecomment-6055893429
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 55afc4c3adc7194df3b96d43b7d18bf8131bfcfa.
+@ryand56 this one is not yet in `python-updates`, want me to re-target the PR there, or should it stay on `staging`?
+
+I haven't done a full rebuild yet, just built `python314Packages.cattrs` alone.
