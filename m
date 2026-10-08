@@ -1,76 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dbt-common: fix build and use finalAttrs
-Date: Thu, 08 Oct 2026 04:37:19 +0000
-Message-ID: <571607.c6052350710@nixpkgs.nixlore.dev>
-In-Reply-To: <571607@nixpkgs.nixlore.dev>
-References: <571607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spirit: 0.17.0 -> 0.18.0
+Date: Thu, 08 Oct 2026 04:38:49 +0000
+Message-ID: <571592.c6052368762@nixpkgs.nixlore.dev>
+In-Reply-To: <571592@nixpkgs.nixlore.dev>
+References: <571592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571607#issuecomment-6052350710
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571592#issuecomment-6052368762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@aaronjheng wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 571607`
-Commit: [`9e2f7e3a10e3656eebeb1d1e4959bd18c7008db7`](https://github.com/NixOS/nixpkgs/commit/9e2f7e3a10e3656eebeb1d1e4959bd18c7008db7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e2f7e3a10e3656eebeb1d1e4959bd18c7008db7..pull/571607/head))
-Merge: [`7fd780831db4ac9f532bdfe99c1dcaf0672d19f2`](https://github.com/NixOS/nixpkgs/commit/7fd780831db4ac9f532bdfe99c1dcaf0672d19f2)
-
-Triggered by @MiniHarinn (52773156)
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/37727757251/attempts/1
-
----
-### `x86_64-linux`
-:x: 3 packages failed to build:
-
-- python314Packages.dbt-adapters
-- python314Packages.dbt-common
-- python313Packages.dbt-bigquery
-:white_check_mark: 6 packages built:
-
-- python313Packages.dbt-common
-- python313Packages.dbt-adapters
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-snowflake
-
----
-### `aarch64-linux`
-:x: 3 packages failed to build:
-
-- python314Packages.dbt-adapters
-- python314Packages.dbt-common
-- python313Packages.dbt-bigquery
-:white_check_mark: 6 packages built:
-
-- python313Packages.dbt-common
-- python313Packages.dbt-adapters
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-snowflake
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages failed to build:
-
-- python313Packages.dbt-bigquery
-- python314Packages.dbt-adapters
-- python314Packages.dbt-common
-:white_check_mark: 6 packages built:
-
-- python313Packages.dbt-adapters
-- python313Packages.dbt-common
-- python313Packages.dbt-core
-- python313Packages.dbt-postgres
-- python313Packages.dbt-redshift
-- python313Packages.dbt-snowflake
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
