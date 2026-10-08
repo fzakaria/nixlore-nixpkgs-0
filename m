@@ -1,13 +1,13 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
-Date: Thu, 08 Oct 2026 16:07:29 +0000
-Message-ID: <571580.rc4221337710@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 16:09:25 +0000
+Message-ID: <571580.rc4221363198@nixpkgs.nixlore.dev>
 In-Reply-To: <571580.rc4221288383@nixpkgs.nixlore.dev>
 References: <571580@nixpkgs.nixlore.dev> <571580.rc4221288383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4221337710
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4221363198
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `git` on Darwin now reads its system configuration from {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, as it already does on Linux and Apple's {command}`/usr/bin/git`. Before, it read only {file}`gitconfig` in its own store path and ignored {file}`/etc`.
 
-the first commit is a breaking change but the second commit fixes it by reading the system default config (empty on nixos but pre-filled on darwin). merged together it doesn't have any breaking changes from my understanding.
-
-do you have an example of a breaking change? it would help me understand better what your seeing that I may be missing
+...or we could just not ship a broken `git` by default.
