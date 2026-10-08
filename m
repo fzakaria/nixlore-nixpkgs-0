@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] python3Packages.{pygments,pymdown-extensions}: update
-Date: Thu, 08 Oct 2026 08:31:34 +0000
-Message-ID: <571450.closed.1791448294@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 08:31:36 +0000
+Message-ID: <571450.reopened.1791448296@nixpkgs.nixlore.dev>
 In-Reply-To: <571450@nixpkgs.nixlore.dev>
 References: <571450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
