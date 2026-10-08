@@ -1,51 +1,61 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.liceneses: sync with spdx 3.29.0
-Date: Thu, 08 Oct 2026 17:24:18 +0000
-Message-ID: <571803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.liceneses: sync with spdx 3.29.0
+Date: Thu, 08 Oct 2026 17:24:19 +0000
+Message-ID: <571803.patch.5d075dc43656@nixpkgs.nixlore.dev>
+In-Reply-To: <571803@nixpkgs.nixlore.dev>
+References: <571803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571803/commits/5d075dc43656f4ba98308d203559af7ca1fb4587
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 add spdxIds of licenses that where newly added to spdx
-
-https://github.com/spdx/license-list-XML/releases/tag/v3.29.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571803
-base-commit: 36ff9aed23df5b20e3c9ff89ab311d5b8eba7a12
+ lib/licenses/licenses.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 8bb82110a372..d46a6f6cd5fd 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -251,14 +251,13 @@ lib.mapAttrs mkLicense (
+     };
+ 
+     bsdAskToEndorse = {
+-      #spdxId = "BSD-ask-to-endorse"; # Accepted to SPDX waiting on next SPDX release
++      spdxId = "BSD-ask-to-endorse";
+       fullName = "BSD - ask to endorse";
+-      url = "https://github.com/sudo-project/sudo/blob/c1307ea9ff340ce0538779f8e456501461fc44b7/plugins/sudoers/redblack.c#L24-L43";
+     };
+ 
+     bsdAxisNoDisclaimerUnmodified = {
+-      fullName = "BSD-Axis without Warranty Disclaimer with Unmodified requirement";
+-      url = "https://scancode-licensedb.aboutcode.org/bsd-no-disclaimer-unmodified.html";
++      spdxId = "BSD-Source-Code-no-disclaimer";
++      fullName = "BSD Source Code Attribution - no disclaimer";
+     };
+ 
+     bsdOriginal = {
+@@ -376,8 +375,7 @@ lib.mapAttrs mkLicense (
+     };
+ 
+     cc-by-nc-30-igo = {
+-      # Currently does not have a spdxID will get one in the future https://github.com/spdx/license-list-XML/issues/2845
+-      # spdxId = "CC-BY-NC-3.0-IGO";
++      spdxId = "CC-BY-NC-3.0-IGO";
+       fullName = "Creative Commons Attribution Non Commercial 3.0 IGO";
+       free = false;
+     };
+@@ -929,8 +927,8 @@ lib.mapAttrs mkLicense (
+     };
+ 
+     hl3 = {
++      spdxId = "Hippocratic-3.0-core";
+       fullName = "Hippocratic License v3.0";
+-      url = "https://firstdonoharm.dev/version/3/0/core.txt";
+       free = false;
+       redistributable = true;
+     };
