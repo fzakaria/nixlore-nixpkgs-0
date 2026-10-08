@@ -1,103 +1,49 @@
-From: "baodrate" <baodrate@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/polkit: service restarts unnecessarily
-Date: Thu, 08 Oct 2026 21:28:52 +0000
-Message-ID: <571880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.63.0 -> 2.64.0
+Date: Thu, 08 Oct 2026 21:28:54 +0000
+Message-ID: <571881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571880
-X-GitHub-Login: baodrate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571881
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Update `zennotes-desktop` to v2.64.0. The diff changes only the version, npm dependency hash, and source hash from nixpkgs' 2.63.0 package; the managed-install substitution and build phases are untouched.
 
-- Unstable (26.11)
+Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.64.0
 
-### Describe the bug
+Verification:
 
-The polkit service is restarted way too often. It could be a *reload* instead.
+- The source hash is the `fetchFromGitHub` tag tarball's: `nix store prefetch-file --unpack https://github.com/ZenNotes/zennotes/archive/refs/tags/v2.64.0.tar.gz`. The same command reproduces this package's current 2.63.0 hash for the v2.63.0 tag.
+- The npm dependency hash was computed by `prefetch-npm-deps` in the upstream [Nix update workflow](https://github.com/ZenNotes/zennotes/actions/runs/37846314968); for 2.63.0 that workflow's value equals the one in this package.
+- The upstream desktop Nix package [rebuilt on main](https://github.com/ZenNotes/zennotes/actions/runs/37846578426) at `91eb5c76`, including package layout, linked-library validation, and the headless smoke-launch step.
+- The exact nixpkgs derivation was not built locally. This PR relies on nixpkgs CI for that final source build.
 
-* polkit's authorizations aren't persisted, so on restart you have to reauth again, even when `ExpirationSeconds` (`polkitd.conf(5)`) hasn't passed
-* polkit prompts that are open might have to be restarted (I think this depends on how the auth agents are implemented)
+- Built on platform (exact nixpkgs derivation):
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
+- [x] Upstream desktop package build-verified on x86_64-linux.
 
-`config.system.path` is in `systemd.services.polkit.restartTriggers`. so polkit is restarted on nearly every switch. 
-
-https://github.com/NixOS/nixpkgs/blob/a06310451a217d1557d029c82c8937ce1fc10a6c/nixos/modules/security/polkit.nix#L114-L118
-
-
-
-### Steps to reproduce
-
-- do something that requires polkit auth 
-  - e.g. `systemctl start sshd` as a non-root user
-- repeat the command, notice that the auth is cached (no polkit prompt)
-- `nixos-rebuild switch` to something with a different `/run/current-system/sw`
-  - e.g. add a package to `environment.systemPackages`
-- notice that `polkit.service` has restarted
-- repeat the command from the first step, notice that you have to authenticate again
-
-
-### Expected behaviour
-
-polkit should not restart unless the `config.security.polkit.package` (or `config.security.polkit.extraArgs`) is actually changed.
-
-When polkit rules in the system are changed the polkit service should reload them instead.
-
-i.e. `config.system.path` should be in the service's `reloadTriggers` rather than its `restartTriggers`
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-`systemd.services.polkit.restartTriggers` was added 2014-04-19 (https://github.com/NixOS/nixpkgs/commit/fa9ed04997cc07d0782b79ec1929af2ac24e0045) and SIGHUP/`systemctl reload` wasn't supported until polkit-org/polkit#495 ([polkit 126](https://github.com/polkit-org/polkit/releases/tag/126); 2025-01-13)
-
-`systemd.services.polkit.reloadTriggers` was added https://github.com/NixOS/nixpkgs/pull/460903 (2025-11-12)
-
-polkit has filesystem watching built-in so ideally it wouldn't require the systemd reload. but I think this doesn't work on nixOS because `/run/current-system/sw` is a symlink and I think the inotify watcher sticks to the inode of the previous deriv
-
-
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.8, NixOS, 26.11 (Zokor), 26.11.20261001.c59305b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/fd5qgysvbfx27wj651swlr899w6jnbwd-source`
-
-
-### Notify maintainers
-
-@zimward 
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/571880
+GitHub: https://github.com/NixOS/nixpkgs/pull/571881
+base-commit: e6460dcc59d321448cab63407ce943038776c0dd
