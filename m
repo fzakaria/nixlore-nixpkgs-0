@@ -1,26 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ruby: 3_4 -> 4_0
-Date: Fri, 02 Oct 2026 10:29:21 +0000
-Message-ID: <527421.r5390786608@nixpkgs.nixlore.dev>
-In-Reply-To: <527421@nixpkgs.nixlore.dev>
-References: <527421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcast-client: 0.1.0-unstable-2024-05-23 -> 0.1.0-unstable-2026-06-02
+Date: Thu, 08 Oct 2026 08:59:35 +0000
+Message-ID: <527060.c6056416085@nixpkgs.nixlore.dev>
+In-Reply-To: <527060@nixpkgs.nixlore.dev>
+References: <527060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527421#pullrequestreview-5390786608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527060#issuecomment-6056416085
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Cleared unsupported current-head platform claims pending fresh four-platform qualification.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Fresh hosted qualification: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37753329340. Pending results are not acceptance.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+@codex review
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Please review the full candidate for head `2661a6cb42c157ec846f411246f3e328929beefc` against the current `master` target (observed `6ff6fee566a20fcee151ef4b85a3ebfdad56e676`).
+
+AI-assisted maintenance and text: OpenCode (GPT-6.1 Sol).
