@@ -1,22 +1,19 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
+Subject: Re: [PATCH 0/1] matrix-gtk-theme: init at 0-unstable-2025-10-15
 Date: Thu, 08 Oct 2026 13:37:03 +0000
-Message-ID: <571454.rc4219620390@nixpkgs.nixlore.dev>
-In-Reply-To: <571454.patch.6edb510d396c@nixpkgs.nixlore.dev>
-References: <571454@nixpkgs.nixlore.dev> <571454.patch.6edb510d396c@nixpkgs.nixlore.dev>
+Message-ID: <571531.r5457444835@nixpkgs.nixlore.dev>
+In-Reply-To: <571531@nixpkgs.nixlore.dev>
+References: <571531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571454#discussion_r4219620390
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571531#pullrequestreview-5457444835
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osm2pgsql/package.nix b/pkgs/by-name/os/osm2pgsql/package.nix
-> @@ -26,6 +26,7 @@
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "osm2pgsql";
->    version = "2.3.1";
-> +  # XXX: Check the Lua version on update
+Approved.
 
-Is "XXX" a placeholder or itself part of some comment convention?
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
