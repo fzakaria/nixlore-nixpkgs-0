@@ -1,34 +1,32 @@
 From: "Piyush Raj" <hello@piyushraj.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cef-binary: add _0x48piraj to maintainers
-Date: Thu, 08 Oct 2026 22:13:21 +0000
-Message-ID: <571896.patch.a7c6bba4115c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] obs-studio: set withAngleLibs on bundled CEF
+Date: Thu, 08 Oct 2026 22:13:22 +0000
+Message-ID: <571896.patch.ca8357c9d7d3@nixpkgs.nixlore.dev>
 In-Reply-To: <571896@nixpkgs.nixlore.dev>
 References: <571896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896/commits/a7c6bba4115c437e9a8eb81446a63baf0f7bd56b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571896/commits/ca8357c9d7d37b18aee126839628ecbbd82427dd
 X-GitHub-Login: 0x48piraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+OBS's CEF 7871 still ships libEGL.so and libGLESv2.so.
 ---
- pkgs/by-name/ce/cef-binary/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/video/obs-studio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ce/cef-binary/package.nix b/pkgs/by-name/ce/cef-binary/package.nix
-index 38aa50342b71..0d8db5c3ffde 100644
---- a/pkgs/by-name/ce/cef-binary/package.nix
-+++ b/pkgs/by-name/ce/cef-binary/package.nix
-@@ -123,7 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Simple framework for embedding Chromium-based browsers in other applications";
-     homepage = "https://cef-builds.spotifycdn.com/index.html";
--    maintainers = with lib.maintainers; [ puffnfresh ];
-+    maintainers = with lib.maintainers; [
-+      puffnfresh
-+      _0x48piraj
-+    ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.bsd3;
-     platforms = builtins.attrNames srcHashes;
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index ebc3a20b3b8d..14a4c5e5a1df 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -69,7 +69,7 @@ let
+     attrs:
+     attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system ${stdenv.hostPlatform.system}");
+ 
+-  cef = cef-binary.overrideAttrs (
++  cef = (cef-binary.override { withAngleLibs = true; }).overrideAttrs (
+     oldAttrs:
+     let
+       version = "7871";
