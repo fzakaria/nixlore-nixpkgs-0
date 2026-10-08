@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimobiledevice-glue: 1.3.2 -> 1.3.3
-Date: Thu, 08 Oct 2026 14:37:52 +0000
-Message-ID: <571514.merged.1791470272@nixpkgs.nixlore.dev>
-In-Reply-To: <571514@nixpkgs.nixlore.dev>
-References: <571514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
+Date: Thu, 08 Oct 2026 14:43:21 +0000
+Message-ID: <571402.c6062380925@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571514
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#issuecomment-6062380925
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 445b78d1357de6ac3bf329532d8b2730bd86653a.
+> Why update homematicip_local to a beta release?
+
+we need https://github.com/SukramJ/homematicip_local/commit/e27dabf8e99cbf73a7514c0085176abab6da8a9d#diff-620444211a2e42badd6114507ea80b2964b7985a5fee4d79c68425bea98b5dc5 tests/test_device_action.py to fix the build. I did not want to pick apart the patch.
