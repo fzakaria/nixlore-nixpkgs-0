@@ -1,74 +1,67 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header
-Date: Thu, 08 Oct 2026 08:10:02 +0000
-Message-ID: <571646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sssd: 2.13.1 -> 2.14.0
+Date: Thu, 08 Oct 2026 08:11:53 +0000
+Message-ID: <571647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571646
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571647
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2934)
+Diff : https://github.com/SSSD/sssd/compare/2.13.2...2.14.0-beta2
 
-## [CVE-2026-107159](https://tracker.security.nixos.org/suggestions/by-id/49914) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107159))
+Changelog :
 
-**7.1 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Adjacent (A)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Adjacent (A)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- https://sssd.io/release-notes/sssd-2.14.0-beta2.html
 
-**MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header**
-MiniUPnPd through 2.3.11 built with --strict contains a divide-by-zero vulnerability in ProcessSSDPData() that allows unauthenticated local network attackers to crash the daemon. Attackers can send a single multicast M-SEARCH datagram with MX: 0 and a known ST to port 1900, triggering SIGFPE and denying UPnP IGD service.
+CVE :
 
-### References
+- CVE-2026-90463
+- CVE-2026-90996
+- CVE-2026-90994
+- CVE-2026-90995
+- CVE-2026-90462
+- CVE-2026-87853
+- CVE-2026-68743
+- CVE-2026-68742
+- CVE-2026-68744
+- CVE-2026-14474
+- CVE-2026-14476
 
-- [Patch Commit](https://github.com/miniupnp/miniupnp/commit/8f13b7a5843f5270db684099c0a083f98869636a) (`patch`)
-- https://github.com/miniupnp/miniupnp (`product`)
-- https://github.com/miniupnp/miniupnp/blob/miniupnpd_2_3_11/miniupnpd/minissdp.c#L1143-L1158 (`technical-description`)
-- https://github.com/miniupnp/miniupnp/blob/miniupnpd_2_3_11/miniupnpd/minissdp.c#L1281 (`technical-description`)
-- [VulnCheck Advisory: MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header](https://www.vulncheck.com/advisories/miniupnpd-through-2.3.11-divide-by-zero-dos-via-ssdp-m-search-mx-header) (`third-party-advisory`)
+## Things done
 
-## Affected packages
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- `miniupnpd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+miniupnpd+in%3Atitle+-%3E+in%3Atitle))
-- `miniupnpd-nftables` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+miniupnpd-nftables+in%3Atitle+-%3E+in%3Atitle))
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571646
+GitHub: https://github.com/NixOS/nixpkgs/pull/571647
+base-commit: 4f0bf23e22fdaefaaa10b50360e14a0cac749156
