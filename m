@@ -1,44 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.faster-whisper: fix pyav 19 compat
-Date: Thu, 08 Oct 2026 05:40:32 +0000
-Message-ID: <571616.patch.bf2332d93428@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] whisper-ctranslate2: ignore pyav<19 constraint
+Date: Thu, 08 Oct 2026 05:40:33 +0000
+Message-ID: <571616.patch.0e2d51141cab@nixpkgs.nixlore.dev>
 In-Reply-To: <571616@nixpkgs.nixlore.dev>
 References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/bf2332d93428d3ec2486eb82b542d168b81a0351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/0e2d51141cabe37522897fe8f2bfbc98d42d7b80
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/faster-whisper/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/wh/whisper-ctranslate2/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/faster-whisper/default.nix b/pkgs/development/python-modules/faster-whisper/default.nix
-index 8952cc49e4e1..a599e1df61ec 100644
---- a/pkgs/development/python-modules/faster-whisper/default.nix
-+++ b/pkgs/development/python-modules/faster-whisper/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
+diff --git a/pkgs/by-name/wh/whisper-ctranslate2/package.nix b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+index b0576a93a8ee..50d1afea9d06 100644
+--- a/pkgs/by-name/wh/whisper-ctranslate2/package.nix
++++ b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+@@ -30,6 +30,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     tqdm
+   ];
  
-   # build-system
-   setuptools,
-@@ -29,6 +30,13 @@ buildPythonPackage rec {
-     hash = "sha256-pWVYxC1h0kIhhBxAt9oT2USuvoarlcwwYmaLUJlZZwY=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/SYSTRAN/faster-whisper/commit/2ce7f9d7a9fbe315a5804a33bf7224d42e101174.patch";
-+      hash = "sha256-+TEilM56PcOS+P3i9+KnG8Hnngljywb+E44gMaCys+A=";
-+    })
-+  ];
++  pythonRelaxDeps = [ "av" ];
 +
-   build-system = [
-     setuptools
+   nativeCheckInputs = with python3Packages; [
+     nose2
    ];
