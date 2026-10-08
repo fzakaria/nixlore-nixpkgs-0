@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] securo: init at 0.23.0, nixos/securo: init module, nixos/tests/securo: init tests
-Date: Thu, 08 Oct 2026 13:42:12 +0000
-Message-ID: <533641.r5457524022@nixpkgs.nixlore.dev>
-In-Reply-To: <533641@nixpkgs.nixlore.dev>
-References: <533641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
+Date: Thu, 08 Oct 2026 17:19:47 +0000
+Message-ID: <533770.c6065277034@nixpkgs.nixlore.dev>
+In-Reply-To: <533770@nixpkgs.nixlore.dev>
+References: <533770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533641#pullrequestreview-5457524022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#issuecomment-6065277034
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+https://discourse.nixos.org/t/specialargs-considered-harmful/80465/7
