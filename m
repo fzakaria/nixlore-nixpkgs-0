@@ -1,15 +1,27 @@
-From: "Seeker0472" <Seeker0472@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] it87: unstable-2025-12-26 -> unstable-2026-08-25
-Date: Thu, 08 Oct 2026 05:45:40 +0000
-Message-ID: <557115.c6053243352@nixpkgs.nixlore.dev>
-In-Reply-To: <557115@nixpkgs.nixlore.dev>
-References: <557115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: Add option to setup extra domains
+Date: Thu, 08 Oct 2026 13:44:18 +0000
+Message-ID: <557182.rc4219707526@nixpkgs.nixlore.dev>
+In-Reply-To: <557182.rc4194665720@nixpkgs.nixlore.dev>
+References: <557182@nixpkgs.nixlore.dev> <557182.rc4194665720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557115#issuecomment-6053243352
-X-GitHub-Login: Seeker0472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557182#discussion_r4219707526
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds sorry for late response,I think it's okey now?
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -477,6 +497,14 @@ in
+> [...]
+> +          (lib.mkIf (cfg.extraDomains != [ ]) {
+> +            PAPERLESS_CSRF_TRUSTED_ORIGINS = lib.mkDefault (
+> +              lib.concatMapStringsSep "," (d: "https://${d}") cfg.extraDomains
+> +            );
+> +            PAPERLESS_CORS_ALLOWED_HOSTS = lib.mkDefault (
+> +              lib.concatMapStringsSep "," (d: "https://${d}") cfg.extraDomains
+> +            );
+> +          })
+
+Oh that's a neat idea! That'd obviate the option IMHO.
