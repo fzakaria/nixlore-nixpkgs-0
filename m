@@ -1,68 +1,419 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mesh-llm, skippy-native-runtime: init at 0.80.0
-Date: Thu, 08 Oct 2026 13:10:10 +0000
-Message-ID: <571722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skippy-native-runtime: init at 0.80.0
+Date: Thu, 08 Oct 2026 13:10:11 +0000
+Message-ID: <571722.patch.e49917a40002@nixpkgs.nixlore.dev>
+In-Reply-To: <571722@nixpkgs.nixlore.dev>
+References: <571722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722/commits/e49917a4000274720ff5ebc22e489c8464bfba38
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [MeshLLM](https://github.com/Mesh-LLM/mesh-llm), which pools spare GPU and CPU capacity to run LLMs across machines, and the llama.cpp runtime it loads.
-
-I split the original PR to make it easier to review: this one has the packages. Skippy (MeshLLM's model server on its own) and the NixOS module follow in their own PRs once this is in.
-
-The packages build the [v0.80.0 release](https://github.com/Mesh-LLM/mesh-llm/releases/tag/v0.80.0). Since nixpkgs' Cargo setup now prefers system libraries, `aws-lc` and `sqlite` come from nixpkgs instead of being built from vendored sources.
-
-- **`skippy-native-runtime`:** MeshLLM's pinned llama.cpp plus its patch queue, built from source for at most one GPU backend (`cudaSupport`, `rocmSupport`, `vulkanSupport`, or `metalSupport` on macOS; CPU otherwise) and packaged with upstream's own script. Its own derivation rather than an `overrideAttrs` of `llama-cpp`. CUDA bundles carry `libcudart`, as upstream's do.
-- **`mesh-llm`:** bundles the Nix-built `skippy-native-runtime`, whose GPU backend follows the nixpkgs config (Metal on macOS and CPU on Linux by default; `cudaSupport` or `rocmSupport`, or Vulkan by overriding `skippy-native-runtime`), so nothing is downloaded on matching hosts and each build compiles llama.cpp only once. The web console is built from source.
-
-Packaging this led to [52 fixes merged into Mesh-LLM](https://github.com/Mesh-LLM/mesh-llm/pulls?q=is%3Apr+author%3Akleinbem+is%3Amerged), among them runtimes that keep their runpaths, the glibc check, serving without a CA bundle and a setting to start without runtime downloads.
-
-The build runs the whole workspace test suite (12,502 tests on x86_64-linux). One test is skipped, one more on Darwin, and one tooling crate is left out, each with a comment and a reason: one test needs a runtime the workspace build doesn't give it, the Darwin one runs the setuid `/usr/bin/top`, which the sandbox refuses, and the release tool `xtask` needs git, curl and network (all under Mesh-LLM/mesh-llm#2740). With 0.80 three earlier workarounds are gone: upstream's process-supervision tests now find `sleep` on `PATH` (Mesh-LLM/mesh-llm#2939), the deadline test got more time (Mesh-LLM/mesh-llm#3018), and the llama.cpp layout test matches the pinned release again.
-
-`passthru.tests.serve` serves a small model with the CPU runtime and checks a completion; it runs on Linux CPU builds only, since GPU runtimes require a matching device at startup and in the Darwin sandbox Metal reports a device without memory. `runtime-discovery` checks that `mesh-llm` lists its runtime and that the programs in the runtime's `tools/` are executable (upstream's `.deb` and Arch packages shipped them as `0644`, which breaks the GPU benchmark: Mesh-LLM/mesh-packaging#47). `runtime-vulkan` and `runtime-cuda` on Linux and `runtime-rocm` on x86_64-linux build the GPU runtimes and run the same check, without needing a GPU.
-
-Built on this head across x86_64-linux, aarch64-linux and aarch64-darwin (GitHub runners): [mesh-llm, the runtime, `serve` and `client-ready` on Linux](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44353866147), [mesh-llm and the runtime on Darwin](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44353872334), [`runtime-discovery` and `runtime-vulkan` on Linux](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44351367240) and [on Darwin](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44351373662), [ROCm runtime](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44351380410) (x86_64-linux), [CUDA runtime](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44353878641) (Linux). On hardware, on an earlier revision: [CUDA on a Jetson Orin Nano](https://github.com/kleinbem/mesh-llm-gpu/actions/runs/44003039967) (JetPack 6), which built `mesh-llm` with CUDA, ran its tests and served a model on the GPU; CPU and Vulkan on x86_64-linux. ROCm and CUDA on x86_64 aren't tested on hardware; tests on AMD or multi-GPU hosts are welcome.
-
-Thanks to [benthecarman/mesh-llm-nix](https://github.com/benthecarman/mesh-llm-nix), which I learned a lot from.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-*Prepared with Antigravity (gemini-2.5-pro, Gemini 4 Carbon) and Claude Code (claude-opus-5-5); the commits carry `Assisted-by:` trailers.*
-
+Assisted-by: Antigravity (gemini-2.5-pro)
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: Antigravity (Gemini 4 Carbon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571722
-base-commit: 9e08c02e257974b073379b2bbef7687dac89a56a
+ .../sk/skippy-native-runtime/package.nix      | 331 ++++++++++++++++++
+ .../skippy-native-runtime/update-release.sh   |  52 +++
+ 2 files changed, 383 insertions(+)
+ create mode 100644 pkgs/by-name/sk/skippy-native-runtime/package.nix
+ create mode 100755 pkgs/by-name/sk/skippy-native-runtime/update-release.sh
+
+diff --git a/pkgs/by-name/sk/skippy-native-runtime/package.nix b/pkgs/by-name/sk/skippy-native-runtime/package.nix
+new file mode 100644
+index 000000000000..0d4db3b8e1ac
+--- /dev/null
++++ b/pkgs/by-name/sk/skippy-native-runtime/package.nix
+@@ -0,0 +1,331 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch2,
++  autoAddDriverRunpath,
++  cmake,
++  ninja,
++  pkg-config,
++  gitMinimal,
++  patchelf,
++  python3,
++  shaderc,
++  rustPlatform,
++  spirv-headers,
++  vulkan-headers,
++  vulkan-loader,
++
++  config,
++  cudaSupport ? config.cudaSupport && !vulkanSupport,
++  cudaPackages,
++  # NCCL for multi-GPU hosts; nixpkgs' NCCL doesn't support Jetsons before Thor.
++  ncclSupport ? cudaSupport && cudaPackages.nccl.meta.available,
++  rocmSupport ? config.rocmSupport && !vulkanSupport,
++  rocmPackages,
++  rocmGpuTargets ? rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets,
++  vulkanSupport ? false,
++  metalSupport ? stdenv.hostPlatform.isDarwin && !cudaSupport && !rocmSupport && !vulkanSupport,
++}:
++
++# nixpkgs-update: no auto update
++# mesh-llm's update script updates the release.
++assert lib.assertMsg (
++  lib.count lib.id [
++    cudaSupport
++    rocmSupport
++    vulkanSupport
++    metalSupport
++  ] <= 1
++) "skippy-native-runtime: at most one GPU backend may be enabled";
++let
++  # The MeshLLM release; mesh-llm's update script refreshes these hashes.
++  release = {
++    version = "0.80.0";
++    hash = "sha256-XvLNOr29Vew9lIU245htmTmvMxBtFgZc6H4acdeHg9E=";
++    # The bNNNNN tag of the llama.cpp commit this release pins.
++    llamaCppHash = "sha256-E+sPENtKV7VerB1TOOeDIsMbEdUQ2k+5AgLsM93TJjw=";
++    llamaCppBuild = "12340";
++    # Cargo vendor hash of the release's lockfile (shared with mesh-llm).
++    cargoHash = "sha256-IrwiVrsNmA395R3YqKTLkT0RBYGnx2gb0gaCW8Xvyfo=";
++  };
++
++  inherit (lib) cmakeBool cmakeFeature optionals;
++
++  # Consistently use backendStdenv with CUDA, as llama-cpp does.
++  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
++
++  # One runtime per backend, as upstream ships them; each includes the CPU backend.
++  backend =
++    if cudaSupport then
++      "cuda"
++    else if rocmSupport then
++      "rocm"
++    else if vulkanSupport then
++      "vulkan"
++    else if metalSupport then
++      "metal"
++    else
++      "cpu";
++
++  # The backend that MeshLLM's GPU benchmark tool links against.
++  gpuBackendLib =
++    {
++      cuda = "libggml-cuda.so";
++      rocm = "libggml-hip.so";
++    }
++    .${backend} or null;
++in
++effectiveStdenv.mkDerivation (finalAttrs: {
++  pname = "skippy-native-runtime";
++  inherit (release) version;
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # Upstream llama.cpp at the release MeshLLM pins, plus its patch queue.
++  src = fetchFromGitHub {
++    owner = "ggml-org";
++    repo = "llama.cpp";
++    tag = "b${release.llamaCppBuild}";
++    hash = release.llamaCppHash;
++  };
++
++  patches = [
++    # GGML_CPU_ALL_VARIANTS adds two armv9.2 variants built with +sme, which
++    # GCC 13 rejects: cudaPackages_12_6, the CUDA of JetPack 6, uses it as host
++    # compiler. Probe each variant's -march and skip the unsupported ones; from
++    # https://github.com/ggml-org/llama.cpp/pull/26103.
++    (fetchpatch2 {
++      name = "ggml-cpu-skip-unsupported-arm-variants.patch";
++      url = "https://github.com/ggml-org/llama.cpp/commit/22d23a9c425e083d7a8d2dc8358163f6e1843c5c.patch?full_index=1";
++      hash = "sha256-vA1fCMeiEreNcuFxhQhs+nWNvKQspFRqbzyga4DROG8=";
++    })
++    (fetchpatch2 {
++      name = "ggml-cpu-probe-c-compiler-for-arm-variants.patch";
++      url = "https://github.com/ggml-org/llama.cpp/commit/c0c2fab263d14c0db4c71d325ab1002489f14fb6.patch?full_index=1";
++      hash = "sha256-I1ZTMNkgK8qEmRs1R78xikUq9qbLyQ9pUTURGfznUtc=";
++    })
++  ];
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    gitMinimal
++    ninja
++    patchelf
++    pkg-config
++    python3
++  ]
++  ++ optionals cudaSupport [
++    cudaPackages.cuda_nvcc
++    autoAddDriverRunpath
++  ]
++  # glslc compiles the Vulkan shaders at build time.
++  ++ optionals vulkanSupport [ shaderc ];
++
++  buildInputs =
++    optionals cudaSupport (
++      with cudaPackages;
++      [
++        cccl
++        cuda_cudart
++        libcublas
++      ]
++      ++ optionals ncclSupport [ nccl ]
++    )
++    ++ optionals rocmSupport (
++      with rocmPackages;
++      [
++        clr
++        hipblas
++        rocblas
++      ]
++    )
++    ++ optionals vulkanSupport [
++      spirv-headers
++      vulkan-headers
++      vulkan-loader
++    ];
++
++  postPatch = ''
++    # Apply the patch queue as upstream's scripts/prepare-llama.sh does
++    # (core, model_support, generated; `git am --3way`).
++    llamaDir=${finalAttrs.passthru.meshLlmSrc}/skippy/llama_cpp
++    patchDir=$llamaDir/patches
++    queue=("$patchDir"/*.patch)
++    for set in model_support generated; do
++      if [ -f "$patchDir/$set/series" ]; then
++        while IFS= read -r p || [ -n "$p" ]; do queue+=("$patchDir/$set/''${p%$'\r'}"); done < "$patchDir/$set/series"
++      fi
++    done
++    git init -q
++    git add -A
++    # No automatic gc: it would run in the background while `rm -rf .git` runs.
++    gitArgs=(-c user.name=nixbld -c user.email=nixbld@localhost -c core.hooksPath=/dev/null -c gc.auto=0)
++    git "''${gitArgs[@]}" commit -q --no-gpg-sign -m base
++    git "''${gitArgs[@]}" am -q --3way --no-gpg-sign "''${queue[@]}"
++    rm -rf .git
++
++    # llama.cpp reports the commit it was built from; the tarball doesn't carry it.
++    appendToVar cmakeFlags "-DLLAMA_BUILD_COMMIT=$(head -c 7 $llamaDir/upstream.txt)"
++  '';
++
++  cmakeFlags = [
++    (cmakeBool "GGML_NATIVE" false) # -march=native would make builds non-deterministic
++    (cmakeBool "BUILD_SHARED_LIBS" true)
++    # Only the libraries mesh-llm loads, including the multimodal one.
++    (cmakeBool "LLAMA_BUILD_TOOLS" false)
++    (cmakeBool "LLAMA_BUILD_SERVER" false)
++    (cmakeBool "LLAMA_BUILD_APP" false)
++    (cmakeBool "LLAMA_BUILD_EXAMPLES" false)
++    (cmakeBool "LLAMA_BUILD_TESTS" false)
++    (cmakeBool "LLAMA_BUILD_MTMD" true)
++    (cmakeBool "MTMD_VIDEO" false)
++    (cmakeBool "LLAMA_OPENSSL" false)
++    (cmakeFeature "LLAMA_BUILD_NUMBER" finalAttrs.passthru.llamaCppBuild)
++    (cmakeBool "GGML_CUDA" cudaSupport)
++    (cmakeBool "GGML_HIP" rocmSupport)
++    (cmakeBool "GGML_METAL" metalSupport)
++    (cmakeBool "GGML_VULKAN" vulkanSupport)
++    # All CPU variants as loadable backends; ggml picks one at runtime, from
++    # here rather than next to the executable that loads them.
++    (cmakeBool "GGML_CPU_ALL_VARIANTS" true)
++    (cmakeBool "GGML_BACKEND_DL" true)
++    (cmakeFeature "GGML_BACKEND_DIR" "${placeholder "out"}/lib/ggml-backends")
++  ]
++  ++ optionals cudaSupport [
++    (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
++    # As upstream's build-llama.sh; GGML_CUDA_DISABLE_GRAPHS=1 turns them off at run time.
++    (cmakeBool "GGML_CUDA_GRAPHS" true)
++    (cmakeBool "GGML_CUDA_NCCL" ncclSupport)
++  ]
++  ++ optionals rocmSupport [
++    (cmakeFeature "CMAKE_HIP_COMPILER" "${rocmPackages.clr.hipClangPath}/clang++")
++    (cmakeFeature "CMAKE_HIP_ARCHITECTURES" (lib.concatStringsSep ";" rocmGpuTargets))
++  ]
++  # The same Metal flags as nixpkgs' llama-cpp.
++  ++ optionals metalSupport [
++    (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
++    (cmakeBool "GGML_METAL_EMBED_LIBRARY" true)
++  ];
++
++  # Package with upstream's script, so the manifest stays upstream's format. It runs
++  # last, after the postFixupHooks that patch runpaths, because mesh-llm checksums
++  # every bundled file. --keep-runpath keeps the store paths after $ORIGIN;
++  # --no-model-package-tool skips skippy-package-builder, an offline publishing tool
++  # mesh-llm doesn't call. The script also writes a release archive of the bundle,
++  # which the package doesn't need: it installs the unpacked bundle.
++  preFixup = ''
++    packageNativeRuntime() {
++      cp -r ${finalAttrs.passthru.meshLlmSrc} mesh-llm && chmod -R u+w mesh-llm
++      ${lib.optionalString (gpuBackendLib != null) ''
++        # The GPU benchmark tool links with the runpath of the backend it measures
++        # (driver libraries included); --keep-runpath keeps it after $ORIGIN.
++        NIX_LDFLAGS+=" -rpath $(patchelf --print-rpath $out/lib/ggml-backends/${gpuBackendLib})"
++      ''}
++      ${lib.optionalString cudaSupport ''
++        # Upstream's CUDA bundles carry libcudart and its license for that tool.
++        export CUDA_LIBRARY_PATH=${cudaPackages.cuda_cudart}/lib
++        export MESH_LLM_CUDA_LICENSE_FILE=${cudaPackages.cuda_cudart}/LICENSE
++        # The tool's GPU architectures, as the backend's.
++        export LLAMA_STAGE_CUDA_ARCHITECTURES="${cudaPackages.flags.cmakeCudaArchitecturesString}"
++      ''}
++      ${lib.optionalString rocmSupport ''
++        # The GPU benchmark tool, built with hipcc for the same GPUs as the backend.
++        export HIPCC=${rocmPackages.clr}/bin/hipcc
++        export LLAMA_STAGE_AMDGPU_TARGETS="${lib.concatStringsSep ";" rocmGpuTargets}"
++      ''}
++      # The script runs upstream's automation (manifest, versions, runtime deps).
++      export MESH_LLM_AUTOMATION_BIN=${lib.getExe finalAttrs.passthru.automation}
++      # The top rank: mesh-llm prefers this bundle over upstream's downloads.
++      export MESH_LLM_NATIVE_RUNTIME_RANK=1000
++      mkdir core && cp -P $out/lib/lib*${effectiveStdenv.hostPlatform.extensions.sharedLibrary}* core/
++      LLAMA_STAGE_BUILD_DIR=$PWD/core \
++        bash mesh-llm/skippy/scripts/package-native-runtime.sh --backend ${backend} \
++          --keep-runpath --no-model-package-tool --out $out/share/mesh-llm/runtimes \
++          --id-suffix nixpkgs
++      rm $out/share/mesh-llm/runtimes/*.tar.gz*
++    }
++    postFixupHooks+=(packageNativeRuntime)
++  '';
++
++  passthru = {
++    inherit backend;
++    # Upstream's automation tool (xtask), which package-native-runtime.sh calls.
++    automation = rustPlatform.buildRustPackage {
++      pname = "mesh-llm-automation";
++      inherit (finalAttrs) version;
++      src = finalAttrs.passthru.meshLlmSrc;
++      inherit (release) cargoHash;
++      cargoBuildFlags = [
++        "--package"
++        "xtask"
++        "--bin"
++        "xtask"
++      ];
++      # Upstream's cargo config routes builds through sccache and its own linker drivers.
++      postPatch = "rm .cargo/config.toml";
++      # The tests are for upstream's release and CI tooling: they need git, curl,
++      # Swift and network access, and compile xtask again for over an hour
++      # (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
++      doCheck = false;
++      meta.mainProgram = "xtask";
++    };
++    # Environment for the programs that load this bundle.
++    hostEnvironment = lib.optionalAttrs cudaSupport {
++      # mesh-llm accepts a CUDA bundle only when it detects a CUDA toolkit on the
++      # host (ldconfig, LD_LIBRARY_PATH, /usr/local/cuda); this bundle finds CUDA
++      # through its runpath instead. The variable is upstream's documented
++      # override (skippy/crates/skippy-native-runtime/README.md).
++      MESH_LLM_CUDA_TOOLKIT_MAJOR = cudaPackages.cudaMajorVersion;
++    };
++    meshLlmSrc = fetchFromGitHub {
++      owner = "Mesh-LLM";
++      repo = "mesh-llm";
++      tag = "v${finalAttrs.version}";
++      inherit (release) hash;
++    };
++    # llama.cpp release number of src (its bNNNNN tag), reported by the library.
++    inherit (release) llamaCppBuild;
++  };
++
++  meta = {
++    description = "Patched llama.cpp libraries that Skippy and MeshLLM load for inference (${backend} backend)";
++    longDescription = ''
++      The inference engine of mesh-llm, which bundles it; install mesh-llm
++      instead. The backend is chosen with `cudaSupport`, `rocmSupport`,
++      `vulkanSupport` and `metalSupport` (the default on macOS), otherwise
++      it is CPU only.
++    '';
++    homepage = "https://github.com/Mesh-LLM/mesh-llm/tree/main/skippy";
++    changelog = "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v${finalAttrs.version}";
++    # llama.cpp is MIT; MeshLLM's patches are MIT or Apache-2.0. CUDA bundles also
++    # carry a copy of NVIDIA's libcudart.
++    license =
++      with lib.licenses;
++      [
++        mit
++        asl20
++      ]
++      ++ optionals cudaSupport cudaPackages.cuda_cudart.meta.license;
++    sourceProvenance =
++      with lib.sourceTypes;
++      [ fromSource ] ++ optionals cudaSupport [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ kleinbem ];
++    # What upstream's scripts/package-native-runtime.sh can package.
++    platforms = lib.intersectLists (lib.platforms.linux ++ lib.platforms.darwin) (
++      lib.platforms.x86_64 ++ lib.platforms.aarch64
++    );
++    # Upstream packages only Metal and CPU runtimes for macOS; nixpkgs' ROCm
++    # LLVM is x86_64-linux only.
++    badPlatforms =
++      optionals (cudaSupport || rocmSupport || vulkanSupport) lib.platforms.darwin
++      ++ optionals rocmSupport [ "aarch64-linux" ];
++    broken = metalSupport && !effectiveStdenv.hostPlatform.isDarwin;
++  };
++})
+diff --git a/pkgs/by-name/sk/skippy-native-runtime/update-release.sh b/pkgs/by-name/sk/skippy-native-runtime/update-release.sh
+new file mode 100755
+index 000000000000..64ad9dc0096e
+--- /dev/null
++++ b/pkgs/by-name/sk/skippy-native-runtime/update-release.sh
+@@ -0,0 +1,52 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl gitMinimal gawk nix nix-update
++# shellcheck shell=bash
++
++# Usage: update-release.sh VERSION
++#
++# Points skippy-native-runtime's `release` at MeshLLM VERSION and the llama.cpp
++# release (bNNNNN tag) that VERSION pins, then lets nix-update refresh the
++# source hashes and the cargo vendor hash (shared with mesh-llm). Run from the
++# nixpkgs root.
++
++set -euo pipefail
++
++version="$1"
++attr="skippy-native-runtime"
++file="$(dirname "${BASH_SOURCE[0]}")/package.nix"
++repo="Mesh-LLM/mesh-llm"
++
++value() {
++  nix-instantiate --eval -E "with import ./. { }; $attr.$1" | tr -d '"'
++}
++
++replace() {
++  if [[ "$(grep -cF "\"$1\"" "$file")" != 1 ]]; then
++    echo "expected \"$1\" exactly once in $file" >&2
++    exit 1
++  fi
++  sed -i "s|\"$1\"|\"$2\"|" "$file"
++}
++
++old_version="$(value version)"
++if [[ "$version" == "$old_version" ]]; then
++  echo "$attr already uses MeshLLM $version"
++  exit 0
++fi
++
++llama_rev="$(curl -sSfL "https://raw.githubusercontent.com/$repo/v$version/skippy/llama_cpp/upstream.txt" | tr -d '[:space:]')" || true
++if [[ -z "$llama_rev" ]]; then
++  echo "MeshLLM $version has no llama.cpp upstream.txt" >&2
++  exit 1
++fi
++# llama.cpp reports its release number (the bNNNNN tag), which the source tarball does not carry.
++llama_build="$(git ls-remote --tags https://github.com/ggml-org/llama.cpp 'refs/tags/b*' |
++  awk -v rev="$llama_rev" '$1 == rev && !found { sub("refs/tags/b", "", $2); print $2; found = 1 }')"
++if [[ -z "$llama_build" ]]; then
++  echo "no llama.cpp release tag points at $llama_rev" >&2
++  exit 1
++fi
++
++replace "$(value llamaCppBuild)" "$llama_build"
++replace "$old_version" "$version"
++nix-update "$attr" --version skip --override-filename "$file" --subpackage meshLlmSrc --subpackage automation
