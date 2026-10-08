@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 13.3.5 -> 13.4.1
-Date: Thu, 08 Oct 2026 16:26:49 +0000
-Message-ID: <571794.patch.0930fd562645@nixpkgs.nixlore.dev>
-In-Reply-To: <571794@nixpkgs.nixlore.dev>
-References: <571794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubble: 1.19.4 -> 1.20.2
+Date: Thu, 08 Oct 2026 16:28:40 +0000
+Message-ID: <571567.c6064399236@nixpkgs.nixlore.dev>
+In-Reply-To: <571567@nixpkgs.nixlore.dev>
+References: <571567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571794/commits/0930fd562645a82c13ecefcc66a0ad6e185a635d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571567#issuecomment-6064399236
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 5e9177d0367d..5125811c87cb 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "13.3.5";
-+  version = "13.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-3tbre+82kk8ngpN4JfMEe36YQQZDtY6PgFBUECmUa8o=";
-+    hash = "sha256-22pfSFGQa0bXcEsp+kei69VCY7/yQcL+Oy23bGF4Xh0=";
-   };
- 
--  vendorHash = "sha256-Pv5O63wsTaQX5owW0XpyQbcSajaGmesorIatfrgZKJk=";
-+  vendorHash = "sha256-prm2+LTZE79UgoiC0osS3mC8cJIwNE6FuKS4iROtPDE=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+
+Command: `nixpkgs-review pr 571567`
+Commit: [`4071713b4f89fa486dda2e02fb0671089505dad4`](https://github.com/NixOS/nixpkgs/commit/4071713b4f89fa486dda2e02fb0671089505dad4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4071713b4f89fa486dda2e02fb0671089505dad4..pull/571567/head))
+Merge: [`29fd5474c91df544a5357d288e9b6944391df1d3`](https://github.com/NixOS/nixpkgs/commit/29fd5474c91df544a5357d288e9b6944391df1d3)
+
+Triggered by @FKouhai (24593008)
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/37808155031/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- hubble
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hubble
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- hubble
