@@ -1,19 +1,17 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: orca-slicer: crashes on startup
-Date: Thu, 08 Oct 2026 09:27:14 +0000
-Message-ID: <543013.c6056863729@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 12:31:13 +0000
+Message-ID: <543013.c6059910523@nixpkgs.nixlore.dev>
 In-Reply-To: <543013@nixpkgs.nixlore.dev>
 References: <543013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013#issuecomment-6056863729
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/543013#issuecomment-6059910523
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully bisected to #567572
+Maybe this issue is about an old problem that got fixed then.
 
-Similar issue here https://github.com/kunkka19xx/look/issues/531
-
-EDIT: Sorry, the pull link was wrong (567572 is correct, not 567532), does anyone else find GitHub changes pull and issue numbers because it thinks you made a typo? I've had it happen a few times
+There's this upstream issue https://github.com/OrcaSlicer/OrcaSlicer/issues/15935 about a crash when slicing, which is my case. The solution is to export `WEBKIT_DISABLE_DMABUF_RENDERER=1` before opening Orca. Maybe a bug in Webkitgtk?
