@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kde-pim: some fixes
-Date: Thu, 08 Oct 2026 09:31:58 +0000
-Message-ID: <571651.merged.1791451918@nixpkgs.nixlore.dev>
-In-Reply-To: <571651@nixpkgs.nixlore.dev>
-References: <571651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 10.0.2 -> 10.1.0
+Date: Thu, 08 Oct 2026 09:35:26 +0000
+Message-ID: <571579.r5454565834@nixpkgs.nixlore.dev>
+In-Reply-To: <571579@nixpkgs.nixlore.dev>
+References: <571579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571651
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571579#pullrequestreview-5454565834
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7d31a327600c74018b1b1d6794707f3a21576cc.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
