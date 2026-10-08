@@ -1,27 +1,26 @@
-From: "kraftnix" <kraftnix@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] grimmory,nixos/grimmory: init at 3.5.0, init module
-Date: Thu, 08 Oct 2026 03:36:06 +0000
-Message-ID: <549682.rc4214317171@nixpkgs.nixlore.dev>
-In-Reply-To: <549682.rc4115795560@nixpkgs.nixlore.dev>
-References: <549682@nixpkgs.nixlore.dev> <549682.rc4115795560@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 03:36:10 +0000
+Message-ID: <549682.r5451036506@nixpkgs.nixlore.dev>
+In-Reply-To: <549682@nixpkgs.nixlore.dev>
+References: <549682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4214317171
-X-GitHub-Login: kraftnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#pullrequestreview-5451036506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grimmory.nix b/nixos/modules/services/web-apps/grimmory.nix
-> @@ -0,0 +1,285 @@
-> [...]
-> +        "nginx"
-> +      ];
-> +      example = "caddy";
-> +    };
-> +
-> +    virtualHost = mkOption {
-> +      description = ''
-> +        virtualhost to serve the
+Thanks for contributing to the documentation.
 
-fixed
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
