@@ -1,42 +1,373 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.imageio: 2.38.0 -> 2.38.1
-Date: Thu, 08 Oct 2026 05:40:34 +0000
-Message-ID: <571616.patch.4094f92ede9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.wgpu: rename from wgpu-py
+Date: Thu, 08 Oct 2026 05:40:35 +0000
+Message-ID: <571616.patch.61d9fa6237d1@nixpkgs.nixlore.dev>
 In-Reply-To: <571616@nixpkgs.nixlore.dev>
 References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/4094f92ede9a7f85aea322d31deaf3a725d3888f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/61d9fa6237d1395895b2f066d8972c81fb6a74a0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/imageio/imageio/compare/v2.38.0...v2.38.1
-
-Changelog: https://github.com/imageio/imageio/blob/v2.38.1/CHANGELOG.md
+Per distinfo metadata wgpu is the correct module name.
 ---
- pkgs/development/python-modules/imageio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rendercanvas/default.nix   |   4 +-
+ .../python-modules/wgpu-py/default.nix        | 151 ------------------
+ .../python-modules/wgpu/default.nix           | 151 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +-
+ 4 files changed, 154 insertions(+), 154 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/wgpu-py/default.nix
+ create mode 100644 pkgs/development/python-modules/wgpu/default.nix
 
-diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index ea31a3c95c6a..e17a1fd0a62f 100644
---- a/pkgs/development/python-modules/imageio/default.nix
-+++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -43,14 +43,14 @@ in
- 
+diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
+index c0f0ede2371b..32558761d2d9 100644
+--- a/pkgs/development/python-modules/rendercanvas/default.nix
++++ b/pkgs/development/python-modules/rendercanvas/default.nix
+@@ -12,7 +12,7 @@
+   glfw,
+   numpy,
+   trio,
+-  wgpu-py,
++  wgpu,
+ }:
  buildPythonPackage rec {
-   pname = "imageio";
--  version = "2.38.0";
-+  version = "2.38.1";
-   pyproject = true;
+   pname = "rendercanvas";
+@@ -44,7 +44,7 @@ buildPythonPackage rec {
+     numpy
+     trio
+     # break circular dependency cycle
+-    (wgpu-py.overrideAttrs { doInstallCheck = false; })
++    (wgpu.overrideAttrs { doInstallCheck = false; })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "imageio";
-     repo = "imageio";
-     tag = "v${version}";
--    hash = "sha256-gSQLSIDygNUUofKKdrAxIUJr859G1tdPKkMKZGP5wyY=";
-+    hash = "sha256-IFcLIEcUpWeCyTKnPCCd1poIzQsIRQ/IcrShYhoxi6w=";
-   };
+   disabledTests = [
+diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+deleted file mode 100644
+index 2592f6a765bb..000000000000
+--- a/pkgs/development/python-modules/wgpu-py/default.nix
++++ /dev/null
+@@ -1,151 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  hatchling,
+-
+-  # preBuild
+-  wgpu-native,
+-
+-  # dependencies
+-  cffi,
+-  rubicon-objc,
+-  sniffio,
+-
+-  # optional dependency
+-  glfw,
+-
+-  # docs
+-  sphinx-rtd-theme,
+-  sphinxHook,
+-
+-  # tests
+-  anyio,
+-  imageio,
+-  numpy,
+-  psutil,
+-  pypng,
+-  pytest,
+-  rendercanvas,
+-  ruff,
+-  trio,
+-
+-  # passthru
+-  testers,
+-  wgpu-py,
+-}:
+-buildPythonPackage (finalAttrs: {
+-  pname = "wgpu-py";
+-  version = "0.31.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "pygfx";
+-    repo = "wgpu-py";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-qy5tBlmA9mwEkk87WhIa5UxbXYNVFct6CrUWKm3Fy5s=";
+-  };
+-
+-  postPatch =
+-    # `requests` is only used to fetch a copy of `wgpu-native` via `tools/hatch_build.py`.
+-    # As we retrieve `wgpu-native` from nixpkgs instead, none of this is needed, and
+-    # remove an extra dependency.
+-    ''
+-      substituteInPlace pyproject.toml \
+-        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
+-        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
+-        --replace-fail 'path = "tools/hatch_build.py"' ""
+-    ''
+-    # Skip the compute_textures example during testing, as it uses `imageio` to
+-    # retrieve an image of an astronaut, which touches the network.
+-    # Additionally skip the imgui_backend_sea and imgui_basic_example examples during testing,
+-    # as they depend on imgui_bundle which has not been packaged for nixpkgs.
+-    + ''
+-      substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
+-        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
+-    '';
+-
+-  # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
+-  preBuild = ''
+-    ln -s ${wgpu-native}/lib/libwgpu_native${stdenv.hostPlatform.extensions.library} \
+-      wgpu/resources/libwgpu_native-release${stdenv.hostPlatform.extensions.library}
+-  '';
+-
+-  build-system = [ hatchling ];
+-
+-  dependencies =
+-    # Runtime dependencies
+-    [
+-      cffi
+-      sniffio
+-      # https://github.com/pygfx/wgpu-py/blob/ff8db1772f7f94bf2a3e82989f5d296d2ddbb923/pyproject.toml#L16
+-      (rendercanvas.overrideAttrs { doInstallCheck = false; })
+-    ]
+-    # Required only on darwin
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      rubicon-objc
+-    ];
+-
+-  optional-dependencies = {
+-    # jupyter = [ jupyter_rfb ] not in nixpkgs
+-    glfw = [ glfw ];
+-    # imgui = ["imgui-bundle>=1.2.1"] not in nixpkgs
+-
+-    docs = [
+-      sphinxHook
+-      sphinx-rtd-theme
+-    ];
+-  };
+-
+-  pythonRemoveDeps = [ "requests" ];
+-
+-  pythonImportsCheck = [ "wgpu" ];
+-
+-  nativeCheckInputs = [
+-    anyio
+-    imageio
+-    numpy
+-    psutil
+-    pypng
+-    pytest
+-    # break circular dependency cycle
+-    (rendercanvas.overrideAttrs { doInstallCheck = false; })
+-    ruff
+-    trio
+-  ];
+-
+-  # Tests break in Linux CI due to wgpu being unable to find any adapters.
+-  # Ordinarily, this would be fixed in an approach similar to `pkgs/by-name/wg/wgpu-native/examples.nix`'s
+-  # usage of `runtimeInputs` and `makeWrapperArgs`.
+-  # Unfortunately, as this is a Python module without a `mainProgram`, `makeWrapperArgs` will not apply here,
+-  # as there is no "script" to wrap.
+-  doCheck = stdenv.hostPlatform.isDarwin;
+-
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    pytest tests -k "not test_render_timestamps_inside_encoder"
+-    pytest examples
+-    pytest tests_mem
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = wgpu-py;
+-    command = "python3 -c 'import wgpu; print(wgpu.__version__)'";
+-  };
+-
+-  meta = {
+-    description = "WebGPU for Python";
+-    homepage = "https://github.com/pygfx/wgpu-py";
+-    changelog = "https://github.com/pygfx/wgpu-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+-
+-    platforms = lib.platforms.all;
+-    license = lib.licenses.bsd2;
+-    maintainers = [ lib.maintainers.bengsparks ];
+-  };
+-})
+diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
+new file mode 100644
+index 000000000000..64833153c0ec
+--- /dev/null
++++ b/pkgs/development/python-modules/wgpu/default.nix
+@@ -0,0 +1,151 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # preBuild
++  wgpu-native,
++
++  # dependencies
++  cffi,
++  rubicon-objc,
++  sniffio,
++
++  # optional dependency
++  glfw,
++
++  # docs
++  sphinx-rtd-theme,
++  sphinxHook,
++
++  # tests
++  anyio,
++  imageio,
++  numpy,
++  psutil,
++  pypng,
++  pytest,
++  rendercanvas,
++  ruff,
++  trio,
++
++  # passthru
++  testers,
++  wgpu,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "wgpu";
++  version = "0.31.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pygfx";
++    repo = "wgpu-py";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qy5tBlmA9mwEkk87WhIa5UxbXYNVFct6CrUWKm3Fy5s=";
++  };
++
++  postPatch =
++    # `requests` is only used to fetch a copy of `wgpu-native` via `tools/hatch_build.py`.
++    # As we retrieve `wgpu-native` from nixpkgs instead, none of this is needed, and
++    # remove an extra dependency.
++    ''
++      substituteInPlace pyproject.toml \
++        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
++        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
++        --replace-fail 'path = "tools/hatch_build.py"' ""
++    ''
++    # Skip the compute_textures example during testing, as it uses `imageio` to
++    # retrieve an image of an astronaut, which touches the network.
++    # Additionally skip the imgui_backend_sea and imgui_basic_example examples during testing,
++    # as they depend on imgui_bundle which has not been packaged for nixpkgs.
++    + ''
++      substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
++        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
++    '';
++
++  # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
++  preBuild = ''
++    ln -s ${wgpu-native}/lib/libwgpu_native${stdenv.hostPlatform.extensions.library} \
++      wgpu/resources/libwgpu_native-release${stdenv.hostPlatform.extensions.library}
++  '';
++
++  build-system = [ hatchling ];
++
++  dependencies =
++    # Runtime dependencies
++    [
++      cffi
++      sniffio
++      # https://github.com/pygfx/wgpu-py/blob/ff8db1772f7f94bf2a3e82989f5d296d2ddbb923/pyproject.toml#L16
++      (rendercanvas.overrideAttrs { doInstallCheck = false; })
++    ]
++    # Required only on darwin
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      rubicon-objc
++    ];
++
++  optional-dependencies = {
++    # jupyter = [ jupyter_rfb ] not in nixpkgs
++    glfw = [ glfw ];
++    # imgui = ["imgui-bundle>=1.2.1"] not in nixpkgs
++
++    docs = [
++      sphinxHook
++      sphinx-rtd-theme
++    ];
++  };
++
++  pythonRemoveDeps = [ "requests" ];
++
++  pythonImportsCheck = [ "wgpu" ];
++
++  nativeCheckInputs = [
++    anyio
++    imageio
++    numpy
++    psutil
++    pypng
++    pytest
++    # break circular dependency cycle
++    (rendercanvas.overrideAttrs { doInstallCheck = false; })
++    ruff
++    trio
++  ];
++
++  # Tests break in Linux CI due to wgpu being unable to find any adapters.
++  # Ordinarily, this would be fixed in an approach similar to `pkgs/by-name/wg/wgpu-native/examples.nix`'s
++  # usage of `runtimeInputs` and `makeWrapperArgs`.
++  # Unfortunately, as this is a Python module without a `mainProgram`, `makeWrapperArgs` will not apply here,
++  # as there is no "script" to wrap.
++  doCheck = stdenv.hostPlatform.isDarwin;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    pytest tests -k "not test_render_timestamps_inside_encoder"
++    pytest examples
++    pytest tests_mem
++
++    runHook postInstallCheck
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = wgpu;
++    command = "python3 -c 'import wgpu; print(wgpu.__version__)'";
++  };
++
++  meta = {
++    description = "WebGPU for Python";
++    homepage = "https://github.com/pygfx/wgpu-py";
++    changelog = "https://github.com/pygfx/wgpu-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++
++    platforms = lib.platforms.all;
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.bengsparks ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a9616b266803..dcd5827d3123 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22599,7 +22599,7 @@ self: super: with self; {
  
-   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+   wget = callPackage ../development/python-modules/wget { };
+ 
+-  wgpu-py = callPackage ../development/python-modules/wgpu-py { };
++  wgpu = callPackage ../development/python-modules/wgpu { };
+ 
+   whatthepatch = callPackage ../development/python-modules/whatthepatch { };
+ 
