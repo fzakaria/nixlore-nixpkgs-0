@@ -1,67 +1,113 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-nvidia-gpu-exporter: use autoAddDriverRunpath to allow nvml collection
-Date: Thu, 08 Oct 2026 16:52:56 +0000
-Message-ID: <571798.patch.6ecafcf1719e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus.exporters.nvidia-gpu: allow customization of exec
+Date: Thu, 08 Oct 2026 16:52:57 +0000
+Message-ID: <571798.patch.f0f819072ec0@nixpkgs.nixlore.dev>
 In-Reply-To: <571798@nixpkgs.nixlore.dev>
 References: <571798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571798/commits/6ecafcf1719ecfa03cae04e28dd8cabc9f9d443c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571798/commits/f0f819072ec06c26e0d5084f6710e428bc7cc369
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: GitHub Copilot:GPT-5.6 Luna
-Copilot-Session: ed4679b1-c619-47ff-a855-276daba3724b
 ---
- .../pr/prometheus-nvidia-gpu-exporter/package.nix   | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../prometheus/exporters/nvidia-gpu.nix       | 72 ++++++++++++++++---
+ 1 file changed, 63 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
-index 5c6e5b0f0c85..7288e7ed6c04 100644
---- a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
-@@ -1,5 +1,7 @@
- {
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
+index ad70f3e90ccd..12537816ef07 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
+@@ -2,27 +2,81 @@
+   config,
    lib,
-+  stdenv,
-+  autoAddDriverRunpath,
-   buildGo127Module,
-   fetchFromGitHub,
+   pkgs,
++  utils,
+   ...
  }:
-@@ -8,7 +10,7 @@ buildGo127Module (finalAttrs: {
-   pname = "prometheus-nvidia-gpu-exporter";
-   version = "1.15.1";
  
--  env.CGO_ENABLED = 0;
-+  env.CGO_ENABLED = if stdenv.hostPlatform.isLinux then "1" else "0";
- 
-   src = fetchFromGitHub {
-     owner = "utkuozdemir";
-@@ -19,18 +21,23 @@ buildGo127Module (finalAttrs: {
- 
-   vendorHash = "sha256-9CPuhBDi8PnYyFYmW5XbutpRrA7ukPDiXCH4+94b9/o=";
- 
-+  nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux autoAddDriverRunpath;
-+
-+  # go-nvml loads the driver at runtime and guards optional symbols before use.
-+  hardeningDisable = lib.optional stdenv.hostPlatform.isLinux "bindnow";
-+
-   ldflags = [
-     "-s"
-     "-w"
-     "-X=github.com/prometheus/common/version.Version=${finalAttrs.version}"
-     "-X=github.com/prometheus/common/version.Revision=${finalAttrs.src.rev}"
-     "-X=github.com/prometheus/common/version.Branch=${finalAttrs.src.rev}"
--    "-X=github.com/prometheus/common/version.BuildUser=goreleaser"
-+    "-X=github.com/prometheus/common/version.BuildUser=nixbld@nixpkgs"
-     "-X=github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z"
-   ];
- 
-   meta = {
--    description = "Nvidia GPU exporter for prometheus using nvidia-smi binary";
-+    description = "Nvidia GPU exporter for prometheus using nvidia-smi binary or NVML";
-     homepage = "https://github.com/utkuozdemir/nvidia_gpu_exporter";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ck3d ];
+ let
+   cfg = config.services.prometheus.exporters.nvidia-gpu;
+   inherit (lib)
++    cli
+     concatStringsSep
++    filterAttrs
++    mkOption
++    mkPackageOption
++    types
+     ;
+ in
+ {
+   port = 9835;
+-  serviceOpts = {
+-    serviceConfig = {
+-      ExecStart = ''
+-        ${pkgs.prometheus-nvidia-gpu-exporter}/bin/nvidia_gpu_exporter \
+-          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+-          --nvidia-smi-command ${config.hardware.nvidia.package.bin}/bin/nvidia-smi \
+-          ${concatStringsSep " " cfg.extraFlags}
+-      '';
+-      PrivateDevices = false;
++  extraOpts = {
++    package = mkPackageOption pkgs "prometheus-nvidia-gpu-exporter" { };
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf (
++          types.oneOf [
++            types.bool
++            types.str
++            (types.listOf types.str)
++          ]
++        );
++        options = {
++          "collect.backend" = mkOption {
++            type = types.enum [
++              "exec"
++              "nvml"
++              "demo"
++            ];
++            default = "exec";
++            description = "How to collect GPU metrics.";
++          };
++          "nvidia-smi-command" = mkOption {
++            type = types.str;
++            default = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi";
++            defaultText = lib.literalExpression ''
++              "''${config.hardware.nvidia.package.bin}/bin/nvidia-smi"
++            '';
++            description = "Path or command to be used for the nvidia-smi executable.";
++          };
++          "web.listen-address" = mkOption {
++            type = types.str;
++            default = "${cfg.listenAddress}:${toString cfg.port}";
++            defaultText = lib.literalExpression ''
++              "''${config.services.prometheus.exporters.nvidia-gpu.listenAddress}:''${toString config.services.prometheus.exporters.nvidia-gpu.port}"
++            '';
++            description = "Addresses on which to expose metrics and web interface.";
++          };
++        };
++      };
++      description = "Command line flags from the --help text of the exporter.";
+     };
++  };
++  serviceOpts = {
++    serviceConfig =
++      let
++        settings = filterAttrs (
++          # specifying nvidia-smi-command when collect.backend isn't 'exec' errors
++          n: v: if n == "nvidia-smi-command" && cfg.settings."collect.backend" != "exec" then false else true
++        ) cfg.settings;
++      in
++      {
++        ExecStart = ''
++          ${lib.getExe cfg.package} \
++            ${utils.escapeSystemdExecArgs (cli.toCommandLineGNU { explicitBool = false; } settings)} \
++            ${concatStringsSep " " cfg.extraFlags}
++        '';
++        PrivateDevices = false;
++      };
+     wantedBy = [ "multi-user.target" ];
+   };
+ }
