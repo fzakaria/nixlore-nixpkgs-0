@@ -1,31 +1,30 @@
-From: "Sophie D" <commits@scd31.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udev: handle hardwareScan=false correctly
-Date: Thu, 08 Oct 2026 10:59:13 +0000
-Message-ID: <571682.patch.5b9a9d9769d2@nixpkgs.nixlore.dev>
-In-Reply-To: <571682@nixpkgs.nixlore.dev>
-References: <571682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.38.1 -> 0.38.2
+Date: Thu, 08 Oct 2026 11:00:12 +0000
+Message-ID: <571678.c6058398806@nixpkgs.nixlore.dev>
+In-Reply-To: <571678@nixpkgs.nixlore.dev>
+References: <571678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571682/commits/5b9a9d9769d2d682ea83f17d0659205ea67569ef
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571678#issuecomment-6058398806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/udev.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@baptiste0928 wants to merge this PR.
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 65ac35d76db5..336050ec0ee9 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -166,7 +166,7 @@ let
-         # udev's 80-drivers.rules file, which contains rules for
-         # automatically calling modprobe.
-         ${lib.optionalString (!config.boot.hardwareScan) ''
--          ln -s /dev/null $out/80-drivers.rules
-+          ln -sf /dev/null $out/80-drivers.rules
-         ''}
-       '';
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: baptiste0928 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: baptiste0928 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
