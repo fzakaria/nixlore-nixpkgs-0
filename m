@@ -1,34 +1,42 @@
-From: "body20002" <body20002.test@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tron-terminal: enable structured attributes
-Date: Thu, 08 Oct 2026 19:59:19 +0000
-Message-ID: <571851.patch.4f26a85ac935@nixpkgs.nixlore.dev>
-In-Reply-To: <571851@nixpkgs.nixlore.dev>
-References: <571851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.15 -> 4.1.16
+Date: Thu, 08 Oct 2026 20:00:39 +0000
+Message-ID: <571844.c6067995829@nixpkgs.nixlore.dev>
+In-Reply-To: <571844@nixpkgs.nixlore.dev>
+References: <571844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571851/commits/4f26a85ac93551917e3a38fa7484c8d823f6523a
-X-GitHub-Login: body20002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571844#issuecomment-6067995829
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable structured attributes as required for new top-level packages by nixpkgs-vet (NPV-166).
+## `nixpkgs-review` result
 
-Assisted-by: OpenCode (OpenAI GPT-6.1-Sol, openai/gpt-6.1-sol)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571844 --additional-package node-red.tests`
+Commit: `44763e8eb3d0b89826d383aa36ad59b848fa9ffc`
+
 ---
- pkgs/by-name/tr/tron-terminal/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tr/tron-terminal/package.nix b/pkgs/by-name/tr/tron-terminal/package.nix
-index e2c56c82b6f2..c14e94217f74 100644
---- a/pkgs/by-name/tr/tron-terminal/package.nix
-+++ b/pkgs/by-name/tr/tron-terminal/package.nix
-@@ -19,6 +19,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tron-terminal";
-   version = "0.4.4";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "skyline69";
-     repo = "tron-terminal";
+  ✅ 1 test built:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
