@@ -1,54 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] dvr-scan: remove redundant __structuredAttrs, use finalAttrs
-Date: Thu, 08 Oct 2026 20:46:58 +0000
-Message-ID: <571869.patch.7d8c579f179a@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] embedxpl: remove redundant __structuredAttrs
+Date: Thu, 08 Oct 2026 20:46:59 +0000
+Message-ID: <571869.patch.325392870547@nixpkgs.nixlore.dev>
 In-Reply-To: <571869@nixpkgs.nixlore.dev>
 References: <571869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/7d8c579f179ab1c194f50a7755395997846ce555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/3253928705470d6c2cf38e10e92269ce75daac09
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dv/dvr-scan/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/em/embedxpl/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/dv/dvr-scan/package.nix b/pkgs/by-name/dv/dvr-scan/package.nix
-index 5dde8095b105..b0399cd5f89e 100644
---- a/pkgs/by-name/dv/dvr-scan/package.nix
-+++ b/pkgs/by-name/dv/dvr-scan/package.nix
-@@ -4,17 +4,15 @@
-   fetchFromGitHub,
-   writableTmpDirAsHomeHook,
- }:
--python3Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "dvr-scan";
-   version = "1.8.2";
-   pyproject = true;
+diff --git a/pkgs/by-name/em/embedxpl/package.nix b/pkgs/by-name/em/embedxpl/package.nix
+index 143bf86d04de..814bfdfe58d1 100644
+--- a/pkgs/by-name/em/embedxpl/package.nix
++++ b/pkgs/by-name/em/embedxpl/package.nix
+@@ -16,8 +16,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-rBmjUY9t6oKGXMiO1ZauY1SuA1D/F0YNe6aJip7NdiM=";
+   };
  
 -  __structuredAttrs = true;
 -
-   src = fetchFromGitHub {
-     owner = "Breakthrough";
-     repo = "DVR-Scan";
--    tag = "v${version}-release";
-+    tag = "v${finalAttrs.version}-release";
-     hash = "sha256-+1liOZu8360aQlNwWaJXJQS/0POT9bTcIUkDg/v4lxU=";
-   };
+   build-system = with python3.pkgs; [ setuptools ];
  
-@@ -62,9 +60,9 @@ python3Packages.buildPythonApplication rec {
-       Command-line application that automatically detects motion events in video files (e.g. security camera footage). DVR-Scan looks for areas in footage containing motion, and saves each event to a separate video clip. DVR-Scan is free and open-source software, and works on Windows, Linux, and Mac.
-     '';
-     homepage = "https://www.dvr-scan.com";
--    changelog = "https://github.com/Breakthrough/DVR-Scan/releases/tag/v${version}-release";
-+    changelog = "https://github.com/Breakthrough/DVR-Scan/releases/tag/${finalAttrs.src.tag}";
-     mainProgram = "dvr-scan";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ DataHearth ];
-   };
--}
-+})
+   dependencies = with python3.pkgs; [
