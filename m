@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
-Date: Thu, 08 Oct 2026 08:44:11 +0000
-Message-ID: <562580.r5453987503@nixpkgs.nixlore.dev>
-In-Reply-To: <562580@nixpkgs.nixlore.dev>
-References: <562580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luit: 20250912 -> 20260907
+Date: Thu, 08 Oct 2026 08:52:50 +0000
+Message-ID: <562995.closed.1791449570@nixpkgs.nixlore.dev>
+In-Reply-To: <562995@nixpkgs.nixlore.dev>
+References: <562995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#pullrequestreview-5453987503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562995
+X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Closed without merging.
