@@ -1,22 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnuradio: modernize, simplify, and remove unused dependency
-Date: Thu, 08 Oct 2026 08:01:28 +0000
-Message-ID: <571327.rc4216476307@nixpkgs.nixlore.dev>
-In-Reply-To: <571327.rc4212340940@nixpkgs.nixlore.dev>
-References: <571327@nixpkgs.nixlore.dev> <571327.rc4212340940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
+Date: Thu, 08 Oct 2026 08:07:00 +0000
+Message-ID: <571501.c6055576522@nixpkgs.nixlore.dev>
+In-Reply-To: <571501@nixpkgs.nixlore.dev>
+References: <571501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571327#discussion_r4216476307
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501#issuecomment-6055576522
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-> @@ -27,13 +27,10 @@
->    SDL,
->    gsl,
->    soapysdr,
-> -  libsodium,
+A selective build passes, including Python 3.15:
 
-@miniharinn please grab the full descriptions of the commit message from this review comment.. The links are important please.
+```sh
+nix build .#python31{3,4,5}Packages.pyobjc-{core,framework-{ApplicationServices,Cocoa,Core{Audio,Bluetooth,Text},Quartz,Security,WebKit,libdispatch}}
+```
+
+Full `nixpkgs-review` pending as it pulls in a full `nodejs` bootstrap, `ffmpeg-full`, and a few more heavy derivations.
