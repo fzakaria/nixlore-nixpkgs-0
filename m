@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: keep enough to rebuild images from `vmlinux`
-Date: Thu, 08 Oct 2026 16:20:13 +0000
-Message-ID: <571170.c6064251287@nixpkgs.nixlore.dev>
-In-Reply-To: <571170@nixpkgs.nixlore.dev>
-References: <571170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osm2pgsql,tilemaker: use lua5_5
+Date: Thu, 08 Oct 2026 16:24:41 +0000
+Message-ID: <571454.c6064329485@nixpkgs.nixlore.dev>
+In-Reply-To: <571454@nixpkgs.nixlore.dev>
+References: <571454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571170#issuecomment-6064251287
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571454#issuecomment-6064329485
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, to be clear, only the `dev` output grows bigger, and that only gets substituted if the user is e.g. building a kernel module locally, or opting in to using the image rebuilder; the usual kernel `out` should be unaffected.
+> And feel free to nitpick this as much as you want, I'm not in a rush to merge this.
+
+Everything looks fine honestly :-) I think we can merge this.
