@@ -1,15 +1,27 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "Annoiiyed" <Annoiiyed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: patch for flaky test
-Date: Thu, 08 Oct 2026 07:32:04 +0000
-Message-ID: <570666.c6054969606@nixpkgs.nixlore.dev>
-In-Reply-To: <570666@nixpkgs.nixlore.dev>
-References: <570666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openspec-reviewer: init at 1.0.1
+Date: Thu, 08 Oct 2026 08:25:40 +0000
+Message-ID: <570972.rc4216672245@nixpkgs.nixlore.dev>
+In-Reply-To: <570972.rc4205380150@nixpkgs.nixlore.dev>
+References: <570972@nixpkgs.nixlore.dev> <570972.rc4205380150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570666#issuecomment-6054969606
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570972#discussion_r4216672245
+X-GitHub-Login: Annoiiyed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does! Thank you @tebriel
+> diff --git a/pkgs/by-name/op/openspec-reviewer/package.nix b/pkgs/by-name/op/openspec-reviewer/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  cargoHash = "sha256-kKQ+COtzHPqmH4v9dAnusjQ6FKecLTSjQTfvRcJVBCA=";
+> +
+> +  nativeCheckInputs = [ gitMinimal ];
+> +
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+
+Done! Ty
