@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumo: 1.27.1 -> 1.28.0
-Date: Thu, 08 Oct 2026 13:27:07 +0000
-Message-ID: <571726.patch.6535438a969e@nixpkgs.nixlore.dev>
-In-Reply-To: <571726@nixpkgs.nixlore.dev>
-References: <571726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-azure-login: drop
+Date: Thu, 08 Oct 2026 13:27:53 +0000
+Message-ID: <571727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571726/commits/6535438a969e8d07575807580c3bfad762741b45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571727
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sumo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The [repo](https://github.com/aws-azure-login/aws-azure-login) has not been changed for over a year, and the last release was three years ago.
 
-diff --git a/pkgs/by-name/su/sumo/package.nix b/pkgs/by-name/su/sumo/package.nix
-index 631ab932a842..b4d6a01fb467 100644
---- a/pkgs/by-name/su/sumo/package.nix
-+++ b/pkgs/by-name/su/sumo/package.nix
-@@ -37,13 +37,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sumo";
--  version = "1.27.1";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-sumo";
-     repo = "sumo";
-     tag = "v${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-8yYm6HIVTmDoHrlMw5cUjxh6QtN5p8G+fGA/XTl/UnI=";
-+    hash = "sha256-nAQpHe6N0Wl8XeYMqvTJV8f2m9Fjq6s7HxLgYmt57ns=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571727
+base-commit: d02a70711c7a2a3b1b1f9d886afb0537e1b263ae
