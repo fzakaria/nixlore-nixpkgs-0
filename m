@@ -1,27 +1,19 @@
-From: "RikudouSage" <RikudouSage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photosuite: init at 0.9.15
-Date: Thu, 08 Oct 2026 11:44:07 +0000
-Message-ID: <568968.rc4218473277@nixpkgs.nixlore.dev>
-In-Reply-To: <568968.rc4218428619@nixpkgs.nixlore.dev>
-References: <568968@nixpkgs.nixlore.dev> <568968.rc4218428619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmd: 1.2.0 -> 1.3.0
+Date: Thu, 08 Oct 2026 12:54:17 +0000
+Message-ID: <568833.r5456877552@nixpkgs.nixlore.dev>
+In-Reply-To: <568833@nixpkgs.nixlore.dev>
+References: <568833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568968#discussion_r4218473277
-X-GitHub-Login: RikudouSage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568833#pullrequestreview-5456877552
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photosuite/package.nix b/pkgs/by-name/ph/photosuite/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    fetchSubmodules = true;
-> +    hash = "sha256-O9VHpiAfgkamABBmKC7vEf/uO990+Q2zSgXQRe1MhW0=";
-> +  };
-> +
-> +  cargoRoot = "src-tauri";
-> +  buildAndTestSubdir = "src-tauri";
-> +  cargoHash = "sha256-q9QRmI3pSP+MB9tGih05376IE3/X55PMzrJ0nwJIh60=";
-> +  __structuredAttrs = true;
+Approved.
 
-Done!
+seems fine. read through the diff and it seems to be only adding functionality, no removals or even really changes to existing ones + doc improvements. built on all three platforms, as well as a few reverse dependents on each.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
