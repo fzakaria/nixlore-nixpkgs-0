@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpio: enable strictDeps, enable structuredAttrs
-Date: Thu, 08 Oct 2026 20:43:16 +0000
-Message-ID: <568983.c6068689450@nixpkgs.nixlore.dev>
-In-Reply-To: <568983@nixpkgs.nixlore.dev>
-References: <568983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: fix build against CUDA 13.3+
+Date: Thu, 08 Oct 2026 21:35:31 +0000
+Message-ID: <568676.c6069505220@nixpkgs.nixlore.dev>
+In-Reply-To: <568676@nixpkgs.nixlore.dev>
+References: <568676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568983#issuecomment-6068689450
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568676#issuecomment-6069505220
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if something changed or if it's a flaky / not reproducible test, but `nix.libs.nix-perl-bindings` builds for me on current staging.
+It's weird, I'm able to build `opencv` against cuda 13.4
