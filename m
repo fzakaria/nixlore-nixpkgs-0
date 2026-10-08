@@ -1,70 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.av: 17.0.1 -> 19.0.1
-Date: Thu, 08 Oct 2026 05:40:29 +0000
-Message-ID: <571616.patch.c1ec4359e9b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.imageio: 2.37.2 -> 2.38.0
+Date: Thu, 08 Oct 2026 05:40:30 +0000
+Message-ID: <571616.patch.010ba0c17690@nixpkgs.nixlore.dev>
 In-Reply-To: <571616@nixpkgs.nixlore.dev>
 References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/c1ec4359e9b0c8d8064c13a08581ab69cf6aaf62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/010ba0c176909d4579c71ead4b8c25e0352de0ca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyAV-Org/PyAV/blob/v19.0.1/CHANGELOG.rst
+https://github.com/imageio/imageio/blob/v2.38.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/av/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/imageio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-index 006cd2ee46d0..55da8d035731 100644
---- a/pkgs/development/python-modules/av/default.nix
-+++ b/pkgs/development/python-modules/av/default.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index ac008f45da4f..ea31a3c95c6a 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -43,14 +43,14 @@ in
  
-   # build-system
--  cython,
-+  cython_3_3,
-   setuptools,
- 
-   # nativeBuildInputs
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "av";
--  version = "17.0.1";
-+  version = "19.0.1";
+ buildPythonPackage rec {
+   pname = "imageio";
+-  version = "2.37.2";
++  version = "2.38.0";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -32,11 +32,11 @@ buildPythonPackage (finalAttrs: {
-     owner = "PyAV-Org";
-     repo = "PyAV";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IS+qSwvpNbhOazkgZh9hzzaTLxSgU7uZjGmaOIkhskc=";
-+    hash = "sha256-QH/cHXR6Vo/Bg5tiwq2Avjb0ITTBWodgpAgqJGpvzh4=";
+   src = fetchFromGitHub {
+     owner = "imageio";
+     repo = "imageio";
+     tag = "v${version}";
+-    hash = "sha256-8wKTcmnep67zBMYgd6Gpr3wRCIrzYaqfytL1o7iBNAk=";
++    hash = "sha256-gSQLSIDygNUUofKKdrAxIUJr859G1tdPKkMKZGP5wyY=";
    };
  
-   build-system = [
--    cython
-+    cython_3_3
-     setuptools
-   ];
- 
-@@ -78,14 +78,12 @@ buildPythonPackage (finalAttrs: {
-     "av.container"
-     "av._core"
-     "av.datasets"
--    "av.descriptor"
-     "av.dictionary"
-     "av.error"
-     "av.filter"
-     "av.format"
-     "av.frame"
-     "av.logging"
--    "av.option"
-     "av.packet"
-     "av.plane"
-     "av.stream"
+   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
