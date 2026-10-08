@@ -1,40 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.imageio: 2.37.2 -> 2.38.0
-Date: Thu, 08 Oct 2026 05:40:30 +0000
-Message-ID: <571616.patch.010ba0c17690@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.daft: fix pyav 19 compat
+Date: Thu, 08 Oct 2026 05:40:31 +0000
+Message-ID: <571616.patch.7f9765563709@nixpkgs.nixlore.dev>
 In-Reply-To: <571616@nixpkgs.nixlore.dev>
 References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/010ba0c176909d4579c71ead4b8c25e0352de0ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/7f9765563709fd322c33503100f7de07ea7fd5d9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/imageio/imageio/blob/v2.38.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/imageio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/daft/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index ac008f45da4f..ea31a3c95c6a 100644
---- a/pkgs/development/python-modules/imageio/default.nix
-+++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -43,14 +43,14 @@ in
+diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
+index 4dad1111c206..cbb957fa85b3 100644
+--- a/pkgs/development/python-modules/daft/default.nix
++++ b/pkgs/development/python-modules/daft/default.nix
+@@ -113,6 +113,11 @@ buildPythonPackage (finalAttrs: {
+       --replace-fail \
+         'chunks.into_remainder()' \
+         'Some(chunks.into_remainder())'
++  ''
++  # PyAV in 19.0 removed the metadata_encoding argument and now always encodes as UTF8 with surrogateescape
++  + ''
++    substituteInPlace daft/file/video.py \
++      --replace-fail ', metadata_encoding="utf-8"' ""
+   '';
  
- buildPythonPackage rec {
-   pname = "imageio";
--  version = "2.37.2";
-+  version = "2.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "imageio";
-     repo = "imageio";
-     tag = "v${version}";
--    hash = "sha256-8wKTcmnep67zBMYgd6Gpr3wRCIrzYaqfytL1o7iBNAk=";
-+    hash = "sha256-gSQLSIDygNUUofKKdrAxIUJr859G1tdPKkMKZGP5wyY=";
-   };
- 
-   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+   nativeBuildInputs = [
