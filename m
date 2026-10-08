@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.10.0 -> 1.15.1
-Date: Thu, 08 Oct 2026 16:54:00 +0000
-Message-ID: <571768.c6064834225@nixpkgs.nixlore.dev>
-In-Reply-To: <571768@nixpkgs.nixlore.dev>
-References: <571768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/all-hardware: add modules for a range of aarch64 chromebooks
+Date: Thu, 08 Oct 2026 16:55:16 +0000
+Message-ID: <571791.c6064856188@nixpkgs.nixlore.dev>
+In-Reply-To: <571791@nixpkgs.nixlore.dev>
+References: <571791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571768#issuecomment-6064834225
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571791#issuecomment-6064856188
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Todo:
+- Modules for google-trogdor (Qualcomm SC7180)
+- Check keyboard (Maybe needs `cros_ec_keyb`)
