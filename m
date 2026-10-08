@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dms-shell: 1.6.2 -> 1.6.3
-Date: Thu, 08 Oct 2026 17:16:52 +0000
-Message-ID: <571738.merged.1791479812@nixpkgs.nixlore.dev>
-In-Reply-To: <571738@nixpkgs.nixlore.dev>
-References: <571738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/modular-services: improve intro
+Date: Thu, 08 Oct 2026 17:18:49 +0000
+Message-ID: <571750.r5460397374@nixpkgs.nixlore.dev>
+In-Reply-To: <571750@nixpkgs.nixlore.dev>
+References: <571750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571738
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571750#pullrequestreview-5460397374
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c130bad36d827d09370e1db2ddce4d097abe840.
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
