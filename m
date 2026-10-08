@@ -1,75 +1,51 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Identify blocking issues and build failures for Git v3
-Date: Thu, 08 Oct 2026 15:22:26 +0000
-Message-ID: <571767.c6063162259@nixpkgs.nixlore.dev>
-In-Reply-To: <571767@nixpkgs.nixlore.dev>
-References: <571767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.10.0 -> 1.15.1
+Date: Thu, 08 Oct 2026 15:24:03 +0000
+Message-ID: <571768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571767#issuecomment-6063162259
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571768
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing to see what fails with `gitMinimal` and its tests as below, edited to add references to the causes of the failures.
+I set `CGO_ENABLED` to 0 to avoid the exporter attempting to find the libnvml.so.1. So this build will not include the ability to use the nvml collector.
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 847c87de24b991b6dacf9eb8fe8c2cd0b89d4c96 → 847c87de24b991b6dacf9eb8fe8c2cd0b89d4c96\*
+I'm not sure what the right choice is if we want to allow nvml collection, but this gets the package updated and working with the standard nvidia-smi usage.
 
-Expand this for a reproducible command.
-```sh
-npb --base 847c87de24b991b6dacf9eb8fe8c2cd0b89d4c96 --head 847c87de24b991b6dacf9eb8fe8c2cd0b89d4c96 --patch /dev/stdin -p gitMinimal -s x86_64-linux <<'PATCH'
-diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index 9c656cbfa85a..ff171f19aecc 100644
---- a/pkgs/by-name/gi/git/package.nix
-+++ b/pkgs/by-name/gi/git/package.nix
-@@ -56,7 +56,7 @@
-   cargo,
-   rustc,
-   nix-update-script,
--  withBreakingChanges ? false,
-+  withBreakingChanges ? true,
- }:
+## Things done
 
- assert osxkeychainSupport -> stdenv.hostPlatform.isDarwin;
-PATCH
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-✅ → ❌ · 5 packages
-All due to #571319
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-- `gitMinimal.tests.fetchTags`
-- `gitMinimal.tests.leave-git`
-- `gitMinimal.tests.submodule-deep`
-- `gitMinimal.tests.submodule-leave-git-deep`
-- `gitMinimal.tests.submodule-leave-git`
-
-✅ → 🚫 · 2 packages
-All due to #571330, #571745, #571765
-
-- `gitMinimal.tests.cached-prefetch-avoids-fetch`
-- `gitMinimal.tests.prefetch-git-no-add-path`
-
-✅ → ✅ · 13 packages
-- `gitMinimal.tests.buildbot-integration`
-- `gitMinimal.tests.collect-rev`
-- `gitMinimal.tests.describe-tag`
-- `gitMinimal.tests.dumb-http-signed-tag`
-- `gitMinimal.tests.rootDir`
-- `gitMinimal.tests.simple-tag`
-- `gitMinimal.tests.simple`
-- `gitMinimal.tests.sparseCheckoutNonConeMode`
-- `gitMinimal.tests.sparseCheckout`
-- `gitMinimal.tests.submodule-revision-count`
-- `gitMinimal.tests.submodule-simple`
-- `gitMinimal.tests.withGitConfig`
-- `gitMinimal`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571768
+base-commit: ce048a78b94a9ec72310a7a4e1a266f3451750aa
