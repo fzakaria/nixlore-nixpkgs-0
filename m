@@ -1,12 +1,12 @@
 From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Thu, 08 Oct 2026 16:13:03 +0000
-Message-ID: <537108.rc4221402046@nixpkgs.nixlore.dev>
-In-Reply-To: <537108.patch.44cddf92c432@nixpkgs.nixlore.dev>
-References: <537108@nixpkgs.nixlore.dev> <537108.patch.44cddf92c432@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 16:14:18 +0000
+Message-ID: <537108.rc4221413969@nixpkgs.nixlore.dev>
+In-Reply-To: <537108.rc4221402046@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev> <537108.rc4221402046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4221402046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4221413969
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/rust-lang/libz-sys/blob/2ce3271849d85329b668e0bac9f21427ecf8aef9/build.rs#L256
 > +  export LIBZ_SYS_STATIC="0"
 
-What about pkgsStatic? Would it break that?
+Or does it still take the static archive if that's what the pkgconf has?
