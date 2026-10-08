@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-bigquery-logging: 1.10.0 -> 1.11.0
-Date: Thu, 08 Oct 2026 21:31:35 +0000
-Message-ID: <571883.patch.0545c4be3089@nixpkgs.nixlore.dev>
-In-Reply-To: <571883@nixpkgs.nixlore.dev>
-References: <571883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: remove explicit strictDeps from buildRustPackage packages
+Date: Thu, 08 Oct 2026 21:33:03 +0000
+Message-ID: <571730.merged.1791495183@nixpkgs.nixlore.dev>
+In-Reply-To: <571730@nixpkgs.nixlore.dev>
+References: <571730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571883/commits/0545c4be3089b15a88d71ac9536673a2fa9a4f19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery-logging/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
-index f92a087f04e1..6effec4cb186 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery-logging/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-bigquery-logging";
--  version = "1.10.0";
-+  version = "1.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_bigquery_logging";
-     inherit (finalAttrs) version;
--    hash = "sha256-/uWxsAr51ZW68LWrAXcaTAWwO5zuRo0eA77GLJacWa8=";
-+    hash = "sha256-TGc9UA6WFQ6lundd0exDOXcszZmMGxng0tBsxVjq8xQ=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as 367c1d3b2bed603181f202d94fd5876ac58f502c.
