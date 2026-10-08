@@ -1,40 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.wgpu: 0.31.0 -> 0.32.0
-Date: Thu, 08 Oct 2026 05:40:37 +0000
-Message-ID: <571616.patch.8db596ac045c@nixpkgs.nixlore.dev>
-In-Reply-To: <571616@nixpkgs.nixlore.dev>
-References: <571616@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] python3Packages.boto3-stubs: 1.43.108 -> 1.43.109
+Date: Thu, 08 Oct 2026 05:40:41 +0000
+Message-ID: <571617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/8db596ac045cb16fc763317279384f53f0adad9d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571617
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pygfx/wgpu-py/blob/v0.32.0/CHANGELOG.md
----
- pkgs/development/python-modules/wgpu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/wgpu/default.nix b/pkgs/development/python-modules/wgpu/default.nix
-index 64833153c0ec..cf1bb998a6c5 100644
---- a/pkgs/development/python-modules/wgpu/default.nix
-+++ b/pkgs/development/python-modules/wgpu/default.nix
-@@ -39,14 +39,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "wgpu";
--  version = "0.31.0";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qy5tBlmA9mwEkk87WhIa5UxbXYNVFct6CrUWKm3Fy5s=";
-+    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
-   };
- 
-   postPatch =
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571617
+base-commit: 4e40d27304b9260b0ab7ba3b71c02ecd0b7e6df7
