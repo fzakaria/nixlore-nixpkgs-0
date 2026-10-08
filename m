@@ -1,19 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimobiledevice-glue: 1.3.2 -> 1.3.3
-Date: Thu, 08 Oct 2026 14:31:09 +0000
-Message-ID: <571514.r5458218627@nixpkgs.nixlore.dev>
-In-Reply-To: <571514@nixpkgs.nixlore.dev>
-References: <571514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
+Date: Thu, 08 Oct 2026 14:34:07 +0000
+Message-ID: <571402.rc4220291445@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571514#pullrequestreview-5458218627
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#discussion_r4220291445
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/godevccu/package.nix b/pkgs/by-name/go/godevccu/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "godevccu";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-lf7xCnUIUTsh23S5LYvyD4QxZ3VmpJsCDlog5dhOuYs=";
+> +  };
+> +
+> +  vendorHash = null;
+> +
+> +  ldflags = [ "-s" ];
 
-diff looks good, built on all platforms as well as all immediate revdeps on x86_64-linux. seems fine.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+@SuperSandro2000 What's the reason?
