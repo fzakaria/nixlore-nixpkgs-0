@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: fix dependencies
-Date: Thu, 08 Oct 2026 20:52:28 +0000
-Message-ID: <571740.r5462711101@nixpkgs.nixlore.dev>
-In-Reply-To: <571740@nixpkgs.nixlore.dev>
-References: <571740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl: use the CUTLASS DSLs license
+Date: Thu, 08 Oct 2026 20:54:43 +0000
+Message-ID: <571842.merged.1791492883@nixpkgs.nixlore.dev>
+In-Reply-To: <571842@nixpkgs.nixlore.dev>
+References: <571842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571740#pullrequestreview-5462711101
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571842
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thank you so much @jfly!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 721d1affd9099da2e5978350d83618de5de741d4.
