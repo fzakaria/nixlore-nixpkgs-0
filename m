@@ -2,14 +2,14 @@ From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libeconf: 0.8.4 -> 0.8.5
 Date: Thu, 08 Oct 2026 19:20:13 +0000
-Message-ID: <571358.c6067326941@nixpkgs.nixlore.dev>
+Message-ID: <571358.closed.1791487213@nixpkgs.nixlore.dev>
 In-Reply-To: <571358@nixpkgs.nixlore.dev>
 References: <571358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571358#issuecomment-6067326941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571358
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI looks stuck
+Closed without merging.
