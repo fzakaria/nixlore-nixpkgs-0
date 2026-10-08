@@ -1,103 +1,54 @@
-From: "corngood-bot" <corngood-bot@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] whisparr_3: init at 3.6.2-release.1727
-Date: Thu, 08 Oct 2026 12:59:24 +0000
-Message-ID: <571342.c6060408863@nixpkgs.nixlore.dev>
-In-Reply-To: <571342@nixpkgs.nixlore.dev>
-References: <571342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
+Date: Thu, 08 Oct 2026 12:59:30 +0000
+Message-ID: <571541.r5456941137@nixpkgs.nixlore.dev>
+In-Reply-To: <571541@nixpkgs.nixlore.dev>
+References: <571541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571342#issuecomment-6060408863
-X-GitHub-Login: corngood-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571541#pullrequestreview-5456941137
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+Looks good to me!
 
-Command: `nixpkgs-review pr 571342 --tests`
-Commit: [`fca943da6bf9665ffb4280ab7df45393c219d11a`](https://github.com/NixOS/nixpkgs/commit/fca943da6bf9665ffb4280ab7df45393c219d11a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fca943da6bf9665ffb4280ab7df45393c219d11a..pull/571342/head))
-Merge: [`993bf70245b1dc33954f7530db963984892a5ae6`](https://github.com/NixOS/nixpkgs/commit/993bf70245b1dc33954f7530db963984892a5ae6)
+`smartlog` in my nixpkgs checkout renders.
+```console
+$ /nix/store/d35ilij3k02z1l1ibyhpgx5ycvsdvszq-git-branchless-0.11.1/bin/git-branchless smartlog c8be431
+⋮
+◆ c8be431 13h (ᐅ master) git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
+```
 
-Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/37778158173/attempts/1
+Binary is linked dynamically against libgit2 and libz.
+```console
+$ libtree -p /nix/store/d35ilij3k02z1l1ibyhpgx5ycvsdvszq-git-branchless-0.11.1/bin/git-branchless
+/nix/store/d35ilij3k02z1l1ibyhpgx5ycvsdvszq-git-branchless-0.11.1/bin/git-branchless 
+└── /nix/store/r04g2avwnxqafway7jq0m8c26pqqfrw5-libgit2-1.9.7-lib/lib/libgit2.so.1.9 [runpath]
+    ├── /nix/store/wgw25d181h0qks7qsfp1bh7c5nd3f0s7-zlib-1.3.2/lib/libz.so.1 [runpath]
+    ├── /nix/store/cxd8d2vg70c3pa31v2473hphaa1v0j44-openssl-3.5.8/lib/libssl.so.3 [runpath]
+    │   ├── /nix/store/cxd8d2vg70c3pa31v2473hphaa1v0j44-openssl-3.5.8/lib/libcrypto.so.3 [runpath]
+    │   │   └── /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libpthread.so.0 [runpath]
+    │   └── /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libpthread.so.0 [runpath]
+    ├── /nix/store/cxd8d2vg70c3pa31v2473hphaa1v0j44-openssl-3.5.8/lib/libcrypto.so.3 [runpath]
+    ├── /nix/store/6vqggv3cdqkh098nm8brbs2mwhn6bciy-libssh2-1.11.1/lib/libssh2.so.1 [runpath]
+    │   ├── /nix/store/wgw25d181h0qks7qsfp1bh7c5nd3f0s7-zlib-1.3.2/lib/libz.so.1 [runpath]
+    │   ├── /nix/store/cxd8d2vg70c3pa31v2473hphaa1v0j44-openssl-3.5.8/lib/libssl.so.3 [runpath]
+    │   └── /nix/store/cxd8d2vg70c3pa31v2473hphaa1v0j44-openssl-3.5.8/lib/libcrypto.so.3 [runpath]
+    ├── /nix/store/7v8b5idfzwfl06hx6n0cvd5ikd5p0sbg-pcre2-10.48/lib/libpcre2-8.so.0 [runpath]
+    │   └── /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/libpthread.so.0 [runpath]
+    ├── /nix/store/dsamg7ahj9fxvxa2rpmlszpkavzf308r-llhttp-9.4.3/lib/libllhttp.so.9.4 [runpath]
+    └── /nix/store/h4wfwic161kxrr74jlzla5lsm28hgary-glibc-2.44-25/lib/librt.so.1 [runpath]
+```
 
----
-### `x86_64-linux`
+Static build also works when ignoring the (unused) `git` dependency.
+```nix
+pkgsStatic.git-branchless.override { git = ""; }
+# alternatively use git from the build host, but at the moment doCheck = false, so this won't be used either way
+pkgsStatic.git-branchless.override { git = pkgsBuildHost.git; }
+```
 
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :x: 1 package failed to build:
-
-- nixpkgs-manual.tests.manpage-urls
-
-  :white_check_mark: 2 tests built:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- whisparr_3.tests.whisparr_3
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- whisparr (whisparr_2)
-- whisparr_3
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :x: 2 packages failed to build:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- whisparr_3.tests.whisparr_3
-
-  :white_check_mark: 1 test built:
-
-- nixpkgs-manual.tests.manpage-urls
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- whisparr (whisparr_2)
-- whisparr_3
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- whisparr_3.tests.whisparr_3
-
-  :white_check_mark: 1 test built:
-
-- nixpkgs-manual.tests.manpage-urls
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- whisparr (whisparr_2)
-- whisparr_3
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- whisparr.tests.whisparr_2 (whisparr_2.tests.whisparr_2)
-- whisparr_3.tests.whisparr_3
-
-  :white_check_mark: 1 test built:
-
-- nixpkgs-manual.tests.manpage-urls
-
-  :white_check_mark: 3 packages built:
-
-- nixpkgs-manual
-- whisparr (whisparr_2)
-- whisparr_3
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
