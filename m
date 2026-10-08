@@ -1,15 +1,26 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 154.0.8037.97-1 -> 155.0.8059.39-1
-Date: Thu, 08 Oct 2026 20:13:36 +0000
-Message-ID: <571850.merged.1791490416@nixpkgs.nixlore.dev>
-In-Reply-To: <571850@nixpkgs.nixlore.dev>
-References: <571850@nixpkgs.nixlore.dev>
+Subject: nixos/envfs: enabling breaks systemd.debug_shell
+Date: Thu, 08 Oct 2026 20:13:44 +0000
+Message-ID: <571855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571850
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571855
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac3fa041e2867d4004cd8693ad02c8146d383c71.
+Since [4f4f18b9bb2c1de74137812d6738ab794d950664](https://github.com/NixOS/nixpkgs/commit/4f4f18b9bb2c1de74137812d6738ab794d950664)  systemd's debug_shell service tries to call `/bin/sh` directly (instead of a nix store path).
+
+Because `envfs` prevents this binary from being created by the activation script https://github.com/NixOS/nixpkgs/blob/0cbf08e9ce95b94ea012e3a25ade1fecc92e64c1/nixos/modules/tasks/filesystems/envfs.nix#L76
+
+And because `debug_shell.service` will start before `envfs` (or `envfs` might fail) the debug shell will fail.
+
+This is really annoying because `debug_shell` is really a life saver when it works.
+
+I'd be happy to submit a PR if you tell me how you would prefer this being fixed.
+
+@nikstur @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/571855
