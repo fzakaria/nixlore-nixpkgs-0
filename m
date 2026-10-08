@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: un-vendor libgit2 and libz, enable __structuredAttrs
-Date: Thu, 08 Oct 2026 14:50:20 +0000
-Message-ID: <571541.c6062511893@nixpkgs.nixlore.dev>
-In-Reply-To: <571541@nixpkgs.nixlore.dev>
-References: <571541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
+Date: Thu, 08 Oct 2026 15:05:42 +0000
+Message-ID: <571402.c6062817709@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571541#issuecomment-6062511893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#issuecomment-6062817709
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryango wants to merge this PR.
+> > Why update homematicip_local to a beta release?
+> 
+> we need [SukramJ/homematicip_local@e27dabf#diff-620444211a2e42badd6114507ea80b2964b7985a5fee4d79c68425bea98b5dc5](https://github.com/SukramJ/homematicip_local/commit/e27dabf8e99cbf73a7514c0085176abab6da8a9d#diff-620444211a2e42badd6114507ea80b2964b7985a5fee4d79c68425bea98b5dc5) tests/test_device_action.py to fix the build. I did not want to pick apart the patch.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bryango is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: bryango is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+We can disable the test instead.
