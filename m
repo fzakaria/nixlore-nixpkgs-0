@@ -1,49 +1,65 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] goobook: 3.5.2 -> 3.5.3 & add versionCheckHook
-Date: Thu, 08 Oct 2026 20:18:53 +0000
-Message-ID: <571859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] goobook: 3.5.2 -> 3.5.3
+Date: Thu, 08 Oct 2026 20:18:54 +0000
+Message-ID: <571859.patch.435a135cc586@nixpkgs.nixlore.dev>
+In-Reply-To: <571859@nixpkgs.nixlore.dev>
+References: <571859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571859/commits/435a135cc586ff9ac42e28fb709029eb672d71e7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/goobook/goobook/-/compare/3.5.3..3.5.2?from_project_id=194793
+https://gitlab.com/goobook/goobook/-/compare/3.5.2...3.5.3
 
-## Things done
+Fixes the build (simplejson pin) and the runtime, as 3.5.3 no longer uses
+pkg_resources and moves from the deprecated oauth2client to google-auth.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: claude-opus-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571859
-base-commit: ac3fa041e2867d4004cd8693ad02c8146d383c71
+ pkgs/by-name/go/goobook/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/goobook/package.nix b/pkgs/by-name/go/goobook/package.nix
+index 626a142b2e52..fa0922e96001 100644
+--- a/pkgs/by-name/go/goobook/package.nix
++++ b/pkgs/by-name/go/goobook/package.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "goobook";
+-  version = "3.5.2";
++  version = "3.5.3";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "goobook";
+     repo = "goobook";
+     tag = finalAttrs.version;
+-    hash = "sha256-gWmeRlte+lP7VP9gbPuMHwhVkx91wQ0GpQFQRLJ29h8=";
++    hash = "sha256-hBO3HfRtSZ0cN+QnK33zVZlp2/Ws265ddCuZSPBOlYs=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -29,14 +29,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonRelaxDeps = [
+     "google-api-python-client"
++    "google-auth-httplib2"
+     "pyxdg"
+     "setuptools"
++    "simplejson"
+   ];
+ 
+   dependencies = with python3Packages; [
+     google-api-python-client
++    google-auth
++    google-auth-httplib2
++    google-auth-oauthlib
+     simplejson
+-    oauth2client
+     setuptools
+     pyxdg
+   ];
