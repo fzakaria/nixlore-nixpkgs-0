@@ -1,49 +1,43 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] node-red: 4.1.15 -> 4.1.16
-Date: Thu, 08 Oct 2026 19:49:08 +0000
-Message-ID: <571844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] node-red: 4.1.15 -> 4.1.16
+Date: Thu, 08 Oct 2026 19:49:09 +0000
+Message-ID: <571844.patch.44763e8eb3d0@nixpkgs.nixlore.dev>
+In-Reply-To: <571844@nixpkgs.nixlore.dev>
+References: <571844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571844/commits/44763e8eb3d0b89826d383aa36ad59b848fa9ffc
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/node-red/node-red/blob/4.1.16/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571844
-base-commit: 2dbe9a511d252565c961d0e2bd291939364f771e
+ pkgs/by-name/no/node-red/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/no/node-red/package.nix b/pkgs/by-name/no/node-red/package.nix
+index ac9b5c2a6324..982f6ea56e0f 100644
+--- a/pkgs/by-name/no/node-red/package.nix
++++ b/pkgs/by-name/no/node-red/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "node-red";
+-  version = "4.1.15";
++  version = "4.1.16";
+ 
+   src = fetchFromGitHub {
+     owner = "node-red";
+     repo = "node-red";
+     tag = version;
+-    hash = "sha256-OFeR5ESPQ1SvJlD5i+y33NAbfPIemWEBc6elAC20Wqs=";
++    hash = "sha256-eAktmP5TLsxZxrrMIqgXTfv6CjZuxL/8TW/5siDic9o=";
+   };
+ 
+-  npmDepsHash = "sha256-D2y8K+FUbI5Phxut4+HzxBP1JfaujXGm5PRL3ALax2E=";
++  npmDepsHash = "sha256-L/UyMM8NHEcMtotTXEJAKg2BZSjCbDQRyBJLr7KrooY=";
+ 
+   postPatch =
+     let
