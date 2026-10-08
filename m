@@ -1,53 +1,97 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nbxplorer: 2.6.10 -> 2.6.17
-Date: Thu, 08 Oct 2026 20:26:24 +0000
-Message-ID: <571865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nbxplorer: 2.6.10 -> 2.6.17
+Date: Thu, 08 Oct 2026 20:26:25 +0000
+Message-ID: <571865.patch.2df6b0aff60d@nixpkgs.nixlore.dev>
+In-Reply-To: <571865@nixpkgs.nixlore.dev>
+References: <571865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571865/commits/2df6b0aff60d32f24eb35925fd0ef02979eac502
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I've tested the build using `nix build .#nbxplorer`.
-
-BTW: Not updating directly to [v2.6.19](https://github.com/btcpayserver/NBXplorer/releases/tag/v2.6.19) because I wasn't able to verify the gpg signature of Nicolas/Andrew for v2.6.19 (signed by GH). For `v2.6.17` the verification is passing.
-
-Updated using `nbxplorer/update.sh` script.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571865
-base-commit: 75110e1ecfe60d82d0c9926edb80482d8a160f22
+ pkgs/by-name/nb/nbxplorer/deps.json   | 24 ++++++++++++------------
+ pkgs/by-name/nb/nbxplorer/package.nix |  4 ++--
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/nb/nbxplorer/deps.json b/pkgs/by-name/nb/nbxplorer/deps.json
+index 57062185d053..1a56e0eb6061 100644
+--- a/pkgs/by-name/nb/nbxplorer/deps.json
++++ b/pkgs/by-name/nb/nbxplorer/deps.json
+@@ -6,13 +6,13 @@
+   },
+   {
+     "pname": "Microsoft.AspNetCore.JsonPatch",
+-    "version": "10.0.10",
+-    "hash": "sha256-NIFI6z2X1blS3ab3G/CgY42WuJULni5wTa4X8AMx1c0="
++    "version": "10.0.11",
++    "hash": "sha256-/5hoxKRU7e60Zeu6MzAjRk9VChL7I6CzFDz9I9aHGM0="
+   },
+   {
+     "pname": "Microsoft.AspNetCore.Mvc.NewtonsoftJson",
+-    "version": "10.0.10",
+-    "hash": "sha256-QlXe8Il3kcDQZTSZg3tCvW7c8ERix7lIWvYGSrrleNE="
++    "version": "10.0.11",
++    "hash": "sha256-xaVQXc2DlrhHoachCyxz9e1JoHYV2gkoV/jwHLQLPgg="
+   },
+   {
+     "pname": "Microsoft.Extensions.Logging.Abstractions",
+@@ -21,13 +21,13 @@
+   },
+   {
+     "pname": "NBitcoin",
+-    "version": "10.0.8",
+-    "hash": "sha256-SnJ60lhDv94oD0370ZyrvFG2LDJ0wkixNP1pIvcq8AA="
++    "version": "10.0.12",
++    "hash": "sha256-kxDd2BE1a6YI+I51JPFmBuIjkAHYl0mzGDpsHAKpDdg="
+   },
+   {
+     "pname": "NBitcoin.Altcoins",
+-    "version": "6.0.4",
+-    "hash": "sha256-BpXLxjmFf1JUud0Mwz/Zph0jPVqrEfa6KiMMnsOeIU8="
++    "version": "6.0.8",
++    "hash": "sha256-5rjdpwZ0m3RbxuABfCtEKh3LUy8eQvkUHKVThojj9Zw="
+   },
+   {
+     "pname": "NETStandard.Library.Ref",
+@@ -41,13 +41,13 @@
+   },
+   {
+     "pname": "Newtonsoft.Json",
+-    "version": "13.0.1",
+-    "hash": "sha256-K2tSVW4n4beRPzPu3rlVaBEMdGvWSv/3Q1fxaDh4Mjo="
++    "version": "13.0.3",
++    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
+   },
+   {
+     "pname": "Newtonsoft.Json",
+-    "version": "13.0.3",
+-    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
++    "version": "13.0.4",
++    "hash": "sha256-8JCB1FdAW681qXP6DFDWvycu1oPyVoxaYgpJ2pUvZSk="
+   },
+   {
+     "pname": "Newtonsoft.Json.Bson",
+diff --git a/pkgs/by-name/nb/nbxplorer/package.nix b/pkgs/by-name/nb/nbxplorer/package.nix
+index 46de2087242c..3cdbed39c418 100644
+--- a/pkgs/by-name/nb/nbxplorer/package.nix
++++ b/pkgs/by-name/nb/nbxplorer/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "nbxplorer";
+-  version = "2.6.10";
++  version = "2.6.17";
+ 
+   src = fetchFromGitHub {
+     owner = "btcpayserver";
+     repo = "NBXplorer";
+     tag = "v${version}";
+-    hash = "sha256-bAAEB1wIaWgDygk79bCuvkNDiPvgsUhVDqIrR3LMp7Q=";
++    hash = "sha256-HdTNHtmFsjhqfzYxBqob31NHJ10sdIqc6Iaqxe59IJI=";
+   };
+ 
+   projectFile = "NBXplorer/NBXplorer.csproj";
