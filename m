@@ -1,43 +1,37 @@
 From: "Bryan Honof" <bryanhonof@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] azure-cli: merge extension passthru.tests instead of replacing them
-Date: Thu, 08 Oct 2026 13:02:08 +0000
-Message-ID: <571719.patch.bf4a7ce6230a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] azure-cli: pass its python3 to extensions-manual.nix
+Date: Thu, 08 Oct 2026 13:02:09 +0000
+Message-ID: <571719.patch.7b9d67465e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <571719@nixpkgs.nixlore.dev>
 References: <571719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571719/commits/bf4a7ce6230ad85c10b52524eaee181519bc3920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571719/commits/7b9d67465e4fbe985a1aa0f04528622bbfe5a586
 X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extensions setting their own passthru.tests would otherwise drop the
-default azWithExtension test.
+Otherwise extensions-manual.nix receives the top-level python3, which
+differs from the interpreter the extensions are built with when
+azure-cli is overridden, breaking postInstall steps that refer to
+python3.sitePackages.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/az/azure-cli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/az/azure-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
-index d2dcbe674b93..69a2d734ca9e 100644
+index 69a2d734ca9e..209b2d172a88 100644
 --- a/pkgs/by-name/az/azure-cli/package.nix
 +++ b/pkgs/by-name/az/azure-cli/package.nix
-@@ -57,9 +57,14 @@ let
-           src = fetchurl { inherit url hash; };
-           passthru = {
-             updateScript = extensionUpdateScript { inherit pname; };
--            tests.azWithExtension = testAzWithExts [ self ];
-           }
--          // args.passthru or { };
-+          // args.passthru or { }
-+          // {
-+            tests = {
-+              azWithExtension = testAzWithExts [ self ];
-+            }
-+            // args.passthru.tests or { };
-+          };
-           meta = {
-             inherit description;
-             inherit (azure-cli.meta) platforms maintainers;
+@@ -120,7 +120,7 @@ let
+     name: ext: mkAzExtension (ext // { passthru.updateScript = [ ]; })
+   ) (builtins.fromJSON (builtins.readFile ./extensions-generated.json));
+   extensions-manual = callPackages ./extensions-manual.nix {
+-    inherit mkAzExtension;
++    inherit mkAzExtension python3;
+     python3Packages = python3.pkgs;
+   };
+   extensions = extensions-generated // extensions-manual;
