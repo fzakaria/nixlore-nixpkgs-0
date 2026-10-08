@@ -1,18 +1,28 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored copies of sqlite in Rust crates
-Date: Thu, 08 Oct 2026 10:48:02 +0000
-Message-ID: <570940.c6058191837@nixpkgs.nixlore.dev>
-In-Reply-To: <570940@nixpkgs.nixlore.dev>
-References: <570940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.graph-tool: 3.8 -> 3.9
+Date: Thu, 08 Oct 2026 11:09:16 +0000
+Message-ID: <570634.c6058553092@nixpkgs.nixlore.dev>
+In-Reply-To: <570634@nixpkgs.nixlore.dev>
+References: <570634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570940#issuecomment-6058191837
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570634#issuecomment-6058553092
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it's common practice to tag package maintainers about planned changes. I maintain two of the packages listed here, but I had no idea there was such an effort until I saw the relevant PRs by a non-maintainer. I would appreciate a heads-up for the first time.
+## `nixpkgs-review` result
 
-I wasn't entirely sure whether I should ping all maintainers of the packages, this list might contain a lot of false positives.
-But it probably makes sense.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570634`
+Commit: `7a16f2e1157874d0805806cb78601cf27fec247d`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.graph-tool
+- python313Packages.graph-tool
