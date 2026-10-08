@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zlib: CVE-2026-85091
-Date: Thu, 08 Oct 2026 12:36:16 +0000
-Message-ID: <571706.closed.1791462976@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 12:36:18 +0000
+Message-ID: <571706.reopened.1791462978@nixpkgs.nixlore.dev>
 In-Reply-To: <571706@nixpkgs.nixlore.dev>
 References: <571706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
