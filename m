@@ -1,20 +1,21 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.cuda-tile: fix gpuCheck
-Date: Thu, 08 Oct 2026 23:18:05 +0000
-Message-ID: <571916.patch.513ce3392fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.cuda-tile: load libcuda from the driver path
+Date: Thu, 08 Oct 2026 23:18:06 +0000
+Message-ID: <571916.patch.b55f3d9f8940@nixpkgs.nixlore.dev>
 In-Reply-To: <571916@nixpkgs.nixlore.dev>
 References: <571916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571916/commits/513ce3392fbfd3811f9e985e96e81738f438abcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571916/commits/b55f3d9f8940e66b086d700cd1af89791170d994
 X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add upstream's test dependencies, give cuTile a writable HOME for its kernel
-cache with writableTmpDirAsHomeHook, and run the benchmarks once as tests
-without timing them.
+cuTile loads `libcuda.so.1` by name, which the dynamic loader doesn't find
+outside of FHS dirs:
+
+    OSError: libcuda.so.1: cannot open shared object file: No such file or directory
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -22,42 +23,42 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/development/python-modules/cuda-tile/default.nix b/pkgs/development/python-modules/cuda-tile/default.nix
-index 222c16d2a24e..b18749cd634a 100644
+index b18749cd634a..7e4baa83da35 100644
 --- a/pkgs/development/python-modules/cuda-tile/default.nix
 +++ b/pkgs/development/python-modules/cuda-tile/default.nix
-@@ -18,8 +18,14 @@
-   dlpack,
- 
-   # tests
-+  cupy,
-+  numba-cuda,
-+  numpy,
-+  pytest-benchmark,
-+  pytest-env,
-   pytestCheckHook,
-   torch,
-+  writableTmpDirAsHomeHook,
- 
-   # passthru
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  addDriverRunpath,
+   config,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -31,6 +32,14 @@
    cuda-tile,
-@@ -107,10 +113,20 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
-   pythonImportsCheck = [ "cuda.tile" ];
- 
-   nativeCheckInputs = [
-+    cupy
-+    numba-cuda
-+    numpy
-+    pytest-benchmark
-+    pytest-env
-     pytestCheckHook
-     torch
-+    # cuTile fails to compile kernels if it cannot create its cache directory in $HOME
-+    writableTmpDirAsHomeHook
-   ];
- 
-+  # Run the benchmarks once as tests, without timing them
-+  pytestFlags = [ "--benchmark-disable" ];
+ }:
+ let
++  libCudaDir =
++    # `cuda_compat` provides a newer `libcuda.so` in its `compat` directory
++    if (cudaPackages.cuda_compat.meta.available or false) then
++      "${cudaPackages.cuda_compat}/compat"
++    # Else: the host driver library
++    else
++      "${addDriverRunpath.driverLink}/lib";
 +
-   # Tests require access to a physical GPU
-   doCheck = false;
- 
+   # https://github.com/NVIDIA/cutile-python/blob/v1.4.0/cmake/FetchXLAHeaders.cmake#L5-L6
+   xla = fetchFromGitHub {
+     owner = "openxla";
+@@ -78,6 +87,13 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
+   + ''
+     echo "${finalAttrs.version}" >src/cuda/tile/VERSION
+   ''
++  # `libcuda.so.1` is loaded by name, which the dynamic loader doesn't find outside of FHS dirs
++  + ''
++    substituteInPlace src/cuda/tile/_load_libcuda.py \
++      --replace-fail \
++        '_dll = CDLL("libcuda.so.1")' \
++        '_dll = CDLL("${libCudaDir}/libcuda.so.1")'
++  ''
+   # Use tileiras from Nixpkgs instead of searching for it in /usr/local/cuda*, which is the last place cuTile looks
+   # (after the nvidia-cuda-tileiras Python package, PATH, and $CUDA_HOME/bin).
+   + lib.optionalString cudaPackages.cuda_tileiras.meta.available ''
