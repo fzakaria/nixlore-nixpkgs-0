@@ -1,42 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.10.1 -> 0.11.2
-Date: Thu, 08 Oct 2026 12:10:57 +0000
-Message-ID: <566927.c6059556418@nixpkgs.nixlore.dev>
-In-Reply-To: <566927@nixpkgs.nixlore.dev>
-References: <566927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_12: 12.3.4 -> 12.9.0
+Date: Thu, 08 Oct 2026 17:02:08 +0000
+Message-ID: <566850.c6064974117@nixpkgs.nixlore.dev>
+In-Reply-To: <566850@nixpkgs.nixlore.dev>
+References: <566850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566927#issuecomment-6059556418
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566850#issuecomment-6064974117
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Hello @Scrumplex, it seems that this update caused the computed `pnpmDepsHash` when calling `fetchPnpmDeps` to change (at least for the `authelia` package).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+And more problematically, it seems we now get different hashes between platforms (see https://github.com/NixOS/nixpkgs/pull/568805#issuecomment-6063032125, which I did not test personnally).
 
-Command: `nixpkgs-review pr 566927`
-Commit: [`0fb04990a7366d0f3a8188d31444df64183333df`](https://github.com/NixOS/nixpkgs/commit/0fb04990a7366d0f3a8188d31444df64183333df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fb04990a7366d0f3a8188d31444df64183333df..pull/566927/head))
-Merge: [`5ab24b63e207b07bd19cecc2d59a43659e0e1d3d`](https://github.com/NixOS/nixpkgs/commit/5ab24b63e207b07bd19cecc2d59a43659e0e1d3d)
+See my findings in https://github.com/NixOS/nixpkgs/issues/571789#issuecomment-6064823977.
 
-Triggered by @airone01 (21955960)
-Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/37769545539/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- spotifast
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- spotifast
+Weirdly, I see that the nixpkgs-review runs done in this PR did not catch this. Maybe a bad cache reuse? (or I did something wrong in my testing, but I do not see what).
