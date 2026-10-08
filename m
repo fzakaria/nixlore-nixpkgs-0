@@ -1,130 +1,39 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.fzf-lua: 0.0.2708-1 -> 0.0.2711-1
+Subject: [PATCH 1/1] steelix: 0-unstable-2026-09-26 -> 0-unstable-2026-09-30
 Date: Thu, 08 Oct 2026 19:42:31 +0000
-Message-ID: <571836.c6067700036@nixpkgs.nixlore.dev>
-In-Reply-To: <571836@nixpkgs.nixlore.dev>
-References: <571836@nixpkgs.nixlore.dev>
+Message-ID: <571837.patch.d95c11959bbd@nixpkgs.nixlore.dev>
+In-Reply-To: <571837@nixpkgs.nixlore.dev>
+References: <571837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571836#issuecomment-6067700036
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571837/commits/d95c11959bbd2560225a5a512e7e4d8a8f473a30
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `76288e2671ec413e27c15e0bdd504a852ab6446f`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/st/steelix/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ✅ 31 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- lua55Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  ✅ 30 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- lua55Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-
----
-### `aarch64-darwin`
-
-  ✅ 31 packages built:
-
-- lua51Packages.fzf-lua
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- lua55Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luajitPackages.fzf-lua
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.advanced-git-search-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.atlas-nvim
-- vimPlugins.claude-fzf-history-nvim
-- vimPlugins.claude-fzf-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.himalaya-vim9
-- vimPlugins.just-nvim
-- vimPlugins.live-preview-nvim
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-scissors
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.perfanno-nvim
-- vimPlugins.solarized-osaka-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vimtex
-- vimPlugins.wiki-vim
-- vimPlugins.zk-nvim
-- vimPlugins.vectorcode-nvim
+diff --git a/pkgs/by-name/st/steelix/package.nix b/pkgs/by-name/st/steelix/package.nix
+index 8493a02bfd95..024631aab9a8 100644
+--- a/pkgs/by-name/st/steelix/package.nix
++++ b/pkgs/by-name/st/steelix/package.nix
+@@ -35,13 +35,13 @@ let
+   steelix-unwrapped = helix-unwrapped.overrideAttrs (
+     finalAttrs: _: {
+       pname = "steelix-unwrapped";
+-      version = "0-unstable-2026-09-26";
++      version = "0-unstable-2026-09-30";
+ 
+       src = fetchFromGitHub {
+         owner = "mattwparas";
+         repo = "helix";
+-        rev = "df595c7dc5729e2712c79dd2e35977e3474b3ec6";
+-        hash = "sha256-zWOzgArhg4PCgi8AMKLtcttBtchlQJay6atEpobCASk=";
++        rev = "ee451df4ff6b0f6416a128f26affc2052b0669c6";
++        hash = "sha256-pPQFqMoUvDFsCDBjEWzrxb6x+5YXY/ELD5CTl/Tf5N8=";
+       };
+ 
+       cargoDeps = rustPlatform.fetchCargoVendor {
