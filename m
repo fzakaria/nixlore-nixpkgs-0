@@ -1,54 +1,69 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gimp: gimp: heap buffer overflow in pcx export on oversized image dimensions
-Date: Thu, 08 Oct 2026 08:10:00 +0000
-Message-ID: <571645@nixpkgs.nixlore.dev>
+Subject: MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header
+Date: Thu, 08 Oct 2026 08:10:02 +0000
+Message-ID: <571646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571646
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2933)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2934)
 
-## [CVE-2026-106065](https://tracker.security.nixos.org/suggestions/by-id/49876) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-106065))
+## [CVE-2026-107159](https://tracker.security.nixos.org/suggestions/by-id/49914) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107159))
 
-**6.3 MEDIUM** | CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
+**7.1 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Adjacent (A)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Adjacent (A)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Gimp: gimp: heap buffer overflow in pcx export on oversized image dimensions**
-A heap-based buffer overflow was found in GIMP’s PCX export plug-in. For images with extremely large width and height, buffer allocation uses overflowing 32-bit width * height arithmetic while subsequent GEGL operations use the full extent, after integer overflow in size calculation
+**MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header**
+MiniUPnPd through 2.3.11 built with --strict contains a divide-by-zero vulnerability in ProcessSSDPData() that allows unauthenticated local network attackers to crash the daemon. Attackers can send a single multicast M-SEARCH datagram with MX: 0 and a known ST to port 1900, triggering SIGFPE and denying UPnP IGD service.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-106065 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2547456](https://bugzilla.redhat.com/show_bug.cgi?id=2547456) (`x_refsource_REDHAT`, `issue-tracking`)
+- [Patch Commit](https://github.com/miniupnp/miniupnp/commit/8f13b7a5843f5270db684099c0a083f98869636a) (`patch`)
+- https://github.com/miniupnp/miniupnp (`product`)
+- https://github.com/miniupnp/miniupnp/blob/miniupnpd_2_3_11/miniupnpd/minissdp.c#L1143-L1158 (`technical-description`)
+- https://github.com/miniupnp/miniupnp/blob/miniupnpd_2_3_11/miniupnpd/minissdp.c#L1281 (`technical-description`)
+- [VulnCheck Advisory: MiniUPnPd through 2.3.11 Divide-by-Zero DoS via SSDP M-SEARCH MX Header](https://www.vulncheck.com/advisories/miniupnpd-through-2.3.11-divide-by-zero-dos-via-ssdp-m-search-mx-header) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gimp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp+in%3Atitle+-%3E+in%3Atitle))
-- `gimp3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gimp3+in%3Atitle+-%3E+in%3Atitle))
-
-## Affected package maintainers
-
-@bddvlpr, @jtojnar
+- `miniupnpd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+miniupnpd+in%3Atitle+-%3E+in%3Atitle))
+- `miniupnpd-nftables` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+miniupnpd-nftables+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -56,4 +71,4 @@ A heap-based buffer overflow was found in GIMP’s PCX export plug-in. For image
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571645
+GitHub: https://github.com/NixOS/nixpkgs/issues/571646
