@@ -1,128 +1,56 @@
-From: "ak4nv" <ak4nv@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tela-icon-circle-theme: build failed
-Date: Thu, 08 Oct 2026 19:57:48 +0000
-Message-ID: <571849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 154.0.8037.97-1 -> 155.0.8059.39-1
+Date: Thu, 08 Oct 2026 19:58:50 +0000
+Message-ID: <571850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571849
-X-GitHub-Login: ak4nv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571850
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Same underlying changes as #571473
 
-- Stable (26.05)
+https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_086471744.html
 
-### Describe the bug
+This update includes 247 security fixes.
 
-Running phase: qtPreHook
-@nix { "action": "setPhase", "phase": "qtPreHook" }
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/fybz9f1yw6wsskjyvbs7xwzpwa64008f-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching script interpreter paths in install.sh
-install.sh: interpreter directive changed from "#!/usr/bin/env bash" to "/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash"
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-no Makefile or custom buildPhase, doing nothing
-Running phase: glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-Running phase: glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Installing 'Tela-circle'...
-gtk-update-icon-cache: Cache file created successfully.
-Installing 'Tela-circle-light'...
-gtk-update-icon-cache: Cache file created successfully.
-Installing 'Tela-circle-dark'...
-gtk-update-icon-cache: Cache file created successfully.
-Running phase: dropIconThemeCache
-@nix { "action": "setPhase", "phase": "dropIconThemeCache" }
-Running phase: fixupPhase
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-Symlinking parent icon themes...
-  theme: Tela-circle-dark
-    parent: hicolor	-> /nix/store/ksc280gm18kc0kg3l3qyr3as2vcrzygd-hicolor-icon-theme-0.18/share/icons/hicolor
-    parent: Adwaita	-> /nix/store/gg3mgbsb3ad1pvcjwcrbgsknv8jswqqp-adwaita-icon-theme-50.0/share/icons/Adwaita
-    parent: breeze	-> /nix/store/ck35vadaf9wz9idnq8j68pqlf5a5m84q-breeze-icons-6.26.0/share/icons/breeze
-  theme: Tela-circle-light
-    parent: hicolor	-> /nix/store/ksc280gm18kc0kg3l3qyr3as2vcrzygd-hicolor-icon-theme-0.18/share/icons/hicolor
-    parent: Adwaita	-> /nix/store/gg3mgbsb3ad1pvcjwcrbgsknv8jswqqp-adwaita-icon-theme-50.0/share/icons/Adwaita
-    parent: breeze	-> /nix/store/ck35vadaf9wz9idnq8j68pqlf5a5m84q-breeze-icons-6.26.0/share/icons/breeze
-  theme: Tela-circle
-    parent: hicolor	-> /nix/store/ksc280gm18kc0kg3l3qyr3as2vcrzygd-hicolor-icon-theme-0.18/share/icons/hicolor
-    parent: Adwaita	-> /nix/store/gg3mgbsb3ad1pvcjwcrbgsknv8jswqqp-adwaita-icon-theme-50.0/share/icons/Adwaita
-    parent: breeze	-> /nix/store/ck35vadaf9wz9idnq8j68pqlf5a5m84q-breeze-icons-6.26.0/share/icons/breeze
-checking for references to /build/ in /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07...
-patching script interpreter paths in /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07
-ERROR: noBrokenSymlinks: the symlink /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle-dark/symbolic/apps/xsi-addon-symbolic.svg points to a missing target: /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle-dark/symbolic/apps/application-x-addon-symbolic.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle/scalable/apps/org.xfce.appfinder.svg points to a missing target: /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle/scalable/apps/edit-find.svg
-ERROR: noBrokenSymlinks: the symlink /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle/symbolic/apps/xsi-addon-symbolic.svg points to a missing target: /nix/store/nvavydlhr5kylb41hl6ycjhy8jisi816-tela-circle-icon-theme-2026-07-07/share/icons/Tela-circle/symbolic/apps/application-x-addon-symbolic.svg
-ERROR: noBrokenSymlinks: found 3 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks
+CVEs:
+CVE-2026-106382 CVE-2026-106197 CVE-2026-106358 CVE-2026-106347 CVE-2026-102322 CVE-2026-106245 CVE-2026-106327 CVE-2026-106366 CVE-2026-106258 CVE-2026-106376 CVE-2026-106308 CVE-2026-106215 CVE-2026-106369 CVE-2026-106293 CVE-2026-106377 CVE-2026-106412 CVE-2026-106243 CVE-2026-106214 CVE-2026-106364 CVE-2026-106239 CVE-2026-106426 CVE-2026-106419 CVE-2026-106396 CVE-2026-106323 CVE-2026-106231 CVE-2026-106202 CVE-2026-106273 CVE-2026-106203 CVE-2026-106332 CVE-2026-106281 CVE-2026-106298 CVE-2026-106193 CVE-2026-106255 CVE-2026-106393 CVE-2026-106227 CVE-2026-106379 CVE-2026-106211 CVE-2026-106329 CVE-2026-106248 CVE-2026-106235 CVE-2026-106257 CVE-2026-106268 CVE-2026-106278 CVE-2026-106233 CVE-2026-106318 CVE-2026-106411 CVE-2026-106423 CVE-2026-106346 CVE-2026-106190 CVE-2026-106357 CVE-2026-106240 CVE-2026-106184 CVE-2026-106383 CVE-2026-106349 CVE-2026-106421 CVE-2026-106204 CVE-2026-106200 CVE-2026-106265 CVE-2026-106238 CVE-2026-106324 CVE-2026-106420 CVE-2026-106222 CVE-2026-106208 CVE-2026-106286 CVE-2026-106181 CVE-2026-106315 CVE-2026-106274 CVE-2026-106365 CVE-2026-106267 CVE-2026-106194 CVE-2026-106313 CVE-2026-106283 CVE-2026-106291 CVE-2026-106300 CVE-2026-106314 CVE-2026-106223 CVE-2026-106242 CVE-2026-106241 CVE-2026-106381 CVE-2026-106217 CVE-2026-106425 CVE-2026-106225 CVE-2026-106363 CVE-2026-106266 CVE-2026-106189 CVE-2026-106335 CVE-2026-106415 CVE-2026-106224 CVE-2026-106185 CVE-2026-106244 CVE-2026-106407 CVE-2026-106389 CVE-2026-106397 CVE-2026-106196 CVE-2026-106414 CVE-2026-106408 CVE-2026-106261 CVE-2026-106406 CVE-2026-106290 CVE-2026-106378 CVE-2026-106198 CVE-2026-106326 CVE-2026-106354 CVE-2026-106342 CVE-2026-106424 CVE-2026-106253 CVE-2026-106279 CVE-2026-106361 CVE-2026-106402 CVE-2026-106311 CVE-2026-106246 CVE-2026-106302 CVE-2026-106416 CVE-2026-106182 CVE-2026-106282 CVE-2026-106392 CVE-2026-106188 CVE-2026-106370 CVE-2026-106356 CVE-2026-106405 CVE-2026-106322 CVE-2026-106280 CVE-2026-106206 CVE-2026-106180 CVE-2026-106303 CVE-2026-106201 CVE-2026-106333 CVE-2026-106228 CVE-2026-106289 CVE-2026-106277 CVE-2026-106410 CVE-2026-106284 CVE-2026-106209 CVE-2026-106216 CVE-2026-106328 CVE-2026-106387 CVE-2026-106400 CVE-2026-106205 CVE-2026-106213 CVE-2026-106230 CVE-2026-106367 CVE-2026-106226 CVE-2026-106229 CVE-2026-106232 CVE-2026-106391 CVE-2026-106336 CVE-2026-106403 CVE-2026-106373 CVE-2026-106301 CVE-2026-106292 CVE-2026-106262 CVE-2026-106360 CVE-2026-106375 CVE-2026-106348 CVE-2026-106307 CVE-2026-106212 CVE-2026-106398 CVE-2026-106388 CVE-2026-106271 CVE-2026-106395 CVE-2026-106304 CVE-2026-106401 CVE-2026-106330 CVE-2026-106295 CVE-2026-106352 CVE-2026-106337 CVE-2026-106263 CVE-2026-106404 CVE-2026-106183 CVE-2026-106386 CVE-2026-106351 CVE-2026-106384 CVE-2026-106207 CVE-2026-106321 CVE-2026-106210 CVE-2026-106254 CVE-2026-106372 CVE-2026-106341 CVE-2026-106409 CVE-2026-106340 CVE-2026-106276 CVE-2026-106338 CVE-2026-106317 CVE-2026-106344 CVE-2026-106359 CVE-2026-106353 CVE-2026-106312 CVE-2026-106191 CVE-2026-106250 CVE-2026-106309 CVE-2026-106187 CVE-2026-106394 CVE-2026-106306 CVE-2026-106427 CVE-2026-106252 CVE-2026-106287 CVE-2026-106297 CVE-2026-106260 CVE-2026-106362 CVE-2026-106275 CVE-2026-106199 CVE-2026-106299 CVE-2026-106422 CVE-2026-106186 CVE-2026-106247 CVE-2026-106192 CVE-2026-106399 CVE-2026-106264 CVE-2026-106285 CVE-2026-106220 CVE-2026-106417 CVE-2026-106221 CVE-2026-106259 CVE-2026-106296 CVE-2026-106249 CVE-2026-106374 CVE-2026-106380 CVE-2026-106179 CVE-2026-106368 CVE-2026-106237 CVE-2026-106331 CVE-2026-106270 CVE-2026-106350 CVE-2026-106288 CVE-2026-106305 CVE-2026-106418 CVE-2026-106343 CVE-2026-106371 CVE-2026-106256 CVE-2026-106413 CVE-2026-106339 CVE-2026-106320 CVE-2026-106195 CVE-2026-106316 CVE-2026-106385 CVE-2026-106325 CVE-2026-106390 CVE-2026-106294 CVE-2026-106334 CVE-2026-106236 CVE-2026-106251 CVE-2026-106310 CVE-2026-106345 CVE-2026-106272 CVE-2026-106355 CVE-2026-106234 CVE-2026-106269
 
-### Steps to reproduce
+## Things done
 
-Installed as usual via flakes
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests] (`nix-build -A ungoogled nixos/tests/chromium.nix`).
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Expected behaviour
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Build a package
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.55, NixOS, 26.05 (Yarara), 26.05.20261008.7c8764b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/jcz1yfn2nm7ncqzzz414jzv0770g9sf9-nixpkgs/nixpkgs`
-
-### Notify maintainers
-
-
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/571849
+GitHub: https://github.com/NixOS/nixpkgs/pull/571850
+base-commit: ffe8ecc7b30c700256c0271523cf05a39835f8a4
