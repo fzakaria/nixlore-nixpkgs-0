@@ -1,19 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow: drop
-Date: Thu, 08 Oct 2026 04:31:21 +0000
-Message-ID: <571207.c6052277946@nixpkgs.nixlore.dev>
-In-Reply-To: <571207@nixpkgs.nixlore.dev>
-References: <571207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-chain: un-vendor libz, enable __structuredAttrs
+Date: Thu, 08 Oct 2026 04:31:39 +0000
+Message-ID: <571546.c6052282884@nixpkgs.nixlore.dev>
+In-Reply-To: <571546@nixpkgs.nixlore.dev>
+References: <571546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571207#issuecomment-6052277946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571546#issuecomment-6052282884
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Eval broken: https://hydra.nixos.org/build/348460073/step/1/log/tail
+## `nixpkgs-review` result
 
-hmmm this also broke eval a bit ago https://github.com/NixOS/nixpkgs/pull/565306
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-it seems CI doesn't evaluate the haskell package set?
+Command: `nixpkgs-review pr 571546 --tests`
+Commit: `386abe03802b86e5ab4aed537741e4a2832f5007`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- git-chain
