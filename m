@@ -1,35 +1,43 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pdm: fix makeWrapperArgs
-Date: Thu, 08 Oct 2026 18:09:19 +0000
-Message-ID: <571813.patch.4f87a3889cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] persepolis: fix makeWrapperArgs
+Date: Thu, 08 Oct 2026 18:09:20 +0000
+Message-ID: <571813.patch.2bbb2d5efe34@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/4f87a3889cea0593c357a4df4d095ae1715c5b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/2bbb2d5efe34df2ee3a85935875d495ee18a3d84
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pd/pdm/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/pe/persepolis/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
-index 7e61971f5038..61a5d40c1b05 100644
---- a/pkgs/by-name/pd/pdm/package.nix
-+++ b/pkgs/by-name/pd/pdm/package.nix
-@@ -69,7 +69,11 @@ python.pkgs.buildPythonApplication rec {
-     ]
-     ++ httpx.optional-dependencies.socks;
+diff --git a/pkgs/by-name/pe/persepolis/package.nix b/pkgs/by-name/pe/persepolis/package.nix
+index f07b52fad3dd..5910717951ab 100644
+--- a/pkgs/by-name/pe/persepolis/package.nix
++++ b/pkgs/by-name/pe/persepolis/package.nix
+@@ -31,14 +31,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   ];
  
--  makeWrapperArgs = [ "--set PDM_CHECK_UPDATE 0" ];
-+  makeWrapperArgs = [
-+    "--set"
-+    "PDM_CHECK_UPDATE"
-+    "0"
-+  ];
+   # feed args to wrapPythonApp
+-  makeWrapperArgs = [
+-    "--prefix PATH : ${
+-      lib.makeBinPath [
+-        ffmpeg
+-      ]
+-    }"
+-    "\${qtWrapperArgs[@]}"
+-  ];
++  preFixup = ''
++    makeWrapperArgs+=(
++      "--prefix" "PATH" ":" "${lib.makeBinPath [ ffmpeg ]}"
++      "''${qtWrapperArgs[@]}"
++    )
++  '';
  
-   # Silence network warning during pypaInstallPhase
-   # by disabling latest version check
+   propagatedBuildInputs = (
+     with python3.pkgs;
