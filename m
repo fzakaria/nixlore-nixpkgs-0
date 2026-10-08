@@ -1,49 +1,40 @@
-From: "adibhanna" <adibhanna@users.noreply.github.com>
+From: "Adib Hanna" <adibhanna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zennotes-desktop: 2.63.0 -> 2.64.0
-Date: Thu, 08 Oct 2026 21:28:54 +0000
-Message-ID: <571881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zennotes-desktop: 2.63.0 -> 2.64.0
+Date: Thu, 08 Oct 2026 21:28:55 +0000
+Message-ID: <571881.patch.5157ee8726a9@nixpkgs.nixlore.dev>
+In-Reply-To: <571881@nixpkgs.nixlore.dev>
+References: <571881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571881/commits/5157ee8726a97c1b67b43601619cdb677bf33f05
 X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update `zennotes-desktop` to v2.64.0. The diff changes only the version, npm dependency hash, and source hash from nixpkgs' 2.63.0 package; the managed-install substitution and build phases are untouched.
-
-Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.64.0
-
-Verification:
-
-- The source hash is the `fetchFromGitHub` tag tarball's: `nix store prefetch-file --unpack https://github.com/ZenNotes/zennotes/archive/refs/tags/v2.64.0.tar.gz`. The same command reproduces this package's current 2.63.0 hash for the v2.63.0 tag.
-- The npm dependency hash was computed by `prefetch-npm-deps` in the upstream [Nix update workflow](https://github.com/ZenNotes/zennotes/actions/runs/37846314968); for 2.63.0 that workflow's value equals the one in this package.
-- The upstream desktop Nix package [rebuilt on main](https://github.com/ZenNotes/zennotes/actions/runs/37846578426) at `91eb5c76`, including package layout, linked-library validation, and the headless smoke-launch step.
-- The exact nixpkgs derivation was not built locally. This PR relies on nixpkgs CI for that final source build.
-
-- Built on platform (exact nixpkgs derivation):
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`).
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other contributing docs.
-- [x] Upstream desktop package build-verified on x86_64-linux.
-
-[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571881
-base-commit: e6460dcc59d321448cab63407ce943038776c0dd
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+index e8d6cf82e77e..5ef300cb7f12 100644
+--- a/pkgs/by-name/ze/zennotes-desktop/package.nix
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -13,14 +13,14 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "zennotes-desktop";
+-  version = "2.63.0";
+-  npmDepsHash = "sha256-QpCWA7hLKT1EB5WQ0Alz7fia10+5Lv7lkiexBTU0jq8=";
++  version = "2.64.0";
++  npmDepsHash = "sha256-y7tEeV9F54LnHWswPyx01zvUxVgNkWWvIXe0qCVh9do=";
+ 
+   src = fetchFromGitHub {
+     owner = "ZenNotes";
+     repo = "zennotes";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cK8+muk0QZbyoOl9cnK8wLYO6sEg2CAybOqlHALDFtw=";
++    hash = "sha256-pTUPAzPB2KUzUS7pzxBhwQiVh/rMF5H0nvq3CX4GWfY=";
+   };
+ 
+   npmWorkspace = "apps/desktop";
