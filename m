@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 3.23.1 -> 3.24.0
-Date: Thu, 08 Oct 2026 00:43:59 +0000
-Message-ID: <571563.patch.4497118dcead@nixpkgs.nixlore.dev>
-In-Reply-To: <571563@nixpkgs.nixlore.dev>
-References: <571563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openloco: 26.04 -> 26.09, modernize
+Date: Thu, 08 Oct 2026 00:46:00 +0000
+Message-ID: <571556.c6049818332@nixpkgs.nixlore.dev>
+In-Reply-To: <571556@nixpkgs.nixlore.dev>
+References: <571556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571563/commits/4497118dceadf87c709742825a9352db3f287f25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571556#issuecomment-6049818332
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okteto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
-index de961c3c0020..f9d95e4c14e7 100644
---- a/pkgs/by-name/ok/okteto/package.nix
-+++ b/pkgs/by-name/ok/okteto/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "okteto";
--  version = "3.23.1";
-+  version = "3.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     tag = finalAttrs.version;
--    hash = "sha256-uy+1ahjaFwz3Mgt/BIPfAa9dFoE/WBmnIUPRYBLn8x8=";
-+    hash = "sha256-20//Aw7SZqy0R5+TpS+sNga6oM25dzs5WUAlLSlcaTQ=";
-   };
- 
--  vendorHash = "sha256-VVYIlrPrB5+RqW6lQa5NhKMpPjuu46tuRXluUqNiRvQ=";
-+  vendorHash = "sha256-bsK2hPpO82VHDmEx3PH64W1tBSi4eakC5BHB1yTYw14=";
- 
-   postPatch = ''
-     # Disable some tests that need file system & network access.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 571556`
+Commit: [`2d693616eb2a0a2fb73bcba274b2b78dcd644965`](https://github.com/NixOS/nixpkgs/commit/2d693616eb2a0a2fb73bcba274b2b78dcd644965) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d693616eb2a0a2fb73bcba274b2b78dcd644965..pull/571556/head))
+Merge: [`6fca75677638084edfa2823bd5bf69a21ad50a79`](https://github.com/NixOS/nixpkgs/commit/6fca75677638084edfa2823bd5bf69a21ad50a79)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/37708613147/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- openloco
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- openloco
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
