@@ -1,57 +1,84 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: remove dev outputs from requisites
-Date: Thu, 08 Oct 2026 11:53:17 +0000
-Message-ID: <571694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: remove dev outputs from requisites
+Date: Thu, 08 Oct 2026 11:53:18 +0000
+Message-ID: <571694.patch.cc9c073bd139@nixpkgs.nixlore.dev>
+In-Reply-To: <571694@nixpkgs.nixlore.dev>
+References: <571694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571694/commits/cc9c073bd1393ea898d6e35b77ed7f128e8b2d37
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this PR:
-```console
-$ nix-store -q --references "$(nix-build --no-out-link -A nodejs-slim)" | wc -l
-      39
-```
-With this PR:
-```console
-$ nix-store -q --references "$(nix-build --no-out-link -A nodejs-slim)" | wc -l
-      21
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Devin
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571694
-base-commit: 30e7dc8da132c9b262806878446eaf21cac6c2db
+ pkgs/development/web/nodejs/nodejs.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 5d5f8d45efd6..f83086d2dafa 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -187,6 +187,8 @@ let
+     inherit zstd;
+   });
+ 
++  sharedLibInputs = [ icu ] ++ builtins.attrValues sharedLibDeps;
++
+   copyLibHeaders = map (name: "${lib.getDev sharedLibDeps.${name}}/include/*") (
+     builtins.attrNames sharedLibDeps
+   );
+@@ -252,6 +254,14 @@ let
+         # Note: do not set TERM=dumb environment variable globally, it is used in
+         # test-ci-js test suite to skip tests that otherwise run fine.
+         NINJA = "TERM=dumb ninja";
++
++        # configure.py queries pkg-config for every --shared-* lib (and needs it
++        # for system-icu and shared abseil), then embeds the resulting -I/-L flags
++        # in config.gypi, i.e. process.config in bin/node, which would keep the
++        # -dev outputs in the runtime closure. The cc wrapper already passes these
++        # paths, so have pkgconf treat them as system paths and omit them.
++        PKG_CONFIG_SYSTEM_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" sharedLibInputs;
++        PKG_CONFIG_SYSTEM_LIBRARY_PATH = lib.makeSearchPathOutput "dev" "lib" sharedLibInputs;
+       }
+       // lib.optionalAttrs (!canExecute && !canEmulate) {
+         # these are used in the --cross-compiling case. see comment at postConfigure.
+@@ -263,11 +273,7 @@ let
+       # NB: technically, we do not need bash in build inputs since all scripts are
+       # wrappers over the corresponding JS scripts. There are some packages though
+       # that use bash wrappers, e.g. polaris-web.
+-      buildInputs = [
+-        bash
+-        icu
+-      ]
+-      ++ builtins.attrValues sharedLibDeps;
++      buildInputs = [ bash ] ++ sharedLibInputs;
+ 
+       nativeBuildInputs = [
+         installShellFiles
+@@ -325,14 +331,6 @@ let
+       ++ lib.concatMap (name: [
+         "--shared-${name}"
+         "--shared-${name}-libpath=${lib.getLib sharedLibDeps.${name}}/lib"
+-        /**
+-          Closure notes: we explicitly avoid specifying --shared-*-includes,
+-          as that would put the paths into bin/nodejs.
+-          Including pkg-config in build inputs would also have the same effect!
+-
+-          FIXME: the statement above is outdated, we have to include pkg-config
+-          in build inputs for system-icu.
+-        */
+       ]) (builtins.attrNames sharedLibDeps);
+ 
+       configurePlatforms = [ ];
+@@ -554,6 +552,8 @@ let
+             "npm"
+           ]
+           ++ lib.optional bundlesCorepack "corepack";
++          # See PKG_CONFIG_SYSTEM_INCLUDE_PATH.
++          disallowedRequisites = map (dep: dep.dev) (lib.filter (dep: dep ? dev) sharedLibInputs);
+         };
+         corepack = {
+           disallowedReferences = [
