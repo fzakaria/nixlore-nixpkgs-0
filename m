@@ -1,19 +1,28 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neverball: update to 1.7.0-alpha.3 and add Darwin support
-Date: Mon, 05 Oct 2026 18:11:26 +0000
-Message-ID: <521749.r5418752390@nixpkgs.nixlore.dev>
-In-Reply-To: <521749@nixpkgs.nixlore.dev>
-References: <521749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] copr-cli: init at 2.5
+Date: Thu, 08 Oct 2026 08:59:29 +0000
+Message-ID: <521630.c6056414596@nixpkgs.nixlore.dev>
+In-Reply-To: <521630@nixpkgs.nixlore.dev>
+References: <521630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521749#pullrequestreview-5418752390
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521630#issuecomment-6056414596
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Current signed candidate `a51bd51620d62399071133707bb6d6473d807bfa` includes two source-verified repairs:
 
-Sorry I never got back to this. Looks okay to me. I don't know whether Nixpkgs has any sort of policy re: updating from a stable to an alpha like this, though.
+- Koji's installed library files require both LGPL-2.1-only and GPL-2.0-or-later metadata. The earlier CLI review's GPL claim about `cli/koji` was incorrect; `koji/arch.py` and `koji/rpmdiff.py` confirm the GPL component.
+- Supply `wget` as a PATH fallback for `download-build`, add Koji's RPM Python binding and import checks for `koji.arch`/`koji.rpmdiff`, and remove server-only `koji-sweep-db` because its required `kojihub` modules are absent from the pinned PyPI distribution.
 
-Reviewed-by: Rhys-T <Rhys-T@users.noreply.github.com>
+Scoped treefmt, Nix parsing, signed normal publication/readback and [native Nixpkgs checks](https://github.com/NixOS/nixpkgs/actions/runs/37898003948) passed. A full successor Codex CLI comparison against `06253f9a5460148b720b1e60a27114736efef43a` completed without actionable findings (actual model `gpt-5.6-sol`); this is separate from the unanswered native GitHub review.
+
+[Hosted qualification 37898302545](https://github.com/caniko/nixpkgs-review-gha/actions/runs/37898302545) **passed on exact repaired head `a51bd51620d62399071133707bb6d6473d807bfa`** for x86_64-linux, aarch64-linux and aarch64-darwin. Each system built all **ten expected Copr/Koji package and dist outputs**, with empty failed/broken/nonexistent lists. Actual worker logs ran both Python 3.13 and 3.14 import checks for `koji`, `koji.arch` and `koji.rpmdiff`, proving the RPM binding loads. Copr CLI's output references include the wget runtime fallback. All per-system/final artifacts match provider SHA-256 digests; successful cache publication and exact anonymous narinfo readback cover all thirty reported outputs. Changed-package discovery and explicit additions remained enabled. Actual checkout logs and the synthetic merge's verified parents bind integration `b35f8424b27594ddc191a2d3ba140c11ba9e1c12` to target `06253f9a5460148b720b1e60a27114736efef43a` and this head; the reported PR base is distinct from that actual checkout target. This is recorded package/import/cache qualification; upstream unit suites, manual network/service execution and NAR restore integrity are not claimed.
+
+@codex review
+
+Please review the complete candidate at `a51bd51620d62399071133707bb6d6473d807bfa` against current `master` (observed `3452a8f1be40fab5fd5c2dbafc815ee37935c95b`), including every package and supporting file. This updates the existing pending request in place; no duplicate request is posted.
+
+AI-assisted maintenance and text: OpenCode (GPT-6.1 Sol); source diagnostics: Codex CLI (gpt-5.6-sol).
