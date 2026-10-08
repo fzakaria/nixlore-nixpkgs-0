@@ -1,51 +1,51 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.10.0 -> 1.15.1
-Date: Thu, 08 Oct 2026 15:24:03 +0000
-Message-ID: <571768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-nvidia-gpu-exporter: 1.10.0 -> 1.15.1
+Date: Thu, 08 Oct 2026 15:24:04 +0000
+Message-ID: <571768.patch.3e3e750a5adf@nixpkgs.nixlore.dev>
+In-Reply-To: <571768@nixpkgs.nixlore.dev>
+References: <571768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571768/commits/3e3e750a5adfefbb43299968e4317c8fb58e0658
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I set `CGO_ENABLED` to 0 to avoid the exporter attempting to find the libnvml.so.1. So this build will not include the ability to use the nvml collector.
-
-I'm not sure what the right choice is if we want to allow nvml collection, but this gets the package updated and working with the standard nvidia-smi usage.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571768
-base-commit: ce048a78b94a9ec72310a7a4e1a266f3451750aa
+ .../pr/prometheus-nvidia-gpu-exporter/package.nix    | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
+index 859f3e9d9ac0..5c6e5b0f0c85 100644
+--- a/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-nvidia-gpu-exporter/package.nix
+@@ -1,21 +1,23 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "prometheus-nvidia-gpu-exporter";
+-  version = "1.10.0";
++  version = "1.15.1";
++
++  env.CGO_ENABLED = 0;
+ 
+   src = fetchFromGitHub {
+     owner = "utkuozdemir";
+     repo = "nvidia_gpu_exporter";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-dE5ERAOocAJnYjWmF057ifPBhDGK41p7cGl+rX2IzRg=";
++    hash = "sha256-75azonvsJ9fZSp9ht8ZUj4XmkmfsSRl2pp0jfBSEFiI=";
+   };
+ 
+-  vendorHash = "sha256-6eX+SVm6+/NWuNRD2MkJaDNi9YwJnojx9Df+o1km88I=";
++  vendorHash = "sha256-9CPuhBDi8PnYyFYmW5XbutpRrA7ukPDiXCH4+94b9/o=";
+ 
+   ldflags = [
+     "-s"
