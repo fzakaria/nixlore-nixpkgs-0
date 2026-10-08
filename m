@@ -1,31 +1,51 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] so: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 13:38:16 +0000
-Message-ID: <571730.patch.fcb73195365b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] solana-cli: remove redundant strictDeps, use finalAttrs
+Date: Thu, 08 Oct 2026 13:38:17 +0000
+Message-ID: <571730.patch.718c406487bf@nixpkgs.nixlore.dev>
 In-Reply-To: <571730@nixpkgs.nixlore.dev>
 References: <571730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/fcb73195365b2c7fae1b4fb7e2902e876454d7d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/718c406487bf6d991db2907860acf3d3051c9548
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/so/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/so/solana-cli/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/so/so/package.nix b/pkgs/by-name/so/so/package.nix
-index 7b7b5cda708f..be47a7678ca0 100644
---- a/pkgs/by-name/so/so/package.nix
-+++ b/pkgs/by-name/so/so/package.nix
-@@ -34,8 +34,6 @@ let
-       libiconv
-     ];
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index 7a76280783b9..c298a02013f3 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -36,20 +36,19 @@ let
+   version = "4.0.3";
+   hash = "sha256-lbkuywAuLeTIoe/5zbKmxCbnNcEx96BiX6ftNJHutZE=";
+ in
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "solana-cli";
+   inherit version;
  
--    strictDeps = true;
--
-     passthru = {
-       tests = {
-         version = testers.testVersion {
+   src = fetchFromGitHub {
+     owner = "anza-xyz";
+     repo = "agave";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     inherit hash;
+   };
+ 
+   cargoHash = "sha256-lQl8q0xMpXOmUirqL3Eyb4JcmYGSZK6pPMxQHOav9Zk=";
+ 
+-  strictDeps = true;
+   cargoBuildFlags = map (n: "--bin=${n}") solanaPkgs;
+ 
+   env = {
+@@ -124,4 +123,4 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   passthru.updateScript = nix-update-script { };
+-}
++})
