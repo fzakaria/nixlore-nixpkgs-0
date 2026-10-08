@@ -1,50 +1,64 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] thrift: fix build on darwin
-Date: Thu, 08 Oct 2026 06:46:08 +0000
-Message-ID: <571623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thrift: fix cross build
+Date: Thu, 08 Oct 2026 06:46:09 +0000
+Message-ID: <571623.patch.87d3f2c7b108@nixpkgs.nixlore.dev>
+In-Reply-To: <571623@nixpkgs.nixlore.dev>
+References: <571623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571623/commits/87d3f2c7b108feee41be63129497e2a15167b9f8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR https://github.com/NixOS/nixpkgs/pull/566086 needed additional changes in order to work; otherwise we got
-https://hydra.nixos.org/build/348442200/step/1/log/tail
-
-## Things done
-
-- Built on platform:
-  - [x] (no rebuild) x86_64-linux
-  - [x] (no rebuild) aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5cf2644c4f842a634750bf2c2b49c74ab2e8f5f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571623
-base-commit: 7c8764b7c7b09b34f632464276218ef9090eaa11
+ pkgs/by-name/th/thrift/package.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
+index 75cfb84a482d..3ea420825628 100644
+--- a/pkgs/by-name/th/thrift/package.nix
++++ b/pkgs/by-name/th/thrift/package.nix
+@@ -12,6 +12,7 @@
+   bison,
+   flex,
+   ctestCheckHook,
++  buildPackages,
+   static ? stdenv.hostPlatform.isStatic,
+ }:
+ 
+@@ -26,6 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+o/2exHsunjQBGjXrNQ1pQ5TKV53++qCxIMeVyOh5QY=";
+   };
+ 
++  postPatch = lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
++    # Compiling the tests doesn't work for cross builds.
++    substituteInPlace lib/py/CMakeLists.txt \
++      --replace-fail 'COMMAND ''${THRIFT_COMPILER} --gen py test/test_thrift_file/TestServer.thrift' ""
++  '';
++
+   # Workaround to make the Python wrapper not drop this package:
+   # pythonFull.buildEnv.override { extraLibs = [ thrift ]; }
+   pythonPath = [ ];
+@@ -35,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     flex
+     pkg-config
+-    (python3.withPackages (
++    (buildPackages.python3.withPackages (
+       ps:
+       with ps;
+       [
+@@ -74,7 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # FIXME: Fails to link in static mode with undefined reference to
+     # `boost::unit_test::unit_test_main(bool (*)(), int, char**)'
+-    (lib.cmakeBool "BUILD_TESTING" (!static))
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++    # Building tutorials requires running thrift.
++    (lib.cmakeBool "BUILD_TUTORIALS" (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+   ];
+ 
+   disabledTests = [
