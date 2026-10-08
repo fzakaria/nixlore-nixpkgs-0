@@ -1,27 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Thu, 08 Oct 2026 13:37:01 +0000
-Message-ID: <571418.rc4219620012@nixpkgs.nixlore.dev>
-In-Reply-To: <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev> <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-gtk-theme: init at 0-unstable-2025-10-15
+Date: Thu, 08 Oct 2026 13:37:02 +0000
+Message-ID: <571531.c6061093951@nixpkgs.nixlore.dev>
+In-Reply-To: <571531@nixpkgs.nixlore.dev>
+References: <571531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4219620012
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571531#issuecomment-6061093951
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    libxkbcommon
-> +    libx11
-> +    libxcb
-> +    libxcursor
-> +    libxi
-> +    wayland
-> +    vulkan-loader
-> +  ];
+## `nixpkgs-review` result
 
-These libs are only needed at runtime; they don't need to be available at build time.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571531`
+Commit: `8c98048a1405a12f70a0bc6a65b1116e0011623a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-gtk-theme
