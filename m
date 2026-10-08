@@ -1,70 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opensubdiv: cleanup, fix build on CUDA 13
-Date: Thu, 08 Oct 2026 19:46:23 +0000
-Message-ID: <571724.c6067763878@nixpkgs.nixlore.dev>
-In-Reply-To: <571724@nixpkgs.nixlore.dev>
-References: <571724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl: use the CUTLASS DSLs license
+Date: Thu, 08 Oct 2026 19:46:36 +0000
+Message-ID: <571842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571724#issuecomment-6067763878
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571842
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes licenses used for nvidia-cutlass-dsl and cuda-bindings.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 571724`
-Commit: `f3f281df22ff3d5151cfdf9d20b4e3176e2d46a1`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 12 packages built:
-
-- opensubdiv
-- python313Packages.openusd
-- openusd
-- blender-oneapi
-- blender
-- f3d
-- blendfarm
-- python314Packages.f3d
-- exhibit
-- python313Packages.f3d
-- python314Packages.openusd
-- vtk_9_6
-
----
-### `aarch64-linux`
-
-  ✅ 11 packages built:
-
-- opensubdiv
-- python313Packages.openusd
-- blender
-- openusd
-- python314Packages.openusd
-- vtk_9_6
-- python313Packages.f3d
-- f3d
-- python314Packages.f3d
-- exhibit
-- blendfarm
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 9 packages built:
-
-- opensubdiv
-- python314Packages.openusd
-- blender
-- python313Packages.openusd
-- openusd
-- python313Packages.f3d
-- python314Packages.f3d
-- f3d
-- vtk_9_6
+GitHub: https://github.com/NixOS/nixpkgs/pull/571842
+base-commit: 0cbf08e9ce95b94ea012e3a25ade1fecc92e64c1
