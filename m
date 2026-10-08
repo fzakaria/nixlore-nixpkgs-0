@@ -1,32 +1,29 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-graph: 2.52.0 -> 2.54.0
-Date: Thu, 08 Oct 2026 19:20:20 +0000
-Message-ID: <571833.patch.381594f22a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pydantic-ai-slim: 2.52.0 -> 2.54.0
+Date: Thu, 08 Oct 2026 19:20:21 +0000
+Message-ID: <571833.patch.f4d26852af63@nixpkgs.nixlore.dev>
 In-Reply-To: <571833@nixpkgs.nixlore.dev>
 References: <571833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571833/commits/381594f22a8766ea0b537e21f25e8d679e3b1cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571833/commits/f4d26852af63af59fefcd495d38e7158b5759bd7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pydantic-ai/compare/v2.52.0...v2.54.0
-
-Changelog: https://github.com/pydantic/pydantic-ai/releases/tag/v2.54.0
 ---
- pkgs/development/python-modules/pydantic-graph/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-ai-slim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
-index 4d10994eb5ec..1eb696ddea0a 100644
---- a/pkgs/development/python-modules/pydantic-graph/default.nix
-+++ b/pkgs/development/python-modules/pydantic-graph/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/pydantic-ai-slim/default.nix b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+index c9f5633a1159..22c7344ddd42 100644
+--- a/pkgs/development/python-modules/pydantic-ai-slim/default.nix
++++ b/pkgs/development/python-modules/pydantic-ai-slim/default.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pydantic-graph";
+   pname = "pydantic-ai-slim";
 -  version = "2.52.0";
 +  version = "2.54.0";
    pyproject = true;
@@ -39,4 +36,4 @@ index 4d10994eb5ec..1eb696ddea0a 100644
 +    hash = "sha256-fkE2rww4xoJgeGCF/MP4ijZySTcU411NriIVa7w6NXs=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
+   sourceRoot = "${finalAttrs.src.name}/pydantic_ai_slim";
