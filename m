@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] autopush-rs: remove redundant __structuredAttrs
-Date: Thu, 08 Oct 2026 20:46:30 +0000
-Message-ID: <571869.patch.f6ddb03c271e@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] aw-watcher-steam: remove redundant __structuredAttrs
+Date: Thu, 08 Oct 2026 20:46:31 +0000
+Message-ID: <571869.patch.4f9d3a932d91@nixpkgs.nixlore.dev>
 In-Reply-To: <571869@nixpkgs.nixlore.dev>
 References: <571869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/f6ddb03c271efec597efe3fe5265b2240b6bc609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/4f9d3a932d9174f351a99277987887f14f02344f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autopush-rs/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/aw/aw-watcher-steam/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/au/autopush-rs/package.nix b/pkgs/by-name/au/autopush-rs/package.nix
-index 56f1a5cf2e9f..f0f4a5d7e6c9 100644
---- a/pkgs/by-name/au/autopush-rs/package.nix
-+++ b/pkgs/by-name/au/autopush-rs/package.nix
-@@ -24,8 +24,6 @@ let
-       pname = "fernet_key";
-       inherit version src;
+diff --git a/pkgs/by-name/aw/aw-watcher-steam/package.nix b/pkgs/by-name/aw/aw-watcher-steam/package.nix
+index 791bd9909a21..c3761b792fe4 100644
+--- a/pkgs/by-name/aw/aw-watcher-steam/package.nix
++++ b/pkgs/by-name/aw/aw-watcher-steam/package.nix
+@@ -9,7 +9,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "aw-watcher-steam";
+   version = "0-unstable-2025-06-16";
+   pyproject = true;
+-  __structuredAttrs = true;
  
--      __structuredAttrs = true;
--
-       format = "other";
- 
-       # this would run the upstream docker makefile
+   src = fetchFromGitHub {
+     owner = "Edwardsoen";
