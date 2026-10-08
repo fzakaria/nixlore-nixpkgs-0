@@ -1,32 +1,24 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tartube: fix license
-Date: Thu, 08 Oct 2026 10:09:13 +0000
-Message-ID: <571671.patch.e1921955bf1b@nixpkgs.nixlore.dev>
-In-Reply-To: <571671@nixpkgs.nixlore.dev>
-References: <571671@nixpkgs.nixlore.dev>
+Subject: Re: containers of NixOS tests cannot ssh into another container
+Date: Thu, 08 Oct 2026 10:09:44 +0000
+Message-ID: <571668.c6057568321@nixpkgs.nixlore.dev>
+In-Reply-To: <571668@nixpkgs.nixlore.dev>
+References: <571668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571671/commits/e1921955bf1be1d96be330303117c21c37e0192b
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571668#issuecomment-6057568321
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/ta/tartube/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+More info:
 
-diff --git a/pkgs/by-name/ta/tartube/package.nix b/pkgs/by-name/ta/tartube/package.nix
-index dc03f0e92fe5..e7b9f6b9908f 100644
---- a/pkgs/by-name/ta/tartube/package.nix
-+++ b/pkgs/by-name/ta/tartube/package.nix
-@@ -72,7 +72,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = {
-     description = "GUI front-end for youtube-dl";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.lgpl21Plus;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ mkg20001 ];
-     homepage = "https://tartube.sourceforge.io/";
+- You can still reproduce this issue if you remove `systemd.services.wait-ssh-to-remote` and then add `local.succeed("ssh remote true")` to the end of `testScript`.  This way, you get a quick test failure instead of timeout.  (I do not manage to get error logs this way though.)
+- `nix build .#timeout` fails
+- Interactive test passes
+  - `nix build -L .#timeout.driverInteractive`
+  - `sudo ./result/bin/nixos-test-driver`
+  - `start_all()`
+  - `local.wait_for_unit("default.target")`
+  - `local.succeed("ssh remote true")`
