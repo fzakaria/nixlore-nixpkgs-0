@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_27: 1.27.1 -> 1.27.2
-Date: Thu, 08 Oct 2026 18:36:02 +0000
-Message-ID: <571792.r5461245068@nixpkgs.nixlore.dev>
-In-Reply-To: <571792@nixpkgs.nixlore.dev>
-References: <571792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keka: 1.6.7 -> 1.6.8
+Date: Thu, 08 Oct 2026 18:36:12 +0000
+Message-ID: <571716.r5461246780@nixpkgs.nixlore.dev>
+In-Reply-To: <571716@nixpkgs.nixlore.dev>
+References: <571716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571792#pullrequestreview-5461245068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571716#pullrequestreview-5461246780
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
