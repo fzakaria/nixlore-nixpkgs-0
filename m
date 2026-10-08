@@ -1,17 +1,23 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "kalishxern" <kalishxern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.28.0 -> 0.29.0
-Date: Thu, 08 Oct 2026 20:21:25 +0000
-Message-ID: <571318.r5462391999@nixpkgs.nixlore.dev>
-In-Reply-To: <571318@nixpkgs.nixlore.dev>
-References: <571318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
+Date: Thu, 08 Oct 2026 20:33:56 +0000
+Message-ID: <571224.rc4223854212@nixpkgs.nixlore.dev>
+In-Reply-To: <571224.rc4223277436@nixpkgs.nixlore.dev>
+References: <571224@nixpkgs.nixlore.dev> <571224.rc4223277436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571318#pullrequestreview-5462391999
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224#discussion_r4223854212
+X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+> @@ -144,12 +144,21 @@
+>        "--with-sqlite3=${sqlite.dev}"
+>      ];
+>  
+> -    installTargets = [ "install-3" ];
+> +    # The upstream `install-3` target can fail when the library directory does
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+I reverted the explicit `installPhase`. I added `enableParallelInstalling = false` and created the directory in `preInstall` as requested.
