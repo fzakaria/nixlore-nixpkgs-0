@@ -1,65 +1,148 @@
-From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libfort: init at 0.5.2
-Date: Thu, 08 Oct 2026 15:49:47 +0000
-Message-ID: <571773.patch.3adaaad0fdb1@nixpkgs.nixlore.dev>
-In-Reply-To: <571773@nixpkgs.nixlore.dev>
-References: <571773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] opensubdiv: cleanup, fix build on CUDA 13
+Date: Thu, 08 Oct 2026 15:49:56 +0000
+Message-ID: <571724.c6063706228@nixpkgs.nixlore.dev>
+In-Reply-To: <571724@nixpkgs.nixlore.dev>
+References: <571724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571773/commits/3adaaad0fdb172a4a4f4e065a70942a92f053bbf
-X-GitHub-Login: arntanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571724#issuecomment-6063706228
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libfort/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/li/libfort/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libfort/package.nix b/pkgs/by-name/li/libfort/package.nix
-new file mode 100644
-index 000000000000..2d9a6547a2a0
---- /dev/null
-+++ b/pkgs/by-name/li/libfort/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  glibcLocales,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "libfort";
-+  version = "0.5.2";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "seleznevae";
-+    repo = "libfort";
-+    tag = "v0.5.2";
-+    hash = "sha256-BtezW2cWiSrm8luZHd+fFZpXpjGp5KXxgqFpljMys9A=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    glibcLocales
-+  ];
-+
-+  doCheck = true;
-+  checkPhase = ''
-+    export LC_ALL=en_US.UTF-8
-+    ctest --output-on-failure
-+  '';
-+
-+  meta = with lib; {
-+    description = "C/C++ library to create formatted ASCII tables for console applications";
-+    homepage = "https://github.com/seleznevae/libfort";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ arntanguy ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571724`
+Commit: `d88a6cd7f1de6afa55c80f17432bdcb1f9185c3a`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- vtk_9_6
+
+  ✅ 11 packages built:
+
+- opensubdiv
+- python313Packages.openusd
+- blender
+- blender-oneapi
+- python314Packages.openusd
+- openusd
+- f3d
+- python314Packages.f3d
+- python313Packages.f3d
+- exhibit
+- blendfarm
+
+---
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- vtk_9_6
+
+  ✅ 10 packages built:
+
+- opensubdiv
+- python314Packages.openusd
+- python313Packages.openusd
+- blender
+- openusd
+- f3d
+- python314Packages.f3d
+- python313Packages.f3d
+- exhibit
+- blendfarm
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- vtk_9_6
+
+  ✅ 8 packages built:
+
+- opensubdiv
+- blender
+- python313Packages.openusd
+- python314Packages.openusd
+- openusd
+- python314Packages.f3d
+- python313Packages.f3d
+- f3d
+
+---
+
+vtk_9_6
+<pre>
+  Targets not yet defined: usd_m, boost, python, arch, tf, gf, js, trace,
+  work, plug, vt, ts, ar, kind, sdf, sdr, pcp, usd, usdGeom, usdVol,
+  usdMedia, usdShade, usdLux, usdProc, usdRender, usdHydra, usdRi,
+  usdSemantics, usdSkel, usdUI, usdUtils, usdPhysics, usdAbc, usdDraco,
+  sdrOsl, usdShaders, vdf, ef, esf, esfUsd, exec, execUsd, execGeom, execIr,
+  usdValidation, usdGeomValidators, usdPhysicsValidators, usdShadeValidators,
+  usdSkelValidators, usdUtilsValidators, garch, hf, hio, cameraUtil, pxOsd,
+  geomUtil, glf, hgi, hgiGL, hgiInterop, hd, hdar, hdGp, hdsi, hdSt, hdx,
+  hdStorm, hdEmbree, hioOpenEXR, hioAvif, usdImaging, usdImagingGL,
+  usdProcImaging, usdSkelImaging, usdVolImaging, usdAppUtils, usdviewq,
+  sdrGlslfx
+
+Call Stack (most recent call first):
+  /nix/store/84sk8pnks79lrma62z1d5cqvgc07xqhx-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
+  CMake/vtkModule.cmake:5394 (find_package)
+  IO/USD/CMakeLists.txt:4 (vtk_module_find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+
+vtk_9_6
+<pre>
+  Targets not yet defined: usd_m, boost, python, arch, tf, gf, js, trace,
+  work, plug, vt, ts, ar, kind, sdf, sdr, pcp, usd, usdGeom, usdVol,
+  usdMedia, usdShade, usdLux, usdProc, usdRender, usdHydra, usdRi,
+  usdSemantics, usdSkel, usdUI, usdUtils, usdPhysics, usdAbc, usdDraco,
+  sdrOsl, usdShaders, vdf, ef, esf, esfUsd, exec, execUsd, execGeom, execIr,
+  usdValidation, usdGeomValidators, usdPhysicsValidators, usdShadeValidators,
+  usdSkelValidators, usdUtilsValidators, garch, hf, hio, cameraUtil, pxOsd,
+  geomUtil, glf, hgi, hgiGL, hgiInterop, hd, hdar, hdGp, hdsi, hdSt, hdx,
+  hdStorm, hdEmbree, hioOpenEXR, hioAvif, usdImaging, usdImagingGL,
+  usdProcImaging, usdSkelImaging, usdVolImaging, usdAppUtils, usdviewq,
+  sdrGlslfx
+
+Call Stack (most recent call first):
+  /nix/store/naz5zz0a1kk9cw021hpngbn9bx7wqzjy-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
+  CMake/vtkModule.cmake:5394 (find_package)
+  IO/USD/CMakeLists.txt:4 (vtk_module_find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+
+vtk_9_6
+<pre>
+  Targets not yet defined: usd_m, boost, python, arch, tf, gf, js, trace,
+  work, plug, vt, ts, ar, kind, sdf, sdr, pcp, usd, usdGeom, usdVol,
+  usdMedia, usdShade, usdLux, usdProc, usdRender, usdHydra, usdRi,
+  usdSemantics, usdSkel, usdUI, usdUtils, usdPhysics, usdAbc, usdDraco,
+  usdShaders, vdf, ef, esf, esfUsd, exec, execUsd, execGeom, execIr,
+  usdValidation, usdGeomValidators, usdPhysicsValidators, usdShadeValidators,
+  usdSkelValidators, usdUtilsValidators, garch, hf, hio, cameraUtil, pxOsd,
+  geomUtil, glf, hgi, hgiGL, hgiMetal, hgiInterop, hd, hdar, hdGp, hdsi,
+  hdSt, hdx, hdStorm, hdEmbree, hioImageIO, hioOpenEXR, hioAvif, usdImaging,
+  usdImagingGL, usdProcImaging, usdSkelImaging, usdVolImaging, usdAppUtils,
+  usdviewq, sdrGlslfx
+
+Call Stack (most recent call first):
+  /nix/store/c4b2agd8mxpg89zhrcw2k7ckcbji22a9-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
+  CMake/vtkModule.cmake:5394 (find_package)
+  IO/USD/CMakeLists.txt:4 (vtk_module_find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
