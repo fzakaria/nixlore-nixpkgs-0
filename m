@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pnpm_*: various updates
-Date: Thu, 08 Oct 2026 12:55:21 +0000
-Message-ID: <569968.c6060338509@nixpkgs.nixlore.dev>
-In-Reply-To: <569968@nixpkgs.nixlore.dev>
-References: <569968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-weasyprint: 2.5.0 -> 2.6.0
+Date: Thu, 08 Oct 2026 14:21:16 +0000
+Message-ID: <569568.r5458063357@nixpkgs.nixlore.dev>
+In-Reply-To: <569568@nixpkgs.nixlore.dev>
+References: <569568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-6060338509
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569568#pullrequestreview-5458063357
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pnpm/pnpm/commit/8aec5067cc25105d0b11a16d60cc0cdb67ce7309 adds a node module that needs to be built before being able to build pnpm :/
+Approved.
 
-Of course its lockfile is managed by pnpm...
-
-This is frustrating
+Reviewed-by: hoh <hoh@users.noreply.github.com>
