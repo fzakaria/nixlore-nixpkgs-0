@@ -1,15 +1,23 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: add passthru.tests.withCheck derivation for glibc tests
-Date: Thu, 08 Oct 2026 17:17:55 +0000
-Message-ID: <565558.c6065245482@nixpkgs.nixlore.dev>
-In-Reply-To: <565558@nixpkgs.nixlore.dev>
-References: <565558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensubdiv: backport fix for CUDA 13 build; adopt
+Date: Thu, 08 Oct 2026 20:31:50 +0000
+Message-ID: <565893.rc4223835968@nixpkgs.nixlore.dev>
+In-Reply-To: <565893.rc4185112315@nixpkgs.nixlore.dev>
+References: <565893@nixpkgs.nixlore.dev> <565893.rc4185112315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565558#issuecomment-6065245482
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565893#discussion_r4223835968
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests were expected to fail without the changes in #565505. The update to 2.44 introduced new tests that are failing now. I will check those and get back with an update.
+> diff --git a/pkgs/by-name/op/opensubdiv/package.nix b/pkgs/by-name/op/opensubdiv/package.nix
+> @@ -70,6 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [
+>      # Prevent CMake from generating a redundant nested path like /nix/store/.../nix/store/...
+>      ./cmake-config.patch
+> +
+> +    (fetchpatch2 {
+
+It’s pretty easy to get to from the (non-patch) commit URL, but sure, added and pushed.
