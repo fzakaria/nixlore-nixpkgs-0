@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Thu, 08 Oct 2026 00:26:41 +0000
-Message-ID: <562905.c6049600162@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luit: 20250912 -> 20260907
+Date: Thu, 08 Oct 2026 05:52:27 +0000
+Message-ID: <562995.c6053332788@nixpkgs.nixlore.dev>
+In-Reply-To: <562995@nixpkgs.nixlore.dev>
+References: <562995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6049600162
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562995#issuecomment-6053332788
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/37707707188).
+> [!NOTE]
+> - diff identical to #562599
