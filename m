@@ -1,15 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: 5.1.8 -> 5.1.9
-Date: Thu, 08 Oct 2026 13:30:33 +0000
-Message-ID: <565045.merged.1791466233@nixpkgs.nixlore.dev>
-In-Reply-To: <565045@nixpkgs.nixlore.dev>
-References: <565045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustftechh: init at 0.1.0
+Date: Thu, 08 Oct 2026 15:33:15 +0000
+Message-ID: <564581.r5459122393@nixpkgs.nixlore.dev>
+In-Reply-To: <564581@nixpkgs.nixlore.dev>
+References: <564581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565045
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564581#pullrequestreview-5459122393
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0827bd86dfa2f9eed8273f15cc88b7790546a29b.
+Changes requested.
+
+Thanks for your contribution to Nixpkgs. Unfortunately, Nixpkgs is a very large repository, and must be somewhat critical when adding new packages. In this case upstream looks to still be immature, and doesn't seem to have many users. See [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) for more info. 
+
+Also, what happened to the PR template? Are you in accordance with our AI/Automation guidelines?
