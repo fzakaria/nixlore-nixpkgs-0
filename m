@@ -1,15 +1,15 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ankiAddons.crowdanki: init at 0.9.6
-Date: Thu, 08 Oct 2026 20:12:16 +0000
-Message-ID: <567116.r5460023648@nixpkgs.nixlore.dev>
-In-Reply-To: <567116@nixpkgs.nixlore.dev>
-References: <567116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] med: 3.10.1 -> 4.0.1
+Date: Thu, 08 Oct 2026 21:14:21 +0000
+Message-ID: <567508.c6069176068@nixpkgs.nixlore.dev>
+In-Reply-To: <567508@nixpkgs.nixlore.dev>
+References: <567508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567116#pullrequestreview-5460023648
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567508#issuecomment-6069176068
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I updated this PR to update straight to 4.0.1 so we don't need the sstream patch in nixpkgs.
