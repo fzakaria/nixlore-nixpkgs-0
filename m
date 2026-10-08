@@ -1,49 +1,49 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cyrus-sasl: heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise digest-md5 clients
-Date: Thu, 08 Oct 2026 08:09:56 +0000
-Message-ID: <571643@nixpkgs.nixlore.dev>
+Subject: M17n-lib: null-pointer write in read_mtext_element() on malformed utf-8
+Date: Thu, 08 Oct 2026 08:09:58 +0000
+Message-ID: <571644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571644
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2931)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2932)
 
-## [CVE-2026-107161](https://tracker.security.nixos.org/suggestions/by-id/49778) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107161))
+## [CVE-2026-107169](https://tracker.security.nixos.org/suggestions/by-id/49874) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107169))
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H
+**6.2 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
 - Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): High (H)
 
-**Cyrus-sasl: heap buffer overflow in cyrus-sasl add_to_challenge() allows malicious server to crash or compromise digest-md5 clients**
-A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge() function in the DIGEST-MD5 plugin computes the size of the buffer needed for a challenge/response field before DIGEST-MD5 quoting is applied, but does not recompute that size when quoting (escaping special characters) makes the value longer. The under-sized buffer is then passed to strcat(), causing a heap-based out-of-bounds write whose size depends on attacker-controlled input. A malicious or on-path DIGEST-MD5 (or HTTP Digest) server can trigger this flaw in a connecting client by supplying a crafted challenge field, such as realm or nonce, most likely resulting in a crash of the client application.
+**M17n-lib: null-pointer write in read_mtext_element() on malformed utf-8**
+A flaw was found in m17n-lib. An attacker could provide specially crafted or truncated UTF-8 input to trigger an unhandled null pointer dereference during text processing. This issue causes the application to crash unexpectedly, resulting in a Denial of Service (DoS).
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-107161 (`x_refsource_REDHAT`, `vdb-entry`)
-- [RHBZ#2460420](https://bugzilla.redhat.com/show_bug.cgi?id=2460420) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://access.redhat.com/security/cve/CVE-2026-107169 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2547410](https://bugzilla.redhat.com/show_bug.cgi?id=2547410) (`x_refsource_REDHAT`, `issue-tracking`)
 
 ## Affected packages
 
-- `cyrus_sasl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cyrus_sasl+in%3Atitle+-%3E+in%3Atitle))
+- `m17n_lib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+m17n_lib+in%3Atitle+-%3E+in%3Atitle))
 
 # Next steps
 
@@ -51,4 +51,4 @@ A heap-based buffer overflow flaw was found in Cyrus SASL. The add_to_challenge(
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571643
+GitHub: https://github.com/NixOS/nixpkgs/issues/571644
