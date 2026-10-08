@@ -1,92 +1,55 @@
-From: "ndrwstn" <ndrwstn@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: thrift 0.24.0 fails on aarch64-darwin because tests are still compiled
-Date: Thu, 08 Oct 2026 15:54:06 +0000
-Message-ID: <571774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: Remove admin user creation during installation
+Date: Thu, 08 Oct 2026 15:55:10 +0000
+Message-ID: <571775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571774
-X-GitHub-Login: ndrwstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571775
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+The adminuser and adminpassFile options are only used upon installation, so changing them later will have no effect, because users are part of the state and not the configuration.
 
-`thrift-0.24.0` fails to build on `aarch64-darwin` with the current Darwin libc++ toolchain.
+Since Nextcloud 32 it is possible to skip the initial admin user creation and this module already supported it, so we always do that from now on instead of only when explicitly requested.
 
-The package sets `doCheck = false` on Darwin, but still passes `BUILD_TESTING=TRUE` to CMake. As a result, Thrift's bundled Catch v1 tests are compiled even though checks are disabled.
+To create an admin user after the installation, use `nextcloud-occ user:add <username>` and `nextcloud-occ group:adduser admin <username>`.
 
-## Steps To Reproduce
+Follow-up to https://github.com/NixOS/nixpkgs/pull/418378, where we already discussed removing it for 26.05, because that was going to be the first NixOS version with 32+ only.
 
-On `aarch64-darwin`, build:
-```sh
-nix build nixpkgs#thrift
-```
-or build a configuration containing:
-```nix
-python313Packages.markitdown
-```
-The latter exposes the dependency chain:
-```text
-markitdown -> pyarrow -> arrow-cpp -> thrift
-```
-## Expected behavior
+## Things done
 
-Thrift should not compile its test targets on Darwin when `doCheck = false`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-## Actual behavior
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The build compiles the bundled Catch v1 tests and fails with:
-```text
-error: static assertion failed due to requirement
-'__libcpp_random_is_valid_urng<Catch::RandomNumberGenerator, void>::value'
-```
-Relevant source:
-```text
-compiler/cpp/tests/catch/catch.hpp:7159
-```
-The failure occurs while compiling:
-```text
-compiler/cpp/tests/CMakeFiles/thrift_compiler_tests.dir/tests_main.cc.o
-```
-## Additional context
-
-The evaluated package has:
-```nix
-doCheck = false
-```
-but its evaluated CMake flags include:
-```text
--DBUILD_TESTING:BOOL=TRUE
-```
-The failure is therefore during the build phase, before the disabled check phase matters.
-
-The failure log also shows the current Darwin libc++ headers:
-```text
-libcxx-21.1.6+apple-sdk-26.4
-```
-## Possible fix
-
-Make the CMake test flag explicitly match the Darwin test policy, for example:
-```nix
-(lib.cmakeBool "BUILD_TESTING" (!static && !stdenv.hostPlatform.isDarwin))
-```
-Alternatively, ensure that the `BUILD_TESTING` flag is derived from the final effective `doCheck` value and evaluates to `FALSE` on Darwin.
-
-As a temporary downstream workaround, I override the existing `BUILD_TESTING` flag with:
-```text
--DBUILD_TESTING:BOOL=FALSE
-```
-This allows the Thrift library/compiler to build and restores the `markitdown` dependency chain.
-
-## Environment
-
-- Platform: `aarch64-darwin`
-- Nixpkgs branch: `nixos-26.05`
-- Thrift: `0.24.0`
-- Darwin libc++: `21.1.6`
-- Apple SDK: `26.4`
-- Nixpkgs revision: `e2ccecbf30866802b1db536246e0939eccbd7bfb`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/571774
+GitHub: https://github.com/NixOS/nixpkgs/pull/571775
+base-commit: 06253f9a5460148b720b1e60a27114736efef43a
