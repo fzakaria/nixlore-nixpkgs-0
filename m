@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Misleading tip from `nixpkgs-ci`: Package maintainers _cannot_ merge PR _without_ involving committers
-Date: Thu, 08 Oct 2026 00:12:15 +0000
-Message-ID: <566503.closed.1791418335@nixpkgs.nixlore.dev>
-In-Reply-To: <566503@nixpkgs.nixlore.dev>
-References: <566503@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/github-script:_only_trigger_Maintainers_elig?= =?utf-8?q?ible_to_merge_message_=E2=80=A6?=
+Date: Thu, 08 Oct 2026 00:12:37 +0000
+Message-ID: <566539.c6049435378@nixpkgs.nixlore.dev>
+In-Reply-To: <566539@nixpkgs.nixlore.dev>
+References: <566539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566503
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539#issuecomment-6049435378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #571551
