@@ -1,37 +1,65 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add arntanguy
-Date: Thu, 08 Oct 2026 15:49:46 +0000
-Message-ID: <571773.patch.4f2e434aab5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libfort: init at 0.5.2
+Date: Thu, 08 Oct 2026 15:49:47 +0000
+Message-ID: <571773.patch.3adaaad0fdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <571773@nixpkgs.nixlore.dev>
 References: <571773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571773/commits/4f2e434aab5c49a4a9c82da94ab36ba640d60d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571773/commits/3adaaad0fdb172a4a4f4e065a70942a92f053bbf
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/li/libfort/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/li/libfort/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ecd5f8289fb..f739ef3fc6f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2476,6 +2476,14 @@
-     githubId = 37151054;
-     name = "Arnout Kroeze";
-   };
-+  arntanguy = {
-+    email = "arn.tanguy@gmail.com";
-+    matrix = "@arntanguy:matrix.org";
-+    github = "arntanguy";
-+    githubId = 67139;
-+    name = "Arnaud Tanguy";
-+    keys = [ { fingerprint = "64DF 9BCB F1C4 E405 20C8  F7C2 2B28 88B3 0874 2120"; } ];
+diff --git a/pkgs/by-name/li/libfort/package.nix b/pkgs/by-name/li/libfort/package.nix
+new file mode 100644
+index 000000000000..2d9a6547a2a0
+--- /dev/null
++++ b/pkgs/by-name/li/libfort/package.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  glibcLocales,
++}:
++
++stdenv.mkDerivation {
++  pname = "libfort";
++  version = "0.5.2";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "seleznevae";
++    repo = "libfort";
++    tag = "v0.5.2";
++    hash = "sha256-BtezW2cWiSrm8luZHd+fFZpXpjGp5KXxgqFpljMys9A=";
 +  };
-   arobyn = {
-     email = "shados@shados.net";
-     github = "Shados";
++
++  nativeBuildInputs = [
++    cmake
++    glibcLocales
++  ];
++
++  doCheck = true;
++  checkPhase = ''
++    export LC_ALL=en_US.UTF-8
++    ctest --output-on-failure
++  '';
++
++  meta = with lib; {
++    description = "C/C++ library to create formatted ASCII tables for console applications";
++    homepage = "https://github.com/seleznevae/libfort";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ arntanguy ];
++  };
++}
