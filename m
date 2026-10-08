@@ -1,17 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.8 -> 1.26.9
-Date: Thu, 08 Oct 2026 20:22:14 +0000
-Message-ID: <571809.r5462401471@nixpkgs.nixlore.dev>
-In-Reply-To: <571809@nixpkgs.nixlore.dev>
-References: <571809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.9.0 -> 2026.9.1
+Date: Thu, 08 Oct 2026 20:23:18 +0000
+Message-ID: <571808.c6068368250@nixpkgs.nixlore.dev>
+In-Reply-To: <571808@nixpkgs.nixlore.dev>
+References: <571808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571809#pullrequestreview-5462401471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571808#issuecomment-6068368250
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://github.com/user-attachments/assets/6879608e-fd5b-43b5-899d-0c7f5af99873
+ Works, ssh-agent also works.
