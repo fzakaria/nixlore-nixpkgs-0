@@ -1,40 +1,24 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grav_2: 2.2.3 -> 2.2.5
-Date: Thu, 08 Oct 2026 19:19:05 +0000
-Message-ID: <571831.patch.00e26c0cffb3@nixpkgs.nixlore.dev>
-In-Reply-To: <571831@nixpkgs.nixlore.dev>
-References: <571831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cargo-bisect-rustc: 0.6.11 -> 0.6.12
+Date: Thu, 08 Oct 2026 19:19:07 +0000
+Message-ID: <571832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571831/commits/00e26c0cffb315f9a42de6b7e676dcc1019ddfa6
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grav_2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571815.
 
-diff --git a/pkgs/by-name/gr/grav_2/package.nix b/pkgs/by-name/gr/grav_2/package.nix
-index e75b2f203be3..7eecc0276630 100644
---- a/pkgs/by-name/gr/grav_2/package.nix
-+++ b/pkgs/by-name/gr/grav_2/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grav";
--  version = "2.2.3";
-+  version = "2.2.5";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     in
-     fetchzip {
-       url = "https://github.com/getgrav/grav/releases/download/${v}/grav-admin-v${v}.zip";
--      hash = "sha256-0tLr6H9asZtRvMD61x/A2Gp8konQFx72Qdk7FxNtXYw=";
-+      hash = "sha256-s08nboy7aKx/KFc1YpbuKphTWykpNFuhwdDrz4Tt1I8=";
-     };
- 
-   patches = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571832
+base-commit: e6a04b793519b8e6abbccb4fb9f718435792eb89
