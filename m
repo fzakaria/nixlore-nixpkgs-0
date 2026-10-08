@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kotlin: 2.4.20 -> 2.4.21
-Date: Thu, 08 Oct 2026 12:07:57 +0000
-Message-ID: <571697.patch.c1ba9928bcc1@nixpkgs.nixlore.dev>
-In-Reply-To: <571697@nixpkgs.nixlore.dev>
-References: <571697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] daggerfall-unity: Bump version name
+Date: Thu, 08 Oct 2026 12:12:40 +0000
+Message-ID: <571698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571697/commits/c1ba9928bcc13b0154c2b6202e3e7db50c2ca995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571698
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Note that the Linux package is unchanged, and is only reuploaded here
+> for consistency. Linux is not deemed as vulnerable as other platforms,
+> due to how dynamically loaded code is already handled on Linux
+> operating systems. Linux users will not see any difference on this
+> update.
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index c2fcba3b7b16..38d43bc24260 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kotlin";
--  version = "2.4.20";
-+  version = "2.4.21";
- 
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${finalAttrs.version}/kotlin-compiler-${finalAttrs.version}.zip";
--    sha256 = "sha256-WenKdMeQTvLBIrEhFJN2c8zOaN6CCmY/DtZsz4eZ4Lc=";
-+    sha256 = "sha256-fMFA522vQWoEJKVVf5mv18qJ69Rj6hEBJh4+AcM+dc0=";
-   };
- 
-   propagatedBuildInputs = [ jre ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571698
+base-commit: 97139a94e7859481c758a1a79258fe09f583b2a3
