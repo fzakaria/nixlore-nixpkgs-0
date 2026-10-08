@@ -1,49 +1,48 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] onlyoffice-desktopeditors: fix update script
-Date: Thu, 08 Oct 2026 02:30:41 +0000
-Message-ID: <571590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] onlyoffice-desktopeditors: fix update script
+Date: Thu, 08 Oct 2026 02:30:42 +0000
+Message-ID: <571590.patch.624946c60557@nixpkgs.nixlore.dev>
+In-Reply-To: <571590@nixpkgs.nixlore.dev>
+References: <571590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571590/commits/624946c605579bd6c87147898f8a85fc7811be84
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't worked for who knows how long, because it wasn't set to be executable... I ran the script and verified the output seemed coherent and functional.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571590
-base-commit: 3b0b5677de739a706322fdbc74f81db073ab5d98
+ pkgs/by-name/on/onlyoffice-desktopeditors/package.nix | 5 ++++-
+ pkgs/by-name/on/onlyoffice-desktopeditors/update.sh   | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+ mode change 100644 => 100755 pkgs/by-name/on/onlyoffice-desktopeditors/update.sh
+
+diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
+index 482374cbdd0d..a6ab63978120 100644
+--- a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
++++ b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
+@@ -192,7 +192,10 @@ buildFHSEnv {
+         --replace-fail "/usr/bin/onlyoffice-desktopeditors" "$out/bin/onlyoffice-desktopeditors"
+   '';
+ 
+-  passthru.updateScript = ./update.sh;
++  passthru = {
++    updateScript = ./update.sh;
++    inherit derivation;
++  };
+ 
+   meta = {
+     description = "Office suite that combines text, spreadsheet and presentation editors allowing to create, view and edit local documents";
+diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors/update.sh b/pkgs/by-name/on/onlyoffice-desktopeditors/update.sh
+old mode 100644
+new mode 100755
+index d7b0bc106fa2..362ef184d530
+--- a/pkgs/by-name/on/onlyoffice-desktopeditors/update.sh
++++ b/pkgs/by-name/on/onlyoffice-desktopeditors/update.sh
+@@ -2,4 +2,4 @@
+ #!nix-shell -i bash -p curl jq common-updater-scripts
+ 
+ version="$(curl -sL "https://api.github.com/repos/ONLYOFFICE/DesktopEditors/releases?per_page=1" | jq -r ".[0].tag_name" | sed 's/^v//')"
+-update-source-version onlyoffice-bin "$version"
++update-source-version onlyoffice-desktopeditors.derivation "$version"
