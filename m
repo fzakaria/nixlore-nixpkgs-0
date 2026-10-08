@@ -1,51 +1,32 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volk: fix license
-Date: Thu, 08 Oct 2026 12:41:00 +0000
-Message-ID: <571710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volk: fix license
+Date: Thu, 08 Oct 2026 12:41:01 +0000
+Message-ID: <571710.patch.aaf9621fff7c@nixpkgs.nixlore.dev>
+In-Reply-To: <571710@nixpkgs.nixlore.dev>
+References: <571710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571710/commits/aaf9621fff7c50282372041816fb25d1c7ca16f6
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gnuradio/volk/tree/v3.2.0#license
-
-Related to https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571710
-base-commit: 97139a94e7859481c758a1a79258fe09f583b2a3
+ pkgs/by-name/vo/volk/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/vo/volk/package.nix b/pkgs/by-name/vo/volk/package.nix
+index 747bcd322a66..099a01ffd0d0 100644
+--- a/pkgs/by-name/vo/volk/package.nix
++++ b/pkgs/by-name/vo/volk/package.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "http://libvolk.org/";
+     description = "Vector Optimized Library of Kernels";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.lgpl3Plus;
+     maintainers = with lib.maintainers; [ doronbehar ];
+     platforms = lib.platforms.all;
+   };
