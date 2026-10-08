@@ -1,163 +1,70 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.cython_3_3: init
-Date: Thu, 08 Oct 2026 05:40:28 +0000
-Message-ID: <571616.patch.6520588fe34a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.av: 17.0.1 -> 19.0.1
+Date: Thu, 08 Oct 2026 05:40:29 +0000
+Message-ID: <571616.patch.c1ec4359e9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <571616@nixpkgs.nixlore.dev>
 References: <571616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/6520588fe34af8374172f8633b43b36d230a14b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571616/commits/c1ec4359e9b0c8d8064c13a08581ab69cf6aaf62
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/PyAV-Org/PyAV/blob/v19.0.1/CHANGELOG.rst
 ---
- .../development/python-modules/cython/3_3.nix | 124 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 126 insertions(+)
- create mode 100644 pkgs/development/python-modules/cython/3_3.nix
+ pkgs/development/python-modules/av/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cython/3_3.nix b/pkgs/development/python-modules/cython/3_3.nix
-new file mode 100644
-index 000000000000..59ccec9ff070
---- /dev/null
-+++ b/pkgs/development/python-modules/cython/3_3.nix
-@@ -0,0 +1,124 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  gdb,
-+  ncurses,
-+  numpy,
-+  pkg-config,
-+  pygame-ce,
-+  python,
-+  sage, # Reverse dependency
-+  setuptools,
-+  stdenv,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "cython";
-+  version = "3.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cython";
-+    repo = "cython";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gIEqq8DAJF197gH1cMuq5JxI4rV/VHS70vg8hywXDqw=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  nativeCheckInputs = [
-+    gdb
-+    numpy
-+    ncurses
-+  ];
-+
-+  # https://github.com/cython/cython/issues/2785
-+  # Temporary solution
-+  doCheck = false;
-+
-+  checkPhase =
-+    let
-+      excludedTests = [
-+        "reimport_from_subinterpreter"
-+      ]
-+      # cython's testsuite is not working very well with libc++
-+      # We are however optimistic about things outside of testsuite still working
-+      ++ lib.optionals (stdenv.cc.isClang or false) [
-+        "cpdef_extern_func"
-+        "libcpp_algo"
-+      ]
-+      # Some tests in the test suite aren't working on aarch64.
-+      # Disable them for now until upstream finds a workaround.
-+      # Upstream issue: https://github.com/cython/cython/issues/2308
-+      ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "numpy_memoryview" ]
-+      ++ lib.optionals stdenv.hostPlatform.isi686 [
-+        "future_division"
-+        "overflow_check_longlong"
-+      ];
-+      commandline = builtins.concatStringsSep " " (
-+        [
-+          "-j$NIX_BUILD_CORES"
-+          "--no-code-style"
-+        ]
-+        ++ lib.optionals (builtins.length excludedTests != 0) [
-+          ''--exclude="(${builtins.concatStringsSep "|" excludedTests})"''
-+        ]
-+      );
-+    in
-+    ''
-+      runHook preCheck
-+      export HOME="$NIX_BUILD_TOP"
-+      ${python.interpreter} runtests.py ${commandline}
-+      runHook postCheck
-+    '';
-+
-+  passthru.tests = {
-+    inherit pygame-ce sage;
-+  };
-+
-+  # Force code regeneration in source distributions
-+  # https://github.com/cython/cython/issues/5089
-+  setupHook = ./setup-hook.sh;
-+
-+  meta = {
-+    homepage = "https://cython.org";
-+    description = "Optimising static compiler for both the Python and the extended Cython programming languages";
-+    longDescription = ''
-+      Cython is an optimising static compiler for both the Python programming
-+      language and the extended Cython programming language (based on Pyrex). It
-+      makes writing C extensions for Python as easy as Python itself.
-+
-+      Cython gives you the combined power of Python and C to let you:
-+
-+      - write Python code that calls back and forth from and to C or C++ code
-+        natively at any point.
-+      - easily tune readable Python code into plain C performance by adding
-+        static type declarations, also in Python syntax.
-+      - use combined source code level debugging to find bugs in your Python,
-+        Cython and C code.
-+      - interact efficiently with large data sets, e.g. using multi-dimensional
-+        NumPy arrays.
-+      - quickly build your applications within the large, mature and widely used
-+        CPython ecosystem.
-+      - integrate natively with existing code and data from legacy, low-level or
-+        high-performance libraries and applications.
-+
-+      The Cython language is a superset of the Python language that additionally
-+      supports calling C functions and declaring C types on variables and class
-+      attributes. This allows the compiler to generate very efficient C code
-+      from Cython code.
-+    '';
-+    changelog = "https://github.com/cython/cython/blob/${finalAttrs.src.tag}/CHANGES.rst";
-+    license = lib.licenses.asl20;
-+    mainProgram = "cython";
-+    maintainers = [ ];
-+  };
-+})
-+# TODO: investigate recursive loop when doCheck is true
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ff48339de26..a9616b266803 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3995,6 +3995,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index 006cd2ee46d0..55da8d035731 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
  
-   cython_0 = callPackage ../development/python-modules/cython/0.nix { };
+   # build-system
+-  cython,
++  cython_3_3,
+   setuptools,
  
-+  cython_3_3 = callPackage ../development/python-modules/cython/3_3.nix { };
-+
-   cytoolz = callPackage ../development/python-modules/cytoolz { };
+   # nativeBuildInputs
+@@ -24,7 +24,7 @@
  
-   cyvcf2 = callPackage ../development/python-modules/cyvcf2 { };
+ buildPythonPackage (finalAttrs: {
+   pname = "av";
+-  version = "17.0.1";
++  version = "19.0.1";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -32,11 +32,11 @@ buildPythonPackage (finalAttrs: {
+     owner = "PyAV-Org";
+     repo = "PyAV";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IS+qSwvpNbhOazkgZh9hzzaTLxSgU7uZjGmaOIkhskc=";
++    hash = "sha256-QH/cHXR6Vo/Bg5tiwq2Avjb0ITTBWodgpAgqJGpvzh4=";
+   };
+ 
+   build-system = [
+-    cython
++    cython_3_3
+     setuptools
+   ];
+ 
+@@ -78,14 +78,12 @@ buildPythonPackage (finalAttrs: {
+     "av.container"
+     "av._core"
+     "av.datasets"
+-    "av.descriptor"
+     "av.dictionary"
+     "av.error"
+     "av.filter"
+     "av.format"
+     "av.frame"
+     "av.logging"
+-    "av.option"
+     "av.packet"
+     "av.plane"
+     "av.stream"
