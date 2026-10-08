@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.griffelib: 2.3.0 -> 2.3.2
-Date: Thu, 08 Oct 2026 19:51:50 +0000
-Message-ID: <571848.patch.571d3e51e2df@nixpkgs.nixlore.dev>
-In-Reply-To: <571848@nixpkgs.nixlore.dev>
-References: <571848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grav: 1.7.53.3 -> 1.7.53.5
+Date: Thu, 08 Oct 2026 19:54:21 +0000
+Message-ID: <571821.c6067893822@nixpkgs.nixlore.dev>
+In-Reply-To: <571821@nixpkgs.nixlore.dev>
+References: <571821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571848/commits/571d3e51e2dff39f1cf8636a7e4f8cf5282e452a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571821#issuecomment-6067893822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/griffelib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@rycee wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/griffelib/default.nix b/pkgs/development/python-modules/griffelib/default.nix
-index dc4fbd0addbd..5db42a5f7034 100644
---- a/pkgs/development/python-modules/griffelib/default.nix
-+++ b/pkgs/development/python-modules/griffelib/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "griffelib";
--  version = "2.3.0";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkdocstrings";
-     repo = "griffe";
-     tag = finalAttrs.version;
--    hash = "sha256-Rcp2bppNk8QUe/WbhmsCNfYmKjJrJINlU/zhuAom758=";
-+    hash = "sha256-3W+vZbAMfUafeAqhldF06fb+vEcTN+ss3o0ix3PNww4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/griffelib";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rycee is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rycee is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
