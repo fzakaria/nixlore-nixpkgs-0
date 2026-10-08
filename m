@@ -1,17 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel-llm: 1.10.0 -> 1.18.0
-Date: Thu, 08 Oct 2026 15:48:21 +0000
-Message-ID: <565008.r5459320053@nixpkgs.nixlore.dev>
-In-Reply-To: <565008@nixpkgs.nixlore.dev>
-References: <565008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.mkPythonDerivation: warn if strictDeps or structuredAttrs are redundantly set to true
+Date: Thu, 08 Oct 2026 19:53:10 +0000
+Message-ID: <564651.c6067874675@nixpkgs.nixlore.dev>
+In-Reply-To: <564651@nixpkgs.nixlore.dev>
+References: <564651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565008#pullrequestreview-5459320053
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651#issuecomment-6067874675
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hello, thanks for your contribution to nixpkgs. This looks to be LLM generated or fully automated. Without proper disclosure, this goes against our [community guidelines](https://github.com/NixOS/nixpkgs/blob/e0962eb971d9d404dcc76c9d7875b366df969113/CONTRIBUTING.md#transparency).
+The CI performance stats seem to show a very small decrease in performance: https://github.com/NixOS/nixpkgs/actions/runs/37760343528?pr=564651. Assuming I'm understanding the stats right I think this would be worth it, given (thanks to you!) they're steadily moving towards being on by default everywhere.
