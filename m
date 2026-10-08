@@ -1,15 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skills: 1.7.0 -> 1.7.1
-Date: Thu, 08 Oct 2026 00:22:42 +0000
-Message-ID: <571464.merged.1791418962@nixpkgs.nixlore.dev>
-In-Reply-To: <571464@nixpkgs.nixlore.dev>
-References: <571464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mole-cleaner: 1.46.0 -> 1.58.0
+Date: Thu, 08 Oct 2026 00:24:01 +0000
+Message-ID: <571553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571464
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571553
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dda3de9f044d550168727a7746d121ed2cb64ec.
+Changelog: https://github.com/tw93/Mole/releases/tag/V1.58.0
+Diff: https://github.com/tw93/Mole/compare/V1.46.0...V1.58.0
+
+General improvements in the second commit:
+- Use `writeShellScriptBin` for `duForTests` which allows us to then use `nativeCheckInputs`, instead of overwriting the `checkPhase`. Accordingly, we can use `checkFlags` to skip tests.
+- Add `CGO_ENABLED=0` and `LDFLAGS=-s -w` matching upstream.
+- Add bash to `buildInputs` to actually patch shebangs in scripts. The manual `patchShebangs` call in the `installPhase` isn't necessary, since `patchShebangs` is automatically called on executable scripts.
+- Install shell completions
+- Remove custom `buildPhase`. Adapt the source path of the `analyze` and `status` binaries in the `installPhase` accordingly.
+- Remove custom `installCheckPhase`.
+- Remove unnecessary `versionCheckProgramArg`.
+- use `--prefix PATH` in `makeWrapper` to add runtime deps instead of manual export.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571553
+base-commit: 7a6d1645bbb958e898ca1227e35e1c82902176e2
