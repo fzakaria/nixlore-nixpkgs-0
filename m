@@ -1,21 +1,37 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "baptiste0928" <baptiste0928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
-Date: Thu, 08 Oct 2026 08:07:00 +0000
-Message-ID: <571501.c6055576522@nixpkgs.nixlore.dev>
-In-Reply-To: <571501@nixpkgs.nixlore.dev>
-References: <571501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.45.1 -> 0.46.0
+Date: Thu, 08 Oct 2026 08:09:47 +0000
+Message-ID: <571507.c6055618300@nixpkgs.nixlore.dev>
+In-Reply-To: <571507@nixpkgs.nixlore.dev>
+References: <571507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501#issuecomment-6055576522
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571507#issuecomment-6055618300
+X-GitHub-Login: baptiste0928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A selective build passes, including Python 3.15:
+## `nixpkgs-review` result
 
-```sh
-nix build .#python31{3,4,5}Packages.pyobjc-{core,framework-{ApplicationServices,Cocoa,Core{Audio,Bluetooth,Text},Quartz,Security,WebKit,libdispatch}}
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Full `nixpkgs-review` pending as it pulls in a full `nodejs` bootstrap, `ffmpeg-full`, and a few more heavy derivations.
+Command: `nixpkgs-review pr 571507`
+Commit: `6fd588e4f1cb4b53747bda2a9c60a689dea01c57`
+
+---
+### `aarch64-darwin`
+
+  ✅ 11 packages built:
+
+- blazingjj
+- ctags-lsp
+- jj-vine
+- jujutsu
+- lazyjj
+- mergiraf
+- annot
+- vimPlugins.kenjutu-nvim
+- vimPlugins.lazyjj-nvim
+- yatto
+- jj-fzf
