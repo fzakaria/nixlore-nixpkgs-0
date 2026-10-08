@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] python3Packages.mypy-boto3-ce: 1.43.22 -> 1.43.110
-Date: Thu, 08 Oct 2026 05:40:44 +0000
-Message-ID: <571617.patch.2b3636a07415@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] python3Packages.mypy-boto3-cloudformation: 1.43.62 -> 1.43.110
+Date: Thu, 08 Oct 2026 05:40:45 +0000
+Message-ID: <571617.patch.d7969d511eed@nixpkgs.nixlore.dev>
 In-Reply-To: <571617@nixpkgs.nixlore.dev>
 References: <571617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571617/commits/2b3636a07415b50469490963167074defff0d256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571617/commits/d7969d511eedd02300868cc018b66f18acc041e8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 4973246d63ad..fc61cb2d34d2 100644
+index fc61cb2d34d2..7ad195e813b3 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -179,8 +179,8 @@ in
-       "sha256-vDaymYbrkY6fhBngtwo4S40vkqP+VYq1jlv6PUG7BFw=";
+@@ -223,8 +223,8 @@ in
+       "sha256-iGWIsG2t7LS4gMbNAVPyarrc8qmhtpleps/OhDInY24=";
  
-   mypy-boto3-ce =
--    buildMypyBoto3Package "ce" "1.43.22"
--      "sha256-1CgG2p0ddlGj4jttaV9ejP+DA7cRtAE56rJwMNPCgYw=";
-+    buildMypyBoto3Package "ce" "1.43.110"
-+      "sha256-rPSV6yw7Mzl8Kw+LsGKpInKSuw3pLIcs6gu70EP9PIs=";
+   mypy-boto3-cloudformation =
+-    buildMypyBoto3Package "cloudformation" "1.43.62"
+-      "sha256-dcBm0aFySX9u7mKe1+RHl4faTkkpGU65ef6ocxGAXhk=";
++    buildMypyBoto3Package "cloudformation" "1.43.110"
++      "sha256-g4MTo+JaUPz5aRYMTb68C8UUBxc//eoWPDREv1M0SL0=";
  
-   mypy-boto3-chime =
-     buildMypyBoto3Package "chime" "1.43.0"
+   mypy-boto3-cloudfront =
+     buildMypyBoto3Package "cloudfront" "1.43.107"
