@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "daimond113" <contact@daimond113.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ipxe: fix builds without `undionly.kpxe` on x86*
-Date: Thu, 08 Oct 2026 01:23:31 +0000
-Message-ID: <571575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipxe: fix builds without `undionly.kpxe` on x86*
+Date: Thu, 08 Oct 2026 01:23:32 +0000
+Message-ID: <571575.patch.1f376970cbf1@nixpkgs.nixlore.dev>
+In-Reply-To: <571575@nixpkgs.nixlore.dev>
+References: <571575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571575/commits/1f376970cbf183a813757adcc48cb95664a52c04
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #571356.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7e847693fa75ff39d04f8680e07ba86c2fd26a59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571575
-base-commit: e3b6eaf51684129214018025812e5890a4a567f5
+ pkgs/by-name/ip/ipxe/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ip/ipxe/package.nix b/pkgs/by-name/ip/ipxe/package.nix
+index 2b1b5de07650..0c7ce00863f7 100644
+--- a/pkgs/by-name/ip/ipxe/package.nix
++++ b/pkgs/by-name/ip/ipxe/package.nix
+@@ -24,6 +24,7 @@ let
+     assertOneOf
+     attrNames
+     concatStringsSep
++    elem
+     escapeShellArgs
+     flip
+     last
+@@ -161,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
+       getTargets (from: to: if (isNull to) then "cp -v ${from} $out" else "cp -v ${from} $out/${to}")
+     )}
+   ''
+-  + optionalString isx86 ''
++  + optionalString (elem "undionly.kpxe" binaries) ''
+     # Some PXE constellations especially with dnsmasq are looking for the file with .0 ending
+     # let's provide it as a symlink to be compatible in this case.
+     ln -s undionly.kpxe $out/undionly.kpxe.0
