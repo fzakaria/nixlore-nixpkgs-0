@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
-Date: Thu, 08 Oct 2026 19:29:16 +0000
-Message-ID: <571224.rc4223277436@nixpkgs.nixlore.dev>
-In-Reply-To: <571224.patch.866a1e00565e@nixpkgs.nixlore.dev>
-References: <571224@nixpkgs.nixlore.dev> <571224.patch.866a1e00565e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nixos/freshrss internal host allowlist
+Date: Thu, 08 Oct 2026 19:30:14 +0000
+Message-ID: <571089.merged.1791487814@nixpkgs.nixlore.dev>
+In-Reply-To: <571089@nixpkgs.nixlore.dev>
+References: <571089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224#discussion_r4223277436
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571089
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
-> @@ -144,12 +144,21 @@
->        "--with-sqlite3=${sqlite.dev}"
->      ];
->  
-> -    installTargets = [ "install-3" ];
-> +    # The upstream `install-3` target can fail when the library directory does
-
-What about creating the directory in `preInstall`?
+Merged into master as 1cfe0c2cec7ece6f8f46ecae086e81435971839a.
