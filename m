@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] rabbitmqadmin-ng: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 13:38:07 +0000
-Message-ID: <571730.patch.e2254b11ca28@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] radicle-node: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 13:38:08 +0000
+Message-ID: <571730.patch.5a5be12f1a7a@nixpkgs.nixlore.dev>
 In-Reply-To: <571730@nixpkgs.nixlore.dev>
 References: <571730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/e2254b11ca28f1801dafc19b651269a87981fd4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/5a5be12f1a7a63e3d382e72d13ee7d998ba1afaa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rabbitmqadmin-ng/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ra/radicle-node/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-index a26d7deadec3..8e942fbecb8a 100644
---- a/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-+++ b/pkgs/by-name/ra/rabbitmqadmin-ng/package.nix
-@@ -22,8 +22,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+index 6ed1e1f8ec97..6ca5b5d52001 100644
+--- a/pkgs/by-name/ra/radicle-node/package.nix
++++ b/pkgs/by-name/ra/radicle-node/package.nix
+@@ -39,7 +39,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
  
 -  strictDeps = true;
--
-   # This requires a running rabbitmq instance to communicate with that needs
-   # to be set up by hand. It should be possible to run tests in the future
-   # if we ever add a `rabbitmqTestHook`, similar to the `postgresqlTestHook`.
+   __structuredAttrs = true;
+ 
+   env.RADICLE_VERSION = finalAttrs.version;
