@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: test that all builtins are exported or explicitly excluded
-Date: Tue, 06 Oct 2026 20:05:39 +0000
-Message-ID: <541081.closed.1791317139@nixpkgs.nixlore.dev>
-In-Reply-To: <541081@nixpkgs.nixlore.dev>
-References: <541081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phosh: migrate to services.desktopManager namespace
+Date: Thu, 08 Oct 2026 11:19:25 +0000
+Message-ID: <541498.merged.1791458365@nixpkgs.nixlore.dev>
+In-Reply-To: <541498@nixpkgs.nixlore.dev>
+References: <541498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541081
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541498
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5438e65c95bef2931da303d1610e0bb491e369e7.
