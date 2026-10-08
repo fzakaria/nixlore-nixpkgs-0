@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] clickable: remove redundant __structuredAttrs
-Date: Thu, 08 Oct 2026 20:46:45 +0000
-Message-ID: <571869.patch.11a7efdff2d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] cloud-custodian: remove redundant __structuredAttrs
+Date: Thu, 08 Oct 2026 20:46:46 +0000
+Message-ID: <571869.patch.23a3a18f911b@nixpkgs.nixlore.dev>
 In-Reply-To: <571869@nixpkgs.nixlore.dev>
 References: <571869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/11a7efdff2d30068e7a65fb4289b18d341f49a57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571869/commits/23a3a18f911b92280832da1a135958d83f8844f4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clickable/package.nix | 2 --
+ pkgs/by-name/cl/cloud-custodian/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clickable/package.nix b/pkgs/by-name/cl/clickable/package.nix
-index f0b2f1cbc9fa..251160916c89 100644
---- a/pkgs/by-name/cl/clickable/package.nix
-+++ b/pkgs/by-name/cl/clickable/package.nix
-@@ -21,8 +21,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-OCwGaV4IsX2Tcd8vcCZ+hYrCHuq9ADm3O81UdH3roAA=";
-   };
+diff --git a/pkgs/by-name/cl/cloud-custodian/package.nix b/pkgs/by-name/cl/cloud-custodian/package.nix
+index 0f238944b8f0..269ce329a418 100644
+--- a/pkgs/by-name/cl/cloud-custodian/package.nix
++++ b/pkgs/by-name/cl/cloud-custodian/package.nix
+@@ -10,8 +10,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   version = "0.9.52.0";
+   pyproject = true;
  
 -  __structuredAttrs = true;
 -
-   build-system = [ python3Packages.setuptools ];
- 
-   dependencies = with python3Packages; [
+   src = fetchFromGitHub {
+     owner = "cloud-custodian";
+     repo = "cloud-custodian";
