@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] durdraw: init at 0.30.1
-Date: Wed, 07 Oct 2026 22:37:39 +0000
-Message-ID: <566366.c6048291285@nixpkgs.nixlore.dev>
-In-Reply-To: <566366@nixpkgs.nixlore.dev>
-References: <566366@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/github-script:_only_trigger_Maintainers_elig?= =?utf-8?q?ible_to_merge_message_=E2=80=A6?=
+Date: Thu, 08 Oct 2026 00:12:14 +0000
+Message-ID: <566539.merged.1791418334@nixpkgs.nixlore.dev>
+In-Reply-To: <566539@nixpkgs.nixlore.dev>
+References: <566539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566366#issuecomment-6048291285
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566539
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation :)
+Merged into master as 8c12993333be76f0ad5ca9a70bc74c6dd094b150.
