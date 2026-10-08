@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] autopen: remove redundant strictDeps
-Date: Thu, 08 Oct 2026 13:37:00 +0000
-Message-ID: <571730.patch.41e8e9815ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] autopush-rs: remove redundant strictDeps
+Date: Thu, 08 Oct 2026 13:37:01 +0000
+Message-ID: <571730.patch.e3fe5d334191@nixpkgs.nixlore.dev>
 In-Reply-To: <571730@nixpkgs.nixlore.dev>
 References: <571730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/41e8e9815ca1070de7fa4ffe9d6f7c0302083226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571730/commits/e3fe5d334191f5742e4ac74c0a38a20b806dd72d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autopen/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/au/autopush-rs/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/au/autopen/package.nix b/pkgs/by-name/au/autopen/package.nix
-index 09b03b96f3e9..e8a88b80396b 100644
---- a/pkgs/by-name/au/autopen/package.nix
-+++ b/pkgs/by-name/au/autopen/package.nix
-@@ -28,8 +28,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/au/autopush-rs/package.nix b/pkgs/by-name/au/autopush-rs/package.nix
+index 56f1a5cf2e9f..2c7a054397dc 100644
+--- a/pkgs/by-name/au/autopush-rs/package.nix
++++ b/pkgs/by-name/au/autopush-rs/package.nix
+@@ -50,7 +50,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "1.83.1";
  
-   cargoTestFlags = [ "--max-fail=all" ];
- 
--  strictDeps = true;
--
    __structuredAttrs = true;
+-  strictDeps = true;
  
-   passthru = {
+   outputs = [
+     "out"
