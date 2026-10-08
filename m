@@ -1,40 +1,30 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.time-machine: skip some tests on 32-bit time_t
-Date: Thu, 08 Oct 2026 18:10:08 +0000
-Message-ID: <571813.patch.d46737b3de0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] jq: add fixme(time32) comment
+Date: Thu, 08 Oct 2026 18:10:09 +0000
+Message-ID: <571813.patch.9c0c77a3e769@nixpkgs.nixlore.dev>
 In-Reply-To: <571813@nixpkgs.nixlore.dev>
 References: <571813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/d46737b3de0e8d7958688e75a69c6b07bdf4adc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813/commits/9c0c77a3e76909a6c52021df2845637a3d07e585
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/time-machine/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/jq/jq/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 4603e8ba8ad5..37b3a8503c71 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   freezegun,
-@@ -44,6 +45,10 @@ buildPythonPackage (finalAttrs: {
-     "test_destination_datetime_tzinfo_zoneinfo"
-     "test_move_to_datetime_with_tzinfo_zoneinfo"
-     "test_localtime_and_gmtime_match_datetime"
-+  ] ++ lib.optionals stdenv.hostPlatform.is32bit [
+diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
+index fdd171b08316..477079fbf954 100644
+--- a/pkgs/by-name/jq/jq/package.nix
++++ b/pkgs/by-name/jq/jq/package.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # See also: https://github.com/jqlang/jq/blob/859a8073ee8a21f2133154eea7c2bd5e0d60837f/tests/optional.test#L15-L18
+     # "-D_TIME_BITS=64 -D_FILE_OFFSET_BITS=64" would be preferable, but breaks with dynamic linking,
+     # unless done globally in stdenv for all of 32 bit.
 +    # FIXME(time32)
-+    "distant_destination"
-+    "test_fuzz"
+     ./disable-end-of-epoch-conversion-test.patch
    ];
  
-   pythonImportsCheck = [ "time_machine" ];
