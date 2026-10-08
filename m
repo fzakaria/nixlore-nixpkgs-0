@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-non-spatial-input: 0.51.1 -> 0.52.0
-Date: Thu, 08 Oct 2026 01:10:18 +0000
-Message-ID: <570329.c6050088259@nixpkgs.nixlore.dev>
-In-Reply-To: <570329@nixpkgs.nixlore.dev>
-References: <570329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: add missing <cstdint> headers
+Date: Thu, 08 Oct 2026 01:35:23 +0000
+Message-ID: <570554.merged.1791423323@nixpkgs.nixlore.dev>
+In-Reply-To: <570554@nixpkgs.nixlore.dev>
+References: <570554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570329#issuecomment-6050088259
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570554
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I might need to disable @r-ryantm for stardust since stardust package updates should be grouped
+Merged into staging as 93c780439c2faeef8eb94c91c95d6f281678a9e1.
