@@ -1,27 +1,27 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.6.4 -> 1.6.5
-Date: Thu, 08 Oct 2026 17:21:54 +0000
-Message-ID: <571500.c6065312853@nixpkgs.nixlore.dev>
-In-Reply-To: <571500@nixpkgs.nixlore.dev>
-References: <571500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] linux: generate deterministic module signatures and certificates
+Date: Thu, 08 Oct 2026 17:22:31 +0000
+Message-ID: <571181.rc4222084235@nixpkgs.nixlore.dev>
+In-Reply-To: <571181.rc4213032734@nixpkgs.nixlore.dev>
+References: <571181@nixpkgs.nixlore.dev> <571181.rc4213032734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571500#issuecomment-6065312853
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571181#discussion_r4222084235
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+> @@ -538,6 +538,23 @@ lib.makeOverridable (
+> [...]
+> +      cd "$modules/lib/modules/${modDirVersion}"
+> +      ${
+> +        if lib.versionAtLeast version "5.15" then
+> +          ''
+> +            sed 's/$/\.cer/' modules.order | xargs -d'\n' cat > modules.cer
+> +            sed 's/$/\.cer/' modules.order | xargs -d'\n' rm
+> +          ''
+> +        else
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 571500`
-Commit: `16db9734471c9e0a9f50e1d61006b68c311aaf52`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+Wonderful, thanks! Dropped this and the conditional kernel configuration.
