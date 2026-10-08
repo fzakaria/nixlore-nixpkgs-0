@@ -1,15 +1,31 @@
-From: "jalaziz" <jalaziz@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
-Date: Wed, 07 Oct 2026 22:02:28 +0000
-Message-ID: <565040.c6047735777@nixpkgs.nixlore.dev>
-In-Reply-To: <565040@nixpkgs.nixlore.dev>
-References: <565040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 6.0-aplha.4 -> 6.0-aplha.6
+Date: Thu, 08 Oct 2026 10:41:51 +0000
+Message-ID: <564693.r5455331616@nixpkgs.nixlore.dev>
+In-Reply-To: <564693@nixpkgs.nixlore.dev>
+References: <564693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#issuecomment-6047735777
-X-GitHub-Login: jalaziz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564693#pullrequestreview-5455331616
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac gentle poke on this since you request changes.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564693`
+Commit: `e56d38da0f2e941f01b0a42f945077f4f546bad8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- jabref
+
+Reviewed-by: RatCornu <RatCornu@users.noreply.github.com>
