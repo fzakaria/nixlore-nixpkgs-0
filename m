@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gersemi: 0.29.1 -> 0.29.2
-Date: Thu, 08 Oct 2026 18:05:34 +0000
-Message-ID: <571598.merged.1791482734@nixpkgs.nixlore.dev>
-In-Reply-To: <571598@nixpkgs.nixlore.dev>
-References: <571598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_27: 1.27.1 -> 1.27.2
+Date: Thu, 08 Oct 2026 18:06:07 +0000
+Message-ID: <571792.r5460918846@nixpkgs.nixlore.dev>
+In-Reply-To: <571792@nixpkgs.nixlore.dev>
+References: <571792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571598
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571792#pullrequestreview-5460918846
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efc6e46ca757d49aa89aacbbbff3f969e7936a83.
+Approved.
+
+Built tests and lots of packages on x86_64-linux, seems fine to me.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
