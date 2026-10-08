@@ -1,21 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisp: init at 1.6.1
-Date: Thu, 08 Oct 2026 06:56:09 +0000
-Message-ID: <542081.r5452813116@nixpkgs.nixlore.dev>
-In-Reply-To: <542081@nixpkgs.nixlore.dev>
-References: <542081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/radarr: add local PostgreSQL provisioning
+Date: Thu, 08 Oct 2026 08:37:54 +0000
+Message-ID: <542534.c6056054344@nixpkgs.nixlore.dev>
+In-Reply-To: <542534@nixpkgs.nixlore.dev>
+References: <542534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542081#pullrequestreview-5452813116
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542534#issuecomment-6056054344
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@codex review
 
-LGTM! I thought `__structuredAttrs` was already default by `buildPythonApplication`, but it isn't, must have misremembered. Other than that Whisp is already on 1.6.1 now so would be great if you could bump the version or we can do in a follow-up PR.
+Please review the complete candidate at `dad8b4578b6d8cbd63757efd993402d71a93928c` against `master` (current target `a8f9880f109f811564a141aa1df973e7de78bfc2`), including all commits in this PR.
 
-Also I'd like to help out maintaining, so if you want you can add me as a maintainer, or I can do so in a follow-up PR :)
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Disclosure: review coordination assisted by OpenCode / GPT-6.1 Sol (xhigh).
