@@ -1,15 +1,31 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus-glib: 0.114 -> 0.116
-Date: Thu, 08 Oct 2026 13:20:12 +0000
-Message-ID: <567706.merged.1791465612@nixpkgs.nixlore.dev>
-In-Reply-To: <567706@nixpkgs.nixlore.dev>
-References: <567706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.27.0 -> 1.28.1
+Date: Thu, 08 Oct 2026 14:02:30 +0000
+Message-ID: <567573.c6061575218@nixpkgs.nixlore.dev>
+In-Reply-To: <567573@nixpkgs.nixlore.dev>
+References: <567573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567706
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567573#issuecomment-6061575218
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6740eefcaaa530f8acfe724ddfc655529cf5998a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567573 --additional-package komga.passthru.tests`
+Commit: `10913533b49f6825fe68eaec59ef0d8ad4885b71`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- komga.passthru.tests.komga
+
+  ✅ 1 package built:
+
+- komga
