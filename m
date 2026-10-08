@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-health-check: 4.6.1 -> 4.8.0
-Date: Thu, 08 Oct 2026 08:23:14 +0000
-Message-ID: <571600.merged.1791447794@nixpkgs.nixlore.dev>
-In-Reply-To: <571600@nixpkgs.nixlore.dev>
-References: <571600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: add riscv64 support
+Date: Thu, 08 Oct 2026 08:25:08 +0000
+Message-ID: <571629.r5453785099@nixpkgs.nixlore.dev>
+In-Reply-To: <571629@nixpkgs.nixlore.dev>
+References: <571629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571600
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571629#pullrequestreview-5453785099
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8f9880f109f811564a141aa1df973e7de78bfc2.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
