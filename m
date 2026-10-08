@@ -1,12 +1,12 @@
 From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
-Date: Thu, 08 Oct 2026 14:33:34 +0000
-Message-ID: <562580.c6062194996@nixpkgs.nixlore.dev>
+Date: Thu, 08 Oct 2026 17:42:05 +0000
+Message-ID: <562580.c6065656539@nixpkgs.nixlore.dev>
 In-Reply-To: <562580@nixpkgs.nixlore.dev>
 References: <562580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#issuecomment-6062194996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#issuecomment-6065656539
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,76 +17,56 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
 Command: `nixpkgs-review pr 562580 --additional-package rauthy`
-Commit: [`7d69b3c1e143536953d754721562064cc29f92e2`](https://github.com/NixOS/nixpkgs/commit/7d69b3c1e143536953d754721562064cc29f92e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d69b3c1e143536953d754721562064cc29f92e2..pull/562580/head))
-Merge: [`63f21b6d4f2abd5f732bf6945df75e2573a3d1bc`](https://github.com/NixOS/nixpkgs/commit/63f21b6d4f2abd5f732bf6945df75e2573a3d1bc)
+Commit: [`43f4b34b41505a65ee09cafc5c813ccc5c2cdf07`](https://github.com/NixOS/nixpkgs/commit/43f4b34b41505a65ee09cafc5c813ccc5c2cdf07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43f4b34b41505a65ee09cafc5c813ccc5c2cdf07..pull/562580/head))
+Merge: [`9da96542cd4e3fc694c84efa1c6ce9571d769f05`](https://github.com/NixOS/nixpkgs/commit/9da96542cd4e3fc694c84efa1c6ce9571d769f05)
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37779469405
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/37810486054
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-562580-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/kjw7q3ggcqj6xyfp1zqgymaa0w2d44hc-rauthy-0.37.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-562580-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/ryg00pwmigf4s4a0ggypb7hcs2dlc843-rauthy-0.37.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-562580-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.candee.baby/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs-review-gha:0fg7mYWpk0A2L627XE3tdW56J8dvZ2Y/+ATNjkcMfIE=
+  ' \
+  /nix/store/awnzp078q6r7kqpcy54cn88jnazaxf0d-rauthy-0.37.1
+```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - rauthy
-
----
-
-Error logs: `x86_64-linux`
-
-rauthy
-<pre>   Compiling rauthy-derive v0.37.1 (/build/source/src/macros)
-   Compiling filetime v0.2.29
-   Compiling quoted_printable v0.5.2
-   Compiling rauthy-data v0.37.1 (/build/source/src/data)
-   Compiling email_address v0.2.9
-   Compiling resolv-conf v0.7.6
-   Compiling ipnetwork v0.21.1
-error: failed to run custom build command for `rauthy-data v0.37.1 (/build/source/src/data)`
-
-Caused by:
-  process didn&#x27;t exit successfully: `/build/source/target/release/build/rauthy-data-46b9dbff89423baf/build-script-build` (exit status: 101)
-  --- stdout
-  cargo::rerun-if-changed=/build/source/src/data/../../assets/fido_mds/dataset.bin
-
-  --- stderr
-
-  thread &#x27;main&#x27; (22064) panicked at src/data/build.rs:48:5:
-  assets/fido_mds/dataset.bin is missing and this is a release build. Run `just fido-mds-prep` to fetch it, then build again.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - rauthy
-
----
-
-Error logs: `aarch64-linux`
-
-rauthy
-<pre>   Compiling ipnetwork v0.21.1
-   Compiling resolv-conf v0.7.6
-   Compiling rauthy-data v0.37.1 (/build/source/src/data)
-   Compiling quoted_printable v0.5.2
-   Compiling email_address v0.2.9
-   Compiling strum v0.28.0
-   Compiling lettre v0.11.23
-error: failed to run custom build command for `rauthy-data v0.37.1 (/build/source/src/data)`
-
-Caused by:
-  process didn&#x27;t exit successfully: `/build/source/target/release/build/rauthy-data-b630fd012ae5408a/build-script-build` (exit status: 101)
-  --- stdout
-  cargo::rerun-if-changed=/build/source/src/data/../../assets/fido_mds/dataset.bin
-
-  --- stderr
-
-  thread &#x27;main&#x27; (21901) panicked at src/data/build.rs:48:5:
-  assets/fido_mds/dataset.bin is missing and this is a release build. Run `just fido-mds-prep` to fetch it, then build again.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
 
 ---
 ### `x86_64-darwin`
@@ -95,32 +75,6 @@ warning: build failed, waiting for other jobs to finish...</pre>
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - rauthy
-
----
-
-Error logs: `aarch64-darwin`
-
-rauthy
-<pre>   Compiling filetime v0.2.29
-   Compiling resolv-conf v0.7.6
-   Compiling quoted_printable v0.5.2
-   Compiling ipnetwork v0.21.1
-   Compiling email_address v0.2.9
-   Compiling rauthy-data v0.37.1 (/nix/build/nix-4041-4218177509/source/src/data)
-   Compiling lettre v0.11.23
-error: failed to run custom build command for `rauthy-data v0.37.1 (/nix/build/nix-4041-4218177509/source/src/data)`
-
-Caused by:
-  process didn&#x27;t exit successfully: `/nix/build/nix-4041-4218177509/source/target/release/build/rauthy-data-dd88559c61507d5e/build-script-build` (exit status: 101)
-  --- stdout
-  cargo::rerun-if-changed=/nix/build/nix-4041-4218177509/source/src/data/../../assets/fido_mds/dataset.bin
-
-  --- stderr
-
-  thread &#x27;main&#x27; (124670) panicked at src/data/build.rs:48:5:
-  assets/fido_mds/dataset.bin is missing and this is a release build. Run `just fido-mds-prep` to fetch it, then build again.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
