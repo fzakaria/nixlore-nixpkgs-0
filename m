@@ -1,58 +1,34 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "kalishxern" <kalishxern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.25.0 -> 7.26.0
-Date: Thu, 08 Oct 2026 01:29:57 +0000
-Message-ID: <571281.c6050304411@nixpkgs.nixlore.dev>
-In-Reply-To: <571281@nixpkgs.nixlore.dev>
-References: <571281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixodbcDrivers.sqlite: fix install phase
+Date: Thu, 08 Oct 2026 01:43:49 +0000
+Message-ID: <571224.c6050449810@nixpkgs.nixlore.dev>
+In-Reply-To: <571224@nixpkgs.nixlore.dev>
+References: <571224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571281#issuecomment-6050304411
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571224#issuecomment-6050449810
+X-GitHub-Login: kalishxern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What attribute path and nixpkgs commit do you use when you get the error? On nixpkgs master ([44039ae](https://github.com/NixOS/nixpkgs/commit/44039ae7899749d826db572e19cc8dcf6bf532ce)) building `pkgsi686Linux.unixodbcDrivers.sqlite`, the build succeeds for me.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@mdaniels5757
 
-Command: `nixpkgs-review pr 571281 --additional-package openapi-generator-cli.tests`
-Commit: `bc8f25e2e10c1b0d2c5d70038f608359dca05e4d`
+The attribute path is `pkgsi686Linux.unixodbcDrivers.sqlite`. The `nixpkgs-master` commit is `24f6044f7e6af104f99980b64b239f0fe511fda3`.
 
----
-### `x86_64-linux`
+My GitHub Actions CI runner consistently fails during the upstream `install-3` target. The `libtool` command attempts to copy the `.so` files before the output directory exists.
 
-  :x: 7 packages failed to build:
+Here is the exact failure from the CI log:
 
-- authentik
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- openapi-generator-cli
-- openapi-generator-cli.tests.example
-- warpgate
+```text
+sqlite-connector-odbc> install flags: SHELL=/nix/store/xc8yfihkxaqc8q4hyzida16dqb9yh7m0-bash-5.3p15/bin/bash install-3
+sqlite-connector-odbc> ./libtool --mode=install /nix/store/0vfshqc2haj8ilhxn017x1zvdkh3isx8-coreutils-9.11/bin/install -c \
+sqlite-connector-odbc>           libsqlite3odbc.la /nix/store/arm5vndjx76rk8ia2rvww25w75067d95-sqlite-connector-odbc-0.99991/lib/odbc
+sqlite-connector-odbc> libtool: install: /nix/store/0vfshqc2haj8ilhxn017x1zvdkh3isx8-coreutils-9.11/bin/install -c .libs/libsqlite3odbc-0.99991.so /nix/store/arm5vndjx76rk8ia2rvww25w75067d95-sqlite-connector-odbc-0.99991/lib/libsqlite3odbc-0.99991.so
+sqlite-connector-odbc> install: cannot create regular file '/nix/store/arm5vndjx76rk8ia2rvww25w75067d95-sqlite-connector-odbc-0.99991/lib/libsqlite3odbc-0.99991.so': No such file or directory
+sqlite-connector-odbc> make: *** [Makefile:156: install-3] Error 1
+```
 
----
-### `aarch64-linux`
-
-  :x: 7 packages failed to build:
-
-- authentik
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- openapi-generator-cli
-- openapi-generator-cli.tests.example
-- warpgate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- openapi-generator-cli.tests.example
-
-  :white_check_mark: 2 packages built:
-
-- openapi-generator-cli
-- warpgate
+The explicit `installPhase` uses the `install -D` command to create directories automatically. This makes the build robust and removes the hacky `mv` step currently used in `postInstall`.
