@@ -1,30 +1,55 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] {ungoogled-,}chromium,chromedriver: 154.0.8037.97 -> 155.0.8059.39
-Date: Thu, 08 Oct 2026 22:45:45 +0000
-Message-ID: <571753.c6070555305@nixpkgs.nixlore.dev>
-In-Reply-To: <571753@nixpkgs.nixlore.dev>
-References: <571753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.161.0 -> 0.162.0
+Date: Thu, 08 Oct 2026 22:46:54 +0000
+Message-ID: <571866.c6070569310@nixpkgs.nixlore.dev>
+In-Reply-To: <571866@nixpkgs.nixlore.dev>
+References: <571866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571753#issuecomment-6070555305
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571866#issuecomment-6070569310
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following build failure exclusive to `chromium` on `aarch64-linux` is blocking this PR from getting merged:
+## `nixpkgs-review` result
 
-~~~
-[48126/57357] LINK ./code_cache_generator
-FAILED: [code=1] code_cache_generator
-"python3" "../../build/toolchain/gcc_link_wrapper.py" --output="./code_cache_generator" -- clang++ [...]
-ld.lld: error: undefined symbol: __arm_get_current_vg
->>> referenced by scale_sme.cc
->>>               obj/third_party/libyuv/code_cache_generator.lto.libyuv_sme.a(scale_sme.o at 260).o:(ScaleRowDown2_SME)
->>> referenced by scale_sme.cc
->>>               obj/third_party/libyuv/code_cache_generator.lto.libyuv_sme.a(scale_sme.o at 260).o:(ScaleRowDown2_16_SME)
->>> referenced by scale_sme.cc
->>>               obj/third_party/libyuv/code_cache_generator.lto.libyuv_sme.a(scale_sme.o at 260).o:(ScaleRowDown2Linear_SME)
->>> referenced 43 more times
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-~~~
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571866`
+Commit: `1c18abadea1a7d275e35a09495fd563c25b75753`
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- codex-acp
+
+  ✅ 2 packages built:
+
+- codex
+- t3code
+
+---
+
+codex-acp
+<pre> ❯ src/__tests__/CodexACPAgent/mcp-config-merge.test.ts:117:12
+    115|             cwd: &quot;&quot;,
+    116|             mcpServers: [conflictingMcp],
+    117|         })).rejects.toMatchObject({
+       |            ^
+    118|             data: expect.stringContaining(&quot;url is not supported for st…
+    119|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
+
+ Test Files  3 failed | 67 passed | 6 skipped (76)
+      Tests  15 failed | 1069 passed | 33 skipped (1117)
+   Start at  22:19:37
+   Duration  44.96s (tests 87%, import 11%, transform 1%)
+
+    Isolate  76 workers spawned · ~64ms startup each (spawn + environment, per file)
+             at least ~4.83s faster with isolate: false — reuses workers across files instead of one per file
+
+</pre>
