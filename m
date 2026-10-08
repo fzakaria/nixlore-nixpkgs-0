@@ -1,67 +1,15 @@
-From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlib: backport fix for CVE-2026-85091
-Date: Thu, 08 Oct 2026 12:35:46 +0000
-Message-ID: <571706.patch.bdac6308f02a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: CVE-2026-85091
+Date: Thu, 08 Oct 2026 12:36:16 +0000
+Message-ID: <571706.closed.1791462976@nixpkgs.nixlore.dev>
 In-Reply-To: <571706@nixpkgs.nixlore.dev>
 References: <571706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571706/commits/bdac6308f02a969f29125a8b0f648b86d2d1b947
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/madler/zlib/commit/df84af25dc1942490e1d1c899a07619152a46148
----
- .../libraries/zlib/cve-2026-85091.patch       | 27 +++++++++++++++++++
- pkgs/development/libraries/zlib/default.nix   |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/zlib/cve-2026-85091.patch
-
-diff --git a/pkgs/development/libraries/zlib/cve-2026-85091.patch b/pkgs/development/libraries/zlib/cve-2026-85091.patch
-new file mode 100644
-index 000000000000..49f6b63108c2
---- /dev/null
-+++ b/pkgs/development/libraries/zlib/cve-2026-85091.patch
-@@ -0,0 +1,27 @@
-+From df84af25dc1942490e1d1c899a07619152a46148 Mon Sep 17 00:00:00 2001
-+From: Mark Adler <git@madler.net>
-+Date: Wed, 16 Sep 2026 16:26:14 -0700
-+Subject: [PATCH] Fix buffer overflow bug in non-blocking gzwrite.
-+
-+This addresses CVE-2026-85091.
-+---
-+ gzwrite.c | 5 ++++-
-+ 1 file changed, 4 insertions(+), 1 deletion(-)
-+
-+diff --git a/gzwrite.c b/gzwrite.c
-+index b217b85ce..512329244 100644
-+--- a/gzwrite.c
-++++ b/gzwrite.c
-+@@ -242,8 +242,11 @@ local z_size_t gz_write(gz_statep state, voidpc buf, z_size_t len) {
-+             n -= state->strm.avail_in;
-+             state->x.pos += n;
-+             len -= n;
-+-            if (ret == -1)
-++            if (ret == -1) {
-++                state->strm.avail_in = 0;
-++                state->strm.next_in = state->in;
-+                 return state->again ? put - len : 0;
-++            }
-+         } while (len);
-+     }
-+ 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index 459427ad5ade..a29061bee218 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ./export-variable.patch
-     # https://github.com/madler/zlib/pull/1296
-     ./mingw-shared.patch
-+    # CVE-2026-85091: buffer overflow in non-blocking gzwrite
-+    ./cve-2026-85091.patch
-   ];
- 
-   postPatch = ''
+Closed without merging.
