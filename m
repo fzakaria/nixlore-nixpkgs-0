@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-cutlass-dsl: use the CUTLASS DSLs license
-Date: Thu, 08 Oct 2026 20:54:43 +0000
-Message-ID: <571842.merged.1791492883@nixpkgs.nixlore.dev>
-In-Reply-To: <571842@nixpkgs.nixlore.dev>
-References: <571842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_27: 1.27.1 -> 1.27.2
+Date: Thu, 08 Oct 2026 20:55:33 +0000
+Message-ID: <571792.merged.1791492933@nixpkgs.nixlore.dev>
+In-Reply-To: <571792@nixpkgs.nixlore.dev>
+References: <571792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571842
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571792
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721d1affd9099da2e5978350d83618de5de741d4.
+Merged into master as 3db2e50d4d897cfa99d59b926e9643e49e08e16c.
