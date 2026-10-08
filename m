@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buzz-desktop: init at 0.5.28
-Date: Thu, 08 Oct 2026 13:11:47 +0000
-Message-ID: <571723.r5457103507@nixpkgs.nixlore.dev>
-In-Reply-To: <571723@nixpkgs.nixlore.dev>
-References: <571723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.debugpy: 1.8.21 -> 1.8.22
+Date: Thu, 08 Oct 2026 13:13:27 +0000
+Message-ID: <571614.merged.1791465207@nixpkgs.nixlore.dev>
+In-Reply-To: <571614@nixpkgs.nixlore.dev>
+References: <571614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571723#pullrequestreview-5457103507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571614
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Merged into master as 7704a7d2f13591d2ba3b593819ae7851eec403d1.
