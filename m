@@ -1,16 +1,18 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Fri, 09 Oct 2026 09:15:21 +0000
-Message-ID: <571418.c6078016215@nixpkgs.nixlore.dev>
-In-Reply-To: <571418@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ayugram-desktop: 7.0.9 -> 7.2.9
+Date: Fri, 09 Oct 2026 09:43:15 +0000
+Message-ID: <571310.c6078427040@nixpkgs.nixlore.dev>
+In-Reply-To: <571310@nixpkgs.nixlore.dev>
+References: <571310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#issuecomment-6078016215
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571310#issuecomment-6078427040
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all your work on my PR ! <3
-I will reflect all thoses fix on my others PR
+This PR fixes CVE-2026-107181 in AyuGram Desktop 7.0.9: https://nvd.nist.gov/vuln/detail/cve-2026-107181
+
+- https://github.com/AyuGram/AyuGramDesktop/blob/v7.0.9/Telegram/SourceFiles/core/sandbox.cpp#L354-L356
+- https://github.com/AyuGram/AyuGramDesktop/blob/v7.0.9/Telegram/SourceFiles/support/support_helper.cpp#L673-L751
