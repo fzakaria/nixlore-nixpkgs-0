@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roapi-http: use default features when building package
-Date: Fri, 09 Oct 2026 15:13:50 +0000
-Message-ID: <572152.c6083723335@nixpkgs.nixlore.dev>
-In-Reply-To: <572152@nixpkgs.nixlore.dev>
-References: <572152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-desktop: 0.16.0 -> 0.17.0
+Date: Fri, 09 Oct 2026 15:14:17 +0000
+Message-ID: <572146.c6083731071@nixpkgs.nixlore.dev>
+In-Reply-To: <572146@nixpkgs.nixlore.dev>
+References: <572146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572152#issuecomment-6083723335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572146#issuecomment-6083731071
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`626c294`](https://github.com/Defelo/nixpkgs-review-gha/commit/626c294a26ccaad6071c73676c70e80fd2ce1435))
 
-Command: `nixpkgs-review pr 572152`
-Commit: [`81e6c280a8aaa2ba0b37bb9643f48a3f0d94a5c1`](https://github.com/NixOS/nixpkgs/commit/81e6c280a8aaa2ba0b37bb9643f48a3f0d94a5c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81e6c280a8aaa2ba0b37bb9643f48a3f0d94a5c1..pull/572152/head))
-Merge: [`059ddbe331f55caab31e82ce61607a63de66f4a9`](https://github.com/NixOS/nixpkgs/commit/059ddbe331f55caab31e82ce61607a63de66f4a9)
+Command: `nixpkgs-review pr 572146 --tests`
+Commit: [`2f3ea5c7be2054b41016a9a78a2ae99c62d506a2`](https://github.com/NixOS/nixpkgs/commit/2f3ea5c7be2054b41016a9a78a2ae99c62d506a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f3ea5c7be2054b41016a9a78a2ae99c62d506a2..pull/572146/head))
+Merge: [`c7db0266cf38178cc294b13ca5d0f86ea79ccb36`](https://github.com/NixOS/nixpkgs/commit/c7db0266cf38178cc294b13ca5d0f86ea79ccb36)
 
-Triggered by @VZstless (233668878)
-Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/37947585878/attempts/1
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/37946090126/attempts/1
 
+Download packages from cache:
+
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rs29lcc4wahrpvk1kdi00lnpl712lylc-radicle-desktop-0.17.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/civpjbznfywkgnd40100gvpv3vhyvkl0-radicle-desktop-0.17.0
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- roapi-http
+- radicle-desktop
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- roapi-http
+- radicle-desktop
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- roapi-http
+- radicle-desktop
