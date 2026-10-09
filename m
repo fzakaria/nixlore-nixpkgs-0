@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgo: 0.7.1 -> 0.7.2
-Date: Fri, 09 Oct 2026 19:07:31 +0000
-Message-ID: <572063.r5474277650@nixpkgs.nixlore.dev>
-In-Reply-To: <572063@nixpkgs.nixlore.dev>
-References: <572063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kache: add update script
+Date: Fri, 09 Oct 2026 19:09:39 +0000
+Message-ID: <572101.c6087510203@nixpkgs.nixlore.dev>
+In-Reply-To: <572101@nixpkgs.nixlore.dev>
+References: <572101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572063#pullrequestreview-5474277650
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572101#issuecomment-6087510203
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the info and the link. I wasn't aware of `maintainers/scripts/update.nix`.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
