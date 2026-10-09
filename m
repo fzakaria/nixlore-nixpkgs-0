@@ -1,37 +1,34 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/64] python3Packages.vapoursynth: use unittestFlags
-Date: Fri, 09 Oct 2026 10:56:28 +0000
-Message-ID: <572090.patch.d0069609f6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/64] python3Packages.wikipedia: use unittestFlags, remove redundant structuredAttrs
+Date: Fri, 09 Oct 2026 10:56:29 +0000
+Message-ID: <572090.patch.174cad50a7f2@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/d0069609f6b401a22730ca5ca741a05f4296b504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/174cad50a7f20efd97af22e28b9121178c2f9161
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vapoursynth/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/wikipedia/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/vapoursynth/default.nix b/pkgs/development/python-modules/vapoursynth/default.nix
-index 8e50bba69a4d..a40c28319e93 100644
---- a/pkgs/development/python-modules/vapoursynth/default.nix
-+++ b/pkgs/development/python-modules/vapoursynth/default.nix
-@@ -18,11 +18,9 @@ buildPythonPackage {
+diff --git a/pkgs/development/python-modules/wikipedia/default.nix b/pkgs/development/python-modules/wikipedia/default.nix
+index 9c1d83a3cca1..ecf7cbffd12f 100644
+--- a/pkgs/development/python-modules/wikipedia/default.nix
++++ b/pkgs/development/python-modules/wikipedia/default.nix
+@@ -27,7 +27,10 @@ buildPythonPackage (finalAttrs: {
  
    nativeCheckInputs = [ unittestCheckHook ];
  
--  unittestFlagsArray = [
--    "-s"
--    "test"
--    "-p"
--    "'*test.py'"
+-  unittestFlagsArray = [ "tests/ '*test.py'" ];
 +  unittestFlags = [
-+    "--start-directory=test"
++    "--start-directory=tests"
 +    "--pattern=*test.py"
-   ];
++  ];
  
-   passthru = {
+   pythonImportsCheck = [ "wikipedia" ];
+ 
