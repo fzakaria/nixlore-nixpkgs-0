@@ -1,21 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.qiskit*: unbreak, update, add maintainer
-Date: Fri, 09 Oct 2026 21:27:46 +0000
-Message-ID: <571099.r5475480076@nixpkgs.nixlore.dev>
-In-Reply-To: <571099@nixpkgs.nixlore.dev>
-References: <571099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-language-server: 5.3.0 -> 6.0.2
+Date: Fri, 09 Oct 2026 21:38:26 +0000
+Message-ID: <571498.r5475597561@nixpkgs.nixlore.dev>
+In-Reply-To: <571498@nixpkgs.nixlore.dev>
+References: <571498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099#pullrequestreview-5475480076
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571498#pullrequestreview-5475597561
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No tested yet.
+Approved.
 
-I like the passthru approach, i've done something like it myself.
-
-> what qualifies as "long"
-
-long builds may take over one or more hours
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
