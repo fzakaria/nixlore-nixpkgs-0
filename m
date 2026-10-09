@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.urllib3-future: 2.24.908 -> 2.25.902
-Date: Fri, 09 Oct 2026 10:34:36 +0000
-Message-ID: <572077.merged.1791542076@nixpkgs.nixlore.dev>
-In-Reply-To: <572077@nixpkgs.nixlore.dev>
-References: <572077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mill: 1.1.8 -> 1.1.10
+Date: Fri, 09 Oct 2026 10:35:22 +0000
+Message-ID: <572084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572077
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572084
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca1d66f06382ea55731575f3b7b4a9e4752b0736.
+A new mill version is available:
+
+https://github.com/com-lihaoyi/mill/releases/tag/1.1.10
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572084
+base-commit: db0c2dac05a3d646a65b08f8efd782e081413939
