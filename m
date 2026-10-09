@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "tomalexander" <tomalexander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stakk: 2.6.0 -> 3.0.3
-Date: Fri, 09 Oct 2026 09:45:49 +0000
-Message-ID: <569435.merged.1791539149@nixpkgs.nixlore.dev>
-In-Reply-To: <569435@nixpkgs.nixlore.dev>
-References: <569435@nixpkgs.nixlore.dev>
+Subject: Re: minimal iso doesn't appear to work in bhyve
+Date: Fri, 09 Oct 2026 15:25:55 +0000
+Message-ID: <569320.c6083931233@nixpkgs.nixlore.dev>
+In-Reply-To: <569320@nixpkgs.nixlore.dev>
+References: <569320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569435
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569320#issuecomment-6083931233
+X-GitHub-Login: tomalexander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f1c285951053b5554e599c1c5b7d185a8a33a34.
+I git bisected the issue to 3016297dcfbe46f73f8b0add912d630ed274ffd2 which is this PR: https://github.com/NixOS/nixpkgs/pull/555741
