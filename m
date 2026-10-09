@@ -1,67 +1,33 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk_6_0: fix build with enableExperimental
-Date: Fri, 09 Oct 2026 16:41:17 +0000
-Message-ID: <572178.patch.fb7345820937@nixpkgs.nixlore.dev>
-In-Reply-To: <572178@nixpkgs.nixlore.dev>
-References: <572178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins: fix update script writing wrong zipHash
+Date: Fri, 09 Oct 2026 16:41:43 +0000
+Message-ID: <572162.c6085179964@nixpkgs.nixlore.dev>
+In-Reply-To: <572162@nixpkgs.nixlore.dev>
+References: <572162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572178/commits/fb7345820937059ae86e000b284ba042020b6882
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572162#issuecomment-6085179964
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2.54, ENABLE_EXPERIMENTAL_FEATURES turns on USE_VULKAN
-(https://commits.webkit.org/312679@main), which requires zeux/volk.
----
- pkgs/by-name/we/webkitgtk_6_0/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+> If Grafana stops publishing the archive a
+package needs, the update fails instead of writing a wrong hash, and
+switching the package's zipHash shape is left as a packaging decision.
 
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-index 71d9fa3be1d0..46c7856631a8 100644
---- a/pkgs/by-name/we/webkitgtk_6_0/package.nix
-+++ b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-@@ -56,6 +56,8 @@
-   freetype,
-   openssl,
-   openxr-loader,
-+  vulkan-headers,
-+  vulkan-volk,
-   sqlite,
-   gst_all_1,
-   bubblewrap,
-@@ -72,6 +74,7 @@
-   withLibsecret ? true,
-   systemdSupport ? lib.meta.availableOn clangStdenv.hostPlatform systemdLibs,
-   testers,
-+  webkitgtk_6_0,
-   directoryListingUpdater,
-   fetchpatch,
- }:
-@@ -197,6 +200,10 @@ clangStdenv.mkDerivation (finalAttrs: {
-     librice
-     # For ENABLE_WEBXR
-     openxr-loader
-+    # For USE_VULKAN
-+    vulkan-volk
-+    # https://bugs.webkit.org/show_bug.cgi?id=327027
-+    vulkan-headers
-   ]
-   ++ lib.optionals withLibsecret [
-     libsecret
-@@ -254,7 +261,13 @@ clangStdenv.mkDerivation (finalAttrs: {
-   requiredSystemFeatures = [ "big-parallel" ];
- 
-   passthru = {
--    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    tests = {
-+      experimental = webkitgtk_6_0.override {
-+        enableExperimental = true;
-+        inherit gtk4;
-+      };
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    };
-     updateScript = directoryListingUpdater { };
-   };
- 
+I don't like this. Nobody has time to pay attention to Ryan's logs, which
+means that in the long run some of the packages will "simply" stop being
+updated until the next time somebody notices. By the time I noticed
+update script was broken and fixed the update script in https://github.com/NixOS/nixpkgs/pull/288642 some of the plugins hadn't been updated for *years*.
+
+I would rather Ryan submit an update and see it fail to build, which
+is then an immediate call to action that something has to be done.
+
+(Even better would be if the script replaced the entire `zipHash` attrset as needed,
+but that feels like it'd be hard to implement…)
+
+---
+
+That said, last update for this package might have been not made via the
+update script at all? cf. https://github.com/NixOS/nixpkgs/pull/536320
