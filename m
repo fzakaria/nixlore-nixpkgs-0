@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.17.1 -> 1.18.0
-Date: Fri, 09 Oct 2026 08:07:18 +0000
-Message-ID: <571961.merged.1791533238@nixpkgs.nixlore.dev>
-In-Reply-To: <571961@nixpkgs.nixlore.dev>
-References: <571961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.16.3 -> 3.16.4
+Date: Fri, 09 Oct 2026 08:07:19 +0000
+Message-ID: <571999.r5467469842@nixpkgs.nixlore.dev>
+In-Reply-To: <571999@nixpkgs.nixlore.dev>
+References: <571999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571961
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571999#pullrequestreview-5467469842
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67b5cf9be1c8d2170270509db4ed12e904a768b0.
+Approved.
+
+LGTM, thank you
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
