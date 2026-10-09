@@ -1,19 +1,41 @@
-From: "71rd" <71rd@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alerta-server: 9.0.1 -> 9.1.0; alerta: build from GitHub; maintain
-Date: Fri, 09 Oct 2026 15:31:23 +0000
-Message-ID: <572038.r5472123756@nixpkgs.nixlore.dev>
-In-Reply-To: <572038@nixpkgs.nixlore.dev>
-References: <572038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.9.3 -> 2026.10.0
+Date: Fri, 09 Oct 2026 15:43:25 +0000
+Message-ID: <571657.c6084223156@nixpkgs.nixlore.dev>
+In-Reply-To: <571657@nixpkgs.nixlore.dev>
+References: <571657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038#pullrequestreview-5472123756
-X-GitHub-Login: 71rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571657#issuecomment-6084223156
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks for picking up maintenance of the package, if you want to maybe consider also adding yourself as maintainer for the `services.alerta` module.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Preferably don't modify multiple packages in a single commit, and just add yourself as maintainer to each package in the commit where you modify it.
+Command: `nixpkgs-review pr 571657`
+Commit: `065ad18ba33df3169e431165957bed5e4923f230`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- cloudflared
