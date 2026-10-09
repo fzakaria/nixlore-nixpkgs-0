@@ -1,44 +1,37 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yayamlls: init at 0.3.2
-Date: Fri, 09 Oct 2026 23:40:20 +0000
-Message-ID: <568674.c6091138401@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 23:44:23 +0000
+Message-ID: <568674.c6091180140@nixpkgs.nixlore.dev>
 In-Reply-To: <568674@nixpkgs.nixlore.dev>
 References: <568674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568674#issuecomment-6091138401
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568674#issuecomment-6091180140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+on darwin:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
-
-Command: `nixpkgs-review pr 568674`
-Commit: [`4004febf1408f8b98c9dc24f5e1bb84eb62165e6`](https://github.com/NixOS/nixpkgs/commit/4004febf1408f8b98c9dc24f5e1bb84eb62165e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4004febf1408f8b98c9dc24f5e1bb84eb62165e6..pull/568674/head))
-Merge: [`ca344d9768fe7b2350a1b32f723ed2e1c780e1d0`](https://github.com/NixOS/nixpkgs/commit/ca344d9768fe7b2350a1b32f723ed2e1c780e1d0)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38004776926/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yayamlls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yayamlls
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- yayamlls
+```
+  yayamlls> ok    github.com/home-operations/yayamlls/internal/render     0.926s
+  yayamlls> --- FAIL: TestFlate_RenderKustomization_ScopesByName (0.00s)
+  yayamlls>     flate_test.go:122: render: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_RelativePathAnchoredAtWorkspaceRoot (0.00s)
+  yayamlls>     flate_test.go:145: render: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_UnmatchedNameErrors (0.00s)
+  yayamlls>     flate_test.go:172: expected unmatched-name error, got flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_TreeCacheInvalidatedOnFileChange (0.00s)
+  yayamlls>     flate_test.go:185: first render: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_EventModeInvalidatesByGenerationOnly (0.00s)
+  yayamlls>     flate_test.go:224: first render: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_TimeoutNegativeCachedUntilInvalidated (0.00s)
+  yayamlls>     flate_test.go:292: render after invalidation: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> --- FAIL: TestFlate_CancelledRenderNotCached (0.00s)
+  yayamlls>     flate_test.go:313: render after cancellation: flate: helmchart: tmp dir: mkdir /homeless-shelter: operation not permitted
+  yayamlls> FAIL
+  yayamlls> FAIL  github.com/home-operations/yayamlls/internal/render/flate       0.148s
+  yayamlls> FAIL
+  error: Cannot build '/nix/store/wxgp5yn0ywkj4my4ldkabjk5y1d9h998-yayamlls-0.3.2.drv'.
+```
