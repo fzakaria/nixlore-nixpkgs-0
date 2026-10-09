@@ -1,53 +1,35 @@
-From: "thekylehuang" <thekylehuang@users.noreply.github.com>
+From: "Kyle Huang" <kyle@thekylehuang.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rgfw: init at 1.8.1
-Date: Fri, 09 Oct 2026 13:13:33 +0000
-Message-ID: <572123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thekylehuang
+Date: Fri, 09 Oct 2026 13:13:34 +0000
+Message-ID: <572123.patch.3151d33add7c@nixpkgs.nixlore.dev>
+In-Reply-To: <572123@nixpkgs.nixlore.dev>
+References: <572123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572123/commits/3151d33add7c0881fb064d948b04b644a2b030f9
 X-GitHub-Login: thekylehuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the single-header cross-platform windowing library [RGFW](https://github.com/ColleagueRiley/RGFW).
-
-Verified the header outputs to the correct path and that pkg-config works correctly.
-
-AI Assistance: Helped with the pkgconfig syntax.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572123
-base-commit: 01e1c2938e617ebac4a374b67534a1b466aacc50
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f296a993138a..43afd3de8183 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29175,6 +29175,12 @@
+     githubId = 39405421;
+     keys = [ { fingerprint = "B216 7B33 E248 097F D82A  991D C94D 589A 4D0D CDD2"; } ];
+   };
++  thekylehuang = {
++    name = "T. K. Huang";
++    email = "kyle@thekylehuang.org";
++    github = "thekylehuang";
++    githubId = 169869827;
++  };
+   thelegy = {
+     email = "mail+nixos@0jb.de";
+     github = "thelegy";
