@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yggdrasil-ng: 0.3.0 -> 0.3.1
-Date: Fri, 09 Oct 2026 19:35:32 +0000
-Message-ID: <572225.patch.ff5d618e1be2@nixpkgs.nixlore.dev>
-In-Reply-To: <572225@nixpkgs.nixlore.dev>
-References: <572225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-26.05] ayugram-desktop: 7.0.9 -> 7.2.9, telegram-desktop: 7.1.5 -> 7.2.9, _64gram: 1.2.8 -> 1.2.10
+Date: Fri, 09 Oct 2026 19:35:38 +0000
+Message-ID: <572088.c6087915330@nixpkgs.nixlore.dev>
+In-Reply-To: <572088@nixpkgs.nixlore.dev>
+References: <572088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572225/commits/ff5d618e1be29431964b2737dcfd2a6d9c225f35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088#issuecomment-6087915330
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yg/yggdrasil-ng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yg/yggdrasil-ng/package.nix b/pkgs/by-name/yg/yggdrasil-ng/package.nix
-index 94bc4a7f4feb..d8393af543f1 100644
---- a/pkgs/by-name/yg/yggdrasil-ng/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil-ng/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (oldAttrs: {
-   pname = "yggdrasil-ng";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Revertron";
-     repo = "Yggdrasil-ng";
-     tag = "v${oldAttrs.version}";
--    hash = "sha256-idhtzN1qJQ50u+1KjFVAxttR2pHKPp6iFvL6XTp3XFQ=";
-+    hash = "sha256-sbohqm2TXFnh03JVCzgy53lsTs1Pg/Elov3qr4mMmAI=";
-   };
- 
--  cargoHash = "sha256-qJrRz2JIkQD185XY3tSbJFKZWCY0+1heT6MhIeH/52A=";
-+  cargoHash = "sha256-QdvbVSTGhV+9PF6txwiMCTNx8U20X/Fj9U1YYBvIcX8=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572088`
+Commit: `b5c5667990646dbec5757620cb5662be06851de6`
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- _64gram
+- telegram-desktop
+- tlottie
+- ayugram-desktop
