@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar-lyric: 0.17.0 -> 0.18.1
-Date: Fri, 09 Oct 2026 18:53:55 +0000
-Message-ID: <571924.merged.1791572035@nixpkgs.nixlore.dev>
-In-Reply-To: <571924@nixpkgs.nixlore.dev>
-References: <571924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: 0.10.0 -> 0.11.1
+Date: Fri, 09 Oct 2026 18:56:11 +0000
+Message-ID: <572023.c6087294380@nixpkgs.nixlore.dev>
+In-Reply-To: <572023@nixpkgs.nixlore.dev>
+References: <572023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571924
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572023#issuecomment-6087294380
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd74af098e405ef8302b7fc66712b86e3c6ee38.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572023`
+Commit: `cb49d8bc167bbe2ff4b8b891a079948cb81c78af`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- phpantom-lsp
