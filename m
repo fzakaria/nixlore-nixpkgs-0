@@ -1,51 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] casacore: fix build with GCC 16
-Date: Fri, 09 Oct 2026 07:35:18 +0000
-Message-ID: <572035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] casacore: fix build with GCC 16
+Date: Fri, 09 Oct 2026 07:35:19 +0000
+Message-ID: <572035.patch.9d734df99868@nixpkgs.nixlore.dev>
+In-Reply-To: <572035@nixpkgs.nixlore.dev>
+References: <572035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572035/commits/9d734df99868919a02aea75516a2991ba8db5ecf
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[![](https://hydra-banner.harinn.dev/build/347916621)](https://hydra.nixos.org/build/347916621)
-[![](https://hydra-banner.harinn.dev/build/347916624)](https://hydra.nixos.org/build/347916624)
-[![](https://hydra-banner.harinn.dev/build/347916622)](https://hydra.nixos.org/build/347916622)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572035
-base-commit: 7f600279648bfa13c82b1b4abd3a2983dcc70f74
+ pkgs/by-name/ca/casacore/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ca/casacore/package.nix b/pkgs/by-name/ca/casacore/package.nix
+index 13323464fef4..e3bb41b2d06b 100644
+--- a/pkgs/by-name/ca/casacore/package.nix
++++ b/pkgs/by-name/ca/casacore/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   gfortran,
+   flex,
+@@ -87,6 +88,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # leaving it empty, and remove hardcoded absolute cmake build paths from
+     # Cflags (which would embed /nix/store paths from the build environment).
+     ./casacore-pkgconfig.patch
++
++    # Fix undefined Dysco encoder template symbols with GCC 16
++    (fetchpatch {
++      url = "https://github.com/casacore/casacore/commit/60923a924d6380de04ee32042290c7e7426e3509.patch";
++      includes = [ "tables/Dysco/*" ];
++      hash = "sha256-j/Ukc6hvfGpWTlw3YZDjgu/UihFxfOoHMatpPP9KcO8=";
++    })
+   ];
+ 
+   enableParallelBuilding = true;
