@@ -1,15 +1,19 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/polkit: service restarts unnecessarily
-Date: Fri, 09 Oct 2026 17:21:40 +0000
-Message-ID: <571880.c6085804543@nixpkgs.nixlore.dev>
-In-Reply-To: <571880@nixpkgs.nixlore.dev>
-References: <571880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.8 -> 1.26.9
+Date: Fri, 09 Oct 2026 17:29:51 +0000
+Message-ID: <571809.r5473305278@nixpkgs.nixlore.dev>
+In-Reply-To: <571809@nixpkgs.nixlore.dev>
+References: <571809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571880#issuecomment-6085804543
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571809#pullrequestreview-5473305278
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the reason for that is right now packages can contain polkit rules with will be loaded from `/run/current-system/sw`. there is a PR https://github.com/NixOS/nixpkgs/pull/481862 to introduce a `packages` option like we have for systemd units, but that will be majorly breaking. once that is figured out we can use a more reasonable restart trigger
+Approved.
+
+rebased onto the {release,staging}-26.05 merge base, and built `go_1_26` and `go_1_26.tests` on the three major platforms. seems fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
