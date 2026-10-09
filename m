@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waytator: init at 1.2.4
-Date: Mon, 05 Oct 2026 21:36:44 +0000
-Message-ID: <540465.merged.1791236204@nixpkgs.nixlore.dev>
-In-Reply-To: <540465@nixpkgs.nixlore.dev>
-References: <540465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-psutil: migrate to pyproject
+Date: Fri, 09 Oct 2026 13:51:01 +0000
+Message-ID: <540365.c6082279038@nixpkgs.nixlore.dev>
+In-Reply-To: <540365@nixpkgs.nixlore.dev>
+References: <540365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540365#issuecomment-6082279038
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e52485aa1a899c6d7adc9b725b0428c0ebc9acb.
+After rebasing, this pr is now obsolete since `python3Packages` have its `__structuredAttrs` enabled by default now on staging.
