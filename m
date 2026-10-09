@@ -1,43 +1,43 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Rine Amakawa" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] ayugram-desktop: 7.0.9 -> 7.2.9
-Date: Fri, 09 Oct 2026 10:41:47 +0000
-Message-ID: <572088.patch.ef6291701f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] telegram-desktop: 7.2.8 -> 7.2.9
+Date: Fri, 09 Oct 2026 10:41:48 +0000
+Message-ID: <572088.patch.c85d8be3e175@nixpkgs.nixlore.dev>
 In-Reply-To: <572088@nixpkgs.nixlore.dev>
 References: <572088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088/commits/ef6291701f9838330589e6a67bb9e1c99b7c7e94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088/commits/c85d8be3e1755c8942145c0ec9baecd1bcc618fb
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 644ea847dd29b2747a2810bc5fe619c9de121e44)
----
- pkgs/by-name/ay/ayugram-desktop/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.2.8...v7.2.9
 
-diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-index 0228b5cb060d..5781bb56663a 100644
---- a/pkgs/by-name/ay/ayugram-desktop/package.nix
-+++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
-@@ -12,16 +12,13 @@ telegram-desktop.override {
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "ayugram-desktop-unwrapped";
--      version = "7.0.9";
-+      version = "7.2.9";
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.2.9
+(cherry picked from commit 3a528410bca54889c0ab7cccde71993b5e86bbab)
+---
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index b68eee10a1b5..edffb4d4c988 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -55,14 +55,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "7.2.8";
++  version = "7.2.9";
  
-       src = fetchFromGitHub {
-         owner = "AyuGram";
-         repo = "AyuGramDesktop";
--        # tag = "v${finalAttrs.version}";
--        # v7.0.9 tag contains a codegen bug due to an outdated submodule
--        # https://github.com/AyuGram/codegen/pull/3
--        rev = "db3b9891cb0b04ebb7d8c0e71ada3bcc669b910a";
--        hash = "sha256-JSx6qPpVul3NX8stNZzZX/ckNBQ3uXZP7lofb6eWauM=";
-+        tag = "v${finalAttrs.version}";
-+        hash = "sha256-JlZWJ+fWdJqgDMpPFLfkfFp/O65eQaA8GQD6ZY/SI/k=";
-         fetchSubmodules = true;
-       };
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Hhx65dqKlsoLvh7lEWYxnIiXFFd0qrDKpYYsHdhzqnk=";
++    hash = "sha256-AeeO3Ys+2MhNNPnMmu1AP8vs4ROK3X+Wh79x+Cizc6c=";
+   };
  
+   nativeBuildInputs = [
