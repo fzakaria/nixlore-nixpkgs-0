@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchPnpmDeps: fetch all deps on pnpm 12.7+
-Date: Fri, 09 Oct 2026 18:57:53 +0000
-Message-ID: <572207.c6087321772@nixpkgs.nixlore.dev>
-In-Reply-To: <572207@nixpkgs.nixlore.dev>
-References: <572207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orbiton: 2.74.5 -> 2.74.6
+Date: Fri, 09 Oct 2026 18:58:36 +0000
+Message-ID: <572208.merged.1791572316@nixpkgs.nixlore.dev>
+In-Reply-To: <572208@nixpkgs.nixlore.dev>
+References: <572208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572207#issuecomment-6087321772
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572208
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, pnpm_11_v4 test is broken by this? When running normally it produces an empty store. When running in nixpkgs-review it works normally (and therefore generates a different hash)
-
-Edit: I was using impure `nix build -f` and I still had a node_modules folder in src which caused the fetch to be skipped
+Merged into master as ac5d6f2c3f651cbb0a1a12740681991fc47fea3e.
