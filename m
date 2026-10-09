@@ -1,46 +1,36 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 18.8.6 -> 18.8.7
-Date: Fri, 09 Oct 2026 14:57:25 +0000
-Message-ID: <572157.patch.f0a956b55368@nixpkgs.nixlore.dev>
-In-Reply-To: <572157@nixpkgs.nixlore.dev>
-References: <572157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waagent: 2.15.0.1 -> 2.16.0.2
+Date: Fri, 09 Oct 2026 14:59:10 +0000
+Message-ID: <572151.c6083468684@nixpkgs.nixlore.dev>
+In-Reply-To: <572151@nixpkgs.nixlore.dev>
+References: <572151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572157/commits/f0a956b5536875a8aa286ab1efa05ec542cb19f2
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572151#issuecomment-6083468684
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index a375d9860e54..7ed1309ebf45 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -32,7 +32,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "18.8.6";
-+  version = "18.8.7";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -41,12 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vit8EXyZ58TNHDGp3ltQG87El0SeS8aYPARfFBp2mWE=";
-+    hash = "sha256-nWuBvVNeJW9rgrSMhx5JP4CjFFJnfuMzjOlaGDCPVUU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-USnM94qqRCQeP68naMRkidOM/JCsbpQVj1kQRK4n9dU=";
-+    hash = "sha256-wfGvns/9Supk3QUuVfchUy7talfwhJswbLd8LWoZMXU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 572151`
+Commit: [`27b415bf1383dab9355611eb8a9276a30af6fbcf`](https://github.com/NixOS/nixpkgs/commit/27b415bf1383dab9355611eb8a9276a30af6fbcf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27b415bf1383dab9355611eb8a9276a30af6fbcf..pull/572151/head))
+Merge: [`2d8b50cacf2d8f07176fd828dda4467c5d9b7ff4`](https://github.com/NixOS/nixpkgs/commit/2d8b50cacf2d8f07176fd828dda4467c5d9b7ff4)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/37947978328/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- waagent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- waagent
