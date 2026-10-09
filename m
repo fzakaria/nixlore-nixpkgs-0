@@ -1,34 +1,34 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] initial `getSubOptions`
-Date: Fri, 09 Oct 2026 09:19:29 +0000
-Message-ID: <572067.patch.838c0b82ad3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] fixup nixos/doc/manual/development/freeform-modules.section.md
+Date: Fri, 09 Oct 2026 09:19:30 +0000
+Message-ID: <572067.patch.7588c31efb32@nixpkgs.nixlore.dev>
 In-Reply-To: <572067@nixpkgs.nixlore.dev>
 References: <572067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572067/commits/838c0b82ad3c6574758e471a786036de6346a20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572067/commits/7588c31efb32913b8c728870f2e055bd10bbe6e8
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- lib/types/record.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/doc/manual/development/freeform-modules.section.md | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/lib/types/record.nix b/lib/types/record.nix
-index 63cdd8212c8b..87f4d3b1554d 100644
---- a/lib/types/record.nix
-+++ b/lib/types/record.nix
-@@ -103,7 +103,10 @@ let
-       nestedTypes = lib.optionalAttrs (freeformType != null) {
-         inherit freeformType;
-       };
--      # TODO: getSubOptions for documentation purposes, etc
-+      # TODO: include `_freeformOptions`
-+      getSubOptions = prefix: lib.mapAttrs (name: field:
-+        mergeDefinitions (prefix ++ [ name ]) field.type [ ]
-+      ) checkedFields;
-     };
+diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
+index ecc5e8474ba4..53571025354f 100644
+--- a/nixos/doc/manual/development/freeform-modules.section.md
++++ b/nixos/doc/manual/development/freeform-modules.section.md
+@@ -16,9 +16,7 @@ submodules.
  
- in
+ <!-- TODO: Link to more details on the record and submodule types -->
+ 
+-Freeform records can also be used to achieve the same thing, and may be
+-preferred in many scenarios due to their improved performance when
+-compared to submodules and also the ability to declare "optional" fields.
++A similar result can be achieved with `types.record` with a `wildcardType`. Whereas `submodule` is designed to host logic inside of it, `record` is just a data container, and that lets it implement optional fields.
+ 
+ Freeform records are used by simply passing `freeformType = types.anything`
+ to a record type definition.
