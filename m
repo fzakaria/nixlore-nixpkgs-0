@@ -1,43 +1,66 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/64] slepc: use unittestFlags, enable structuredAttrs
-Date: Fri, 09 Oct 2026 10:55:45 +0000
-Message-ID: <572090.patch.683a2e64813d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/64] python3Packages.aiotarfile: use unittestFlags, use finalAttrs
+Date: Fri, 09 Oct 2026 10:55:46 +0000
+Message-ID: <572090.patch.35855da3d5c6@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/683a2e64813d100b9cfb9c427070f54b3f657be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/35855da3d5c6094f90e72191b350d8eae43d90db
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slepc/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/aiotarfile/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slepc/package.nix b/pkgs/by-name/sl/slepc/package.nix
-index 5643d8620af6..63078fad14c9 100644
---- a/pkgs/by-name/sl/slepc/package.nix
-+++ b/pkgs/by-name/sl/slepc/package.nix
-@@ -84,9 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/aiotarfile/default.nix b/pkgs/development/python-modules/aiotarfile/default.nix
+index 4008a15e1e1b..90e67bc0cde3 100644
+--- a/pkgs/development/python-modules/aiotarfile/default.nix
++++ b/pkgs/development/python-modules/aiotarfile/default.nix
+@@ -10,7 +10,7 @@
+   semver,
+ }:
  
-   installCheckTarget = [ "check_install" ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiotarfile";
+   version = "0.5.2";
+   pyproject = true;
+@@ -18,12 +18,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "rhelmot";
+     repo = "aiotarfile";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-V88cvVw6ss7iiojhlqDd2frG/gCEH0YKTP0IpgeFASw=";
+   };
  
--  unittestFlagsArray = [
--    "-s"
--    "src/binding/slepc4py/test"
-+  unittestFlags = [
-+    "--start-directory=src/binding/slepc4py/test"
-     "-v"
-   ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
++    inherit (finalAttrs) pname version src;
+     hash = "sha256-Yf6N615X9ZB+HDp3xehMc3kjKbdsSbIJrqARRXwCRDQ=";
+   };
  
-@@ -94,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
  
-   setupHook = ./setup-hook.sh;
+   nativeCheckInputs = [ unittestCheckHook ];
  
-+  __structuredAttrs = true;
-+
+-  unittestFlagsArray = [ "tests/" ]; # Not sure why it isn't autodiscovered
++  unittestFlags = [ "--start-directory=tests" ]; # Not sure why it isn't autodiscovered
+ 
+   # pyo3-asyncio 0.20 segfaults on the python 3.14 interpreter state.
+   doCheck = pythonOlder "3.14";
+@@ -55,8 +55,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Scalable Library for Eigenvalue Problem Computations";
-     homepage = "https://slepc.upv.es";
+     description = "Stream-based, asynchronous tarball processing";
+     homepage = "https://github.com/rhelmot/aiotarfile";
+-    changelog = "https://github.com/rhelmot/aiotarfile/commits/${src.tag}";
++    changelog = "https://github.com/rhelmot/aiotarfile/commits/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ nicoo ];
+   };
+-}
++})
