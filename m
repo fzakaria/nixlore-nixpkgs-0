@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python315: 3.15.0rc2 -> 3.15.0
-Date: Fri, 09 Oct 2026 21:00:35 +0000
-Message-ID: <572243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python315: 3.15.0rc2 -> 3.15.0
+Date: Fri, 09 Oct 2026 21:00:36 +0000
+Message-ID: <572243.patch.2f6c721c97c8@nixpkgs.nixlore.dev>
+In-Reply-To: <572243@nixpkgs.nixlore.dev>
+References: <572243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572243/commits/2f6c721c97c8b312be627aa5757ffad753cb082b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #572238.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://docs.python.org/release/3.15.0/whatsnew/changelog.html
+(cherry picked from commit 7b33299026abe05086144fbdf4b0ef8654cbae86)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572243
-base-commit: 8da1c068c4e775d87a452f5f1aa71f43b9c99c2a
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 0bc7e13900a9..ea981fcd28e8 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -92,9 +92,9 @@
+         major = "3";
+         minor = "15";
+         patch = "0";
+-        suffix = "rc2";
++        suffix = "";
+       };
+-      hash = "sha256-jZOvXqqupa39Qb14anuj8D8q0atXxqZeC5Y96rkdWtc=";
++      hash = "sha256-ukvtG6NGuRaJC3bZ4yBFFCCqafZAiZfTPGZILurj1XU=";
+       inherit passthruFun;
+     };
+ 
