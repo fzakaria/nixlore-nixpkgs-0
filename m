@@ -1,15 +1,15 @@
-From: "Jotham-LEC" <Jotham-LEC@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] greyline: init at 0.8.7
-Date: Fri, 09 Oct 2026 03:58:00 +0000
-Message-ID: <566729.c6073963930@nixpkgs.nixlore.dev>
-In-Reply-To: <566729@nixpkgs.nixlore.dev>
-References: <566729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Fri, 09 Oct 2026 17:54:29 +0000
+Message-ID: <566996.c6086337968@nixpkgs.nixlore.dev>
+In-Reply-To: <566996@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566729#issuecomment-6073963930
-X-GitHub-Login: Jotham-LEC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6086337968
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I closed this by mistake and deleted the fork behind it, so it can't be reopened. I've opened #571974 with the same commits, rebased onto current master and bumped to 0.8.8. Please continue there, and apologies for the noise.
+I'm not comfortable with patching the sources to change the `CX_ROOT` variable. I would rather work with Codeweavers on a solution for this.
