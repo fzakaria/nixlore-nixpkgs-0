@@ -1,23 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darktable: 5.6.0 -> 5.6.2
-Date: Fri, 09 Oct 2026 21:38:30 +0000
-Message-ID: <570649.rc4234757423@nixpkgs.nixlore.dev>
-In-Reply-To: <570649.rc4234746157@nixpkgs.nixlore.dev>
-References: <570649@nixpkgs.nixlore.dev> <570649.rc4234746157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.graph-tool: 3.8 -> 3.9
+Date: Fri, 09 Oct 2026 22:39:51 +0000
+Message-ID: <570634.merged.1791585591@nixpkgs.nixlore.dev>
+In-Reply-To: <570634@nixpkgs.nixlore.dev>
+References: <570634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570649#discussion_r4234757423
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570634
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-> @@ -4,6 +4,8 @@
->    fetchurl,
->    withAi ? false,
->  
-> +  writableTmpDirAsHomeHook,
-> +
-
-thanks, resolved
+Merged into master as 1254b2183238bd87d025dcce8d5312eb4b4b7b1c.
