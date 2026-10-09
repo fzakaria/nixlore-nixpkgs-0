@@ -1,15 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.9.1 -> 0.9.9
-Date: Thu, 08 Oct 2026 13:58:27 +0000
-Message-ID: <563589.c6061497149@nixpkgs.nixlore.dev>
-In-Reply-To: <563589@nixpkgs.nixlore.dev>
-References: <563589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.22-unstable-2026-08-13 -> 1.0.22-unstable-2026-09-28
+Date: Fri, 09 Oct 2026 09:32:49 +0000
+Message-ID: <563754.r5468316577@nixpkgs.nixlore.dev>
+In-Reply-To: <563754@nixpkgs.nixlore.dev>
+References: <563754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563589#issuecomment-6061497149
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563754#pullrequestreview-5468316577
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should be able to merge the GNOME update soon fwiw.
+Approved.
+
+Reviewed-by: andir <andir@users.noreply.github.com>
