@@ -1,27 +1,15 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pypdfium2: 5.13.0 -> 5.14.0
-Date: Fri, 09 Oct 2026 12:41:21 +0000
-Message-ID: <571912.rc4230190288@nixpkgs.nixlore.dev>
-In-Reply-To: <571912.rc4225042761@nixpkgs.nixlore.dev>
-References: <571912@nixpkgs.nixlore.dev> <571912.rc4225042761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapids-{cmake,logger}: init
+Date: Fri, 09 Oct 2026 12:44:04 +0000
+Message-ID: <571958.merged.1791549844@nixpkgs.nixlore.dev>
+In-Reply-To: <571958@nixpkgs.nixlore.dev>
+References: <571958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571912#discussion_r4230190288
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571958
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdfium2/update.sh b/pkgs/development/python-modules/pypdfium2/update.sh
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +version=$(nix eval --raw --file . "$UPDATE_NIX_ATTR_PATH.version")
-> +release_date=$(
-> +  curl -fsSL "https://api.github.com/repos/pypdfium2-team/pypdfium2/commits/$version" |
-> +    jq -er '.commit.committer.date'
-> +)
-> +
-> +# The fork has no release tags. Select its head at the time of the release,
-
-Is this OK? https://github.com/pypdfium2-team/pypdfium2/commit/7795c146bca78293c5c541181c74af4398508f69
+Merged into master as 81f281b9f2b671808b0e657ad0e60796671ea0fa.
