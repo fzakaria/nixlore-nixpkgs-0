@@ -1,20 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 13:51:58 +0000
-Message-ID: <571493.rc4230847412@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.rc4227558499@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.rc4227558499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vllm: 0.28.0 -> 0.29.0
+Date: Fri, 09 Oct 2026 14:05:49 +0000
+Message-ID: <571401.r5471147673@nixpkgs.nixlore.dev>
+In-Reply-To: <571401@nixpkgs.nixlore.dev>
+References: <571401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4230847412
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571401#pullrequestreview-5471147673
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
+Approved.
 
-That's understandable.
-Maintainability outweighs rebuild numbers. Let's rebuild as needed.
-
-(I had thought that `stdenv.mkDerivaiton` would't pass down `installCheckPhase` to derivation as it does for `installCheckInputs`.)
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
