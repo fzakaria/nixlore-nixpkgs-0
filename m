@@ -1,67 +1,103 @@
-From: "emily-lavender" <emily-lavender@users.noreply.github.com>
+From: "emily-lavender" <emily@foggy.city>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] treewide: Package `fennel` separately from luarocks packages, replacing `luaPackages.fennel`
-Date: Fri, 09 Oct 2026 07:37:16 +0000
-Message-ID: <572037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] fennel: separate from luaPackages
+Date: Fri, 09 Oct 2026 07:37:17 +0000
+Message-ID: <572037.patch.db662a4a3f74@nixpkgs.nixlore.dev>
+In-Reply-To: <572037@nixpkgs.nixlore.dev>
+References: <572037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037/commits/db662a4a3f74c3090629d6865b0078fa40c694d9
 X-GitHub-Login: emily-lavender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fennel was previously packaged automatically as part of the luarocks package set, meaning there was a separate version of fennel for each lua version in nixpkgs. This PR changes this to a single package using lua 5.5.
-
-### Rationale
-Upstream fennel [specifically discourages](https://dev.fennel-lang.org/wiki/Packaging) installation from luarocks, and luarocks packaging [breaks downstream dependencies](https://codeberg.org/andreyorst/deps.fnl#installation) like deps.fnl, leading to the [hack](https://github.com/NixOS/nixpkgs/blob/1c88cd4d50e3c27fa9f67b240ae172b533531e9c/pkgs/by-name/de/deps-fnl/package.nix#L25) used in `deps-fnl`.
-
-The lua version used to run the fennel compiler is for the most part independent from the lua version used to run the generated code. The only exception is when running version-specific features inside compile-time macros. For this reason, luajit is not used, as it makes significant changes to the standard library that would break portability of macros.
-
-Lua 5.5 was chosen, being the most recent PUC lua version, and following the [upstream recommendation](https://dev.fennel-lang.org/wiki/Packaging):
-> If declaring Lua as a dependency rather than creating a compiled binary, prioritize **compatibility**, then **performance**. This typically means picking the latest version of Lua and not luajit.
-
-Packaging fennel separately also means it gets man pages and a `checkPhase`, and can be more easily patched or modified, ex. to add `readline` support in the future.
-
-### Potential issues
-- `readline` support does not work, as `lua55Packages.readline` is marked broken. I will look into this in a future PR, but it was already broken in `luaPackages.fennel` so this is not a regression.
-- I have not done extensive testing of this version yet, particularly for installing luarocks dependencies without `deps.fnl`. I will do more testing in the next few days, hopefully!
-- A single test related to printing large numbers with `fennelview` fails on lua 5.5, so it was manually disabled. Ideally this should be fixed upstream, but it's minor enough that it shouldn't affect the choice of version.
-
-Closes #506834
-CC @Misterio77 @justiceenunciate
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572037
-base-commit: 2a9632e9e2c7a464d244e13f0b30136c3c1209f6
+ pkgs/by-name/fe/fennel/package.nix | 65 ++++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix         |  1 -
+ 2 files changed, 65 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/fe/fennel/package.nix
+
+diff --git a/pkgs/by-name/fe/fennel/package.nix b/pkgs/by-name/fe/fennel/package.nix
+new file mode 100644
+index 000000000000..2d3e7c2acb49
+--- /dev/null
++++ b/pkgs/by-name/fe/fennel/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  stdenv,
++  fetchFromSourcehut,
++  nix-update-script,
++  versionCheckHook,
++  lua5_5,
++  # the version of lua to use for the compiler
++  luaVersion ? lua5_5,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fennel";
++  version = "1.6.1";
++
++  src = fetchFromSourcehut {
++    owner = "~technomancy";
++    repo = "fennel";
++    tag = finalAttrs.version;
++    hash = "sha256-MLXLkRKlxqvEOogM5I4uHxnlRLjK8Pbeq9b1+kAgqFg=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  buildInputs = [
++    luaVersion
++  ];
++
++  makeFlags = [
++    "LUA=${luaVersion}/bin/lua"
++    "PREFIX=$(out)"
++  ];
++
++  doCheck = true;
++  preCheck = ''
++    rm test/irc.lua
++    # don't report test failures to the fennel irc
++    substituteInPlace test/init.lua \
++      --replace-fail ',{hooks={exit=dofile("test/irc.lua")}}' ""
++
++    # this test currently fails on lua 5.5
++    # technomancy said it should just be disabled here
++    # until it's fixed upstream
++    substituteInPlace test/fennelview.fnl \
++      --replace-fail '(t.= "1.4179134365423e+14" (view (fennel.eval "1.4179134365423e+14")))' ""
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A lisp that compiles to Lua";
++    homepage = "https://fennel-lang.org/";
++    changelog = "https://fennel-lang.org/changelog";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      misterio77
++      emily-lavender
++    ];
++    mainProgram = "fennel";
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b4a8d28b051d..92e3ca2d3faa 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -844,7 +844,6 @@ mapAliases {
+   fcitx5-unikey = throw "'fcitx5-unikey' has been renamed to/replaced by 'qt6Packages.fcitx5-unikey'"; # Converted to throw 2025-10-27
+   fcitx5-with-addons = throw "'fcitx5-with-addons' has been renamed to/replaced by 'qt6Packages.fcitx5-with-addons'"; # Converted to throw 2025-10-27
+   fedifetcher = throw "'fedifetcher' has been removed because there is now a similar native feature in Mastodon."; # Added 2025-12-08
+-  fennel = throw "'fennel' has been renamed to/replaced by 'luaPackages.fennel'"; # Converted to throw 2025-10-27
+   fetchbower = throw "fetchbower has been removed as bower was removed. It is recommended to migrate to yarn."; # Added 2025-09-17
+   fetchmtn = throw "fetchmtn has been removed as it is not used in-tree and the only publically-readable Monotone network server might be now Monotone's source code itself (which is a bootstrapping problem). Use local checkouts or locally vendor/adapt a copy from an older Nixpkgs checkout."; # Added 2026-08-22
+   fflogs = throw "fflogs has been removed because it stopped working on 2026-06-29 and was replaced by archon-lite"; # Added 2026-07-03
