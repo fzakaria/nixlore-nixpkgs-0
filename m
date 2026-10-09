@@ -1,63 +1,31 @@
 From: "emily-lavender" <emily@foggy.city>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] fnlfmt: switch from luaPackages.fennel to fennel
-Date: Fri, 09 Oct 2026 07:37:20 +0000
-Message-ID: <572037.patch.76d884422ce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] tic-80: remove unnecessary dependency on nixpkgs fennel
+Date: Fri, 09 Oct 2026 07:37:21 +0000
+Message-ID: <572037.patch.a40493303dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <572037@nixpkgs.nixlore.dev>
 References: <572037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037/commits/76d884422ce362f3ef18a5fc2d85d9d2083e3071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037/commits/a40493303dc2424b9f41f7f751cf0e7e9da071ea
 X-GitHub-Login: emily-lavender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fn/fnlfmt/package.nix | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ pkgs/by-name/ti/tic-80/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fn/fnlfmt/package.nix b/pkgs/by-name/fn/fnlfmt/package.nix
-index ae105f5136e9..0282560cb00a 100644
---- a/pkgs/by-name/fn/fnlfmt/package.nix
-+++ b/pkgs/by-name/fn/fnlfmt/package.nix
-@@ -2,14 +2,9 @@
-   lib,
-   stdenv,
-   fetchFromSourcehut,
--  lua5_5,
-+  fennel,
- }:
- 
--let
--  lua = lua5_5;
--  luaPackages = lua.luaOnBuild.pkgs;
--in
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fnlfmt";
-   version = "0.3.2";
-@@ -21,13 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-wbeWAv4xhxh7M6tRd9qpgBRtg1/fqg0AUPvh2M5f60Q=";
-   };
- 
--  nativeBuildInputs = [ luaPackages.fennel ];
--
--  buildInputs = [ lua ];
-+  buildInputs = [ fennel ];
- 
-   makeFlags = [
-     "PREFIX=$(out)"
--    "FENNEL=${luaPackages.fennel}/bin/fennel"
-+    "FENNEL=${fennel}/bin/fennel"
+diff --git a/pkgs/by-name/ti/tic-80/package.nix b/pkgs/by-name/ti/tic-80/package.nix
+index 0a90d7f497f5..e91df059eb92 100644
+--- a/pkgs/by-name/ti/tic-80/package.nix
++++ b/pkgs/by-name/ti/tic-80/package.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation {
+     giflib
+     libpng
+     janet
+-    (lua5_3_compat.withPackages (ps: [ ps.fennel ]))
++    lua5_3_compat
+     quickjs
+     SDL2
    ];
- 
-   doInstallCheck = true;
-@@ -44,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = finalAttrs.src.meta.homepage;
-     changelog = "${finalAttrs.src.meta.homepage}/tree/${finalAttrs.version}/changelog.md";
-     license = lib.licenses.mit;
--    platforms = lua.meta.platforms;
-+    platforms = fennel.meta.platforms;
-     maintainers = with lib.maintainers; [ chiroptical ];
-     mainProgram = "fnlfmt";
-   };
