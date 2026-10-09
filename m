@@ -1,27 +1,19 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] acme-proxy: init at 0.6.0
-Date: Fri, 09 Oct 2026 02:45:13 +0000
-Message-ID: <570017.c6073197271@nixpkgs.nixlore.dev>
-In-Reply-To: <570017@nixpkgs.nixlore.dev>
-References: <570017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermostLatest: 11.11.0 -> 11.11.1
+Date: Fri, 09 Oct 2026 04:32:35 +0000
+Message-ID: <569673.r5465723757@nixpkgs.nixlore.dev>
+In-Reply-To: <569673@nixpkgs.nixlore.dev>
+References: <569673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570017#issuecomment-6073197271
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569673#pullrequestreview-5465723757
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM locally.
 
-Command: `nixpkgs-review pr 570017`
-Commit: `473c5a556ba454e570e794a54e32fad0eb8fb3b4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- acme-proxy
+Reviewed-by: numinit <numinit@users.noreply.github.com>
