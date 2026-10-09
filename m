@@ -1,13 +1,13 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.4.25-1 -> 0.4.26-4
-Date: Fri, 09 Oct 2026 02:39:41 +0000
-Message-ID: <571926.c6073140845@nixpkgs.nixlore.dev>
-In-Reply-To: <571926@nixpkgs.nixlore.dev>
-References: <571926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapids-{cmake,logger}: init
+Date: Fri, 09 Oct 2026 02:41:02 +0000
+Message-ID: <571958.c6073155671@nixpkgs.nixlore.dev>
+In-Reply-To: <571958@nixpkgs.nixlore.dev>
+References: <571958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571926#issuecomment-6073140845
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571958#issuecomment-6073155671
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571926`
-Commit: `0dc7ec660223b234af6da5496f52f4e4198b5996`
+Command: `nixpkgs-review pr 571958 --tests`
+Commit: `7a5d26500567dbc14f96dbc8cca9a0b7f269ca49`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 1 test built:
 
-- lmstudio
+- rapids-cmake.tests.cmake-config (rapids-logger.tests.cmake-config)
+
+  ✅ 6 packages built:
+
+- cpm-cmake
+- finufft
+- rapids-cmake
+- rapids-logger
+- python314Packages.finufft
+- python313Packages.finufft
