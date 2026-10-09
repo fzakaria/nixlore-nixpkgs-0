@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.garmin_connect: 3.0.18 -> 3.0.19
-Date: Fri, 09 Oct 2026 06:51:27 +0000
-Message-ID: <571925.r5466774865@nixpkgs.nixlore.dev>
-In-Reply-To: <571925@nixpkgs.nixlore.dev>
-References: <571925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-readme: 3.4.0 -> 3.4.1
+Date: Fri, 09 Oct 2026 06:51:31 +0000
+Message-ID: <571830.r5466775384@nixpkgs.nixlore.dev>
+In-Reply-To: <571830@nixpkgs.nixlore.dev>
+References: <571830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571925#pullrequestreview-5466774865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571830#pullrequestreview-5466775384
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
