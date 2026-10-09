@@ -1,59 +1,37 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/64] python3Packages.untangle: use unittestFlags, finalAttrs
-Date: Fri, 09 Oct 2026 10:56:27 +0000
-Message-ID: <572090.patch.ece7aadb47bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/64] python3Packages.vapoursynth: use unittestFlags
+Date: Fri, 09 Oct 2026 10:56:28 +0000
+Message-ID: <572090.patch.d0069609f6b4@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/ece7aadb47bf62acb64361e728f44d9b5af47c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/d0069609f6b401a22730ca5ca741a05f4296b504
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/untangle/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/vapoursynth/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/untangle/default.nix b/pkgs/development/python-modules/untangle/default.nix
-index 0266500dc8ea..ded5dc210a64 100644
---- a/pkgs/development/python-modules/untangle/default.nix
-+++ b/pkgs/development/python-modules/untangle/default.nix
-@@ -6,7 +6,7 @@
-   defusedxml,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "untangle";
-   version = "1.2.1";
-   format = "setuptools";
-@@ -14,8 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "stchris";
-     repo = "untangle";
--    # 1.1.1 is not tagged on GitHub
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-cJkN8vT5hW5hRuLxr/6udwMO4GVH1pJhAc6qmPO2EEI=";
-   };
- 
-@@ -23,9 +22,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/vapoursynth/default.nix b/pkgs/development/python-modules/vapoursynth/default.nix
+index 8e50bba69a4d..a40c28319e93 100644
+--- a/pkgs/development/python-modules/vapoursynth/default.nix
++++ b/pkgs/development/python-modules/vapoursynth/default.nix
+@@ -18,11 +18,9 @@ buildPythonPackage {
  
    nativeCheckInputs = [ unittestCheckHook ];
  
 -  unittestFlagsArray = [
 -    "-s"
--    "tests"
+-    "test"
+-    "-p"
+-    "'*test.py'"
 +  unittestFlags = [
-+    "--start-directory=tests"
++    "--start-directory=test"
++    "--pattern=*test.py"
    ];
  
-   meta = {
-@@ -34,4 +32,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+   passthru = {
