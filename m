@@ -1,74 +1,81 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-desktop: 0.16.0 -> 0.17.0
-Date: Fri, 09 Oct 2026 16:07:50 +0000
-Message-ID: <572146.c6084631288@nixpkgs.nixlore.dev>
-In-Reply-To: <572146@nixpkgs.nixlore.dev>
-References: <572146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
+Date: Fri, 09 Oct 2026 16:08:39 +0000
+Message-ID: <572172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572146#issuecomment-6084631288
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Summary
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`626c294`](https://github.com/Defelo/nixpkgs-review-gha/commit/626c294a26ccaad6071c73676c70e80fd2ce1435))
+- Update RSSHub to its new upstream release and follow GitHub releases instead of master snapshots, so automated updates use published versions.
+- Fix the route-generation patch for the new upstream registry and avoid generating route metadata twice, restoring sandboxed builds after the previous update failed to apply the patch.
 
-Command: `nixpkgs-review pr 572146 --tests`
-Commit: [`2f3ea5c7be2054b41016a9a78a2ae99c62d506a2`](https://github.com/NixOS/nixpkgs/commit/2f3ea5c7be2054b41016a9a78a2ae99c62d506a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f3ea5c7be2054b41016a9a78a2ae99c62d506a2..pull/572146/head))
-Merge: [`c7db0266cf38178cc294b13ca5d0f86ea79ccb36`](https://github.com/NixOS/nixpkgs/commit/c7db0266cf38178cc294b13ca5d0f86ea79ccb36)
+Upstream release: https://github.com/DIYgod/RSSHub/releases/tag/v2026.10.09-5117089
+Previous automated update failure: https://nixpkgs-update-logs.nixos.org/rsshub/2026-09-30.log
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/37946090126/attempts/2
+## Validation and remaining review
 
-Download packages from cache:
+- `nix-build -A rsshub --no-out-link` succeeded on x86_64-linux.
+- `nixpkgs-review` succeeded against the parent revision: 1 package built (`rsshub`) on x86_64-linux. The final commit only adds the release link to the reviewed commit message.
+- Started the installed executable and checked `/healthz` (200, `ok`), `/` (200), and `/rsshub/routes/en` (200, valid RSS containing 3942 items).
+- `nixfmt --check` and `git diff --check` passed.
+- The pnpm dependency hash was calculated using a predownloaded store after network stalls. An independent clean-fetch reproducibility check has not been completed.
+- Multiple releases on the same day are ordered by their hash suffix by nix-update. This intentionally keeps the standard updater: it may skip subsequent same-day releases, but newer dates still take precedence.
+- No `passthru.tests` are defined. Other platforms have not been built.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/iwmpjq068ywpzijc16n0jmjlza4c67ki-radicle-desktop-0.17.0
+```text
+$ nix-build -A rsshub --no-out-link
+/nix/store/6s5krys5kvr016va8jb3zcfniycxrjcv-rsshub-2026.10.09-5117089
+
+$ PORT=17890 /nix/store/6s5krys5kvr016va8jb3zcfniycxrjcv-rsshub-2026.10.09-5117089/bin/rsshub
+Local HTTP requests (Node.js http client):
+GET /healthz          -> 200, ok
+GET /                -> 200, welcome page
+GET /rsshub/routes/en -> 200, RSS with 3942 items
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/rs29lcc4wahrpvk1kdi00lnpl712lylc-radicle-desktop-0.17.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/civpjbznfywkgnd40100gvpv3vhyvkl0-radicle-desktop-0.17.0
-```
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## Automation disclosure
+
+Crush with gpt-6.1-sol assisted with the packaging changes, testing, review, commit message, and this PR description. The commit includes an `Assisted-by:` trailer.
+
+💘 Generated with Crush
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- radicle-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- radicle-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- radicle-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/572172
+base-commit: f5ea6bc44a39b96791af1bee46100a159fa34046
