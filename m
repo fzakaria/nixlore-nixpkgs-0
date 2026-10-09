@@ -1,53 +1,64 @@
-From: "equwal" <equwal@users.noreply.github.com>
+From: "Spenser Truex" <truex@equwal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] http-collect: init at 1.0.0
-Date: Fri, 09 Oct 2026 13:41:11 +0000
-Message-ID: <572131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] http-collect: init at 1.0.0
+Date: Fri, 09 Oct 2026 13:41:12 +0000
+Message-ID: <572131.patch.fe8b096fe8ae@nixpkgs.nixlore.dev>
+In-Reply-To: <572131@nixpkgs.nixlore.dev>
+References: <572131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572131/commits/fe8b096fe8aee2af55579b3c9e4dc9790e0aeb5c
 X-GitHub-Login: equwal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://github.com/equwal/sh (release v1.0.0: https://github.com/equwal/sh/releases/tag/v1.0.0)
-
-Tested on x86_64-linux (KISS Linux host, Nix 2.24.9, `--option sandbox true`): `http-collect --help`; server on 127.0.0.1 returns 403 for a wrong secret, 200 for the right one, and saves an uploaded file.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-This PR was prepared with Claude Code (Claude Opus 5.5); the commit carries the `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572131
-base-commit: 02f0164348f502df1c9b28d43eb0b7a9c3364e68
+ pkgs/by-name/ht/http-collect/package.nix | 38 ++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ht/http-collect/package.nix
+
+diff --git a/pkgs/by-name/ht/http-collect/package.nix b/pkgs/by-name/ht/http-collect/package.nix
+new file mode 100644
+index 000000000000..1297803eb5a5
+--- /dev/null
++++ b/pkgs/by-name/ht/http-collect/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "http-collect";
++  version = "1.0.0";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "equwal";
++    repo = "sh";
++    tag = "v${version}";
++    hash = "sha256-7ZkH7xSTaEuPdtP/LI5vHKCfovVilEEohgIOnzFntCk=";
++  };
++
++  dependencies = with python3Packages; [
++    flask
++    qrcode
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 http-collect -t $out/bin
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Serve a secret URL and QR code where a phone uploads files and text";
++    homepage = "https://github.com/equwal/sh";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ ];
++    mainProgram = "http-collect";
++    platforms = lib.platforms.unix;
++  };
++}
