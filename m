@@ -1,57 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/64] python3Packages.tinysegmenter: use unittestFlags, finalAttrs
+Subject: [PATCH 0/1] [Backport release-26.05] vencord: 1.15.9 -> 1.15.10
 Date: Fri, 09 Oct 2026 10:56:24 +0000
-Message-ID: <572090.patch.2411b6225e29@nixpkgs.nixlore.dev>
-In-Reply-To: <572090@nixpkgs.nixlore.dev>
-References: <572090@nixpkgs.nixlore.dev>
+Message-ID: <572091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/2411b6225e296512bfcc7aa8984e06b5280dc637
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572091
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tinysegmenter/default.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #570734.
 
-diff --git a/pkgs/development/python-modules/tinysegmenter/default.nix b/pkgs/development/python-modules/tinysegmenter/default.nix
-index e52da624ab0c..01add7d5e0dc 100644
---- a/pkgs/development/python-modules/tinysegmenter/default.nix
-+++ b/pkgs/development/python-modules/tinysegmenter/default.nix
-@@ -8,13 +8,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tinysegmenter";
-   version = "0.4";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "tinysegmenter";
-+    inherit (finalAttrs) version;
-     hash = "sha256-ZEWL26VLp0gsAseF+WDPPWz2FZSk2rPWTDJUOQlPwbc=";
-   };
- 
-@@ -22,9 +23,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
--  unittestFlagsArray = [
--    "-s"
--    "tests"
-+  unittestFlags = [
-+    "--start-directory=tests"
-   ];
- 
-   pythonImportsCheck = [ "tinysegmenter" ];
-@@ -35,4 +35,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ vizid ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572091
+base-commit: 94026834073bc1232c3e6b4c419ac308656f0645
