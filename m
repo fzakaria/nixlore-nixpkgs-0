@@ -1,8 +1,8 @@
 From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] capacities: 1.70.2 -> 1.71.19
-Date: Fri, 09 Oct 2026 20:21:42 +0000
-Message-ID: <571357.closed.1791577302@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 20:22:02 +0000
+Message-ID: <571357.reopened.1791577322@nixpkgs.nixlore.dev>
 In-Reply-To: <571357@nixpkgs.nixlore.dev>
 References: <571357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
