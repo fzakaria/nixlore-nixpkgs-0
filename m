@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: drop the msg about structuredAttrs being enabled
-Date: Fri, 09 Oct 2026 02:58:17 +0000
-Message-ID: <571700.c6073332774@nixpkgs.nixlore.dev>
-In-Reply-To: <571700@nixpkgs.nixlore.dev>
-References: <571700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-{bin,metal}: disable bot updates for Darwin wheels
+Date: Fri, 09 Oct 2026 03:01:51 +0000
+Message-ID: <571914.merged.1791514911@nixpkgs.nixlore.dev>
+In-Reply-To: <571914@nixpkgs.nixlore.dev>
+References: <571914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571700#issuecomment-6073332774
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571914
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I probably would've merged tomorrow if you hadn't.
+Merged into master as 81c9c4a2aa2ac48719fc46908dce236e8978e762.
