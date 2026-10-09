@@ -1,43 +1,43 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/33] electron-source.electron_43: 43.7.2 -> 43.7.5
-Date: Fri, 09 Oct 2026 08:28:06 +0000
-Message-ID: <572052.patch.9855002b9af5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/33] electron-source.electron_44: 44.4.2 -> 44.4.5
+Date: Fri, 09 Oct 2026 08:28:07 +0000
+Message-ID: <572052.patch.04492fc47e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <572052@nixpkgs.nixlore.dev>
 References: <572052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572052/commits/9855002b9af5868c4935ed943c1a1fbafb406bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572052/commits/04492fc47e6d7cd6c2da7760780c7351e5e1790b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.7.5
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.7.2...v43.7.5
+- Changelog: https://github.com/electron/electron/releases/tag/v44.4.5
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.4.2...v44.4.5
 
-(cherry picked from commit a3b0f5e44d7252a7eb4189e4b93390f0ce9f5c15)
+(cherry picked from commit f3e7d5cb339dfae805dc24ed10a8cbfe7141bd4d)
 ---
  pkgs/development/tools/electron/info.json | 44 +++++++++++------------
  1 file changed, 22 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 070eecf321bf..b4ec76976192 100644
+index b4ec76976192..3768f26c46a2 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -1478,10 +1478,10 @@
+@@ -2908,10 +2908,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-T/wtSuVJx+qF6L8qlmz9+raBklGuAQm6NTGyB1lheyE=",
-+                    "hash": "sha256-eQ8eOjbN6Ibxxero4o1CscyL9XnFxhuL0B+zA+u9Drc=",
+-                    "hash": "sha256-hk7QuRoM+UO+nfy9nfuR3YqYOASPPluNLKtb2nYa/X4=",
++                    "hash": "sha256-x55wRaBNJx4Ufn0QRqnxZf9PEc/gCC9hADJjl7MO3uU=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v43.7.2"
-+                    "tag": "v43.7.5"
+-                    "tag": "v44.4.2"
++                    "tag": "v44.4.5"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -2818,30 +2818,30 @@
+@@ -4272,29 +4272,29 @@
                  "@oxfmt/binding-win32-arm64-msvc@npm:0.42.0": "04bd529ea236c23d8dc73d95acd365612ab489b0e6a4bdd976302b933b92dcc11d4d1629e2294036f16c1e1f5120140547f65060a9e2dc8adbb21f790e2eca39",
                  "@oxfmt/binding-win32-ia32-msvc@npm:0.42.0": "9775afa164de049416abf481f062b8c670cd27a70d82a0868fa61749f741e777a76eb0a57a9ef276f158a35741d90a856a492777a0a9f17c9ac01ead32935fe3",
                  "@oxfmt/binding-win32-x64-msvc@npm:0.42.0": "5c38197ac6f874c2622b68a531b9fc9a221de05aa09c40717bba775f658680ebf964db7aa41c12271f90261bf50713cd4ebb2c10f12bf33cf2103fb9d67a88bb",
@@ -81,10 +81,9 @@ index 070eecf321bf..b4ec76976192 100644
 +                "@oxlint/binding-win32-x64-msvc@npm:1.80.0": "d5ffb6399f5b654105b74a1adbc13d820cba5a631813cba85f2c14e8da4b72b13d518aef261a6a81b99fc4430520d3ad1b48e5ebcdb7d0eb652cc94f5a5b8da4"
              }
          },
-         "modules": "148",
+         "modules": "149",
          "node": "24.21.0",
--        "version": "43.7.2"
-+        "version": "43.7.5"
-     },
-     "44": {
-         "chrome": "152.0.7977.130",
+-        "version": "44.4.2"
++        "version": "44.4.5"
+     }
+ }
