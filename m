@@ -1,62 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-fsutil: 0.17.0 -> 0.18.0
-Date: Fri, 09 Oct 2026 05:57:30 +0000
-Message-ID: <572014.patch.7aeba7bc846b@nixpkgs.nixlore.dev>
-In-Reply-To: <572014@nixpkgs.nixlore.dev>
-References: <572014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-fullykiosk: 0.0.15 -> 0.0.16
+Date: Fri, 09 Oct 2026 05:57:38 +0000
+Message-ID: <572015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572014/commits/7aeba7bc846bcbacfe3ac1a44d7f98c69e90b659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572015
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fabiocaccamo/python-fsutil/blob/0.18.0/CHANGELOG.md
----
- .../python-modules/python-fsutil/default.nix       | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Diff: https://github.com/cgarwood/python-fullykiosk/compare/0.0.15...0.0.16
 
-diff --git a/pkgs/development/python-modules/python-fsutil/default.nix b/pkgs/development/python-modules/python-fsutil/default.nix
-index 4f21bfe09bb1..678d653df405 100644
---- a/pkgs/development/python-modules/python-fsutil/default.nix
-+++ b/pkgs/development/python-modules/python-fsutil/default.nix
-@@ -3,27 +3,35 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  pyyaml,
-   requests,
-   setuptools,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-fsutil";
--  version = "0.17.0";
-+  version = "0.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabiocaccamo";
-     repo = "python-fsutil";
-     tag = finalAttrs.version;
--    hash = "sha256-HQdQwPfMXTXSP9v/VF5fy3DicWm562V/KxxaO85nQ0c=";
-+    hash = "sha256-i8kHB8kKS9pvBazztUBvn0MVLWkhP+q3V0qizW8BRo8=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [ requests ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    yaml = [ pyyaml ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   disabledTests = [
-     # Tests require network access
+Changelog: https://github.com/cgarwood/python-fullykiosk/releases/tag/0.0.16
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572015
+base-commit: f9864ecca94b41152634dbedcb70528de952224d
