@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.9.16 -> 3.10.0
-Date: Thu, 08 Oct 2026 18:54:37 +0000
-Message-ID: <569260.c6066879059@nixpkgs.nixlore.dev>
-In-Reply-To: <569260@nixpkgs.nixlore.dev>
-References: <569260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdf: disable timing sensitive tests
+Date: Fri, 09 Oct 2026 06:28:18 +0000
+Message-ID: <569158.r5466529353@nixpkgs.nixlore.dev>
+In-Reply-To: <569158@nixpkgs.nixlore.dev>
+References: <569158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569260#issuecomment-6066879059
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569158#pullrequestreview-5466529353
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can push them to a branch on your fork. Then I can transfer them here (or you open a new PR)
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
