@@ -1,30 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.8.3 -> 1.9.1
-Date: Fri, 09 Oct 2026 15:24:20 +0000
-Message-ID: <572153.c6083905006@nixpkgs.nixlore.dev>
-In-Reply-To: <572153@nixpkgs.nixlore.dev>
-References: <572153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
+Date: Fri, 09 Oct 2026 15:28:30 +0000
+Message-ID: <572121.rc4231767912@nixpkgs.nixlore.dev>
+In-Reply-To: <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
+References: <572121@nixpkgs.nixlore.dev> <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572153#issuecomment-6083905006
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#discussion_r4231767912
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre wants to merge this PR.
+> diff --git a/pkgs/by-name/gr/gridcraft/package.nix b/pkgs/by-name/gr/gridcraft/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jlesquembre is a maintainer of all touched packages on the master branch.
+Nice PR, but it seems you need to disable some of the tests run by cargo
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+  gridcraft> test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+  gridcraft> 
+  gridcraft> error: test failed, to rerun pass `-p gridcraft-mcp --lib`
+  error: Cannot build '/nix/store/5z105rngq7vvvgjx167wwpk2lrpl3k80-gridcraft-0.3.0.drv'.
+         Reason: builder failed with exit code 101.
+         Output paths:
+           /nix/store/5g7zrl8wdxv1clmadfs7fgndbg2vy40h-gridcraft-0.3.0
+         Last 25 log lines:
+         > test tests::every_tool_survives_hostile_arguments ... ok
+         > test tests::malformed_input_never_panics ... ok
+         > test tests::basic_tools ... ok
+         > test tests::remote_backend_over_tcp ... FAILED
+         > test tests::serve_loop_over_buffers ... ok
+         > test tests::sort_and_filter ... ok
+         > test tests::resources ... ok
+         > test tests::tools_list_has_schemas ... ok
+         > test tests::save_and_open_roundtrip ... ok
+         >
+         > failures:
+         >
+         > ---- tests::remote_backend_over_tcp stdout ----
+         >
+         > thread 'tests::remote_backend_over_tcp' (148623) panicked at crates/mcp/src/tests.rs:346:63:
+         > called `Result::unwrap()` on an `Err` value: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
+         > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+         >
+         >
+         > failures:
+         >     tests::remote_backend_over_tcp
+         >
+         > test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+         >
+         > error: test failed, to rerun pass `-p gridcraft-mcp --lib`
+         For full logs, run:
+           nix log /nix/store/5z105rngq7vvvgjx167wwpk2lrpl3k80-gridcraft-0.3.0.drv
+  1 package failed to build:
+  gridcraft
+ ```
