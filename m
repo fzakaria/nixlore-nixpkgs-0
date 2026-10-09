@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.reorder-python-imports: 3.17.0 -> 3.18.0
-Date: Fri, 09 Oct 2026 22:55:07 +0000
-Message-ID: <572281.patch.03852b8471bf@nixpkgs.nixlore.dev>
-In-Reply-To: <572281@nixpkgs.nixlore.dev>
-References: <572281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 4.0.4 -> 4.2.3
+Date: Fri, 09 Oct 2026 22:55:10 +0000
+Message-ID: <572279.c6090652140@nixpkgs.nixlore.dev>
+In-Reply-To: <572279@nixpkgs.nixlore.dev>
+References: <572279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572281/commits/03852b8471bf38e80583eed8ea30e1c0c895ba8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279#issuecomment-6090652140
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/reorder-python-imports/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
-index f320fd50585d..51daf3441e33 100644
---- a/pkgs/development/python-modules/reorder-python-imports/default.nix
-+++ b/pkgs/development/python-modules/reorder-python-imports/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "reorder-python-imports";
--  version = "3.17.0";
-+  version = "3.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = "reorder_python_imports";
-     tag = "v${version}";
--    hash = "sha256-xOHBIjdyrd1R2Iavkvsgk7wVE66YEYdbz29BEyFGtp8=";
-+    hash = "sha256-ZxO449dJPWozEMEM1BhHJGIAg0Mtr3bfg+3WvAgdoCE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572279`
+Commit: `041ff2596db75ec0c7b2642e600f1d9a72a3b4a9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bear
