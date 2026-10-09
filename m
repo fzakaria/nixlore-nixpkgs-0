@@ -1,30 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.17.1 -> 1.18.0
-Date: Fri, 09 Oct 2026 08:01:09 +0000
-Message-ID: <571961.c6076939102@nixpkgs.nixlore.dev>
-In-Reply-To: <571961@nixpkgs.nixlore.dev>
-References: <571961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alerta-server: 9.0.1 -> 9.1.0; alerta: build from GitHub; maintain
+Date: Fri, 09 Oct 2026 08:03:55 +0000
+Message-ID: <572038.c6076976870@nixpkgs.nixlore.dev>
+In-Reply-To: <572038@nixpkgs.nixlore.dev>
+References: <572038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571961#issuecomment-6076939102
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038#issuecomment-6076976870
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@agilesteel wants to merge this PR.
+## `nixpkgs-review` result for [#572038](https://github.com/NixOS/nixpkgs/pull/572038)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: agilesteel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: agilesteel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 572038`
+Commit: [`31715f66e2752dea212f4accec3bf982d485fc17`](https://github.com/NixOS/nixpkgs/commit/31715f66e2752dea212f4accec3bf982d485fc17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/31715f66e2752dea212f4accec3bf982d485fc17..pull/572038/head))
+Merge: [`dd6ec500ab977e1d57ace5b49d5c1ff827f30b6c`](https://github.com/NixOS/nixpkgs/commit/dd6ec500ab977e1d57ace5b49d5c1ff827f30b6c)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/37901857997
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- alerta
+- alerta-server
+- alerta-server.dist
+- alerta.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- alerta
+- alerta-server
+- alerta-server.dist
+- alerta.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- alerta
+- alerta-server
+- alerta-server.dist
+- alerta.dist
