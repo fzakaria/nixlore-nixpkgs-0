@@ -1,18 +1,15 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] acme-proxy: init at 0.6.0
-Date: Fri, 09 Oct 2026 15:02:57 +0000
-Message-ID: <570017.c6083534895@nixpkgs.nixlore.dev>
-In-Reply-To: <570017@nixpkgs.nixlore.dev>
-References: <570017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librechat: 0.8.7 -> 0.8.8
+Date: Fri, 09 Oct 2026 15:06:58 +0000
+Message-ID: <569725.merged.1791558418@nixpkgs.nixlore.dev>
+In-Reply-To: <569725@nixpkgs.nixlore.dev>
+References: <569725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570017#issuecomment-6083534895
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569725
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you may be also interested, maintaining a similar software
-
-@cmcdragonkai
-@techknowlogick
+Merged into master as 806cb21b6bd41b385779e6c360c019e48ded1e74.
