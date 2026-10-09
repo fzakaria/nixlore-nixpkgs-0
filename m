@@ -1,15 +1,15 @@
-From: "bornav" <bornav@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Headscale: Add a way to specify externalConfig using configPath option
-Date: Fri, 02 Oct 2026 15:57:36 +0000
-Message-ID: <478692.c5956160003@nixpkgs.nixlore.dev>
-In-Reply-To: <478692@nixpkgs.nixlore.dev>
-References: <478692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nuitka: 2.8.10 -> 4.1.2
+Date: Fri, 09 Oct 2026 02:50:59 +0000
+Message-ID: <478976.c6073255680@nixpkgs.nixlore.dev>
+In-Reply-To: <478976@nixpkgs.nixlore.dev>
+References: <478976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478692#issuecomment-5956160003
-X-GitHub-Login: bornav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478976#issuecomment-6073255680
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could this be merged?
+https://github.com/NixOS/nixpkgs/pull/567148
