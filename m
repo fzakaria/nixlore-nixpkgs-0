@@ -1,41 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.99.1 -> 3.99.2
-Date: Fri, 09 Oct 2026 06:38:07 +0000
-Message-ID: <572026.patch.12fce915d577@nixpkgs.nixlore.dev>
-In-Reply-To: <572026@nixpkgs.nixlore.dev>
-References: <572026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tagoio-sdk: 5.1.7 -> 5.1.8
+Date: Fri, 09 Oct 2026 06:38:23 +0000
+Message-ID: <572017.c6075771202@nixpkgs.nixlore.dev>
+In-Reply-To: <572017@nixpkgs.nixlore.dev>
+References: <572017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572026/commits/12fce915d5776539cace508812245035a9921a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572017#issuecomment-6075771202
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/v3.99.1...v3.99.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.99.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572017`
+Commit: `2c439b33eada965fcafc69b59b5c5b8d61793658`
+
 ---
- pkgs/by-name/tr/trufflehog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tr/trufflehog/package.nix b/pkgs/by-name/tr/trufflehog/package.nix
-index d487b13edd53..03655f1458b3 100644
---- a/pkgs/by-name/tr/trufflehog/package.nix
-+++ b/pkgs/by-name/tr/trufflehog/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "trufflehog";
--  version = "3.99.1";
-+  version = "3.99.2";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LDZtI2oQgWyXXItbZqV46B0L6wrfcRU9QiYCRUyihFQ=";
-+    hash = "sha256-1m/wYryGocqVcpbg1Hfw3TV5jaPTA8Pp/mXwWT8eQkM=";
-   };
- 
-   vendorHash = "sha256-WgeNd4ktPaP6syPYHIqZlisuzEBGBgUijn2a9ZJUhhE=";
+  ✅ 2 packages built:
+
+- python314Packages.tagoio-sdk
+- python313Packages.tagoio-sdk
