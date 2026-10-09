@@ -1,66 +1,39 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/64] python3Packages.trytond: use unittestFlags, finalAttrs
+Subject: [PATCH 1/1] vencord: 1.15.9 -> 1.15.10
 Date: Fri, 09 Oct 2026 10:56:25 +0000
-Message-ID: <572090.patch.ffc7e5f82ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <572090@nixpkgs.nixlore.dev>
-References: <572090@nixpkgs.nixlore.dev>
+Message-ID: <572091.patch.396b67ce10be@nixpkgs.nixlore.dev>
+In-Reply-To: <572091@nixpkgs.nixlore.dev>
+References: <572091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/ffc7e5f82ed32a02676019168eb50e3f6e361b67
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572091/commits/396b67ce10bed6046a926fdaec5e4bace3216e67
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 6e5babb50c0dc1657255fa8a316da8c34c12ea63)
 ---
- .../development/python-modules/trytond/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index 59844f2bc2fd..6185b1f55f03 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -27,13 +27,14 @@
-   writableTmpDirAsHomeHook,
- }:
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 089eb317fbd1..116f6c71d2e9 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.15.9";
++  version = "1.15.10";
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "trytond";
-   version = "7.8.15";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "trytond";
-+    inherit (finalAttrs) version;
-     hash = "sha256-YuuefJfB5pF0W2BO48w1uvD4wcXxK8BjdUmp1BCzJpg=";
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LuIwFUAJOoV8Su0g1tvhvXhMEJbkpM2BCCOWzQR4JIA=";
++    hash = "sha256-9MJaeFQNBaR0TtQWYRCNOgFohUYENC+mLih73O2j8Lo=";
    };
  
-@@ -78,9 +79,8 @@ buildPythonPackage rec {
-     export DB_NAME=":memory:";
-   '';
- 
--  unittestFlagsArray = [
--    "-s"
--    "trytond.tests"
-+  unittestFlags = [
-+    "--start-directory=trytond.tests"
-   ];
- 
-   meta = {
-@@ -94,7 +94,7 @@ buildPythonPackage rec {
-       modularity, scalability and security.
-     '';
-     homepage = "http://www.tryton.org/";
--    changelog = "https://foss.heptapod.net/tryton/tryton/-/blob/trytond-${version}/trytond/CHANGELOG?ref_type=tags";
-+    changelog = "https://foss.heptapod.net/tryton/tryton/-/blob/trytond-${finalAttrs.version}/trytond/CHANGELOG?ref_type=tags";
-     license = lib.licenses.gpl3Plus;
-     broken = stdenv.hostPlatform.isDarwin;
-     maintainers = with lib.maintainers; [
-@@ -102,4 +102,4 @@ buildPythonPackage rec {
-       johbo
-     ];
-   };
--}
-+})
+   patches = [ ./fix-deps.patch ];
