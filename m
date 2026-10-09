@@ -1,15 +1,15 @@
-From: "emily-lavender" <emily-lavender@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: Package `fennel` separately from luarocks packages, replacing `luaPackages.fennel`
-Date: Fri, 09 Oct 2026 09:41:27 +0000
-Message-ID: <572037.c6078401147@nixpkgs.nixlore.dev>
-In-Reply-To: <572037@nixpkgs.nixlore.dev>
-References: <572037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agari: 0.24.0 -> 0.27.0
+Date: Fri, 09 Oct 2026 09:42:21 +0000
+Message-ID: <572041.merged.1791538941@nixpkgs.nixlore.dev>
+In-Reply-To: <572041@nixpkgs.nixlore.dev>
+References: <572041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#issuecomment-6078401147
-X-GitHub-Login: emily-lavender
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572041
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the CI failures are due to warnings from the alias, I'll try adding `dontDistribute`
+Merged into master as f966c88c3fbc238f7331b23c3ceef0de800fb0b2.
