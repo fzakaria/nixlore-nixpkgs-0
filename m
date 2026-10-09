@@ -1,37 +1,21 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] knot-dns: 3.5.8 -> 3.5.9
-Date: Fri, 09 Oct 2026 09:57:12 +0000
-Message-ID: <572072.r5468552075@nixpkgs.nixlore.dev>
-In-Reply-To: <572072@nixpkgs.nixlore.dev>
-References: <572072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agda: make infrastructure aware of Mikan
+Date: Fri, 09 Oct 2026 09:57:19 +0000
+Message-ID: <572074.c6078633179@nixpkgs.nixlore.dev>
+In-Reply-To: <572074@nixpkgs.nixlore.dev>
+References: <572074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572072#pullrequestreview-5468552075
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572074#issuecomment-6078633179
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It feels strange to me to include specific infrastructure for working with a fork, but not actually include the package for that fork. I assume this has to be used by overlaying Agda?
 
-Thanks, LGTM :)
+Yes, as shown in the first message. Mikan is unreleased yet and we are planning an initial release in the not-too-distant future. Once released it will probably be on Hackage and thus get included in nixpkgs automatically. In the meantime, our CI provides up-to-date builds for x86_64-linux.
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/572072
---------- Report for 'aarch64-linux' ---------
-1 test built:
-nixosTests.knot
+> Let's also just remove `interfaceFile` if it's not used?
 
-7 packages built:
-knot-dns python314Packages.libknot python313Packages.libknot knot-resolver_5 knot-resolver_6 prometheus-knot-exporter knot-resolver-manager_6
-
---------- Report for 'x86_64-linux' ---------
-1 test built:
-nixosTests.knot
-
-7 packages built:
-knot-dns knot-resolver_5 knot-resolver_6 knot-resolver-manager_6 prometheus-knot-exporter python313Packages.libknot python314Packages.libknot
-```
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+It might be used outside of nixpkgs.
