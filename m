@@ -1,52 +1,52 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/33] electron-source.electron_43: 43.7.5 -> 43.7.7
-Date: Fri, 09 Oct 2026 08:28:11 +0000
-Message-ID: <572052.patch.0477d080e8ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/33] electron-source.electron_44: 44.4.5 -> 44.5.1
+Date: Fri, 09 Oct 2026 08:28:12 +0000
+Message-ID: <572052.patch.f16bd276e29c@nixpkgs.nixlore.dev>
 In-Reply-To: <572052@nixpkgs.nixlore.dev>
 References: <572052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572052/commits/0477d080e8aee78698abb4c62f885cf202af77d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572052/commits/f16bd276e29c655744e6b31cf430a9d19199eb8e
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v43.7.7
-- Diff: https://github.com/electron/electron/compare/refs/tags/v43.7.5...v43.7.7
+- Changelog: https://github.com/electron/electron/releases/tag/v44.5.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.4.5...v44.5.1
 
-(cherry picked from commit 4e160d1f018d84a4519a62f3630a95122f762c37)
+(cherry picked from commit c2ffbc03daeb770b2c84381fb72906fd50a454c6)
 ---
  pkgs/development/tools/electron/info.json | 36 +++++++++++++++++++----
  1 file changed, 31 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 0bbb80a1a3cf..10fc712be36c 100644
+index 10fc712be36c..91a1d95cb7e0 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -1504,10 +1504,10 @@
+@@ -2960,10 +2960,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-eQ8eOjbN6Ibxxero4o1CscyL9XnFxhuL0B+zA+u9Drc=",
-+                    "hash": "sha256-miOYOZYPTE1iB7aPPBiE3TvvhDBCPAp8wteSVS+EuF4=",
+-                    "hash": "sha256-x55wRaBNJx4Ufn0QRqnxZf9PEc/gCC9hADJjl7MO3uU=",
++                    "hash": "sha256-qipLsjTjdjS/NYWXMnFGz2RI7yzFuIdtqJuX6mC2QPY=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v43.7.5"
-+                    "tag": "v43.7.7"
+-                    "tag": "v44.4.5"
++                    "tag": "v44.5.1"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -2823,7 +2823,7 @@
+@@ -4303,7 +4303,7 @@
              }
          },
          "electron_yarn_data": {
--            "hash": "sha256-pqp8Ns1D1kZ4yFl8OgF/7GLLX5tbGQoqOZsP+as43Jw=",
-+            "hash": "sha256-HiwgiBW34bvgpajmz1qCrPQVd1mO5vkNVzaimloWe5Q=",
+-            "hash": "sha256-RDcyhL4vIeDSgjYOlX8djKTyStgUwltz/e/TRjRD2ns=",
++            "hash": "sha256-Qhuv4eunoVjXQks72J4+bw/y7VoYvegUDziJkHDOnfM=",
              "missing_hashes": {
                  "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
                  "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
-@@ -2862,12 +2862,38 @@
+@@ -4342,11 +4342,37 @@
                  "@oxlint/binding-openharmony-arm64@npm:1.80.0": "bb0ff9049618975e88527e5555c6280a4a8019f1ee55e3612f78abcd8ab4129387bd0418c31cfa23885ed2c2338338eb0ef20b3957784340f6d0da73abda2be3",
                  "@oxlint/binding-win32-arm64-msvc@npm:1.80.0": "2a6b5c45c3acd571fff66ae27f445acef72f0c7c6227fe73f85977822403cd02b068ccc53e66b5c5723e4be523ec7ebcfcaee02a83aef514eb9a8d61ea9d4053",
                  "@oxlint/binding-win32-ia32-msvc@npm:1.80.0": "1c68fbcb8f1d34c51458c84b03266b8f1f54fc923a805442657b433a10828625bdd0e04678aafec985396bc1431ce02fb607a1f502831aa184a16d714a75443b",
@@ -80,10 +80,9 @@ index 0bbb80a1a3cf..10fc712be36c 100644
 +                "lightningcss-win32-x64-msvc@npm:1.33.0": "7beb4c8580f9ea45fea6d92a8de42f706c4935b2ca68f4f5163a2bd9f6ed1574f7e53686e4927883078b07a4063a9fffdc4b41968568354259066c7a70c156a4"
              }
          },
-         "modules": "148",
+         "modules": "149",
          "node": "24.21.0",
--        "version": "43.7.5"
-+        "version": "43.7.7"
-     },
-     "44": {
-         "chrome": "152.0.7977.130",
+-        "version": "44.4.5"
++        "version": "44.5.1"
+     }
+ }
