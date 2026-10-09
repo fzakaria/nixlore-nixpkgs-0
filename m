@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase{,-gui}: 6.5.1 -> 6.6.3
-Date: Sun, 20 Sep 2026 08:54:59 +0000
-Message-ID: <497751.c5748795042@nixpkgs.nixlore.dev>
-In-Reply-To: <497751@nixpkgs.nixlore.dev>
-References: <497751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.kicad-netlist-reader: init at 7.0.1
+Date: Fri, 09 Oct 2026 13:11:24 +0000
+Message-ID: <497957.rc4230443978@nixpkgs.nixlore.dev>
+In-Reply-To: <497957.patch.149ba40c74c4@nixpkgs.nixlore.dev>
+References: <497957@nixpkgs.nixlore.dev> <497957.patch.149ba40c74c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497751#issuecomment-5748795042
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#discussion_r4230443978
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/kicad-netlist-reader/default.nix b/pkgs/development/python-modules/kicad-netlist-reader/default.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  buildPythonPackage,
+> +  lib,
+> +  fetchFromGitHub,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-497751-to-release-26.05 origin/release-26.05
-cd .worktree/backport-497751-to-release-26.05
-git switch --create backport-497751-to-release-26.05
-git cherry-pick -x 36e02c195b9b55bbd5ccc3b98b13f10ac4ce0dbd
+I think we should use the `finalAttrs` pattern here.
+
+The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+
+Why is this pattern preferred to `rec` ?
+
+Let's take this simple code example:
+
+```nix
+mkDerivation rec {
+   foo = 1;
+   bar = foo + 1;
+}
 ```
+
+And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+
+Let me share a couple of useful links regarding the `finalAttrs` pattern:
+
+1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
+2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
+
+Feel free to reach out if you need some assistance.
