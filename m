@@ -1,34 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterhub: disable flaky tests on aarch64-linux
-Date: Fri, 09 Oct 2026 14:00:37 +0000
-Message-ID: <572134.patch.5bdb45800ade@nixpkgs.nixlore.dev>
-In-Reply-To: <572134@nixpkgs.nixlore.dev>
-References: <572134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hmcl: 3.16.3 -> 3.16.4
+Date: Fri, 09 Oct 2026 14:04:44 +0000
+Message-ID: <572135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572134/commits/5bdb45800adee0748f2142442b6eabae66c0912d
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572135
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterhub/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #571999.
 
-diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-index 005420dfa09a..af2444aad497 100644
---- a/pkgs/development/python-modules/jupyterhub/default.nix
-+++ b/pkgs/development/python-modules/jupyterhub/default.nix
-@@ -146,6 +146,11 @@ buildPythonPackage (finalAttrs: {
-     # Server connection times out under load on Darwin
-     "test_server_token_role"
-     "test_share_flow_full"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # flaky: subprocess times out under load
-+    "test_show_config"
-+    "test_raise_error_on_missing_specified_config"
-   ];
- 
-   disabledTestPaths = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572135
+base-commit: 99b3e20fc2eda013206cf2e77146859087f29918
