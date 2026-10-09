@@ -1,54 +1,44 @@
-From: "Rine Amakawa" <Misaka13514@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] _64gram: 1.2.8 -> 1.2.10
-Date: Fri, 09 Oct 2026 10:15:58 +0000
-Message-ID: <572081.patch.06a381247f38@nixpkgs.nixlore.dev>
-In-Reply-To: <572081@nixpkgs.nixlore.dev>
-References: <572081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.6.0 -> 0.7.0
+Date: Fri, 09 Oct 2026 10:24:02 +0000
+Message-ID: <572058.c6079017603@nixpkgs.nixlore.dev>
+In-Reply-To: <572058@nixpkgs.nixlore.dev>
+References: <572058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572081/commits/06a381247f38651455f0c8e500f59116142bd9f7
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572058#issuecomment-6079017603
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.8...v1.2.10
+## `nixpkgs-review` result for [#572058](https://github.com/NixOS/nixpkgs/pull/572058)
 
-Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.10
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 572058`
+Commit: [`237f1975359484ec77da46be521016457de5b259`](https://github.com/NixOS/nixpkgs/commit/237f1975359484ec77da46be521016457de5b259) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/237f1975359484ec77da46be521016457de5b259..pull/572058/head))
+Merge: [`5d928978ea2dd7a16b5051b00094a487588e3706`](https://github.com/NixOS/nixpkgs/commit/5d928978ea2dd7a16b5051b00094a487588e3706)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/37910677789
+
 ---
- .../telegram/telegram-desktop/unwrapped.nix                   | 1 +
- pkgs/by-name/_6/_64gram/package.nix                           | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index d0840b2a7bf1..fa8fc67bee6e 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -49,6 +49,7 @@
- 
- let
-   needsPangoTlottie = [
-+    "64gram-unwrapped"
-     "ayugram-desktop-unwrapped"
-     "telegram-desktop-unwrapped"
-   ];
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 7e5e7122a40d..37ee3b21f262 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -10,13 +10,13 @@ telegram-desktop.override {
-   inherit withWebkit;
-   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
-     pname = "64gram-unwrapped";
--    version = "1.2.8";
-+    version = "1.2.10";
- 
-     src = fetchFromGitHub {
-       owner = "TDesktop-x64";
-       repo = "tdesktop";
-       tag = "v${version}";
--      hash = "sha256-B/Gr8QxpIk81/ZFdcLB5Rjo9044p3lflv3jJpmmBsbA=";
-+      hash = "sha256-EOXEkXuLJ2p9Y4BBekK7sz5/zkXS570r1npIX6o+o4E=";
-       fetchSubmodules = true;
-     };
- 
+  :white_check_mark: 1 package built:
+
+- servo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- servo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- servo
