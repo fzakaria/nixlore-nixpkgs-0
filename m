@@ -1,17 +1,17 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.5.8 -> 1.7.3
-Date: Fri, 09 Oct 2026 15:39:34 +0000
-Message-ID: <572143.r5472208831@nixpkgs.nixlore.dev>
-In-Reply-To: <572143@nixpkgs.nixlore.dev>
-References: <572143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-aidot: 0.3.56 -> 0.3.59
+Date: Fri, 09 Oct 2026 15:40:21 +0000
+Message-ID: <572082.r5472216830@nixpkgs.nixlore.dev>
+In-Reply-To: <572082@nixpkgs.nixlore.dev>
+References: <572082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572143#pullrequestreview-5472208831
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572082#pullrequestreview-5472216830
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
