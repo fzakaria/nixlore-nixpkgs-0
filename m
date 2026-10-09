@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tarts: 0.1.25 -> 0.1.26
-Date: Fri, 09 Oct 2026 14:08:14 +0000
-Message-ID: <572136.patch.1f1aea233914@nixpkgs.nixlore.dev>
-In-Reply-To: <572136@nixpkgs.nixlore.dev>
-References: <572136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.spectral-cube: 0.6.7 -> 0.7.0
+Date: Fri, 09 Oct 2026 14:09:39 +0000
+Message-ID: <572137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572136/commits/1f1aea233914f05d04cf0743f4cd0f2f6546412a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572137
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tarts/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tarts/package.nix b/pkgs/by-name/ta/tarts/package.nix
-index 7b29e6943e6d..10a39352f403 100644
---- a/pkgs/by-name/ta/tarts/package.nix
-+++ b/pkgs/by-name/ta/tarts/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tarts";
--  version = "0.1.25";
-+  version = "0.1.26";
- 
-   src = fetchFromGitHub {
-     owner = "oiwn";
-     repo = "tarts";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-l1IJFPRk+JM+JBx7/YFB0IBryzo5ce/ekiJ7Ru2sjKE=";
-+    hash = "sha256-IhK74R43ylJqT7eESY/ko/0+PfvJeJav/lERrVM0ZOA=";
-   };
- 
--  cargoHash = "sha256-6ptR3TjKxqyo5kUgnIyLEpLN9Lw8sFcTiZ4jgn68x5Q=";
-+  cargoHash = "sha256-gMifRr9cTLIOz6jbjYDUS/JQJL/lOfYzt8w0PT9+Q+M=";
- 
-   meta = {
-     description = "Screen saves and visual effects for your terminal";
+## Things done
+
+Diff: https://github.com/radio-astro-tools/spectral-cube/compare/v0.6.7...v0.7.0
+Changelog: https://github.com/radio-astro-tools/spectral-cube/releases/tag/v0.7.0
+
+cc @smaret
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572137
+base-commit: d8269950a5b4bc51a7ff76e87f1c6d7361905467
