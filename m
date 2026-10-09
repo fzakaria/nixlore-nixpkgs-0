@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-control-center: depend on gdm for the org.gnome.login-screen schema
-Date: Fri, 09 Oct 2026 18:15:12 +0000
-Message-ID: <571973.c6086667247@nixpkgs.nixlore.dev>
-In-Reply-To: <571973@nixpkgs.nixlore.dev>
-References: <571973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-org-policy: 1.18.0 -> 1.19.0
+Date: Fri, 09 Oct 2026 18:15:37 +0000
+Message-ID: <571989.r5473780384@nixpkgs.nixlore.dev>
+In-Reply-To: <571989@nixpkgs.nixlore.dev>
+References: <571989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571973#issuecomment-6086667247
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571989#pullrequestreview-5473780384
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #572210
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
