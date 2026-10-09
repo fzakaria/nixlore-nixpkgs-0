@@ -1,19 +1,29 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Fri, 09 Oct 2026 07:53:33 +0000
-Message-ID: <571418.r5467133673@nixpkgs.nixlore.dev>
-In-Reply-To: <571418@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
+Date: Fri, 09 Oct 2026 07:57:31 +0000
+Message-ID: <571493.rc4227940400@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#pullrequestreview-5467133673
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4227940400
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -339,22 +382,19 @@ let
+> [...]
+> +                lib.generators.toINI { } {
+> +                  "${provider.name}_sect" = {
+> +                    activate = 1;
+> +                  };
+> +                }
+> +              }' >> $etc/etc/ssl/openssl.cnf
+> +            ''}
+> +          '') providers
 
-Last few comments -- otherwise looks good!
+Is this hunk only formatting changes?
 
-Someone else could maybe argue to use `autopatchelfHook` and/or `makeBinaryWrapper` but I'm not sure when those are actually useful vs just alternative ways of doing the same thing.
+If so, please split it into a separate commit.
