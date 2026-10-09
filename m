@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbus-python-client-gen: 0.8.4 -> 0.8.5
-Date: Fri, 09 Oct 2026 20:57:13 +0000
-Message-ID: <572236.merged.1791579433@nixpkgs.nixlore.dev>
-In-Reply-To: <572236@nixpkgs.nixlore.dev>
-References: <572236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {maintainers,lib}/upgradeGroups: init
+Date: Fri, 09 Oct 2026 20:58:42 +0000
+Message-ID: <572185.c6089148671@nixpkgs.nixlore.dev>
+In-Reply-To: <572185@nixpkgs.nixlore.dev>
+References: <572185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572236
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572185#issuecomment-6089148671
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfa0f099c3a5281f1342d995ad3da90f4d687c58.
+I suppose that _would_ be slightly more intuitive? How about this: we declare anything under the `anonymous-` prefix reserved, and then have a helper in `lib` that can generate an anonymous update group:
+
+```nix
+meta = {
+    ...
+   updateGroup = lib.anonymousUpdateGroup "asdf"; # Resolves to { name = "anonymous-asdf"; prTitle = ... }
+}
+```
+
+with some reasonably sane default `prTitle`?
