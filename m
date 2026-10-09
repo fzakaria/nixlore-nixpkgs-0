@@ -1,15 +1,17 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cattrs: 26.1.0 -> 26.2.1
-Date: Fri, 09 Oct 2026 09:11:11 +0000
-Message-ID: <571488.c6077950461@nixpkgs.nixlore.dev>
-In-Reply-To: <571488@nixpkgs.nixlore.dev>
-References: <571488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
+Date: Fri, 09 Oct 2026 09:14:03 +0000
+Message-ID: <571418.r5468127477@nixpkgs.nixlore.dev>
+In-Reply-To: <571418@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571488#issuecomment-6077950461
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#pullrequestreview-5468127477
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased after target branch force-push.
+Approved.
+
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
