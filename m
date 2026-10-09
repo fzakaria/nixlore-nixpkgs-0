@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rapids-cmake: init at 26.08.00
-Date: Fri, 09 Oct 2026 02:31:49 +0000
-Message-ID: <571958.patch.6aa6b9655367@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rapids-logger: init at 0.2.3
+Date: Fri, 09 Oct 2026 02:31:50 +0000
+Message-ID: <571958.patch.72b1e3be5f27@nixpkgs.nixlore.dev>
 In-Reply-To: <571958@nixpkgs.nixlore.dev>
 References: <571958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571958/commits/6aa6b9655367c6db8b9845932f4ea510fabee82f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571958/commits/72b1e3be5f2725d0db99b091cff92b32df8bd06c
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,84 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ra/rapids-cmake/package.nix   | 55 ++++++++++++++++++++++
- pkgs/by-name/ra/rapids-cmake/setup-hook.sh |  8 ++++
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/ra/rapids-cmake/package.nix
- create mode 100644 pkgs/by-name/ra/rapids-cmake/setup-hook.sh
+ pkgs/by-name/ra/rapids-logger/package.nix | 54 +++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rapids-logger/package.nix
 
-diff --git a/pkgs/by-name/ra/rapids-cmake/package.nix b/pkgs/by-name/ra/rapids-cmake/package.nix
+diff --git a/pkgs/by-name/ra/rapids-logger/package.nix b/pkgs/by-name/ra/rapids-logger/package.nix
 new file mode 100644
-index 000000000000..ea7ae6a9892c
+index 000000000000..32975fcce031
 --- /dev/null
-+++ b/pkgs/by-name/ra/rapids-cmake/package.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/by-name/ra/rapids-logger/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  stdenvNoCC,
++  stdenv,
 +  fetchFromGitHub,
-+  cpm-cmake,
++  cmake,
++  ninja,
++  rapids-cmake,
++  spdlog,
++  gtest,
++  testers,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "rapids-cmake";
-+  version = "26.08.00";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rapids-logger";
++  version = "0.2.3";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "rapidsai";
-+    repo = "rapids-cmake";
++    repo = "rapids-logger";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bkdeEr7nXL59WTv5x6EsHENuFft41mC4hD3Ke73NVjA=";
++    hash = "sha256-yRvO/+SCJThzYvYrt0ZudJojFUfO21OlEIy5G4HjtJ0=";
 +  };
 +
-+  dontConfigure = true;
-+  dontBuild = true;
++  nativeBuildInputs = [
++    cmake
++    ninja
++    rapids-cmake
++  ];
 +
-+  # these modules find each other relative to `rapids-cmake/`, so preserve
-+  # the layout from src
-+  installPhase = ''
-+    runHook preInstall
++  cmakeFlags = [
++    (lib.cmakeFeature "CPM_spdlog_SOURCE" spdlog.src.outPath)
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeFeature "CPM_GTest_SOURCE" gtest.src.outPath)
++  ];
 +
-+    install -Dm644 -t $out/share/rapids-cmake \
-+      CMakeLists.txt \
-+      RAPIDS.cmake \
-+      init.cmake \
-+      RAPIDS_BRANCH \
-+      VERSION
-+    cp -r rapids-cmake $out/share/rapids-cmake/rapids-cmake
++  doCheck = true;
 +
-+    install -Dm644 -t $out/share/doc/rapids-cmake README.md CHANGELOG.md
-+
-+    runHook postInstall
-+  '';
-+
-+  setupHook = ./setup-hook.sh;
-+  env.cpm = cpm-cmake;
++  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
++    package = finalAttrs.finalPackage;
++    versionCheck = true;
++  };
 +
 +  meta = {
-+    description = "CMake modules shared across RAPIDS projects";
-+    homepage = "https://github.com/rapidsai/rapids-cmake";
-+    changelog = "https://github.com/rapidsai/rapids-cmake/releases/tag/${finalAttrs.src.tag}";
++    description = "ABI-stable logging library for RAPIDS, wrapping spdlog";
++    homepage = "https://github.com/rapidsai/rapids-logger";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+    teams = [ lib.teams.cuda ];
-+    platforms = lib.platforms.all;
++    cmakeConfigModules = [ "rapids_logger" ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/ra/rapids-cmake/setup-hook.sh b/pkgs/by-name/ra/rapids-cmake/setup-hook.sh
-new file mode 100644
-index 000000000000..b9c1b37be8ad
---- /dev/null
-+++ b/pkgs/by-name/ra/rapids-cmake/setup-hook.sh
-@@ -0,0 +1,8 @@
-+rapidsCmakeOfflineHook() {
-+    appendToVar cmakeFlags \
-+        "-DFETCHCONTENT_SOURCE_DIR_RAPIDS-CMAKE=@out@/share/rapids-cmake" \
-+        "-DFETCHCONTENT_FULLY_DISCONNECTED=ON" \
-+        "-DCPM_DOWNLOAD_LOCATION=@cpm@/share/cpm/CPM.cmake" \
-+        "-DCPM_USE_LOCAL_PACKAGES=ON"
-+}
-+postHooks+=(rapidsCmakeOfflineHook)
