@@ -1,78 +1,38 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] agda: set `AGDA_DIR` instead of `--library-file` in the wrapper
+Subject: [PATCH 1/1] postgresqlPackages.pg_tle: 1.5.2 -> 1.5.3
 Date: Fri, 09 Oct 2026 09:35:41 +0000
-Message-ID: <572074.patch.f664337713e7@nixpkgs.nixlore.dev>
-In-Reply-To: <572074@nixpkgs.nixlore.dev>
-References: <572074@nixpkgs.nixlore.dev>
+Message-ID: <572075.patch.7533d7ba2712@nixpkgs.nixlore.dev>
+In-Reply-To: <572075@nixpkgs.nixlore.dev>
+References: <572075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572074/commits/f664337713e7a5706c38349eb1993bf33b19a81e
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572075/commits/7533d7ba271202ebf5ab2d3aa66c28387310b99a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to provide a default `defaults` file even for Agda, which
-does not support `--defaults-file`.
 ---
- pkgs/build-support/agda/default.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_tle.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-index 8f3eb94c2dbf..7bae65728e6f 100644
---- a/pkgs/build-support/agda/default.nix
-+++ b/pkgs/build-support/agda/default.nix
-@@ -8,6 +8,7 @@
-   runCommand,
-   makeWrapper,
-   writeText,
-+  linkFarm,
-   ghcWithPackages,
-   nixosTests,
- }:
-@@ -45,6 +46,19 @@ let
-     in
-     writeText "defaults" (concatMapStrings (p: "${p.libraryName}\n") pkgs');
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_tle.nix b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
+index 4c15dc74c2e2..ce9b5821afd4 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_tle.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_tle.nix
+@@ -7,13 +7,13 @@
  
-+  mkAgdaDir =
-+    pkgs:
-+    linkFarm "agda-dir" [
-+      {
-+        name = "libraries";
-+        path = mkLibraryFile pkgs;
-+      }
-+      {
-+        name = "defaults";
-+        path = mkDefaultsFile pkgs;
-+      }
-+    ];
-+
-   withPackages' =
-     {
-       pkgs,
-@@ -54,6 +68,7 @@ let
-     let
-       libraryFile = mkLibraryFile pkgs;
-       defaultsFile = mkDefaultsFile pkgs;
-+      agdaDir = mkAgdaDir pkgs;
-       pname = "${Agda.meta.mainProgram}WithPackages";
-       version = Agda.version;
-     in
-@@ -67,6 +82,7 @@ let
-             withPackages
-             libraryFile
-             defaultsFile
-+            agdaDir
-             ;
-           tests = {
-             inherit (nixosTests) agda;
-@@ -80,8 +96,7 @@ let
-         mkdir -p $out/bin
-         makeWrapper ${lib.getExe Agda} $out/bin/${Agda.meta.mainProgram} \
-           ${lib.optionalString (ghc != null && !isMikan) ''--add-flags "--with-compiler=${ghc}/bin/ghc"''} \
--          --add-flags "--library-file=${libraryFile}" \
--          ${lib.optionalString isMikan ''--add-flags "--defaults-file=${defaultsFile}"''} \
-+          --set-default AGDA_DIR ${agdaDir} \
-           --add-flags ${lib.escapeShellArg (lib.escapeShellArgs extraFlags)}
-         if [ -e ${lib.getExe' Agda "agda-mode"} ]; then
-           ln -s ${lib.getExe' Agda "agda-mode"} $out/bin/agda-mode
+ postgresqlBuildExtension rec {
+   pname = "pg_tle";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "pg_tle";
+     tag = "v${version}";
+-    hash = "sha256-DB7aPSgW2/cjDWwXsFiEfJ5xhlHnhtII0quxtgwZg5c=";
++    hash = "sha256-+4OO6/5pOLK2I00DHpTzw/9r+cdy82pCAE6i2/whF4A=";
+   };
+ 
+   buildInputs = postgresql.buildInputs;
