@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.21.3 -> 3.22.2
-Date: Fri, 09 Oct 2026 22:49:38 +0000
-Message-ID: <572272.merged.1791586178@nixpkgs.nixlore.dev>
-In-Reply-To: <572272@nixpkgs.nixlore.dev>
-References: <572272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: skip test-dgram-connect-sync on darwin
+Date: Fri, 09 Oct 2026 22:49:55 +0000
+Message-ID: <572276.r5476105031@nixpkgs.nixlore.dev>
+In-Reply-To: <572276@nixpkgs.nixlore.dev>
+References: <572276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572272
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572276#pullrequestreview-5476105031
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfdb2236cff2a6adaace5a4ef37ea73152d710e9.
+The PR's base branch is set to `master`, but this PR causes 8632 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
