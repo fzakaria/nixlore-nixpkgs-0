@@ -1,84 +1,42 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nprt: init at 1.0.0
-Date: Fri, 09 Oct 2026 04:21:12 +0000
-Message-ID: <571981.patch.b2b89e5b8c50@nixpkgs.nixlore.dev>
-In-Reply-To: <571981@nixpkgs.nixlore.dev>
-References: <571981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 2.31.1 -> 2.33.0
+Date: Fri, 09 Oct 2026 04:23:47 +0000
+Message-ID: <571684.c6074222643@nixpkgs.nixlore.dev>
+In-Reply-To: <571684@nixpkgs.nixlore.dev>
+References: <571684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571981/commits/b2b89e5b8c504a38672dd3a7547f41346a35c319
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571684#issuecomment-6074222643
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/np/nprt/package.nix | 58 ++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/np/nprt/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/np/nprt/package.nix b/pkgs/by-name/np/nprt/package.nix
-new file mode 100644
-index 000000000000..261299085bf8
---- /dev/null
-+++ b/pkgs/by-name/np/nprt/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  pandoc,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "nprt";
-+  version = "1.0.0";
-+
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "thatsneat-dev";
-+    repo = "nprt";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qA3iGRTx00kH7k6SzDQl4y6JyDd50c+9MUS/mWQQ194=";
-+  };
-+
-+  vendorHash = null;
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pandoc
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  postBuild = ''
-+    pandoc docs/USAGE.md -s -t man -o nprt.1
-+  '';
-+
-+  postInstall = ''
-+    installManPage nprt.1
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI tool to track which nixpkgs channels contain a given pull request";
-+    homepage = "https://github.com/thatsneat-dev/nprt";
-+    changelog = "https://github.com/thatsneat-dev/nprt/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ wini ];
-+    mainProgram = "nprt";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+
+Command: `nixpkgs-review pr 571684`
+Commit: [`2393ae0c5942d8b9ec0eeccdf1e47bffa9a97363`](https://github.com/NixOS/nixpkgs/commit/2393ae0c5942d8b9ec0eeccdf1e47bffa9a97363) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2393ae0c5942d8b9ec0eeccdf1e47bffa9a97363..pull/571684/head))
+Merge: [`218800931a2e66a7ca94fbb17ec1861c9d52df73`](https://github.com/NixOS/nixpkgs/commit/218800931a2e66a7ca94fbb17ec1861c9d52df73)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/37883293230/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dotenvx
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dotenvx
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- dotenvx
