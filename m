@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-resource-manager: 1.18.0 -> 1.19.0
-Date: Fri, 09 Oct 2026 22:22:24 +0000
-Message-ID: <572269.patch.a82ee29597a8@nixpkgs.nixlore.dev>
-In-Reply-To: <572269@nixpkgs.nixlore.dev>
-References: <572269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.9.17 -> 26.9.18
+Date: Fri, 09 Oct 2026 22:22:53 +0000
+Message-ID: <572270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572269/commits/a82ee29597a857680adb1cf0b98630e94d59d148
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572270
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-resource-manager/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #572027.
 
-diff --git a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-index 1724591a76f9..f19ffc2c3f85 100644
---- a/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-resource-manager/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-resource-manager";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_resource_manager";
-     inherit (finalAttrs) version;
--    hash = "sha256-22ifgAoUxm0EEZan+7i7iq6NyH8owpKeEBpex2axVRI=";
-+    hash = "sha256-aOXSjtkJGrGt8Ep3h2sJ1VPpekQPungWP2zitf5fJVg=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572270
+base-commit: f29bbc5af638975f37139fdc62b08124e931e2e5
