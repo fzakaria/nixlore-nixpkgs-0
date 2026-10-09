@@ -1,30 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vllm: 0.28.0 -> 0.29.0
-Date: Fri, 09 Oct 2026 13:09:57 +0000
-Message-ID: <571401.c6081542681@nixpkgs.nixlore.dev>
-In-Reply-To: <571401@nixpkgs.nixlore.dev>
-References: <571401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
+Date: Fri, 09 Oct 2026 13:16:05 +0000
+Message-ID: <571493.rc4230488817@nixpkgs.nixlore.dev>
+In-Reply-To: <571493.rc4227558499@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev> <571493.rc4227558499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571401#issuecomment-6081542681
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4230488817
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/3.1/use-etc-ssl-certs.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+the reason for the mass rebuild are two new attributes: installCheckPhase & installTargets. Is this worth making it conditional or is this acceptable to get into the next staging-next cycle?
 
-Command: `nixpkgs-review pr 571401`
-Commit: `0df735f8857e25600eddcaf40a4e982c509bb554`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.kserve
-- python313Packages.torchrl
-- python313Packages.vllm
-- vllm
+`${if fips then "installCheckPhase " else null} = "........";`
