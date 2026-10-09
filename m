@@ -1,21 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/avahi: migrate settings to rfc42
-Date: Mon, 28 Sep 2026 15:43:21 +0000
-Message-ID: <521552.r5341122710@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 13:59:56 +0000
+Message-ID: <521552.c6082431033@nixpkgs.nixlore.dev>
 In-Reply-To: <521552@nixpkgs.nixlore.dev>
 References: <521552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521552#pullrequestreview-5341122710
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521552#issuecomment-6082431033
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-More RFC42 is always good. As far as I can tell from going over it, all settings ahve been properly renamed.
- 
-Thank you!
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+@Scrumplex I would rather avoid self-merging this but there is no maintainer associated with module so I am tagging you :) . Change is backwards compatible but can display quite a few rename notices, so I thought as release-manager you should be aware of the change.
