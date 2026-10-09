@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-mono: 0.320 -> 1.000
-Date: Fri, 09 Oct 2026 18:50:21 +0000
-Message-ID: <572192.r5474106502@nixpkgs.nixlore.dev>
-In-Reply-To: <572192@nixpkgs.nixlore.dev>
-References: <572192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchPnpmDeps: fetch all deps on pnpm 12.7+
+Date: Fri, 09 Oct 2026 18:50:47 +0000
+Message-ID: <572207.c6087210636@nixpkgs.nixlore.dev>
+In-Reply-To: <572207@nixpkgs.nixlore.dev>
+References: <572207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572192#pullrequestreview-5474106502
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572207#issuecomment-6087210636
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+CC @doronbehar
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+In https://github.com/NixOS/nixpkgs/pull/570265 you updated the pnpmDeps hash of bash-language-server to one that is not reproducible across platforms. I regenerated it here.
