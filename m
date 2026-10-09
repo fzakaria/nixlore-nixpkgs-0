@@ -1,47 +1,33 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam (u2f): fix typo in option description
-Date: Fri, 09 Oct 2026 18:36:21 +0000
-Message-ID: <572212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam (u2f): fix typo in option description
+Date: Fri, 09 Oct 2026 18:36:22 +0000
+Message-ID: <572212.patch.cdf9dada27e5@nixpkgs.nixlore.dev>
+In-Reply-To: <572212@nixpkgs.nixlore.dev>
+References: <572212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572212/commits/cdf9dada27e54c6fd94aca664a6f183dfc341a96
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572212
-base-commit: 74f6368049b0be892414cdb93f941dd75fa5827e
+ nixos/modules/security/pam.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index fb3be94e3b1f..bccb4c45957a 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -2283,8 +2283,8 @@ in
+                 Setting origin to an host independent value will allow you to
+                 reuse credentials across machines
+ 
+-                When using {command}`pamu2fcfg`, you can specify your
+-                application ID with the `-o` flag.
++                When using {command}`pamu2fcfg`, you can specify the origin
++                with the `-o` flag.
+ 
+                 More information can be found [here](https://developers.yubico.com/pam-u2f/Manuals/pam_u2f.8.html)
+               '';
