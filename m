@@ -1,81 +1,118 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
-Date: Fri, 09 Oct 2026 16:08:39 +0000
-Message-ID: <572172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rsshub: 0-unstable-2026-07-05 -> 2026.10.15-8431.b4a7c36
+Date: Fri, 09 Oct 2026 16:08:40 +0000
+Message-ID: <572172.patch.4e78a87252fa@nixpkgs.nixlore.dev>
+In-Reply-To: <572172@nixpkgs.nixlore.dev>
+References: <572172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572172/commits/4e78a87252fa589160a5bf6ce80249308fa23aec
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-- Update RSSHub to its new upstream release and follow GitHub releases instead of master snapshots, so automated updates use published versions.
-- Fix the route-generation patch for the new upstream registry and avoid generating route metadata twice, restoring sandboxed builds after the previous update failed to apply the patch.
-
-Upstream release: https://github.com/DIYgod/RSSHub/releases/tag/v2026.10.09-5117089
-Previous automated update failure: https://nixpkgs-update-logs.nixos.org/rsshub/2026-09-30.log
-
-## Validation and remaining review
-
-- `nix-build -A rsshub --no-out-link` succeeded on x86_64-linux.
-- `nixpkgs-review` succeeded against the parent revision: 1 package built (`rsshub`) on x86_64-linux. The final commit only adds the release link to the reviewed commit message.
-- Started the installed executable and checked `/healthz` (200, `ok`), `/` (200), and `/rsshub/routes/en` (200, valid RSS containing 3942 items).
-- `nixfmt --check` and `git diff --check` passed.
-- The pnpm dependency hash was calculated using a predownloaded store after network stalls. An independent clean-fetch reproducibility check has not been completed.
-- Multiple releases on the same day are ordered by their hash suffix by nix-update. This intentionally keeps the standard updater: it may skip subsequent same-day releases, but newer dates still take precedence.
-- No `passthru.tests` are defined. Other platforms have not been built.
-
-```text
-$ nix-build -A rsshub --no-out-link
-/nix/store/6s5krys5kvr016va8jb3zcfniycxrjcv-rsshub-2026.10.09-5117089
-
-$ PORT=17890 /nix/store/6s5krys5kvr016va8jb3zcfniycxrjcv-rsshub-2026.10.09-5117089/bin/rsshub
-Local HTTP requests (Node.js http client):
-GET /healthz          -> 200, ok
-GET /                -> 200, welcome page
-GET /rsshub/routes/en -> 200, RSS with 3942 items
-```
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## Automation disclosure
-
-Crush with gpt-6.1-sol assisted with the packaging changes, testing, review, commit message, and this PR description. The commit includes an `Assisted-by:` trailer.
+Follow upstream releases and remove the obsolete sandbox build workaround.
 
 💘 Generated with Crush
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Crush:gemini-4-argon
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572172
-base-commit: f5ea6bc44a39b96791af1bee46100a159fa34046
+ .../rs/rsshub/0002-fix-network-call.patch     | 31 -------------------
+ pkgs/by-name/rs/rsshub/package.nix            | 17 ++++------
+ 2 files changed, 6 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
+
+diff --git a/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch b/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
+deleted file mode 100644
+index 1e2fb6c90605..000000000000
+--- a/pkgs/by-name/rs/rsshub/0002-fix-network-call.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+-From: RSSHub Nix packagers
+-Date: Mon, 10 Mar 2026 00:00:00 +0000
+-Subject: [PATCH] support BUILD_ROUTES_MODE for offline builds
+-
+-Add BUILD_ROUTES_MODE environment variable support to lib/registry.ts
+-so that route metadata can be built using directoryImport without
+-executing module-level code that would trigger network requests.
+-This is required for building in the Nix sandbox (no network access).
+-
+----
+- lib/registry.ts | 5 +++++
+- 1 file changed, 5 insertions(+)
+-
+-diff --git a/lib/registry.ts b/lib/registry.ts
+---- a/lib/registry.ts
+-+++ b/lib/registry.ts
+-@@ -56,7 +56,12 @@
+- 
+- let namespaces: NamespacesType = {};
+- 
+--if (config.isPackage) {
+-+if (process.env.BUILD_ROUTES_MODE) {
+-+    modules = directoryImport({
+-+        targetDirectoryPath: path.join(__dirname, './routes'),
+-+        importPattern: /\.tsx?$/,
+-+    }) as typeof modules;
+-+} else if (config.isPackage) {
+-     namespaces = (await import('../assets/build/routes.js')).default;
+- } else {
+-     switch (process.env.NODE_ENV || process.env.VERCEL_ENV) {
+diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
+index ff48489500e9..b800d19aecf7 100644
+--- a/pkgs/by-name/rs/rsshub/package.nix
++++ b/pkgs/by-name/rs/rsshub/package.nix
+@@ -12,26 +12,25 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rsshub";
+-  version = "0-unstable-2026-07-05";
++  version = "2026.10.15-8431.b4a7c36";
+ 
+   src = fetchFromGitHub {
+     owner = "DIYgod";
+     repo = "RSSHub";
+-    rev = "719cc1994b10bc96fcd17df6cf2046023d0cd9ba";
+-    hash = "sha256-Db1nh42S2zrPheUT9nlHMRt7/qmKeMpHZ415rwWnedI=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7+OFv2KZKKtnTVkGRc3Oq7F6Lt9iLg4cM2QcTIn4onk=";
+   };
+ 
+   patches = [
+     (replaceVars ./0001-fix-git-hash.patch {
+-      GIT_HASH = finalAttrs.src.rev;
++      GIT_HASH = lib.last (lib.splitString "." finalAttrs.version);
+     })
+-    ./0002-fix-network-call.patch
+   ];
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 3;
+-    hash = "sha256-ykKWrU9NCOXBuFb+I3TG5XFO81W4K9Y7fZk/KjB+5JI=";
++    hash = "sha256-n5ejyhMyJ9814d+bPel4RDZvpbNO8NE2qh3qKEIJCmY=";
+     pnpm = pnpm_10;
+   };
+ 
+@@ -44,10 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    # First build route metadata using directoryImport (avoids executing
+-    # module-level code that would trigger network requests)
+-    BUILD_ROUTES_MODE=1 pnpm run build:routes
+-    # Then build the application
+     pnpm run build
+     runHook postBuild
+   '';
+@@ -67,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --add-flags "$out/lib/rsshub/dist/index.mjs"
+   '';
+ 
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+ 
+   meta = {
+     description = "RSS feed generator";
