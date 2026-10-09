@@ -1,17 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "justkrysteq" <justkrysteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpantom-lsp: 0.10.0 -> 0.11.1
-Date: Fri, 09 Oct 2026 10:09:57 +0000
-Message-ID: <572023.r5468672888@nixpkgs.nixlore.dev>
-In-Reply-To: <572023@nixpkgs.nixlore.dev>
-References: <572023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.63.0 -> 2.64.0
+Date: Fri, 09 Oct 2026 10:10:10 +0000
+Message-ID: <571881.r5468675044@nixpkgs.nixlore.dev>
+In-Reply-To: <571881@nixpkgs.nixlore.dev>
+References: <571881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572023#pullrequestreview-5468672888
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571881#pullrequestreview-5468675044
+X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
