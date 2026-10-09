@@ -1,61 +1,54 @@
 From: "Rine Amakawa" <Misaka13514@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tlottie: 0-unstable-2026-09-11 -> 1.0.6
-Date: Fri, 09 Oct 2026 10:15:57 +0000
-Message-ID: <572081.patch.e66bdc0ac0f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] _64gram: 1.2.8 -> 1.2.10
+Date: Fri, 09 Oct 2026 10:15:58 +0000
+Message-ID: <572081.patch.06a381247f38@nixpkgs.nixlore.dev>
 In-Reply-To: <572081@nixpkgs.nixlore.dev>
 References: <572081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572081/commits/e66bdc0ac0f6296ae3f76e7e00feb537bdc4df7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572081/commits/06a381247f38651455f0c8e500f59116142bd9f7
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dkaraush/tlottie/compare/31f1b542f88e7b4be9a01e749920d857535fc715...v1.0.6
----
- pkgs/by-name/tl/tlottie/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Diff: https://github.com/TDesktop-x64/tdesktop/compare/v1.2.8...v1.2.10
 
-diff --git a/pkgs/by-name/tl/tlottie/package.nix b/pkgs/by-name/tl/tlottie/package.nix
-index de0e931d2dee..4458f63a90d1 100644
---- a/pkgs/by-name/tl/tlottie/package.nix
-+++ b/pkgs/by-name/tl/tlottie/package.nix
-@@ -9,18 +9,18 @@
+Changelog: https://github.com/TDesktop-x64/tdesktop/releases/tag/v1.2.10
+---
+ .../telegram/telegram-desktop/unwrapped.nix                   | 1 +
+ pkgs/by-name/_6/_64gram/package.nix                           | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index d0840b2a7bf1..fa8fc67bee6e 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -49,6 +49,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tlottie";
--  version = "0-unstable-2026-09-11";
-+  version = "1.0.6";
- 
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "dkaraush";
-     repo = "tlottie";
--    rev = "31f1b542f88e7b4be9a01e749920d857535fc715";
--    hash = "sha256-JsRB0VfYTXgtgwape1i4TFeA7vFS3ckUu1Hr56KRe2w=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WtYyyf7AL+jtYY368X26PTnKSBUSZ9+IZjod/T5Oceg=";
-   };
- 
--  cargoHash = "sha256-R/l5zMRB/2/a4Yf6toPBBvJ1SvebWsGeumwW9U6b7So=";
-+  cargoHash = "sha256-ZICtOSL3BxNSrgHYir+GGb8vCEYCHZhZAjZMOIwQYE0=";
- 
-   buildFeatures = [ "c-api" ];
- 
-@@ -29,8 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ let
+   needsPangoTlottie = [
++    "64gram-unwrapped"
+     "ayugram-desktop-unwrapped"
+     "telegram-desktop-unwrapped"
    ];
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index 7e5e7122a40d..37ee3b21f262 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -10,13 +10,13 @@ telegram-desktop.override {
+   inherit withWebkit;
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
+     pname = "64gram-unwrapped";
+-    version = "1.2.8";
++    version = "1.2.10";
  
-   checkFlags = [
--    # called `Result::unwrap()` on an `Err` value: LimitExceeded(ParseMemory)
-+    # Limit and budget tests that fail on Darwin due to allocator/budget margin differences
-     "--skip=dos::renderer_rejects_generated_work_after_successful_parse"
-+    "--skip=dos::animated_repeater_product_stays_bounded"
-+    "--skip=dos::clipped_dashed_round_join_zigzag_stays_bounded"
-+    "--skip=dos::compounding_repeaters_are_rejected"
-+    "--skip=dos::nested_track_matte_target_surfaces_stay_bounded"
-+    "--skip=dos::renderer_rejects_large_canvas_before_allocating_fallback"
-   ];
+     src = fetchFromGitHub {
+       owner = "TDesktop-x64";
+       repo = "tdesktop";
+       tag = "v${version}";
+-      hash = "sha256-B/Gr8QxpIk81/ZFdcLB5Rjo9044p3lflv3jJpmmBsbA=";
++      hash = "sha256-EOXEkXuLJ2p9Y4BBekK7sz5/zkXS570r1npIX6o+o4E=";
+       fetchSubmodules = true;
+     };
  
-   postInstall = ''
