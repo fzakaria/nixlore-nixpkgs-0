@@ -1,19 +1,17 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uboot: 2026.07 -> 2026.10
-Date: Fri, 09 Oct 2026 10:13:02 +0000
-Message-ID: <563708.r5468702546@nixpkgs.nixlore.dev>
-In-Reply-To: <563708@nixpkgs.nixlore.dev>
-References: <563708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcr_4: build with gnutls
+Date: Fri, 09 Oct 2026 15:34:45 +0000
+Message-ID: <563880.c6084079801@nixpkgs.nixlore.dev>
+In-Reply-To: <563880@nixpkgs.nixlore.dev>
+References: <563880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563708#pullrequestreview-5468702546
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563880#issuecomment-6084079801
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why is this important?
 
-Nit: could `homepage` be updated to https://u-boot-project.org/?
-
-Reviewed-by: tlvince <tlvince@users.noreply.github.com>
+I think the same rationale from https://github.com/NixOS/nixpkgs/pull/563817 would apply here
