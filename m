@@ -1,45 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocrodjvu: fix build
-Date: Fri, 09 Oct 2026 16:31:38 +0000
-Message-ID: <572175.patch.18a59eeeac7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocrodjvu: use finalAttrs
+Date: Fri, 09 Oct 2026 16:31:39 +0000
+Message-ID: <572175.patch.29b751d8fbd0@nixpkgs.nixlore.dev>
 In-Reply-To: <572175@nixpkgs.nixlore.dev>
 References: <572175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572175/commits/18a59eeeac7b7e1ac78ed38886d7a0da25450b8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572175/commits/29b751d8fbd0e205ff9ae5d8e75baff65ec246d1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/ocrodjvu/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/oc/ocrodjvu/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/oc/ocrodjvu/package.nix b/pkgs/by-name/oc/ocrodjvu/package.nix
-index 58736a4731a1..d5074c8813d5 100644
+index d5074c8813d5..a657929e5ed6 100644
 --- a/pkgs/by-name/oc/ocrodjvu/package.nix
 +++ b/pkgs/by-name/oc/ocrodjvu/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  fetchpatch2,
-   djvulibre,
-   docbook-xsl-ns,
-   glibcLocales,
-@@ -30,6 +31,14 @@ python3Packages.buildPythonApplication rec {
+@@ -18,8 +18,7 @@
+   withOcrad ? false,
+   ocrad,
+ }:
+-
+-python3Packages.buildPythonApplication rec {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "ocrodjvu";
+   version = "0.14";
+   pyproject = true;
+@@ -27,7 +26,7 @@ python3Packages.buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "FriedrichFroebel";
+     repo = "ocrodjvu";
+-    tag = version;
++    tag = finalAttrs.version;
      hash = "sha256-/TPo8YCE8JKKKBBeV12ilgTNDmuklwfy0TPI/7dBiOs=";
    };
  
-+  patches = [
-+    # Fix build for python 3.14, picked from the upstream development branch
-+    (fetchpatch2 {
-+      url = "https://github.com/FriedrichFroebel/ocrodjvu/commit/7be01651d688a10db8dd437149f3c5382199ed3a.patch?full_index=1";
-+      hash = "sha256-mt0/L6QuX1nFHkk+aISwH8R2EkEAur55Xstr/Mbobqc=";
-+    })
-+  ];
-+
-   build-system = with python3Packages; [
-     setuptools
-   ];
+@@ -74,10 +73,10 @@ python3Packages.buildPythonApplication rec {
+   meta = {
+     description = "Wrapper for OCR systems that allows you to perform OCR on DjVu files";
+     homepage = "https://github.com/FriedrichFroebel/ocrodjvu";
+-    changelog = "https://github.com/FriedrichFroebel/ocrodjvu/blob/${version}/doc/changelog";
++    changelog = "https://github.com/FriedrichFroebel/ocrodjvu/blob/${finalAttrs.version}/doc/changelog";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ dansbandit ];
+     mainProgram = "ocrodjvu";
+   };
+-}
++})
