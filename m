@@ -1,15 +1,17 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] graphicsmagick: add patch for CVE-2026-103118
-Date: Fri, 09 Oct 2026 16:09:37 +0000
-Message-ID: <571343.closed.1791562177@nixpkgs.nixlore.dev>
-In-Reply-To: <571343@nixpkgs.nixlore.dev>
-References: <571343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
+Date: Fri, 09 Oct 2026 16:11:41 +0000
+Message-ID: <571493.c6084699126@nixpkgs.nixlore.dev>
+In-Reply-To: <571493@nixpkgs.nixlore.dev>
+References: <571493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571343
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-6084699126
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @ShamrockLee can this land in 26.11?
+
+I'll try to hurry.
