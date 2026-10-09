@@ -1,26 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 11:47:42 +0000
-Message-ID: <571493.rc4229754629@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: init
+Date: Fri, 09 Oct 2026 11:47:43 +0000
+Message-ID: <571532.rc4229754833@nixpkgs.nixlore.dev>
+In-Reply-To: <571532.patch.3fc4bd2db659@nixpkgs.nixlore.dev>
+References: <571532@nixpkgs.nixlore.dev> <571532.patch.3fc4bd2db659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4229754629
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571532#discussion_r4229754833
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -49,6 +53,9 @@ let
->        withDocs ? false,
->        extraMeta ? { },
->      }:
-> +    assert lib.assertMsg (
-> +      !(enableValidatedFIPS && enableRecommendedFIPS)
-> +    ) "enableValidatedFIPS and enableRecommendedFIPS are mutually exclusive";
+> diff --git a/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix b/pkgs/by-name/on/onlyoffice-desktopeditors/package.nix
+> @@ -3,6 +3,10 @@
+>    lib,
+>    fetchurl,
+>    buildFHSEnv,
+> +  symlinkJoin,
+> +  runCommand,
+> +  corefonts,
 
-Let's use `meta.problems` to hold assertions that cannot be attached to a single attribute.
+Unused
 
-We could prefix the problems `oenssl-internal-` so everyone will know that they are subject to changes.
+```suggestion
+```
