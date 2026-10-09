@@ -1,71 +1,63 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/64] python3Packages.mkdocs: use unittestFlags, finalAttrs
-Date: Fri, 09 Oct 2026 10:56:02 +0000
-Message-ID: <572090.patch.1ae8b3a82923@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/64] python3Packages.mmtf-python: use unittestFlags, finalAttrs
+Date: Fri, 09 Oct 2026 10:56:03 +0000
+Message-ID: <572090.patch.f0aa3e8e7259@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/1ae8b3a8292336e352dc05ab59323fc37f0a1b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/f0aa3e8e725965906ab9fe75b4243da920fd6c19
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mkdocs/default.nix           | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../python-modules/mmtf-python/default.nix        | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
-index c82a0e7e3f88..1dfff4cb3606 100644
---- a/pkgs/development/python-modules/mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mkdocs/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/mmtf-python/default.nix b/pkgs/development/python-modules/mmtf-python/default.nix
+index 9e40d8a76adc..f32ed8e198f4 100644
+--- a/pkgs/development/python-modules/mmtf-python/default.nix
++++ b/pkgs/development/python-modules/mmtf-python/default.nix
+@@ -7,13 +7,14 @@
    unittestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "mkdocs";
-   version = "1.6.1";
-   pyproject = true;
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mkdocs";
-     repo = "mkdocs";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-JQSOgV12iYE6FubxdoJpWy9EHKFxyKoxrm/7arCn9Ak=";
+   pname = "mmtf-python";
+   version = "1.1.3";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "mmtf-python";
++    inherit (finalAttrs) version;
+     hash = "sha256-EqAv4bcTHworjORbRvHgzdKLmBj+RJlVTCaISYfqDDI=";
    };
  
-@@ -80,19 +80,18 @@ buildPythonPackage rec {
-     unittestCheckHook
-     mock
-   ]
--  ++ optional-dependencies.i18n;
-+  ++ finalAttrs.finalPackage.passthru.optional-dependencies.i18n;
+@@ -24,9 +25,9 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
  
 -  unittestFlagsArray = [
+-    "-s mmtf/tests"
+-    "-p \"*_tests.py\""
 +  unittestFlags = [
-+    "--start-directory=mkdocs"
-+    "--pattern=*tests.py"
-     "-v"
--    "-p"
--    "'*tests.py'"
--    "mkdocs"
++    "--start-directory=mmtf/tests"
++    "--pattern=*_tests.py"
    ];
  
-   pythonImportsCheck = [ "mkdocs" ];
- 
+   pythonImportsCheck = [ "mmtf" ];
+@@ -34,8 +35,8 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/mkdocs/mkdocs/releases/tag/${version}";
-+    changelog = "https://github.com/mkdocs/mkdocs/releases/tag/${finalAttrs.src.tag}";
-     description = "Project documentation with Markdown / static website generator";
-     mainProgram = "mkdocs";
-     downloadPage = "https://github.com/mkdocs/mkdocs";
-@@ -108,4 +107,4 @@ buildPythonPackage rec {
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ rkoe ];
+     description = "Python implementation of the MMTF API, decoder and encoder";
+     homepage = "https://github.com/rcsb/mmtf-python";
+-    changelog = "https://github.com/rcsb/mmtf-python/releases/tag/v${version}";
++    changelog = "https://github.com/rcsb/mmtf-python/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ natsukium ];
    };
 -}
 +})
