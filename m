@@ -1,47 +1,52 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotatogram-desktop: 1.4.9-unstable-2026-07-03 -> 1.4.9-unstable-2026-10-06
-Date: Fri, 09 Oct 2026 01:41:51 +0000
-Message-ID: <571946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotatogram-desktop: 1.4.9-unstable-2026-07-03 -> 1.4.9-unstable-2026-10-06
+Date: Fri, 09 Oct 2026 01:41:52 +0000
+Message-ID: <571946.patch.2a1ace7d0fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <571946@nixpkgs.nixlore.dev>
+References: <571946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571946/commits/2a1ace7d0fdc9ac967396f53a5166acbe0e0d9a1
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/571946
-base-commit: 6f38529ceb083cbc9a98588d0da444c65184f834
+ .../telegram/kotatogram-desktop/default.nix                 | 6 +++---
+ .../telegram/telegram-desktop/unwrapped.nix                 | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+index f4402d9798d8..445fefe3274c 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+@@ -13,13 +13,13 @@ telegram-desktop.override {
+   inherit withWebkit;
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: {
+     pname = "kotatogram-desktop-unwrapped";
+-    version = "${version}-unstable-2026-07-03";
++    version = "${version}-unstable-2026-10-06";
+ 
+     src = fetchFromGitHub {
+       owner = "kotatogram";
+       repo = "kotatogram-desktop";
+-      rev = "7263a1b53c9e6b45a416532644fff7a4c7f90d54";
+-      hash = "sha256-xOfHZ7oUJKk65j7o/AgxtFfc5NqsAoA9E+8U6rHlSmc=";
++      rev = "4561e1a33bb55feb692282d8ae5ba1bf6f7a72f3";
++      hash = "sha256-P+EDqXzRokgBmf6xbu9g/2wgKfUPKps/GQSXUXojlNI=";
+       fetchSubmodules = true;
+     };
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index fa8fc67bee6e..39c524a749f6 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -51,6 +51,7 @@ let
+   needsPangoTlottie = [
+     "64gram-unwrapped"
+     "ayugram-desktop-unwrapped"
++    "kotatogram-desktop-unwrapped"
+     "telegram-desktop-unwrapped"
+   ];
+ in
