@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.293 -> 2.1.295
-Date: Fri, 09 Oct 2026 14:48:05 +0000
-Message-ID: <571990.merged.1791557285@nixpkgs.nixlore.dev>
-In-Reply-To: <571990@nixpkgs.nixlore.dev>
-References: <571990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 11.11.0 -> 11.11.1
+Date: Fri, 09 Oct 2026 14:48:07 +0000
+Message-ID: <571983.r5471629765@nixpkgs.nixlore.dev>
+In-Reply-To: <571983@nixpkgs.nixlore.dev>
+References: <571983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571990
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571983#pullrequestreview-5471629765
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11046ef2c574e8a5cd5255882d2344009390f7ce.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
