@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hetznercloud_hcloud: 1.69.0 -> 1.70.0
-Date: Fri, 09 Oct 2026 00:40:58 +0000
-Message-ID: <571932.patch.ee32322baf7e@nixpkgs.nixlore.dev>
-In-Reply-To: <571932@nixpkgs.nixlore.dev>
-References: <571932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: read system config from /etc on Darwin
+Date: Fri, 09 Oct 2026 00:44:59 +0000
+Message-ID: <571580.rc4225574741@nixpkgs.nixlore.dev>
+In-Reply-To: <571580.rc4221288383@nixpkgs.nixlore.dev>
+References: <571580@nixpkgs.nixlore.dev> <571580.rc4221288383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571932/commits/ee32322baf7e7ed6b4ef48d850ca079eddc4e4ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571580#discussion_r4225574741
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -61,6 +61,8 @@
+>    By the time of this release, Homebrew will offer only limited [Tier 3](https://docs.brew.sh/Support-Tiers#tier-3) support for the platform, but MacPorts will likely continue to support it for a long time.
+>    We also recommend users consider installing NixOS, which should continue to run on essentially all Intel Macs, especially after Apple stops security support for macOS 26 in 2028.
+>  
+> +- `git` on Darwin now reads its system configuration from {file}`/etc/gitconfig` and {file}`/etc/gitattributes`, as it already does on Linux and Apple's {command}`/usr/bin/git`. Before, it read only {file}`gitconfig` in its own store path and ignored {file}`/etc`.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1e3f71c5ff54..aef594238755 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -724,13 +724,13 @@
-     "vendorHash": null
-   },
-   "hetznercloud_hcloud": {
--    "hash": "sha256-1NTtacz18YBa9WEpdkOHfkAe2K3ScVD7PtISlRtsPW0=",
-+    "hash": "sha256-bK6oSiNa6W04IqsWYfgntpyTn1C/k1TpD+vmPWlsDFA=",
-     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
-     "owner": "hetznercloud",
-     "repo": "terraform-provider-hcloud",
--    "rev": "v1.69.0",
-+    "rev": "v1.70.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-mUyCVzwl7YXfwu1NBMq91tAd9+wnHfwqgAqfzvOKjK8="
-+    "vendorHash": "sha256-PVoHdzP8gtGobxDyB9g5Zi7pNoATgeQFrPEWki2y8TE="
-   },
-   "huaweicloud_huaweicloud": {
-     "hash": "sha256-r4SwNOQ2P9IdxAvPnIuJEolXfhI/GKSPUZ+yjBS7pKA=",
+@jsoo1 we do setup the keychain
+
+the first commit in the PR breaks it, the second commit fixes it by pulling in the default system configs (null on linux but keychain on darwin)
+
+if you see the testing in the PR description it shows that keychain support exists
