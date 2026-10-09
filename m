@@ -1,29 +1,24 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxtools: fix build
-Date: Fri, 09 Oct 2026 21:37:56 +0000
-Message-ID: <572237.c6089681455@nixpkgs.nixlore.dev>
-In-Reply-To: <572237@nixpkgs.nixlore.dev>
-References: <572237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] resticprofile: 0.31.0 -> 0.33.1
+Date: Fri, 09 Oct 2026 21:39:15 +0000
+Message-ID: <572258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572237#issuecomment-6089681455
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572258
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #508193.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 572237`
-Commit: `f22f718b490a6f37741fd4a9db4acba31e42d8a6`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- cxxtools
-- tntnet
-- tntdb
+GitHub: https://github.com/NixOS/nixpkgs/pull/572258
+base-commit: 8da1c068c4e775d87a452f5f1aa71f43b9c99c2a
