@@ -1,57 +1,61 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/64] python3Packages.zope-configuration: use unittestFlags, finalAttrs
-Date: Fri, 09 Oct 2026 10:56:33 +0000
-Message-ID: <572090.patch.d91416c2fc3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/64] python3Packages.zope-copy: use unittestFlags, finalAttrs
+Date: Fri, 09 Oct 2026 10:56:34 +0000
+Message-ID: <572090.patch.6037074c5c29@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/d91416c2fc3fecf4a531935e0fa51a6eaabdc4c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/6037074c5c29a373e9353b94dd3bc3f016d01df1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope-configuration/default.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/zope-copy/default.nix            | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-configuration/default.nix b/pkgs/development/python-modules/zope-configuration/default.nix
-index fad73639a875..1eccbee32229 100644
---- a/pkgs/development/python-modules/zope-configuration/default.nix
-+++ b/pkgs/development/python-modules/zope-configuration/default.nix
+diff --git a/pkgs/development/python-modules/zope-copy/default.nix b/pkgs/development/python-modules/zope-copy/default.nix
+index 453542bbec60..1a3a065f78b4 100644
+--- a/pkgs/development/python-modules/zope-copy/default.nix
++++ b/pkgs/development/python-modules/zope-copy/default.nix
 @@ -10,7 +10,7 @@
    unittestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "zope-configuration";
-   version = "7.0";
+   pname = "zope-copy";
+   version = "6.0";
    pyproject = true;
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.configuration";
+     repo = "zope.copy";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-G87VAEqMxF5Y3LuDJnDcOox5+ngJuRhUGSj9K8c3mYY=";
+     hash = "sha256-hYeLUSwAq5rK4TRngvNQGR4Fdimb2k5dHtFdptMVqPo=";
    };
  
-@@ -43,15 +43,15 @@ buildPythonPackage rec {
-     cd $out/${python.sitePackages}/zope/
-   '';
+@@ -42,9 +42,8 @@ buildPythonPackage rec {
+     zope-schema
+   ];
  
--  unittestFlagsArray = [ "configuration/tests" ];
-+  unittestFlags = [ "--start-directory=configuration/tests" ];
+-  unittestFlagsArray = [
+-    "-s"
+-    "src/zope/copy"
++  unittestFlags = [
++    "--start-directory=src/zope/copy"
+   ];
  
    pythonNamespaces = [ "zope" ];
- 
+@@ -52,8 +51,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Zope Configuration Markup Language (ZCML)";
-     homepage = "https://github.com/zopefoundation/zope.configuration";
--    changelog = "https://github.com/zopefoundation/zope.configuration/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/zopefoundation/zope.configuration/blob/${finalAttrs.version}/CHANGES.rst";
+     description = "Pluggable object copying mechanism";
+     homepage = "https://github.com/zopefoundation/zope.copy";
+-    changelog = "https://github.com/zopefoundation/zope.copy/blob/${src.tag}/CHANGES.rst";
++    changelog = "https://github.com/zopefoundation/zope.copy/blob/${finalAttrs.src.tag}/CHANGES.rst";
      license = lib.licenses.zpl21;
      maintainers = [ ];
    };
