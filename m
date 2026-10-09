@@ -1,27 +1,15 @@
 From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
-Date: Fri, 09 Oct 2026 08:42:18 +0000
-Message-ID: <571418.rc4228278963@nixpkgs.nixlore.dev>
-In-Reply-To: <571418.rc4227739703@nixpkgs.nixlore.dev>
-References: <571418@nixpkgs.nixlore.dev> <571418.rc4227739703@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 08:42:30 +0000
+Message-ID: <571418.r5467785634@nixpkgs.nixlore.dev>
+In-Reply-To: <571418@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4228278963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#pullrequestreview-5467785634
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +      OR [
-> +        mit
-> +        asl20
-> +        ofl
-> +        isc
-> +        cc-by-30
-> +        cc0
-> +      ];
-
-Put `# scowl` in the `AND` list -- the comment that's currently here is very confusing otherwise
+Changes requested.
