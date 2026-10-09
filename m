@@ -1,61 +1,41 @@
-From: "Shochraos" <Shochraos@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_linuxPackages.nvidiaPackages.new=5Ffeature_615.?= =?utf-8?q?71.09_=E2=86=92_615.78.08?=
-Date: Fri, 09 Oct 2026 22:39:08 +0000
-Message-ID: <572275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.denote-nvim: init at 0.2-unstable-2026-10-07
+Date: Fri, 09 Oct 2026 22:39:25 +0000
+Message-ID: <572242.c6090454234@nixpkgs.nixlore.dev>
+In-Reply-To: <572242@nixpkgs.nixlore.dev>
+References: <572242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572275
-X-GitHub-Login: Shochraos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572242#issuecomment-6090454234
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-linuxPackages.nvidiaPackages.new_feature
-
-### Upstream version
-
-615.78.08
-
-### Nixpkgs version
-
-615.71.09
-
-### Changelog
-
-https://www.nvidia.com/en-us/drivers/details/280299/
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@Kiskae 
+Command: `nixpkgs-review pr 572242 --package vimPlugins.denote-nvim`
+Commit: `9321f7766ee85933ee444e61af80b88325cda4b9`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  ✅ 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- vimPlugins.denote-nvim
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/572275
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.denote-nvim
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.denote-nvim
