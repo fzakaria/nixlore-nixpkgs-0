@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 26.9.17 -> 26.9.18
-Date: Fri, 09 Oct 2026 06:39:16 +0000
-Message-ID: <572027.patch.14a7fd40ec46@nixpkgs.nixlore.dev>
-In-Reply-To: <572027@nixpkgs.nixlore.dev>
-References: <572027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.mscclpp: modernize
+Date: Fri, 09 Oct 2026 06:39:38 +0000
+Message-ID: <572001.r5466644678@nixpkgs.nixlore.dev>
+In-Reply-To: <572001@nixpkgs.nixlore.dev>
+References: <572001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572027/commits/14a7fd40ec46eef4ac5bb896ae1473e7706094d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572001#pullrequestreview-5466644678
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 0ad3d0c0739a..bc47672c3c58 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lockbook-desktop";
--  version = "26.9.17";
-+  version = "26.9.18";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = finalAttrs.version;
--    hash = "sha256-bcSta6j/JnzExt7NAdGMdqzMinkx3WevN+0zqL6wS/o=";
-+    hash = "sha256-paeLm9zw6pBCNM8d/Ay4AlV9p9vBAj7ko4zOl/HSt5A=";
-   };
- 
--  cargoHash = "sha256-Xip7nmbJO1dr6PjabEbmH9SHbgvvpLZ8zGFbaF2BFUQ=";
-+  cargoHash = "sha256-mSLjvC+RMZQPHNuZjt/lK2v3sdWhEmRh4H1tRJw1418=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Diff LGTM. This one would also fix one of the item in my tracking #541820, thanks!
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
