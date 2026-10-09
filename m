@@ -1,45 +1,45 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/64] python3Packages.sphinx-testing: use unittestFlags, finalAttrs
-Date: Fri, 09 Oct 2026 10:56:22 +0000
-Message-ID: <572090.patch.524dba7cbc8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/64] python3Packages.sphinxcontrib-blockdiag: use unittestFlags, finalAttrs
+Date: Fri, 09 Oct 2026 10:56:23 +0000
+Message-ID: <572090.patch.a61d13dc66ee@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/524dba7cbc8f98046bfddf6cba74e3c1bf1a1007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/a61d13dc66ee166ab0ddaff8c545d392f772d04c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-testing/default.nix        | 12 ++++++------
+ .../sphinxcontrib-blockdiag/default.nix              | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-testing/default.nix b/pkgs/development/python-modules/sphinx-testing/default.nix
-index 066436fc21d1..099409df5589 100644
---- a/pkgs/development/python-modules/sphinx-testing/default.nix
-+++ b/pkgs/development/python-modules/sphinx-testing/default.nix
-@@ -8,13 +8,14 @@
-   unittestCheckHook,
+diff --git a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+index 9cdf52761f59..96e8000b872b 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+@@ -9,13 +9,14 @@
+   blockdiag,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "sphinx-testing";
-   version = "1.0.1";
+   pname = "sphinxcontrib-blockdiag";
+   version = "3.0.0";
    format = "setuptools";
  
    src = fetchPypi {
 -    inherit pname version;
-+    pname = "sphinx-testing";
++    pname = "sphinxcontrib-blockdiag";
 +    inherit (finalAttrs) version;
-     hash = "sha256-72YXdbVyLXsA9n/CKRBDF9NWN6T7RDS/LABa/fHaTQk=";
+     hash = "sha256-qkm/kkUW9d6KR5mUx76B4HffVZnJ2ioIIAPVs4jh1FA=";
    };
  
-@@ -27,9 +28,8 @@ buildPythonPackage rec {
-     six
-   ];
+@@ -33,9 +34,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
  
 -  unittestFlagsArray = [
 -    "-s"
@@ -48,10 +48,10 @@ index 066436fc21d1..099409df5589 100644
 +    "--start-directory=tests"
    ];
  
-   # Test failures https://github.com/sphinx-doc/sphinx-testing/issues/5
-@@ -40,4 +40,4 @@ buildPythonPackage rec {
+   pythonNamespaces = [ "sphinxcontrib" ];
+@@ -46,4 +46,4 @@ buildPythonPackage rec {
+     maintainers = [ ];
      license = lib.licenses.bsd2;
-     description = "Testing utility classes and functions for Sphinx extensions";
    };
 -}
 +})
