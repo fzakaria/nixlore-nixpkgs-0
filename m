@@ -1,39 +1,31 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] martian-mono: use top-level `gftools`
-Date: Fri, 09 Oct 2026 17:14:49 +0000
-Message-ID: <572189.patch.83928b6a259f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.gftools: enable structuredAttrs
+Date: Fri, 09 Oct 2026 17:14:50 +0000
+Message-ID: <572189.patch.e4642db4b036@nixpkgs.nixlore.dev>
 In-Reply-To: <572189@nixpkgs.nixlore.dev>
 References: <572189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572189/commits/83928b6a259f6c8c5b65fbd97b3cc16edf99a8a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572189/commits/e4642db4b036e9a2fa7fe3c8e8e4eae5d9527e2a
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/martian-mono/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/gftools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ma/martian-mono/package.nix b/pkgs/by-name/ma/martian-mono/package.nix
-index 82a0da30620b..3c8d8f542c6f 100644
---- a/pkgs/by-name/ma/martian-mono/package.nix
-+++ b/pkgs/by-name/ma/martian-mono/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   installFonts,
-   python3Packages,
-+  gftools,
- }:
+diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
+index c96259e94eda..59cda67f516c 100644
+--- a/pkgs/development/python-modules/gftools/default.nix
++++ b/pkgs/development/python-modules/gftools/default.nix
+@@ -63,6 +63,8 @@ buildPythonPackage rec {
+   version = "0.10.0";
+   pyproject = true;
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -28,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
- 
-   nativeBuildInputs = [
--    python3Packages.gftools
-+    gftools
-     python3Packages.fontmake
-     installFonts
-   ];
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "googlefonts";
+     repo = "gftools";
