@@ -1,21 +1,27 @@
-From: "jontxux" <jontxux@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.3.0 -> 6.0.2
-Date: Fri, 09 Oct 2026 21:21:20 +0000
-Message-ID: <571498.rc4234648128@nixpkgs.nixlore.dev>
-In-Reply-To: <571498.rc4217406158@nixpkgs.nixlore.dev>
-References: <571498@nixpkgs.nixlore.dev> <571498.rc4217406158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.qiskit*: unbreak, update, add maintainer
+Date: Fri, 09 Oct 2026 21:23:25 +0000
+Message-ID: <571099.rc4234660935@nixpkgs.nixlore.dev>
+In-Reply-To: <571099.patch.97fa5ffb2d15@nixpkgs.nixlore.dev>
+References: <571099@nixpkgs.nixlore.dev> <571099.patch.97fa5ffb2d15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571498#discussion_r4234648128
-X-GitHub-Login: jontxux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571099#discussion_r4234660935
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+> diff --git a/pkgs/development/python-modules/qiskit-finance/default.nix b/pkgs/development/python-modules/qiskit-finance/default.nix
+> @@ -2,57 +2,74 @@
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace requirements.txt --replace "pandas<1.4.0" "pandas"
+> -  '';
+> +  patches = [
+> +    # Backport upstream's test and README migration to V2 primitives for Qiskit >= 2.0.
+> +    # https://github.com/qiskit-community/qiskit-finance/pull/353
+> +    (fetchpatch {
+> +      url = "https://github.com/qiskit-community/qiskit-finance/commit/ae42cb8db871c0becf3572551cd4f4903861828b.patch";
 
-Thanks for the upstream PR. Bumped to 6.0.2, so the vendored patch and `applyPatches` are not needed, and took the rest of your cleanup: `tag`, `lib.getExe nodejs`, `versionCheckHook`, and only `lib/cli.mjs` in `$out/lib`. I also switched to `pnpm_12`: the 6.0.2 lockfile is accepted by 12.9 (and `pnpm_11` now rejects it).
-
-Rebuilt, `tests.version` passes, and I tried it again by hand in Vim (diagnostics and completion on a `.ts` file).
-
-Claude Code (claude-opus-5-5) made the change and wrote this comment; I reviewed the diff and did the test by hand.
+this url seems to be unmerged and may end up 404'd. Please vendor the patch.
