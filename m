@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.kicad-netlist-reader: init at 7.0.1
-Date: Fri, 09 Oct 2026 13:11:44 +0000
-Message-ID: <497957.r5470458382@nixpkgs.nixlore.dev>
-In-Reply-To: <497957@nixpkgs.nixlore.dev>
-References: <497957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pinchflat: fixed link in option description
+Date: Fri, 09 Oct 2026 15:33:45 +0000
+Message-ID: <497724.merged.1791560025@nixpkgs.nixlore.dev>
+In-Reply-To: <497724@nixpkgs.nixlore.dev>
+References: <497724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497957#pullrequestreview-5470458382
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497724
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 3adb1dd9b3272ba0e7fb4212cfb81acb4f0ac5e4.
