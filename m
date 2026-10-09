@@ -1,31 +1,33 @@
 From: "alex" <senhoralexandrepinto@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] doc/styleguide: reword protocol for formatting documentation
-Date: Fri, 09 Oct 2026 09:16:19 +0000
-Message-ID: <572065.patch.ccc5463a7c3c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_15/21]_doc/readme:_remove_reference_to_Di=C3=A1taxis?=
+Date: Fri, 09 Oct 2026 09:16:20 +0000
+Message-ID: <572065.patch.b6dc6e16061c@nixpkgs.nixlore.dev>
 In-Reply-To: <572065@nixpkgs.nixlore.dev>
 References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/ccc5463a7c3c695ad3aef93e2dc1940b52d30e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/b6dc6e16061c92ba38cc8e8b09030f25cccf30de
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/styleguide.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/README.md | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/doc/styleguide.md b/doc/styleguide.md
-index 0a8de159cba3..f8ec9fe8b4b0 100644
---- a/doc/styleguide.md
-+++ b/doc/styleguide.md
-@@ -327,7 +327,7 @@ Two consecutive line breaks will render a line break in the output.
+diff --git a/doc/README.md b/doc/README.md
+index d7f38eebcf5d..a27664d33633 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -78,9 +78,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
  
- Not everything has been migrated to this format yet.
- Please always use it for new content.
--When changing existing content, update formatting if possible, but avoid excessive diffs.
-+When changing existing content, update formatting if possible, in a separate commit.
+ The Nixpkgs manual follows a set of conventions.
  
- ### Writing procedures
+-* prose follows the [style guide](./styleguide.md);
++* prose and technical writing follows the [style guide](./styleguide.md);
+ * source files can use the [supported markdown features](#syntax);
+-* technical writing follows [Diátaxis](https://nix.dev/contributing/documentation/diataxis).
+ 
+ ### Writing Function Documentation
  
