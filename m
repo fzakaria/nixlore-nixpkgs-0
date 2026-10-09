@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ovh_ovh: 2.21.0 -> 2.22.0
-Date: Fri, 09 Oct 2026 20:05:45 +0000
-Message-ID: <572229.patch.692837c80393@nixpkgs.nixlore.dev>
-In-Reply-To: <572229@nixpkgs.nixlore.dev>
-References: <572229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {maintainers,lib}/upgradeGroups: init
+Date: Fri, 09 Oct 2026 20:05:49 +0000
+Message-ID: <572185.c6088380705@nixpkgs.nixlore.dev>
+In-Reply-To: <572185@nixpkgs.nixlore.dev>
+References: <572185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572229/commits/692837c80393a4e5f76d00d77465822be350933f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572185#issuecomment-6088380705
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm pretty sure that the normal pattern for a `<package>`/`<package>Full` split is that you have `<package>Full` be an `.override` or `.overrideAttrs` of `<package>` and either mark it as `# nixpkgs-update: no auto update` or explicitly remove `passthru.updateScript`, which causes them to be updated in sync by definition. I'm not sure how this mechanism helps with that? Regardless, `meta.position` has to be manually overridden anyway.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8c4d3dd06669..40b2e393fb69 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1076,11 +1076,11 @@
-     "vendorHash": null
-   },
-   "ovh_ovh": {
--    "hash": "sha256-Jtm25nSw0aIcy4UGMGFECVGtU2h16Ev9ruVk09Fo0a8=",
-+    "hash": "sha256-951KM6TtzBDfR5WMJCq6ODI+tGQXkgIVxBcGJu5KrJU=",
-     "homepage": "https://registry.terraform.io/providers/ovh/ovh",
-     "owner": "ovh",
-     "repo": "terraform-provider-ovh",
--    "rev": "v2.21.0",
-+    "rev": "v2.22.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Anonymous package groups are an interesting idea that I considered, but part of the problem is that there's not any good way to easily specify what the PR title should be in such an instance.
