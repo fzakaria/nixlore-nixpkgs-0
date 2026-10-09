@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-desktop: 0.16.0 -> 0.17.0
-Date: Fri, 09 Oct 2026 16:14:05 +0000
-Message-ID: <572146.merged.1791562445@nixpkgs.nixlore.dev>
-In-Reply-To: <572146@nixpkgs.nixlore.dev>
-References: <572146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.6.0 -> 3.6.1
+Date: Fri, 09 Oct 2026 16:15:58 +0000
+Message-ID: <572070.merged.1791562558@nixpkgs.nixlore.dev>
+In-Reply-To: <572070@nixpkgs.nixlore.dev>
+References: <572070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572146
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572070
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 79ad3744f39e9f79664b23aca8ffa5bfcdd10759.
+Merged into master as f74a6ff4c04a697252357e972160667bfa8ca86c.
