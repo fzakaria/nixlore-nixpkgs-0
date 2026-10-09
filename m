@@ -1,82 +1,31 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] protoc-gen-connect-go_1: init at 1.21.0
-Date: Fri, 09 Oct 2026 08:58:54 +0000
-Message-ID: <572060.patch.88abf8418728@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] protoc-gen-connect-go: major version bump release note
+Date: Fri, 09 Oct 2026 08:58:55 +0000
+Message-ID: <572060.patch.67ab04ebeeec@nixpkgs.nixlore.dev>
 In-Reply-To: <572060@nixpkgs.nixlore.dev>
 References: <572060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572060/commits/88abf841872812cbafa6540f22a6aa9244ec4877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572060/commits/67ab04ebeeec0c0e4d5e760b1aea179c5fbf31d5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/protoc-gen-connect-go_1/package.nix    | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/pr/protoc-gen-connect-go_1/package.nix
+ doc/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/pr/protoc-gen-connect-go_1/package.nix b/pkgs/by-name/pr/protoc-gen-connect-go_1/package.nix
-new file mode 100644
-index 000000000000..7ccef54f7e55
---- /dev/null
-+++ b/pkgs/by-name/pr/protoc-gen-connect-go_1/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 9ecb6f82c950..0960f711bc08 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -78,6 +78,8 @@
+ 
+ - `xray` The `allowInsecure` option is no longer supported.
+ 
++- `protoc-gen-connect-go` has been updated from `1.21.0` to a new major version `2.0.0`. See its [migration guide](https://github.com/connectrpc/connect-go/blob/main/docs/v2-migration.md) and [release notes](https://github.com/connectrpc/connect-go/releases/tag/v2.0.0) for details. This release comes with a migration utility, separately packaged as `connect-go-v2-migrate`. The prior `1.21.0` version has been retained as `protoc-gen-connect-go_1` to support a gradual migration.
 +
-+buildGoModule (finalAttrs: {
-+  pname = "protoc-gen-connect-go";
-+  version = "1.21.0";
-+
-+  __structuredAttrs = true;
-+
-+  # required for tests
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "connectrpc";
-+    repo = "connect-go";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vTwRdX9iJrk4PUlQjuO/geg/T4Z2uDrvsH7lMySdDgc=";
-+  };
-+
-+  vendorHash = "sha256-0XmH9V7Bbuzj//87Ev6KRy6ijsgh7K6JRhhM5WY7K38=";
-+
-+  subPackages = [
-+    "cmd/protoc-gen-connect-go"
-+  ];
-+
-+  preCheck = ''
-+    # test all paths
-+    unset subPackages
-+  '';
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # other tests work, could be related to sandboxing or timings
-+        # got:  unavailable
-+        # want: deadline_exceeded
-+        # client_ext_test.go:789: actual receive error from /connect.ping.v1.PingService/Sum: unavailable: io: read/write on closed pipe
-+        "TestClientDeadlineHandling/read-write"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  meta = {
-+    description = "Simple, reliable, interoperable, better gRPC";
-+    mainProgram = "protoc-gen-connect-go";
-+    homepage = "https://github.com/connectrpc/connect-go";
-+    changelog = "https://github.com/connectrpc/connect-go/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      kilimnik
-+      jk
-+    ];
-+  };
-+})
+ - `gotosocial` has been updated to 0.22.0. This release contains a very long database migration, which should not be cancelled or interrupted under any circumstances.
+  -  Postgres users: Following the migration, if you encounter slowdown on Postgres specifically (ie., timing out while loading timelines) you may need to run some manual database maintenance steps. Please check https://docs.gotosocial.org/en/stable/admin/database_maintenance/#postgres.
+ 
