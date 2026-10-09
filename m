@@ -1,17 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "emily-lavender" <emily-lavender@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-140: drop
-Date: Fri, 09 Oct 2026 08:11:45 +0000
-Message-ID: <571935.r5467507942@nixpkgs.nixlore.dev>
-In-Reply-To: <571935@nixpkgs.nixlore.dev>
-References: <571935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: Package `fennel` separately from luarocks packages, replacing `luaPackages.fennel`
+Date: Fri, 09 Oct 2026 08:13:01 +0000
+Message-ID: <572037.c6077105304@nixpkgs.nixlore.dev>
+In-Reply-To: <572037@nixpkgs.nixlore.dev>
+References: <572037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571935#pullrequestreview-5467507942
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572037#issuecomment-6077105304
+X-GitHub-Login: emily-lavender
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+`tic-80` was affected, but it doesn't seem like the package even uses the nixpkgs version of fennel. It vendors an old `fennel.lua` and a `fennel.h` it creates with `xxd`, regardless of `PREFER_SYSTEM_LIBRARIES`; the update instructions for that are manual. I think it shouldn't make any difference to just remove the fennel dependency from tic-80. Does this check out @blinry?
