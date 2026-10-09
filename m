@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: 0.84.0 -> 0.88.0
-Date: Fri, 09 Oct 2026 22:21:35 +0000
-Message-ID: <569888.c6090222915@nixpkgs.nixlore.dev>
-In-Reply-To: <569888@nixpkgs.nixlore.dev>
-References: <569888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-desktop: fix canvas 3.1.0 GCC 15+ build failure
+Date: Fri, 09 Oct 2026 22:22:03 +0000
+Message-ID: <569777.merged.1791584523@nixpkgs.nixlore.dev>
+In-Reply-To: <569777@nixpkgs.nixlore.dev>
+References: <569777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569888#issuecomment-6090222915
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569777
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 569888`
-Commit: `9376e5559bd1b4d7e9be2ca5e2b93f15bf6dc822`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- claude-agent-acp
+Merged into master as 21fc2f6b09eb1112820907eabac33e16407180ca.
