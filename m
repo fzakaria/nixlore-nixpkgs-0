@@ -1,27 +1,17 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 4.0.4 -> 4.2.3
-Date: Fri, 09 Oct 2026 23:15:18 +0000
-Message-ID: <572279.rc4235320515@nixpkgs.nixlore.dev>
-In-Reply-To: <572279.rc4235224033@nixpkgs.nixlore.dev>
-References: <572279@nixpkgs.nixlore.dev> <572279.rc4235224033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyemu: 4 -> 5, modernize
+Date: Fri, 09 Oct 2026 23:16:39 +0000
+Message-ID: <572254.r5476257391@nixpkgs.nixlore.dev>
+In-Reply-To: <572254@nixpkgs.nixlore.dev>
+References: <572254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279#discussion_r4235320515
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572254#pullrequestreview-5476257391
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bear/package.nix b/pkgs/by-name/be/bear/package.nix
-> @@ -1,41 +1,79 @@
-> [...]
-> -        "const DEFAULT_PRELOAD_PATH: &str = \"$out/lib\";"
-> -  '';
-> +  # buildRustPackage sets RUST_LOG="", which bear's env_logger parses
-> +  # as error-only, hiding warnings the tests assert on.
-> +  env.RUST_LOG = "info";
-> +
-> +  checkFlags = [
-> +    # exec*p PATH search falls back to libc's default path, empty in the sandbox
+Approved.
 
-glob for execvp, execlp and so on
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
