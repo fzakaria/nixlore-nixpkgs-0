@@ -1,75 +1,47 @@
-From: "neo" <emindemir1541@proton.me>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fdroidpublisher: init at 1.0
-Date: Fri, 09 Oct 2026 11:57:06 +0000
-Message-ID: <572100.patch.58ac30d8fd0e@nixpkgs.nixlore.dev>
-In-Reply-To: <572100@nixpkgs.nixlore.dev>
-References: <572100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kache: add update script
+Date: Fri, 09 Oct 2026 11:57:35 +0000
+Message-ID: <572101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572100/commits/58ac30d8fd0e34f28c3b1aa4bd33f4307e616a03
-X-GitHub-Login: by-architect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572101
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fd/fdroidpublisher/package.nix | 50 +++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/fd/fdroidpublisher/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/fd/fdroidpublisher/package.nix b/pkgs/by-name/fd/fdroidpublisher/package.nix
-new file mode 100644
-index 000000000000..d5423c6296c4
---- /dev/null
-+++ b/pkgs/by-name/fd/fdroidpublisher/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  stdenvNoCC,
-+  nix-update-script,
-+  bash,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "fdroidpublisher";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "by-architect";
-+    repo = "FdroidPublisher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-qLgSl6SLL31g5G0HObOxfYZGy1zPkENoJVmUtWF7lZ0=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontConfigure = true;
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    export DESTDIR= PREFIX=$out
-+    install -Dm755 fdroidPublisher "$DESTDIR$PREFIX/bin/fdroidPublisher"
-+
-+    runHook postInstall
-+  '';
-+
-+  buildInputs = [
-+    bash
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Make publishing easier to fdroid";
-+    homepage = "https://github.com/by-architect/FdroidPublisher";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ by-architect ];
-+    mainProgram = "fdroidPublisher";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572101
+base-commit: 9ba7b252a8d42b9f12b769617b581f24ab79930c
