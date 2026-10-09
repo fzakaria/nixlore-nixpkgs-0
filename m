@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-10-08
-Date: Fri, 09 Oct 2026 17:05:37 +0000
-Message-ID: <571813.r5473078241@nixpkgs.nixlore.dev>
-In-Reply-To: <571813@nixpkgs.nixlore.dev>
-References: <571813@nixpkgs.nixlore.dev>
+Subject: Re: nixos/polkit: service restarts unnecessarily
+Date: Fri, 09 Oct 2026 17:21:40 +0000
+Message-ID: <571880.c6085804543@nixpkgs.nixlore.dev>
+In-Reply-To: <571880@nixpkgs.nixlore.dev>
+References: <571880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571813#pullrequestreview-5473078241
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571880#issuecomment-6085804543
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocking:
-- qtwebengine 6.140.0
-- ~~network interface naming broken: https://github.com/NixOS/nixpkgs/pull/559244#issuecomment-6043939016~~ fixed
+the reason for that is right now packages can contain polkit rules with will be loaded from `/run/current-system/sw`. there is a PR https://github.com/NixOS/nixpkgs/pull/481862 to introduce a `packages` option like we have for systemd units, but that will be majorly breaking. once that is figured out we can use a more reasonable restart trigger
