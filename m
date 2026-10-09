@@ -1,49 +1,43 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] telegram-desktop: add pango and tlottie for ayugram-desktop-unwrapped
-Date: Fri, 09 Oct 2026 10:41:46 +0000
-Message-ID: <572088.patch.530e4dd6aa3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ayugram-desktop: 7.0.9 -> 7.2.9
+Date: Fri, 09 Oct 2026 10:41:47 +0000
+Message-ID: <572088.patch.ef6291701f98@nixpkgs.nixlore.dev>
 In-Reply-To: <572088@nixpkgs.nixlore.dev>
 References: <572088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088/commits/530e4dd6aa3a0f5db5cc7b1cea4ee3e1684579d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088/commits/ef6291701f9838330589e6a67bb9e1c99b7c7e94
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cad77a1a4ff5245daac19fbe0e91847f0cd7c03d)
+(cherry picked from commit 644ea847dd29b2747a2810bc5fe619c9de121e44)
 ---
- .../telegram/telegram-desktop/unwrapped.nix            | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/ay/ayugram-desktop/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 1f29e8127ab4..b68eee10a1b5 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -47,6 +47,12 @@
- # - https://git.alpinelinux.org/aports/tree/testing/telegram-desktop/APKBUILD
- # - https://github.com/void-linux/void-packages/blob/master/srcpkgs/telegram-desktop/template
+diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
+index 0228b5cb060d..5781bb56663a 100644
+--- a/pkgs/by-name/ay/ayugram-desktop/package.nix
++++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
+@@ -12,16 +12,13 @@ telegram-desktop.override {
+   unwrapped = telegram-desktop.unwrapped.overrideAttrs (
+     finalAttrs: previousAttrs: {
+       pname = "ayugram-desktop-unwrapped";
+-      version = "7.0.9";
++      version = "7.2.9";
  
-+let
-+  needsPangoTlottie = [
-+    "ayugram-desktop-unwrapped"
-+    "telegram-desktop-unwrapped"
-+  ];
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
-   version = "7.2.8";
-@@ -95,10 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
-     kcoreaddons
-     hunspell
-   ]
--  ++ lib.optionals (finalAttrs.pname == "telegram-desktop-unwrapped" && stdenv.hostPlatform.isLinux) [
-+  ++ lib.optionals (lib.elem finalAttrs.pname needsPangoTlottie && stdenv.hostPlatform.isLinux) [
-     pango
-   ]
--  ++ lib.optionals (finalAttrs.pname == "telegram-desktop-unwrapped") [
-+  ++ lib.optionals (lib.elem finalAttrs.pname needsPangoTlottie) [
-     tlottie
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       src = fetchFromGitHub {
+         owner = "AyuGram";
+         repo = "AyuGramDesktop";
+-        # tag = "v${finalAttrs.version}";
+-        # v7.0.9 tag contains a codegen bug due to an outdated submodule
+-        # https://github.com/AyuGram/codegen/pull/3
+-        rev = "db3b9891cb0b04ebb7d8c0e71ada3bcc669b910a";
+-        hash = "sha256-JSx6qPpVul3NX8stNZzZX/ckNBQ3uXZP7lofb6eWauM=";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-JlZWJ+fWdJqgDMpPFLfkfFp/O65eQaA8GQD6ZY/SI/k=";
+         fetchSubmodules = true;
+       };
+ 
