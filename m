@@ -1,40 +1,40 @@
 From: "alex" <senhoralexandrepinto@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] doc/readme: clarify Documentation Conventions
-Date: Fri, 09 Oct 2026 09:16:12 +0000
-Message-ID: <572065.patch.a60aa88fac6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] doc/readme: improve call-to-action for documentation help
+Date: Fri, 09 Oct 2026 09:16:13 +0000
+Message-ID: <572065.patch.e6ca9b84c33f@nixpkgs.nixlore.dev>
 In-Reply-To: <572065@nixpkgs.nixlore.dev>
 References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/a60aa88fac6b7100a0254adbb32109e54bccdc3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/e6ca9b84c33f4f2a653c558ebbaf1dda9751ab79
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/README.md | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ doc/README.md | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/doc/README.md b/doc/README.md
-index 693a1471ffc0..032df28340b6 100644
+index 032df28340b6..fb2e22ecfca4 100644
 --- a/doc/README.md
 +++ b/doc/README.md
-@@ -73,13 +73,11 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
+@@ -10,7 +10,10 @@ There are renderings for the [rolling release](https://nixos.org/manual/nixpkgs/
  
- ## Documentation conventions
+ > [!NOTE]
+ >
+-> We are actively restructuring our documentation to be more beginner friendly.
++> The Documentation Team is working on making the documentation more accessible, coherent, and beginner-friendly.
++> Consult the [vision](https://github.com/NixOS/nix.dev/tree/master/maintainers/vision.md).
++>
++> If you would like to help, [get in touch](#getting-help) with the Documentation Team!
+ >
  
--In an effort to keep the Nixpkgs manual in a consistent style, please follow the conventions below, unless they prevent you from properly documenting something.
--In that case, please open an issue about the particular documentation convention and tag it with a "needs: documentation" label.
--When needed, each convention explains why it exists, so you can make a decision whether to follow it or not based on your particular case.
--Note that these conventions are about the **structure** of the manual (and its source files), not about the content that goes in it.
--You, as the writer of documentation, are still in charge of its content.
-+The Nixpkgs manual follows a set of conventions.
+ We are actively working to generate reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code, which also lets you view it locally with the `:doc` command in `nix repl`, e.g.:
+@@ -432,3 +435,5 @@ Check the [list of possible replacement patterns](https://github.com/executableb
+ ## Getting help
  
--**For prose style, see the [documentation style guide](./styleguide.md).**
-+* prose follows the [style guide](./styleguide.md);
-+* source file follows custom [markdown syntax](#syntax);
-+* technical writing follows [Diátaxis](https://nix.dev/contributing/documentation/diataxis).
- 
- ### Writing Function Documentation
- 
+ If you need documentation-specific help or reviews, ping [@NixOS/documentation-team](https://github.com/orgs/nixos/teams/documentation-team) on your pull request.
++
++The official communication channels are available at the [official NixOS website](https://nixos.org/community/teams/documentation/), under `Contact`.
