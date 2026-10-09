@@ -1,44 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo4j: 6.3.1 -> 6.4.0
-Date: Fri, 09 Oct 2026 07:38:48 +0000
-Message-ID: <571078.c6076617563@nixpkgs.nixlore.dev>
-In-Reply-To: <571078@nixpkgs.nixlore.dev>
-References: <571078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
+Date: Fri, 09 Oct 2026 07:41:41 +0000
+Message-ID: <571418.rc4227825100@nixpkgs.nixlore.dev>
+In-Reply-To: <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev> <571418.patch.f904ea2c9bfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571078#issuecomment-6076617563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#discussion_r4227825100
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ph/photocraft/package.nix b/pkgs/by-name/ph/photocraft/package.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +    for size in 16 24 32 48 64 128 256 512; do
+> +      install -Dm444 \
+> +        ${finalAttrs.src}/assets/app-icon/hicolor/''${size}x''${size}/apps/ai.storyteller.photocraft.png \
+> +        $out/share/icons/hicolor/''${size}x''${size}/apps/ai.storyteller.photocraft.png
+> +    done
+> +    install -Dm444 \
+> +      ${finalAttrs.src}/assets/app-icon/hicolor/scalable/apps/ai.storyteller.photocraft.svg \
+> +      $out/share/icons/hicolor/scalable/apps/ai.storyteller.photocraft.svg
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+You can simplify this; the entire `assets/app-icon/hicolor` directory is installed in upstream's packaging script ([link](https://github.com/storytold/photocraft/blob/ec350d64aedd019afc5eda290cc32909bc9bab7d/packaging/linux/package.sh#L62)).
 
-Command: `nixpkgs-review pr 571078`
-Commit: `382f66ccf589406b5925beb42067db588a4beb1f`
+I tested replacing this postInstall with the following:
 
----
-### `x86_64-linux`
+```sh
+mkdir -p $out/share/icons
+cp -R assets/app-icon/hicolor $out/share/icons
+```
 
-  ❌ 1 package failed to build:
-
-- netexec
-
-  ✅ 14 packages built:
-
-- python314Packages.neo4j
-- python313Packages.neo4j
-- spearspray
-- adpathfinder
-- ad-miner
-- runoff
-- autobloody
-- taskhound
-- knowsmore
-- python314Packages.pymisp
-- python313Packages.pymisp
-- kubexhunt
-- python314Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j
+And diffoscope shows no difference.
