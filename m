@@ -1,27 +1,26 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] alerta-server: 9.0.1 -> 9.1.0
-Date: Fri, 09 Oct 2026 07:41:18 +0000
-Message-ID: <572038.patch.007a4e5bc870@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] alerta: build from GitHub instead of PyPi
+Date: Fri, 09 Oct 2026 07:41:19 +0000
+Message-ID: <572038.patch.b5e541d53260@nixpkgs.nixlore.dev>
 In-Reply-To: <572038@nixpkgs.nixlore.dev>
 References: <572038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038/commits/007a4e5bc870716c98fbc6c3a247644c05b66c64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038/commits/b5e541d532601d9620e9b7f395544c8f53733f21
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/alerta/alerta/blob/refs/tags/v9.1.0/CHANGELOG.md
 ---
- pkgs/by-name/al/alerta-server/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/by-name/al/alerta/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/al/alerta-server/package.nix b/pkgs/by-name/al/alerta-server/package.nix
-index b774ec203cbf..63f8e1b60320 100644
---- a/pkgs/by-name/al/alerta-server/package.nix
-+++ b/pkgs/by-name/al/alerta-server/package.nix
-@@ -1,17 +1,19 @@
+diff --git a/pkgs/by-name/al/alerta/package.nix b/pkgs/by-name/al/alerta/package.nix
+index 807cff91afe5..89a72f19a0e2 100644
+--- a/pkgs/by-name/al/alerta/package.nix
++++ b/pkgs/by-name/al/alerta/package.nix
+@@ -1,7 +1,7 @@
  {
    lib,
    python3,
@@ -30,50 +29,36 @@ index b774ec203cbf..63f8e1b60320 100644
  }:
  
  python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "alerta-server";
--  version = "9.0.1";
-+  version = "9.1.0";
+@@ -9,9 +9,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   version = "8.5.3";
    pyproject = true;
  
 -  src = fetchPypi {
 -    inherit (finalAttrs) pname version;
--    hash = "sha256-v4+0l5Sx9RTxmNFnKCoKrWFl1xu1JIRZ/kiI6zi/y0I=";
+-    hash = "sha256-ePvT2icsgv+io5aDDUr1Zhfodm4wlqh/iqXtNkFhS10=";
 +  src = fetchFromGitHub {
 +    owner = "alerta";
-+    repo = "alerta";
++    repo = "python-alerta-client";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-w+DSMWrutn/8WOwIYtxFrIZ7VN5/w6jPPYhKMr+/rb4=";
++    hash = "sha256-6J5BL+Tn3VoDq+K2jEGiqjd9k73qnsw2ctAIc/MrJLQ=";
    };
  
-   build-system = [ python3.pkgs.setuptools_80 ];
-@@ -20,6 +22,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     bcrypt
-     blinker
-     cryptography
-+    defusedxml
-     flask
-     flask-compress
-     flask-cors
-@@ -35,6 +38,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     requests-hawk
-     sentry-sdk
-     setuptools
-+    strenum
+   build-system = with python3.pkgs; [ setuptools ];
+@@ -24,8 +26,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     tabulate
    ];
  
-   # We can't run the tests from Nix, because they rely on the presence of a working MongoDB server
-@@ -46,12 +50,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+-  doCheck = true;
+-
+   pythonImportsCheck = [ "alertaclient" ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+@@ -38,7 +38,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
    meta = {
      homepage = "https://alerta.io";
--    description = "Alerta Monitoring System server";
-+    description = "Monitoring System server";
-     mainProgram = "alertad";
-+    changelog = "https://github.com/alerta/alerta/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    description = "Alerta Monitoring System command-line interface";
++    description = "Monitoring System command-line interface";
+     mainProgram = "alerta";
      license = lib.licenses.asl20;
-     maintainers = [ ];
--    knownVulnerabilities = [
--      "CVE-2026-34400: vulnerable to SQL injection via the Postgres query parser, which built WHERE clauses by interpolating user-supplied search terms directly into SQL strings via f-strings. This issue has been patched in version 9.1.0." # 505619 in nixpkgs
--    ];
    };
- })
