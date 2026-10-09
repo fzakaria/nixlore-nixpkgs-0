@@ -1,62 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzakalwe: 1.0.0-unstable-2024-02-26 -> 1.0.0-unstable-2026-09-20
-Date: Fri, 09 Oct 2026 04:05:57 +0000
-Message-ID: <571978.patch.7f2d6a14caa5@nixpkgs.nixlore.dev>
-In-Reply-To: <571978@nixpkgs.nixlore.dev>
-References: <571978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] darwin.graphics_cmds: fix issues identified in #565702
+Date: Fri, 09 Oct 2026 04:07:07 +0000
+Message-ID: <571979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571978/commits/7f2d6a14caa5923feefc761bab3a465d27724157
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571979
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OPNA2608 <opna2608@protonmail.com>
----
- pkgs/by-name/li/libzakalwe/package.nix | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+Adds additional fixes to graphics_cmds per feedback in https://github.com/NixOS/nixpkgs/pull/565702#pullrequestreview-5457051209. This is targeting staging-next because the cycle just started, and graphics_cmds hasn’t built on Darwin yet.
 
-diff --git a/pkgs/by-name/li/libzakalwe/package.nix b/pkgs/by-name/li/libzakalwe/package.nix
-index 6d7e3c427fb5..06214aef8282 100644
---- a/pkgs/by-name/li/libzakalwe/package.nix
-+++ b/pkgs/by-name/li/libzakalwe/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libzakalwe";
--  version = "1.0.0-unstable-2024-02-26";
-+  version = "1.0.0-unstable-2026-09-20";
- 
-   src = fetchFromGitLab {
-     owner = "hors";
-     repo = "libzakalwe";
--    rev = "c7eba014ba14dc6fa145f6e71e75cca2b65bbc8a";
--    hash = "sha256-2a30ztFnemCgGW/I5S6Dz4eC1Y6K2aV9dPvysvQtBxo=";
-+    rev = "f40771d472d1a3846969678d893846a48c16b025";
-+    hash = "sha256-E1X0mWvLsQuu9jo72IFx2VWTAcrjWtv+2EMhAdbxEv0=";
-   };
- 
-   outputs = [
-@@ -21,21 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  postPatch = ''
--    substituteInPlace Makefile.in \
--      --replace-fail 'libzakalwe.so' "libzakalwe${stdenv.hostPlatform.extensions.sharedLibrary}"
--  ''
--  + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    substituteInPlace Makefile.in \
--      --replace-fail '-soname' '-install_name'
--  '';
--
-   strictDeps = true;
- 
-   enableParallelBuilding = true;
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
--
-   # Darwin: Assertion failed at thread_util_test_0:52: tr != NULL
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && (!stdenv.hostPlatform.isDarwin);
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571979
+base-commit: c99601c080c2906040187fa208a7da2ce9183bc3
