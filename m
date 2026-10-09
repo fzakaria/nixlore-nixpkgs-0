@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "paotsaq" <paotsaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aalib: add meta.homepage attribute
-Date: Fri, 09 Oct 2026 20:31:00 +0000
-Message-ID: <572103.merged.1791577860@nixpkgs.nixlore.dev>
-In-Reply-To: <572103@nixpkgs.nixlore.dev>
-References: <572103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
+Date: Fri, 09 Oct 2026 20:32:03 +0000
+Message-ID: <572065.rc4234306939@nixpkgs.nixlore.dev>
+In-Reply-To: <572065.rc4232365347@nixpkgs.nixlore.dev>
+References: <572065@nixpkgs.nixlore.dev> <572065.rc4232365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572103
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4234306939
+X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14036529d4afd89248144eef256bf98996200afb.
+> diff --git a/doc/styleguide.md b/doc/styleguide.md
+> @@ -316,6 +316,16 @@ Delete on sight:
+>  
+>  Every word must earn its place.
+>  
+> +### One sentence per line
+> +
+> +Put each sentence in its own line.
+
+Yes! I learned this in my previous PR. I forgot to add the instruction for a linebreak render.
+
+But it is good that it works this way!
