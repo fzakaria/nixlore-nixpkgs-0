@@ -1,33 +1,49 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 4.0.4 -> 4.2.3
-Date: Fri, 09 Oct 2026 23:53:07 +0000
-Message-ID: <572279.rc4235481839@nixpkgs.nixlore.dev>
-In-Reply-To: <572279.rc4235234458@nixpkgs.nixlore.dev>
-References: <572279@nixpkgs.nixlore.dev> <572279.rc4235234458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ast-grep: enable structuredAttrs
+Date: Fri, 09 Oct 2026 23:56:34 +0000
+Message-ID: <572287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572279#discussion_r4235481839
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572287
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bear/package.nix b/pkgs/by-name/be/bear/package.nix
-> @@ -1,41 +1,79 @@
-> [...]
-> +    "--skip"
-> +    "cases::intercept_posix::execvp_interception"
-> +    "--skip"
-> +    "cases::intercept_posix::execvpe_interception"
-> +    "--skip"
-> +    "cases::intercept_posix::posix_spawnp_interception"
-> +
-> +    # sandbox /bin/sh is static busybox, LD_PRELOAD can't see its children
+No change in CA hashes according to `nix store make-content-addressed`
 
-yes, /bin/sh is a statically linked shell from busybox (which nix sandbox uses). Those 4 tests basically run a shell command (by calling popen/system).
+## Things done
 
-Bear preloads its hooks via LD_PRELOAD (one of its interception modes), but LD_PRELOAD does nothing for statically linked /bin/sh, then bear expects some events produced by children processes of this shell command.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-On normal distros (as bear tests think), /bin/sh is dynamically linked, so bear's interposer hooks everything including children.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-But inside nix sandbox /bin/sh isn't hooked, but child shell command hooked, and test expects the event from the hook inside /bin/sh - the one reporting sh's exec of the child command - and that hook was never loaded - and fails.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572287
+base-commit: d4d44dc89bfa01e1f837eff0ca1d04255742273c
