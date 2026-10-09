@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ruida-pa: 0.20.4 -> 0.22.0
-Date: Fri, 09 Oct 2026 12:57:25 +0000
-Message-ID: <572114.patch.15ba94a44988@nixpkgs.nixlore.dev>
-In-Reply-To: <572114@nixpkgs.nixlore.dev>
-References: <572114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: use checkFlags instead of checkFlagsArray
+Date: Fri, 09 Oct 2026 12:57:47 +0000
+Message-ID: <572105.c6081351488@nixpkgs.nixlore.dev>
+In-Reply-To: <572105@nixpkgs.nixlore.dev>
+References: <572105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572114/commits/15ba94a44988901c97248e006e168985dc8a589a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572105#issuecomment-6081351488
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ruida-pa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ruida-pa/default.nix b/pkgs/development/python-modules/ruida-pa/default.nix
-index 0fd86c48bf3c..1b344d952392 100644
---- a/pkgs/development/python-modules/ruida-pa/default.nix
-+++ b/pkgs/development/python-modules/ruida-pa/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "ruida-pa";
--  version = "0.20.4";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "ruida_pa";
-     inherit version;
--    hash = "sha256-qvIdg0qkOmIn0ydapleONZHazueO6jzcB+PpsuiW02w=";
-+    hash = "sha256-+O1lB9N5xPWU5EZRkj6Eo54Vvp6H4h/GdXUt1rWJesc=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572105`
+Commit: `9b8598107208f53fdd5a66a9aa3d69f42b3f8fd9`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- cogitator
+- nxc-rs
+- zentra
+- zond
