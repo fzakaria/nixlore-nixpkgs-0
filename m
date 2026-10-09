@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapids-{cmake,logger}: init
-Date: Fri, 09 Oct 2026 12:44:04 +0000
-Message-ID: <571958.merged.1791549844@nixpkgs.nixlore.dev>
-In-Reply-To: <571958@nixpkgs.nixlore.dev>
-References: <571958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-viewer: 1.9.0 -> 1.10.0
+Date: Fri, 09 Oct 2026 12:50:02 +0000
+Message-ID: <571948.c6081231606@nixpkgs.nixlore.dev>
+In-Reply-To: <571948@nixpkgs.nixlore.dev>
+References: <571948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571958
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571948#issuecomment-6081231606
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f281b9f2b671808b0e657ad0e60796671ea0fa.
+Why was this merged this def should have been merged alongside the larger 1.10 update... Adding nixpkgs no update for this was missed when updating to 1.9.0 and adding this package.
