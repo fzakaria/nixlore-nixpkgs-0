@@ -1,10 +1,12 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <lm@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] percona-xtrabackup: 8.4.0-4 -> 8.4.0-7, fix build with GCC16
-Date: Fri, 09 Oct 2026 12:43:28 +0000
-Message-ID: <572111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] percona-xtrabackup: 8.4.0-4 -> 8.4.0-7
+Date: Fri, 09 Oct 2026 12:43:29 +0000
+Message-ID: <572111.patch.04f1981d39d4@nixpkgs.nixlore.dev>
+In-Reply-To: <572111@nixpkgs.nixlore.dev>
+References: <572111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572111/commits/04f1981d39d4b2b4a62a2904419c7972ceebb996
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,22 @@ Content-Transfer-Encoding: 8bit
 https://docs.percona.com/percona-xtrabackup/8.4/release-notes/8.4.0-5.html
 https://docs.percona.com/percona-xtrabackup/8.4/release-notes/8.4.0-6.html
 https://docs.percona.com/percona-xtrabackup/8.4/release-notes/8.4.0-7.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572111
-base-commit: 0b64d1a873beb928e67ac099d58200fcae7eb13d
+ pkgs/tools/backup/percona-xtrabackup/8_4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/percona-xtrabackup/8_4.nix b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
+index 28b21a7d7b8f..82bca0696e61 100644
+--- a/pkgs/tools/backup/percona-xtrabackup/8_4.nix
++++ b/pkgs/tools/backup/percona-xtrabackup/8_4.nix
+@@ -3,8 +3,8 @@
+ callPackage ./generic.nix (
+   args
+   // {
+-    version = "8.4.0-4";
+-    hash = "sha256-ws+si8bpalL8y7l9W+R4B02GnnGOou50txtS6ktntP4=";
++    version = "8.4.0-7";
++    hash = "sha256-cDMWnk7SOZKnkjf+QVNAh69anr9Q9OSG89nm85tRhao=";
+ 
+     # includes https://github.com/Percona-Lab/libkmip.git
+     fetchSubmodules = true;
