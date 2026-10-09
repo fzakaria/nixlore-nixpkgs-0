@@ -1,17 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: 5.3.0 -> 6.0.2
-Date: Fri, 09 Oct 2026 15:19:41 +0000
-Message-ID: <571498.rc4231686919@nixpkgs.nixlore.dev>
-In-Reply-To: <571498.rc4217406158@nixpkgs.nixlore.dev>
-References: <571498@nixpkgs.nixlore.dev> <571498.rc4217406158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyobjc-core: 11.1 -> 13.1
+Date: Fri, 09 Oct 2026 15:26:02 +0000
+Message-ID: <571501.c6083933211@nixpkgs.nixlore.dev>
+In-Reply-To: <571501@nixpkgs.nixlore.dev>
+References: <571501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571498#discussion_r4231686919
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571501#issuecomment-6083933211
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+> Hi folks, I no longer run macOS. Would any of y'all be interested in being maintainers on my packages?
 
-https://github.com/typescript-language-server/typescript-language-server/releases/tag/v6.0.2
+I can pick them up for now but there is no guarantee that I will always keep having a Mac :)
