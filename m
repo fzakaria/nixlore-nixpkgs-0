@@ -1,93 +1,117 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] phosh: 0.54.0 -> 0.59.0
-Date: Fri, 09 Oct 2026 23:12:11 +0000
-Message-ID: <572284.patch.864b8cea7cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] phosh-mobile-settings: 0.54.0 -> 0.59.0
+Date: Fri, 09 Oct 2026 23:12:12 +0000
+Message-ID: <572284.patch.053da36408e3@nixpkgs.nixlore.dev>
 In-Reply-To: <572284@nixpkgs.nixlore.dev>
 References: <572284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572284/commits/864b8cea7cba8d5c12287d565f162ea08e19b9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572284/commits/053da36408e3a69846c06217c1b9a65843b508dc
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phosh/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../phosh/phosh-mobile-settings.nix           | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phosh/package.nix b/pkgs/by-name/ph/phosh/package.nix
-index bf87aff70d8f..4c1c8d8caac5 100644
---- a/pkgs/by-name/ph/phosh/package.nix
-+++ b/pkgs/by-name/ph/phosh/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+index 37701af95bcc..df67aaab365f 100644
+--- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
++++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+@@ -1,5 +1,7 @@
+ {
++  accountsservice,
    appstream,
-   callaudiod,
-   dbus,
-+  dconf,
-   docutils,
-   evince,
-   evolution-data-server,
-@@ -32,6 +33,7 @@
++  cmake,
+   desktop-file-utils,
+   feedbackd,
+   fetchFromGitLab,
+@@ -21,13 +23,16 @@
+   meson,
+   mobile-broadband-provider-info,
+   modemmanager,
++  networkmanager,
+   ninja,
+   nix-update-script,
    nixosTests,
-   pam,
    phoc,
-+  pipewire,
+   phosh,
    pkg-config,
-   polkit,
-   pulseaudio,
-@@ -55,8 +57,6 @@ let
-     repo = "libcall-ui";
-     tag = "v0.1.5";
-     hash = "sha256-4lSTwSRZditK51N/4s3tmIOgffe5+WyKxVq2IGqWRn4=";
++  polkit,
+   stdenv,
++  stevia,
+   wayland-protocols,
+   wayland-scanner,
+   wrapGAppsHook4,
+@@ -41,33 +46,27 @@ let
+     repo = "libgnome-volume-control";
+     rev = "d2442f455844e5292cb4a74ffc66ecc8d7595a9f";
+     hash = "sha256-10n441b7m/mvQRdrmEsxGxqjKUWzjGvnzJy256NZN5s=";
 -    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
 -    forceFetchGit = true;
    };
- 
-   # Derived from subprojects/gvc.wrap
-@@ -64,15 +64,13 @@ let
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "libgnome-volume-control";
--    rev = "d2442f455844e5292cb4a74ffc66ecc8d7595a9f";
--    hash = "sha256-10n441b7m/mvQRdrmEsxGxqjKUWzjGvnzJy256NZN5s=";
+   # Derived from subprojects/glibcellbroadcast.wrap
+   libcellbroadcast = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "devrtz";
+     repo = "cellbroadcastd";
+-    tag = "v0.0.2";
+-    hash = "sha256-rs9MoC54sVrs3HK0cbX4msYWA63y+DlDOZ5LboVtW9Y=";
 -    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
 -    forceFetchGit = true;
-+    rev = "0a4eda0cdc2deb352bebc70ec697c42af46094e4";
-+    hash = "sha256-4s9S6m/rcroR38FSnLeWKZhnym4KROfibgRCjpGMKpY=";
++    tag = "v0.0.3";
++    hash = "sha256-QMx/E631aWJIwvRDbzyrO9K+7xdd54ZbiE4Eoune3Co=";
+   };
+   # Derived from subprojects/libcellbroadcast/subprojects/gvdb.wrap
+   gvdb = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gvdb";
+-    rev = "4758f6fb7f889e074e13df3f914328f3eecb1fd3";
+-    hash = "sha256-4mqoHPlrMPenoGPwDqbtv4/rJ/uq9Skcm82pRvOxNIk=";
+-    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
+-    forceFetchGit = true;
++    rev = "c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab";
++    hash = "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw=";
    };
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "phosh";
+   pname = "phosh-mobile-settings";
 -  version = "0.54.0";
 +  version = "0.59.0";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
-@@ -80,9 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -75,9 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "Phosh";
-     repo = "phosh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gByZRyUe17JY5imgtRdubJl1VH1JxlzmDQkHOtEIvj8=";
+     repo = "phosh-mobile-settings";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-TuwxzzalNhNJwPmmPJmxsHebzksPYv8jV6K0vYntQIw=";
 -    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
 -    forceFetchGit = true;
-+    hash = "sha256-C2vnZYaR7i3z+IRRuYD8XK9D0i2oEQF9P/gU+pJJ4/c=";
++    hash = "sha256-3n/HIaN3sibnhTXqFlHVvtdtmtiQ5X+/a7hn0+6iJ/E=";
    };
  
    nativeBuildInputs = [
-@@ -100,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -93,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
    buildInputs = [
-     appstream
-     callaudiod
-+    dconf
-     evince
-     evolution-data-server
++    accountsservice
++    cmake
+     desktop-file-utils
      feedbackd
-@@ -119,6 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     networkmanager
-     pam
+     gmobile
+@@ -109,7 +108,10 @@ stdenv.mkDerivation (finalAttrs: {
+     lm_sensors
+     mobile-broadband-provider-info
+     modemmanager
++    networkmanager
      phoc
-+    pipewire
-     polkit
-     pulseaudio
-     qrcodegen
++    polkit
++    stevia
+     wayland-protocols
+   ];
+ 
