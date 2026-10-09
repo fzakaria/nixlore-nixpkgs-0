@@ -1,17 +1,17 @@
-From: "OptimoSupreme" <OptimoSupreme@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: ensure gnome can find gdm gsettings schema
-Date: Fri, 09 Oct 2026 03:57:01 +0000
-Message-ID: <568876.c6073954078@nixpkgs.nixlore.dev>
-In-Reply-To: <568876@nixpkgs.nixlore.dev>
-References: <568876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: fix build against CUDA 13.3+
+Date: Fri, 09 Oct 2026 06:25:53 +0000
+Message-ID: <568676.c6075614768@nixpkgs.nixlore.dev>
+In-Reply-To: <568676@nixpkgs.nixlore.dev>
+References: <568676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568876#issuecomment-6073954078
-X-GitHub-Login: OptimoSupreme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568676#issuecomment-6075614768
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @kanru, thanks for this. I hit the same bug and opened #561427 for it in September, at first also as a GDM module change (`environment.sessionVariables.XDG_DATA_DIRS` with gdm's schema dir). In review, @jtojnar suggested not going through the module and putting it in the gnome-control-center wrapper instead, which already does the same for mutter: https://github.com/NixOS/nixpkgs/pull/561427#issuecomment-5593272370
+So the build still fails at a7868a727837f3c09cee2ce0ca671c76b1589fed, but passes at cb4ab4c3fbddbbb141b18ba4aa89d3526fc3bb78. I didn't bisect it, but apparently something between these two commits has fixed it.
 
-That PR got closed when I deleted my fork, so the package-side version is now open again at #571973 (same commit, tested on 26.05). I wrote up the comparison between the two approaches there. It would be good to converge on one; happy to discuss here or there.
+Sorry for the PR noise, I should have tried with a more recent commit first! (But then again the patch still applied so not sure how it builds now even without the `#include`.)
