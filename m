@@ -1,37 +1,43 @@
 From: "alex" <senhoralexandrepinto@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] doc/readme: explicitly mention Nixpkgs repository documentation
-Date: Fri, 09 Oct 2026 09:16:23 +0000
-Message-ID: <572065.patch.ec520be355a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] doc/styleguide: add example of one sentence per line
+Date: Fri, 09 Oct 2026 09:16:24 +0000
+Message-ID: <572065.patch.09051cb6900f@nixpkgs.nixlore.dev>
 In-Reply-To: <572065@nixpkgs.nixlore.dev>
 References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/ec520be355a9a7e5e3cd4777481599f80d47fe49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/09051cb6900f706a66549198d57f2943df86e2b0
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/README.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/styleguide.md | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/doc/README.md b/doc/README.md
-index febbb56a7eba..09b4f8d642e6 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -1,4 +1,4 @@
--# Contributing to the Nixpkgs manual
-+# Contributing to the Nixpkgs repository documentation
+diff --git a/doc/styleguide.md b/doc/styleguide.md
+index 05233df4c966..1043fe313663 100644
+--- a/doc/styleguide.md
++++ b/doc/styleguide.md
+@@ -319,6 +319,20 @@ Every word must earn its place.
+ ### One sentence per line
  
- This directory houses the source files for the Nixpkgs manual, including
+ Put each sentence in its own line.
++
++**Don't:**
++
++```
++Write short sentences. One per unit of thought.
++```
++
++**Do:**
++
++```
++Write short sentences.
++One per unit of thought.
++```
++
+ This is [semantic line break](https://sembr.org/).
+ It makes reviews and suggestions much easier, since GitHub's review system is based on lines.
  
-@@ -76,7 +76,7 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
- 
- ## Documentation conventions
- 
--The Nixpkgs manual follows a set of conventions.
-+The Nixpkgs repository documentation follows a set of conventions.
- 
- * prose and technical writing follows the [style guide](./styleguide.md);
- * source files can use the [supported markdown features](#syntax);
