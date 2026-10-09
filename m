@@ -1,155 +1,35 @@
-From: "sophronesis" <oleksandr.buzynnyi@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deckcraft: init at 0.6.1
-Date: Fri, 09 Oct 2026 13:11:10 +0000
-Message-ID: <572122.patch.282dbb65177f@nixpkgs.nixlore.dev>
-In-Reply-To: <572122@nixpkgs.nixlore.dev>
-References: <572122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] forge-mtg: 2.0.14 -> 2.0.15
+Date: Fri, 09 Oct 2026 13:11:48 +0000
+Message-ID: <572116.c6081572675@nixpkgs.nixlore.dev>
+In-Reply-To: <572116@nixpkgs.nixlore.dev>
+References: <572116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572122/commits/282dbb65177ffbf71a8dac13bd7ea56b739c4f4c
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572116#issuecomment-6081572675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/de/deckcraft/package.nix | 129 ++++++++++++++++++++++++++
- 1 file changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/de/deckcraft/package.nix
+@dyegoaurelio wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/deckcraft/package.nix b/pkgs/by-name/de/deckcraft/package.nix
-new file mode 100644
-index 000000000000..9b8edaadb5b6
---- /dev/null
-+++ b/pkgs/by-name/de/deckcraft/package.nix
-@@ -0,0 +1,129 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  rustc,
-+  fetchFromGitHub,
-+  pkg-config,
-+  patchelf,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  versionCheckHook,
-+  alsa-lib,
-+  vulkan-loader,
-+  libxkbcommon,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxrandr,
-+  wayland,
-+  dbus,
-+  nix-update-script,
-+}:
-+
-+let
-+  # Loaded with dlopen by winit, wgpu and rfd (libdbus, for the file dialogs).
-+  runtimeDeps = [
-+    libxkbcommon
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxrandr
-+    wayland
-+    vulkan-loader
-+    dbus
-+  ];
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "deckcraft";
-+  version = "0.6.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "storytold";
-+    repo = "deckcraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-c6uNNn58NsSeAoa87AU2bIMhCWmgPk/HoJ11IRhU4HU=";
-+  };
-+
-+  cargoHash = "sha256-z6QdxDIyLjr8Es08bpQEUxirK48PqBVIjjKPGHgZFXE=";
-+
-+  cargoBuildFlags = [
-+    "--package=deckcraft"
-+    "--package=deckcraft-cli"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    patchelf
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "ai.storyteller.deckcraft";
-+      desktopName = "DeckCraft";
-+      genericName = "Presentation";
-+      comment = "Create and present slide decks";
-+      exec = "deckcraft %F";
-+      tryExec = "deckcraft";
-+      icon = "ai.storyteller.deckcraft";
-+      terminal = false;
-+      startupNotify = true;
-+      startupWMClass = "ai.storyteller.deckcraft";
-+      categories = [
-+        "Office"
-+        "Presentation"
-+      ];
-+      keywords = [
-+        "presentation"
-+        "slides"
-+        "slide show"
-+        "deck"
-+        "pptx"
-+        "keynote"
-+        "powerpoint"
-+      ];
-+      mimeTypes = [
-+        "application/x-deckcraft"
-+        "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-+        "application/vnd.openxmlformats-officedocument.presentationml.template"
-+        "application/vnd.openxmlformats-officedocument.presentationml.slideshow"
-+      ];
-+    })
-+  ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 packaging/linux/ai.storyteller.deckcraft.mime.xml $out/share/mime/packages/ai.storyteller.deckcraft.xml
-+    mkdir -p $out/share/icons
-+    cp -R assets/app-icon/hicolor $out/share/icons/
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/deckcraft
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Presentation app with PPTX support";
-+    homepage = "https://github.com/storytold/deckcraft";
-+    changelog = "https://github.com/storytold/deckcraft/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.OR [
-+      lib.licenses.mit
-+      lib.licenses.asl20
-+    ];
-+    maintainers = with lib.maintainers; [ sophronesis ];
-+    mainProgram = "deckcraft";
-+    platforms = rustc.meta.platforms;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dyegoaurelio is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
