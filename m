@@ -1,50 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ad030" <ad030@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2026.4.0 -> 2026.10.0
-Date: Fri, 09 Oct 2026 21:34:05 +0000
-Message-ID: <572257.patch.34f88263784d@nixpkgs.nixlore.dev>
-In-Reply-To: <572257@nixpkgs.nixlore.dev>
-References: <572257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.64.0 -> 2.70.0
+Date: Fri, 09 Oct 2026 21:36:21 +0000
+Message-ID: <572180.c6089659994@nixpkgs.nixlore.dev>
+In-Reply-To: <572180@nixpkgs.nixlore.dev>
+References: <572180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572257/commits/34f88263784d57770fd40f857b6f064a85cac456
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572180#issuecomment-6089659994
+X-GitHub-Login: ad030
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.python/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-index 4c95c0174df3..d88989b0b40d 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.python/default.nix
-@@ -15,15 +15,15 @@
- let
-   supported = {
-     x86_64-linux = {
--      hash = "sha256-HQfmDV6rJX6l1pGybe8//2QrTSwE+rlEJOi4/iW69lY=";
-+      hash = "sha256-moTecxtiLuRA4L2XmWX2p1d6+ki+psPUJX2IZe/HR4A=";
-       arch = "linux-x64";
-     };
-     aarch64-linux = {
--      hash = "sha256-v7fatW/LMJ8CeSRrE/5b7dLqOrhNhwzUySUxtAMuBUE=";
-+      hash = "sha256-IYRyvDR4HCCcK1TpUNPZ7GjHelefPBi0xPHJlG14uDg=";
-       arch = "linux-arm64";
-     };
-     aarch64-darwin = {
--      hash = "sha256-XntiQmvagiSWcfVIp13CDq2RTZ4NhKOzf4QmecZjMIs=";
-+      hash = "sha256-HA3Fo+p4Y9y2ZzMY2OL1d/G8yDmRRm+hizKGI+V2qC8=";
-       arch = "darwin-arm64";
-     };
-   };
-@@ -37,7 +37,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = base // {
-     name = "python";
-     publisher = "ms-python";
--    version = "2026.4.0";
-+    version = "2026.10.0";
-   };
- 
-   buildInputs = [ icu ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572180`
+Commit: `fc82862c390a86f81ccd60669a1773bc5c3c81cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
