@@ -1,62 +1,125 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lndinit: add update script with developer signature verification
-Date: Fri, 09 Oct 2026 10:37:32 +0000
-Message-ID: <572086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lndinit: add update script
+Date: Fri, 09 Oct 2026 10:37:33 +0000
+Message-ID: <572086.patch.716ff68dd411@nixpkgs.nixlore.dev>
+In-Reply-To: <572086@nixpkgs.nixlore.dev>
+References: <572086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572086/commits/716ff68dd411d817c675a69c536a7f8483773aaa
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This PR is a follow-up for:
-- https://github.com/NixOS/nixpkgs/pull/571891#issuecomment-6077742761
-
-The update script tries to check the lndinit project's tag signatures.
-
-I tried to check the signatures on the project release tags, and the last correctly signed tag (by a developer, not GitHub Web UI) appears to be [`v0.1.29-beta`](https://github.com/lightninglabs/lndinit/releases/tag/v0.1.29-beta) - signed by @guggero (GPG key ID: `8E4256593F177720`).
-
-@guggero, @bhandras can you please confirm? Is this intentional or could that be fixed for future lndinit releases?
-
-Setting the PR as a draft until it gets resolved.
-
-Thanks!
-
-CC: @prusnak
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572086
-base-commit: 8bab8f0c22808efd63a252018cb0d7c002a13511
+ pkgs/by-name/ln/lndinit/update.sh             |  6 ++
+ pkgs/by-name/ln/lndinit/util/update-common.sh | 86 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100755 pkgs/by-name/ln/lndinit/update.sh
+ create mode 100755 pkgs/by-name/ln/lndinit/util/update-common.sh
+
+diff --git a/pkgs/by-name/ln/lndinit/update.sh b/pkgs/by-name/ln/lndinit/update.sh
+new file mode 100755
+index 000000000000..1b6f24e84ebe
+--- /dev/null
++++ b/pkgs/by-name/ln/lndinit/update.sh
+@@ -0,0 +1,6 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
++
++getVersionFromTags=1 "$scriptDir"/util/update-common.sh lndinit
+diff --git a/pkgs/by-name/ln/lndinit/util/update-common.sh b/pkgs/by-name/ln/lndinit/util/update-common.sh
+new file mode 100755
+index 000000000000..1e87fc86dae0
+--- /dev/null
++++ b/pkgs/by-name/ln/lndinit/util/update-common.sh
+@@ -0,0 +1,86 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils curl jq common-updater-scripts git gnupg
++set -euo pipefail
++
++# This script uses the following env vars:
++# getVersionFromTags
++# refetch
++
++trap 'echo "Error at ${BASH_SOURCE[0]}:$LINENO"' ERR
++
++pkgName=$1
++
++: ${getVersionFromTags:=}
++: ${refetch:=}
++
++scriptDir=$(cd "${BASH_SOURCE[0]%/*}" && pwd)
++nixpkgs=$(realpath "$scriptDir"/../../../../..)
++
++evalNixpkgs() {
++  nix eval --impure --raw --expr "(with import \"$nixpkgs\" {}; $1)"
++}
++
++getRepo() {
++  url=$(evalNixpkgs $pkgName.src.meta.homepage)
++  echo $(basename $(dirname $url))/$(basename $url)
++}
++
++getLatestVersionTag() {
++  "$nixpkgs"/pkgs/common-updater/scripts/list-git-tags --url=https://github.com/$(getRepo) 2>/dev/null \
++    | sort -V | tail -1 | sed 's|^v||'
++}
++
++oldVersion=$(evalNixpkgs "$pkgName.version")
++if [[ $getVersionFromTags ]]; then
++  newVersion=$(getLatestVersionTag)
++else
++  newVersion=$(curl -s "https://api.github.com/repos/$(getRepo)/releases" | jq -r '.[0].name')
++fi
++
++if [[ $newVersion == $oldVersion && ! $refetch ]]; then
++  echo "nixpkgs already has the latest version $newVersion"
++  echo "Run this script with env var refetch=1 to re-verify the content hash via GPG"
++  echo "and to recreate deps.nix. This is useful for reviewing a version update."
++  exit 0
++fi
++
++# Fetch release and GPG-verify the content hash
++tmpdir=$(mktemp -d /tmp/$pkgName-verify-gpg.XXX)
++repo=$tmpdir/repo
++trap "rm -rf $tmpdir" EXIT
++git clone --depth 1 --branch v${newVersion} -c advice.detachedHead=false https://github.com/$(getRepo) $repo
++export GNUPGHOME=$tmpdir
++importKey() {
++  curl --fail --location --silent --show-error --retry 3 --retry-all-errors \
++    "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$1" \
++    | gpg --batch --import
++}
++
++# Oliver Gugger's key
++importKey F4FC70F07310028424EFC20A8E4256593F177720
++
++# András Bánki-Horváth's key
++importKey 9FC6B0BFD597A94DBF09708280E5375C094198D8
++
++# Calvin Zachman's key
++importKey A86BB204A87AD277C2CEFFAB52AAA845E345D42E
++
++# djkazic's key
++importKey B1216AF49F6F0DBA1357F8AF511B7BDA931A770F
++
++echo
++echo "Verifying commit"
++
++# CAREFUL: The last correctly signed *tag* seems to be `v0.1.29-beta`. For
++# newer tags there seems to be no maintainer signature at all.
++git -C $repo verify-commit HEAD
++
++rm -rf $repo/.git
++newHash=$(nix --extra-experimental-features nix-command hash path $repo)
++rm -rf $tmpdir
++echo
++
++# Update pkg version and hash
++echo "Updating $pkgName: $oldVersion -> $newVersion"
++(cd "$nixpkgs" && update-source-version "$pkgName" "$newVersion" "$newHash" --ignore-same-version)
++echo
