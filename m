@@ -1,56 +1,27 @@
-From: "Oliver Davies" <oliver@oliverdavies.uk>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.filemarks-nvim: init at 1.6.0
-Date: Fri, 09 Oct 2026 21:00:16 +0000
-Message-ID: <572241.patch.70446a35b69c@nixpkgs.nixlore.dev>
-In-Reply-To: <572241@nixpkgs.nixlore.dev>
-References: <572241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.denote-nvim: init at 0.2-unstable-2026-10-07
+Date: Fri, 09 Oct 2026 21:00:21 +0000
+Message-ID: <572242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572241/commits/70446a35b69c7c79b556fec86cc2cf315fa64e40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572242
 X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+## Description
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b50aa7db8340..bbdac8aabc5c 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -122,6 +122,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  filemarks-nvim = buildVimPlugin {
-+    pname = "filemarks.nvim";
-+    version = "1.6.0";
-+    src = fetchFromGitHub {
-+      owner = "anoopkcn";
-+      repo = "filemarks.nvim";
-+      tag = "1.6.0";
-+      hash = "sha256-qSHHsBb7MAceNV3QnZiTFN4d1i2zH8CItlzQWsYNjno=";
-+    };
-+    meta.homepage = "https://github.com/anoopkcn/filemarks.nvim/";
-+    meta.license = getLicenseFromSpdxId "MIT";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   FTerm-nvim = buildVimPlugin {
-     pname = "FTerm.nvim";
-     version = "0-unstable-2022-11-13";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1e6988a37078..6e08ba2feff5 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -7,6 +7,7 @@ https://github.com/vim-scripts/Colour-Sampler-Pack/,,
- https://github.com/CopilotC-Nvim/CopilotChat.nvim/,,
- https://github.com/whonore/Coqtail/,,
- https://github.com/vim-scripts/DoxygenToolkit.vim/,,
-+https://github.com/anoopkcn/filemarks.nvim/,,
- https://github.com/numToStr/FTerm.nvim/,,
- https://github.com/antoinemadec/FixCursorHold.nvim/,,
- https://github.com/Aaronik/GPTModels.nvim/,,
+Adds [denote.nvim](https://github.com/cvigilv/denote.nvim), simple notes for Neovim following the Emacs Denote package's file-naming scheme.
+
+Pinned to 3476238c (HEAD of `main`) rather than the `0.2` tag: the tag predates the merged logger fix ([#47](https://github.com/cvigilv/denote.nvim/pull/47), create the cache directory before writing), and without it the `neovim-require-check-hook` fails for every `denote.*` module. The repository has `denote` and `telescope` Lua trees; the telescope extension is optional at runtime and loads only when configured.
+
+## Things done
+
+- Built on platform(s): x86_64-linux
+- Locally tested: `nix build .#vimPlugins.denote-nvim` passes the require checks; note creation via the prompts flow verified in a headless Neovim session with the telescope integration disabled
+- Adds a plugin to the vimPlugins set
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572242
+base-commit: 4a4f4341c4b954f7f6d23787e1171474a971a74a
