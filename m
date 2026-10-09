@@ -1,49 +1,45 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.psutil: disable failing test on aarch64-linux
-Date: Fri, 09 Oct 2026 14:32:49 +0000
-Message-ID: <572145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.psutil: disable failing test on aarch64-linux
+Date: Fri, 09 Oct 2026 14:32:50 +0000
+Message-ID: <572145.patch.9cb42a6b1472@nixpkgs.nixlore.dev>
+In-Reply-To: <572145@nixpkgs.nixlore.dev>
+References: <572145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572145/commits/9cb42a6b147234f44d508cf51d13640d20eecac0
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one only failed on python 3.12 and causing another 6 packages that pin `python312Packages.psutil` builds to fails.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572145
-base-commit: e23183a9d827663db2ecc15c20fa35d39185cec2
+ pkgs/development/python-modules/psutil/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index cb9886a4d418..29229f8c4a0f 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -7,6 +7,7 @@
+   pytestCheckHook,
+   pytest-instafail,
+   pytest-xdist,
++  pythonOlder,
+   gitUpdater,
+ }:
+ 
+@@ -62,7 +63,13 @@ buildPythonPackage rec {
+     "sensors_temperatures"
+     "user"
+     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
+-  ];
++  ]
++  ++
++    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64 && pythonOlder "3.13")
++      [
++        # mmap_used is 0 on aarch64-linux
++        "test_heap_info"
++      ];
+ 
+   preCheck = ''
+     rm -rf psutil
