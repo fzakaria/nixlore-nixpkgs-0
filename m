@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxai: 2.3.2 -> 2.4.0
+Subject: Re: [PATCH 0/2] vimPlugins.hermes-nvim, grist-core: remove `phases`
 Date: Fri, 09 Oct 2026 18:41:24 +0000
-Message-ID: <571885.r5474022636@nixpkgs.nixlore.dev>
-In-Reply-To: <571885@nixpkgs.nixlore.dev>
-References: <571885@nixpkgs.nixlore.dev>
+Message-ID: <571901.c6087068831@nixpkgs.nixlore.dev>
+In-Reply-To: <571901@nixpkgs.nixlore.dev>
+References: <571901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571885#pullrequestreview-5474022636
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571901#issuecomment-6087068831
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I think that's a nit, these are all the remaining packages that use `phases`.
