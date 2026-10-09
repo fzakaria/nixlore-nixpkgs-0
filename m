@@ -1,19 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.9.17 -> 26.9.18
-Date: Fri, 09 Oct 2026 22:29:15 +0000
-Message-ID: <572270.r5475930692@nixpkgs.nixlore.dev>
-In-Reply-To: <572270@nixpkgs.nixlore.dev>
-References: <572270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.21.0 -> 2.22.0
+Date: Fri, 09 Oct 2026 22:31:28 +0000
+Message-ID: <572229.merged.1791585088@nixpkgs.nixlore.dev>
+In-Reply-To: <572229@nixpkgs.nixlore.dev>
+References: <572229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572270#pullrequestreview-5475930692
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572229
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Parth <Parth@users.noreply.github.com>
+Merged into master as 148d504b34dd0748f7eb7a61c49f41dbf6165422.
