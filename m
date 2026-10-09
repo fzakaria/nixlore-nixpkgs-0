@@ -1,64 +1,42 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] alerta: build from GitHub instead of PyPi
-Date: Fri, 09 Oct 2026 07:41:19 +0000
-Message-ID: <572038.patch.b5e541d53260@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] alerta{-server}: add eljamm as maintainer
+Date: Fri, 09 Oct 2026 07:41:20 +0000
+Message-ID: <572038.patch.31715f66e275@nixpkgs.nixlore.dev>
 In-Reply-To: <572038@nixpkgs.nixlore.dev>
 References: <572038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038/commits/b5e541d532601d9620e9b7f395544c8f53733f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572038/commits/31715f66e2752dea212f4accec3bf982d485fc17
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alerta/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/al/alerta-server/package.nix | 2 +-
+ pkgs/by-name/al/alerta/package.nix        | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/by-name/al/alerta-server/package.nix b/pkgs/by-name/al/alerta-server/package.nix
+index 63f8e1b60320..d57eb6c89a3f 100644
+--- a/pkgs/by-name/al/alerta-server/package.nix
++++ b/pkgs/by-name/al/alerta-server/package.nix
+@@ -54,6 +54,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     mainProgram = "alertad";
+     changelog = "https://github.com/alerta/alerta/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ eljamm ];
+   };
+ })
 diff --git a/pkgs/by-name/al/alerta/package.nix b/pkgs/by-name/al/alerta/package.nix
-index 807cff91afe5..89a72f19a0e2 100644
+index 89a72f19a0e2..614e86eed3f1 100644
 --- a/pkgs/by-name/al/alerta/package.nix
 +++ b/pkgs/by-name/al/alerta/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   python3,
--  fetchPypi,
-+  fetchFromGitHub,
- }:
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-@@ -9,9 +9,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   version = "8.5.3";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-ePvT2icsgv+io5aDDUr1Zhfodm4wlqh/iqXtNkFhS10=";
-+  src = fetchFromGitHub {
-+    owner = "alerta";
-+    repo = "python-alerta-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6J5BL+Tn3VoDq+K2jEGiqjd9k73qnsw2ctAIc/MrJLQ=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
-@@ -24,8 +26,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     tabulate
-   ];
- 
--  doCheck = true;
--
-   pythonImportsCheck = [ "alertaclient" ];
- 
-   nativeCheckInputs = with python3.pkgs; [
-@@ -38,7 +38,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
- 
-   meta = {
-     homepage = "https://alerta.io";
--    description = "Alerta Monitoring System command-line interface";
-+    description = "Monitoring System command-line interface";
+@@ -41,5 +41,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     description = "Monitoring System command-line interface";
      mainProgram = "alerta";
      license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ eljamm ];
    };
+ })
