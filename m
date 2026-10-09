@@ -1,27 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpantom-lsp: 0.10.0 -> 0.11.1
-Date: Fri, 09 Oct 2026 06:35:28 +0000
-Message-ID: <572023.c6075733527@nixpkgs.nixlore.dev>
-In-Reply-To: <572023@nixpkgs.nixlore.dev>
-References: <572023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: 8.4.2 -> 8.4.3
+Date: Fri, 09 Oct 2026 06:37:19 +0000
+Message-ID: <571968.r5466617473@nixpkgs.nixlore.dev>
+In-Reply-To: <571968@nixpkgs.nixlore.dev>
+References: <571968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572023#issuecomment-6075733527
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571968#pullrequestreview-5466617473
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572023`
-Commit: `cb49d8bc167bbe2ff4b8b891a079948cb81c78af`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- phpantom-lsp
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>
