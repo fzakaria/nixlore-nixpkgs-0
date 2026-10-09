@@ -1,117 +1,96 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] phosh-mobile-settings: 0.54.0 -> 0.59.0
-Date: Fri, 09 Oct 2026 23:12:12 +0000
-Message-ID: <572284.patch.053da36408e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] phoc: 0.54.0 -> 0.59.0
+Date: Fri, 09 Oct 2026 23:12:13 +0000
+Message-ID: <572284.patch.b50ba1d8c6c6@nixpkgs.nixlore.dev>
 In-Reply-To: <572284@nixpkgs.nixlore.dev>
 References: <572284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572284/commits/053da36408e3a69846c06217c1b9a65843b508dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572284/commits/b50ba1d8c6c6f66320e6c28cb493d169e9d541cb
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../phosh/phosh-mobile-settings.nix           | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ pkgs/by-name/ph/phoc/package.nix | 35 ++++++++++++++------------------
+ 1 file changed, 15 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-index 37701af95bcc..df67aaab365f 100644
---- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-+++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-@@ -1,5 +1,7 @@
+diff --git a/pkgs/by-name/ph/phoc/package.nix b/pkgs/by-name/ph/phoc/package.nix
+index a2b75c128f72..ec5f718b40e8 100644
+--- a/pkgs/by-name/ph/phoc/package.nix
++++ b/pkgs/by-name/ph/phoc/package.nix
+@@ -1,7 +1,6 @@
  {
-+  accountsservice,
-   appstream,
-+  cmake,
-   desktop-file-utils,
-   feedbackd,
+   lib,
+   stdenv,
+-  stdenvNoCC,
    fetchFromGitLab,
-@@ -21,13 +23,16 @@
+   callPackage,
    meson,
-   mobile-broadband-provider-info,
-   modemmanager,
-+  networkmanager,
-   ninja,
+@@ -20,7 +19,7 @@
+   wayland,
+   libdrm,
+   libxkbcommon,
+-  wlroots_0_19,
++  wlroots_0_20,
+   libxcb-wm,
    nix-update-script,
    nixosTests,
-   phoc,
-   phosh,
-   pkg-config,
-+  polkit,
-   stdenv,
-+  stevia,
-   wayland-protocols,
-   wayland-scanner,
-   wrapGAppsHook4,
-@@ -41,33 +46,27 @@ let
-     repo = "libgnome-volume-control";
-     rev = "d2442f455844e5292cb4a74ffc66ecc8d7595a9f";
-     hash = "sha256-10n441b7m/mvQRdrmEsxGxqjKUWzjGvnzJy256NZN5s=";
--    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
--    forceFetchGit = true;
-   };
-   # Derived from subprojects/glibcellbroadcast.wrap
-   libcellbroadcast = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "devrtz";
-     repo = "cellbroadcastd";
--    tag = "v0.0.2";
--    hash = "sha256-rs9MoC54sVrs3HK0cbX4msYWA63y+DlDOZ5LboVtW9Y=";
--    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
--    forceFetchGit = true;
-+    tag = "v0.0.3";
-+    hash = "sha256-QMx/E631aWJIwvRDbzyrO9K+7xdd54ZbiE4Eoune3Co=";
-   };
-   # Derived from subprojects/libcellbroadcast/subprojects/gvdb.wrap
-   gvdb = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
+@@ -36,13 +35,11 @@ let
      repo = "gvdb";
--    rev = "4758f6fb7f889e074e13df3f914328f3eecb1fd3";
--    hash = "sha256-4mqoHPlrMPenoGPwDqbtv4/rJ/uq9Skcm82pRvOxNIk=";
+     rev = "4758f6fb7f889e074e13df3f914328f3eecb1fd3";
+     hash = "sha256-4mqoHPlrMPenoGPwDqbtv4/rJ/uq9Skcm82pRvOxNIk=";
 -    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
 -    forceFetchGit = true;
-+    rev = "c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab";
-+    hash = "sha256-FQPctq+fj6du0sBawaJxtO0PRO0KIHHhdA2jh24Yacw=";
    };
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "phosh-mobile-settings";
+   pname = "phoc";
 -  version = "0.54.0";
 +  version = "0.59.0";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
-@@ -75,9 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -50,9 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "Phosh";
-     repo = "phosh-mobile-settings";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TuwxzzalNhNJwPmmPJmxsHebzksPYv8jV6K0vYntQIw=";
+     repo = "phoc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-P81D3gCC4Q1JQPUlAtLbMZdlVOPpJJ1/rLX7zijFcc0=";
 -    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
 -    forceFetchGit = true;
-+    hash = "sha256-3n/HIaN3sibnhTXqFlHVvtdtmtiQ5X+/a7hn0+6iJ/E=";
++    hash = "sha256-yqoGrkkHNBwUwtq29h5zQiIK4puj3B6Wmxvi/vqWOY4=";
    };
  
    nativeBuildInputs = [
-@@ -93,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -87,18 +82,18 @@ stdenv.mkDerivation (finalAttrs: {
  
-   buildInputs = [
-+    accountsservice
-+    cmake
-     desktop-file-utils
-     feedbackd
-     gmobile
-@@ -109,7 +108,10 @@ stdenv.mkDerivation (finalAttrs: {
-     lm_sensors
-     mobile-broadband-provider-info
-     modemmanager
-+    networkmanager
-     phoc
-+    polkit
-+    stevia
-     wayland-protocols
-   ];
+   mesonFlags = [ "-Dembed-wlroots=disabled" ];
  
+-  # Patch wlroots to remove a check which crashes Phosh.
+-  # This patch can be found within the phoc source tree.
+-  wlroots = wlroots_0_19.overrideAttrs (old: {
+-    patches = (old.patches or [ ]) ++ [
+-      (stdenvNoCC.mkDerivation {
+-        name = "0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch";
+-        inherit (finalAttrs) src;
+-        preferLocalBuild = true;
+-        allowSubstitutes = false;
+-        installPhase = "cp subprojects/packagefiles/wlroots/$name $out";
+-      })
+-    ];
++  # Phoc needs its own wlroots patches (text-input-v3 version 2, layer-shell revert).
++  # Keep in sync with diff_files in subprojects/wlroots.wrap.
++  wlroots = wlroots_0_20.overrideAttrs (old: {
++    patches =
++      (old.patches or [ ])
++      ++ map (p: "${finalAttrs.src}/subprojects/packagefiles/wlroots/${p}") [
++        "text-input-v2/0001-text-input-v3-Introduce-version.patch"
++        "text-input-v2/0002-text-input-Add-version-2-events.patch"
++        "text-input-v2/0003-text-input-v3-Add-version-2-requests.patch"
++        "text-input-v2/0004-text-input-v3-Bump-protocol-version-to-2.patch"
++        "0001-Revert-layer-shell-error-on-0-dimension-without-anch.patch"
++      ];
+   });
+ 
+   passthru = {
