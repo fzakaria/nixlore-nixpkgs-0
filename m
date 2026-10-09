@@ -1,53 +1,96 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.spectral-cube: 0.6.7 -> 0.7.0
-Date: Fri, 09 Oct 2026 14:09:39 +0000
-Message-ID: <572137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.radio-beam: 0.3.9 -> 0.3.10
+Date: Fri, 09 Oct 2026 14:09:40 +0000
+Message-ID: <572137.patch.d7c1ed0f3d59@nixpkgs.nixlore.dev>
+In-Reply-To: <572137@nixpkgs.nixlore.dev>
+References: <572137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572137/commits/d7c1ed0f3d59eb5a92e67180b1fe63602ba30595
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/radio-astro-tools/spectral-cube/compare/v0.6.7...v0.7.0
-Changelog: https://github.com/radio-astro-tools/spectral-cube/releases/tag/v0.7.0
-
-cc @smaret
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/radio-astro-tools/radio-beam/releases/tag/v0.3.10
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572137
-base-commit: d8269950a5b4bc51a7ff76e87f1c6d7361905467
+ .../python-modules/radio-beam/default.nix     | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/radio-beam/default.nix b/pkgs/development/python-modules/radio-beam/default.nix
+index 9ad35951491c..4b562dde5be2 100644
+--- a/pkgs/development/python-modules/radio-beam/default.nix
++++ b/pkgs/development/python-modules/radio-beam/default.nix
+@@ -1,31 +1,41 @@
+ {
+   lib,
+-  fetchPypi,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
+   setuptools-scm,
++
++  # dependencies
+   astropy,
+   numpy,
+   matplotlib,
+   scipy,
+   six,
++
++  # tests
+   pytestCheckHook,
+   pytest-astropy,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "radio-beam";
+-  version = "0.3.9";
++  version = "0.3.10";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "radio_beam"; # Tarball was uploaded with an underscore in this version
+-    hash = "sha256-m1/qe8ybJlQyE3hGM7MugWMMnAhVB3t6v0tGz42E5kQ=";
++  src = fetchFromGitHub {
++    owner = "radio-astro-tools";
++    repo = "radio-beam";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EO3tyT2wF3TeXDRCt7WUoSEd1s+umciGEkdgA4Bfmqs=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     astropy
+     numpy
+     scipy
+@@ -33,9 +43,9 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     matplotlib
+     pytest-astropy
++    pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "radio_beam" ];
+@@ -43,8 +53,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Tools for Beam IO and Manipulation";
+     homepage = "http://radio-astro-tools.github.io";
+-    changelog = "https://github.com/radio-astro-tools/radio-beam/releases/tag/v${version}";
++    changelog = "https://github.com/radio-astro-tools/radio-beam/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ smaret ];
+   };
+-}
++})
