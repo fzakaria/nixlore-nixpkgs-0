@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BenZuckier" <BenZuckier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ufo2ft: 3.9.0 -> 3.9.1
-Date: Fri, 09 Oct 2026 14:16:12 +0000
-Message-ID: <572139.patch.360e8e61fce8@nixpkgs.nixlore.dev>
-In-Reply-To: <572139@nixpkgs.nixlore.dev>
-References: <572139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: check writeable dir for dbus address fallback
+Date: Fri, 09 Oct 2026 14:19:06 +0000
+Message-ID: <572140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572139/commits/360e8e61fce83bb766e0f23454bc70d5cd2cb311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572140
+X-GitHub-Login: BenZuckier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ufo2ft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Running `soffice` headless in an aarch64 linux builder on darwin, got the error `mkdir: cannot create directory ‘/run/user’: Permission denied`.
+Setting `DBUS_SESSION_BUS_ADDRESS` to a dummy value made my error go away, which narrowed it down to this code which just checks that the first fallback location exists, but not if it's writeable -- and therefore fails before falling back to the second location which works.
 
-diff --git a/pkgs/development/python-modules/ufo2ft/default.nix b/pkgs/development/python-modules/ufo2ft/default.nix
-index 0b38a303b8a1..7363fd85fdc1 100644
---- a/pkgs/development/python-modules/ufo2ft/default.nix
-+++ b/pkgs/development/python-modules/ufo2ft/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ufo2ft";
--  version = "3.9.0";
-+  version = "3.9.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "ufo2ft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-McMhpGIvQHpsOe3jza6E3b72cKiY8gr8W9OY2Mg9JvE=";
-+    hash = "sha256-0IXOWUEoQY+QJHJDR3YR86+OkO3pIdGYUfQSt+SF80I=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review `usage].`
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572140
+base-commit: edaa3a676ddadd6a71e5551a08dc3913bd7b8028
