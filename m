@@ -1,44 +1,47 @@
-From: "Phil Wetzel" <phil@audido.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mwprocapture: 1.3.0.4418 -> 1.3.0.4458
-Date: Fri, 09 Oct 2026 14:38:54 +0000
-Message-ID: <572148.patch.7f64ed333f71@nixpkgs.nixlore.dev>
-In-Reply-To: <572148@nixpkgs.nixlore.dev>
-References: <572148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafanaPlugins.influxdb: init at 13.1.7
+Date: Fri, 09 Oct 2026 14:38:56 +0000
+Message-ID: <572149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572148/commits/7f64ed333f71beb7d0f9ae5b9f191e8d3b01aa00
-X-GitHub-Login: pwetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572149
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mwprocapture/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index 9dfc04ede158..0fa8c3bc1648 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -18,12 +18,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mwprocapture";
--  subVersion = "1.3.4418";
-+  subVersion = "1.3.4458";
-   version = "${subVersion}-${kernel.version}";
- 
-   src = fetchurl {
-     url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${subVersion}.tar.gz";
--    sha256 = "sha256-ZUqJkARhaMo9aZOtUMEdiHEbEq10lJO6MkGjEDnfx1g=";
-+    sha256 = "sha256-qdE4+ziaf8BZnJxoEQKYS2PFaCXcjv9923ayB/bDm3w=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -71,6 +71,5 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.unfreeRedistributable;
-     maintainers = with lib.maintainers; [ flexiondotorg ];
-     platforms = lib.platforms.linux;
--    broken = lib.versionAtLeast kernel.version "6.15";
-   };
- }
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572149
+base-commit: 81a6defee4a3ccb631d075db095ff08edbfe9a48
