@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.19.0 -> 1.19.1
-Date: Fri, 09 Oct 2026 13:56:25 +0000
-Message-ID: <572097.c6082370962@nixpkgs.nixlore.dev>
-In-Reply-To: <572097@nixpkgs.nixlore.dev>
-References: <572097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cljfmt: 0.16.5 -> 0.16.6
+Date: Fri, 09 Oct 2026 13:57:26 +0000
+Message-ID: <572087.merged.1791554246@nixpkgs.nixlore.dev>
+In-Reply-To: <572087@nixpkgs.nixlore.dev>
+References: <572087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572097#issuecomment-6082370962
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't @r-ryantm have caught this update? I was a bit surprised to not see an automatic update. The [logs](https://nixpkgs-update-logs.nixos.org/gleam/) don't show any errors but also no indication it tried updating.
-
-I think the cycle takes like a week on the bot. So unless you're lucky you'll either have to wait or bump yourself.
+Merged into master as d20ee351cf6aa9a645e78b673e282f1575af2efa.
