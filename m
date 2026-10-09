@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etlegacy-unwrapped: 2.85.0 -> 2.86.0
-Date: Fri, 09 Oct 2026 18:11:06 +0000
-Message-ID: <566846.closed.1791569466@nixpkgs.nixlore.dev>
-In-Reply-To: <566846@nixpkgs.nixlore.dev>
-References: <566846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysusers: fix group membership for non-static UIDs
+Date: Fri, 09 Oct 2026 21:00:15 +0000
+Message-ID: <566883.r5475310313@nixpkgs.nixlore.dev>
+In-Reply-To: <566883@nixpkgs.nixlore.dev>
+References: <566883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566846
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566883#pullrequestreview-5475310313
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
