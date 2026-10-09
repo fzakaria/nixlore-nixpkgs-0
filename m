@@ -1,97 +1,42 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] swipeaerospace: add update script
-Date: Fri, 09 Oct 2026 13:00:03 +0000
-Message-ID: <572115.patch.8abe55e9a828@nixpkgs.nixlore.dev>
-In-Reply-To: <572115@nixpkgs.nixlore.dev>
-References: <572115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 16.15 -> 16.16
+Date: Fri, 09 Oct 2026 13:03:01 +0000
+Message-ID: <572109.c6081433262@nixpkgs.nixlore.dev>
+In-Reply-To: <572109@nixpkgs.nixlore.dev>
+References: <572109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572115/commits/8abe55e9a8285e2ae74c0732a8da6e4d4cef0ec5
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572109#issuecomment-6081433262
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swipeaerospace/package.nix |  2 +
- pkgs/by-name/sw/swipeaerospace/update.sh   | 58 ++++++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100755 pkgs/by-name/sw/swipeaerospace/update.sh
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/swipeaerospace/package.nix b/pkgs/by-name/sw/swipeaerospace/package.nix
-index 30cac4810c7a..ea7158a21aaa 100644
---- a/pkgs/by-name/sw/swipeaerospace/package.nix
-+++ b/pkgs/by-name/sw/swipeaerospace/package.nix
-@@ -99,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
-       "$out/Applications/SwipeAeroSpace.app"
-   '';
- 
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     description = "Switch AeroSpace workspaces by swiping";
-     homepage = "https://github.com/MediosZ/SwipeAeroSpace";
-diff --git a/pkgs/by-name/sw/swipeaerospace/update.sh b/pkgs/by-name/sw/swipeaerospace/update.sh
-new file mode 100755
-index 000000000000..8653cc38a0bd
---- /dev/null
-+++ b/pkgs/by-name/sw/swipeaerospace/update.sh
-@@ -0,0 +1,58 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -I nixpkgs=./. --pure -i bash -p bash cacert coreutils git gnused nix nix-update swift swiftpm
-+# shellcheck shell=bash
-+set -euo pipefail
-+
-+if [[ $# -gt 1 ]]; then
-+  echo "Expected at most one version argument." >&2
-+  exit 2
-+fi
-+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
-+  echo "Usage: $0 [version] (default: latest stable release; run from the nixpkgs root)"
-+  exit 0
-+fi
-+
-+packageDir="$PWD/pkgs/by-name/sw/swipeaerospace"
-+packageFile="$packageDir/package.nix"
-+for file in package.nix Package.swift Package.resolved; do
-+  test -f "$packageDir/$file"
-+done
-+# Failed updates leave partial changes for review with git diff.
-+workDir=$(mktemp -d)
-+trap 'rm -rf "$workDir"' EXIT
-+
-+# Update the source first; the dependency hash needs the new lock file.
-+nix-update swipeaerospace --src-only --version "${1:-stable}"
-+sourcePath=$(nix-build --no-out-link -A swipeaerospace.src)
-+# SwiftPM needs a writable source tree outside the Nix store.
-+cp -R "$sourcePath" "$workDir/source"
-+chmod -R u+w "$workDir/source"
-+
-+# Use upstream's lock file as the starting point, with our application manifest.
-+cp "$packageDir/Package.swift" "$workDir/source/Package.swift"
-+# Use the compiler provided by this Nix shell.
-+export SWIFT_EXEC
-+SWIFT_EXEC=$(command -v swiftc)
-+swift package --package-path "$workDir/source" resolve
-+cp "$workDir/source/Package.resolved" "$packageDir/Package.resolved"
-+
-+# Debug and Release must agree on the bundle build number.
-+buildNumber=$(sed -n 's/^[[:space:]]*CURRENT_PROJECT_VERSION = \(.*\);/\1/p' \
-+  "$sourcePath/SwipeAeroSpace.xcodeproj/project.pbxproj" | sort -u)
-+if [[ ! $buildNumber =~ ^[0-9]+$ ]]; then
-+  echo "Could not determine a unique bundle build number; check the Xcode project." >&2
-+  exit 1
-+fi
-+# Refuse a silent no-op or an ambiguous replacement after expression changes.
-+bundleVersion=$(sed -n 's/^[[:space:]]*CFBundleVersion = \(.*\);$/\1/p' "$packageFile")
-+if [[ ! $bundleVersion =~ ^\"[0-9]+\"$ ]]; then
-+  echo "Expected exactly one numeric CFBundleVersion in $packageFile." >&2
-+  exit 1
-+fi
-+sed -i "s/CFBundleVersion = \"[0-9]*\";/CFBundleVersion = \"$buildNumber\";/" "$packageFile"
-+
-+# vendorStaging is the fixed-output dependency fetcher behind fetchSwiftPMDeps.
-+nix-update swipeaerospace.swiftpmDeps.vendorStaging --version skip --no-src \
-+  --override-filename "$packageFile"
-+
-+echo "Updated. Review upstream build settings, then build and run nixpkgs-review."
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 572109`
+Commit: [`658db3ff2f92dd66d1943a06d922d58b4dbd83b8`](https://github.com/NixOS/nixpkgs/commit/658db3ff2f92dd66d1943a06d922d58b4dbd83b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/658db3ff2f92dd66d1943a06d922d58b4dbd83b8..pull/572109/head))
+Merge: [`1af0d3e76abb6caa7c0c870f482b820ef1bff70b`](https://github.com/NixOS/nixpkgs/commit/1af0d3e76abb6caa7c0c870f482b820ef1bff70b)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/37932928615/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gpxsee
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gpxsee
