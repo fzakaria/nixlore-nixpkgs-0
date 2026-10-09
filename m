@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.74.5 -> 2.74.6
-Date: Fri, 09 Oct 2026 18:26:29 +0000
-Message-ID: <572208.r5473881352@nixpkgs.nixlore.dev>
-In-Reply-To: <572208@nixpkgs.nixlore.dev>
-References: <572208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phinger-cursors: 2.1 -> 2.2
+Date: Fri, 09 Oct 2026 18:29:16 +0000
+Message-ID: <572144.c6086882537@nixpkgs.nixlore.dev>
+In-Reply-To: <572144@nixpkgs.nixlore.dev>
+References: <572144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572208#pullrequestreview-5473881352
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572144#issuecomment-6086882537
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/37972624736/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
