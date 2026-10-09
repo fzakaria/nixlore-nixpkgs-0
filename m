@@ -1,15 +1,26 @@
-From: "hugosena-totvs" <hugosena-totvs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] _3code: init at 0.8.4
-Date: Tue, 06 Oct 2026 21:24:44 +0000
-Message-ID: <544676.c6025733574@nixpkgs.nixlore.dev>
-In-Reply-To: <544676@nixpkgs.nixlore.dev>
-References: <544676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scroll: init at 1.12.21
+Date: Fri, 09 Oct 2026 20:07:27 +0000
+Message-ID: <544657.r5474860351@nixpkgs.nixlore.dev>
+In-Reply-To: <544657@nixpkgs.nixlore.dev>
+References: <544657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544676#issuecomment-6025733574
-X-GitHub-Login: hugosena-totvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544657#pullrequestreview-5474860351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @lucasew for your review :)
+Thanks for contributing to the documentation
+
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
