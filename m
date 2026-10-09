@@ -1,27 +1,26 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] various: add iOS and iOS simulator cross-compilation
-Date: Fri, 09 Oct 2026 05:08:51 +0000
-Message-ID: <512100.rc4226811389@nixpkgs.nixlore.dev>
-In-Reply-To: <512100.patch.8f0495fd3682@nixpkgs.nixlore.dev>
-References: <512100@nixpkgs.nixlore.dev> <512100.patch.8f0495fd3682@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 14:43:49 +0000
+Message-ID: <512100.r5471582001@nixpkgs.nixlore.dev>
+In-Reply-To: <512100@nixpkgs.nixlore.dev>
+References: <512100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100#discussion_r4226811389
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512100#pullrequestreview-5471582001
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
-> @@ -136,10 +136,5 @@ lib.makeExtensible (self: {
-> [...]
->    xcode_27 = requireXcode "27" "sha256-k0YuMjPbP5Adnnx6KhQXGRi8kRLPpXJN+EUxpqYHwOE=";
-> -  xcode =
-> -    self."xcode_${
-> -      lib.replaceStrings [ "." ] [ "_" ] (
-> -        if (stdenv.targetPlatform ? xcodeVer) then stdenv.targetPlatform.xcodeVer else "12.3"
-> -      )
-> -    }";
-> +  xcode = self.xcode_27;
+Thanks for contributing to the documentation
 
-Let's mention that the new default Xcode version is 27.0 in `doc/release-notes/rl-2611.section.md`
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
