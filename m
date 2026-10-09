@@ -1,53 +1,37 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "223740" <code@223740.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
-Date: Fri, 09 Oct 2026 09:09:18 +0000
-Message-ID: <572064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add _223740
+Date: Fri, 09 Oct 2026 09:09:19 +0000
+Message-ID: <572064.patch.c1f0d9edbecc@nixpkgs.nixlore.dev>
+In-Reply-To: <572064@nixpkgs.nixlore.dev>
+References: <572064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572064/commits/c1f0d9edbeccc545e49c790eda003613254f55b9
 X-GitHub-Login: 223740
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uniffi-bindgen is a tool from Mozilla that helps exposing Rust functionality to other languages (e.g. Swift). This commit adds it to nixpkgs.
-
-Link: https://mozilla.github.io/uniffi-rs
-
-I used claude to assist me, but I reviewed everything by hand.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Fable 5.1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572064
-base-commit: bcdb8ed85ada2063dac51d9c3f877e11782bd511
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4ecd5f8289fb..57a700fdd69b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -215,6 +215,13 @@
+     github = "21eleven";
+     githubId = 8813855;
+   };
++  _223740 = {
++    email = "code@223740.xyz";
++    github = "223740";
++    githubId = 177119872;
++    keys = [ { fingerprint = "0DD7 AD88 610E C8C4 894A  7574 7D77 9C29 BD16 B3E4"; } ];
++    name = "223740";
++  };
+   _27Aaron = {
+     name = "Aaron";
+     email = "niceboy@duck.com";
