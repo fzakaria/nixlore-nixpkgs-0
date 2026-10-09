@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Fri, 09 Oct 2026 15:46:26 +0000
-Message-ID: <537108.rc4231930237@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 23:11:58 +0000
+Message-ID: <537108.rc4235303753@nixpkgs.nixlore.dev>
 In-Reply-To: <537108.rc4221402046@nixpkgs.nixlore.dev>
 References: <537108@nixpkgs.nixlore.dev> <537108.rc4221402046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4231930237
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#discussion_r4235303753
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/rust-lang/libz-sys/blob/2ce3271849d85329b668e0bac9f21427ecf8aef9/build.rs#L256
 > +  export LIBZ_SYS_STATIC="0"
 
-Yeah it is quite unfortunate that Cargo doesn't really do anything for system-provided libraries. Hopefully more crates move towards using system-deps as that is the most sane framework so far.
+Funnily enough nix-installer probably would have to be fixed... https://github.com/NixOS/nix-installer/blob/main/Cargo.toml#L79 which did stand out to me previously as being bad. So +1 on this change for sure!
