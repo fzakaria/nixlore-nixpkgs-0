@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kubernetes-helmPlugins: add helm-secrets-getter and post-renderer
-Date: Fri, 09 Oct 2026 11:19:45 +0000
-Message-ID: <550436.r5469339940@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 18:44:01 +0000
+Message-ID: <550436.c6087108886@nixpkgs.nixlore.dev>
 In-Reply-To: <550436@nixpkgs.nixlore.dev>
 References: <550436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436#pullrequestreview-5469339940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436#issuecomment-6087108886
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Hey @vomba, thanks for this contribution and the ping. This PR looks sane enough to me. Unfortunately, I'm no longer using helm-secrets in production so can't test it against any real setup. So thanks in particular for the smoke test. I'd love another opinion, but I'm inclined to merge this.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Might you want to volunteer as a maintainer? I'm happy to sanity check going forward, but I don't think I'm a good candidate for (sole) maintainer anymore.
