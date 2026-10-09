@@ -1,35 +1,57 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lance-namespace: fix passthru test
-Date: Fri, 09 Oct 2026 13:09:25 +0000
-Message-ID: <572117.patch.f2bee2fd57a6@nixpkgs.nixlore.dev>
-In-Reply-To: <572117@nixpkgs.nixlore.dev>
-References: <572117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cadcraft: init at 0.6.2
+Date: Fri, 09 Oct 2026 13:10:57 +0000
+Message-ID: <572118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572117/commits/f2bee2fd57a6893cf5f1043f027f661df1367359
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572118
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildPythonPackage (finalAttrs: ...)` exposes the
-`optional-dependencies` attribute under `finalAttrs.passthru`, not
-`finalAttrs`.  Use the right attribute name in the passthru test to
-fix the evaluation failure.
----
- pkgs/development/python-modules/lance-namespace/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+CADCraft is a 2D drafting app in the AutoCAD mould, written in Rust with egui and wgpu. It opens DXF and DWG drawings. The package ships the `cadcraft` GUI and the `cadcraft-cli` command line tool.
 
-diff --git a/pkgs/development/python-modules/lance-namespace/default.nix b/pkgs/development/python-modules/lance-namespace/default.nix
-index 27e3bbaea797..2fd45db0434d 100644
---- a/pkgs/development/python-modules/lance-namespace/default.nix
-+++ b/pkgs/development/python-modules/lance-namespace/default.nix
-@@ -72,7 +72,7 @@ buildPythonPackage (finalAttrs: {
-     pylance
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues finalAttrs.optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   # Tests require pylance, which is a circular dependency
-   doCheck = false;
+Homepage: https://github.com/storytold/cadcraft
+
+This is one of the ArtCraft apps. Seven of the others are already in review (photocraft #571418, lightcraft #571423, filmcraft #571426, vectorcraft #571429, effectcraft #571432, pdfcraft #571437, designcraft #571440), and this package follows the same layout. The libraries that winit and wgpu load with dlopen (Vulkan, Wayland, X11, xkbcommon) are added to the RUNPATH with patchelf. Unlike those PRs, it installs upstream's own desktop file, MIME definitions and hicolor icons from `packaging/linux` and `assets/app-icon`, and it runs the whole workspace test suite in the check phase.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+On x86_64-linux, 324 upstream tests pass in the check phase. `cadcraft` opens its window on Hyprland, and `cadcraft-cli --version` works. `nixpkgs-vet` passes.
+
+This PR was drafted with Claude Code (claude-opus-5-5). I reviewed the change.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572118
+base-commit: fb0668bb4d2471e1aaa767652a520c35ac0048f3
