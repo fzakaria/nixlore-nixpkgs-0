@@ -1,13 +1,13 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] tytanic: improve package file structure and add maintainers
-Date: Fri, 09 Oct 2026 14:30:38 +0000
-Message-ID: <485667.rc4231219552@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 16:24:34 +0000
+Message-ID: <485667.rc4232269104@nixpkgs.nixlore.dev>
 In-Reply-To: <485667.rc4177013163@nixpkgs.nixlore.dev>
 References: <485667@nixpkgs.nixlore.dev> <485667.rc4177013163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#discussion_r4231219552
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485667#discussion_r4232269104
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    platforms = lib.platforms.all; # Should work on most platforms.
 
-```nix
-platforms = lib.intersectLists (meta.platforms or lib.platforms.all) rustc.targetPlatforms;
-```
-
-Note the parentheses I've added for clarity: Attribute selection with `or` as a fallback has the [highest operator precedence](https://nix.dev/manual/nix/2.32/language/operators). So if you don't set `meta.platforms`, it will become `rustc.targetPlatforms`.
+Got it, thanks.
