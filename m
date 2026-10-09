@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperfine: 1.21.0 -> 2.0.0
-Date: Fri, 09 Oct 2026 13:45:37 +0000
-Message-ID: <571609.r5470902265@nixpkgs.nixlore.dev>
-In-Reply-To: <571609@nixpkgs.nixlore.dev>
-References: <571609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 8.0.2 -> 8.2.0
+Date: Fri, 09 Oct 2026 13:46:40 +0000
+Message-ID: <571734.c6082201092@nixpkgs.nixlore.dev>
+In-Reply-To: <571734@nixpkgs.nixlore.dev>
+References: <571734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571609#pullrequestreview-5470902265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571734#issuecomment-6082201092
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 571734`
+Commit: `61beb6e694371db65b14687b83defe2f7495a7ae`
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fiddler-everywhere
