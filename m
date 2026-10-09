@@ -1,15 +1,26 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscreen: Fix clearly bad homepage #security
-Date: Fri, 09 Oct 2026 19:39:03 +0000
-Message-ID: <572221.c6087968313@nixpkgs.nixlore.dev>
-In-Reply-To: <572221@nixpkgs.nixlore.dev>
-References: <572221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: fix license
+Date: Fri, 09 Oct 2026 19:41:01 +0000
+Message-ID: <572190.rc4233917183@nixpkgs.nixlore.dev>
+In-Reply-To: <572190.patch.6e516258a57e@nixpkgs.nixlore.dev>
+References: <572190@nixpkgs.nixlore.dev> <572190.patch.6e516258a57e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572221#issuecomment-6087968313
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572190#discussion_r4233917183
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not quite sure how to handle the situation now but I will ask some committer for help
+> diff --git a/pkgs/by-name/pe/peazip/package.nix b/pkgs/by-name/pe/peazip/package.nix
+> @@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>        Supports 7Z, 7-Zip sfx, ACE, ARJ, Brotli, BZ2, CAB, CHM, CPIO, DEB, GZ, ISO, JAR, LHA/LZH, NSIS, OOo, PEA, RAR, RPM, split, TAR, Z, ZIP, ZIPX, Zstandard.
+>      '';
+> -    license = lib.licenses.gpl3Only;
+> +    license = lib.licenses.lgpl3Only;
+
+```suggestion
+    license = lib.licenses.lgpl3Plus;
+```
+E.g. https://github.com/peazip/PeaZip/blob/6487c72fe48e501b775cfd82611b4f2e3a3e62d0/PeaZip.ShellEx/PeaZip.ShellEx/AnalyzeCommand.cpp#L6
