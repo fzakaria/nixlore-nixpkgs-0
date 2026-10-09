@@ -1,48 +1,42 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wandb: disable tests failing with click 8.4
-Date: Fri, 09 Oct 2026 21:55:22 +0000
-Message-ID: <572266.patch.99daae4e2364@nixpkgs.nixlore.dev>
-In-Reply-To: <572266@nixpkgs.nixlore.dev>
-References: <572266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nugget-doom: 5.1.0 -> 6.0.1, modernize
+Date: Fri, 09 Oct 2026 21:56:00 +0000
+Message-ID: <572264.c6089915577@nixpkgs.nixlore.dev>
+In-Reply-To: <572264@nixpkgs.nixlore.dev>
+References: <572264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572266/commits/99daae4e236491c94cf53effc1bae3d6e1d22a43
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572264#issuecomment-6089915577
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a regression in click 8.4 leads to ansi escapes not being stripped in
-output. since this output is asserted on in tests, we get failures to
-match strings.
+## :white_check_mark: `nixpkgs-review` result
 
-i tried a great many things to fix this in a way that wasn't just
-disabling tests: patching the instantiation of the click runner,
-several ways of disabling color, even monkeypatching. but these four
-tests ain't worth it, disabling them is Good Enough.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+
+Command: `nixpkgs-review pr 572264`
+Commit: [`21bc5450ecf4a5e082988cf86a53c366844b6502`](https://github.com/NixOS/nixpkgs/commit/21bc5450ecf4a5e082988cf86a53c366844b6502) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21bc5450ecf4a5e082988cf86a53c366844b6502..pull/572264/head))
+Merge: [`c8ed4cf6a454fc3eb7a417b89d3ff269c2622faf`](https://github.com/NixOS/nixpkgs/commit/c8ed4cf6a454fc3eb7a417b89d3ff269c2622faf)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/37995717724/attempts/1
+
 ---
- pkgs/development/python-modules/wandb/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 8296857bb556..19285f1d70a5 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -411,6 +411,17 @@ buildPythonPackage (finalAttrs: {
- 
-     # AssertionError: Not all requests have been executed
-     "test_image_refs"
-+
-+    # cursed regression in click 8.4 leads to ansi escapes not being stripped
-+    # in output. since this output is asserted on in tests, we get failures to
-+    # match strings.
-+    # remove when updating to click >= 3.5.0
-+    # https://github.com/pallets/click/issues/3572
-+    # https://github.com/wandb/wandb/blob/v0.30.0/requirements/requirements_dev.txt#L3-L4
-+    "test_finds_synced_runs"
-+    "test_include_unsynced"
-+    "test_include_unsynced_mixed"
-+    "test_reports_rmtree_errors"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # AssertionError: assert not copy2_mock.called
+- nugget-doom
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nugget-doom
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nugget-doom
