@@ -1,15 +1,19 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.8 -> 1.26.9
-Date: Fri, 09 Oct 2026 17:39:14 +0000
-Message-ID: <571809.merged.1791567554@nixpkgs.nixlore.dev>
-In-Reply-To: <571809@nixpkgs.nixlore.dev>
-References: <571809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.hermes-nvim, grist-core: remove `phases`
+Date: Fri, 09 Oct 2026 17:41:08 +0000
+Message-ID: <571901.r5473419914@nixpkgs.nixlore.dev>
+In-Reply-To: <571901@nixpkgs.nixlore.dev>
+References: <571901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571809
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571901#pullrequestreview-5473419914
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as c3e0dc9bb05aa6b9fdb216d7f32db2133f26e8c9.
+Approved.
+
+LGTM, but this is not really a treewide, since this PR changes only two packages. Can you change the name to `vimPlugins.hermes-nvim, grist-core: remove phases` please?
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
