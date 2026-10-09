@@ -1,56 +1,60 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] protoc-gen-connect-go: 1.21.0 -> 2.0.0
-Date: Fri, 09 Oct 2026 08:58:51 +0000
-Message-ID: <572060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] protoc-gen-connect-go: 1.21.0 -> 2.0.0
+Date: Fri, 09 Oct 2026 08:58:52 +0000
+Message-ID: <572060.patch.47590b607ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <572060@nixpkgs.nixlore.dev>
+References: <572060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572060/commits/47590b607ea65e4eb52f9bfaaef0a760827023f8
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* update `protoc-gen-connect-go` to 2.0.0
-  * could put a `protoc-gen-connect-go_2` alias if we really want
-* package `connect-go-v2-migrate` migration tool (separate go.mod)
-  * could share `protoc-gen-connect-go`'s `src` if we wanted
-* retain the `1.21.0` release as `protoc-gen-connect-go_1` for those not migrating yet
-* release note
+Diff: https://github.com/connectrpc/connect-go/compare/v1.21.0...v2.0.0
 
-https://github.com/user-attachments/assets/c5c80581-81aa-4d35-b2dc-3368e88d8ba2
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [X] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/connectrpc/connect-go/releases/tag/v2.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572060
-base-commit: 3e1d23dc058093aa57f815cac8f3bb795ec8dfa5
+ .../by-name/pr/protoc-gen-connect-go/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/protoc-gen-connect-go/package.nix b/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
+index 5c5d16d3a7be..2db62820dc60 100644
+--- a/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
++++ b/pkgs/by-name/pr/protoc-gen-connect-go/package.nix
+@@ -6,13 +6,18 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "protoc-gen-connect-go";
+-  version = "1.21.0";
++  version = "2.0.0";
++
++  __structuredAttrs = true;
++
++  # required for tests
++  __darwinAllowLocalNetworking = true;
+ 
+   src = fetchFromGitHub {
+     owner = "connectrpc";
+     repo = "connect-go";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vTwRdX9iJrk4PUlQjuO/geg/T4Z2uDrvsH7lMySdDgc=";
++    hash = "sha256-LN28z4jxLem0w0qavQ62kZuPELBqr+0pMKsdR5aS+Hs=";
+   };
+ 
+   vendorHash = "sha256-0XmH9V7Bbuzj//87Ev6KRy6ijsgh7K6JRhhM5WY7K38=";
+@@ -21,6 +26,13 @@ buildGoModule (finalAttrs: {
+     "cmd/protoc-gen-connect-go"
+   ];
+ 
++  excludedPackages = [
++    # separate go modules
++    "cmd/connect-go-v2-migrate"
++    "internal/example"
++    "internal/conformance"
++  ];
++
+   preCheck = ''
+     # test all paths
+     unset subPackages
