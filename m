@@ -1,15 +1,15 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vja: 6.0.3 -> 6.1.1
-Date: Fri, 09 Oct 2026 09:54:14 +0000
-Message-ID: <571873.c6078588708@nixpkgs.nixlore.dev>
-In-Reply-To: <571873@nixpkgs.nixlore.dev>
-References: <571873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-control-center: depend on gdm for the org.gnome.login-screen schema
+Date: Fri, 09 Oct 2026 09:57:20 +0000
+Message-ID: <571973.merged.1791539840@nixpkgs.nixlore.dev>
+In-Reply-To: <571973@nixpkgs.nixlore.dev>
+References: <571973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571873#issuecomment-6078588708
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571973
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 17a4894750797a708f9eee94c017360a57d843c3.
