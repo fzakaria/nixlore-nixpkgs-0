@@ -1,40 +1,24 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyroaring: Add `updateScript` for automatic updates
-Date: Fri, 09 Oct 2026 21:45:11 +0000
-Message-ID: <572259.patch.a148699be50b@nixpkgs.nixlore.dev>
-In-Reply-To: <572259@nixpkgs.nixlore.dev>
-References: <572259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers: update @shymega's contact info
+Date: Fri, 09 Oct 2026 21:45:17 +0000
+Message-ID: <572260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572259/commits/a148699be50b421a7ae677599ada01b39d330cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572260
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7641ec07891fc70d79e60457f613154f4104c8fe)
----
- pkgs/development/python-modules/pyroaring/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #566849.
 
-diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
-index 95c55c276806..6d438a7f22b0 100644
---- a/pkgs/development/python-modules/pyroaring/default.nix
-+++ b/pkgs/development/python-modules/pyroaring/default.nix
-@@ -6,6 +6,7 @@
-   setuptools,
-   hypothesis,
-   pytestCheckHook,
-+  nix-update-script,
- }:
- 
- buildPythonPackage rec {
-@@ -27,6 +28,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "pyroaring" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   nativeCheckInputs = [
-     hypothesis
-     pytestCheckHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572260
+base-commit: 8da1c068c4e775d87a452f5f1aa71f43b9c99c2a
