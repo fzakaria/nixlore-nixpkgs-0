@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonfire-nvr: 0.7.32 -> 0.7.33
-Date: Fri, 09 Oct 2026 01:46:52 +0000
-Message-ID: <571949.patch.283371ff5477@nixpkgs.nixlore.dev>
-In-Reply-To: <571949@nixpkgs.nixlore.dev>
-References: <571949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depthcharge-tools: 0.7.0 -> 0.7.1
+Date: Fri, 09 Oct 2026 01:47:07 +0000
+Message-ID: <571908.c6072577967@nixpkgs.nixlore.dev>
+In-Reply-To: <571908@nixpkgs.nixlore.dev>
+References: <571908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571949/commits/283371ff5477b9ee9082c913a41775ad82ae46ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571908#issuecomment-6072577967
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonfire-nvr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ninelore wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/moonfire-nvr/package.nix b/pkgs/by-name/mo/moonfire-nvr/package.nix
-index 4f4687f119b2..1f3f249f3dcd 100644
---- a/pkgs/by-name/mo/moonfire-nvr/package.nix
-+++ b/pkgs/by-name/mo/moonfire-nvr/package.nix
-@@ -14,18 +14,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moonfire-nvr";
--  version = "0.7.32";
-+  version = "0.7.33";
- 
-   src = fetchFromGitHub {
-     owner = "scottlamb";
-     repo = "moonfire-nvr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TPyH7kbI09qkwT1Y6vJussYRSpUH12rLWK+ruXrI/Ts=";
-+    hash = "sha256-nqemseOqkEIrh2WhuRNHY375Y7w7lqUAPYeAZq4WWyw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/server";
- 
--  cargoHash = "sha256-4/jit53vE2D8BMulFEChv+KRImKzjvIczmZgP90KZRI=";
-+  cargoHash = "sha256-5caBXqy95K/ljrKL4/TKBQpi9cTCmu45ZhRShD1Zg3c=";
- 
-   env.VERSION = "v${finalAttrs.version}";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ninelore is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ninelore is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
