@@ -1,35 +1,38 @@
-From: "KanagawaMarcos" <KanagawaMarcos@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emgucv: init at 4.13.0, uvtools: init at 7.0.3
-Date: Thu, 08 Oct 2026 22:08:00 +0000
-Message-ID: <565611.rc4224629499@nixpkgs.nixlore.dev>
-In-Reply-To: <565611.rc4115847326@nixpkgs.nixlore.dev>
-References: <565611@nixpkgs.nixlore.dev> <565611.rc4115847326@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 02:28:42 +0000
+Message-ID: <565611.c6073030201@nixpkgs.nixlore.dev>
+In-Reply-To: <565611@nixpkgs.nixlore.dev>
+References: <565611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611#discussion_r4224629499
-X-GitHub-Login: KanagawaMarcos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611#issuecomment-6073030201
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/uv/uvtools/package.nix b/pkgs/by-name/uv/uvtools/package.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +    license = lib.licenses.agpl3Plus;
-> +    mainProgram = "UVtools";
-> +    maintainers = with lib.maintainers; [ kanagawamarcos ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
-> +    # build/platforms/*/libcvextern.so is a prebuilt native OpenCV wrapper
+## :white_check_mark: `nixpkgs-review` result
 
-`nixpkgs-review` is now :white_check_mark: on both `x86_64-linux` and `aarch64-linux`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
 
-Since there is a :x: above it, worth recording what that was: the first run failed on **both** platforms, and it caught a genuine impurity in my `emgucv` expression rather than anything to do with the vendored blob.
+Command: `nixpkgs-review pr 565611`
+Commit: [`8e45f152db05db8dd2c7959c8b36f4dc3327a371`](https://github.com/NixOS/nixpkgs/commit/8e45f152db05db8dd2c7959c8b36f4dc3327a371) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e45f152db05db8dd2c7959c8b36f4dc3327a371..pull/565611/head))
+Merge: [`592eb387ecda0a7f5ff1a69fbf822b15bffd9480`](https://github.com/NixOS/nixpkgs/commit/592eb387ecda0a7f5ff1a69fbf822b15bffd9480)
 
-`cmake/modules/CheckPlatform.cmake` probes which distribution the *builder* runs — `cmake_host_system_information(... DISTRIB_ID)`, falling back to `lsb_release` and then `uname -a`. On an Ubuntu host that sets `IS_UBUNTU`, which turns the deliberately absent .NET SDK into a `FATAL_ERROR` at `CMakeLists.txt:256`. It also changes where the library is written, because `CheckTargetArch.cmake` derives `TARGET_ARCH_NAME` from the same variables. On NixOS neither happens, so this was not something I could reproduce locally — the build was reading the host instead of its inputs. The expression now disables that detection, with a comment explaining why.
+Triggered by @KanagawaMarcos (19848508)
+Logs: https://github.com/KanagawaMarcos/nixpkgs-review-gha/actions/runs/37873433898/attempts/1
 
-Fixing it exposed a second, architecture-dependent problem: with the detection neutralised, `libcvextern.so` lands in `libs/` on x86_64 but in `libs/arm64/` on aarch64 (visible in the aarch64 log: `Linking CXX shared library /build/source/libs/arm64/libcvextern.so`). The check and install phases now look the artifacts up by name rather than assuming a path. Both points are written up in the PR description.
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-aarch64-linux is ticked in the checklist now: 117/117 tests and `auto-patchelf: 0 dependencies could not be satisfied` there as well, with the same five OpenCV modules built as on x86_64.
+- emgucv
+- uvtools
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- emgucv
+- uvtools
