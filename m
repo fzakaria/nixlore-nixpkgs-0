@@ -1,65 +1,62 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/64] python3Packages.pycparser: use unittestFlags, use finalAttrs
-Date: Fri, 09 Oct 2026 10:56:11 +0000
-Message-ID: <572090.patch.bd689d68a610@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/64] python3Packages.pyperf: use unittestFlags, finalAttrs
+Date: Fri, 09 Oct 2026 10:56:12 +0000
+Message-ID: <572090.patch.28420989b94a@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/bd689d68a6109654b6615d61dcdcdfccf4abb0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/28420989b94a57ceac0f4c76157c9ee38ccf5c4e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycparser/default.nix            | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyperf/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-index 2e369960993c..fa49f893a9df 100644
---- a/pkgs/development/python-modules/pycparser/default.nix
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -8,7 +8,7 @@
-   unittestCheckHook,
+diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
+index 7903a717fc30..3687b845235c 100644
+--- a/pkgs/development/python-modules/pyperf/default.nix
++++ b/pkgs/development/python-modules/pyperf/default.nix
+@@ -7,13 +7,14 @@
+   setuptools,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pycparser";
-   version = "3.00";
+   pname = "pyperf";
+   version = "2.10.0";
    pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "eliben";
-     repo = "pycparser";
--    tag = "release_v${version}";
-+    tag = "release_v${finalAttrs.version}";
-     hash = "sha256-6eKc+p3xLyRPo3oCWP/dbMpHlkBXLy8XiGR0gTEHI2E=";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "pyperf";
++    inherit (finalAttrs) version;
+     hash = "sha256-3ZPM/aeSFHJSk+lfH6bgDLSmStzxMmA5SG1OH5HKqmI=";
    };
  
-@@ -30,9 +30,8 @@ buildPythonPackage rec {
-     substituteInPlace examples/using_gcc_E_libc.py \
-       --replace-fail "'gcc'" "'${stdenv.cc.targetPrefix}cc'"
-   '';
+@@ -23,9 +24,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
 -  unittestFlagsArray = [
 -    "-s"
--    "tests"
+-    "pyperf/tests/"
 +  unittestFlags = [
-+    "--start-directory=tests"
++    "--start-directory=pyperf/tests"
+     "-v"
    ];
  
-   passthru.updateScript = gitUpdater {
-@@ -40,10 +39,10 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/eliben/pycparser/releases/tag/${src.tag}";
-+    changelog = "https://github.com/eliben/pycparser/releases/tag/${finalAttrs.src.tag}";
-     description = "C parser in Python";
-     homepage = "https://github.com/eliben/pycparser";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.dotlambda ];
+@@ -35,8 +35,8 @@ buildPythonPackage rec {
+     description = "Python module to generate and modify perf";
+     mainProgram = "pyperf";
+     homepage = "https://pyperf.readthedocs.io/";
+-    changelog = "https://github.com/psf/pyperf/releases/tag/${version}";
++    changelog = "https://github.com/psf/pyperf/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
    };
 -}
 +})
