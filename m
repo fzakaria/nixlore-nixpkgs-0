@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 14:51:46 +0000
-Message-ID: <571493.r5471672042@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.pyoxipng
+Date: Fri, 09 Oct 2026 14:56:16 +0000
+Message-ID: <571539.c6083415038@nixpkgs.nixlore.dev>
+In-Reply-To: <571539@nixpkgs.nixlore.dev>
+References: <571539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#pullrequestreview-5471672042
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571539#issuecomment-6083415038
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+I updated smoked-salmon in this branch: https://github.com/undefined-landmark/nixpkgs/tree/bump-salmon. It builds but I don't have a chance at the moment to test it out. You could give it a shot if you want.
