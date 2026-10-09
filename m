@@ -1,15 +1,49 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.23 -> 0.3.36
-Date: Fri, 09 Oct 2026 01:00:11 +0000
-Message-ID: <571917.merged.1791507611@nixpkgs.nixlore.dev>
-In-Reply-To: <571917@nixpkgs.nixlore.dev>
-References: <571917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydivsufsort: fix shared library installation
+Date: Fri, 09 Oct 2026 01:08:05 +0000
+Message-ID: <571939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571917
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571939
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d261affe5e054396f3bf4ec799f304827b7f8b85.
+The pydivsufsort python module needs two shared objects present at runtime, `libdivsufsort` and `libdivsufsort64`. During the build, multiple libdivsufsort{,64} shared libraries exist, since there are the actual shared objects and there are symlinks to them (e.g. `libdifsuvsort64.so.3` and `libdivsufsort64.so.3.0.1`, where the former links to the latter). The build.sh script employed by this project does not deterministically install the correct files that actually need to exist (the 64 and the non-64 variant shared libraries), so the library can break at runtime. This change ensures we always ship the 64 and non-64 variants.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571939
+base-commit: d261affe5e054396f3bf4ec799f304827b7f8b85
