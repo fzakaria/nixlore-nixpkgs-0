@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dbus-python-client-gen: 0.8.4 -> 0.8.5
-Date: Fri, 09 Oct 2026 20:36:57 +0000
-Message-ID: <572236.patch.17bcc6cbcb25@nixpkgs.nixlore.dev>
-In-Reply-To: <572236@nixpkgs.nixlore.dev>
-References: <572236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {maintainers,lib}/upgradeGroups: init
+Date: Fri, 09 Oct 2026 20:37:27 +0000
+Message-ID: <572185.c6088845960@nixpkgs.nixlore.dev>
+In-Reply-To: <572185@nixpkgs.nixlore.dev>
+References: <572185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572236/commits/17bcc6cbcb258879ca284b4afd35ca1a51144e41
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572185#issuecomment-6088845960
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbus-python-client-gen/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> mark it as `# nixpkgs-update: no auto update`
 
-diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-index 7cba9920bc4c..ae980dd92afd 100644
---- a/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-+++ b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dbus-python-client-gen";
--  version = "0.8.4";
-+  version = "0.8.5";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "stratis-storage";
-     repo = "dbus-python-client-gen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nmF6fdUgr7ACK7Pvy3ikc0Xjzfh6iTYNLc+rAf9I9Mg=";
-+    hash = "sha256-O1fx/u83bP/6rblEYE6KASlV7gzIYXWMbZm5erPxCbM=";
-   };
- 
-   build-system = [ setuptools ];
+Which only works if `meta.position` is set correctly. There are other good reasons to make sure `meta.position` gets set, but it's easy to miss (and many packages miss it). An inherited `updateGroup` covers all such cases.
+
+> or explicitly remove `passthru.updateScript`, which causes them to be updated in sync by definition.
+
+But also makes it so that running `update.nix` on that package fails. Kind of a suboptimal solution, and again, is easy to miss.
+
+`updateGroup` is more elegant than both and requires less maintainer intervention to do the right thing.
+
+> what the PR title should be in such an instance
+
+This doesn't seem like a hard problem; it doesn't have to be perfect. `somepackage (and others): 1.2 -> 1.2.1` would probably be easy to do. Integrating support for the `commit` feature (https://github.com/NixOS/nixpkgs-update/issues/563) might make it easier; it's on my roadmap.
