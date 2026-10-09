@@ -1,29 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 23:11:10 +0000
-Message-ID: <571493.rc4235300034@nixpkgs.nixlore.dev>
-In-Reply-To: <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev> <571493.patch.d835b65ce7b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-watch: 1.2.6 -> 1.2.8
+Date: Fri, 09 Oct 2026 23:11:35 +0000
+Message-ID: <571458.merged.1791587495@nixpkgs.nixlore.dev>
+In-Reply-To: <571458@nixpkgs.nixlore.dev>
+References: <571458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#discussion_r4235300034
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571458
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -375,6 +415,11 @@ let
-> [...]
-> +        ''
-> +        + lib.optionalString enableFIPS ''
-> +          OPENSSL_CONF=/dev/null $bin/bin/openssl fipsinstall \
-> +            -out $etc/etc/ssl/fipsmodule.cnf \
-> +            -module $out/lib/ossl-modules/fips.so
->          '';
->  
->        passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-
-Could we add the openssl packages with FIPS to `passthru.tests`? I would like to be sure that they at least build successfully.
-
-(I'm unfamiliar with the tooling around FIPS. You could also incorporate it with the checks here or in future changes.)
+Merged into master as 4a97f6d0e54d7101ccd920ad033247e553c6a16b.
