@@ -1,15 +1,27 @@
-From: "opdavies" <opdavies@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus: init at 4.3.3
-Date: Fri, 09 Oct 2026 22:18:52 +0000
-Message-ID: <569031.c6090190752@nixpkgs.nixlore.dev>
-In-Reply-To: <569031@nixpkgs.nixlore.dev>
-References: <569031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] digital: refactor and modernize
+Date: Fri, 09 Oct 2026 22:46:16 +0000
+Message-ID: <569027.c6090551374@nixpkgs.nixlore.dev>
+In-Reply-To: <569027@nixpkgs.nixlore.dev>
+References: <569027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569031#issuecomment-6090190752
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569027#issuecomment-6090551374
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added in https://github.com/NixOS/nixpkgs/commit/69c87ff645e9605b4bbaef449ba16badad850c88.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569027`
+Commit: `2bbf70a5cf0f167026872b2f53a7ab709f11fbfa`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- digital
