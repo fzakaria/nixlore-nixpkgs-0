@@ -1,17 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipmunk: 7.0.3 -> 7.0.3-unstable-2026-01-08
-Date: Fri, 09 Oct 2026 09:58:08 +0000
-Message-ID: <565373.rc4228898019@nixpkgs.nixlore.dev>
-In-Reply-To: <565373.rc4221267253@nixpkgs.nixlore.dev>
-References: <565373@nixpkgs.nixlore.dev> <565373.rc4221267253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gzip: 1.14 -> 1.15
+Date: Fri, 09 Oct 2026 12:06:13 +0000
+Message-ID: <565552.rc4229903998@nixpkgs.nixlore.dev>
+In-Reply-To: <565552.rc4228617658@nixpkgs.nixlore.dev>
+References: <565552@nixpkgs.nixlore.dev> <565552.rc4228617658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565373#discussion_r4228898019
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565552#discussion_r4229903998
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chipmunk/package.nix b/pkgs/by-name/ch/chipmunk/package.nix
+> diff --git a/pkgs/by-name/gz/gzip/package.nix b/pkgs/by-name/gz/gzip/package.nix
+> @@ -17,17 +17,17 @@
+> [...]
+> +    hash = "sha256-mqDMeA3sFWuCgoRIM7NCq3ywjCXSzZoYac3Q3zHe/0g=";
+>    };
+>  
+>    patches = [
+>      ./0001-Don-t-add-timestamps-when-GZIP_NO_TIMESTAMPS-is-set.patch
+> -    ./CVE-2026-41991.patch
+> -    ./CVE-2026-41992.patch
+> +    # https://lists.gnu.org/archive/html/bug-gzip/2026-09/msg00032.html
 
-oh rip. even with outputs = ["out' "bin"]?
+yeah, the upstream repo is where I actually got the literal patch text from (cloning + `git format-patch`, as i mentioned in the description), I just couldn't actually load savannah's web ui at the time I was opening this PR since it seemed to be having some infra problems
