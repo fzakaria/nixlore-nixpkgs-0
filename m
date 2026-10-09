@@ -1,31 +1,15 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.gftools: enable structuredAttrs
-Date: Fri, 09 Oct 2026 17:14:50 +0000
-Message-ID: <572189.patch.e4642db4b036@nixpkgs.nixlore.dev>
-In-Reply-To: <572189@nixpkgs.nixlore.dev>
-References: <572189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: 2026.9.181013 -> 2026.10.51501
+Date: Fri, 09 Oct 2026 17:16:42 +0000
+Message-ID: <572186.merged.1791566202@nixpkgs.nixlore.dev>
+In-Reply-To: <572186@nixpkgs.nixlore.dev>
+References: <572186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572189/commits/e4642db4b036e9a2fa7fe3c8e8e4eae5d9527e2a
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gftools/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
-index c96259e94eda..59cda67f516c 100644
---- a/pkgs/development/python-modules/gftools/default.nix
-+++ b/pkgs/development/python-modules/gftools/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage rec {
-   version = "0.10.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "gftools";
+Merged into master as c1fb7e0ee8dd0c6f820e8126c9353311a8c7ba0f.
