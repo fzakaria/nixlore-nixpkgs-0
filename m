@@ -1,51 +1,24 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: skip flakey linux tests on all architectures
-Date: Fri, 09 Oct 2026 18:08:34 +0000
-Message-ID: <572209.patch.bf1172082eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <572209@nixpkgs.nixlore.dev>
-References: <572209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gnome-control-center: depend on gdm for the org.gnome.login-screen schema
+Date: Fri, 09 Oct 2026 18:15:11 +0000
+Message-ID: <572210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572209/commits/bf1172082eb5f67006e0d48f758e73e93a0ee0e8
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Catches some more failures that are now affecting x86_64.
----
- pkgs/by-name/ve/vector/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571973.
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index 5851dfaceac5..44d824522e15 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -109,9 +109,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-     # Flakey
-     "--skip=sources::exec::tests::test_graceful_shutdown"
-+    "--skip=sources::exec::tests::test_run_command_linux"
-     "--skip=sources::host_metrics::cgroups::tests::generates_cgroups_metrics"
-     "--skip=sources::host_metrics::cpu::tests::generates_cpu_metrics"
-     "--skip=sources::internal_logs::tests::repeated_logs_are_not_rate_limited"
-+    "--skip=topology::test::backpressure::buffer_drop_fan_out"
-+    "--skip=topology::test::backpressure::default_fan_out"
-+    "--skip=topology::test::backpressure::serial_backpressure"
-     "--skip=topology::test::reload::topology_disk_buffer_config_change_chained_does_not_stall"
-     "--skip=topology::test::reload::topology_reload_preserves_enrichment_table_state"
- 
-@@ -140,13 +144,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
-     # Fails on aarch64-darwin (https://github.com/vectordotdev/vector/issues/23813)
-     "--skip=sources::file::tests::file_start_position_server_restart_unfinalized"
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
--    # Flakey on aarch64-linux
--    "--skip=sources::exec::tests::test_run_command_linux"
--    "--skip=topology::test::backpressure::buffer_drop_fan_out"
--    "--skip=topology::test::backpressure::default_fan_out"
--    "--skip=topology::test::backpressure::serial_backpressure"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572210
+base-commit: 23d31cf35b82873a7d42288331d0893d7d99b28d
