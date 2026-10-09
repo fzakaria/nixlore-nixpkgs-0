@@ -1,635 +1,253 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] darwin.graphics_cmds: fix issues identified in NixOS/nixpkgs#565702
-Date: Fri, 09 Oct 2026 04:07:09 +0000
-Message-ID: <571979.patch.0901f0c391bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] darwin.graphics_cmds: add support for BigTIFF
+Date: Fri, 09 Oct 2026 04:07:10 +0000
+Message-ID: <571979.patch.0b6e7bcc3db6@nixpkgs.nixlore.dev>
 In-Reply-To: <571979@nixpkgs.nixlore.dev>
 References: <571979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571979/commits/0901f0c391bb8b6514ffffd9000de33d81e2a1da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571979/commits/0b6e7bcc3db69945cda4ebc58325222a33fd1231
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix duplicate test body;
-- Handle rational X and Y resolutions;
-- Support files with different X and Y resolutions; and
-- Match Apple’s tiffutil behavior in the above case (swapping them).
 ---
- .../gr/graphics_cmds/extra-bins/tiffutil      |  79 ++++++++++++++----
- .../by-name/gr/graphics_cmds/package.nix      |  10 ++-
- .../tests/data/expected-buggy-dpi-image.tiff  | Bin 0 -> 17100 bytes
- ...expected-multi-image-decimal-dpi-file.tiff | Bin 0 -> 7000 bytes
- .../expected-multi-image-weird-dpi-file.tiff  | Bin 0 -> 13796 bytes
- .../data/input-test-file-decimal-dpi.tiff     | Bin 0 -> 34090 bytes
- .../tests/data/input-test-file-weird-dpi.tiff | Bin 0 -> 27294 bytes
- .../gr/graphics_cmds/tests/tiffutil.sh        |  40 ++++++++-
- 8 files changed, 109 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-buggy-dpi-image.tiff
- create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-decimal-dpi-file.tiff
- create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-weird-dpi-file.tiff
- create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-decimal-dpi.tiff
- create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-weird-dpi.tiff
+ .../gr/graphics_cmds/extra-bins/tiffutil        |  10 ++++++++--
+ .../darwin/by-name/gr/graphics_cmds/package.nix |   6 +++++-
+ .../tests/data/expected-bigtiff-image.tiff      | Bin 0 -> 27424 bytes
+ .../tests/data/input-test-file-bigtiff.tiff     | Bin 0 -> 20064 bytes
+ .../by-name/gr/graphics_cmds/tests/tiffutil.sh  |  10 ++++++++++
+ 5 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-bigtiff-image.tiff
+ create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-bigtiff.tiff
 
 diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
-index 13571be4ad33..155fe75ca9f1 100755
+index 155fe75ca9f1..9635575da3da 100755
 --- a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
 +++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
-@@ -1,6 +1,7 @@
- #!/usr/bin/env bash
+@@ -80,8 +80,14 @@ set_resolution() {
+     local dpi_x=$3
+     local dpi_y=$4
  
- set -eu -o pipefail
-+shopt -s extglob
- 
- declare compression=()
- declare cmd=usage
-@@ -56,16 +57,31 @@ check_hidpi_image_set() {
-     done
- }
- 
--get_dimensions() {
-+get_props() {
-     local src=$1
--    local out=$(@tiffinfo@ "$src")
--    @tiffinfo@ "$src" | @sed@ -nE -e 's/^ *Image Width: ([0-9]+) Image Length: ([0-9]+)$/\1x\2/p'
-+    # tiffdump and tiffinfo inexplicably have no way to get the rational values for XResolution and YResolution.
-+    # Using exiftool is verbose, but it beats parsing the values out of their output, and it gets the rational values.
-+    @exiftool@ -g1 -l -api SaveBin=1 -json -ImageWidth -ImageHeight -XResolution -YResolution "$src" \
-+       | @jq@ -c '.[0] | to_entries[] | select(.key | test("^IFD[0-9]+")) | .value | map_values(.rat // .val)'
-+}
-+
-+get_dimensions() {
-+    get_props "$1" | @jq@ --raw-output '"\(.ImageWidth)x\(.ImageHeight)"'
- }
- 
- get_resolutions() {
--    local src=$1
--    local out=$(@tiffinfo@ "$src")
--    @tiffinfo@ "$src" | @sed@ -nE -e 's/^ *Resolution: ([0-9]+), ([0-9]+).*$/\1x\2/p'
-+    get_props "$1" | @jq@ --raw-output '"\(.XResolution)x\(.YResolution)"'
-+}
-+
-+set_resolution() {
-+    local out=$1
-+    local offset=$2
-+
-+    local dpi_x=$3
-+    local dpi_y=$4
-+
-+    @exiftool@ -q -overwrite_original \
-+        -IFD$offset:XResolution=$dpi_x_num/$dpi_x_dem -IFD$offset:YResolution=$dpi_y_num/$dpi_y_dem -- "$out"
+-    @exiftool@ -q -overwrite_original \
+-        -IFD$offset:XResolution=$dpi_x_num/$dpi_x_dem -IFD$offset:YResolution=$dpi_y_num/$dpi_y_dem -- "$out"
++    # Using exiftool allows for rationals to be set exactly, but it doesn’t support BigTIFF.
++    if @file@ "$out" | @grep@ -q "Big TIFF"; then
++        @tiffset@ -s 282 $(@bc@ --scale=10 -e "$dpi_x") "$out"
++        @tiffset@ -s 283 $(@bc@ --scale=10 -e "$dpi_y") "$out"
++    else
++        @exiftool@ -q -overwrite_original \
++            -IFD$offset:XResolution=$dpi_x -IFD$offset:YResolution=$dpi_y -- "$out"
++    fi
  }
  
  usage() {
-@@ -189,20 +205,40 @@ case $cmd in
-               dim_y=$(@cut@ -dx -f2 <<< $dim)
- 
-               dpi=${dpis[$idx]}
-+
-               dpi_x=$(@cut@ -dx -f1 <<< $dpi)
-+              dpi_x_num=$(@cut@ -d/ -f1 <<< $dpi_x)
-+              dpi_x_denom=$(@cut@ -d/ -f2 <<< $dpi_x)
-+
-               dpi_y=$(@cut@ -dx -f2 <<< $dpi)
-+              dpi_y_num=$(@cut@ -d/ -f1 <<< $dpi_y)
-+              dpi_y_denom=$(@cut@ -d/ -f2 <<< $dpi_y)
-+
-+              pts_x=$(@bc@ -l -e "r($dim_x * 72 * $dpi_x_denom / $dpi_x_num, 5)")
-+              pts_x=${pts_x/%+(0)/}
-+              pts_x=${pts_x%.}
-+
-+              pts_y=$(@bc@ -l -e "r($dim_y * 72 * $dpi_y_denom / $dpi_y_num, 5)")
-+              pts_y=${pts_y/%+(0)/}
-+              pts_y=${pts_y%.}
- 
--              pts_x=$((dim_x * 7200 / dpi_x))
--              pts_y=$((dim_y * 7200 / dpi_y))
--              if [[ "${pts_x: -2}" = "00" && "${pts_x: -2}" = "00" ]]; then
--                  pts="${pts_x: 0:-2}x${pts_y: 0:-2}"
--              else
--                  pts="${pts_x: 0:-2}.${pts_x: -2}x${pts_y: 0:-2}.${pts_y: -2}"
--              fi
-+              # Apple’s tiffutil transposes the X and Y resolutions.
-+              pts="${pts_y}x${pts_x}"
- 
-               sizes_seen[$pts]="${sizes_seen[$pts]+${sizes_seen[$pts]-} }$pts|$dpi"
-               num_images=$((num_images + 1))
- 
-+              # Reformat transposed values for pretty printing.
-+              dpi_x=$(@bc@ -l -e "r($dpi_x, 2)")
-+              dpi_x=${dpi_x/%+(0)/}
-+              dpi_x=${dpi_x%.}
-+
-+              dpi_y=$(@bc@ -l -e "r($dpi_y, 2)")
-+              dpi_y=${dpi_y/%+(0)/}
-+              dpi_y=${dpi_y%.}
-+
-+              dpi="${dpi_y}x${dpi_x}"
-+
-               tiff_infos+=("Image $((idx + 1)) in file $tiff: $pts points ($dim pixels, $dpi dpi)")
-           done
-       done
-@@ -234,12 +270,21 @@ case $cmd in
-       fi
- 
-       if ${options[normalize_dpi]}; then
--          for idx in $(seq 0 $((num_images - 1))); do
--              # 282 and 283 are the tag numbers for XResolution and YResolution respectively.
--              @tiffset@ -d $idx -s 282 72.0 -- "$outfile"
--              @tiffset@ -d $idx -s 283 72.0 -- "$outfile"
-+          for idx in $(@seq@ 0 $((num_images - 1))); do
-+              set_resolution "$outfile" $idx 72/1 72/1
-           done
-       fi
-+
-+      # Implement DPI swapping bug compatibility.
-+      readarray -t dpis <<< $(get_resolutions "$outfile")
-+      for idx in $(@seq@ 0 $((num_images - 1))); do
-+          dpi=${dpis[$idx]}
-+
-+          dpi_x=$(@cut@ -dx -f1 <<< $dpi)
-+          dpi_y=$(@cut@ -dx -f2 <<< $dpi)
-+
-+          set_resolution "$outfile" $idx $dpi_y $dpi_x
-+      done
-       ;;
-    dump)
-       for file in "${files[@]}"; do
 diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
-index f85426199e92..1bbf24436618 100644
+index 1bbf24436618..15ea449166b0 100644
 --- a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
 +++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
-@@ -3,8 +3,11 @@
-   atf,
-   bashNonInteractive,
-   coreutils,
-+  exiftool,
+@@ -6,6 +6,7 @@
+   exiftool,
    file,
-+  gavin-bc,
+   gavin-bc,
++  gnugrep,
    gnused,
-+  jq,
+   jq,
    kyua,
-   libtiff,
-   oxipng,
-@@ -35,15 +38,18 @@ stdenvNoCC.mkDerivation {
-       --replace-fail '@oxipng@' ${lib.getExe oxipng}
- 
-     substitute extra-bins/tiffutil build/tiffutil \
-+      --replace-fail '@bc@' ${lib.getExe' gavin-bc "bc"} \
-       --replace-fail '@cp@' ${lib.getExe' coreutils "cp"} \
+@@ -43,13 +44,16 @@ stdenvNoCC.mkDerivation {
        --replace-fail '@cut@' ${lib.getExe' coreutils "cut"} \
        --replace-fail '@echo@' ${lib.getExe' coreutils "echo"} \
-+      --replace-fail '@exiftool@' ${lib.getExe exiftool} \
-+      --replace-fail '@jq@' ${lib.getExe jq} \
+       --replace-fail '@exiftool@' ${lib.getExe exiftool} \
++      --replace-fail '@file@' ${lib.getExe file} \
++      --replace-fail '@grep@' ${lib.getExe gnugrep} \
+       --replace-fail '@jq@' ${lib.getExe jq} \
        --replace-fail '@tail@' ${lib.getExe' coreutils "tail"} \
        --replace-fail '@sed@' ${lib.getExe gnused} \
-+      --replace-fail '@seq@' ${lib.getExe' coreutils "seq"} \
+       --replace-fail '@seq@' ${lib.getExe' coreutils "seq"} \
        --replace-fail '@tiffcp@' ${lib.getExe' libtiff "tiffcp"} \
        --replace-fail '@tiffdump@' ${lib.getExe' libtiff "tiffdump"} \
--      --replace-fail '@tiffinfo@' ${lib.getExe' libtiff "tiffinfo"} \
--      --replace-fail '@tiffset@' ${lib.getExe' libtiff "tiffset"}
-+      --replace-fail '@tiffinfo@' ${lib.getExe' libtiff "tiffinfo"}
+-      --replace-fail '@tiffinfo@' ${lib.getExe' libtiff "tiffinfo"}
++      --replace-fail '@tiffinfo@' ${lib.getExe' libtiff "tiffinfo"} \
++      --replace-fail '@tiffset@' ${lib.getExe' libtiff "tiffset"}
  
      chmod a+x build/*
  
-diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-buggy-dpi-image.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-buggy-dpi-image.tiff
+diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-bigtiff-image.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-bigtiff-image.tiff
 new file mode 100644
-index 0000000000000000000000000000000000000000..2fa7b0383c7618c4469179269d5ddce5197449a9
+index 0000000000000000000000000000000000000000..d4cc147b7b244094776ec663cec46eca99ce7179
 GIT binary patch
-literal 17100
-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
-JC^Gj&0RYw#DY^gv
+literal 27424
+zcmebD)MnsdU|={9!vF^V85sT#Bxd+Ouy7##4zhb-eLt{qKkEO1j{VX22c^M*!~>lI
+z2GZ{!yGQ*$upt17gMq{Y>-*92Zy@6yWcO(N4{Qj4;$R^0!1{hP{|{u`gX|uS|A7qw
+zP#g>-9$4Rx=Kq0=dyw6u@jtL30E&Zw!~^U5(fmJ<aSyV4H2w!R1VC{xka%EyKbrps
+zGVVckkH-JNh5#rI1`-df???0hK*l}D?$P)k;1C$_EC61HFo48>E`RtxfF6fhJ?j5~
+zT>=A*h5@5S<9{^%2Qm!|Si*-|Jdl0|*$s8ZfKebf3?v>fk3%gUNWX*ZhB{-wD3BWl
+z5)YWip%xFM-$8amoiSh($PELD2h8J8iwDy0AiJT?7%&RthJnNb=5eUS1L=2=-B4!?
+z7zJ{}K;i-OIMm{S^gGCIs51tP0=Z!z@ql?8YVkn&9b`Au83RUv+%S-Mz&sAMcp&`_
+zvK#7*0i!@}7)U%|9*0^ykbVc*4RywVQ6M)ABpxu2LoFUizk}?CI%B{nkQ)XP517ZH
+z77wJ~L3Tr(F<=zP4Fib>%;Qjt2h#5#yP?h)Fbd>`fy4vmaj3-u>35LbP-hGfB?hyX
+zk(q%J%65R#j9A2&7?~MZpz<6H5Xg+A4rT@$k{A<IJr|M~Or0R30Nh>ys5&7m>O_&m
+zVD^h4iNV|~j$|GKR8WeM6>i7bGZPpX7?>EOF~k@dWRT2*xlayB9mshgad|9a8c2F!
+z{?%k;W`MC7pf0duWQB`yIDt%LV6bOoWnhCa8E!a27(rOfD{g0J@Zf>SOF;EPcnl1!
+zuLBtv7#bK3e_a6*Vmf=q2ShVM=mrJ|&A`-u=qpHEz+7qph-T7m=VD-BP+(wS;PLRu
+z%*$sIU|`72D=7+ccT$Lmj8b4f$H2tE$-u^7$iR@8TwLHA>=pvj=;`XLP#olr=8A9E
+zAl|&J>k*&;G8CkgSS*-aP*lRez!<>5z+jw`TAa+lz}UjTz>rg3QUDVFz`(#Dl9UZ%
+zGl7zTNKr&&6axd31V}s`!qx$?lOSwR?2Dx2=A|$&FoE1$kdm7MVjp2(VCX0-O-*57
+zU<L(JTUlmmIRgXp6$S<dm7LPtOa=z#A0TsbQxl6B7+63du2PbkoWa1rVgL%LqL3hG
+z1_l-z1_lnEbR>2X61ya|q6Fk|=lp`oqRjM+5(SN9O$9?sOA7^$)bgCvk`mp3#N_P6
+zq7((^{M>@Xyh;WJh@U~a7=%D!tKjMCY-VU_W~OVTX9yOC5O^gaN(hn>kx|h2`5Xw2
+zGe)s92r-0qgjoI}1_q0-3=GT@5MoI)85p*=GB8NoLWrp>U|`^HVPM#H9?3sqp!AYa
+zQc_^0uU}qXu9umbtOp8ExJ3jNz*XXAAlat}vJW113NEQ>iKRIu3ZPV-oS&0lTBJ~1
+zkeHmRpo^Y}$<~PEEF^d61f`~>7NzDTrz(VHrj}>sr7Jk+=cQzpWaj57Wai<DVKTKL
+zxdFt4q-zES2H_?D7)0Xr7zECXFfhM8!@wfU&A=QpkAZ=K5gu<ooM8;0oEI+t9Fp!q
+zCV*20n1LXe`auO~ab`L={Wu4OC?uB_l|ke|*^+^kfs28kL4-k)L5@M0L4!e;!HB_}
+z!J5H=!Ii;_!Ji?7A(A1EA(<hAA(x?up`4+Hp^>4Dp_^d>!&HV@4D%V5Fsx))$FPZE
+zJHsA^gAB(QPBUC!xXN&w;Q_-_hSv-q7``$5W@Kb!XXIrRW|U-<XH;d>W;9~7V6<a&
+zW%OYTVvJ-=U`%JsV=QH?VQgmXW}L)0i*X_2O2&<hI~fl$o@Bhpc$4uV<4eX*jK7$e
+znRu8)m}HsMnDm(}m>ikBnL?OinbMgGnW~stnEIGzFfC$Q!?ca*Ak%54t4t4=UNe1V
+zW?<%K7GqXq)@8O}c4qcxj$%$@E@G}@?qZ(Cyoh-n^DgG&%$J!TFu!5`$->4W%%Z@e
+z%VN#q!4k@n%u>iw$I`<xi)97NHkKnSmsuXNd|>&<%F8Ols?BP}>d6|xn$B9z+QvGK
+zbs6hc)}yRfS)a0gV`F0zV^e1{XY*i-WXoc!X6s>_%eJ2F0NX{j$82BO+1Vx8wb^ai
+z{n-=QOW51kXR@zh-_L%D{VDqo4sH&44kHdXjwp^ijwX(29IH6?aa`hf&heX5fK!#z
+ziqoGng|m{gpK}T4F3$6uPdR^c3391(*>Z(&WpOof&EQ(cb(HH4*Jo~SZY6F@?m+HL
+z?gs7|+#9%0a6jb!$s@$0#pBEq!&A!B$FrR00MAXH&%C_6YP=4-QM@I*eY`7q5A)vR
+z{lO>9r^n~Xm%>-iH=A!8-zC0x{G9x%{Eqx_{8jwZ_&4*P=YJ!>DWE3cERZNrCoo%J
+zr@(cAuY$sYhJyZrxq>}{s{~I9z7S#;QWJ6&N)c)iS}b%}=&>-fu(GhTaI$c-@Dkyp
+z!cRrmMASt*MY2S?Mb?U(6Zs%2Bx)iWCR!mnTXe7J12JYXH8D@I9I<|}O=8!?eu>M9
+zJBp`@cZ#nQza;)$LR!K>B2}VGV!gywiC>ZmlCF~3k`pDjOWu`Yk<yY1lq#2+Cv{Zn
+zjkJigwREy{m-Hs-TQW>CS~5X0)iR4^&d7X~m6LUsEs&ildsz03oS2-0T$bDvxqWgk
+z<%Q+#<TK@`$nTebr68){sF0&DL*a<R2Spi055-c&g^K4Ce=Dggg(@{Etyj9M%%yCh
+zoTfZQ`H=Dl6?qk3l^T`RDz{WQRV`FARHv&RSN*Q0t`@G=uC`t6g}Q{gr+St8YV|uB
+zyc+fzg&K=Au4uApT4-i#&ego2#iV7bm7z6T>%2CTwwZRO_FV0YI;=XDI(a&abgt|2
+z=sN0_>8{p&s3)f9qt~RjUGJT~ihh*-ME&FX{|rnGatxLj+%^<4^fGKR+-3O5NXsbM
+zXtvQ6V_su7<9g#A#ve_zO;SzfncOfHHuW`aH$7zf*Ua3k$ZVb2OLG<T1oJuO*DXXW
+z0xWtgPFS*9I$73R?y>x7WoA`kwaMzewXSux^(yNZHtII1HcM<C+bY>6+Ag$xV5eZ0
+zV7I{TfxV)AqWvQKM-IvkDGtjVo;zwfW;w2LeCK4~ROGbP>ASO)bFK3M7iJfCmoArc
+zu0pP%uCrY4xhc7&yRCNn;BM+(?S8<6)x+CkqQ`YlS<ht8m7X8G%)M&8j(GEU2Yb)*
+ze&nO&Q{=PDm&w=5ce3vtKUKdxzwQ1E{+|Am{qF{-2NVYE4rB`q2%H`GEXXjZCg^yu
+zaBzI^s^D)SP9gmvw?j2TOG6KZ@rT8Ptql7f?h-yJ{6U0%L~X?BNU6xo$Q@DaQDITb
+zqP|AEMo*1?8e<yM7IQ6DJ+>nDWSmr7PTbyj{`kcB%?Ydt;R&k}{v`S*E=v5G<e4-l
+z=|i$}^7Q1_DGn)9QeLLorcO$Io@SdiDeXnNZTjT&ml^gM(=y&<I%m$x{FvpDH9zZn
+zwtx2W?Eg98IqP#dauafQ<_YCx=N-wH%dg14SfE|dR`8(Es&H!Iha&HyWyOrevBf(|
+zL`n)u&Xj7Dww69Dvn!ij_M<$kd~=0hMP9|3O0CMy%I8&XRZFW`s*|e^)hO09);z3r
+ztX){gSeI0Hs9w3grT%Gyd&7!GuEy-fvrPs~lbXIXhd1wPk!@*cdEDyWy1I?8t*GsK
+zyLJ2g4wjD0j&q&HoijWCb)|Hj>Ne<}*8Qg^x#v``VegFI|9xqF=lae1=S^UnkT>Dl
+zMEi*=CJ9cen)G<G@8oS$6sB}d`7$+r>d9#))8<d-nqE5n!3>`nJ7%iPoG|mxtc+P#
+zXFJVaKSyRx=bZ0zQ|4Zp=P+;GeA)Tk^M5VKTySHd`@(ID)D}%!%(l2}@v|jiOO7wK
+zSh{kV)Uxhnf0ySif3PBG#gUcfD_5?PS=GOqX?5x9muq6yTv+R}cE>v1bqm*vt?%Bz
+zu%UFrtBna8uWj<)bZE21=5<?Cx6IipytQi^<F?9eAGT*~f3PER$HkpqI}h!$-nDhN
+z-tOgl6!*;DE4sITAJ@K?egF4Y?f-h9;J}-M=?5Plia&JwaKzy&M*@$WJL-M(#4)#H
+zhmSiR-+#jP#GaE@CwHE*IJNz>+39U(OwVjRYkGF;IkR)y&YPd#al!J!u8TGo_g%8T
+zbnvpv<zrVoubjT>clF}6&}%oY$6SAKBjv`6n>jZ>-YUEG`*y<});nEy1@2C}Cv$Jn
+zea-vpADBJZ`_Sd#nMc8oZa+?b{Q61plRr;ep7B1L_FVq?$`?j2_Plg^dEr&`tEaCE
+zUjKg6_EzxioOc@Uw!C+Ef96BPho>KlKK}pI^I7uq@-HS|4t)*ydhc8Ax8L8pen|dU
+z@zdhx@n7M;p8qcY!~SQ+U(LU}{(1kq^FR0h|H06og!Q>JK<ya@1_pBali<b;0|SFN
+zavx3s+)-j6u0P2{_x_{>)W696Ne`$Pq5fnAR2`%p$G`yViwi&l0=>UTYJYRIe>vK}
+zg!eUIiHw1P0U<Wpzr@=yMGCXg{^e-@a<qRr+P@s_Uyk-KNBftf{maq*C8TjgulY(?
+z|FR<vVlVCcmyB5EE9u|AoB{POa{qD#RE$vn@&;5LB*aGhm!SE@(fLa(lbf&vLV!l}
+q8%O6aktg9t=PyU+FGuGuN9Qj`=PyU+FGuGuN9Qj`=PyZ{zXSkUD;eAX
 
 literal 0
 HcmV?d00001
 
-diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-decimal-dpi-file.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-decimal-dpi-file.tiff
+diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-bigtiff.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-bigtiff.tiff
 new file mode 100644
-index 0000000000000000000000000000000000000000..2a8f542451ac5241758548905543f05dc87b68cc
+index 0000000000000000000000000000000000000000..d9d4a1c68b6eb51b4fead68d7490b310ab51d5f6
 GIT binary patch
-literal 7000
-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
-WGx`zj^YMZI_5YdI<h_idy$t|Z0cX_!
-
-literal 0
-HcmV?d00001
-
-diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-weird-dpi-file.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/expected-multi-image-weird-dpi-file.tiff
-new file mode 100644
-index 0000000000000000000000000000000000000000..9cf1a4416020529a2be302098b80538fb4b05417
-GIT binary patch
-literal 13796
-zcmebD)MChDU|^`2^Y#KGFM|OOlfj?a&x}q?cM=GgwdL^I=sJAhAM?L6`VsB(@qz#K
-z|C!h1y^IoKU|?isU}RumaA06yU_@dwF)}l-FfcGgFfuSOL&Z557#P@~Y$gT<1}-QY
-zq+gJc1#AvTjS!N!D3lE{OAN{e*(DBDpTxkxAjQZE*6YE@z#t7}2QV@)$UxPD%-4Xj
-zLG}hg*&y*?s5=uF85oM&*%>@|7#K1b85rhiFfe$4{KSBuIT#?2kpTi37<fE<GV}78
-z1Q-}{^Gb?>+?^C6BBK=8&oMADa5Atl7&0&<CKng@2D^nYFfcH9x;iTq2e~_e*a-aX
-z8rbm+mvub?6ciBRM6m>u3yMk@7#IT>7#NIGQj3!r7#Ld^7#MQOOA0{Z9~c-IM3S;W
-zY$i|;iWEgeMlmojNr1%DA#5EGI|;%D1+7R*Ze9ul0~5&21u3~HAodXk28NEZ($o|N
-z24)`y28On>%+zuQ2Ieaa3=AqcrMa0549q`3=H#X(7Beug@PNciQj;?n7+4G#7#Mhp
-zLV}zb7+7o=7&v&+k=RK{?2^=q5|FQ*^9w4AGSf3k6f}}G6$~vcEfhRb%X3moN^}Df
-zld}_xQWTu?a|;slDj66ceg^4c5CVm*f~TvqnW3ebnXZwZAy^nf;FW|ZAxK6<MnU7}
-zb09d*7{$&Y#1PsMV)=_07%aXrFfdO*h$YQrVA$Tuz#wr8A*Ql`fq}n;fnnQuB>#wk
-z(o053Nr9EVetCJhUS?{t9w<QJ77<hcSBaZ}WS<_$K6uzExTK~fmgbZwfKqjGeolUA
-zkwS4nVsfg2E_xy+TO*RQkldjYl$w@Wl$w{Est}f$TArDguHc-Xmy%hMnV+YSnTIQe
-z$<&7A1`rdHt{E5@gqQqd5Q*1g5I8Tw!2I?M1B);>19QwgP>}$SHy_S022jommwygP
-z_aGC%DFe(v5KR3H3=B-gnd#v4;~W&CkX%|+29XD4O9oa3E(U%E5e7*HIR<404F+8X
-zBL;H@YX%1fR|YQze})i-NQO9uWQGieT!tcsa)ug)Mus+qZiWdAQyFG4%x74_u##aN
-z!zPC940{+3G8|(#&2WL?D#LAt2MkXcUNd}P_{Q*?k&%&|k(W`JQIb)fQI%1f(TLH4
-z(T>rT(T6dJF_JNXF`Y4wv6Qifv6-=(aT4P!#)XV488<TSWIV`tlJO$rO~!|eFBv~E
-z{$gTg;$aeDl4Vk3(r2<@a%A#m3So+6N@pr$s$yzk>SLP0w1{a9(>A7qOsAQyGCg2=
-z&GeO-ftj0Gj9HOcm)U~Znc1H?iaCwBh`Elri+LLJBIb3>yO@tNUuJ&5{D%1_3mc0t
-zivo)-i#3Y}ODIb+OCd`gOApH|mK7}9SdOq<W_if+f#n}7FRKizHmen@Cu;<2I%_#=
-z8|yUIWvp9SkFs86eaiZcjg3u=O`Xl0&4VqHEsL$1t%q$c+j_PGY!}%cvwdY}XP0Ex
-zX18VcXHR4=VQ*uf$-ahtKl>&2r|dsCxH;rGj5yplqB!z6nmDF$tm4?maf#zO$8Syn
-zPE}4TPJhl6&PvXH&Ly0?IL~uF<^0Vh$feF@%N4?v#ns3)gKHhvQLZ~&pSiiYmAEar
-z1GzJ~8@Ok1Z{R+`{gC@7j}VU*k26mUPbp6y&vKpvJU4kh^YZel@jCEE@s{xR@vh`O
-z%zKab2cIyX9-k*)3ST|nY`$%Lm-ycCbMmY5JMzczSMg8d-^_oW|BV2rfSQ1_K%zjM
-zz-)n?0@nq;3JMDv3i=D?3ib%D5<DsRLWo^RO~_R!MW{t+vCv_m$HL6Q%EHdV$->RT
-zON5UKKNVpUQ5W$P$r9-nSu1i*<b$Y?sEKHpXocu((Y>M%#F)j@#5~1v#QMcHiCq)>
-zB`z!OD4r_bDZWnplK6KCX$c33REaK$^%7Slen~1wx=LnCPL$j(c~^=>N=qtGs$6QG
-z)KRH7(jwB<(#g_Y(wn4j$uP-i$ppz%%Pf{TBlA^OPS#zvKz63=Vc9owVsZ|0S#ne4
-z_Q}1J7nZk^&y=4czhC~9f~bO{LXN@=g(C_d6lD}W6iXEsDxOpPt)#9Ls??;kUg@qf
-zm$HR&n(`FoL&_gi<W+oCYE)LM+*0LKwNTAaovwOZ^}Cw7TDV%f+IF=U>JsXn>Q(Bi
-z)$eHVYS?QOYAn*YqRFOdp_#2YSM!1vla{GghSqGY^V&?>X4;wBbG0w(u<BUq<moKZ
-zxvtBj>!@3%yIS|5o|vAGUX$K-y?6R5`ce85^^fcSGcYyCF<4@7+fc~R%dp9Cm*FQP
-zEu&<k*+y54d5ztS>y399e>BlHNi~^ga>G>E)Yr7#^pNRaGjp>dvvp=K%~i}3%;%V2
-zw-B)iu;{TkVaaOgWLa;y$MUC@nN^9^Cad?>y4Km&tE^wxsN1C4EU|fPt7MyKyU_N5
-zoq}D0-2%G@_KNn2_KWNvIVd}%I4pB`?x^XQ<+#T2os)r6k<(VE@6J}vway1zm|fgm
-zx?Ik=3b}^5&T_ryrsS6Hw%YB3yQzD%`vDJD4{wi&9@jl(J(E3GdVcUS_p0?e;?3h7
-z>^;l-k&l*7k<Tt)CSNb#$-Z~|RQ>Y&w)->qd-_lIzZ;+)P#CZ~kS#DEaCYFcAj6=V
-zpyR>9!STVXg1?10h4hEq4%G-P4Luab9~Kj~GVFV}OZcSl2NC)awGpQyr6MyUcSNyA
-zg+(ok`Wo#TJvI7ijA=|;%(Ync*oxSbaZ+(PaeL$W;}hdIC$J`jC#*{NljxtgDDi8O
-zXVRRc56RBS)01DPIHXKTd6{aPIw|#enr+&ov=`~N>66o6X4q#;%XpLNoH;A=W0ptO
-z{H*WU{@Kg3|L26~tk31hO~~DuCzO|+cO+jfzasx)fp$S#!Gl7p!l{KHioA=K6*Csc
-z7Vjt#DJdv9Q>szgTKcfeu55PMkMgkc%@u+bc@<|WwJJL+pI5n6Ev;s$POd&wqgc~e
-z^RU*jc3~Z3T~ghldgc0-`lk)<4J#VC8nYYEHW@TcYWmU~-n^?twxyxvajSdl>NdW%
-zqPFYp*6s5<SUNI0&UG4h&g}fxmC|*p+n{?|_n)5Ro>RSsy)%0M_oeln>o@D4H-T+J
-z-h^ut?I*67Bsi&R(&Nd#lebM#n9?=n%hdR(C#RWAn?Idvdg=5BGkj+3n5i;z!puLj
-zGG<+!?KFG+9GN+tbH2|_nR{uT!@PC#W#@O#|Fs}<!HtFP3%4y&TQqGk+v2jt&z6KO
-zIlk0l>B?nN%et5SU7ol6!HS?2M^>7zT)9eSRsU+H)upRnu8CQ5VXe#B9qV-0EnF|Q
-zzIy}1hSCkMHYRMmw#j?bq0JVX*KJYVGH0vs)~;=g+bXwx*q*Wd!H&os7k7H?JhaPt
-z*Vf&7yO-}#+%tQx=-&Q)T>Dz~{oh};|LcK*18)wdAAEc${?P5i5r?lF2|RM{sQ1wm
-z$J~w`KJIvY{|Va@drn%N+<D64)b`V6r?;IkJ+t+!>DjI4%+75)Z+?Eq1<MP&F4|n&
-zcgg<J!OJd}k6rP+a{8*@)r;3cuidyFbN#`Mlp8N@=G^>vtL)bA+YNVE?{wW2xI68h
-z%)LeTHSe!~VD@0|LzjnV9tA(T{W$sY>nFue{yc4Y#`|pAbNS~hUl_gE^V03*g;&w9
-zp1v-4{rgSZTfw(;-f6ts^4{V7nGX>ko_;L)`2SPSXUWgYznFYE^fln?y>GeSet+-!
-zA^Bs)Pm7<&e}(^g{=57S`=1$qHUIAV=l$=_|J?uo2SY!NfuFQ~+6G<*26FppANUac
-zv>$w=_0u@`5&bj)en<-n)=x_THO?3qpuIE>XfF-a%Ny;df%;>k{WM5=fsycbJi}-|
-z4Q~ez7GMl0{cSQkTx4oPas!At+D{wpr;Ya0M*C@_{j|}3+Gsy*w4X+gej4G~E;kwa
-z^`gvV5WOfn8Pa-Delmz&RG18?J;lHP>pj6}$XwTGFKTqQYjm~?dCGQlwrg~@Yjn12
-zbhc}Bwrg~@Yjn12bhc}Bwu`jcF2cR29!>i7qG~h|y{HyV(t1%-G!eb1Ihv@wDA=6T
-yXfJAX%^)OYjP{~Ndr=Gw45MoXN7oFFt{EI%GdQ|taCFV!=$gUNHG^cX83X|3s9To+
-
-literal 0
-HcmV?d00001
-
-diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-decimal-dpi.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-decimal-dpi.tiff
-new file mode 100644
-index 0000000000000000000000000000000000000000..1f36a75e94597e477f14b6ea7ea06403da6fc815
-GIT binary patch
-literal 34090
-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
-NIu|uM7e)SD6aXv@BlQ3P
-
-literal 0
-HcmV?d00001
-
-diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-weird-dpi.tiff b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/data/input-test-file-weird-dpi.tiff
-new file mode 100644
-index 0000000000000000000000000000000000000000..75c27dcbe252eef4dc4feb072d570fdf32c76340
-GIT binary patch
-literal 27294
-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
-V_M%36QKP-6(O%SOFN*wL6aelfA>#l5
+literal 20064
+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
 
 literal 0
 HcmV?d00001
 
 diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/tiffutil.sh b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/tiffutil.sh
-index f85d739c1daa..f8e30459d335 100755
+index f8e30459d335..611c5d72726f 100755
 --- a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/tiffutil.sh
 +++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/tests/tiffutil.sh
-@@ -41,6 +41,14 @@ packbits_with_too_many_filenames_fails_with_an_error_body() {
-     atf_check -s exit:1 -o inline:"$expected_message" tiffutil -packbits a.tiff b.tiff
+@@ -590,6 +590,14 @@ no_args_displays_usage_body() {
+     atf_check -s exit:1 -o inline:"$expected_message" tiffutil
  }
  
-+atf_test_case cat_implements_buggy_dpi_handling
-+cat_implements_buggy_dpi_handling_body() {
++atf_test_case supports_big_tiff
++supports_big_tiff_body() {
 +    expected_message="1 image written to out.tiff.\n"
 +    atf_check -s exit:0 -o inline:"$expected_message" tiffutil -cat \
-+        "$(atf_get_srcdir)/data/input-test-file-weird-dpi.tiff"
-+    atf_check -s exit:0 -o ignore tiffcmp "$(atf_get_srcdir)/data/expected-buggy-dpi-image.tiff" out.tiff
++        "$(atf_get_srcdir)/data/input-test-file-bigtiff.tiff"
++    atf_check -s exit:0 -o ignore tiffcmp "$(atf_get_srcdir)/data/expected-bigtiff-image.tiff" out.tiff
 +}
 +
- atf_test_case cat_with_one_file_writes_out_tiff_with_copy_of_file
- cat_with_one_file_writes_out_tiff_with_copy_of_file_body() {
-     expected_message="1 image written to out.tiff.\n"
-@@ -81,7 +89,7 @@ cat_with_multiple_files_issues_warning_if_all_not_same_dimensions_body() {
+ atf_init_test_cases() {
+     atf_add_test_case none_writes_out_tiff_with_no_compression
+     atf_add_test_case none_with_too_many_filenames_fails_with_an_error
+@@ -633,4 +641,6 @@ atf_init_test_cases() {
+ 
+     atf_add_test_case missing_out_filename_treats_out_as_filename
+     atf_add_test_case no_args_displays_usage
++
++    atf_add_test_case supports_big_tiff
  }
- 
- atf_test_case cat_with_multiple_files_does_not_issue_warning_if_point_sizes_are_the_same
--cat_with_multiple_files_issues_warning_if_all_not_same_dimensions_body() {
-+cat_with_multiple_files_does_not_issue_warning_if_point_sizes_are_the_same_body() {
-     expected_message="2 images written to out.tiff.\n"
-     atf_check -s exit:0 -o inline:"$expected_message" tiffutil -cat \
-         "$(atf_get_srcdir)/data/input-test-file.tiff" \
-@@ -102,6 +110,32 @@ cat_with_multiple_files_warning_calculates_points_based_on_72_dpi_body() {
-     atf_check -s exit:0 -o ignore tiffcmp "$(atf_get_srcdir)/data/expected-multi-image-different-dpi-cat-file.tiff" out.tiff
- }
- 
-+atf_test_case cat_with_multiple_files_warning_handles_different_x_and_y_dpi
-+cat_with_multiple_files_warning_handles_different_x_and_y_dpi_body() {
-+    expected_message="Warning: Sizes of concatenated images are not the same; this will lead to problems in choosing the appropriate image in some cases.
-+ Image 1 in file $(atf_get_srcdir)/data/input-test-file.tiff: 64x64 points (64x64 pixels, 72x72 dpi)
-+ Image 1 in file $(atf_get_srcdir)/data/input-test-file-weird-dpi.tiff: 46.08x64 points (64x64 pixels, 100x72 dpi)
-+2 images written to out.tiff.
-+"
-+    atf_check -s exit:0 -o inline:"$expected_message" tiffutil -cat \
-+        "$(atf_get_srcdir)/data/input-test-file.tiff" \
-+        "$(atf_get_srcdir)/data/input-test-file-weird-dpi.tiff"
-+    atf_check -s exit:0 -o ignore tiffcmp "$(atf_get_srcdir)/data/expected-multi-image-weird-dpi-file.tiff" out.tiff
-+}
-+
-+atf_test_case cat_with_multiple_files_warning_handles_noninteger_dpi
-+cat_with_multiple_files_warning_handles_noninteger_dpi_body() {
-+    expected_message="Warning: Sizes of concatenated images are not the same; this will lead to problems in choosing the appropriate image in some cases.
-+ Image 1 in file $(atf_get_srcdir)/data/input-test-file.tiff: 64x64 points (64x64 pixels, 72x72 dpi)
-+ Image 1 in file $(atf_get_srcdir)/data/input-test-file-decimal-dpi.tiff: 6.78735x37.32685 points (64x64 pixels, 678.91x123.45 dpi)
-+2 images written to out.tiff.
-+"
-+    atf_check -s exit:0 -o inline:"$expected_message" tiffutil -cat \
-+        "$(atf_get_srcdir)/data/input-test-file.tiff" \
-+        "$(atf_get_srcdir)/data/input-test-file-decimal-dpi.tiff"
-+    atf_check -s exit:0 -o ignore tiffcmp "$(atf_get_srcdir)/data/expected-multi-image-decimal-dpi-file.tiff" out.tiff
-+}
-+
- atf_test_case cat_with_hidpi_mode_writes_image_with_normalized_dpi
- cat_with_hidpi_mode_writes_image_with_normalized_dpi_body() {
-     expected_message="2 images written to out.tiff.\n"
-@@ -570,10 +604,14 @@ atf_init_test_cases() {
-     atf_add_test_case cat_with_hidpi_mode_issues_warning_when_images_do_not_meet_requirement
-     atf_add_test_case cat_with_hidpi_mode_issues_warning_when_too_few_images
-     atf_add_test_case cat_with_hidpi_mode_issues_warning_when_too_many_images
-+    atf_add_test_case cat_with_multiple_files_does_not_issue_warning_if_point_sizes_are_the_same
- 
-+    atf_add_test_case cat_implements_buggy_dpi_handling
-     atf_add_test_case cat_with_multiple_files_and_multiple_images_writes_out_tiff_with_images_combined_in_one_file
-+    atf_add_test_case cat_with_multiple_files_warning_handles_noninteger_dpi
-     atf_add_test_case cat_with_multiple_files_issues_warning_if_all_not_same_dimensions
-     atf_add_test_case cat_with_multiple_files_warning_calculates_points_based_on_72_dpi
-+    atf_add_test_case cat_with_multiple_files_warning_handles_different_x_and_y_dpi
-     atf_add_test_case cat_with_multiple_files_writes_out_tiff_with_images_combined_in_one_file
-     atf_add_test_case cat_with_size_check_suppressed_does_not_issue_warning
- 
