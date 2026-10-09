@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ty: reapply 0.0.85 update, fix nixos-test-driver
-Date: Fri, 09 Oct 2026 09:50:09 +0000
-Message-ID: <572046.merged.1791539409@nixpkgs.nixlore.dev>
-In-Reply-To: <572046@nixpkgs.nixlore.dev>
-References: <572046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vja: 6.0.3 -> 6.1.1
+Date: Fri, 09 Oct 2026 09:53:54 +0000
+Message-ID: <571873.r5468518220@nixpkgs.nixlore.dev>
+In-Reply-To: <571873@nixpkgs.nixlore.dev>
+References: <571873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572046
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571873#pullrequestreview-5468518220
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as d949eb34ec83a27824cd679544ecfb85fe52ae2a.
+Approved.
+
+Reviewed-by: iv-nn <iv-nn@users.noreply.github.com>
