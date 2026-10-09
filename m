@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/64] python3Packages.hnswlib: use unittestFlags
-Date: Fri, 09 Oct 2026 10:55:57 +0000
-Message-ID: <572090.patch.59cd13e51cad@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/64] python3Packages.june-analytics-python: use unittestFlags
+Date: Fri, 09 Oct 2026 10:55:58 +0000
+Message-ID: <572090.patch.db1cf397b078@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/59cd13e51cadfb1bc089d45d17c5802175677513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/db1cf397b078648ebac801a5715c74e422a98f7f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hnswlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/june-analytics-python/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hnswlib/default.nix b/pkgs/development/python-modules/hnswlib/default.nix
-index f3196685d3bd..c8cfea93f707 100644
---- a/pkgs/development/python-modules/hnswlib/default.nix
-+++ b/pkgs/development/python-modules/hnswlib/default.nix
-@@ -20,9 +20,9 @@ buildPythonPackage {
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
--  unittestFlagsArray = [
--    "tests/python"
--    "--pattern 'bindings_test*.py'"
-+  unittestFlags = [
-+    "--start-directory=tests/python"
-+    "--pattern=bindings_test*.py"
+diff --git a/pkgs/development/python-modules/june-analytics-python/default.nix b/pkgs/development/python-modules/june-analytics-python/default.nix
+index 37d0a4c204c4..f1445dfa8be1 100644
+--- a/pkgs/development/python-modules/june-analytics-python/default.nix
++++ b/pkgs/development/python-modules/june-analytics-python/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage {
+     unittestCheckHook
    ];
  
-   pythonImportsCheck = [ "hnswlib" ];
+-  unittestFlagsArray = [ "june" ];
++  unittestFlags = [ "--start-directory=june" ];
+ 
+   pythonImportsCheck = [ "june" ];
+ 
