@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/modular-services: improve intro
-Date: Fri, 09 Oct 2026 13:31:38 +0000
-Message-ID: <571750.merged.1791552698@nixpkgs.nixlore.dev>
-In-Reply-To: <571750@nixpkgs.nixlore.dev>
-References: <571750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chroncal: 0.10.0 -> 0.13.0
+Date: Fri, 09 Oct 2026 13:35:29 +0000
+Message-ID: <571985.merged.1791552929@nixpkgs.nixlore.dev>
+In-Reply-To: <571985@nixpkgs.nixlore.dev>
+References: <571985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571750
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d8067a5d4af89cf3aca6a4690097de0eec9bcfb.
+Merged into master as 537b6c09a00cd42082887f68e7691566e5de2aa9.
