@@ -1,57 +1,57 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/64] python3Packages.zope-lifecycleevent: use unittestFlags, finalAttrs
-Date: Fri, 09 Oct 2026 10:56:39 +0000
-Message-ID: <572090.patch.b2d272c1d7ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/64] python3Packages.zope-location: use unittestFlags, finalAttrs
+Date: Fri, 09 Oct 2026 10:56:40 +0000
+Message-ID: <572090.patch.185f1fdf9ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <572090@nixpkgs.nixlore.dev>
 References: <572090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/b2d272c1d7ee123253fded1cdbaea689a413bf18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572090/commits/185f1fdf9ae0c9de7c1b105c4b16d20050d37be8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope-lifecycleevent/default.nix     | 10 +++++-----
+ .../python-modules/zope-location/default.nix           | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope-lifecycleevent/default.nix b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
-index 10e880d4a1fe..a9372a93bf62 100644
---- a/pkgs/development/python-modules/zope-lifecycleevent/default.nix
-+++ b/pkgs/development/python-modules/zope-lifecycleevent/default.nix
-@@ -10,7 +10,7 @@
-   zope-testing,
+diff --git a/pkgs/development/python-modules/zope-location/default.nix b/pkgs/development/python-modules/zope-location/default.nix
+index c4d05a2e06ce..394f5a1388bd 100644
+--- a/pkgs/development/python-modules/zope-location/default.nix
++++ b/pkgs/development/python-modules/zope-location/default.nix
+@@ -12,7 +12,7 @@
+   unittestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "zope-lifecycleevent";
+   pname = "zope-location";
    version = "6.0";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "zopefoundation";
-     repo = "zope.lifecycleevent";
+     repo = "zope.location";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-HgxOUseRYc+mkwESUDqauoH2D2E4PL8XxM1C0FC35w8=";
+     hash = "sha256-s7HZda+U87P62elX/KbDp2o9zAplgFVmnedDI/uq2sk=";
    };
  
-@@ -45,15 +45,15 @@ buildPythonPackage rec {
-     zope-testing
-   ];
+@@ -47,15 +47,15 @@ buildPythonPackage rec {
  
--  unittestFlagsArray = [ "src/zope/lifecycleevent" ];
-+  unittestFlags = [ "--start-directory=src/zope/lifecycleevent" ];
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
+-  unittestFlagsArray = [ "src/zope/location/tests" ];
++  unittestFlags = [ "--start-directory=src/zope/location/tests" ];
  
    pythonNamespaces = [ "zope" ];
  
    meta = {
-     homepage = "https://github.com/zopefoundation/zope.lifecycleevent";
-     description = "Object life-cycle events";
--    changelog = "https://github.com/zopefoundation/zope.lifecycleevent/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/zopefoundation/zope.lifecycleevent/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     homepage = "https://github.com/zopefoundation/zope.location/";
+     description = "Zope Location";
+-    changelog = "https://github.com/zopefoundation/zope.location/blob/${src.tag}/CHANGES.rst";
++    changelog = "https://github.com/zopefoundation/zope.location/blob/${finalAttrs.src.tag}/CHANGES.rst";
      license = lib.licenses.zpl21;
      maintainers = [ ];
    };
