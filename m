@@ -1,22 +1,58 @@
-From: "OptimoSupreme" <OptimoSupreme@users.noreply.github.com>
+From: "Jotham-LEC" <Jotham-LEC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-control-center: depend on gdm for the org.gnome.login-screen schema
-Date: Fri, 09 Oct 2026 03:56:59 +0000
-Message-ID: <571973.c6073953879@nixpkgs.nixlore.dev>
-In-Reply-To: <571973@nixpkgs.nixlore.dev>
-References: <571973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] greyline: init at 0.8.8
+Date: Fri, 09 Oct 2026 03:57:56 +0000
+Message-ID: <571974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571973#issuecomment-6073953879
-X-GitHub-Login: OptimoSupreme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571974
+X-GitHub-Login: Jotham-LEC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #561427 was closed, #568876 by @kanru proposes fixing the same symptom from the GDM module, by adding `gdm` to `services.desktopManager.gnome.sessionPath` when `services.fprintd.enable` is set. Thanks @kanru for tracking it down independently to the same `org.gnome.login-screen` lookup in `cc-user-page.c`. I'd still suggest fixing it in the gnome-control-center package rather than in the module:
+[greyline](https://github.com/Jotham-LEC/greyline) is a live world-time desktop wallpaper, a recreation of the IBM/ThinkPad "World Time" Active Desktop. It's essentially a systemd user timer (or `greyline watch`) that renders a PNG once a minute and hands it to the wallpaper tool the desktop already uses.
 
-- `sessionPath` is documented as a last resort ("Note that this should be a last resort; patching the package is preferred (see GPaste)"), and the review on #561427 asked for the g-c-c wrapper, which already carries mutter's schemas the same way: https://github.com/NixOS/nixpkgs/pull/561427#issuecomment-5593272370
-- `sessionPath` does more than expose the schema. Every entry lands in `environment.systemPackages`, and because gdm ships GObject introspection data, `${gdm}/lib` is appended to `LD_LIBRARY_PATH` and `GI_TYPELIB_PATH` for every process in the session (`environment.extraInit` in gnome.nix). The wrapper change only affects Settings.
-- The dependency belongs to the consumer. The Users panel needs this schema whenever it runs, whichever display manager module is configured and whether or not fprintd is enabled. With the wrapper fix the package behaves like upstream in any session; with the module fix it only works when the gdm module, the GNOME module and fprintd are all enabled together.
-- Closure cost is the same in practice: about 22 MB (gdm, xorg-server, plymouth), paths already present on any system running GDM.
+I'm the upstream author for this project.
 
-If an explicit `--prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gdm}"` in `preFixup` is preferred over `gdm` in `buildInputs`, I'm happy to switch to that.
+Packaging notes:
+- Source is the GitHub tag rather than the PyPI sdist, so the full test suite runs (321 passed, 1 skipped), including the check that the browser demo's JS port matches the Python maths (hence `nodejs` in `nativeCheckInputs`).
+- Only `fontconfig` is wrapped onto `PATH` (for `fc-match`). The wallpaper tools (swaybg, swww, hyprpaper, feh, xwallpaper) are deliberately left to the user's session: greyline probes `PATH` and uses whichever one the desktop runs.
+- Upstream also ships a flake with a home-manager module; this PR is just the package.
+
+AI disclosure: the package expression was drafted with Claude Code (Claude Opus 5.5), and both commits carry an `Assisted-by:` trailer. I reviewed the expression myself, and verified it with `nix-build -A greyline`, `nixpkgs-review` and `nix-build lib/tests/maintainers.nix`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571974
+base-commit: 27347cc2965498fa03393739031c9ef8ecd72c0a
