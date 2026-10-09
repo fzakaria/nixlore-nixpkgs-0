@@ -1,19 +1,16 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: 0.4.1 -> 0.4.2
-Date: Fri, 09 Oct 2026 16:19:51 +0000
-Message-ID: <572171.r5472636610@nixpkgs.nixlore.dev>
-In-Reply-To: <572171@nixpkgs.nixlore.dev>
-References: <572171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microkit-sdk: init at 2.3.1
+Date: Fri, 09 Oct 2026 16:24:27 +0000
+Message-ID: <572133.c6084905339@nixpkgs.nixlore.dev>
+In-Reply-To: <572133@nixpkgs.nixlore.dev>
+References: <572133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572171#pullrequestreview-5472636610
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572133#issuecomment-6084905339
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Thanks for offering help!
+I'll fix it and call you for review once it's ready
