@@ -1,24 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "opdavies" <opdavies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {maintainers,lib}/upgradeGroups: init
-Date: Fri, 09 Oct 2026 20:58:42 +0000
-Message-ID: <572185.c6089148671@nixpkgs.nixlore.dev>
-In-Reply-To: <572185@nixpkgs.nixlore.dev>
-References: <572185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-textobj-xmlattr: init at 0.1.1
+Date: Fri, 09 Oct 2026 21:00:09 +0000
+Message-ID: <572240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572185#issuecomment-6089148671
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572240
+X-GitHub-Login: opdavies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose that _would_ be slightly more intuitive? How about this: we declare anything under the `anonymous-` prefix reserved, and then have a helper in `lib` that can generate an anonymous update group:
+## Description
 
-```nix
-meta = {
-    ...
-   updateGroup = lib.anonymousUpdateGroup "asdf"; # Resolves to { name = "anonymous-asdf"; prTitle = ... }
-}
-```
+Adds [vim-textobj-xmlattr](https://github.com/whatyouhide/vim-textobj-xmlattr), a vim-textobj-user text object for XML/HTML attributes. It pairs with the already-packaged `vim-textobj-user`-family plugins (`vim-textobj-entire`, `vim-textobj-line`, `vim-textobj-user`).
 
-with some reasonably sane default `prTitle`?
+Note: the pinned tag (0.1.1) predates HEAD (2026-07) only slightly; a follow-up update will move it forward.
+
+## Things done
+
+- Built on platform(s): x86_64-linux
+- Locally tested: `nix build .#vimPlugins.vim-textobj-xmlattr` produces a working plugin; text object works in a real Neovim session
+- Adds a plugin to the vimPlugins set
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572240
+base-commit: 763c0d790c495678c4bef19faacd0299269c79cb
