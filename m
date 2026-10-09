@@ -1,23 +1,30 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Refactor/readme and stylesheet
-Date: Fri, 09 Oct 2026 16:34:04 +0000
-Message-ID: <572065.rc4232348115@nixpkgs.nixlore.dev>
-In-Reply-To: <572065.patch.ec1851cf9972@nixpkgs.nixlore.dev>
-References: <572065@nixpkgs.nixlore.dev> <572065.patch.ec1851cf9972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: 0.4.1 -> 0.4.2
+Date: Fri, 09 Oct 2026 16:34:45 +0000
+Message-ID: <572171.c6085070301@nixpkgs.nixlore.dev>
+In-Reply-To: <572171@nixpkgs.nixlore.dev>
+References: <572171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065#discussion_r4232348115
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572171#issuecomment-6085070301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -466,6 +246,118 @@ Checklist:
->  - Nix types aren't in code spans, because they are not code
->  - Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
->  
-> +
-> +## Syntax
+@saschagrunert wants to merge this PR.
 
-I like that you moved the syntax part to the bottom of the file. We can make that a seperate file later.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
