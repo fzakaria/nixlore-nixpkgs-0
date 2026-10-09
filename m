@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiddler-everywhere: 8.0.2 -> 8.2.0
-Date: Fri, 09 Oct 2026 13:52:45 +0000
-Message-ID: <571734.merged.1791553965@nixpkgs.nixlore.dev>
-In-Reply-To: <571734@nixpkgs.nixlore.dev>
-References: <571734@nixpkgs.nixlore.dev>
+Subject: Re: hickory-dns: v0.26.3 failing to build due to unit tests failing
+Date: Fri, 09 Oct 2026 13:54:11 +0000
+Message-ID: <571884.c6082332681@nixpkgs.nixlore.dev>
+In-Reply-To: <571884@nixpkgs.nixlore.dev>
+References: <571884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571734
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571884#issuecomment-6082332681
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdb083c1ea3f4728c729a261eba8be6917456188.
+Thanks Adam, you beat me to it! ❤️
