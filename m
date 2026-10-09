@@ -1,32 +1,24 @@
-From: "Oliver Davies" <339813+opdavies@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vim/plugins/vim-plugin-names
-Date: Fri, 09 Oct 2026 21:00:23 +0000
-Message-ID: <572242.patch.2dcc500eb431@nixpkgs.nixlore.dev>
-In-Reply-To: <572242@nixpkgs.nixlore.dev>
-References: <572242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python315: 3.15.0rc2 -> 3.15.0
+Date: Fri, 09 Oct 2026 21:00:35 +0000
+Message-ID: <572243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572242/commits/2dcc500eb4319fcf294986af28bfc6dc0490f627
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Perchun Pak <github@perchun.it>
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #572238.
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 41befcdc7f4e..9616742c6a0c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -6,7 +6,7 @@ https://github.com/chrisbra/CheckAttach/,,
- https://github.com/vim-scripts/Colour-Sampler-Pack/,,
- https://github.com/CopilotC-Nvim/CopilotChat.nvim/,,
- https://github.com/whonore/Coqtail/,,
--https://github.com/cvigilv/denote.nvim/,main,
-+https://github.com/cvigilv/denote.nvim/,,
- https://github.com/vim-scripts/DoxygenToolkit.vim/,,
- https://github.com/numToStr/FTerm.nvim/,,
- https://github.com/antoinemadec/FixCursorHold.nvim/,,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572243
+base-commit: 8da1c068c4e775d87a452f5f1aa71f43b9c99c2a
