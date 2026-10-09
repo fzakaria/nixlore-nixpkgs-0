@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyatspi: 2.58.1 -> 2.58.2
-Date: Fri, 25 Sep 2026 14:51:03 +0000
-Message-ID: <503000.reopened.1790347863@nixpkgs.nixlore.dev>
-In-Reply-To: <503000@nixpkgs.nixlore.dev>
-References: <503000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: avoid crashing when fds are closed by using `log::`
+Date: Fri, 09 Oct 2026 20:30:49 +0000
+Message-ID: <503032.c6088751742@nixpkgs.nixlore.dev>
+In-Reply-To: <503032@nixpkgs.nixlore.dev>
+References: <503032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503000
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503032#issuecomment-6088751742
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing this since the alternative implementation in #506897 was merged :confetti_ball:
