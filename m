@@ -1,17 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "har7an" <har7an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Wed, 07 Oct 2026 23:41:36 +0000
-Message-ID: <543971.r5449715097@nixpkgs.nixlore.dev>
-In-Reply-To: <543971@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: Mention more shell functions in `stdenv`
+Date: Fri, 09 Oct 2026 15:05:26 +0000
+Message-ID: <543787.c6083577837@nixpkgs.nixlore.dev>
+In-Reply-To: <543787@nixpkgs.nixlore.dev>
+References: <543787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#pullrequestreview-5449715097
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543787#issuecomment-6083577837
+X-GitHub-Login: har7an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Hi, thanks for the review! Just a quick update: I attempted to incorporate your feedback and while doing that I figured I might as well describe *how* to run the examples I'm showing. I'm still working on that, but it may take a few more days. I haven't forgotten though!
