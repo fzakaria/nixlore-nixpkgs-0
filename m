@@ -1,35 +1,83 @@
 From: "Kyle Huang" <kyle@thekylehuang.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add thekylehuang
-Date: Fri, 09 Oct 2026 13:13:34 +0000
-Message-ID: <572123.patch.3151d33add7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rgfw: init at 1.8.1
+Date: Fri, 09 Oct 2026 13:13:35 +0000
+Message-ID: <572123.patch.219ae405ce16@nixpkgs.nixlore.dev>
 In-Reply-To: <572123@nixpkgs.nixlore.dev>
 References: <572123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572123/commits/3151d33add7c0881fb064d948b04b644a2b030f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572123/commits/219ae405ce16170ffed5c0f4bb9658947b7b92c0
 X-GitHub-Login: thekylehuang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/rg/rgfw/package.nix | 58 ++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/rg/rgfw/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f296a993138a..43afd3de8183 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29175,6 +29175,12 @@
-     githubId = 39405421;
-     keys = [ { fingerprint = "B216 7B33 E248 097F D82A  991D C94D 589A 4D0D CDD2"; } ];
-   };
-+  thekylehuang = {
-+    name = "T. K. Huang";
-+    email = "kyle@thekylehuang.org";
-+    github = "thekylehuang";
-+    githubId = 169869827;
+diff --git a/pkgs/by-name/rg/rgfw/package.nix b/pkgs/by-name/rg/rgfw/package.nix
+new file mode 100644
+index 000000000000..88652970df77
+--- /dev/null
++++ b/pkgs/by-name/rg/rgfw/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  copyPkgconfigItems,
++  makePkgconfigItem,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rgfw";
++  version = "1.8.1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ColleagueRiley";
++    repo = "RGFW";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-QHgs1JVv+aCs9HOd7leTS7fmKNN4uaoYgb67rZZVncA=";
 +  };
-   thelegy = {
-     email = "mail+nixos@0jb.de";
-     github = "thelegy";
++
++  nativeBuildInputs = [ copyPkgconfigItems ];
++
++  pkgconfigItems = [
++    (makePkgconfigItem rec {
++      name = "rgfw";
++      inherit (finalAttrs) version;
++      inherit (finalAttrs.meta) description;
++      cflags = [ "-I${variables.includedir}" ];
++      variables = rec {
++        prefix = "${placeholder "out"}";
++        includedir = "${prefix}/include";
++      };
++    })
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 RGFW.h $out/include/RGFW.h
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A lightweight single-header cross-platform library for general windowing";
++    homepage = "https://github.com/ColleagueRiley/RGFW";
++    changelog = "https://github.com/ColleagueRiley/RGFW/blob/${finalAttrs.src.rev}/CHANGELOG";
++    license = lib.licenses.zlib;
++    maintainers = with lib.maintainers; [ thekylehuang ];
++    platforms = lib.platforms.all;
++  };
++})
