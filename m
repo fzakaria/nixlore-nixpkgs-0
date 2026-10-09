@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparse: 0.6.4-unstable-2024-02-03 -> 0.6.5-rc1-unstable-2025-12-18
-Date: Fri, 09 Oct 2026 23:36:08 +0000
-Message-ID: <568612.merged.1791588968@nixpkgs.nixlore.dev>
-In-Reply-To: <568612@nixpkgs.nixlore.dev>
-References: <568612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-language-platform: 2026-01-15 -> 2026-08-10
+Date: Fri, 09 Oct 2026 23:36:25 +0000
+Message-ID: <568661.merged.1791588985@nixpkgs.nixlore.dev>
+In-Reply-To: <568661@nixpkgs.nixlore.dev>
+References: <568661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568661
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b53c455fb26dfc6bbcbcdd205694533ee58236d.
+Merged into master as 4973476eed2e254172e6764641ee51aeb52e81c6.
