@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imap-tools: 1.15.0 -> 1.15.1
-Date: Fri, 09 Oct 2026 19:18:56 +0000
-Message-ID: <572222.patch.48e95ca67124@nixpkgs.nixlore.dev>
-In-Reply-To: <572222@nixpkgs.nixlore.dev>
-References: <572222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.5 -> 0.12.6
+Date: Fri, 09 Oct 2026 19:19:54 +0000
+Message-ID: <572220.r5474402028@nixpkgs.nixlore.dev>
+In-Reply-To: <572220@nixpkgs.nixlore.dev>
+References: <572220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572222/commits/48e95ca67124e6d548c14453634d8f9d9795b002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572220#pullrequestreview-5474402028
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index a7d349b0d16f..a832f1ffd898 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "imap-tools";
--  version = "1.15.0";
-+  version = "1.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ikvk";
-     repo = "imap_tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AnAplrYjqy9K/GagiDgmExnOL9poEQ7Ksjyv8QdATIE=";
-+    hash = "sha256-4TAO3sxsTtvF/JYpltMjM4LHGlbUZfU8P/x4LSExwFY=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, and this PR causes 506 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
