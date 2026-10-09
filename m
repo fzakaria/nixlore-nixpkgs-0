@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 7.2.8 -> 7.2.9, _64gram: 1.2.8 -> 1.2.10
-Date: Fri, 09 Oct 2026 11:39:39 +0000
-Message-ID: <572081.c6080120082@nixpkgs.nixlore.dev>
-In-Reply-To: <572081@nixpkgs.nixlore.dev>
-References: <572081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glances: 4.5.6 -> 4.5.7
+Date: Fri, 09 Oct 2026 11:42:13 +0000
+Message-ID: <572079.r5469545308@nixpkgs.nixlore.dev>
+In-Reply-To: <572079@nixpkgs.nixlore.dev>
+References: <572079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572081#issuecomment-6080120082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572079#pullrequestreview-5469545308
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-572081-to-release-26.05 origin/release-26.05
-cd .worktree/backport-572081-to-release-26.05
-git switch --create backport-572081-to-release-26.05
-git cherry-pick -x 3a528410bca54889c0ab7cccde71993b5e86bbab e66bdc0ac0f6296ae3f76e7e00feb537bdc4df7e 06a381247f38651455f0c8e500f59116142bd9f7
-```
+Reviewed-by: k0ral <k0ral@users.noreply.github.com>
