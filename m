@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.57 -> 0.4.58
-Date: Fri, 09 Oct 2026 07:48:04 +0000
-Message-ID: <571945.merged.1791532084@nixpkgs.nixlore.dev>
-In-Reply-To: <571945@nixpkgs.nixlore.dev>
-References: <571945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0.6.0 -> 0.7.0
+Date: Fri, 09 Oct 2026 07:49:44 +0000
+Message-ID: <572032.c6076777819@nixpkgs.nixlore.dev>
+In-Reply-To: <572032@nixpkgs.nixlore.dev>
+References: <572032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571945
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572032#issuecomment-6076777819
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8e6cc1670b7e7d44777acc896f3f7b2dd5795a9.
+Thx, currently building and testing on darwin
