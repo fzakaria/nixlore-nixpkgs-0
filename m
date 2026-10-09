@@ -1,50 +1,24 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: 0.6.0 -> 0.7.0
-Date: Fri, 09 Oct 2026 08:42:04 +0000
-Message-ID: <572058.patch.237f19753594@nixpkgs.nixlore.dev>
-In-Reply-To: <572058@nixpkgs.nixlore.dev>
-References: <572058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mmdbctl: 1.4.10 -> 1.5.0
+Date: Fri, 09 Oct 2026 08:43:15 +0000
+Message-ID: <572059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572058/commits/237f1975359484ec77da46be521016457de5b259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572059
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/servo/servo/releases/tag/v0.7.0
-Diff: https://github.com/servo/servo/compare/v0.6.0...v0.7.0
-(cherry picked from commit c1658a929ef62b704ed760800f863649f91e128e)
----
- pkgs/by-name/se/servo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571954.
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 907d8d3da0f3..9643c7266b00 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -69,13 +69,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "servo";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-inhpSzLQExTD5VT7hCzoycYMa2U4oZv8fz7NhZAlP2I=";
-+    hash = "sha256-blDr9zZHHAGqK8Eoh0ixazeUDZKr2T1El7Y5k2axXcc=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-hjea0ze+GO3i+x1HZxSpWfXc57kvVVjmTWl2ytQYxco=";
-+  cargoHash = "sha256-3jUZNiESi9zYFQAbf1dYmHVgHNzmD2aY2CuS8K7SxEY=";
- 
-   postPatch = ''
-     # The mozjs crates all use cbindgen with `cargo metadata` invocations,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572059
+base-commit: a5181b81614d6ca7bda6f9e0a4ffb46391816513
