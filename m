@@ -1,21 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release 26.05] peertube: 8.2.4 -> 8.3.1;
-Date: Fri, 09 Oct 2026 14:51:57 +0000
-Message-ID: <568218.c6083340519@nixpkgs.nixlore.dev>
-In-Reply-To: <568218@nixpkgs.nixlore.dev>
-References: <568218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.ogr_fdw: init at 1.1.9
+Date: Fri, 09 Oct 2026 15:59:35 +0000
+Message-ID: <568163.rc4232052907@nixpkgs.nixlore.dev>
+In-Reply-To: <568163.rc4172801834@nixpkgs.nixlore.dev>
+References: <568163@nixpkgs.nixlore.dev> <568163.rc4172801834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568218#issuecomment-6083340519
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568163#discussion_r4232052907
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we somehow make nixpkgs users aware of the manual migration steps they need to do?
-> 
-> > Nixpkgs Release Notes
-> > 
-> > * [ ]  Package update: when the change is major or breaking.
+> diff --git a/pkgs/servers/sql/postgresql/ext/ogr_fdw.nix b/pkgs/servers/sql/postgresql/ext/ogr_fdw.nix
 
-The best approach is to backport security patch to version 8.2 . Bumping incompatible version in stable should be only last option. But it really depends on whether we are able to find and apply required patch. If not, it will be better to upgrade rather than having insecure version in stable.
+If you go with a patch in here, then it should either be a local copy or a stable commit of upstream's repo. Linking the PR number is not stable, once you push to that PR again, the hash will fail.
+
+Using the commit hash of that is *somewhat* stable, because GitHub effectively does not clean up orphaned commits after a rebase, but IIRC the contribution guidelines still suggest not to do that, but only fetch patches from already-merged PRs instead.
+
+Thus, I suggest to go with a substitute `--replace-fail` here.
