@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "silicalet" <silicalet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: genymotion.src
-Date: Thu, 08 Oct 2026 21:15:19 +0000
-Message-ID: <563400.closed.1791494119@nixpkgs.nixlore.dev>
-In-Reply-To: <563400@nixpkgs.nixlore.dev>
-References: <563400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlink-cli: init at 0.1.18
+Date: Fri, 09 Oct 2026 12:13:50 +0000
+Message-ID: <563077.c6080654888@nixpkgs.nixlore.dev>
+In-Reply-To: <563077@nixpkgs.nixlore.dev>
+References: <563077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563077#issuecomment-6080654888
+X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 would you like to review?
