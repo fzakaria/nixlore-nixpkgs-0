@@ -1,20 +1,48 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-gtk: fix tray icons
-Date: Fri, 09 Oct 2026 06:19:26 +0000
-Message-ID: <571637.c6075535050@nixpkgs.nixlore.dev>
-In-Reply-To: <571637@nixpkgs.nixlore.dev>
-References: <571637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.14.1 -> 1.14.3
+Date: Fri, 09 Oct 2026 06:20:07 +0000
+Message-ID: <572020.c6075543014@nixpkgs.nixlore.dev>
+In-Reply-To: <572020@nixpkgs.nixlore.dev>
+References: <572020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571637#issuecomment-6075535050
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572020#issuecomment-6075543014
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream code seems to have a comment saying that using the icon names alone doesn't work outside of KDE. Have you tested this in other environments? If not, a safer approach might be to replace the paths to absolute paths under `$out`.
+## :white_check_mark: `nixpkgs-review` result
 
-为什么不是上游搞错了，其实不存在这种问题呢。我观察 waybar 托盘模块的日志，托盘应用们都是提供图标名而不是一个硬编码路径，这十分合理，根据 xdg 图标主题规范应用应在规范的路径下查找图标和主题，这是图标主题能够工作的根本机制。总之我不想把上游的错误做法带到 nixos 中来。
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
 
-English translation：
-Why isn’t it that upstream is mistaken and this issue doesn’t actually exist? From observing the logs of Waybar’s tray module, tray‑applications all provide icon names rather than hard‑coded paths. This makes perfect sense. Per the XDG Icon Theme specification, applications are supposed to look up icons and themes in the standard locations — this is the fundamental mechanism that makes icon theming work. In short, I do not want to carry over upstream’s flawed approach into NixOS.
+Command: `nixpkgs-review pr 572020 -p sing-box -p sing-box.tests`
+Commit: [`650cf358d621896e333ddfaa5a5f78ec298f8b50`](https://github.com/NixOS/nixpkgs/commit/650cf358d621896e333ddfaa5a5f78ec298f8b50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/650cf358d621896e333ddfaa5a5f78ec298f8b50..pull/572020/head))
+Merge: [`3247d642206445e38dc10c772659686f52fa33f2`](https://github.com/NixOS/nixpkgs/commit/3247d642206445e38dc10c772659686f52fa33f2)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/37892145175/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sing-box
+:grey_question: 1 package not supported on this runner:
+
+- sing-box.tests.sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sing-box
