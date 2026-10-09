@@ -1,62 +1,46 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdbscan: 0.8.41 -> 0.8.44
-Date: Tue, 06 Oct 2026 10:09:22 +0000
-Message-ID: <526159.r5426837827@nixpkgs.nixlore.dev>
-In-Reply-To: <526159@nixpkgs.nixlore.dev>
-References: <526159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygobject3: add option to build without cairo; networkd-dispatcher: use pygobject3 without cairo
+Date: Fri, 09 Oct 2026 03:13:39 +0000
+Message-ID: <526138.c6073499938@nixpkgs.nixlore.dev>
+In-Reply-To: <526138@nixpkgs.nixlore.dev>
+References: <526138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526159#pullrequestreview-5426837827
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526138#issuecomment-6073499938
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Picked a random open PR to review: I try to review at least one PR for every one I open.)
+## :white_check_mark: `nixpkgs-review` result
 
-## Commentary
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-~My build is ongoing, but – based on <https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-updates> – I think this can't be merged until and unless someone volunteers to maintain the package. I don't think I'm a sensible person to do that.~
+Command: `nixpkgs-review pr 526138 -p python3Packages.pygobject3 -p networkd-dispatcher`
+Commit: [`8268a14c5c1610213af1eb84c1a46fd253184c49`](https://github.com/NixOS/nixpkgs/commit/8268a14c5c1610213af1eb84c1a46fd253184c49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8268a14c5c1610213af1eb84c1a46fd253184c49..pull/526138/head))
+Merge: [`040abaf91d3af91fbb7fedc7e222ac9cb5215e9d`](https://github.com/NixOS/nixpkgs/commit/040abaf91d3af91fbb7fedc7e222ac9cb5215e9d)
 
-**Edit**: Per #570838 my current understanding is that package updates _don't_ require a maintainer to be listed, in which case this is good to merge.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/37849511962/attempts/1
 
-## [Package update review checklist](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-updates):
+---
+### `x86_64-linux`
 
-Checklist
-- [x] Package versioning matches [guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning)
-- [x] Package name meets [guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
-- [x] Maintainers notified *(no maintainers = no-op)*
-- [x] Metadata meets [guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes)
-    - [x] Description (one sentence, no leading definite article, no package name, no terminal punctuation, factual) *slightly dubious, but I think expanding the package name acronym is worthwhile*
-    - [x] License (set and matches upstream)
-    - [x] Source provenance (set if not building from source)
-    - [x] Main program (set if appropriate)
-    - [ ] Maintainers set
-- [x] Verify any changes to upstream source *N/A*
-- [x] Non-trivial packaging decisions documented *N/A*
-- [x] Patches upstreamed where possible *N/A*
-- [x] Typo &c. check
-- [x] Checked with [`npb`](https://github.com/samestep/npb)
-- [x] Executables verified *N/A*
+  :white_check_mark: 2 packages built:
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · aa48d347080940b8a2b8d2f48228674e280a3514 → ad5020f54c7877ce0286fcfe443be04af4933b97
+- python3Packages.pygobject3
+- networkd-dispatcher
 
-Expand this for a reproducible command.
-```sh
-npb --base aa48d347080940b8a2b8d2f48228674e280a3514 --head ad5020f54c7877ce0286fcfe443be04af4933b97 -s aarch64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
+---
 ### `aarch64-linux`
 
-✅ → ✅ · 2 packages
-- `python313Packages.hdbscan`
-- `python314Packages.hdbscan`
+  :white_check_mark: 2 packages built:
 
-<small>[My Nixpkgs reviewing templates](https://gist.github.com/me-and/a936c8a1b6f515d0fa261383e8344538)</small>
+- python3Packages.pygobject3
+- networkd-dispatcher
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.pygobject3
