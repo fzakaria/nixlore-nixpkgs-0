@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microkit-sdk: init at 2.3.1
-Date: Fri, 09 Oct 2026 15:33:03 +0000
-Message-ID: <572133.rc4231809858@nixpkgs.nixlore.dev>
-In-Reply-To: <572133.patch.acfa8d94bc2a@nixpkgs.nixlore.dev>
-References: <572133@nixpkgs.nixlore.dev> <572133.patch.acfa8d94bc2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcraft: init at 0.7.0
+Date: Fri, 09 Oct 2026 15:33:17 +0000
+Message-ID: <572121.rc4231811929@nixpkgs.nixlore.dev>
+In-Reply-To: <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
+References: <572121@nixpkgs.nixlore.dev> <572121.patch.b33ffc74d406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572133#discussion_r4231809858
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572121#discussion_r4231811929
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microkit-sdk/package.nix b/pkgs/by-name/mi/microkit-sdk/package.nix
-> @@ -0,0 +1,234 @@
+> diff --git a/pkgs/by-name/gr/gridcraft/package.nix b/pkgs/by-name/gr/gridcraft/package.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> +  );
+> +  ];
 > +
-> +  crossCompilers = {
-> +    aarch64 = pkgsCross.aarch64-embedded.stdenv.cc;
-> +    riscv64 = pkgsCross.riscv64-embedded.stdenv.cc;
-> +    x86_64 = pkgsCross.x86_64-embedded.stdenv.cc;
-> +  };
-> +
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    install -Dm644 packaging/linux/ai.storyteller.gridcraft.desktop -t $out/share/applications
+> +    install -Dm644 packaging/linux/ai.storyteller.gridcraft.mime.xml $out/share/mime/packages/ai.storyteller.gridcraft.xml
+> +    mkdir -p $out/share/icons
+> +    cp -R assets/app-icon/hicolor $out/share/icons/
+> +  '';
 
-pkgsCross should not be named in any package definitions that are reachable from release.nix
+can you use makeDesktopItem like @Skyb0rg007 suggested in another related pr
