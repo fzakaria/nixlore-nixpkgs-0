@@ -1,19 +1,17 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antiword: 0.37 -> 0.37-unstable-2026-06-03
-Date: Fri, 09 Oct 2026 09:56:27 +0000
-Message-ID: <565374.r5468544397@nixpkgs.nixlore.dev>
-In-Reply-To: <565374@nixpkgs.nixlore.dev>
-References: <565374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipmunk: 7.0.3 -> 7.0.3-unstable-2026-01-08
+Date: Fri, 09 Oct 2026 09:58:08 +0000
+Message-ID: <565373.rc4228898019@nixpkgs.nixlore.dev>
+In-Reply-To: <565373.rc4221267253@nixpkgs.nixlore.dev>
+References: <565373@nixpkgs.nixlore.dev> <565373.rc4221267253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565374#pullrequestreview-5468544397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565373#discussion_r4228898019
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ch/chipmunk/package.nix b/pkgs/by-name/ch/chipmunk/package.nix
 
-LGTM
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+oh rip. even with outputs = ["out' "bin"]?
