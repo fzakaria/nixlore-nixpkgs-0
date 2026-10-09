@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 11.11.0 -> 11.11.1
-Date: Fri, 09 Oct 2026 14:48:07 +0000
-Message-ID: <571983.r5471629765@nixpkgs.nixlore.dev>
-In-Reply-To: <571983@nixpkgs.nixlore.dev>
-References: <571983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: clean up `checkFlags`
+Date: Fri, 09 Oct 2026 14:53:20 +0000
+Message-ID: <571858.c6083364779@nixpkgs.nixlore.dev>
+In-Reply-To: <571858@nixpkgs.nixlore.dev>
+References: <571858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571983#pullrequestreview-5471629765
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571858#issuecomment-6083364779
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+@ofborg build nodejs.passthru.tests
