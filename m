@@ -1,43 +1,80 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] stfl: use the target's ar and ranlib whenever cross-compiling
-Date: Fri, 09 Oct 2026 04:39:21 +0000
-Message-ID: <571984.patch.93aa7c0db524@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] chickenPackages.chicken: enable parallel building, structured attrs and multiple outputs
+Date: Fri, 09 Oct 2026 04:39:22 +0000
+Message-ID: <571984.patch.43f775b24128@nixpkgs.nixlore.dev>
 In-Reply-To: <571984@nixpkgs.nixlore.dev>
 References: <571984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984/commits/93aa7c0db5247e5a2a677ab246718958ac972324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984/commits/43f775b2412849275ca7811610e5e9a3cf8d8536
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They were only substituted when building statically, so cross builds of
-the shared library still ran the build platform's archiver.
----
- pkgs/by-name/st/stfl/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Parallel installation remains disabled though, since it does not work in
+all scenarios.
 
-diff --git a/pkgs/by-name/st/stfl/package.nix b/pkgs/by-name/st/stfl/package.nix
-index 7334b5ba4d7d..2b3a56c760ac 100644
---- a/pkgs/by-name/st/stfl/package.nix
-+++ b/pkgs/by-name/st/stfl/package.nix
-@@ -40,12 +40,14 @@ stdenv.mkDerivation {
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     sed -i s/-soname/-install_name/ Makefile
-   ''
--  # upstream builds shared library unconditionally. Also, it has no
--  # support for cross-compilation.
--  + lib.optionalString stdenv.hostPlatform.isStatic ''
--    sed -i 's/all:.*/all: libstfl.a stfl.pc/' Makefile
-+  # upstream has no support for cross-compilation.
-+  + lib.optionalString (!lib.systems.equals stdenv.hostPlatform stdenv.buildPlatform) ''
-     sed -i 's/\tar /\t${stdenv.cc.targetPrefix}ar /' Makefile
-     sed -i 's/\tranlib /\t${stdenv.cc.targetPrefix}ranlib /' Makefile
-+  ''
-+  # upstream builds shared library unconditionally.
-+  + lib.optionalString stdenv.hostPlatform.isStatic ''
-+    sed -i 's/all:.*/all: libstfl.a stfl.pc/' Makefile
-     sed -i '/install -m 644 libstfl.so./d' Makefile
-     sed -i '/ln -fs libstfl.so./d' Makefile
-   '';
+Splitting out the documentation saves space in a deployment of chicken,
+since we no longer need docs on the machine.
+---
+ doc/languages-frameworks/chicken.section.md     |  7 +++++++
+ .../compilers/chicken/common/chicken.nix        | 17 +++++++++++++++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
+index f93b2b0199e0..e284b0c586e5 100644
+--- a/doc/languages-frameworks/chicken.section.md
++++ b/doc/languages-frameworks/chicken.section.md
+@@ -48,6 +48,13 @@ might write:
+ Both `chicken` and its eggs have a setup hook which configures the environment
+ variables `CHICKEN_INCLUDE_PATH` and `CHICKEN_REPOSITORY_PATH`.
+ 
++What compiled programs use at run time is kept apart from what is only used to
++build them, so that they can be deployed without the rest:
++
++* `chicken` puts `libchicken` and the repository of its core modules in its
++  `lib` output, which is all that programs refer to. Its tools and headers,
++  which refer to the C compiler, are in `out`.
++
+ ## Updating Eggs {#sec-chicken-updating-eggs}
+ 
+ For CHICKEN 5 and 6, the egg set is generated from upstream's list of latest
+diff --git a/pkgs/development/compilers/chicken/common/chicken.nix b/pkgs/development/compilers/chicken/common/chicken.nix
+index 72f0637083f3..87383eaaae71 100644
+--- a/pkgs/development/compilers/chicken/common/chicken.nix
++++ b/pkgs/development/compilers/chicken/common/chicken.nix
+@@ -55,9 +55,20 @@ stdenv.mkDerivation (finalAttrs: {
+   # phase.
+   dontConfigure = true;
+ 
++  # Compiled programs link to libchicken, which records where the runtime's
++  # repository and data are, so those go to the lib output, and programs refer
++  # to that alone. The rest refers to the C compiler, by chicken-config.h.
++  outputs = [
++    "out"
++    "lib"
++  ];
++
+   makeFlags = [
+     "PLATFORM=${platform}"
+     "PREFIX=$(out)"
++    "LIBDIR=$(lib)/lib"
++    "DATADIR=$(lib)/share/chicken"
++    "DOCDIR=$(out)/share/chicken/doc"
+     "C_COMPILER=$(CC)"
+     "CXX_COMPILER=$(CXX)"
+   ]
+@@ -79,6 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
+     darwin.autoSignDarwinBinariesHook
+   ];
+ 
++  __structuredAttrs = true;
++  enableParallelBuilding = true;
++  # On platforms that need relinking, the install-bin target deletes
++  # libchicken.so and relinks it, racing with install-libs, which installs it.
++  enableParallelInstalling = false;
++
+   # Neither release's test suite survives the Darwin sandbox, for a different
+   # reason each: CHICKEN 5's runtests.sh drives the compiler through
+   # /usr/bin/env, which the sandbox denies, and CHICKEN 6's csc tests run
