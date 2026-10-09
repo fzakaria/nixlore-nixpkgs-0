@@ -1,19 +1,26 @@
-From: "vomba" <vomba@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kubernetes-helmPlugins: add helm-secrets-getter and post-renderer
-Date: Fri, 09 Oct 2026 11:19:42 +0000
-Message-ID: <550436.c6079832895@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 11:19:45 +0000
+Message-ID: <550436.r5469339940@nixpkgs.nixlore.dev>
 In-Reply-To: <550436@nixpkgs.nixlore.dev>
 References: <550436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436#issuecomment-6079832895
-X-GitHub-Login: vomba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550436#pullrequestreview-5469339940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yurrriq Would you review this Helm 4 plugin packaging when you have time? The refresh updates the CLI, getter, and post-renderer together to 4.7.9. The getter/post-renderer capabilities are still missing from master; #531207 only updates the existing CLI package.
+Thanks for contributing to the documentation
 
-The PR description contains refreshed build and smoke evidence, including encrypted `secrets://` values and `--evaluate-templates`. This remains a draft pending human review of the refreshed contribution under the automation/AI policy. No Darwin rebuild is claimed. A formal review request is not permitted for this account, so this mention is the review invitation.
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Disclosure: this comment and the refresh were assisted by omp using OpenAI GPT-6.1-sol (`openai-codex/gpt-6.1-sol`).
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
