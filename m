@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.8 -> 1.26.9
-Date: Fri, 09 Oct 2026 17:29:51 +0000
-Message-ID: <571809.r5473305278@nixpkgs.nixlore.dev>
-In-Reply-To: <571809@nixpkgs.nixlore.dev>
-References: <571809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-esr-bin-unwrapped: 153.3.1esr -> 153.4.0esr
+Date: Fri, 09 Oct 2026 17:33:33 +0000
+Message-ID: <571805.merged.1791567213@nixpkgs.nixlore.dev>
+In-Reply-To: <571805@nixpkgs.nixlore.dev>
+References: <571805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571809#pullrequestreview-5473305278
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571805
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-rebased onto the {release,staging}-26.05 merge base, and built `go_1_26` and `go_1_26.tests` on the three major platforms. seems fine.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into release-26.05 as 23d31cf35b82873a7d42288331d0893d7d99b28d.
