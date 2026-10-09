@@ -1,15 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alerta-server: drop
-Date: Fri, 09 Oct 2026 07:47:31 +0000
-Message-ID: <571339.c6076748855@nixpkgs.nixlore.dev>
-In-Reply-To: <571339@nixpkgs.nixlore.dev>
-References: <571339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photocraft: init at 0.16.0
+Date: Fri, 09 Oct 2026 07:53:33 +0000
+Message-ID: <571418.r5467133673@nixpkgs.nixlore.dev>
+In-Reply-To: <571418@nixpkgs.nixlore.dev>
+References: <571418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571339#issuecomment-6076748855
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571418#pullrequestreview-5467133673
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated alerta and picked up maintenance: https://github.com/NixOS/nixpkgs/pull/572038
+Changes requested.
+
+Last few comments -- otherwise looks good!
+
+Someone else could maybe argue to use `autopatchelfHook` and/or `makeBinaryWrapper` but I'm not sure when those are actually useful vs just alternative ways of doing the same thing.
