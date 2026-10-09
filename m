@@ -1,72 +1,38 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxpwa-unwrapped: 2.20.0 -> 2.20.1
-Date: Fri, 09 Oct 2026 19:36:26 +0000
-Message-ID: <572226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxpwa-unwrapped: 2.20.0 -> 2.20.1
+Date: Fri, 09 Oct 2026 19:36:27 +0000
+Message-ID: <572226.patch.91847ca5b8e7@nixpkgs.nixlore.dev>
+In-Reply-To: <572226@nixpkgs.nixlore.dev>
+References: <572226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572226/commits/91847ca5b8e778bfb60b841e50355a5eb83d77a0
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/filips123/PWAsForFirefox/releases/tag/v2.20.1
-> Web apps should no longer crash at launch on Firefox 158.
-
-Seen failing here: https://hydra.nixos.org/build/349126146
-
-Tested on firefox-devedition 158.0b1:
-```sh
-$ nix-instantiate --eval -A firefox-devedition-unwrapped.version
-"158.0b1"
-
-$ nix-build -I nixpkgs=$(git rev-parse --show-toplevel) \
-    --expr '
-      with import <nixpkgs> { };
-      wrapFirefox (firefoxpwa-unwrapped.override {
-        firefoxRuntime = firefox-devedition-unwrapped;
-      }) { }
-    '
-# ...
-/nix/store/35qgpj7c6sc8a185434mwcp4xhi5rixz-firefoxpwa-2.20.1
-
-$ ./result/bin/firefoxpwa site launch --version
-firefoxpwa 2.20.1
-
-$ ./result/bin/firefoxpwa site launch <site ULID>
-# checks out
-```## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572226
-base-commit: 302c638c833845cd17f3a34e340bcdcd12496c1f
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index ceec2b951ac8..653625c28236 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "firefoxpwa-unwrapped";
+-  version = "2.20.0";
++  version = "2.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "filips123";
+     repo = "PWAsForFirefox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4Gbwfx/Gv21dvCEeS6HE1zHflD7xABRX3rAJdHWIsHU=";
++    hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/native";
