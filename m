@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deploy-rs: 0-unstable-2026-09-14 -> 0-unstable-2026-10-07
-Date: Fri, 09 Oct 2026 14:50:42 +0000
-Message-ID: <572154.patch.3e9083f47895@nixpkgs.nixlore.dev>
-In-Reply-To: <572154@nixpkgs.nixlore.dev>
-References: <572154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.20.0 -> 5.22.0
+Date: Fri, 09 Oct 2026 14:53:15 +0000
+Message-ID: <572095.c6083363187@nixpkgs.nixlore.dev>
+In-Reply-To: <572095@nixpkgs.nixlore.dev>
+References: <572095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572154/commits/3e9083f478957918475864af985b63d08d9c4cdf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572095#issuecomment-6083363187
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deploy-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-index 0b1d3b22ae8d..3d9fb0e19e98 100644
---- a/pkgs/by-name/de/deploy-rs/package.nix
-+++ b/pkgs/by-name/de/deploy-rs/package.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "deploy-rs";
--  version = "0-unstable-2026-09-14";
-+  version = "0-unstable-2026-10-07";
- 
-   src = fetchFromGitHub {
-     owner = "serokell";
-     repo = "deploy-rs";
--    rev = "e760371d631165e7d8de5b0dcf148e21ec4c16f0";
--    hash = "sha256-UXFQ7tFiwn8sPz0EV4CBB2PCf/ZiGIHWn/6MXk81Lxs=";
-+    rev = "45ba3f8c5cb28396fff71671806e2550b464ac86";
-+    hash = "sha256-TQiEqCAQ4bWppfeRGX4O3lwopsgsd2OvcOHTEQRRwEQ=";
-   };
- 
-   cargoHash = "sha256-ONGMdmkKGPJ+6KF2hkZQBefkug/C5ZEqPidKR6OkCbU=";
+@NixOS/nixpkgs-merge-bot merge
