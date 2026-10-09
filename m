@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: drop the msg about structuredAttrs being enabled
-Date: Fri, 09 Oct 2026 02:12:57 +0000
-Message-ID: <571700.c6072846564@nixpkgs.nixlore.dev>
-In-Reply-To: <571700@nixpkgs.nixlore.dev>
-References: <571700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hickory-dns: use system `sqlite`
+Date: Fri, 09 Oct 2026 02:16:21 +0000
+Message-ID: <571947.merged.1791512181@nixpkgs.nixlore.dev>
+In-Reply-To: <571947@nixpkgs.nixlore.dev>
+References: <571947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571700#issuecomment-6072846564
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571947
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fully expected to be beaten to the merge button @llakala
+Merged into release-26.05 as bbaccbadd4037e2367b6fb559dfcda1ff51fe41e.
