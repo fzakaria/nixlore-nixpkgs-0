@@ -1,17 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "bugarela" <bugarela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Fri, 09 Oct 2026 16:11:41 +0000
-Message-ID: <571493.c6084699126@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quint: 0.32.0 -> 0.33.0
+Date: Fri, 09 Oct 2026 17:37:02 +0000
+Message-ID: <571312.r5473381234@nixpkgs.nixlore.dev>
+In-Reply-To: <571312@nixpkgs.nixlore.dev>
+References: <571312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-6084699126
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571312#pullrequestreview-5473381234
+X-GitHub-Login: bugarela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShamrockLee can this land in 26.11?
+Approved.
 
-I'll try to hurry.
+Tested the new stuff, all good:
+```
+nix run github:NixOS/nixpkgs/pull/571312/head#quint verify ~/quint-oss/quint/testFixture/apalache/actionProperties.qnt -- --main intro --temporal jumpsViolated --backend tlc
+
+nix run github:NixOS/nixpkgs/pull/571312/head#quint verify ~/quint-oss/quint/testFixture/apalache/actionProperties.qnt -- --main intro --temporal nextHolds --backend tlc
+```
+
+Reviewed-by: bugarela <bugarela@users.noreply.github.com>
