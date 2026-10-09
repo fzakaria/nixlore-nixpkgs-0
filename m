@@ -1,47 +1,136 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ty: reapply 0.0.85 update, fix nixos-test-driver
-Date: Fri, 09 Oct 2026 08:24:19 +0000
-Message-ID: <572046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-driver: fix for ty 0.0.85
+Date: Fri, 09 Oct 2026 08:24:20 +0000
+Message-ID: <572046.patch.10f77e6e8de0@nixpkgs.nixlore.dev>
+In-Reply-To: <572046@nixpkgs.nixlore.dev>
+References: <572046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572046/commits/10f77e6e8de0690fd337104beef1fc7da894913f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+We're supposed to return `Generator[T]` rather than `Iterator[T]` for
+contextmanagers now.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572046
-base-commit: e18b2d387d58e0a63513b8aa8be988874808cbd5
+ .../lib/test-driver/src/test_driver/driver.py |  4 ++--
+ .../lib/test-driver/src/test_driver/logger.py | 22 +++++++++----------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index a3891313b817..7903e7e5c266 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -9,7 +9,7 @@ import tempfile
+ import threading
+ import traceback
+ import warnings
+-from collections.abc import Callable, Generator, Iterator
++from collections.abc import Callable, Generator
+ from contextlib import AbstractContextManager, contextmanager
+ from dataclasses import dataclass
+ from pathlib import Path
+@@ -314,7 +314,7 @@ class Driver:
+ 
+     def test_symbols(self) -> dict[str, Any]:
+         @contextmanager
+-        def subtest(name: str) -> Iterator[None]:
++        def subtest(name: str) -> Generator[None]:
+             return self.subtest(name)
+ 
+         general_symbols = dict(
+diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
+index 7b786b351417..517a30a67876 100644
+--- a/nixos/lib/test-driver/src/test_driver/logger.py
++++ b/nixos/lib/test-driver/src/test_driver/logger.py
+@@ -4,7 +4,7 @@ import sys
+ import time
+ import unicodedata
+ from abc import ABC, abstractmethod
+-from collections.abc import Iterator
++from collections.abc import Generator
+ from contextlib import ExitStack, contextmanager
+ from enum import IntEnum
+ from pathlib import Path
+@@ -31,12 +31,12 @@ class AbstractLogger(ABC):
+ 
+     @abstractmethod
+     @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         pass
+ 
+     @abstractmethod
+     @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def nested(self, message: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         pass
+ 
+     @abstractmethod
+@@ -94,7 +94,7 @@ class JunitXMLLogger(AbstractLogger):
+             self.tests[self.currentSubtest].stdout += message + os.linesep
+ 
+     @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         old_test = self.currentSubtest
+         self.tests.setdefault(name, self.TestCaseState())
+         self.currentSubtest = name
+@@ -104,7 +104,7 @@ class JunitXMLLogger(AbstractLogger):
+         self.currentSubtest = old_test
+ 
+     @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def nested(self, message: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         self.log(message)
+         yield
+ 
+@@ -185,14 +185,14 @@ class CompositeLogger(AbstractLogger):
+             logger.log(message, attributes)
+ 
+     @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         with ExitStack() as stack:
+             for logger in self.logger_list:
+                 stack.enter_context(logger.subtest(name, attributes))
+             yield
+ 
+     @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def nested(self, message: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         with ExitStack() as stack:
+             for logger in self.logger_list:
+                 stack.enter_context(logger.nested(message, attributes))
+@@ -250,12 +250,12 @@ class TerminalLogger(AbstractLogger):
+         self._eprint(self.maybe_prefix(message, attributes))
+ 
+     @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         with self.nested("subtest: " + name, attributes):
+             yield
+ 
+     @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def nested(self, message: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         self._eprint(
+             self.maybe_prefix(
+                 Style.BRIGHT + Fore.GREEN + message + Style.RESET_ALL,  # ty: ignore[unsupported-operator]
+@@ -381,12 +381,12 @@ class XMLLogger(AbstractLogger):
+             pass
+ 
+     @contextmanager
+-    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def subtest(self, name: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         with self.nested("subtest: " + name, attributes):
+             yield
+ 
+     @contextmanager
+-    def nested(self, message: str, attributes: dict[str, str] = {}) -> Iterator[None]:
++    def nested(self, message: str, attributes: dict[str, str] = {}) -> Generator[None]:
+         self.xml.startElement("nest", attrs=AttributesImpl({}))
+         self.xml.startElement("head", attrs=AttributesImpl(attributes))
+         self.xml.characters(message)
