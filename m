@@ -1,31 +1,33 @@
 From: "alex" <senhoralexandrepinto@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] doc/readme: remove mention of 'new', 'should', and 'content'
-Date: Fri, 09 Oct 2026 09:16:21 +0000
-Message-ID: <572065.patch.39b4ab035714@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] doc/readme: remove reference to state of docs wrt one sentence per line
+Date: Fri, 09 Oct 2026 09:16:22 +0000
+Message-ID: <572065.patch.fcc7e8ca6333@nixpkgs.nixlore.dev>
 In-Reply-To: <572065@nixpkgs.nixlore.dev>
 References: <572065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/39b4ab03571415dede4c58bd27b167924c19652b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572065/commits/fcc7e8ca633355ec200d2c509839667ad8c070b0
 X-GitHub-Login: paotsaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/styleguide.md | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/doc/README.md b/doc/README.md
-index a27664d33633..febbb56a7eba 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -248,7 +248,7 @@ Checklist:
+diff --git a/doc/styleguide.md b/doc/styleguide.md
+index f8ec9fe8b4b0..05233df4c966 100644
+--- a/doc/styleguide.md
++++ b/doc/styleguide.md
+@@ -325,10 +325,6 @@ It makes reviews and suggestions much easier, since GitHub's review system is ba
+ A single line break on source markdown renders output in the same line.
+ Two consecutive line breaks will render a line break in the output.
  
- ## Syntax
+-Not everything has been migrated to this format yet.
+-Please always use it for new content.
+-When changing existing content, update formatting if possible, in a separate commit.
+-
+ ### Writing procedures
  
--As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
-+As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), documentation is written in [CommonMark](https://commonmark.org/) Markdown dialect.
- 
- Additional syntax extensions are available, all of which can be used in NixOS option documentation.
- The following extensions are currently used:
+ One instruction per sentence. Don't pack multiple actions into one sentence.
