@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-org-policy: 1.18.0 -> 1.19.0
-Date: Fri, 09 Oct 2026 04:51:03 +0000
-Message-ID: <571989.patch.16ef1216fec4@nixpkgs.nixlore.dev>
-In-Reply-To: <571989@nixpkgs.nixlore.dev>
-References: <571989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.293 -> 2.1.295
+Date: Fri, 09 Oct 2026 04:51:28 +0000
+Message-ID: <571990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571989/commits/16ef1216fec4dba487d19a561b331819b0c15593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571990
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-org-policy/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/development/python-modules/google-cloud-org-policy/default.nix b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-index a7a5f5428047..96d4d9b83e1d 100644
---- a/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-org-policy";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_org_policy";
-     inherit (finalAttrs) version;
--    hash = "sha256-QeMwz8gzhj0QprX1/6oqEtD+Lwj6A9YZ+qrXRK6Nkis=";
-+    hash = "sha256-Vt0V/3Nsg1jTxnwzuiaDmwnHoehx1ray2iyx4b7NciQ=";
-   };
- 
-   build-system = [ setuptools ];
+Bump claude-code and the VS Code extension from 2.1.293 to 2.1.295.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/571990
+base-commit: cb35cdcc5c22a94bfe1efbb60d9292c931f6dc94
