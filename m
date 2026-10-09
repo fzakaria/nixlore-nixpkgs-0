@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-mtg: 2.0.14 -> 2.0.15
-Date: Fri, 09 Oct 2026 05:58:22 +0000
-Message-ID: <572018.patch.f693f4f4da9d@nixpkgs.nixlore.dev>
-In-Reply-To: <572018@nixpkgs.nixlore.dev>
-References: <572018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-jsonschema: 4.26.0.20260518 -> 4.26.0.20261006
+Date: Fri, 09 Oct 2026 05:59:23 +0000
+Message-ID: <571834.r5466268126@nixpkgs.nixlore.dev>
+In-Reply-To: <571834@nixpkgs.nixlore.dev>
+References: <571834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572018/commits/f693f4f4da9d9a8c170c7b2e749b52701d0ae062
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571834#pullrequestreview-5466268126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-mtg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 9a91695f2336..8dbf399aff69 100644
---- a/pkgs/by-name/fo/forge-mtg/package.nix
-+++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -16,13 +16,13 @@
- }:
- 
- let
--  version = "2.0.14";
-+  version = "2.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "Card-Forge";
-     repo = "forge";
-     rev = "forge-${version}";
--    hash = "sha256-q9gGTbt70xogF6C359xSnyuf0gz/OKjONEXkKghzJkc=";
-+    hash = "sha256-7Rq1n2zyzgBeUJnAjPpn1UitcKCeMWFg0p62A9MalaQ=";
-   };
- 
-   # launch4j downloads and runs a native binary during the package phase.
-@@ -33,7 +33,7 @@ maven.buildMavenPackage {
-   pname = "forge-mtg";
-   inherit version src patches;
- 
--  mvnHash = "sha256-OmjrAwYzvW8ejR3/bUVQhy05vACVTG19Bznpl1SbaYs=";
-+  mvnHash = "sha256-LkrZ1Ufem57dfYpBadQxsdb38kLedGYtJAceMi+jt2w=";
- 
-   doCheck = false; # Needs a running Xorg
- 
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
