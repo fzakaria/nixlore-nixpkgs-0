@@ -1,50 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tombi-toml.tombi: 1.5.8 -> 1.7.3
-Date: Fri, 09 Oct 2026 14:24:47 +0000
-Message-ID: <572143.patch.156d4b675f90@nixpkgs.nixlore.dev>
-In-Reply-To: <572143@nixpkgs.nixlore.dev>
-References: <572143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mmdbctl: 1.4.10 -> 1.5.0
+Date: Fri, 09 Oct 2026 14:28:53 +0000
+Message-ID: <572059.c6082941377@nixpkgs.nixlore.dev>
+In-Reply-To: <572059@nixpkgs.nixlore.dev>
+References: <572059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572143/commits/156d4b675f90bb6d36f16a804db5786828f73789
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572059#issuecomment-6082941377
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/tombi-toml.tombi/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix b/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-index 28d5209e503d..2c4e64b441e9 100644
---- a/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-@@ -7,15 +7,15 @@
- let
-   supported = {
-     x86_64-linux = {
--      hash = "sha256-yDOQ1WYX9yt5nQkzTIRfSmDAQvPbusgkz9OS26nrTgY=";
-+      hash = "sha256-fGcPMeJKJE3QRy85xUWbYemjtKMQ6Tlx181qyBXfGd8=";
-       arch = "linux-x64";
-     };
-     aarch64-linux = {
--      hash = "sha256-TR8pA3F36t3SHVnLwAMUSBl5/G5EOd2rEO7MCzjopCg=";
-+      hash = "sha256-rXpGVuOtCTvuHQQVVB+KMMrGsKEJz9pBpzu6VWLm4M8=";
-       arch = "linux-arm64";
-     };
-     aarch64-darwin = {
--      hash = "sha256-K3bPccJzf0KRKOjuGp0OkAPyltr4yNk8amZkWI7WIig=";
-+      hash = "sha256-tS1kyYLg8+tIE+eFhSUzQWymYDX8aw9oOB0chsIrp+M=";
-       arch = "darwin-arm64";
-     };
-   };
-@@ -30,7 +30,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = base // {
-     name = "tombi";
-     publisher = "tombi-toml";
--    version = "1.5.8";
-+    version = "1.7.3";
-   };
-   meta = {
-     description = "TOML Language Server";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
