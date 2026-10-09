@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysusers: fix group membership for non-static UIDs
-Date: Fri, 09 Oct 2026 21:18:16 +0000
-Message-ID: <566883.merged.1791580696@nixpkgs.nixlore.dev>
-In-Reply-To: <566883@nixpkgs.nixlore.dev>
-References: <566883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: clarify when to use staging-nixos
+Date: Fri, 09 Oct 2026 21:27:20 +0000
+Message-ID: <566940.c6089542015@nixpkgs.nixlore.dev>
+In-Reply-To: <566940@nixpkgs.nixlore.dev>
+References: <566940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566883
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566940#issuecomment-6089542015
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0235d8d22cc2c88173c6e9eefb860706e3b401bf.
+@mweinelt, did I get this right?
