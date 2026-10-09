@@ -1,33 +1,23 @@
-From: "VZstless" <i@vzstless.moe>
+From: "robinanterior" <robinanterior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roapi-http: use default features when building package
-Date: Fri, 09 Oct 2026 14:47:08 +0000
-Message-ID: <572152.patch.81e6c280a8aa@nixpkgs.nixlore.dev>
-In-Reply-To: <572152@nixpkgs.nixlore.dev>
-References: <572152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: check writeable dir for dbus address fallback
+Date: Fri, 09 Oct 2026 14:47:16 +0000
+Message-ID: <572140.rc4231378319@nixpkgs.nixlore.dev>
+In-Reply-To: <572140.patch.2c0ebe772c49@nixpkgs.nixlore.dev>
+References: <572140@nixpkgs.nixlore.dev> <572140.patch.2c0ebe772c49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572152/commits/81e6c280a8aaa2ba0b37bb9643f48a3f0d94a5c1
-X-GitHub-Login: VZstless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572140#discussion_r4231378319
+X-GitHub-Login: robinanterior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roapi-http/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/applications/office/libreoffice/wrapper.nix b/pkgs/applications/office/libreoffice/wrapper.nix
+> @@ -100,7 +100,7 @@ let
+>        (lib.escapeShellArg ''
+>          if ! ( test -n "$DBUS_SESSION_BUS_ADDRESS" ); then
+>              dbus_tmp_dir="/run/user/$(id -u)/libreoffice-dbus"
+> -            if ! test -d "$dbus_tmp_dir" && test -d "/run"; then
+> +            if ! test -d "$dbus_tmp_dir" && test -w "/run"; then
 
-diff --git a/pkgs/by-name/ro/roapi-http/package.nix b/pkgs/by-name/ro/roapi-http/package.nix
-index 068ec508eecd..80fe42e4f588 100644
---- a/pkgs/by-name/ro/roapi-http/package.nix
-+++ b/pkgs/by-name/ro/roapi-http/package.nix
-@@ -21,10 +21,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  # snmalloc fails to compile on Darwin, and upstream doesn't use it for Linux
--  buildNoDefaultFeatures = true;
--  buildFeatures = [ "rustls" ];
--
-   # the crate uses `#![deny(warnings)]`, which breaks with lints added by
-   # newer rustc releases than the code was written against
-   env.RUSTFLAGS = "--cap-lints warn";
+can you leave your pr description as a comment please
