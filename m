@@ -1,46 +1,31 @@
-From: "k2angel" <90847045+k2angel@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lms: 3.80.0 -> 3.81.0
-Date: Fri, 09 Oct 2026 02:01:58 +0000
-Message-ID: <571953.patch.8717b5578e56@nixpkgs.nixlore.dev>
-In-Reply-To: <571953@nixpkgs.nixlore.dev>
-References: <571953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] finufft: devendor cpm-cmake
+Date: Fri, 09 Oct 2026 02:02:29 +0000
+Message-ID: <571943.c6072737634@nixpkgs.nixlore.dev>
+In-Reply-To: <571943@nixpkgs.nixlore.dev>
+References: <571943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571953/commits/8717b5578e568622ce56c22c4a286e87ef61fe63
-X-GitHub-Login: k2angel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571943#issuecomment-6072737634
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lms/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
-index 322d11f5457c..7a15ab198009 100644
---- a/pkgs/by-name/lm/lms/package.nix
-+++ b/pkgs/by-name/lm/lms/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lms";
--  version = "3.80.0";
-+  version = "3.81.0";
- 
-   src = fetchFromGitHub {
-     owner = "epoupon";
-     repo = "lms";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TXtSsQ6qsZd5WpW9d9o/ELcvkGEMj9Sih376AoyyaFA=";
-+    hash = "sha256-wyMTnTlKMS4N3zTY4C574BTB88nRugsi21QWjDeLZrg=";
-   };
- 
-   strictDeps = true;
-@@ -59,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   postInstall = ''
--    substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/bin/ffmpeg" "${lib.getExe ffmpeg}"
-     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/Wt/resources" "${wt}/share/Wt/resources"
-     substituteInPlace $out/share/lms/lms.conf --replace-fail "/usr/share/lms" "$out/share/lms"
-     substituteInPlace $out/share/lms/default.service --replace-fail "/usr/bin/lms" "$out/bin/lms"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571943 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --tests --additional-package finufft.gpuCheck`
+Commit: `bf5a2c94b8c78e80e7744eed6bda08e025345472`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- cpm-cmake
+- finufft
+- finufft.gpuCheck
+- python314Packages.finufft
+- python313Packages.finufft
