@@ -1,88 +1,49 @@
-From: "Brendan Cazier" <520246+cazier@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nora: init at 1.3.3
-Date: Sat, 10 Oct 2026 18:05:29 +0000
-Message-ID: <572563.patch.9dd64d60bffd@nixpkgs.nixlore.dev>
-In-Reply-To: <572563@nixpkgs.nixlore.dev>
-References: <572563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.debugpy: fix tests on darwin
+Date: Sat, 10 Oct 2026 18:07:05 +0000
+Message-ID: <572564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572563/commits/9dd64d60bffd5328f6d076b4902abd8f60dc7a48
-X-GitHub-Login: cazier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572564
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nora/package.nix | 63 ++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/no/nora/package.nix
+The new test case was added in the latest version bump.
 
-diff --git a/pkgs/by-name/no/nora/package.nix b/pkgs/by-name/no/nora/package.nix
-new file mode 100644
-index 000000000000..be885ac2ee98
---- /dev/null
-+++ b/pkgs/by-name/no/nora/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  cacert,
-+  fetchFromGitHub,
-+  fetchurl,
-+  lib,
-+  gnused,
-+  rustPlatform,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nora";
-+  version = "1.3.3";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "getnora-io";
-+    repo = "nora";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KYK3y9Nf+DGqjc7UCabwwzjfwo5WXVf625aL30j9U+o=";
-+  };
-+  cargoHash = "sha256-q4Y4IOLM+NCo232AeMmR93zMeEKgxoePfrup/dA6giA=";
-+
-+  postPatch = ''
-+    ${gnused}/bin/sed -i '/"fuzz"/d' Cargo.toml
-+  '';
-+
-+  preCheck = ''
-+    rm -rf target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/build/
-+  '';
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "nora-registry"
-+  ];
-+
-+  env.SWAGGER_UI_DOWNLOAD_URL =
-+    let
-+      swaggerUi = fetchurl {
-+        url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14.zip";
-+        hash = "sha256-SBJE0IEgl7Efuu73n3HZQrFxYX+cn5UU5jrL4T5xzNw=";
-+      };
-+    in
-+    "file://${swaggerUi}";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doCheck = true;
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "NORA Artifact Registry";
-+    longDescription = "Lightweight multi-format artifact registry supporting Docker, Maven, npm, and more.";
-+    homepage = "https://github.com/getnora-io/nora";
-+    changelog = "https://github.com/getnora-io/nora/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    mainProgram = "nora";
-+    maintainers = with lib.maintainers; [
-+      cazier
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572564
+base-commit: 85ca980564a0926524a163784aeb6597869d2f80
