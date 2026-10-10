@@ -1,37 +1,24 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] .github/PULL_REQUEST_TEMPLATE.md: move binary and nixpkgs-review testing under "Tested"
-Date: Sat, 10 Oct 2026 21:55:31 +0000
-Message-ID: <572612.patch.848ad0dcfee8@nixpkgs.nixlore.dev>
-In-Reply-To: <572612@nixpkgs.nixlore.dev>
-References: <572612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libde265: 1.1.2 -> 1.1.3
+Date: Sat, 10 Oct 2026 22:00:09 +0000
+Message-ID: <572613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572612/commits/848ad0dcfee8bf2fd253a625cdcc8cdd5dab153d
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/PULL_REQUEST_TEMPLATE.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #563247.
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 928559f34340..558b873537c2 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -16,12 +16,12 @@ For new packages please briefly describe the package or provide a link to its ho
-   - [ ] x86_64-linux
-   - [ ] aarch64-linux
-   - [ ] aarch64-darwin
--- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - Tested, as applicable:
-+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-   - [ ] [Package tests] at `passthru.tests`.
-   - [ ] [NixOS tests] in [nixos/tests].
-   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
--- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
- - Nixpkgs Release Notes
-   - [ ] Package update: when the change is major or breaking.
- - NixOS Release Notes
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572613
+base-commit: b0ef6a3c6c9d69107802c6545a1be4a715f71639
