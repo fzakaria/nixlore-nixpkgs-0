@@ -1,122 +1,76 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: enable structuredAttrs
-Date: Sat, 10 Oct 2026 00:27:56 +0000
-Message-ID: <572287.c6091610310@nixpkgs.nixlore.dev>
-In-Reply-To: <572287@nixpkgs.nixlore.dev>
-References: <572287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: apply the pegtl module rename to 9.6, not 9.5
+Date: Sat, 10 Oct 2026 00:34:49 +0000
+Message-ID: <572295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572287#issuecomment-6091610310
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572295
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
-
-Command: `nixpkgs-review pr 572287`
-Commit: [`e315ef120490c51b4581f88a3c9b79543ca899df`](https://github.com/NixOS/nixpkgs/commit/e315ef120490c51b4581f88a3c9b79543ca899df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e315ef120490c51b4581f88a3c9b79543ca899df..pull/572287/head))
-Merge: [`1d9b3fbf39956f4c7bf27b2ffcfb1e72a751d85b`](https://github.com/NixOS/nixpkgs/commit/1d9b3fbf39956f4c7bf27b2ffcfb1e72a751d85b)
-
-Triggered by @rntpts (325411005)
-Logs: https://github.com/rntpts/nixpkgs-review-gha/actions/runs/38007407469/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/skphadq2bba06yqqkdrf95v6wl8nhxv5-lua5.2-grug-far.nvim-1.6.78-1 \
-  /nix/store/wczrj3kwmbmsyi84qaxw4r9fywdv0prp-vimplugin-luajit2.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/agjgz4lnkcmkhkm5ff8ypvyzpawsg75m-serpl-0.3.10 \
-  /nix/store/9vryxx7qlq9mky5rpkff4pknlawm4nq5-lua5.5-grug-far.nvim-1.6.78-1 \
-  /nix/store/j4pfjl5fr98hlzdvsljqhdl1zns7dkg1-lua5.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/qfrqnn68bimadmdywgkvgyc3zd4hc4d4-luajit2.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/wb213nl4id1fd73rmh8bwh53bhci6mq8-lua5.3-grug-far.nvim-1.6.78-1 \
-  /nix/store/xf6aq118k0a9wbr8i9c44f868qf0fchb-ast-grep-0.45.3 \
-  /nix/store/vfyd05nfgc8ynbjd0v5m5jad2m09yzcf-lua5.4-grug-far.nvim-1.6.78-1
+Fixes the `vtk_9_5` (`vtk`) and `vtk_9_6` configure failures introduced by #571724 (reported in https://github.com/NixOS/nixpkgs/pull/571724#issuecomment-6086814334):
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/kl5b0asfc7a63mga0q7smhqwzddipfhx-serpl-0.3.10 \
-  /nix/store/vy8l2aj9knz3n9gipb9qzyzhrzi16s3z-lua5.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/bcgmjy7jkxm95bnn3z40aclp9vj0xiz6-vimplugin-luajit2.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/sd4n438nqrwqjfmby3p7zb77cpsb149b-lua5.2-grug-far.nvim-1.6.78-1 \
-  /nix/store/6hw9c1yjkkc98vd12z8ahxxvgnsbz482-ast-grep-0.45.3 \
-  /nix/store/zrs361ssgyl7hdrympm5iy55iw0wxs5m-lua5.5-grug-far.nvim-1.6.78-1 \
-  /nix/store/xfs27f6wmr610sg4hfj19lmwqpzwdx26-luajit2.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/xlx4yhd8pqrpgnhbq6zsrcpmj9awya3v-lua5.4-grug-far.nvim-1.6.78-1 \
-  /nix/store/q8ri8dpqn6j36fvi6z0virb5pjwjwk25-lua5.3-grug-far.nvim-1.6.78-1
+-- Could NOT find PEGTL (missing: PEGTL_INCLUDE_DIR) (Required is at least version "2.0.0")
+CMake Error at CMake/vtkModule.cmake:5357 (message):
+  Could not find the PEGTL external dependency.
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.rntpts.de/nrgha' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nrgha:LpzKqNGIDoo2FcVxLOoXWAoDB6LN1lZlQPQ/RoAWDG8=
-  ' \
-  /nix/store/czkfaxiz2i5mvl1xb5v5j3rhkzh73hs8-ast-grep-0.45.3 \
-  /nix/store/cb0szfbcrbb2f33smzi1h49hfl8s56xy-lua5.5-grug-far.nvim-1.6.78-1 \
-  /nix/store/ickkcpn4fxwxsiyfd2wkhb1a7jzm2vj5-lua5.4-grug-far.nvim-1.6.78-1 \
-  /nix/store/qhgab3dlggv1rjjp4w5xpwp11vi69py5-lua5.3-grug-far.nvim-1.6.78-1 \
-  /nix/store/yp1z7fb0vmh8dmmn3xshiws45z543vmc-lua5.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/bzg4ci2lbj16rp68jfw3c4sjx78h8w02-vimplugin-luajit2.1-grug-far.nvim-1.6.78-1 \
-  /nix/store/7rq2m9gpz5g2rjm2izrydkrdy6k8qc9m-lua5.2-grug-far.nvim-1.6.78-1 \
-  /nix/store/71qzwrfynlm2mlg7sdzm5ixx39hw9qz7-serpl-0.3.10 \
-  /nix/store/835bzxz8if9zmryvqzkqahb3vq800zmc-luajit2.1-grug-far.nvim-1.6.78-1
-```
----
-### `x86_64-linux`
-:white_check_mark: 9 packages built:
+a1a2b117f5a7 renames the vendored `VTK::pegtl` module to `VTK::vtkpegtl` to avoid a clash with the `pegtl` target exported by openusd, and selects `VTK_MODULE_USE_EXTERNAL_VTK_vtkpegtl=OFF` for 9.6. However, the rename was gated on `versionOlder version "9.6"`, the inverse of the flag's `versionAtLeast version "9.6"`. (The revision reviewed in that PR had it right, as `if versionOlder … then null else …`; the condition was not flipped when it was rewritten to `optionalString` in the final force-push.) Both VTK 9.5.2 and 9.6.2 ship the module as `VTK::pegtl`, so on master:
 
-- ast-grep
-- lua53Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua55Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-- serpl
-- lua54Packages.grug-far-nvim
-- vimPlugins.grug-far-nvim
-- lua51Packages.grug-far-nvim
+- 9.5: the module is renamed, but the flag names `pegtl`, so `VTK_USE_EXTERNAL=ON` makes VTK look for a system PEGTL.
+- 9.6: the module is not renamed, but the flag names `vtkpegtl`, with the same result.
+
+This gates the rename on `versionAtLeast version "9.6"`; only 9.6 depends on openusd.
+
+Verification (x86_64-linux, each built from source):
+
+| Build | Result |
+| --- | --- |
+| `vtk_9_5`, master | fails (PEGTL not found) |
+| `vtk_9_6`, master | fails (PEGTL not found) |
+| `vtk_9_5`, this PR | builds; installed CMake config references `VTK::pegtl` |
+| `vtk_9_6`, this PR | builds; installed CMake config references `VTK::vtkpegtl` |
+| `vtk_9_6`, this PR with the rename removed and the flag set to `pegtl` (pre-#571724 configuration) | fails in openusd's `pxrTargets.cmake`: `Targets Defined: pegtl`, so the rename is still required on 9.6 |
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 9 packages built:
 
-- ast-grep
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- lua55Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- serpl
-- lua51Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-- vimPlugins.grug-far-nvim
+AI disclosure: the investigation, the change, the commit message, and this description were produced with Claude Code (Claude Opus 5.5); the commit carries an `Assisted-by:` trailer.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 9 packages built:
-
-- ast-grep
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- lua55Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-- serpl
-- vimPlugins.grug-far-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/572295
+base-commit: 19c766f93edc5352f6f3587929c1c8051ee97647
