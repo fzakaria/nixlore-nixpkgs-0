@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcribe: 9.60.3 -> 9.70.1
-Date: Sat, 10 Oct 2026 11:20:17 +0000
-Message-ID: <572441.c6096955628@nixpkgs.nixlore.dev>
-In-Reply-To: <572441@nixpkgs.nixlore.dev>
-References: <572441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hepunits: 2.4.6 -> 2.4.7
+Date: Sat, 10 Oct 2026 11:22:32 +0000
+Message-ID: <572449.c6096974909@nixpkgs.nixlore.dev>
+In-Reply-To: <572449@nixpkgs.nixlore.dev>
+References: <572449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572441#issuecomment-6096955628
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572449#issuecomment-6096974909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iwanb wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iwanb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iwanb is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 572449`
+Commit: `27c02fa04aba22ef9d116677136b4ed0d8864e04`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.hepunits
+- python313Packages.particle
+- python314Packages.hepunits
+- python314Packages.particle
