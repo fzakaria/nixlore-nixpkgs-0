@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: recommend formatting ext4 disks with a lower bytes-per-inode ratio
-Date: Sat, 10 Oct 2026 12:15:01 +0000
-Message-ID: <566013.merged.1791634501@nixpkgs.nixlore.dev>
-In-Reply-To: <566013@nixpkgs.nixlore.dev>
-References: <566013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bitandbytes: fix build with CUDA 13
+Date: Sat, 10 Oct 2026 12:23:42 +0000
+Message-ID: <565883.c6097454182@nixpkgs.nixlore.dev>
+In-Reply-To: <565883@nixpkgs.nixlore.dev>
+References: <565883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566013
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565883#issuecomment-6097454182
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcadec8a7d5b25690b834a3bee63d17326fa4473.
+Obsolete by https://github.com/NixOS/nixpkgs/pull/566305
