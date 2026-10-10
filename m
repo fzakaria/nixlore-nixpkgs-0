@@ -1,47 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iso-image: make assembly independent of store hardlinks
-Date: Sat, 10 Oct 2026 19:53:59 +0000
-Message-ID: <572581.patch.959d8a58dcc8@nixpkgs.nixlore.dev>
-In-Reply-To: <572581@nixpkgs.nixlore.dev>
-References: <572581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] river: 0.4.8 -> 0.5.0
+Date: Sat, 10 Oct 2026 19:59:28 +0000
+Message-ID: <572582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572581/commits/959d8a58dcc8a3e73b3219c1659dd7ad137ee183
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572582
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (OpenAI gpt-6.1-sol)
----
- nixos/lib/make-iso9660-image.sh | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Changelog: https://codeberg.org/river/river/releases/tag/v0.5.0
+Diff: https://codeberg.org/river/river/compare/v0.4.8...v0.5.0
 
-diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
-index 5881195e461f..b7f8761481e7 100644
---- a/nixos/lib/make-iso9660-image.sh
-+++ b/nixos/lib/make-iso9660-image.sh
-@@ -9,13 +9,22 @@ escapeEquals() {
-     echo "$1" | sed -e 's/\\/\\\\/g' -e 's/=/\\=/g'
- }
- 
-+# Stage independent file copies: NAR copying removes hardlinks, while store
-+# optimisation can introduce them. Neither may affect the resulting ISO's
-+# Rock Ridge link counts or file extents. Preserve symlinks, not hardlinks.
-+mkdir staged
-+stagedPaths=0
-+
- # Queues an file/directory to be placed on the ISO.
- # An entry consists of a local source path (2) and
- # a destination path on the ISO (1).
- addPath() {
-     target="$1"
-     source="$2"
--    echo "$(escapeEquals "$target")=$(escapeEquals "$source")" >> pathlist
-+    stagedSource="staged/$stagedPaths"
-+    stagedPaths=$((stagedPaths + 1))
-+    cp -R --reflink=auto --no-preserve=links "$source" "$stagedSource"
-+    echo "$(escapeEquals "$target")=$(escapeEquals "$stagedSource")" >> pathlist
- }
- 
- stripSlash "$bootImage"; bootImage="$res"
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572582
+base-commit: 934b29927ac7e2fab7483909da03cb5fbceeea77
