@@ -1,32 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hylki: init at 1.43.1
-Date: Sat, 10 Oct 2026 20:02:23 +0000
-Message-ID: <572329.rc4239023793@nixpkgs.nixlore.dev>
-In-Reply-To: <572329.patch.ecf6af8227e9@nixpkgs.nixlore.dev>
-References: <572329@nixpkgs.nixlore.dev> <572329.patch.ecf6af8227e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python315: 3.15.0rc2 -> 3.15.0
+Date: Sat, 10 Oct 2026 20:03:32 +0000
+Message-ID: <572243.merged.1791662612@nixpkgs.nixlore.dev>
+In-Reply-To: <572243@nixpkgs.nixlore.dev>
+References: <572243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572329#discussion_r4239023793
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572243
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hylki/package.nix b/pkgs/by-name/hy/hylki/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "GNOME-native email client built with Rust and libadwaita";
-> +    homepage = "https://hyprlab.co/hylki/";
-> +    changelog = "https://github.com/hyprlab/hylki/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.agpl3Only;
-
-```suggestion
-    license = lib.licenses.agpl3Plus;
-```
-Source: https://github.com/hyprlab/hylki/blob/0c0fb1c00eb2c6fa7d6ce8c2d72ab1ed25896cff/Cargo.toml#L6
-
-In addition to chvp's comments.
+Merged into release-26.05 as 6fcc160353f63555b560f25588925133c8f61f2a.
