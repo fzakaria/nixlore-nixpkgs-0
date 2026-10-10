@@ -1,46 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] opensearch-dashboards: 3.8.0 -> 3.9.0
-Date: Sat, 10 Oct 2026 18:14:50 +0000
-Message-ID: <572568.patch.e584428a12d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] opensearch-dashboards: init at 3.8.0, 3.8.0 -> 3.9.0
+Date: Sat, 10 Oct 2026 18:15:29 +0000
+Message-ID: <572568.r5480257311@nixpkgs.nixlore.dev>
 In-Reply-To: <572568@nixpkgs.nixlore.dev>
 References: <572568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572568/commits/e584428a12d71d324d202a41e12a0f9de795a64c
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572568#pullrequestreview-5480257311
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3e694b224f01179f3ffe966e4a44ad41a30937e4)
----
- pkgs/by-name/op/opensearch-dashboards/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation
 
-diff --git a/pkgs/by-name/op/opensearch-dashboards/package.nix b/pkgs/by-name/op/opensearch-dashboards/package.nix
-index f26797ee37a0..9b2ad191cffd 100644
---- a/pkgs/by-name/op/opensearch-dashboards/package.nix
-+++ b/pkgs/by-name/op/opensearch-dashboards/package.nix
-@@ -22,7 +22,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opensearch-dashboards";
--  version = "3.8.0";
-+  version = "3.9.0";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
-@@ -51,11 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-linux" = fetchurl {
-         url = "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/${finalAttrs.version}/opensearch-dashboards-${finalAttrs.version}-linux-arm64.tar.gz";
--        hash = "sha256-J6n9u0LmjxCHGELZWnRreHmpre0YYKNsIu+yWOpLmFs=";
-+        hash = "sha256-9lC+Swdbc2gP4rvnEcv1hFj2mULxQynqJjzJOkTRd68=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/${finalAttrs.version}/opensearch-dashboards-${finalAttrs.version}-linux-x64.tar.gz";
--        hash = "sha256-cN9Zd4e1qLt4o7by8i4Xv5VoNTzQ7uh6OPND+s/kqyw=";
-+        hash = "sha256-qe4TsBbkPZflLqWWnk7a+nXHtkQm9IVGb8EBWC/s+sg=";
-       };
-     };
-     updateScript = writeShellScript "update-opensearch-dashboards" ''
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
