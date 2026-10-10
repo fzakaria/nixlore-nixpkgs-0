@@ -1,27 +1,16 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: 20260408 -> 20260930
-Date: Sat, 10 Oct 2026 09:52:22 +0000
-Message-ID: <568772.rc4237231678@nixpkgs.nixlore.dev>
-In-Reply-To: <568772.rc4234877371@nixpkgs.nixlore.dev>
-References: <568772@nixpkgs.nixlore.dev> <568772.rc4234877371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: fix build by reviving Firefox 140
+Date: Sat, 10 Oct 2026 12:28:11 +0000
+Message-ID: <569006.c6097492956@nixpkgs.nixlore.dev>
+In-Reply-To: <569006@nixpkgs.nixlore.dev>
+References: <569006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568772#discussion_r4237231678
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569006#issuecomment-6097492956
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
-> @@ -9,16 +9,16 @@
-> [...]
-> +    owner = "open-acpica";
->      repo = "acpica";
->      tag = finalAttrs.version;
-> -    hash = "sha256-m6xugPmjwa/67IB8GiOd0Rasfry/vMbX0lC6OIEbyvU=";
-> +    hash = "sha256-sUSikZrofGXMjiYG/5/bQCbtT9uSvM/0eeawZrLrm5M=";
->    };
->  
->    nativeBuildInputs = [
-
-updated
+I've made a second PR using the prebuilt binary variant of Firefox 140. Feel free to test!
+https://github.com/NixOS/nixpkgs/pull/572466
