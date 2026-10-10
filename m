@@ -1,27 +1,26 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dolphin-emu: 2609 -> 2609a
-Date: Sat, 10 Oct 2026 22:02:37 +0000
-Message-ID: <572586.c6102647596@nixpkgs.nixlore.dev>
-In-Reply-To: <572586@nixpkgs.nixlore.dev>
-References: <572586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glances: add passwordFile option
+Date: Sat, 10 Oct 2026 22:03:01 +0000
+Message-ID: <572617.r5480961604@nixpkgs.nixlore.dev>
+In-Reply-To: <572617@nixpkgs.nixlore.dev>
+References: <572617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572586#issuecomment-6102647596
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572617#pullrequestreview-5480961604
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
 
-Command: `nixpkgs-review pr 572586`
-Commit: `80ea073eec11be27f50aee0d785591aa3d7ae2d0`
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dolphin-emu
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
