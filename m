@@ -1,23 +1,22 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "thebigjc" <thebigjc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Git v3 breaking changes planning
-Date: Sat, 10 Oct 2026 10:09:08 +0000
-Message-ID: <567918.c6096423761@nixpkgs.nixlore.dev>
-In-Reply-To: <567918@nixpkgs.nixlore.dev>
-References: <567918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpelauncher-{client,ui-qt}: 1.7.6-qt6 -> 1.8.4-qt6
+Date: Sat, 10 Oct 2026 18:22:20 +0000
+Message-ID: <567965.c6100739596@nixpkgs.nixlore.dev>
+In-Reply-To: <567965@nixpkgs.nixlore.dev>
+References: <567965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567918#issuecomment-6096423761
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567965#issuecomment-6100739596
+X-GitHub-Login: thebigjc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> iirc git v3 will default new repos to sha-256, now we really need a solution to flakes not supporting sha-256 [NixOS/nix#9980](https://github.com/NixOS/nix/issues/9980)
-> 
-> progress:
-> 
-> * waiting on libgit2 v2.0, which will build with sha-256 support by default, the [rc was created recently](https://github.com/libgit2/libgit2/pull/7337)
-> 
-> * cppnix should be getting the ability to [read local sha-256 flakes](https://github.com/NixOS/nix/pull/16349) in its next release (after 2.35.2)
+Tested on x86_64-linux (NixOS 26.05, KDE Plasma 6 Wayland, AMD Ryzen 9 7945HX + Radeon 610M / RTX 4080).
 
-Good find, thank you! I've added it to the list of sub-issues.
+Built and tested `mcpelauncher-ui-qt` and `mcpelauncher-client` from this PR branch:
+- Confirmed that `1.8.4-qt6` resolves the "Google Login Error missing Email" (#564995).
+- Google Play authentication and token retrieval succeed.
+- Downloaded and launched Minecraft Bedrock 1.26.52.3 with `libpairipcore` DRM and Xbox Live signaling functional.
+
+LGTM, ready to merge! cc @aleksana @phanirithvij
