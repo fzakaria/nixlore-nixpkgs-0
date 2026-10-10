@@ -1,17 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromCodeberg
-Date: Sat, 10 Oct 2026 22:07:26 +0000
-Message-ID: <572518.r5480973650@nixpkgs.nixlore.dev>
-In-Reply-To: <572518@nixpkgs.nixlore.dev>
-References: <572518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datafusion-cli: 55.1.0 -> 55.2.0
+Date: Sat, 10 Oct 2026 22:33:45 +0000
+Message-ID: <572509.merged.1791671625@nixpkgs.nixlore.dev>
+In-Reply-To: <572509@nixpkgs.nixlore.dev>
+References: <572509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572518#pullrequestreview-5480973650
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572509
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
+Merged into master as 25ee30cbd03c800c6b533d00f1d5b403d16a9b31.
