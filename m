@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.tailscale: 0.8.0 -> 1.0.0
-Date: Sat, 10 Oct 2026 16:53:37 +0000
-Message-ID: <572549.patch.610220a88ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.pyicloud: 2.6.5 -> 2.7.0
+Date: Sat, 10 Oct 2026 16:53:38 +0000
+Message-ID: <572549.patch.40e7b88abf0a@nixpkgs.nixlore.dev>
 In-Reply-To: <572549@nixpkgs.nixlore.dev>
 References: <572549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572549/commits/610220a88ee641b64bc043a10435b82834286a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572549/commits/40e7b88abf0aebaa7092d18a7bd5ed1e4234c291
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-tailscale/releases/tag/v1.0.0
+https://github.com/timlaing/pyicloud/releases/tag/2.7.0
 ---
- pkgs/development/python-modules/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyicloud/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tailscale/default.nix b/pkgs/development/python-modules/tailscale/default.nix
-index 0d152e6608f6..dc4504a9abac 100644
---- a/pkgs/development/python-modules/tailscale/default.nix
-+++ b/pkgs/development/python-modules/tailscale/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
+index 6be7d79f1194..5395f018d2aa 100644
+--- a/pkgs/development/python-modules/pyicloud/default.nix
++++ b/pkgs/development/python-modules/pyicloud/default.nix
+@@ -11,6 +11,7 @@
+   pydantic,
+   pytest-mock,
+   pytest-socket,
++  pytest-timeout,
+   pytestCheckHook,
+   pythonAtLeast,
+   requests,
+@@ -25,14 +26,14 @@
  
- buildPythonPackage rec {
-   pname = "tailscale";
--  version = "0.8.0";
-+  version = "1.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyicloud";
+-  version = "2.6.5";
++  version = "2.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-tailscale";
-     tag = "v${version}";
--    hash = "sha256-Lvtx3/tYJO8qCQhVjJTV0qu064duH7MI+A+a+pdeoHI=";
-+    hash = "sha256-vGvbAzwB2QepU2RIrNvJxMGvScCQrFe1dyzFmI3/7Tk=";
+     owner = "timlaing";
+     repo = "pyicloud";
+     tag = finalAttrs.version;
+-    hash = "sha256-wlBVQPGGt8Q6EeLceORfRn+MtRKtmum+z3WAG6ZR+2Q=";
++    hash = "sha256-XQIE85fpod+Wmgg8t3PgHo8Vn2sF91h/I5hSvrCBSrk=";
    };
  
-   postPatch = ''
+   build-system = [
+@@ -66,6 +67,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     pytest-mock
+     pytest-socket
++    pytest-timeout
+     pytestCheckHook
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
