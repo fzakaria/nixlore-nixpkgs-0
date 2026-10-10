@@ -1,34 +1,24 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: fix Python discovery when cross compiling
-Date: Sat, 10 Oct 2026 22:09:29 +0000
-Message-ID: <572620.patch.9cb63511c69e@nixpkgs.nixlore.dev>
-In-Reply-To: <572620@nixpkgs.nixlore.dev>
-References: <572620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] myman: fix license, use sourceforge mirror, enable wide-char support etc.
+Date: Sat, 10 Oct 2026 22:10:24 +0000
+Message-ID: <572621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572620/commits/9cb63511c69ee832ae3a66a3e5043e1cdc4add2a
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying do discover python development files when cross-compling
-aarch64-linux to armv7l-linux fails.
+Bot-based backport to `release-26.05`, triggered by a label in #571206.
 
-We fix this by explicitly setting the correct interpreter.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/rd/rdma-core/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/rd/rdma-core/package.nix b/pkgs/by-name/rd/rdma-core/package.nix
-index 5bdd7b631ae0..c84bde644666 100644
---- a/pkgs/by-name/rd/rdma-core/package.nix
-+++ b/pkgs/by-name/rd/rdma-core/package.nix
-@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_RUNDIR=/run"
-     "-DCMAKE_INSTALL_SHAREDSTATEDIR=/var/lib"
-     "-DSYSUSERS_DIR=${placeholder "out"}/lib/sysusers.d"
-+    (lib.cmakeFeature "Python_EXECUTABLE" python3.pythonOnBuildForHost.interpreter)
-   ]
-   ++ lib.optionals (!withManPages) [
-     "-DNO_MAN_PAGES=1"
+GitHub: https://github.com/NixOS/nixpkgs/pull/572621
+base-commit: d1104dc171917cf1226293f8688e0e4d07264df1
