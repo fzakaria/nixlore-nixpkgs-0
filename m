@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix-tlspol: 1.14.1 -> 1.14.3
-Date: Sat, 10 Oct 2026 13:24:14 +0000
-Message-ID: <572488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix-tlspol: 1.14.1 -> 1.14.3
+Date: Sat, 10 Oct 2026 13:24:15 +0000
+Message-ID: <572488.patch.4188c42914a2@nixpkgs.nixlore.dev>
+In-Reply-To: <572488@nixpkgs.nixlore.dev>
+References: <572488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572488/commits/4188c42914a202dd7757309513ca4cf49eb3362f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/Zuplu/postfix-tlspol/releases/tag/v1.14.2
 https://github.com/Zuplu/postfix-tlspol/releases/tag/v1.14.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572488
-base-commit: 54391ec7d545bb8a58cc7e9e383b9f7bb4a50733
+ pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
+index ee3e75bd9bf7..f532534336f4 100644
+--- a/pkgs/by-name/po/postfix-tlspol/package.nix
++++ b/pkgs/by-name/po/postfix-tlspol/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGo127Module (finalAttrs: {
+   pname = "postfix-tlspol";
+-  version = "1.14.1";
++  version = "1.14.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Zuplu";
+     repo = "postfix-tlspol";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6RriOFfFZ6Ad1lC3gvCY9LTJ5QrcohmSm1rE7xihkao=";
++    hash = "sha256-p/SwKNWuPthlqlYrYnAwJHBWMB087HYAsXC4f3p7M08=";
+   };
+ 
+   vendorHash = null;
