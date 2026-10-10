@@ -1,50 +1,51 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "flaviut" <flaviut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix reproducibility of repart VFAT images
-Date: Sat, 10 Oct 2026 22:08:45 +0000
-Message-ID: <572619.patch.609d6558c470@nixpkgs.nixlore.dev>
-In-Reply-To: <572619@nixpkgs.nixlore.dev>
-References: <572619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdma-core: fix Python discovery when cross compiling
+Date: Sat, 10 Oct 2026 22:09:28 +0000
+Message-ID: <572620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572619/commits/609d6558c47013c14b47d379d00d466d61495b28
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572620
+X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi (OpenAI gpt-6.1-sol)
----
- pkgs/os-specific/linux/systemd/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Trying do discover python development files when cross-compiling aarch64-linux to armv7l-linux fails.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 958c424ba30e..c152795cbafe 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -5,6 +5,7 @@
-   pkgsCross,
-   testers,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildPackages,
-   makeBinaryWrapper,
-   ninja,
-@@ -242,6 +243,18 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
-     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
-+  ]
-+  ++ [
-+    # Reproducible recursive copying and VFAT population by systemd-repart.
-+    (fetchpatch {
-+      name = "systemd-repart-vfat-reproducible.patch";
-+      url = "https://github.com/systemd/systemd/commit/d5d3fbce100bbbf33f1334c861643428be2b3461.patch?full_index=1";
-+      hash = "sha256-GQ+cXnBoC0Mqw8edW6nF2EbQBjjtuO3vN8BKQlzIaJ4=";
-+      includes = [
-+        "src/shared/copy.c"
-+        "src/shared/mkfs-util.c"
-+      ];
-+    })
-   ];
- 
-   postPatch = ''
+We fix this by explicitly setting the correct interpreter.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572620
+base-commit: ffe58ed82a1f540fa3b18801bee551d5eb952d01
