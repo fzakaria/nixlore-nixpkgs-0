@@ -1,13 +1,13 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myman: fix license, use sourceforge mirror, enable wide-char support etc.
-Date: Sat, 10 Oct 2026 22:03:39 +0000
-Message-ID: <571206.c6102656046@nixpkgs.nixlore.dev>
-In-Reply-To: <571206@nixpkgs.nixlore.dev>
-References: <571206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterdisplay: 4.3.4 -> 5.1.1
+Date: Sat, 10 Oct 2026 22:04:18 +0000
+Message-ID: <571209.c6102661536@nixpkgs.nixlore.dev>
+In-Reply-To: <571209@nixpkgs.nixlore.dev>
+References: <571209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571206#issuecomment-6102656046
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571209#issuecomment-6102661536
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 571206`
-Commit: `325073a2da0a45d6872c43edae8a0841507ebf34`
+Command: `nixpkgs-review pr 571209`
+Commit: `79c3e7d45498e02127f1d75d39d7303d32ae8698`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :fast_forward: 1 package blacklisted:
 
-- myman
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- betterdisplay
+- nixpkgs-manual
