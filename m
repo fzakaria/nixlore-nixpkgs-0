@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stable-diffusion-cpp: master-874-656a135 -> master-951-f89d9b1
-Date: Sat, 10 Oct 2026 11:51:08 +0000
-Message-ID: <572462.patch.4c35c2684380@nixpkgs.nixlore.dev>
-In-Reply-To: <572462@nixpkgs.nixlore.dev>
-References: <572462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiosonos: 0.1.13 -> 0.1.14
+Date: Sat, 10 Oct 2026 11:54:37 +0000
+Message-ID: <572458.c6097223073@nixpkgs.nixlore.dev>
+In-Reply-To: <572458@nixpkgs.nixlore.dev>
+References: <572458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572462/commits/4c35c26843800c01522a5e2d9435734f3ac30d81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572458#issuecomment-6097223073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index 844d67d265c5..51f7ca9aa795 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -41,7 +41,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "stable-diffusion-cpp";
--  version = "master-874-656a135";
-+  version = "master-951-f89d9b1";
- 
-   outputs = [
-     "out"
-@@ -52,7 +52,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "leejet";
-     repo = "stable-diffusion.cpp";
-     tag = finalAttrs.version;
--    hash = "sha256-sieaItMxOIjrILpdHRi5Q29la8gcvCAjdgNt6AuwjJ8=";
-+    hash = "sha256-whKYJWqBgBTx06Zx+qb5mxq6ZzBBfrHSXRjeBCCllqE=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572458`
+Commit: `e34b17b946417cd270b8a73ad079c9de1a9ad73c`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.aiosonos
+- python313Packages.aiosonos
+- music-assistant
