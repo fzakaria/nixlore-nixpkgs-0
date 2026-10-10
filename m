@@ -1,17 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Sat, 10 Oct 2026 10:27:44 +0000
-Message-ID: <571984.r5478610379@nixpkgs.nixlore.dev>
-In-Reply-To: <571984@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.3.1 -> 0.3.2
+Date: Sat, 10 Oct 2026 10:47:34 +0000
+Message-ID: <571936.r5478672536@nixpkgs.nixlore.dev>
+In-Reply-To: <571936@nixpkgs.nixlore.dev>
+References: <571936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#pullrequestreview-5478610379
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571936#pullrequestreview-5478672536
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
+Approved.
 
-first off, thank you for your effort. This is a little too much for me to review but I saw some good things in here which we definitely need in nixpkgs. But other large parts of this read to me that they are just fixes of broken upstream code. Therefore it would be more beneficial to submit patches to upstream that the whole ecosystem benefits and not just nixpkgs.
+Reviewed-by: outfoxxed <outfoxxed@users.noreply.github.com>
