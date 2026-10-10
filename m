@@ -1,46 +1,29 @@
 From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightcraft: init at 0.13.0
-Date: Sat, 10 Oct 2026 16:23:59 +0000
-Message-ID: <571423.rc4238324047@nixpkgs.nixlore.dev>
-In-Reply-To: <571423.patch.be82f8ac7803@nixpkgs.nixlore.dev>
-References: <571423@nixpkgs.nixlore.dev> <571423.patch.be82f8ac7803@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 16:32:58 +0000
+Message-ID: <571423.r5479844345@nixpkgs.nixlore.dev>
+In-Reply-To: <571423@nixpkgs.nixlore.dev>
+References: <571423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571423#discussion_r4238324047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571423#pullrequestreview-5479844345
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lightcraft/package.nix b/pkgs/by-name/li/lightcraft/package.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    libxkbcommon
-> +    libx11
-> +    libxcb
-> +    libxcursor
-> +    libxi
-> +    wayland
-> +    vulkan-loader
-> +    libxrandr
+This derivation need dbus in its runtime.
+Otherwise I nothing happens when I try and open the filepicker (File>Import Photos...).
 
-```suggestion
-  libxrandr,
-  wayland,
-  dbus,
-
-  nix-update-script,
-}:
-
-let
-  runtimeDeps = [
-    libxkbcommon
-    libx11
-    libxcb
-    libxcursor
-    libxi
-    wayland
-    vulkan-loader
-    libxrandr
-    dbus
 ```
+lightcraft: ERROR rfd::backend::xdg_desktop_portal::portal::libdbus: Can't connect to a portal: libdbus-1.so not found
+lightcraft: WARN rfd::backend::xdg_desktop_portal: Using zenity fallback
+lightcraft: ERROR rfd::backend::xdg_desktop_portal: Failed to pick folder with zenity: No such file or directory (os error 2)
+lightcraft: ERROR rfd::backend::xdg_desktop_portal::portal::libdbus: Can't connect to a portal: libdbus-1.so not found
+lightcraft: WARN rfd::backend::xdg_desktop_portal: Using zenity fallback
+lightcraft: ERROR rfd::backend::xdg_desktop_portal: Failed to pick files with zenity: No such file or directory (os error 2)
+```
+
+I have tested saving and opening a project and it works after this.
+ps.
+I use Cosmic
