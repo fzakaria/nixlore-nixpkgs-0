@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luaposix: propagate bit32 only on Lua 5.1
-Date: Sat, 10 Oct 2026 14:29:32 +0000
-Message-ID: <572340.merged.1791642572@nixpkgs.nixlore.dev>
-In-Reply-To: <572340@nixpkgs.nixlore.dev>
-References: <572340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waagent: 2.15.0.1 -> 2.16.0.2
+Date: Sat, 10 Oct 2026 14:32:36 +0000
+Message-ID: <572151.merged.1791642756@nixpkgs.nixlore.dev>
+In-Reply-To: <572151@nixpkgs.nixlore.dev>
+References: <572151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572340
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572151
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 572b1626599d99480c963043d227c8d098bb0ef0.
+Merged into master as 1599e11e788b529d6fa076a84bfd8e228aa58271.
