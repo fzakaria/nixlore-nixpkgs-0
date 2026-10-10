@@ -1,78 +1,48 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] cosmic-comp: 1.9.0 -> 1.10.0
-Date: Sat, 10 Oct 2026 04:52:01 +0000
-Message-ID: <572347.patch.cd3c57582b10@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] cosmic-session: 1.9.0 -> 1.10.0
+Date: Sat, 10 Oct 2026 04:52:02 +0000
+Message-ID: <572347.patch.c7b4f73d4945@nixpkgs.nixlore.dev>
 In-Reply-To: <572347@nixpkgs.nixlore.dev>
 References: <572347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/cd3c57582b10ea2596b41cf911549bafd2d34234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/c7b4f73d4945409ce9fb918c2ba4507cf71452c5
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/cosmic-session/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 3c9665ec757b..dd6cb26db179 100644
---- a/pkgs/by-name/co/cosmic-comp/package.nix
-+++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   rustPlatform,
-+  just,
-   fetchFromGitHub,
-   libcosmicAppHook,
-   pkg-config,
-@@ -22,14 +23,14 @@
+diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+index abd6fecd8999..7262038d5920 100644
+--- a/pkgs/by-name/co/cosmic-session/package.nix
++++ b/pkgs/by-name/co/cosmic-session/package.nix
+@@ -15,14 +15,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-comp";
+   pname = "cosmic-session";
 -  version = "1.9.0";
 +  version = "1.10.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-comp";
+     repo = "cosmic-session";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-/q2SDp9Sa2MG4bMtryOizxnhPovrAgYb9GXQ35NRs6c=";
-+    hash = "sha256-HkgP/1tVXDMpL47SOZibN1QkDVTRkjrhYmdFcbOc4JY=";
+-    hash = "sha256-Evl2GxjZZqGCNSfmbmC22+QNRBBl7in0sjmeAqC5cjg=";
++    hash = "sha256-NJoLNuiBdUZmhtZcDUmw0JiKpg3OKqinuA3kOFMp2C8=";
    };
  
-   cargoHash = "sha256-WTpJuj3Xz9hHLj+kuhys0Fr8FmosAuXpbtNSK3Y5twU=";
-@@ -41,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postPatch = ''
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '/usr/bin/start-cosmic' "$out/bin/start-cosmic"
+   '';
+ 
+-  cargoHash = "sha256-IoSLvxpc/1X1a6cDl4ZpoUpxHM7bsH3v2BU6wiQROhM=";
++  cargoHash = "sha256-bZVmC+q/CVLPttQC762ZC1Qkr4zHOMMvchqMBHObCyM=";
+ 
+   separateDebugInfo = true;
    __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-+    just
-     libcosmicAppHook
-     pkg-config
-   ];
-@@ -55,12 +57,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optional useSystemd systemd;
- 
--  makeFlags = [
--    "prefix=${placeholder "out"}"
--    "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
--  ];
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
- 
--  dontCargoInstall = true;
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
- 
-   # With Xwayland, cosmic-comp calls out to `xrdb -merge` to set
-   # `Xcursor.size` and `Xcursor.theme` for X11 clients (src/xwayland.rs,
