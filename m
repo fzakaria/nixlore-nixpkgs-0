@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd/networkd: explicitly include networkd config in /etc
-Date: Sat, 10 Oct 2026 21:33:13 +0000
-Message-ID: <572608.rc4239280205@nixpkgs.nixlore.dev>
-In-Reply-To: <572608.patch.4b0bd5e2bd8b@nixpkgs.nixlore.dev>
-References: <572608@nixpkgs.nixlore.dev> <572608.patch.4b0bd5e2bd8b@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 21:34:46 +0000
+Message-ID: <572608.rc4239284284@nixpkgs.nixlore.dev>
+In-Reply-To: <572608.rc4239280205@nixpkgs.nixlore.dev>
+References: <572608@nixpkgs.nixlore.dev> <572608.rc4239280205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608#discussion_r4239280205
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608#discussion_r4239284284
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    "99-default.link"
 > +  ];
 
-Yeah that's the part that worries me. How do we keep this in sync with upstream?
+The same way we already do it for upstream units in the systemd module: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix#L30
+
+If it works well enough for all of the rest of our systemd infrastructure, it's good enough for networkd.
