@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/forgejo: make sshd pass GIT_PROTOCOL only to forgejo user
-Date: Sat, 10 Oct 2026 20:08:28 +0000
-Message-ID: <572311.rc4239041819@nixpkgs.nixlore.dev>
-In-Reply-To: <572311.rc4238859374@nixpkgs.nixlore.dev>
-References: <572311@nixpkgs.nixlore.dev> <572311.rc4238859374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-collect: init at 1.0.0
+Date: Sat, 10 Oct 2026 20:12:41 +0000
+Message-ID: <572131.c6101721704@nixpkgs.nixlore.dev>
+In-Reply-To: <572131@nixpkgs.nixlore.dev>
+References: <572131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572311#discussion_r4239041819
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572131#issuecomment-6101721704
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-> @@ -801,9 +801,10 @@ in
-> [...]
->      };
->  
-> -    services.openssh.settings.AcceptEnv = mkIf (!cfg.settings.server.START_SSH_SERVER or false) [
-> -      "GIT_PROTOCOL"
-> -    ];
-> +    services.openssh.extraConfig = mkIf (!cfg.settings.server.START_SSH_SERVER or false) ''
-> +      Match User ${cfg.user}
-> +        AcceptEnv GIT_PROTOCOL
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- in particular the requirement that the package has a realistic chance at being used by other people. For this reason I will close this PR for the time being.
 
-You're right, I need the `Match All` because indentation has no meaning to sshd.
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
