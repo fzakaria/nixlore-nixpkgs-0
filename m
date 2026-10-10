@@ -1,19 +1,27 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-net-utils: 2.7.6 -> 2.7.7
-Date: Sat, 10 Oct 2026 22:10:53 +0000
-Message-ID: <570592.r5480985328@nixpkgs.nixlore.dev>
-In-Reply-To: <570592@nixpkgs.nixlore.dev>
-References: <570592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] codelite: init at 18.5.0
+Date: Sat, 10 Oct 2026 22:12:09 +0000
+Message-ID: <570622.rc4239386061@nixpkgs.nixlore.dev>
+In-Reply-To: <570622@nixpkgs.nixlore.dev>
+References: <570622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570592#pullrequestreview-5480985328
-X-GitHub-Login: sielicki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570622#discussion_r4239386061
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/codelite/package.nix b/pkgs/by-name/co/codelite/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eranif";
+> +    repo = "codelite";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-77pUP/zozo24Tx+yR37FDYI+nzPDW7YXyvR9+4jCSyE=";
+> +    fetchSubmodules = true;
 
-thank you nixpkgs robot
-
-Reviewed-by: sielicki <sielicki@users.noreply.github.com>
+Is there a decent way to get rid of the submodules?
