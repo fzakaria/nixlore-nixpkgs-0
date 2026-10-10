@@ -1,26 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] WIP: types: init types.record
-Date: Sat, 10 Oct 2026 10:59:44 +0000
-Message-ID: <572067.r5478706854@nixpkgs.nixlore.dev>
-In-Reply-To: <572067@nixpkgs.nixlore.dev>
-References: <572067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-secret-manager: 2.30.0 -> 2.31.0
+Date: Sat, 10 Oct 2026 11:00:44 +0000
+Message-ID: <572326.merged.1791630044@nixpkgs.nixlore.dev>
+In-Reply-To: <572326@nixpkgs.nixlore.dev>
+References: <572326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572067#pullrequestreview-5478706854
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572326
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
-
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Merged into master as d2528ce0049bc93b56f42bc34c1c82ecdaacfdf6.
