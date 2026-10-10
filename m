@@ -1,43 +1,43 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/29] cosmic-osk: 1.9.0 -> 1.10.0
-Date: Sat, 10 Oct 2026 04:52:13 +0000
-Message-ID: <572347.patch.31b5079cd4e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/29] cosmic-panel: 1.9.0 -> 1.10.0
+Date: Sat, 10 Oct 2026 04:52:14 +0000
+Message-ID: <572347.patch.0a4371948f97@nixpkgs.nixlore.dev>
 In-Reply-To: <572347@nixpkgs.nixlore.dev>
 References: <572347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/31b5079cd4e8edf709e19f9db50e25443247a454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/0a4371948f97c434549d4172a655031451f53eaa
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-osk/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-panel/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-osk/package.nix b/pkgs/by-name/co/cosmic-osk/package.nix
-index 56af23f9fecd..ed52b060e6e9 100644
---- a/pkgs/by-name/co/cosmic-osk/package.nix
-+++ b/pkgs/by-name/co/cosmic-osk/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+index 81926f2c87f6..66c56f1b0bee 100644
+--- a/pkgs/by-name/co/cosmic-panel/package.nix
++++ b/pkgs/by-name/co/cosmic-panel/package.nix
+@@ -11,17 +11,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-osk";
+   pname = "cosmic-panel";
 -  version = "1.9.0";
 +  version = "1.10.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-osk";
+     repo = "cosmic-panel";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-9lLzO+s1o3Vj68cEnqE6wnke89ZDargZxlz7vY5VsBk=";
-+    hash = "sha256-CRJduGCkeSdWMr8ywZgtIC+bqqpDgCkylFLt/v/niyU=";
+-    hash = "sha256-nnWr7kLqJiaPIOI6OyH20KGbnOEpYhzjjdi03Z2oBCM=";
++    hash = "sha256-XoWZqGAGZcPuU73r0utpst0vJwVNkvUAEpegpT3/m5k=";
    };
  
--  cargoHash = "sha256-r5XlNx1GIy4gEiHX9QVYLEufRnuwxe9X4OBbz3tinIo=";
-+  cargoHash = "sha256-kiqs8yQfJdJBlKDXsZlPuaxqvQ0FQ7Q7asglG2R1EeE=";
+-  cargoHash = "sha256-02BfZfASrQYn/nwmxS7CRS7ONie8b22F0V3XwFVyfKE=";
++  cargoHash = "sha256-gApZq8P/Fd2WuUBI9rM9F9yfvV/6jWqYq+kt1shXF9k=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;
