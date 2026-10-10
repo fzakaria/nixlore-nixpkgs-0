@@ -1,27 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] helix: expose default `grammarsOverlay`
-Date: Fri, 09 Oct 2026 11:23:05 +0000
-Message-ID: <562257.rc4229565142@nixpkgs.nixlore.dev>
-In-Reply-To: <562257.rc4229249363@nixpkgs.nixlore.dev>
-References: <562257@nixpkgs.nixlore.dev> <562257.rc4229249363@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 16:17:34 +0000
+Message-ID: <562257.c6099592981@nixpkgs.nixlore.dev>
+In-Reply-To: <562257@nixpkgs.nixlore.dev>
+References: <562257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562257#discussion_r4229565142
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562257#issuecomment-6099592981
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steelix/package.nix b/pkgs/by-name/st/steelix/package.nix
-> @@ -78,7 +78,15 @@ in
-> [...]
-> +    (
-> +      final: prev:
-> +      lib.attrsets.filterAttrs (k: _: k == "tree-sitter-haskell" || k == "tree-sitter-perl") (
-> +        helix.defaultGrammarsOverlay final prev
-> +      )
-> +    )
-> +    grammarsOverlay
-> +  ];
-
-Oh you are right
+Steelix should build successfully now as well.
