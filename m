@@ -1,100 +1,24 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/check-target-branch-policy: add exemption for kernel config
-Date: Sat, 10 Oct 2026 23:30:57 +0000
-Message-ID: <572634.patch.c611bb7bac25@nixpkgs.nixlore.dev>
-In-Reply-To: <572634@nixpkgs.nixlore.dev>
-References: <572634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] automatic-timezoned: Harden systemd services
+Date: Sat, 10 Oct 2026 23:32:46 +0000
+Message-ID: <572635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572634/commits/c611bb7bac254a8884652bc0d5902285194f67c9
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572635
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- .../check-target-branch-policy.test.ts        | 36 +++++++++++++++++++
- .../check-target-branch-policy.ts             |  8 +++++
- 2 files changed, 44 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #569542.
 
-diff --git a/ci/github-script/check-target-branch-policy.test.ts b/ci/github-script/check-target-branch-policy.test.ts
-index 1dd5d28e768f..3ad81890b837 100644
---- a/ci/github-script/check-target-branch-policy.test.ts
-+++ b/ci/github-script/check-target-branch-policy.test.ts
-@@ -184,6 +184,42 @@ const cases: Array<{
-     },
-     expected: 'dismiss',
-   },
-+  {
-+    name: 'kernel common-config exemption suppresses a possible mass rebuild on staging-nixos',
-+    facts: {
-+      base: 'staging-nixos',
-+      maxRebuildCount: 999,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/common-config.nix',
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'kernel common-config exemption suppresses a definite mass rebuild on staging-nixos',
-+    facts: {
-+      base: 'staging-nixos',
-+      maxRebuildCount: 1000,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/common-config.nix',
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: "kernel common-config exemption doesn't suppress a possible mass rebuild on release branch",
-+    facts: {
-+      base: 'release-26.05',
-+      maxRebuildCount: 999,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/common-config.nix',
-+    },
-+    expected: 'possible-mass-rebuild',
-+  },
-+  {
-+    name: "kernel common-config exemption doesn't suppress a definite mass rebuild on master",
-+    facts: {
-+      base: 'master',
-+      maxRebuildCount: 1000,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/common-config.nix',
-+    },
-+    expected: 'mass-rebuild',
-+  },
-   {
-     name: 'xanmod kernel exemption suppresses a possible mass rebuild',
-     facts: {
-diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
-index bf1dc2215e3c..aabc2af1c8aa 100644
---- a/ci/github-script/check-target-branch-policy.ts
-+++ b/ci/github-script/check-target-branch-policy.ts
-@@ -62,6 +62,12 @@ export function evaluateTargetBranchPolicy({
-     shouldCheckNixosRebuild,
-   } = getTargetBranchPolicy({ base, head })
- 
-+  // https://github.com/NixOS/nixpkgs/pull/571141#issuecomment-6031098750
-+  // kernel config should go to staging-nixos
-+  const isExemptKernelConfig =
-+    base.startsWith('staging-nixos') &&
-+    onlyChangedFile === 'pkgs/os-specific/linux/kernel/common-config.nix'
-+
-   // https://github.com/NixOS/nixpkgs/pull/553786#issuecomment-5510286851
-   // kernels-org should go to staging-nixos (or master) and staging-nixos-xx.xx (or release-xx.xx) when backported
-   // https://github.com/NixOS/nixpkgs/pull/521157
-@@ -86,6 +92,7 @@ export function evaluateTargetBranchPolicy({
- 
-   const isMassRebuild =
-     maxRebuildCount >= 1000 &&
-+    !isExemptKernelConfig &&
-     !isExemptKernelUpdate &&
-     !isExemptHomeAssistantUpdate
- 
-@@ -100,6 +107,7 @@ export function evaluateTargetBranchPolicy({
-   const isPossibleMassRebuild =
-     maxRebuildCount >= 500 &&
-     !isMassRebuild &&
-+    !isExemptKernelConfig &&
-     !isExemptKernelUpdate &&
-     !isExemptHomeAssistantUpdate
-   if (
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572635
+base-commit: 94c0faed23c64115c29bc412dc4f2a5de981d24a
