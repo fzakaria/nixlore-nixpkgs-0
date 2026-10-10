@@ -1,51 +1,37 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Arne-Zillhardt" <Arne-Zillhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 154.0.4258.62 -> 155.0.4283.45
-Date: Sat, 10 Oct 2026 16:35:23 +0000
-Message-ID: <572536.c6099757990@nixpkgs.nixlore.dev>
-In-Reply-To: <572536@nixpkgs.nixlore.dev>
-References: <572536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] markdownfmt: init at 1.1-unstable-2023-10-25
+Date: Sat, 10 Oct 2026 16:37:50 +0000
+Message-ID: <572543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572536#issuecomment-6099757990
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572543
+X-GitHub-Login: Arne-Zillhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+[markdownfmt](https://github.com/shurcooL/markdownfmt) provides a cli-programm to format markdown files
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d2f0dc5`](https://github.com/Defelo/nixpkgs-review-gha/commit/d2f0dc59868eeb3d1bc93c15db223f94588808cf))
+## Things done
 
-Command: `nixpkgs-review pr 572536`
-Commit: [`cc0ea76e2fb82350c423a5fa5cd116365ed5e550`](https://github.com/NixOS/nixpkgs/commit/cc0ea76e2fb82350c423a5fa5cd116365ed5e550) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc0ea76e2fb82350c423a5fa5cd116365ed5e550..pull/572536/head))
-Merge: [`21c9a1a7cc67fb7ef60739c1147af00cc6b64124`](https://github.com/NixOS/nixpkgs/commit/21c9a1a7cc67fb7ef60739c1147af00cc6b64124)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/38067902774/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- msedgedriver
-- microsoft-edge
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
+GitHub: https://github.com/NixOS/nixpkgs/pull/572543
+base-commit: 2c96b259819389aeeed50a1112486d7b2702c43c
