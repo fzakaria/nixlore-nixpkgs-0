@@ -1,50 +1,43 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esphome: 2026.8.0 -> 2026.9.1 ; esphome-device-builder: 1.14.9 -> 1.24.0; esphome-device-builder.frontend: 0.1.329 -> 0.1.371
+Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-09-24 -> 0.0.1-unstable-2026-10-07
 Date: Sat, 10 Oct 2026 11:04:45 +0000
-Message-ID: <572446.c6096833956@nixpkgs.nixlore.dev>
-In-Reply-To: <572446@nixpkgs.nixlore.dev>
-References: <572446@nixpkgs.nixlore.dev>
+Message-ID: <572453.patch.f4e62af5633a@nixpkgs.nixlore.dev>
+In-Reply-To: <572453@nixpkgs.nixlore.dev>
+References: <572453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572446#issuecomment-6096833956
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572453/commits/f4e62af5633a467aca5c0c466201b8d7319a3e75
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#572446](https://github.com/NixOS/nixpkgs/pull/572446)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6329a68`](https://github.com/Defelo/nixpkgs-review-gha/commit/6329a68ddf674cb91eb7025970c78a36d6b10399))
-
-Command: `nixpkgs-review pr 572446 -p esphome -p esphome-device-builder -p esphome-device-builder.frontend`
-Commit: [`bd3a5040ddbc8d7035b3abd411eea993c3d53795`](https://github.com/NixOS/nixpkgs/commit/bd3a5040ddbc8d7035b3abd411eea993c3d53795) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd3a5040ddbc8d7035b3abd411eea993c3d53795..pull/572446/head))
-Merge: [`98e2e6f9c128a6aea5c3f13a2435b0fbaec9248e`](https://github.com/NixOS/nixpkgs/commit/98e2e6f9c128a6aea5c3f13a2435b0fbaec9248e)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/38045634136/attempts/2
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 3 packages built:
-
-- esphome-device-builder.frontend
-- esphome
-- esphome-device-builder
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- esphome-device-builder.frontend
-- esphome
-- esphome-device-builder
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- esphome
-- esphome-device-builder
-- esphome-device-builder.frontend
+diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
+index 67aca8842c16..dc33c82f5b4a 100644
+--- a/pkgs/by-name/uu/uutils-procps/package.nix
++++ b/pkgs/by-name/uu/uutils-procps/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uutils-procps";
+-  version = "0.0.1-unstable-2026-09-24";
++  version = "0.0.1-unstable-2026-10-07";
+ 
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "procps";
+-    rev = "da9b8ee9b11cbd1b63061c51fd7a712433385b3a";
+-    hash = "sha256-+Rm3OifQzgb965S9czYbJXH5nl2dAHrSBCfvpaQpwRM=";
++    rev = "b536810e8746385e1862aa8e344821854e2fea79";
++    hash = "sha256-Y4DcrchhDaKjBfLZ8LncLPF3vLmBmRnHkSJWXidOJDs=";
+   };
+ 
+-  cargoHash = "sha256-hsIs218ti7/93dstPlHG7tSO31SSq7Okme04LEY22Z4=";
++  cargoHash = "sha256-fOmB5YIK3UUFYyc46IdgXi3D3o02doRNIzPQsqPN4Ko=";
+ 
+   cargoBuildFlags = [ "--workspace" ];
+ 
