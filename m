@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tailscale: 0.8.0 -> 1.0.0
-Date: Sat, 10 Oct 2026 14:10:18 +0000
-Message-ID: <572502.patch.84eccd191693@nixpkgs.nixlore.dev>
-In-Reply-To: <572502@nixpkgs.nixlore.dev>
-References: <572502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytimeparse: 1.1.8 -> 1.1.9
+Date: Sat, 10 Oct 2026 14:12:11 +0000
+Message-ID: <572468.c6098366800@nixpkgs.nixlore.dev>
+In-Reply-To: <572468@nixpkgs.nixlore.dev>
+References: <572468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572502/commits/84eccd191693d34d95ccee3a4e39a5ae50883d65
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572468#issuecomment-6098366800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tailscale/default.nix b/pkgs/development/python-modules/tailscale/default.nix
-index 0d152e6608f6..dc4504a9abac 100644
---- a/pkgs/development/python-modules/tailscale/default.nix
-+++ b/pkgs/development/python-modules/tailscale/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "tailscale";
--  version = "0.8.0";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-tailscale";
-     tag = "v${version}";
--    hash = "sha256-Lvtx3/tYJO8qCQhVjJTV0qu064duH7MI+A+a+pdeoHI=";
-+    hash = "sha256-vGvbAzwB2QepU2RIrNvJxMGvScCQrFe1dyzFmI3/7Tk=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572468`
+Commit: `3caa038007b13a0233c9cc57daade8496e25b9ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 34 packages built:
+
+- python313Packages.agate
+- python313Packages.agate-dbf
+- python313Packages.agate-sql
+- python313Packages.pytimeparse
+- csvkit
+- dataclass-wizard
+- python314Packages.agate
+- python314Packages.agate-dbf
+- python313Packages.todoist-api-python
+- python314Packages.agate-sql
+- python313Packages.dataclass-wizard
+- python313Packages.yardstick
+- python313Packages.agate-excel
+- python314Packages.dataclass-wizard
+- python314Packages.agate-excel
+- python314Packages.pytimeparse
+- python314Packages.todoist-api-python
+- python314Packages.yardstick
+- python314Packages.dbt-common
+- python314Packages.presenterm-export
+- python313Packages.presenterm-export
+- vunnel
+- python313Packages.dbt-adapters
+- python313Packages.dbt-common
+- python314Packages.dbt-adapters
+- python313Packages.dbt-core
+- python313Packages.dbt-postgres
+- python313Packages.dbt-redshift
+- python314Packages.google-cloud-dataproc
+- tests.home-assistant-components.todoist
+- python313Packages.google-cloud-dataproc
+- python313Packages.dbt-snowflake
+- python313Packages.dbt-bigquery
+- powerdns-admin
