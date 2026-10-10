@@ -1,55 +1,87 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mympd: use Lua 5.5
-Date: Sat, 10 Oct 2026 14:23:15 +0000
-Message-ID: <572508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mympd: use Lua 5.5
+Date: Sat, 10 Oct 2026 14:23:16 +0000
+Message-ID: <572508.patch.03dc359261ae@nixpkgs.nixlore.dev>
+In-Reply-To: <572508@nixpkgs.nixlore.dev>
+References: <572508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572508/commits/03dc359261ae148a34e553ba565fd4ca7fcc4e1c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move myMPD's build-time bytecode compiler and embedded runtime to Lua 5.5. Keep the package pinned to 26.0.0 and backport the [merged upstream dump callback fix](https://github.com/jcorporation/myMPD/pull/1573) with `fetchpatch2`, since it is not included in a release yet. The fix handles Lua 5.5's empty final callback without passing NULL to `memcpy` when caching script bytecode.
+Move the build-time bytecode compiler and embedded runtime together so
+bundled libraries use the same Lua version as the interpreter.
 
-Related to #570322. Custom interpreter overrides now use `lua5_5` instead of `lua5_4`. User scripts must account for the [Lua 5.5 incompatibilities](https://www.lua.org/manual/5.5/manual.html#8), including read-only for-loop variables and the removal of the `__lt` fallback for `__le`.
+Backport the accepted upstream dump callback fix with fetchpatch2 while
+keeping myMPD pinned to release 26.0.0. Ignore Lua 5.5's empty final
+dump-writer callback to avoid passing NULL to memcpy when caching script
+bytecode. The fix was merged upstream in:
+https://github.com/jcorporation/myMPD/commit/47e49136e413000035ab53b4201a287ba2e5f39b
 
-Built on x86_64-linux and verified saved-script execution, cached-bytecode reuse, and syntax/runtime error handling with Lua 5.5.
+Custom scripts that assign to for-loop variables or rely on __lt to
+provide __le must be adapted. Scripts remain stored as source and are
+compiled again after restart; the official myMPD-scripts collection
+compiles unchanged. Interpreter overrides now use lua5_5 rather than
+lua5_4.
 
-## Things done
+Related to #570322.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-PR description assisted by Codex (GPT-6.1-Sol).
-
+Assisted-by: Codex (GPT-6.1-Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572508
-base-commit: 6eed0e8d420d76dd1c6f4bbfad4e5aa12515bfb6
+ pkgs/by-name/my/mympd/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/my/mympd/package.nix b/pkgs/by-name/my/mympd/package.nix
+index e9219647e5ed..d85d3d9e9cb3 100644
+--- a/pkgs/by-name/my/mympd/package.nix
++++ b/pkgs/by-name/my/mympd/package.nix
+@@ -2,11 +2,12 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   pkg-config,
+   libmpdclient,
+   openssl,
+-  lua5_4,
++  lua5_5,
+   libid3tag,
+   flac,
+   pcre2,
+@@ -27,13 +28,22 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-OwTYcyiRT/2K09UirhcNobXo1g9aDpz7eh5OYtA0eIo=";
+   };
+ 
++  # Backport the Lua 5.5 dump fix until it is included in a release.
++  patches = [
++    (fetchpatch2 {
++      name = "mympd-lua55-dump-end.patch";
++      url = "https://github.com/jcorporation/myMPD/commit/47e49136e413000035ab53b4201a287ba2e5f39b.patch?full_index=1";
++      hash = "sha256-PLFvrGle7aa15FVju+Keo3sAeL5GAJ3SWqc4RKCwg6s=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     cmake
+     gzip
+     perl
+     jq
+-    lua5_4 # luac is needed for cross builds
++    lua5_5 # luac is needed for cross builds
+   ];
+   preConfigure = ''
+     env MYMPD_BUILDDIR=$PWD/build ./build.sh createassets
+@@ -41,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libmpdclient
+     openssl
+-    lua5_4
++    lua5_5
+     libid3tag
+     flac
+     pcre2
