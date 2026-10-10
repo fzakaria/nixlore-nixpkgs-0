@@ -1,29 +1,46 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/networkd: explicitly include networkd config in /etc
-Date: Sat, 10 Oct 2026 21:34:46 +0000
-Message-ID: <572608.rc4239284284@nixpkgs.nixlore.dev>
-In-Reply-To: <572608.rc4239280205@nixpkgs.nixlore.dev>
-References: <572608@nixpkgs.nixlore.dev> <572608.rc4239280205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.96.1 -> 0.98.1
+Date: Sat, 10 Oct 2026 21:35:01 +0000
+Message-ID: <572605.c6102419250@nixpkgs.nixlore.dev>
+In-Reply-To: <572605@nixpkgs.nixlore.dev>
+References: <572605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608#discussion_r4239284284
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572605#issuecomment-6102419250
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -4345,6 +4345,36 @@ let
-> [...]
-> +    "80-namespace-ns-tun.network"
-> +    "80-namespace-ns.link"
-> +    "80-namespace-ns.network"
-> +    "80-vm-vt.link"
-> +    "80-vm-vt.network"
-> +    "80-wifi-adhoc.network"
-> +    "99-default.link"
-> +  ];
+## :white_check_mark: `nixpkgs-review` result
 
-The same way we already do it for upstream units in the systemd module: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd.nix#L30
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
 
-If it works well enough for all of the rest of our systemd infrastructure, it's good enough for networkd.
+Command: `nixpkgs-review pr 572605`
+Commit: [`b3448e44e8c44c4925e1348bc7f9d6f99de60726`](https://github.com/NixOS/nixpkgs/commit/b3448e44e8c44c4925e1348bc7f9d6f99de60726) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3448e44e8c44c4925e1348bc7f9d6f99de60726..pull/572605/head))
+Merge: [`c4b9347e2a66bef1cebf0476e2b604a2fd412a5f`](https://github.com/NixOS/nixpkgs/commit/c4b9347e2a66bef1cebf0476e2b604a2fd412a5f)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/38087538953/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- crush
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- crush
