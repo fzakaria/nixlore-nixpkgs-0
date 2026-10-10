@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libuv: fix tests on i686
-Date: Sat, 10 Oct 2026 05:49:48 +0000
-Message-ID: <572013.c6094363467@nixpkgs.nixlore.dev>
-In-Reply-To: <572013@nixpkgs.nixlore.dev>
-References: <572013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
+Date: Sat, 10 Oct 2026 05:54:48 +0000
+Message-ID: <571984.rc4236620601@nixpkgs.nixlore.dev>
+In-Reply-To: <571984.rc4234565719@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev> <571984.rc4234565719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572013#issuecomment-6094363467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4236620601
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure got worked around by a274559541a452dea5e8570f97afa2524d623ee5 so we probably want to revert that alongside, and it makes the whole thing less urgent.  Maybe we could even defer it after libuv update, if they release soon.
+> diff --git a/pkgs/development/compilers/chicken/common/chicken.nix b/pkgs/development/compilers/chicken/common/chicken.nix
+> @@ -55,36 +176,123 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  # it anew, as the shell that csc runs the compiler through clears it.
+> +  ${if isCrossChicken && stdenv.hostPlatform.isDarwin then "postFixup" else null} = ''
+> +    for program in $out/bin/*; do
+> +      wrapProgram "$program" --prefix DYLD_LIBRARY_PATH : "$lib/lib"
+> +    done
+> +  '';
+> +
+> +  __structuredAttrs = true;
+
+yes!
