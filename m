@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applesauce: 0.5.21 -> 0.5.30
-Date: Sat, 10 Oct 2026 23:15:32 +0000
-Message-ID: <567641.c6103220060@nixpkgs.nixlore.dev>
-In-Reply-To: <567641@nixpkgs.nixlore.dev>
-References: <567641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flip-link: add update script, modernize
+Date: Sat, 10 Oct 2026 23:16:48 +0000
+Message-ID: <567890.c6103230067@nixpkgs.nixlore.dev>
+In-Reply-To: <567890@nixpkgs.nixlore.dev>
+References: <567890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567641#issuecomment-6103220060
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567890#issuecomment-6103230067
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 567641`
-Commit: `b0f8a53c6ac7c0fbf3da6043f49a930645d86b32`
+Command: `nixpkgs-review pr 567890`
+Commit: `b8fa7646919852f03e4f4d99b1f19caf774d0467`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- applesauce
+- flip-link
