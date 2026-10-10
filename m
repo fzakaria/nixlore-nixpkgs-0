@@ -1,47 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] throne: 1.3.1 -> 1.3.2
-Date: Sat, 10 Oct 2026 20:26:10 +0000
-Message-ID: <572589.patch.1b52e5d4ef51@nixpkgs.nixlore.dev>
-In-Reply-To: <572589@nixpkgs.nixlore.dev>
-References: <572589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.05] nar-serve: 0.7.0 -> 0.9.0
+Date: Sat, 10 Oct 2026 20:30:03 +0000
+Message-ID: <572590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572589/commits/1b52e5d4ef513fc6dc0d14d4de8eb740968b0bca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572590
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/throne/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport of:
 
-diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
-index 93d66872fbc0..70f896671b24 100644
---- a/pkgs/by-name/th/throne/package.nix
-+++ b/pkgs/by-name/th/throne/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "throne";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "throneproj";
-     repo = "Throne";
-     tag = finalAttrs.version;
--    hash = "sha256-G1i8nFMabkg7qUbqYq/GYXsREXRcSXtDSO+RgiuulIE=";
-+    hash = "sha256-Jj8IVXUm+36sE/195DdrU2l/MpaN4WJtW3ST/j8xKVU=";
-   };
- 
-   # NKR_ELEVATION_HINT contains spaces
-@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # the main package has no tests, checkPhase would only rebuild all deps without -trimpath
-     doCheck = false;
- 
--    vendorHash = "sha256-L189eeaYDdDKGJYT5vr412YpTgHptVfC4jpNSjNcyuk=";
-+    vendorHash = "sha256-NWTXF1f9yNxhzqgF9A7eYWCmGrJ2DV/z/wKW4Yf94ZA=";
- 
-     nativeBuildInputs = [
-       protobuf
+- https://github.com/NixOS/nixpkgs/pull/558406
+- https://github.com/NixOS/nixpkgs/pull/562296
+- https://github.com/NixOS/nixpkgs/pull/564819
+
+nar-serve 0.7.0 reads the full NAR for each request. 0.9.0 stops at the wanted file, answers directories, absent paths and `HEAD` from the `.ls` listing, and adds a concurrency limit and Prometheus metrics. The module gets `maxConcurrency` and `metricsAddress`, and now gives `domain` to the unit. Before, that option did nothing. Its default is `""`, thus configurations that do not set it keep the same behavior. The license is now Apache-2.0, which is the upstream license.
+
+The `rl-2611` release note is not included: the 26.11 notes are written on master.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests]: `nixosTests.nar-serve`
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assisted-by: Claude:claude-opus-5-5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572590
+base-commit: 6fcc160353f63555b560f25588925133c8f61f2a
