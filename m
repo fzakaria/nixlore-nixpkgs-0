@@ -1,54 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.162.0 -> 0.162.1
-Date: Sat, 10 Oct 2026 00:02:21 +0000
-Message-ID: <572271.c6091359586@nixpkgs.nixlore.dev>
-In-Reply-To: <572271@nixpkgs.nixlore.dev>
-References: <572271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-26.05] ayugram-desktop: 7.0.9 -> 7.2.9, telegram-desktop: 7.1.5 -> 7.2.9, _64gram: 1.2.8 -> 1.2.10
+Date: Sat, 10 Oct 2026 00:03:32 +0000
+Message-ID: <572088.c6091371436@nixpkgs.nixlore.dev>
+In-Reply-To: <572088@nixpkgs.nixlore.dev>
+References: <572088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572271#issuecomment-6091359586
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572088#issuecomment-6091371436
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572271`
-Commit: [`f7f09a94cafa525b9a2322b516fb4021e42b6eef`](https://github.com/NixOS/nixpkgs/commit/f7f09a94cafa525b9a2322b516fb4021e42b6eef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7f09a94cafa525b9a2322b516fb4021e42b6eef..pull/572271/head))
-Merge: [`757fd7312127c0fd59395d2601051ff1c5ef9ac8`](https://github.com/NixOS/nixpkgs/commit/757fd7312127c0fd59395d2601051ff1c5ef9ac8)
-
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/38000352664/attempts/1
+Command: `nixpkgs-review pr 572088`
+Commit: `b5c5667990646dbec5757620cb5662be06851de6`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
 
-- codex
-- codex-acp
-- t3code
+  :white_check_mark: 4 packages built:
 
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- codex
-- codex-acp
-- t3code
+- _64gram
+- ayugram-desktop
+- telegram-desktop
+- tlottie
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- codex-acp
-:white_check_mark: 2 packages built:
-
-- codex
-- t3code
+Tested on `x86_64-linux`
