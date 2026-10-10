@@ -1,60 +1,56 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] space-cadet-pinball: use unar to extract assets, minor clean up
-Date: Sat, 10 Oct 2026 22:39:44 +0000
-Message-ID: <572629.patch.4f8014ed556b@nixpkgs.nixlore.dev>
-In-Reply-To: <572629@nixpkgs.nixlore.dev>
-References: <572629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel/common-config: CONFIG_USB_ONBOARD_DEV must match CONFIG_USB
+Date: Sat, 10 Oct 2026 22:40:20 +0000
+Message-ID: <572630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572629/commits/4f8014ed556bec3fc23b3c093b65664acf8dc00e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572630
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/space-cadet-pinball/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Quoting its Kconfig description:
 
-diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-index d10ad63b21a7..8ce79b2b759a 100644
---- a/pkgs/by-name/sp/space-cadet-pinball/package.nix
-+++ b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-@@ -6,15 +6,14 @@
-   cmake,
-   SDL2,
-   SDL2_mixer,
--  unrar,
-+  unar,
- }:
- 
- let
-   assets = fetchzip {
-     url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
-     hash = "sha256-fC+zsR8BY6vXpUkVd6i1jF0IZZxVKVvNi6VWCKT+pA4=";
--    stripRoot = false;
--    nativeBuildInputs = [ unrar ];
-+    nativeBuildInputs = [ unar ];
-   };
-   darwinApp = "$out/Applications/SpaceCadetPinball.app/Contents";
-   assetsDest =
-@@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "k4zmu2a";
-     repo = "SpaceCadetPinball";
--    rev = "Release_${version}";
-+    tag = "Release_${version}";
-     hash = "sha256-W2P7Txv3RtmKhQ5c0+b4ghf+OMsN+ydUZt+6tB+LClM=";
-   };
- 
-@@ -68,6 +67,10 @@ stdenv.mkDerivation rec {
-       ${assets}/Sounds/*.WAV -t ${assetsDest}
-   '';
- 
-+  passthru = {
-+    inherit assets;
-+  };
-+
-   meta = {
-     description = "Reverse engineering of 3D Pinball for Windows – Space Cadet, a game bundled with Windows";
-     homepage = "https://github.com/k4zmu2a/SpaceCadetPinball";
+> This driver can be used as a module but its state (module vs builtin) must match the state of the USB subsystem. Enabling this config will enable the driver and it will automatically match the state of the USB subsystem. If this driver is a module it will be called onboard_usb_dev.
+
+Despite it suggesting otherwise, its currently a module and refuses to work in my test with real hardware.
+
+Note: This will disable `CONFIG_USB_ONBOARD_DEV_USB5744`. If this is needed the I2C subsysten (`CONFIG_I2C`) needs to be builtin, which currently is only the case for x86.
+See also: https://github.com/torvalds/linux/commit/6c4e1ef46c9d565c71e9ff1a70ddbe24790694d5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (via `pkgsCross.aarch64-multiplatform`)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572630
+base-commit: 6a39d9e525a3123bc32b63e481b2170355985ab4
