@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.influxdb: init at 13.1.7
-Date: Sat, 10 Oct 2026 09:51:32 +0000
-Message-ID: <572149.merged.1791625892@nixpkgs.nixlore.dev>
-In-Reply-To: <572149@nixpkgs.nixlore.dev>
-References: <572149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioacaia: 0.2.2 -> 0.2.3
+Date: Sat, 10 Oct 2026 09:51:59 +0000
+Message-ID: <572382.c6096298717@nixpkgs.nixlore.dev>
+In-Reply-To: <572382@nixpkgs.nixlore.dev>
+References: <572382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572149
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572382#issuecomment-6096298717
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0fcbf81900341b7b056f49bc1f68650f74b78c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572382`
+Commit: `000892f632c09751d311295f39d58b8ba270f1ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.aioacaia
+- python313Packages.aioacaia
+- tests.home-assistant-components.acaia
