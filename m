@@ -1,17 +1,46 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: authelia: build error due to hash mismatch
-Date: Sat, 10 Oct 2026 14:08:22 +0000
-Message-ID: <571789.c6098333249@nixpkgs.nixlore.dev>
-In-Reply-To: <571789@nixpkgs.nixlore.dev>
-References: <571789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nushell: various updates
+Date: Sat, 10 Oct 2026 14:16:49 +0000
+Message-ID: <571876.c6098411343@nixpkgs.nixlore.dev>
+In-Reply-To: <571876@nixpkgs.nixlore.dev>
+References: <571876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571789#issuecomment-6098333249
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571876#issuecomment-6098411343
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that authelia still builds without the optional dependencies, would it make sense to actually build with the reduced set?
+## `nixpkgs-review` result
 
-Seems like it might be slightly awkward with the different platform hashes, but `466M` -> `81M` is nothing to sneeze at ...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571876`
+Commit: `1bd1068986f29ba010ade16f52b1d16decca8747`
+
+---
+### `x86_64-linux`
+
+  ⏩ 3 packages blacklisted:
+
+- tests.writers.path.nuDocComment
+- tests.writers.simple.nu
+- tests.writers.simple.nuDocComment
+
+  ✅ 14 packages built:
+
+- bat-extras.core
+- nushell
+- bat-extras.batman
+- nushellPlugins.desktop_notifications
+- nushellPlugins.gstat
+- bat-extras.batgrep
+- nushellPlugins.query
+- nushellPlugins.skim
+- bat-extras.batpipe
+- bat-extras.batdiff
+- nushellPlugins.polars
+- bat-extras.batwatch
+- nushellPlugins.formats
+- bat-extras.prettybat
