@@ -1,17 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
-Date: Sat, 10 Oct 2026 10:12:33 +0000
-Message-ID: <566996.c6096449076@nixpkgs.nixlore.dev>
-In-Reply-To: <566996@nixpkgs.nixlore.dev>
-References: <566996@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: petsc (rocm)
+Date: Sat, 10 Oct 2026 11:26:52 +0000
+Message-ID: <566900.c6097009510@nixpkgs.nixlore.dev>
+In-Reply-To: <566900@nixpkgs.nixlore.dev>
+References: <566900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6096449076
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/566900#issuecomment-6097009510
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, patching is kind of ugly here. However, leaving it to the user to find a solution is also not very nice.
-
-Let's see if they give any feedback.
+@markuskowa see https://github.com/NixOS/nixpkgs/pull/572343
