@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z-library-desktop: 3.1.0 -> 3.2.1; fix tor
-Date: Fri, 09 Oct 2026 23:30:45 +0000
-Message-ID: <567696.merged.1791588645@nixpkgs.nixlore.dev>
-In-Reply-To: <567696@nixpkgs.nixlore.dev>
-References: <567696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.blt: init at 2.5.3
+Date: Sat, 10 Oct 2026 08:13:40 +0000
+Message-ID: <567657.rc4236998552@nixpkgs.nixlore.dev>
+In-Reply-To: <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
+References: <567657@nixpkgs.nixlore.dev> <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567696
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567657#discussion_r4236998552
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fdece58b8ba5348521c3a2198a3b759c6cf13ce.
+> diff --git a/pkgs/development/tcl-modules/by-name/bl/blt/package.nix b/pkgs/development/tcl-modules/by-name/bl/blt/package.nix
+
+Can you report the buffer overflow upstream?
