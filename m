@@ -1,48 +1,39 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skia: add riscv64 support
-Date: Sat, 10 Oct 2026 08:34:02 +0000
-Message-ID: <572419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skia: add riscv64 support
+Date: Sat, 10 Oct 2026 08:34:03 +0000
+Message-ID: <572419.patch.003a36316fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <572419@nixpkgs.nixlore.dev>
+References: <572419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572419/commits/003a36316fcfc4db562fcce1953b5d7e3411cdee
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572419
-base-commit: d46aaf4a7277c53b9631acf87f2ee00e57d18cfd
+ pkgs/by-name/sk/skia/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
+index 367314a7e29a..3809a4f00131 100644
+--- a/pkgs/by-name/sk/skia/package.nix
++++ b/pkgs/by-name/sk/skia/package.nix
+@@ -96,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+           "arm" = "arm";
+           "aarch64" = "arm64";
+           "loongarch64" = "loong64";
++          "riscv64" = "riscv64";
+         }
+         .${stdenv.hostPlatform.parsed.cpu.name};
+     in
+@@ -181,7 +182,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://skia.org/";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fgaz ];
+-    platforms = with lib.platforms; arm ++ aarch64 ++ x86 ++ x86_64 ++ loongarch64;
++    platforms = with lib.platforms; arm ++ aarch64 ++ x86 ++ x86_64 ++ loongarch64 ++ riscv64;
+     pkgConfigModules = [ "skia" ];
+   };
+ })
