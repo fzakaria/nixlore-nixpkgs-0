@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gittype: 0.10.2 -> 0.10.3
-Date: Sat, 10 Oct 2026 14:27:37 +0000
-Message-ID: <572377.merged.1791642457@nixpkgs.nixlore.dev>
-In-Reply-To: <572377@nixpkgs.nixlore.dev>
-References: <572377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulwark: 1.12.0 -> 1.13.0
+Date: Sat, 10 Oct 2026 14:27:46 +0000
+Message-ID: <572164.c6098516918@nixpkgs.nixlore.dev>
+In-Reply-To: <572164@nixpkgs.nixlore.dev>
+References: <572164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572377
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572164#issuecomment-6098516918
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4340ee02367a68688da6f728ebacb2ae10154bd.
+are these problems a concern w.r.t merging this, or unrelated?
