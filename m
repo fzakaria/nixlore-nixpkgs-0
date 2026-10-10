@@ -1,49 +1,40 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: don't specify version of XDG desktop spec
-Date: Sat, 10 Oct 2026 21:12:18 +0000
-Message-ID: <572602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: don't specify version of XDG desktop spec
+Date: Sat, 10 Oct 2026 21:12:19 +0000
+Message-ID: <572602.patch.430495a1ba87@nixpkgs.nixlore.dev>
+In-Reply-To: <572602@nixpkgs.nixlore.dev>
+References: <572602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572602/commits/430495a1ba878fe7a508562a5c9f0c6ecd224417
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The builder was changed to use version 1.5 in #436215. I considered simply updating it and leaving a comment to make sure to update the doc when bumping it in the future, but I don't think that this information is important or constantly-changing enough to be mentioned in the manual.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572602
-base-commit: 9e962a9ae2ae63762bdbfdcaa5cca6b53a3a5d4b
+ doc/build-helpers/trivial-build-helpers.chapter.md | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+index 590cd691c019..6bf75c8be1b2 100644
+--- a/doc/build-helpers/trivial-build-helpers.chapter.md
++++ b/doc/build-helpers/trivial-build-helpers.chapter.md
+@@ -225,15 +225,13 @@ writeShellScript "evaluate-my-file.sh" ''
+ 
+ ### `makeDesktopItem` {#trivial-builder-makeDesktopItem}
+ 
+-Write an [XDG desktop file](https://specifications.freedesktop.org/desktop-entry-spec/1.4/) to the Nix store.
++Write an [XDG desktop file](https://specifications.freedesktop.org/desktop-entry-spec/latest) to the Nix store.
+ 
+ This function is usually used to add desktop items to a package through the `copyDesktopItems` hook.
+ 
+-`makeDesktopItem` adheres to version 1.4 of the specification.
+-
+ #### Inputs {#trivial-builder-makeDesktopItem-inputs}
+ 
+-`makeDesktopItem` takes an attribute set that accepts most values from the [XDG specification](https://specifications.freedesktop.org/desktop-entry-spec/1.4/ar01s06.html).
++`makeDesktopItem` takes an attribute set that accepts most values from the [XDG specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html).
+ 
+ All recognised keys from the specification are supported with the exception of the "Hidden" field. The keys are converted into camelCase format, but correspond 1:1 to their equivalent in the specification: `genericName`, `noDisplay`, `comment`, `icon`, `onlyShowIn`, `notShowIn`, `dbusActivatable`, `tryExec`, `exec`, `path`, `terminal`, `mimeTypes`, `categories`, `implements`, `keywords`, `startupNotify`, `startupWMClass`, `url`, `prefersNonDefaultGPU`.
+ 
