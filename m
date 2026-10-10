@@ -1,54 +1,91 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] installAgentSkills: skip in fixed-output derivations
-Date: Sat, 10 Oct 2026 01:16:36 +0000
-Message-ID: <572305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] installAgentSkills: skip in fixed-output derivations
+Date: Sat, 10 Oct 2026 01:16:37 +0000
+Message-ID: <572305.patch.e07153e5aa93@nixpkgs.nixlore.dev>
+In-Reply-To: <572305@nixpkgs.nixlore.dev>
+References: <572305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572305/commits/e07153e5aa93b4dfe2bf70a03140c6779b132129
 X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed-output derivations can inherit this hook through `nativeBuildInputs`. Installing skills there alter the output and break its hash.
-
-The [original error](https://github.com/NixOS/nixpkgs/pull/571486#pullrequestreview-5476580199) that prompted this bug report was a missing `pname`, but that's only a symptom.
-Suppose the hook used a fallback name instead of failing in that particular case. It would then copy `share/skills/...` into the vendor output. That changes the output content, so the build would fail with a hash mismatch.
-
-Fixes #572301
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixed-output derivations like goModules can inherit this hook through
+nativeBuildInputs. Installing skills there alter the output and break
+its hash.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572305
-base-commit: 2876ee0392b1ac488971f04f8afc95977e610a52
+ .../in/installAgentSkills/setup-hook.sh       |  4 ++
+ .../tests/fixed-output-derivation.nix         | 47 +++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/in/installAgentSkills/tests/fixed-output-derivation.nix
+
+diff --git a/pkgs/by-name/in/installAgentSkills/setup-hook.sh b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+index 1cb00a73f760..dbfd87d5c7ec 100644
+--- a/pkgs/by-name/in/installAgentSkills/setup-hook.sh
++++ b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+@@ -69,6 +69,10 @@ installSkill() {
+ installSkills() {
+   if [ "${dontInstallAgentSkills-}" == 1 ]; then return; fi
+ 
++  # Fixed-output derivations like goModules can inherit this hook through nativeBuildInputs.
++  # Installing skills there would alter the output and break its hash.
++  if [ -n "${outputHash-}" ]; then return; fi
++
+   (
+     shopt -s globstar nullglob
+     for skill in **/SKILL.md; do
+diff --git a/pkgs/by-name/in/installAgentSkills/tests/fixed-output-derivation.nix b/pkgs/by-name/in/installAgentSkills/tests/fixed-output-derivation.nix
+new file mode 100644
+index 000000000000..ae6b60682b39
+--- /dev/null
++++ b/pkgs/by-name/in/installAgentSkills/tests/fixed-output-derivation.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenvNoCC,
++  testers,
++  installAgentSkills,
++}:
++
++# Fixed-output derivations like goModules can inherit this hook through nativeBuildInputs.
++# Installing skills there would alter the output and break its hash.
++# The salted name forces a rebuild whenever the hook changes.
++testers.invalidateFetcherByDrvHash stdenvNoCC.mkDerivation {
++  # no pname, like buildGoModule's goModules
++  name = "install-agent-skills--fixed-output-derivation";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # src is required to be passed to mkDerivation
++  src = null;
++  dontUnpack = true;
++
++  nativeBuildInputs = [ installAgentSkills ];
++
++  # build phase happens before the hook is called to install the skills
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir -p test-skill/
++    touch test-skill/SKILL.md
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    echo ok > $out
++
++    runHook postInstall
++  '';
++
++  outputHashMode = "flat";
++  outputHashAlgo = "sha256";
++  outputHash = "sha256-3FG4yWwtdF3zvVWQ2ZAjCkgv0kcSNZlUjgYy/b+X/CI=";
++
++  meta.platforms = lib.platforms.all;
++}
