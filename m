@@ -1,15 +1,15 @@
-From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] codechecker: 6.28.0 -> 6.28.3
-Date: Sat, 10 Oct 2026 20:20:22 +0000
-Message-ID: <572554.c6101787755@nixpkgs.nixlore.dev>
-In-Reply-To: <572554@nixpkgs.nixlore.dev>
-References: <572554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: increase test timeout and use CI reporter for clearer logging
+Date: Sat, 10 Oct 2026 20:25:00 +0000
+Message-ID: <572494.merged.1791663900@nixpkgs.nixlore.dev>
+In-Reply-To: <572494@nixpkgs.nixlore.dev>
+References: <572494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572554#issuecomment-6101787755
-X-GitHub-Login: kacper-uminski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572494
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have pushed what you suggested, and it also works on my end. :)
+Merged into master as 3935c1319464341ae90e17e67259ce4c8b0c46a8.
