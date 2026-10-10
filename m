@@ -1,38 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangareader: 2.5.1 -> 2.5.2
-Date: Sat, 10 Oct 2026 12:30:00 +0000
-Message-ID: <572472.patch.400ef644d4f5@nixpkgs.nixlore.dev>
-In-Reply-To: <572472@nixpkgs.nixlore.dev>
-References: <572472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pygit2: 1.20.0 -> 1.20.1
+Date: Sat, 10 Oct 2026 12:30:16 +0000
+Message-ID: <572465.c6097509534@nixpkgs.nixlore.dev>
+In-Reply-To: <572465@nixpkgs.nixlore.dev>
+References: <572465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572472/commits/400ef644d4f59753288a578eb1e62c639a500eb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572465#issuecomment-6097509534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangareader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mangareader/package.nix b/pkgs/by-name/ma/mangareader/package.nix
-index 45798c2d9484..afed638c93d5 100644
---- a/pkgs/by-name/ma/mangareader/package.nix
-+++ b/pkgs/by-name/ma/mangareader/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangareader";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "g-fb";
-     repo = "mangareader";
-     rev = finalAttrs.version;
--    hash = "sha256-zOAorzUyGPTJr1xfskDoMhN7SsLPH3XFcmAwEfNIRnc=";
-+    hash = "sha256-IKttqe65RnYHb52MjzpJN6CS51e+nNrEF3T6NVmlq4s=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572465`
+Commit: `7a45ad129f13bd040eb91b9c04882f794e544c3a`
+
+---
+### `x86_64-linux`
+
+  ✅ 46 packages built:
+
+- gitless
+- nix-playground
+- mercurialFull
+- nvchecker
+- dvc
+- gitfourchette
+- dvc-with-remotes
+- picard
+- python313Packages.gto
+- python313Packages.kfactory
+- python313Packages.dvc
+- python313Packages.dvclive
+- python313Packages.nvchecker
+- python313Packages.mmengine
+- python313Packages.pygit2
+- python313Packages.scmrepo
+- python313Packages.mmcv
+- python313Packages.dvc-hdfs
+- python314Packages.dvc
+- python314Packages.dvc-hdfs
+- python314Packages.dvclive
+- python314Packages.gto
+- nvfetcher
+- haskellPackages.nvfetcher
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.nvchecker
+- python314Packages.pygit2
+- python314Packages.scmrepo
+- powerline (python314Packages.powerline)
+- tartufo
+- python313Packages.gdsfactory
+- python313Packages.powerline
+- python313Packages.gftools
+- turtle
+- python314Packages.gftools
+- python313Packages.notobuilder
+- ubootPythonTools.patman
+- gftools
+- martian-mono
+- python314Packages.git-annex-adapter
+- git-annex-metadata-gui
+- python313Packages.git-annex-adapter
+- jetbrains-mono
+- python314Packages.notobuilder
+- rimsort
