@@ -1,17 +1,15 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 160.6 -> 160.7
-Date: Sat, 10 Oct 2026 11:03:43 +0000
-Message-ID: <571795.rc4237404769@nixpkgs.nixlore.dev>
-In-Reply-To: <571795.rc4237391531@nixpkgs.nixlore.dev>
-References: <571795@nixpkgs.nixlore.dev> <571795.rc4237391531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.3.1 -> 0.3.2
+Date: Sat, 10 Oct 2026 11:05:56 +0000
+Message-ID: <571936.merged.1791630356@nixpkgs.nixlore.dev>
+In-Reply-To: <571936@nixpkgs.nixlore.dev>
+References: <571936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571795#discussion_r4237404769
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mindustry/package.nix b/pkgs/by-name/mi/mindustry/package.nix
-
-Nope, there weren’t any updates to Arc since that. Arc’s 160.6 and 160.7 tags are both on the same commit (7445105)
+Merged into master as 9e4693818468ef0c9eeec28fdecb37937647188c.
