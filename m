@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-bindings: fix tests with cuda 13.4
-Date: Sat, 10 Oct 2026 22:50:19 +0000
-Message-ID: <572628.c6103027179@nixpkgs.nixlore.dev>
-In-Reply-To: <572628@nixpkgs.nixlore.dev>
-References: <572628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.3 -> 1.9.4
+Date: Sat, 10 Oct 2026 22:51:39 +0000
+Message-ID: <572632.c6103037296@nixpkgs.nixlore.dev>
+In-Reply-To: <572632@nixpkgs.nixlore.dev>
+References: <572632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572628#issuecomment-6103027179
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572632#issuecomment-6103037296
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572628 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck --package cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck`
-Commit: `11a79111823977985f15d9c1e767aad05dcf5027`
+Command: `nixpkgs-review pr 572632`
+Commit: `0a865cb4306781ce5f2bdf77ae17c75c783bd6df`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  :white_check_mark: 1 package built:
 
-- cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck
-- cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck
+- matrix-tuwunel
