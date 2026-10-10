@@ -1,83 +1,120 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stockfish: 18.0 -> 19.0
-Date: Sat, 10 Oct 2026 06:31:42 +0000
-Message-ID: <572366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stockfish: 18.0 -> 19.0
+Date: Sat, 10 Oct 2026 06:31:43 +0000
+Message-ID: <572366.patch.6bb365f18b3c@nixpkgs.nixlore.dev>
+In-Reply-To: <572366@nixpkgs.nixlore.dev>
+References: <572366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572366/commits/6bb365f18b3c7b4df4384c060c880a94dbb95459
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Fix stopped updates: https://nixpkgs-update-logs.nixos.org/stockfish/2026-10-07.log
 
 Diff: https://github.com/official-stockfish/Stockfish/compare/sf_18...sf_19
 
 Release: https://github.com/official-stockfish/Stockfish/releases/tag/sf_19
 
 Also updates updateScript as required in fishnet: aee0feed85314800372d9d243ca75425c477163a
-
-Upstream provides universal binaries in this version, but this PR does not switch to them.
-```console
-> printf "position startpos moves d2d4\nbench 16 1 10 current depth\n" | ./result/bin/stockfish
-Stockfish 19 by the Stockfish developers (see AUTHORS file)
-info string Using 1 thread
-
-Position: 1/1 (rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1)
-info string NNUE evaluation using nn-1a298aa575a0.nnue (109MiB, (86896, 1024, 32, 32, 1))
-info string Network replica 1: Shared memory.
-info depth 1 seldepth 2 multipv 1 score cp -9 nodes 20 nps 20000 hashfull 0 tbhits 0 time 1 pv d7d5
-info depth 2 seldepth 5 multipv 1 score cp -3 nodes 203 nps 101500 hashfull 0 tbhits 0 time 2 pv d7d5
-info depth 3 seldepth 7 multipv 1 score cp -5 nodes 485 nps 161666 hashfull 0 tbhits 0 time 3 pv g8f6 c2c4
-info depth 4 seldepth 8 multipv 1 score cp -5 nodes 699 nps 174750 hashfull 0 tbhits 0 time 4 pv d7d5 c2c3
-info depth 5 seldepth 10 multipv 1 score cp -9 nodes 1310 nps 218333 hashfull 0 tbhits 0 time 6 pv g8f6 c2c3 c7c6
-info depth 6 seldepth 8 multipv 1 score cp -9 nodes 1425 nps 237500 hashfull 0 tbhits 0 time 6 pv g8f6 c2c3 c7c6 c1f4 d7d6
-info depth 7 seldepth 8 multipv 1 score cp -9 nodes 1900 nps 237500 hashfull 1 tbhits 0 time 8 pv g8f6 c2c4 e7e6 b1c3 c7c5
-info depth 8 seldepth 14 multipv 1 score cp -10 nodes 5730 nps 260454 hashfull 2 tbhits 0 time 22 pv d7d5 e2e3 c7c6 c2c4 c8f5 f1e2
-info depth 9 seldepth 11 multipv 1 score cp -12 nodes 7021 nps 270038 hashfull 2 tbhits 0 time 26 pv d7d5 c1f4 c8f5 g1f3
-info depth 10 seldepth 13 multipv 1 score cp -13 nodes 10296 nps 264000 hashfull 3 tbhits 0 time 39 pv d7d5 c2c4 d5c4 g1f3 a7a6 a2a4 c7c6 e2e4
-bestmove d7d5 ponder c2c4
-
-===========================
-Total time (ms) : 40
-Nodes searched  : 10296
-Nodes/second    : 257400
-```
-cc @luispedro @siraben @ornicar
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572366
-base-commit: f4ef5195c5a91f7866890fe52aa10516781c07f7
+ pkgs/by-name/st/stockfish/package.nix | 34 ++++++++++-----------------
+ pkgs/by-name/st/stockfish/update.bash | 18 ++++----------
+ 2 files changed, 17 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/by-name/st/stockfish/package.nix b/pkgs/by-name/st/stockfish/package.nix
+index 06bba69c1a84..1143216ad89d 100644
+--- a/pkgs/by-name/st/stockfish/package.nix
++++ b/pkgs/by-name/st/stockfish/package.nix
+@@ -30,38 +30,30 @@ let
+     else
+       "unknown";
+ 
+-  # These files can be found in src/evaluate.h
+-  nnueBigFile = "nn-c288c895ea92.nnue";
+-  nnueBigHash = "sha256-wojIleqSRCnqkJLj82srPB8A8qOkx1n/flfnnjtD5Kc=";
+-  nnueBig = fetchurl {
+-    name = nnueBigFile;
+-    url = "https://tests.stockfishchess.org/api/nn/${nnueBigFile}";
+-    hash = nnueBigHash;
+-  };
+-  nnueSmallFile = "nn-37f18f62d772.nnue";
+-  nnueSmallHash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
+-  nnueSmall = fetchurl {
+-    name = nnueSmallFile;
+-    url = "https://tests.stockfishchess.org/api/nn/${nnueSmallFile}";
+-    hash = nnueSmallHash;
++  # This file can be found in src/evaluate.h
++  nnueFile = "nn-1a298aa575a0.nnue";
++  nnueHash = "sha256-GimKpXWghUNNKQJ5eNw2hn/pxbzqk3ZlS3qOuh5S38I=";
++  nnue = fetchurl {
++    name = nnueFile;
++    url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
++    hash = nnueHash;
+   };
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "stockfish";
+-  version = "18";
++  version = "19";
+ 
+   src = fetchFromGitHub {
+     owner = "official-stockfish";
+     repo = "Stockfish";
+     tag = "sf_${version}";
+-    hash = "sha256-J9E0fJeUemKh1mAPJ5PjZ3kmXqAc1Ec3dG5sfzvhuGo=";
++    hash = "sha256-4sRJb8zYhbkuIsI6pOcfH6ZIotXBp7k1kHlxL8jk3vQ=";
+   };
+ 
+   postUnpack = ''
+     sourceRoot+=/src
+-    cp "${nnueBig}" "$sourceRoot/${nnueBigFile}"
+-    cp "${nnueSmall}" "$sourceRoot/${nnueSmallFile}"
++    cp "${nnue}" "$sourceRoot/${nnueFile}"
+   '';
+ 
+   makeFlags = [
+@@ -95,10 +87,8 @@ stdenv.mkDerivation rec {
+         runtimeEnv = {
+           PNAME = pname;
+           PKG_FILE = toString ./package.nix;
+-          NNUE_BIG_FILE = nnueBigFile;
+-          NNUE_BIG_HASH = nnueBigHash;
+-          NNUE_SMALL_FILE = nnueSmallFile;
+-          NNUE_SMALL_HASH = nnueSmallHash;
++          NNUE_FILE = nnueFile;
++          NNUE_HASH = nnueHash;
+         };
+         text = builtins.readFile ./update.bash;
+       }))
+diff --git a/pkgs/by-name/st/stockfish/update.bash b/pkgs/by-name/st/stockfish/update.bash
+index 6e1ecfc525e2..3d2aaabcd9a0 100644
+--- a/pkgs/by-name/st/stockfish/update.bash
++++ b/pkgs/by-name/st/stockfish/update.bash
+@@ -1,20 +1,12 @@
+ new_src="$(nix-build --attr "pkgs.$PNAME.src" --no-out-link)"
+-new_nnue_big_file="$(grep --perl-regexp --only-matching 'EvalFileDefaultNameBig "\Knn-(\w+).nnue' "$new_src/src/evaluate.h")"
+-new_nnue_small_file="$(grep --perl-regexp --only-matching 'EvalFileDefaultNameSmall "\Knn-(\w+).nnue' "$new_src/src/evaluate.h")"
+-new_nnue_big_hash="$(
++new_nnue_file="$(grep --perl-regexp --only-matching 'EvalFileDefaultName "\Knn-(\w+).nnue' "$new_src/src/evaluate.h")"
++new_nnue_hash="$(
+     nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(
+-        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/$new_nnue_big_file"
+-    )"
+-)"
+-new_nnue_small_hash="$(
+-    nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(
+-        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/$new_nnue_small_file"
++        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/$new_nnue_file"
+     )"
+ )"
+ 
+ pkg_body="$(<"$PKG_FILE")"
+-pkg_body="${pkg_body//"$NNUE_BIG_FILE"/"$new_nnue_big_file"}"
+-pkg_body="${pkg_body//"$NNUE_BIG_HASH"/"$new_nnue_big_hash"}"
+-pkg_body="${pkg_body//"$NNUE_SMALL_FILE"/"$new_nnue_small_file"}"
+-pkg_body="${pkg_body//"$NNUE_SMALL_HASH"/"$new_nnue_small_hash"}"
++pkg_body="${pkg_body//"$NNUE_FILE"/"$new_nnue_file"}"
++pkg_body="${pkg_body//"$NNUE_HASH"/"$new_nnue_hash"}"
+ echo "$pkg_body" >"$PKG_FILE"
