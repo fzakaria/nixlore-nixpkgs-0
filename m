@@ -1,129 +1,115 @@
 From: "SPTApyo" <172824481+SPTApyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nix-app-center: init at 0.3.0
-Date: Sat, 10 Oct 2026 21:14:02 +0000
-Message-ID: <572603.patch.c14f9e795a15@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/nix-app-center: init module
+Date: Sat, 10 Oct 2026 21:14:03 +0000
+Message-ID: <572603.patch.7ce7fedc18ce@nixpkgs.nixlore.dev>
 In-Reply-To: <572603@nixpkgs.nixlore.dev>
 References: <572603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603/commits/c14f9e795a15a22cbb91e1ab489d2f302fb799f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603/commits/7ce7fedc18ce7204795a828ea94e56361a74b518
 X-GitHub-Login: SPTApyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-app-center/package.nix | 104 +++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-app-center/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/nix-app-center.nix     | 27 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/nix-app-center.nix                | 15 +++++++++++
+ 5 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/programs/nix-app-center.nix
+ create mode 100644 nixos/tests/nix-app-center.nix
 
-diff --git a/pkgs/by-name/ni/nix-app-center/package.nix b/pkgs/by-name/ni/nix-app-center/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 141327a86ecb..298d9376cf0d 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -51,6 +51,8 @@
+   Enable session startup with [programs.dux-files.systemd.enable](#opt-programs.dux-files.systemd.enable).
+   Register its file-chooser portal with [programs.dux-files.portal.enable](#opt-programs.dux-files.portal.enable).
+ 
++- [Nix App Center](https://github.com/SPTApyo/nix-app-center), a declarative app store for NixOS and Home Manager. Available as [programs.nix-app-center](#opt-programs.nix-app-center.enable).
++
+ - [openbao-agent](https://openbao.org/docs/agent-and-proxy/agent/), a client daemon that authenticates to OpenBao and renders secrets to files via templates. Available as [services.openbao-agent](#opt-services.openbao-agent.instances).
+ 
+ - [Atlantis](https://github.com/runatlantis/atlantis), a tool for automating Terraform pull requests. Available as [services.atlantis](#opt-services.atlantis.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e6054cb5673f..717c2b5c91f8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -290,6 +290,7 @@
+   ./programs/nethoscope.nix
+   ./programs/nexttrace.nix
+   ./programs/nh.nix
++  ./programs/nix-app-center.nix
+   ./programs/nix-index.nix
+   ./programs/nix-ld.nix
+   ./programs/nix-required-mounts.nix
+diff --git a/nixos/modules/programs/nix-app-center.nix b/nixos/modules/programs/nix-app-center.nix
 new file mode 100644
-index 000000000000..7e9840e63d5e
+index 000000000000..e5f6cd3cc070
 --- /dev/null
-+++ b/pkgs/by-name/ni/nix-app-center/package.nix
-@@ -0,0 +1,104 @@
++++ b/nixos/modules/programs/nix-app-center.nix
+@@ -0,0 +1,27 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  testers,
-+  nixosTests,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  gettext,
-+  git,
-+  nix,
-+  gtk4,
-+  libadwaita,
-+  glib,
-+  gsettings-desktop-schemas,
++  pkgs,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "nix-app-center";
-+  version = "0.3.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SPTApyo";
-+    repo = "nix-app-center";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-29/AcZawdG3BeTtcG9Ot6rhZaYOYHxztcb2smvX9lzA=";
++let
++  cfg = config.programs.nix-app-center;
++in
++{
++  options.programs.nix-app-center = {
++    enable = lib.mkEnableOption "Nix App Center, a declarative app store for NixOS and Home Manager";
++    package = lib.mkPackageOption pkgs "nix-app-center" { };
 +  };
 +
-+  cargoHash = "sha256-or/y2mh+vF/uvB+wT5ytHtWT65MCZIJVlpfcg0EpXS0=";
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    # Applying asks for administrator rights through polkit.
++    security.polkit.enable = true;
++    # GNOME Shell finds the search provider here.
++    environment.pathsToLink = [ "/share/gnome-shell/search-providers" ];
++    services.dbus.packages = [ cfg.package ];
++  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
-+    gettext
-+  ];
++  meta.maintainers = with lib.maintainers; [ SPTApyo ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9c6ca914b1d8..5a99cab3f4ec 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1258,6 +1258,7 @@ in
+   nimdow = runTest ./nimdow.nix;
+   nipap = runTest ./web-apps/nipap.nix;
+   nitter = runTest ./nitter.nix;
++  nix-app-center = runTest ./nix-app-center.nix;
+   nix-config = runTest ./nix-config.nix;
+   nix-daemon-firewall = runTest ./nix-daemon-firewall.nix;
+   nix-daemon-unprivileged = runTest ./nix-daemon-unprivileged.nix;
+diff --git a/nixos/tests/nix-app-center.nix b/nixos/tests/nix-app-center.nix
+new file mode 100644
+index 000000000000..35d5cf34a359
+--- /dev/null
++++ b/nixos/tests/nix-app-center.nix
+@@ -0,0 +1,15 @@
++{ lib, ... }:
 +
-+  # The gettext bundled by gettext-sys does not build with recent glibc.
-+  env.GETTEXT_SYSTEM = "1";
++{
++  name = "nix-app-center";
++  meta.maintainers = with lib.maintainers; [ SPTApyo ];
 +
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    glib
-+    gsettings-desktop-schemas
-+  ];
++  nodes.machine.programs.nix-app-center.enable = true;
 +
-+  # The GUI tests need a display; the core holds the logic.
-+  cargoTestFlags = [
-+    "--package"
-+    "nix-app-center-core"
-+  ];
-+  nativeCheckInputs = [
-+    git
-+    nix
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 -t $out/share/applications crates/gui/data/io.github.sptapyo.NixAppCenter.desktop
-+    install -Dm644 -t $out/share/metainfo crates/gui/data/io.github.sptapyo.NixAppCenter.metainfo.xml
-+    install -Dm644 -t $out/share/gnome-shell/search-providers \
-+      crates/gui/data/io.github.sptapyo.NixAppCenter.search-provider.ini
-+    # Lets GNOME Shell start the app to answer searches.
-+    install -d $out/share/dbus-1/services
-+    printf '[D-BUS Service]\nName=io.github.sptapyo.NixAppCenter\nExec=%s --gapplication-service\n' \
-+      "$out/bin/nix-app-center" > $out/share/dbus-1/services/io.github.sptapyo.NixAppCenter.service
-+    install -Dm644 -t $out/share/icons/hicolor/scalable/apps \
-+      crates/gui/data/icons/hicolor/scalable/apps/io.github.sptapyo.NixAppCenter.svg
-+    mkdir -p $out/share/nix-app-center/icons
-+    cp -r crates/gui/data/icons/hicolor $out/share/nix-app-center/icons/
-+    for po in po/*.po; do
-+      lang=$(basename "$po" .po)
-+      install -d $out/share/locale/$lang/LC_MESSAGES
-+      msgfmt "$po" -o $out/share/locale/$lang/LC_MESSAGES/nix-app-center.mo
-+    done
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed("nix-app-center-cli --version | grep -q 'nix-app-center'")
++    machine.succeed("test -e /run/current-system/sw/share/applications/io.github.sptapyo.NixAppCenter.desktop")
++    machine.succeed("test -e /run/current-system/sw/share/gnome-shell/search-providers/io.github.sptapyo.NixAppCenter.search-provider.ini")
 +  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(--set NIX_APP_CENTER_LOCALEDIR "$out/share/locale")
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "nix-app-center-cli --version";
-+      };
-+      module = nixosTests.nix-app-center;
-+    };
-+  };
-+
-+  meta = {
-+    description = "Declarative app store for NixOS and Home Manager, built around try first";
-+    homepage = "https://github.com/SPTApyo/nix-app-center";
-+    changelog = "https://github.com/SPTApyo/nix-app-center/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ SPTApyo ];
-+    mainProgram = "nix-app-center";
-+    platforms = lib.platforms.linux;
-+  };
-+})
++}
