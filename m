@@ -1,27 +1,29 @@
 From: "kraftnix" <kraftnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] grimmory,nixos/grimmory: init at 3.5.0, init module
-Date: Sat, 10 Oct 2026 00:32:57 +0000
-Message-ID: <549682.rc4235638278@nixpkgs.nixlore.dev>
-In-Reply-To: <549682.rc4233994024@nixpkgs.nixlore.dev>
-References: <549682@nixpkgs.nixlore.dev> <549682.rc4233994024@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 00:38:28 +0000
+Message-ID: <549682.rc4235661010@nixpkgs.nixlore.dev>
+In-Reply-To: <549682.rc4233814318@nixpkgs.nixlore.dev>
+References: <549682@nixpkgs.nixlore.dev> <549682.rc4233814318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4235638278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549682#discussion_r4235661010
 X-GitHub-Login: kraftnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grimmory/package.nix b/pkgs/by-name/gr/grimmory/package.nix
-> @@ -0,0 +1,176 @@
+> diff --git a/nixos/modules/services/web-apps/grimmory.nix b/nixos/modules/services/web-apps/grimmory.nix
+> @@ -0,0 +1,351 @@
 > [...]
-> +      --set APP_VERSION ${finalAttrs.env.APP_VERSION} \
-> +      --set APP_REVISION ${finalAttrs.env.APP_REVISION} \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
-> +      --add-flags "-Djava.library.path=${lib.makeLibraryPath finalAttrs.buildInputs}" \
-> +      --add-flags "--enable-native-access=ALL-UNNAMED --enable-preview -jar $out/share/grimmory/grimmory.jar"
-> +  '';
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [ "@system-service" ];
+> +      };
+> +    };
 > +
-> +  passthru.grimmory-frontend = grimmory-frontend;
+> +    services.mysql = {
+> +      enable = true;
+> +      package = pkgs.mariadb;
 
-Yep, agreed. This is a bit of a legacy from before I got the frontend embedding properly and was instead serving it via Caddy/Nginx.
+Removing this can result in an eval error as the mysql package does not have a default package version.
+
+Looking at other modules which use mysql, I decided to follow their approach (which is using `mkDefault pkgs.mariadb`) rather than potentially cause eval errors for users.
