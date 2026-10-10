@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.4.8 -> 0.5.0
-Date: Sat, 10 Oct 2026 21:08:32 +0000
-Message-ID: <572582.r5480809242@nixpkgs.nixlore.dev>
-In-Reply-To: <572582@nixpkgs.nixlore.dev>
-References: <572582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] opensearch-dashboards: passthru nixos test
+Date: Sat, 10 Oct 2026 21:10:30 +0000
+Message-ID: <572601.r5480814464@nixpkgs.nixlore.dev>
+In-Reply-To: <572601@nixpkgs.nixlore.dev>
+References: <572601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572582#pullrequestreview-5480809242
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572601#pullrequestreview-5480814464
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: shymega <shymega@users.noreply.github.com>
