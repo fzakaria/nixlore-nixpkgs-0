@@ -1,48 +1,52 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <kaction.cc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdsh: migrate to finalAttrs
-Date: Sat, 10 Oct 2026 16:09:09 +0000
-Message-ID: <572533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdsh: migrate to finalAttrs
+Date: Sat, 10 Oct 2026 16:09:10 +0000
+Message-ID: <572533.patch.b9bf3e27f532@nixpkgs.nixlore.dev>
+In-Reply-To: <572533@nixpkgs.nixlore.dev>
+References: <572533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572533/commits/b9bf3e27f532e3cd7cb2bac50803cd9f24595d3c
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572533
-base-commit: 0666142580fb101b817c1cdaa87b765027ef5332
+ pkgs/tools/networking/pdsh/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/pdsh/default.nix b/pkgs/tools/networking/pdsh/default.nix
+index 6f83f58f70c3..b8bf8873a8ef 100644
+--- a/pkgs/tools/networking/pdsh/default.nix
++++ b/pkgs/tools/networking/pdsh/default.nix
+@@ -11,12 +11,12 @@
+   slurmSupport ? false,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pdsh";
+   version = "2.36";
+ 
+   src = fetchurl {
+-    url = "https://github.com/chaos/pdsh/releases/download/pdsh-${version}/pdsh-${version}.tar.gz";
++    url = "https://github.com/chaos/pdsh/releases/download/pdsh-${finalAttrs.version}/pdsh-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-pmEJXOUd1fsF45jPXQ4dYxVxI5WEQfbTUSvPGn0lxRc=";
+   };
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   # Do not use git to derive a version.
+   postPatch = ''
+-    sed -i 's/m4_esyscmd(\[git describe.*/[${version}])/' configure.ac
++    sed -i 's/m4_esyscmd(\[git describe.*/[${finalAttrs.version}])/' configure.ac
+   '';
+ 
+   preConfigure = ''
+@@ -66,4 +66,4 @@ stdenv.mkDerivation rec {
+ 
+     platforms = lib.platforms.unix;
+   };
+-}
++})
