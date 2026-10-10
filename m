@@ -1,15 +1,27 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hylki: init at 1.43.1
-Date: Sat, 10 Oct 2026 17:38:41 +0000
-Message-ID: <572329.c6100345708@nixpkgs.nixlore.dev>
-In-Reply-To: <572329@nixpkgs.nixlore.dev>
-References: <572329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperhdr: 21.0.0.0 -> 22.0.0.0
+Date: Sat, 10 Oct 2026 18:03:54 +0000
+Message-ID: <572369.rc4238659139@nixpkgs.nixlore.dev>
+In-Reply-To: <572369.patch.ffc887e92a61@nixpkgs.nixlore.dev>
+References: <572369@nixpkgs.nixlore.dev> <572369.patch.ffc887e92a61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572329#issuecomment-6100345708
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572369#discussion_r4238659139
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll also want to fix the CI failures.
+> diff --git a/pkgs/by-name/hy/hyperhdr/package.nix b/pkgs/by-name/hy/hyperhdr/package.nix
+> @@ -22,35 +24,36 @@
+> [...]
+>      pkg-config
+>      qt6Packages.wrapQtAppsHook
+>    ];
+>  
+> -  patches = [
+> -    # Allow completely unvendoring hyperhdr
+> -    # This can be removed on the next hyperhdr release
+> -    ./unvendor.patch
+
+If we do not use it, we should remove the file from nixpkgs.
