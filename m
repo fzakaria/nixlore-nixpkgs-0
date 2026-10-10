@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c99sh: 1.1.1 -> 1.2.0
-Date: Sat, 10 Oct 2026 14:53:15 +0000
-Message-ID: <571825.merged.1791643995@nixpkgs.nixlore.dev>
-In-Reply-To: <571825@nixpkgs.nixlore.dev>
-References: <571825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 154.0.4258.62 -> 155.0.4283.45
+Date: Sat, 10 Oct 2026 15:35:46 +0000
+Message-ID: <571828.r5479613317@nixpkgs.nixlore.dev>
+In-Reply-To: <571828@nixpkgs.nixlore.dev>
+References: <571828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571828#pullrequestreview-5479613317
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19c110b15adf23627a5f1b738a2092d176704b23.
+Approved.
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
