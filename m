@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Sat, 10 Oct 2026 00:27:12 +0000
-Message-ID: <562905.c6091603571@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: audacity: sets `GDK_BACKEND=x11` by default
+Date: Sat, 10 Oct 2026 03:23:35 +0000
+Message-ID: <562979.c6093266221@nixpkgs.nixlore.dev>
+In-Reply-To: <562979@nixpkgs.nixlore.dev>
+References: <562979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6091603571
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562979#issuecomment-6093266221
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master` into [`staging-next`](https://github.com/NixOS/nixpkgs/tree/staging-next) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/38009071106).
+@eaves-dropper unless im misreading your comment on my rereading, I think I see (at least one) issue, if you mean your GDK_BACKEND setting. `Xwayland` is not an accepted value, I get a similar error as you if I try it.
+
+https://docs.gtk.org/gtk3/running.html explains the environment variables possible and the values they can take, and the comma separated syntax is what I wanted to try to take advantage of.
