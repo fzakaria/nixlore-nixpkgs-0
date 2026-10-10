@@ -1,51 +1,58 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.12.22 -> 0.13.0
+Subject: [PATCH 1/1] python3Packages.tomlkit.tests: fix the eval
 Date: Sat, 10 Oct 2026 05:12:06 +0000
-Message-ID: <572345.c6094094237@nixpkgs.nixlore.dev>
-In-Reply-To: <572345@nixpkgs.nixlore.dev>
-References: <572345@nixpkgs.nixlore.dev>
+Message-ID: <572354.patch.8af9aaff1202@nixpkgs.nixlore.dev>
+In-Reply-To: <572354@nixpkgs.nixlore.dev>
+References: <572354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572345#issuecomment-6094094237
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572354/commits/8af9aaff1202fbd6d1a7a593cdce8a12a1af6ba7
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Without the change the eval fails on `staging-next` as:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+```
+$ nix build --no-link -f. python3Packages.tomlkit.tests
+error:
+       … while evaluating the attribute 'pytest'
+         at pkgs/development/python-modules/tomlkit/default.nix:42:5:
+           41|     inherit remarshal;
+           42|     pytest = tomlkit.override { doCheck = true; };
+             |     ^
+           43|   };
 
-Command: `nixpkgs-review pr 572345 -p uv -p uv.tests`
-Commit: [`c895e33ac70db5b1ff26dddc6e8b83b76db1c047`](https://github.com/NixOS/nixpkgs/commit/c895e33ac70db5b1ff26dddc6e8b83b76db1c047) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c895e33ac70db5b1ff26dddc6e8b83b76db1c047..pull/572345/head))
-Merge: [`2952383bd01a23cdb0fcc1cae169c605d13be3a8`](https://github.com/NixOS/nixpkgs/commit/2952383bd01a23cdb0fcc1cae169c605d13be3a8)
+       … while calling a functor (an attribute set with a '__functor' attribute)
+         at pkgs/development/python-modules/tomlkit/default.nix:42:14:
+           41|     inherit remarshal;
+           42|     pytest = tomlkit.override { doCheck = true; };
+             |              ^
+           43|   };
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/38025074577/attempts/1
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
+       error: function 'anonymous lambda' called with unexpected argument 'doCheck'
+       at pkgs/development/python-modules/tomlkit/default.nix:1:1:
+            1| {
+             | ^
+            2|   lib,
+```
 ---
-### `x86_64-linux`
-:white_check_mark: 1 test built:
+ pkgs/development/python-modules/tomlkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- uv.tests.uv-python
-:white_check_mark: 1 package built:
-
-- uv
-
----
-### `aarch64-linux`
-:white_check_mark: 1 test built:
-
-- uv.tests.uv-python
-:white_check_mark: 1 package built:
-
-- uv
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 test built:
-
-- uv.tests.uv-python
-:white_check_mark: 1 package built:
-
-- uv
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 55d5671be99c..c2df343ec360 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   passthru.tests = {
+     inherit remarshal;
+-    pytest = tomlkit.override { doCheck = true; };
++    pytest = tomlkit.overrideAttrs { doCheck = true; };
+   };
+ 
+   meta = {
