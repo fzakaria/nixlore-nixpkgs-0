@@ -1,19 +1,17 @@
 From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] codex: add voice support
-Date: Sat, 10 Oct 2026 10:03:00 +0000
-Message-ID: <566925.r5478510914@nixpkgs.nixlore.dev>
-In-Reply-To: <566925@nixpkgs.nixlore.dev>
-References: <566925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Sat, 10 Oct 2026 10:12:33 +0000
+Message-ID: <566996.c6096449076@nixpkgs.nixlore.dev>
+In-Reply-To: <566996@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566925#pullrequestreview-5478510914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6096449076
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I agree, patching is kind of ugly here. However, leaving it to the user to find a solution is also not very nice.
 
-In that case the implementation is ok for me. I think, we can gradually improve if we see that something can be solved differently.
-
-The only thing I would change: split the change into two commits: One commit that enables the daemon (first two commits). Then the other one with voice support (rest).
+Let's see if they give any feedback.
