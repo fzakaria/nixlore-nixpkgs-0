@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsraft: 0.37 -> 0.38
-Date: Sat, 10 Oct 2026 21:48:07 +0000
-Message-ID: <571227.merged.1791668887@nixpkgs.nixlore.dev>
-In-Reply-To: <571227@nixpkgs.nixlore.dev>
-References: <571227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: fix build when config.st.conf is set
+Date: Sat, 10 Oct 2026 21:49:07 +0000
+Message-ID: <571283.merged.1791668947@nixpkgs.nixlore.dev>
+In-Reply-To: <571283@nixpkgs.nixlore.dev>
+References: <571283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571283
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6827e75afe4e9461a140eee92ef8e2e5b10974e.
+Merged into master as dfb200c3a79dc2d30c53ff664477eaaeeaf4591e.
