@@ -1,10 +1,12 @@
-From: "flaviut" <flaviut@users.noreply.github.com>
+From: "Flaviu Tamas" <me@flaviutamas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: use D16-compatible kernels for generic ARMv7
-Date: Sat, 10 Oct 2026 23:51:54 +0000
-Message-ID: <572636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: use D16-compatible kernels for generic ARMv7
+Date: Sat, 10 Oct 2026 23:51:55 +0000
+Message-ID: <572636.patch.3e86ce3f10e3@nixpkgs.nixlore.dev>
+In-Reply-To: <572636@nixpkgs.nixlore.dev>
+References: <572636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572636/commits/3e86ce3f10e30f1cf0243b9a0d06f0406a1a4b94
 X-GitHub-Login: flaviut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,51 +17,25 @@ in lib/systems/platforms.nix, so only d0-d15 are guaranteed. OpenBLAS
 ARMV7 kernels use d16-d31, causing assembler errors with the default
 toolchain.
 
-Default to its ARMV6 target, whose VFP kernels use d0-d15.
+Default to its ARMV6 target, whose VFP kernels use d0-d15, while
+retaining the ARMv7 compiler platform and hard-float ABI.
 
-Error reproduction (before):
-```
-$ nix-build https://github.com/NixOS/nixpkgs/archive/ae4cb6f9e4fe3a39958da9db116b9e325373edf1.tar.gz -A pkgsCross.armv7l-hf-multiplatform.openblas
-...
-/build/ccWinU8T.s: Assembler messages:
-/build/source/kernel/arm/gemv_n_vfpv3.S:111: Error: D register out of range for selected VFP version -- `fldd d24,[fp,#-228]'
-/build/source/kernel/arm/gemv_n_vfpv3.S:634:  Info: macro invoked from here
-/build/source/kernel/arm/gemv_n_vfpv3.S:112: Error: D register out of range for selected VFP version -- `vmov.f64 d25,d24'
-/build/source/kernel/arm/gemv_n_vfpv3.S:634:  Info: macro invoked from here
-...
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572636
-base-commit: 4fef7664ea9ab79c5c384642db5ad321a951449b
+ pkgs/development/libraries/science/math/openblas/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 89ad14774c9f..5aedc6238080 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -66,7 +66,8 @@ let
+ 
+     armv7l-linux = {
+       BINARY = 32;
+-      TARGET = setTarget "ARMV7";
++      # Generic ARMv7 only guarantees VFPv3-D16; ARMV7 kernels require d16-d31.
++      TARGET = setTarget "ARMV6";
+       DYNAMIC_ARCH = setDynamicArch false;
+       USE_OPENMP = true;
+     };
