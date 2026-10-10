@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.meraki: 4.5.0 -> 4.6.0
-Date: Sat, 10 Oct 2026 09:47:21 +0000
-Message-ID: <572433.patch.4c9705f92757@nixpkgs.nixlore.dev>
-In-Reply-To: <572433@nixpkgs.nixlore.dev>
-References: <572433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clightning: 26.04.1 -> 26.06.9 + update script with signature verification
+Date: Sat, 10 Oct 2026 09:48:59 +0000
+Message-ID: <572434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572433/commits/4c9705f92757ead1a82e003b1b00b00f0527a580
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572434
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meraki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
-index f64fc03e4b19..03f8a182d3f9 100644
---- a/pkgs/development/python-modules/meraki/default.nix
-+++ b/pkgs/development/python-modules/meraki/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "meraki";
--  version = "4.5.0";
-+  version = "4.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "meraki";
-     repo = "dashboard-api-python";
-     tag = finalAttrs.version;
--    hash = "sha256-SYILd5epeB/V/fa+yxZvT49eHapZnqxcTW1s8gH3fAY=";
-+    hash = "sha256-bEzSrsZm0uNH0JMes+aNrsixCP3KhxcynOcYxLvI9HA=";
-   };
- 
-   build-system = [ hatchling ];
+New version of CLN:
+- https://github.com/ElementsProject/lightning/releases/tag/v26.06.9
+
+It seems the `chmod +x devtools/blockreplace.py` must be added for both platforms. Otherwise the build failed on "Permission denied" for this script.
+
+I also added the update script which verifies the developer signatures for `SHA256SUMS.asc` and then checks the ZIP achive checksum.
+
+Developer key fingerprints:
+- https://github.com/ElementsProject/lightning/blob/master/SECURITY.md
+
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572434
+base-commit: d3b01723442e9085d3b79de255807aba1e0859b9
