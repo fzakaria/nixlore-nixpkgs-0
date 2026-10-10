@@ -1,31 +1,26 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/lasuite-docs: fully shut down Collaboration-server if !enable
-Date: Sat, 10 Oct 2026 22:07:24 +0000
-Message-ID: <572618.patch.5cebb1d3ef34@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lasuite-docs: 5.7.0 -> 6.0.4
+Date: Sat, 10 Oct 2026 22:07:58 +0000
+Message-ID: <572618.r5480975370@nixpkgs.nixlore.dev>
 In-Reply-To: <572618@nixpkgs.nixlore.dev>
 References: <572618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572618/commits/5cebb1d3ef34a000e9d965a949f685cbde4deec2
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572618#pullrequestreview-5480975370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/lasuite-docs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
-index 5cd6997138ab..36df32692e29 100644
---- a/nixos/modules/services/web-apps/lasuite-docs.nix
-+++ b/nixos/modules/services/web-apps/lasuite-docs.nix
-@@ -707,7 +707,7 @@ in
-       // commonServiceConfig;
-     };
- 
--    systemd.services.lasuite-docs-collaboration-server = {
-+    systemd.services.lasuite-docs-collaboration-server = lib.mkIf cfg.collaborationServer.enable {
-       description = "Docs Collaboration Server from SuiteNumérique";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
