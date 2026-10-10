@@ -1,44 +1,60 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unar: add setupHook
-Date: Sat, 10 Oct 2026 22:39:43 +0000
-Message-ID: <572629.patch.8a48178bf415@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] space-cadet-pinball: use unar to extract assets, minor clean up
+Date: Sat, 10 Oct 2026 22:39:44 +0000
+Message-ID: <572629.patch.4f8014ed556b@nixpkgs.nixlore.dev>
 In-Reply-To: <572629@nixpkgs.nixlore.dev>
 References: <572629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572629/commits/8a48178bf4153b95dd41815711484624e949b9b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572629/commits/4f8014ed556bec3fc23b3c093b65664acf8dc00e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unar/package.nix   | 2 ++
- pkgs/by-name/un/unar/setup-hook.sh | 5 +++++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/by-name/un/unar/setup-hook.sh
+ pkgs/by-name/sp/space-cadet-pinball/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/un/unar/package.nix b/pkgs/by-name/un/unar/package.nix
-index 83c54ad867a5..ef4558bb0e8f 100644
---- a/pkgs/by-name/un/unar/package.nix
-+++ b/pkgs/by-name/un/unar/package.nix
-@@ -101,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
+index d10ad63b21a7..8ce79b2b759a 100644
+--- a/pkgs/by-name/sp/space-cadet-pinball/package.nix
++++ b/pkgs/by-name/sp/space-cadet-pinball/package.nix
+@@ -6,15 +6,14 @@
+   cmake,
+   SDL2,
+   SDL2_mixer,
+-  unrar,
++  unar,
+ }:
+ 
+ let
+   assets = fetchzip {
+     url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
+     hash = "sha256-fC+zsR8BY6vXpUkVd6i1jF0IZZxVKVvNi6VWCKT+pA4=";
+-    stripRoot = false;
+-    nativeBuildInputs = [ unrar ];
++    nativeBuildInputs = [ unar ];
+   };
+   darwinApp = "$out/Applications/SpaceCadetPinball.app/Contents";
+   assetsDest =
+@@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "k4zmu2a";
+     repo = "SpaceCadetPinball";
+-    rev = "Release_${version}";
++    tag = "Release_${version}";
+     hash = "sha256-W2P7Txv3RtmKhQ5c0+b4ghf+OMsN+ydUZt+6tB+LClM=";
+   };
+ 
+@@ -68,6 +67,10 @@ stdenv.mkDerivation rec {
+       ${assets}/Sounds/*.WAV -t ${assetsDest}
    '';
  
-+  setupHook = ./setup-hook.sh;
++  passthru = {
++    inherit assets;
++  };
 +
    meta = {
-     homepage = "https://theunarchiver.com";
-     description = "Archive unpacker program";
-diff --git a/pkgs/by-name/un/unar/setup-hook.sh b/pkgs/by-name/un/unar/setup-hook.sh
-new file mode 100644
-index 000000000000..7f3155deec43
---- /dev/null
-+++ b/pkgs/by-name/un/unar/setup-hook.sh
-@@ -0,0 +1,5 @@
-+unpackCmdHooks+=(_tryUnar)
-+_tryUnar() {
-+    if ! [[ "$curSrc" =~ \.rar$ ]]; then return 1; fi
-+    unar "$curSrc" >/dev/null
-+}
+     description = "Reverse engineering of 3D Pinball for Windows – Space Cadet, a game bundled with Windows";
+     homepage = "https://github.com/k4zmu2a/SpaceCadetPinball";
