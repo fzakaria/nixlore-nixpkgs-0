@@ -1,31 +1,50 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "maxbronnikov10" <maxbronnikov10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hedgemodmanager: add `keenanweaver` to maintainers
-Date: Sat, 10 Oct 2026 00:05:00 +0000
-Message-ID: <572289.patch.c24141d26007@nixpkgs.nixlore.dev>
-In-Reply-To: <572289@nixpkgs.nixlore.dev>
-References: <572289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] postgresqlPackages.pg_local_cache: init at 3.1.1
+Date: Sat, 10 Oct 2026 00:06:39 +0000
+Message-ID: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572289/commits/c24141d26007eb42f3954bd79486b107bff0b261
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290
+X-GitHub-Login: maxbronnikov10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hedgemodmanager/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Adds [pg_local_cache](https://github.com/profundium/pg_local_cache) at `3.1.1` — a PostgreSQL extension I maintain that caches table rows by primary
+key in shared memory and serves them over RESP2. Also adds myself (`maxbronnikov10`) to `maintainers/maintainer-list.nix`.
 
-diff --git a/pkgs/by-name/he/hedgemodmanager/package.nix b/pkgs/by-name/he/hedgemodmanager/package.nix
-index 48cd2d77bb3f..2e6ac674b8bb 100644
---- a/pkgs/by-name/he/hedgemodmanager/package.nix
-+++ b/pkgs/by-name/he/hedgemodmanager/package.nix
-@@ -61,7 +61,7 @@ buildDotnetModule (finalAttrs: {
-     homepage = "https://github.com/hedge-dev/HedgeModManager";
-     changelog = "https://github.com/hedge-dev/HedgeModManager/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.keenanweaver ];
-     platforms = lib.platforms.linux;
-     mainProgram = "HedgeModManager.UI";
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572290
+base-commit: d4d44dc89bfa01e1f837eff0ca1d04255742273c
