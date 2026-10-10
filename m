@@ -1,17 +1,19 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] typedb, typedb-console, nixos/typedb: init at 3.13.0
-Date: Thu, 08 Oct 2026 21:15:02 +0000
-Message-ID: <565068.c6069186737@nixpkgs.nixlore.dev>
-In-Reply-To: <565068@nixpkgs.nixlore.dev>
-References: <565068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 4.0.19.2979 -> 4.0.20.3014
+Date: Sat, 10 Oct 2026 16:53:34 +0000
+Message-ID: <565157.r5479948751@nixpkgs.nixlore.dev>
+In-Reply-To: <565157@nixpkgs.nixlore.dev>
+References: <565157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068#issuecomment-6069186737
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565157#pullrequestreview-5479948751
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I wasn't trying to hide it. I believe it is mentioned in the body of the PR.
+Approved.
 
-The messaging here is fully automated for now, will clean it up before requesting for review
+Thanks @connor-grady. Would it be worth including the sandbox fix/workaround you mentioned in your [comment on the other PR](https://github.com/NixOS/nixpkgs/pull/491217#issuecomment-5966415671)?
+
+Reviewed-by: purcell <purcell@users.noreply.github.com>
