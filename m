@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "notalltim" <notalltim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fasd: reinit at 2.0.0
-Date: Wed, 07 Oct 2026 21:38:32 +0000
-Message-ID: <555799.merged.1791409112@nixpkgs.nixlore.dev>
-In-Reply-To: <555799@nixpkgs.nixlore.dev>
-References: <555799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: fix update script
+Date: Sat, 10 Oct 2026 17:01:09 +0000
+Message-ID: <555852.c6099990743@nixpkgs.nixlore.dev>
+In-Reply-To: <555852@nixpkgs.nixlore.dev>
+References: <555852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555799
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555852#issuecomment-6099990743
+X-GitHub-Login: notalltim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14a23dab0a21316d284797b89e32026f703e4cf4.
+@sascha8a Can I get a review?
