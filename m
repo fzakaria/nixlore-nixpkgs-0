@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubesec: 2.14.2 -> 2.15.0
-Date: Sat, 10 Oct 2026 09:49:40 +0000
-Message-ID: <572048.c6096282330@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 09:51:19 +0000
+Message-ID: <572048.r5478522789@nixpkgs.nixlore.dev>
 In-Reply-To: <572048@nixpkgs.nixlore.dev>
 References: <572048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572048#issuecomment-6096282330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572048#pullrequestreview-5478522789
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 572048`
-Commit: `998673473f76b963de829a34c92919cd223d65d4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kubesec
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
