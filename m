@@ -1,23 +1,23 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.blt: init at 2.5.3
-Date: Sat, 10 Oct 2026 08:37:52 +0000
-Message-ID: <567657.rc4237056081@nixpkgs.nixlore.dev>
-In-Reply-To: <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
-References: <567657@nixpkgs.nixlore.dev> <567657.patch.4b080c1c92fe@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Git v3 breaking changes planning
+Date: Sat, 10 Oct 2026 10:09:08 +0000
+Message-ID: <567918.c6096423761@nixpkgs.nixlore.dev>
+In-Reply-To: <567918@nixpkgs.nixlore.dev>
+References: <567918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567657#discussion_r4237056081
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567918#issuecomment-6096423761
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/bl/blt/package.nix b/pkgs/development/tcl-modules/by-name/bl/blt/package.nix
+> iirc git v3 will default new repos to sha-256, now we really need a solution to flakes not supporting sha-256 [NixOS/nix#9980](https://github.com/NixOS/nix/issues/9980)
+> 
+> progress:
+> 
+> * waiting on libgit2 v2.0, which will build with sha-256 support by default, the [rc was created recently](https://github.com/libgit2/libgit2/pull/7337)
+> 
+> * cppnix should be getting the ability to [read local sha-256 flakes](https://github.com/NixOS/nix/pull/16349) in its next release (after 2.35.2)
 
-Last thing, please mark it as broken where appropriate
-
-```suggestion
-    broken = tcl.isTcl9 || stdenv.hostPlatform.isDarwin;
-```
-
-or you can fix darwin instead of adding it to broken
+Good find, thank you! I've added it to the list of sub-issues.
