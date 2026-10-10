@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86-video-*: disable bindnow hardening
-Date: Wed, 07 Oct 2026 22:35:21 +0000
-Message-ID: <545344.c6048260673@nixpkgs.nixlore.dev>
-In-Reply-To: <545344@nixpkgs.nixlore.dev>
-References: <545344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
+Date: Sat, 10 Oct 2026 14:43:50 +0000
+Message-ID: <545516.c6098679378@nixpkgs.nixlore.dev>
+In-Reply-To: <545516@nixpkgs.nixlore.dev>
+References: <545516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545344#issuecomment-6048260673
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#issuecomment-6098679378
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7719
+sry we (I) made it harder than you probably anticipated but I think we are close. Address khaneli's comment https://github.com/NixOS/nixpkgs/pull/545516#discussion_r4055936634 and hopefully we can merge this for nixos 26.11
