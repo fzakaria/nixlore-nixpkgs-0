@@ -1,50 +1,56 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/darwin: drop bootstrap-tools dependency from SDK dependencies
-Date: Sat, 10 Oct 2026 12:17:16 +0000
-Message-ID: <572470.patch.b87c98dac692@nixpkgs.nixlore.dev>
-In-Reply-To: <572470@nixpkgs.nixlore.dev>
-References: <572470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bosch-alarm-mode2: 0.4.10 -> 0.4.11
+Date: Sat, 10 Oct 2026 12:18:40 +0000
+Message-ID: <572460.c6097407006@nixpkgs.nixlore.dev>
+In-Reply-To: <572460@nixpkgs.nixlore.dev>
+References: <572460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572470/commits/b87c98dac692d08d50ef751a11e726786f6d3842
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572460#issuecomment-6097407006
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libxo was pulling in the stage 1 libiconv and gettext, which were linked
-against the bootstrap tools. Aside from increasing the size of the libxo
-closure (before: 283 MiB vs after: 68 MiB), having anything in the final
-stage package set depend on the bootstrap tools is unwanted.
----
- pkgs/stdenv/darwin/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 83bf9cf58815..1b283459de3c 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -196,7 +196,6 @@ let
-       ed
-       expat
-       flex
--      gettext
-       groff
-       jq
-       kyua
-@@ -271,6 +270,7 @@ let
-   sdkPackages = prevStage: {
-     inherit (prevStage)
-       bashNonInteractive
-+      gettext
-       libpng
-       libxml2
-       libxo
-@@ -1092,7 +1092,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-                 file
-                 findutils
-                 gawk
--                gettext
-                 gnumake
-                 gnused
-                 gnutar
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572460`
+Commit: `ef3b80d038b1f47550bc9972560e1939b2bb92cb`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- tests.home-assistant-components.bosch_alarm
+
+  ✅ 2 packages built:
+
+- python313Packages.bosch-alarm-mode2
+- python314Packages.bosch-alarm-mode2
+
+---
+
+tests.home-assistant-components.bosch_alarm
+<pre>ERROR tests/components/bosch_alarm/test_services.py::test_set_date_time_service_fails_connection_error[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_services.py::test_set_date_time_service_fails_unloaded[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_services.py::test_set_date_time_service_fails_unloaded[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_services.py::test_set_date_time_service_fails_unloaded[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_update_switch_device[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_update_switch_device[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_update_switch_device[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_unlock_door[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_unlock_door[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_unlock_door[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_secure_door[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_secure_door[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_secure_door[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_cycle_door[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_cycle_door[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_cycle_door[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_switch[solution_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_switch[amax_3000-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+ERROR tests/components/bosch_alarm/test_switch.py::test_switch[b5512-None] - AttributeError: type object &#x27;PANEL_FAMILY&#x27; has no attribute &#x27;BG_SERIES&#x27;. Di...
+============================= 122 errors in 5.70s ==============================</pre>
