@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helixnotes: init at 1.3.6
-Date: Sat, 10 Oct 2026 22:16:35 +0000
-Message-ID: <565459.merged.1791670595@nixpkgs.nixlore.dev>
-In-Reply-To: <565459@nixpkgs.nixlore.dev>
-References: <565459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tmate: Mark vulnerable
+Date: Sat, 10 Oct 2026 22:45:53 +0000
+Message-ID: <565502.merged.1791672353@nixpkgs.nixlore.dev>
+In-Reply-To: <565502@nixpkgs.nixlore.dev>
+References: <565502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565459
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565502
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ff48a6d5edaedd99fca4c82a760d9a5903f207d.
+Merged into release-26.05 as 94c0faed23c64115c29bc412dc4f2a5de981d24a.
