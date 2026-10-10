@@ -1,26 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPythonPackage: add pythonEnv passthru test
-Date: Sat, 10 Oct 2026 17:34:44 +0000
-Message-ID: <572557.r5480134151@nixpkgs.nixlore.dev>
-In-Reply-To: <572557@nixpkgs.nixlore.dev>
-References: <572557@nixpkgs.nixlore.dev>
+Subject: caddy: per-plugin hashes
+Date: Sat, 10 Oct 2026 17:47:05 +0000
+Message-ID: <572558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572557#pullrequestreview-5480134151
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572558
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+I use `caddy.withPlugins`, and have noticed that I have to manually update the hash every now and then (presumably due to go version updates and other things?). It would be nice if each plugin had its own FOD and hash instead.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Maintainers: @stepbrobd @techknowlogick @ryan4yin
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+---
+Add a :+1: [reaction] to [issues you find important].
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/572558
