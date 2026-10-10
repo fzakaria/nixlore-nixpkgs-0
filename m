@@ -1,50 +1,39 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coroot: 1.27.1 -> 1.27.2
-Date: Sat, 10 Oct 2026 04:52:38 +0000
-Message-ID: <572348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coroot: 1.27.1 -> 1.27.2
+Date: Sat, 10 Oct 2026 04:52:39 +0000
+Message-ID: <572348.patch.7fd92d3aaec5@nixpkgs.nixlore.dev>
+In-Reply-To: <572348@nixpkgs.nixlore.dev>
+References: <572348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572348/commits/7fd92d3aaec5857ce2cd9bc15f2a0f4d4a5d51c3
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/coroot/coroot/compare/v1.27.1...v1.27.2
-Changelog: https://github.com/coroot/coroot/releases/tag/v1.27.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572348
-base-commit: 54a369f835c80eaf570da6cc313030c636c290cf
+ pkgs/by-name/co/coroot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
+index 3adcb5ae2df5..7febdcf6e568 100644
+--- a/pkgs/by-name/co/coroot/package.nix
++++ b/pkgs/by-name/co/coroot/package.nix
+@@ -11,13 +11,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "coroot";
+-  version = "1.27.1";
++  version = "1.27.2";
+ 
+   src = fetchFromGitHub {
+     owner = "coroot";
+     repo = "coroot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A+9oh2agOkWLCgDdFQxeyPdGask3Goh+LStE6WLwNyk=";
++    hash = "sha256-Q9FFAowwy9wNcSFPeQsZ/dulk0oG3dOzyoh6LTQU1w8=";
+   };
+ 
+   vendorHash = "sha256-QB5jz+ks9naRM7KvlxXUkMcTTtmy0SQXkfxGx/vh3W4=";
