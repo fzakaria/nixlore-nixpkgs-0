@@ -1,29 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd/networkd: explicitly include networkd config in /etc
-Date: Sat, 10 Oct 2026 23:03:19 +0000
-Message-ID: <572608.rc4239518562@nixpkgs.nixlore.dev>
-In-Reply-To: <572608.rc4239280205@nixpkgs.nixlore.dev>
-References: <572608@nixpkgs.nixlore.dev> <572608.rc4239280205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-bindings: fix tests with cuda 13.4
+Date: Sat, 10 Oct 2026 23:03:41 +0000
+Message-ID: <572628.c6103129508@nixpkgs.nixlore.dev>
+In-Reply-To: <572628@nixpkgs.nixlore.dev>
+References: <572628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608#discussion_r4239518562
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572628#issuecomment-6103129508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -4345,6 +4345,36 @@ let
-> [...]
-> +    "80-namespace-ns-tun.network"
-> +    "80-namespace-ns.link"
-> +    "80-namespace-ns.network"
-> +    "80-vm-vt.link"
-> +    "80-vm-vt.network"
-> +    "80-wifi-adhoc.network"
-> +    "99-default.link"
-> +  ];
+## `nixpkgs-review` result
 
-That has actually been a recurring source of issues, albeit very mild ones. It'd be nice if systemd could just be automatically walked with e.g. `systemd.packages` and `systemd.tmpfiles.packages` the way everything else is (I *think* that would be ok since the services whose nixos modules aren't enabled wouldn't have `wantedBy`, but I'm getting off topic). I'm not sure if a `packages`-style shape is right for networkd or not, but in general I'd rather see us moving away from these lists of upstream files.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-All that said, it's really not that bad, and a simple test to check that the list has all the files in `${systemd}/lib/systemd/network` would be a fine way to make sure we update the list when new files are added upstream, which is the only real issue with lists like these.
+Command: `nixpkgs-review pr 572628 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck --package cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck`
+Commit: `e9cd6b8f03eb2f5f6ea1c8b4208b95d59fc701b2`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck
+- cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck
