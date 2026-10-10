@@ -1,59 +1,51 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] esphome-device-builder: 1.14.9 -> 1.23.0
-Date: Sat, 10 Oct 2026 10:36:46 +0000
-Message-ID: <572446.patch.5c3de6e19936@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] esphome-device-builder.frontend: 0.1.329 -> 0.1.371
+Date: Sat, 10 Oct 2026 10:36:47 +0000
+Message-ID: <572446.patch.a26b6e139d31@nixpkgs.nixlore.dev>
 In-Reply-To: <572446@nixpkgs.nixlore.dev>
 References: <572446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572446/commits/5c3de6e19936149cd1fe56dfed97e479939c7dad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572446/commits/a26b6e139d3108a9d385d49e2e46498643c7ce0a
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* diff: https://github.com/esphome/device-builder/compare/1.14.9...1.24.0
-* changelog: https://github.com/esphome/device-builder/releases/tag/1.24.0
+* diff: https://github.com/esphome/device-builder-frontend/compare/0.1.329...0.1.371
+* changelog: https://github.com/esphome/device-builder-frontend/releases#release-0.1.371
+* esphome@1.24.0 requires frontend@0.1.371 (https://github.com/esphome/device-builder/blob/1.24.0/pyproject.toml#L15)
 ---
- pkgs/by-name/es/esphome-device-builder/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/es/esphome-device-builder/frontend.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
-index 2921b4a2ab5d..90613ae019bd 100644
---- a/pkgs/by-name/es/esphome-device-builder/package.nix
-+++ b/pkgs/by-name/es/esphome-device-builder/package.nix
-@@ -33,14 +33,14 @@ let
+diff --git a/pkgs/by-name/es/esphome-device-builder/frontend.nix b/pkgs/by-name/es/esphome-device-builder/frontend.nix
+index 4cb5b98d240d..8e9d1247bde4 100644
+--- a/pkgs/by-name/es/esphome-device-builder/frontend.nix
++++ b/pkgs/by-name/es/esphome-device-builder/frontend.nix
+@@ -14,7 +14,7 @@ let
  in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "esphome-device-builder";
--  version = "1.14.9";
-+  version = "1.24.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "esphome-device-builder-frontend";
+-  version = "0.1.329";
++  version = "0.1.371";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+@@ -23,14 +23,14 @@ buildPythonPackage (finalAttrs: {
      owner = "esphome";
-     repo = "device-builder";
+     repo = "device-builder-frontend";
      tag = finalAttrs.version;
--    hash = "sha256-G2zY0ilXCAFiSkQvaSN7rdlSBH8WkjKXkkDQqvTfvI0=";
-+    hash = "sha256-cXnEx3HNvTEsSz2Gz/W5gswmvQ3bxHMPGq0Y4MwIHjM=";
+-    hash = "sha256-Zai2wwrexO9H+LCfEuckfRffuqyKOkG7p/42NeVGcsc=";
++    hash = "sha256-0aZzvlkv8x+MBMJsvJ2uztFJSaq29qgE16d0M3s7igU=";
    };
  
-   __structuredAttrs = true;
-@@ -80,6 +80,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     pytest-timeout
-     pytest-xdist
-     blockbuster
-+    jsonschema
-   ];
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-w18G+v511uGXJyhQxnVvBVKfRIfnxJmOP2BCd4mcveo=";
++    hash = "sha256-YuPZWBtDBoJ/Ha/A70zXsJoXUXh+IxIxMo6w1DT5fwQ=";
+   };
  
-   postPatch = ''
-@@ -135,6 +136,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
- 
-     # TOOD: requires patching the device state monitor
-     "test_start_logs_ping_count_at_debug"
-+
-+    # broken test: AssertionError: compile failed: Failed config
-+    "test_native_arduino_compile_download_round_trip"
-   ];
- 
-   passthru = {
+   nativeBuildInputs = [
