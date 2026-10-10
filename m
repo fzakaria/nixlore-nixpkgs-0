@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kihara777" <Kihara777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.mongodb: 2.5.3 -> 2.5.4
-Date: Sat, 10 Oct 2026 06:11:04 +0000
-Message-ID: <572364.patch.70ebf0efe0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <572364@nixpkgs.nixlore.dev>
-References: <572364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender-mcp: init at 1.0.3
+Date: Sat, 10 Oct 2026 06:22:10 +0000
+Message-ID: <572360.c6094608505@nixpkgs.nixlore.dev>
+In-Reply-To: <572360@nixpkgs.nixlore.dev>
+References: <572360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572364/commits/70ebf0efe0f566ad7a07987b19ce6174b41bba22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572360#issuecomment-6094608505
+X-GitHub-Login: Kihara777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/mongodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR was opened from the wrong account. These contributions belong to the
+`GrG41` account, which is the one named in the maintainer entry, so I am closing
+this and resubmitting from there.
 
-diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
-index 59aa5193a49b..23335da9157d 100644
---- a/pkgs/development/php-packages/mongodb/default.nix
-+++ b/pkgs/development/php-packages/mongodb/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPecl rec {
-   pname = "mongodb";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-php-driver";
-     rev = version;
--    hash = "sha256-zhF1YF/jZpXS0PfVwZ2uDluHY8HTqWhXVa0J1TGo5aA=";
-+    hash = "sha256-tBWkKsHDd25E1nIMYOUgKSlzk5OXBkWLUxj29UrjktQ=";
-     fetchSubmodules = true;
-   };
- 
+The three points raised in review are all addressed in the new PR:
+
+- the preparation notes referring to another repository, and to files that are
+  not part of the PR, have been removed;
+- `meta.maintainers` now refers to the `grg41` entry added in the preceding
+  commit, instead of being left empty;
+- all code comments are in English.
+
+Thank you for the review, and for the reminder that AI assistance does not
+replace reviewing the generated changes. The first two of those issues were
+found that way as well, once the whole diff was read line by line — the build,
+the linter and `nixpkgs-vet` are all happy to say nothing about an empty
+`meta.maintainers` or a comment that points at a file this repository does not
+contain.
+
+_This comment was prepared with LLM assistance (DeepSeek Harness, `deepseek-flash`)._
