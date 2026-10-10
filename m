@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] resticprofile: 0.31.0 -> 0.33.1
-Date: Sat, 10 Oct 2026 20:48:09 +0000
-Message-ID: <572258.merged.1791665289@nixpkgs.nixlore.dev>
-In-Reply-To: <572258@nixpkgs.nixlore.dev>
-References: <572258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.better_thermostat: 1.9.2 -> 1.9.3
+Date: Sat, 10 Oct 2026 20:48:16 +0000
+Message-ID: <572265.closed.1791665296@nixpkgs.nixlore.dev>
+In-Reply-To: <572265@nixpkgs.nixlore.dev>
+References: <572265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572258
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 87cfc32edadfe3ec222d0ad23b3cc56301bed5ce.
+Closed without merging.
