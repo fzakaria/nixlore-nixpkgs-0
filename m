@@ -1,27 +1,28 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: add libnotify dependency
-Date: Sat, 10 Oct 2026 22:48:18 +0000
-Message-ID: <569595.rc4239478131@nixpkgs.nixlore.dev>
-In-Reply-To: <569595.patch.e40ccc53c53e@nixpkgs.nixlore.dev>
-References: <569595@nixpkgs.nixlore.dev> <569595.patch.e40ccc53c53e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brave{,-origin}: fix libraries Chromium loads at runtime
+Date: Sat, 10 Oct 2026 22:49:59 +0000
+Message-ID: <569716.c6103024760@nixpkgs.nixlore.dev>
+In-Reply-To: <569716@nixpkgs.nixlore.dev>
+References: <569716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569595#discussion_r4239478131
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569716#issuecomment-6103024760
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
-> @@ -75,8 +78,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    xvfb-run
->    ];
->  
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    xvfb-run -s '-screen 0 1280x720x24' pytest
-> +    runHook postCheck
-> +  '';
+## `nixpkgs-review` result
 
-does `pytest-xvfb` work?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569716`
+Commit: `70671975bc6b121ecd8deb2f24e155f8384d29e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- brave
+- brave-origin
