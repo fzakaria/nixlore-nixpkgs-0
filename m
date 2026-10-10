@@ -1,15 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mkapra" <mkapra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.samsungtvws: 3.0.5 -> 3.0.6
-Date: Sat, 10 Oct 2026 12:37:52 +0000
-Message-ID: <572467.merged.1791635872@nixpkgs.nixlore.dev>
-In-Reply-To: <572467@nixpkgs.nixlore.dev>
-References: <572467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dinky: init at 0.28
+Date: Sat, 10 Oct 2026 12:42:33 +0000
+Message-ID: <572474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572467
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572474
+X-GitHub-Login: mkapra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a142e9f9b873abbf4eb91eb2bbb314748e607af7.
+Add dinky window manager: https://github.com/mikker/Dinky
+
+Patch out Sparkle because it caused problems with building the package. This has to do with how one should integrate it into the project. However we do not need an update manager in packages built by nix.
+
+Assisted-by: Claude Opus 5.5 that pointed me to the Swift fetchers that are not documented yet. They seem to be the alternative to swiftpm2nix wrapper.
+
+## Things done
+
+- Built on platform:
+  - (does not apply) [ ] x86_64-linux
+  - (does not apply) [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572474
+base-commit: 2dd67a5c5f67542992a82d9e2e72f057e5292dea
