@@ -1,51 +1,86 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "Patrick Shaw" <mail@patrickshaw.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playwright-chromium: init at 153.0.8010.12
-Date: Sat, 10 Oct 2026 18:26:37 +0000
-Message-ID: <572572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright-chromium: init at 153.0.8010.12
+Date: Sat, 10 Oct 2026 18:26:38 +0000
+Message-ID: <572572.patch.909c5e22f0a3@nixpkgs.nixlore.dev>
+In-Reply-To: <572572@nixpkgs.nixlore.dev>
+References: <572572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572572/commits/909c5e22f0a388f0c050b3e8508c89589f068907
 X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been trying to find a means to install Chrome for a MCP called chrome-devtools-mcp via Nix on Darwin.
-
-We've already got `playwright-driver` in Nix so I think it makes sense for us to add `playwright-chromium` which simply takes playwright-driver and installs the relevant binary for your machine's architecture.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Exposes the Chrome for Testing build playwright-driver already ships as a
+standalone executable. chromium is Linux-only, so this gives Darwin users a
+nixpkgs Chromium for tools like chrome-devtools-mcp and Puppeteer without
+adding new sources to maintain.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572572
-base-commit: 8e592220a3f541c84d33e2db7e7220be58001103
+ .../pl/playwright-chromium/package.nix        | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/pl/playwright-chromium/package.nix
+
+diff --git a/pkgs/by-name/pl/playwright-chromium/package.nix b/pkgs/by-name/pl/playwright-chromium/package.nix
+new file mode 100644
+index 000000000000..20c3e6888fad
+--- /dev/null
++++ b/pkgs/by-name/pl/playwright-chromium/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenvNoCC,
++  makeWrapper,
++  playwright-driver,
++  testers,
++}:
++let
++  chromium = playwright-driver.components.chromium;
++
++  executablePaths = {
++    x86_64-linux = "chrome-linux64/chrome";
++    aarch64-linux = "chrome-linux-arm64/chrome";
++    aarch64-darwin = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
++  };
++  executablePath =
++    executablePaths.${stdenvNoCC.hostPlatform.system}
++      or (throw "playwright-chromium: unsupported system ${stdenvNoCC.hostPlatform.system}");
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "playwright-chromium";
++  version = playwright-driver.browsersJSON.chromium.browserVersion;
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    makeWrapper "${chromium}/${executablePath}" "$out/bin/playwright-chromium"
++
++    runHook postInstall
++  '';
++
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++
++  meta = {
++    description = "Chrome for Testing build pinned and patched for Playwright";
++    longDescription = ''
++      Exposes the Chromium from playwright-driver as a standalone binary.
++      Useful for tools that drive Chrome over the DevTools protocol
++      (e.g. chrome-devtools-mcp, Puppeteer) on platforms where the chromium
++      package isn't available, such as Darwin. Note that its version follows Playwright
++      rather than Chrome's stable channel.
++    '';
++    homepage = "https://developer.chrome.com/blog/chrome-for-testing";
++    license = lib.licenses.bsd3;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    inherit (playwright-driver.meta) maintainers;
++    platforms = lib.attrNames executablePaths;
++    mainProgram = "playwright-chromium";
++  };
++})
