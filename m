@@ -1,34 +1,129 @@
 From: "SPTApyo" <172824481+SPTApyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add SPTApyo
-Date: Sat, 10 Oct 2026 21:14:01 +0000
-Message-ID: <572603.patch.f8077df5463e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nix-app-center: init at 0.3.0
+Date: Sat, 10 Oct 2026 21:14:02 +0000
+Message-ID: <572603.patch.c14f9e795a15@nixpkgs.nixlore.dev>
 In-Reply-To: <572603@nixpkgs.nixlore.dev>
 References: <572603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603/commits/f8077df5463ea19b5a02e5428054c4794d06cf6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603/commits/c14f9e795a15a22cbb91e1ab489d2f302fb799f4
 X-GitHub-Login: SPTApyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ni/nix-app-center/package.nix | 104 +++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nix-app-center/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c86546b95f1a..59ad1c5c7e79 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28039,6 +28039,11 @@
-     github = "spreetin";
-     githubId = 7392173;
-   };
-+  SPTApyo = {
-+    name = "SPTApyo";
-+    github = "SPTApyo";
-+    githubId = 172824481;
+diff --git a/pkgs/by-name/ni/nix-app-center/package.nix b/pkgs/by-name/ni/nix-app-center/package.nix
+new file mode 100644
+index 000000000000..7e9840e63d5e
+--- /dev/null
++++ b/pkgs/by-name/ni/nix-app-center/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  testers,
++  nixosTests,
++  pkg-config,
++  wrapGAppsHook4,
++  gettext,
++  git,
++  nix,
++  gtk4,
++  libadwaita,
++  glib,
++  gsettings-desktop-schemas,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "nix-app-center";
++  version = "0.3.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "SPTApyo";
++    repo = "nix-app-center";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-29/AcZawdG3BeTtcG9Ot6rhZaYOYHxztcb2smvX9lzA=";
 +  };
-   sputn1ck = {
-     email = "kon@kon.ninja";
-     github = "sputn1ck";
++
++  cargoHash = "sha256-or/y2mh+vF/uvB+wT5ytHtWT65MCZIJVlpfcg0EpXS0=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++    gettext
++  ];
++
++  # The gettext bundled by gettext-sys does not build with recent glibc.
++  env.GETTEXT_SYSTEM = "1";
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    glib
++    gsettings-desktop-schemas
++  ];
++
++  # The GUI tests need a display; the core holds the logic.
++  cargoTestFlags = [
++    "--package"
++    "nix-app-center-core"
++  ];
++  nativeCheckInputs = [
++    git
++    nix
++  ];
++
++  postInstall = ''
++    install -Dm644 -t $out/share/applications crates/gui/data/io.github.sptapyo.NixAppCenter.desktop
++    install -Dm644 -t $out/share/metainfo crates/gui/data/io.github.sptapyo.NixAppCenter.metainfo.xml
++    install -Dm644 -t $out/share/gnome-shell/search-providers \
++      crates/gui/data/io.github.sptapyo.NixAppCenter.search-provider.ini
++    # Lets GNOME Shell start the app to answer searches.
++    install -d $out/share/dbus-1/services
++    printf '[D-BUS Service]\nName=io.github.sptapyo.NixAppCenter\nExec=%s --gapplication-service\n' \
++      "$out/bin/nix-app-center" > $out/share/dbus-1/services/io.github.sptapyo.NixAppCenter.service
++    install -Dm644 -t $out/share/icons/hicolor/scalable/apps \
++      crates/gui/data/icons/hicolor/scalable/apps/io.github.sptapyo.NixAppCenter.svg
++    mkdir -p $out/share/nix-app-center/icons
++    cp -r crates/gui/data/icons/hicolor $out/share/nix-app-center/icons/
++    for po in po/*.po; do
++      lang=$(basename "$po" .po)
++      install -d $out/share/locale/$lang/LC_MESSAGES
++      msgfmt "$po" -o $out/share/locale/$lang/LC_MESSAGES/nix-app-center.mo
++    done
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(--set NIX_APP_CENTER_LOCALEDIR "$out/share/locale")
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      version = testers.testVersion {
++        package = finalAttrs.finalPackage;
++        command = "nix-app-center-cli --version";
++      };
++      module = nixosTests.nix-app-center;
++    };
++  };
++
++  meta = {
++    description = "Declarative app store for NixOS and Home Manager, built around try first";
++    homepage = "https://github.com/SPTApyo/nix-app-center";
++    changelog = "https://github.com/SPTApyo/nix-app-center/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ SPTApyo ];
++    mainProgram = "nix-app-center";
++    platforms = lib.platforms.linux;
++  };
++})
