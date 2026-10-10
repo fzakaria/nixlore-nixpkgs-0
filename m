@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: semgrep
-Date: Sat, 10 Oct 2026 08:43:52 +0000
-Message-ID: <571045.closed.1791621832@nixpkgs.nixlore.dev>
-In-Reply-To: <571045@nixpkgs.nixlore.dev>
-References: <571045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snakemake: 9.23.1 -> 9.27.0
+Date: Sat, 10 Oct 2026 15:21:03 +0000
+Message-ID: <570918.merged.1791645663@nixpkgs.nixlore.dev>
+In-Reply-To: <570918@nixpkgs.nixlore.dev>
+References: <570918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571045
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570918
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 95bfdc19f401651f9d5c97314b943c4f85af8a29.
