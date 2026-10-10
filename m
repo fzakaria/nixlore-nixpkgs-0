@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark: 1.12.0 -> 1.13.0
-Date: Sat, 10 Oct 2026 19:15:39 +0000
-Message-ID: <572164.c6101212996@nixpkgs.nixlore.dev>
-In-Reply-To: <572164@nixpkgs.nixlore.dev>
-References: <572164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {maintainers,lib}/upgradeGroups: init
+Date: Sat, 10 Oct 2026 19:15:45 +0000
+Message-ID: <572185.c6101213872@nixpkgs.nixlore.dev>
+In-Reply-To: <572185@nixpkgs.nixlore.dev>
+References: <572185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572164#issuecomment-6101212996
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572185#issuecomment-6101213872
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting a `JavaScript heap out of memory` error. Well the server only has 2GB of RAM, so I would assume that’s just a problem with this machine, on my laptop the build succeded.
+Strategically, I want to move intelligence like this *out* of the update bot and into Nixpkgs, so maintainers have more direct control over it. That doesn't mean it has to go in `meta`; plenty of other designs would achieve this.
