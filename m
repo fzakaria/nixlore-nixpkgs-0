@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] transcribe: 9.60.3 -> 9.70.1
-Date: Sat, 10 Oct 2026 10:16:23 +0000
-Message-ID: <572441.patch.1ceeb3828fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <572441@nixpkgs.nixlore.dev>
-References: <572441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] fetchPnpmDeps: fetch all deps on pnpm 12.7+ -
+Date: Sat, 10 Oct 2026 10:17:41 +0000
+Message-ID: <572432.c6096487383@nixpkgs.nixlore.dev>
+In-Reply-To: <572432@nixpkgs.nixlore.dev>
+References: <572432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572441/commits/1ceeb3828fbc65346c63089d96f5c7ed649034c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572432#issuecomment-6096487383
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/transcribe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/transcribe/package.nix b/pkgs/by-name/tr/transcribe/package.nix
-index 160888074336..db949e49aabe 100644
---- a/pkgs/by-name/tr/transcribe/package.nix
-+++ b/pkgs/by-name/tr/transcribe/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "transcribe";
--  version = "9.60.3";
-+  version = "9.70.1";
- 
-   src =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchzip {
-         url = "https://www.seventhstring.com/xscribe/downlo/xscsetup-${version}.tar.gz";
--        sha256 = "sha256-13dM4+PYQTyTmM4pEhQ3FGTA/ELo8uDslWPbPxfJpow=";
-+        sha256 = "sha256-rWYAXz+ysf7y3Dz2lUv+o8h78rHTCCFsBUexv1mRwEQ=";
-       }
-     else
-       throw "Platform not supported";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572432 --additional-package zulip.pnpmDeps --additional-package zulip`
+Commit: `da9662826dd4be04c080890e5b50802833d2c853`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_12_v4
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v4
+- zulip.pnpmDeps
+- zulip
+
+I made sure to rebuild zulip.pnpmDeps manually
