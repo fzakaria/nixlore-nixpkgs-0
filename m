@@ -1,15 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: 0.13.0-unstable-2026-09-28 -> 0.13.0-unstable-2026-10-01
-Date: Sat, 10 Oct 2026 12:28:20 +0000
-Message-ID: <572422.merged.1791635300@nixpkgs.nixlore.dev>
-In-Reply-To: <572422@nixpkgs.nixlore.dev>
-References: <572422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.noaa-coops: 0.4.0 -> 1.0.0
+Date: Sat, 10 Oct 2026 12:28:42 +0000
+Message-ID: <572454.r5478939808@nixpkgs.nixlore.dev>
+In-Reply-To: <572454@nixpkgs.nixlore.dev>
+References: <572454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572422
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572454#pullrequestreview-5478939808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c101436c89674c44558bf27dad90939e2e8fb96f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
