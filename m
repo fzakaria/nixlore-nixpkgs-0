@@ -1,15 +1,19 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: prepare for enabling strictDeps
-Date: Sun, 27 Sep 2026 15:41:46 +0000
-Message-ID: <511229.c5857327128@nixpkgs.nixlore.dev>
-In-Reply-To: <511229@nixpkgs.nixlore.dev>
-References: <511229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envq: init at 0.1.3
+Date: Sat, 10 Oct 2026 20:42:40 +0000
+Message-ID: <511164.c6101975978@nixpkgs.nixlore.dev>
+In-Reply-To: <511164@nixpkgs.nixlore.dev>
+References: <511164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511229#issuecomment-5857327128
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511164#issuecomment-6101975978
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann what branch should this target? Given 500+ rebuilds, this should go on staging, but right now testing it there isn't viable. Do we test on `haskell-updates`  but target `staging` or?
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
