@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2609 -> 2609a
-Date: Sat, 10 Oct 2026 16:30:34 +0000
-Message-ID: <572256.merged.1791649834@nixpkgs.nixlore.dev>
-In-Reply-To: <572256@nixpkgs.nixlore.dev>
-References: <572256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waagent: 2.15.0.1 -> 2.16.0.2
+Date: Sat, 10 Oct 2026 16:31:42 +0000
+Message-ID: <572151.c6099722973@nixpkgs.nixlore.dev>
+In-Reply-To: <572151@nixpkgs.nixlore.dev>
+References: <572151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572256
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572151#issuecomment-6099722973
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a734d9793d19c5d3619b5bae50fe58a4c16d7a3.
+Successfully created backport PR for `release-26.05`:
+- #572542
