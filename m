@@ -1,59 +1,32 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Jonas Chevalier" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] gitMinimal: use the bin output of git
-Date: Sat, 10 Oct 2026 20:49:58 +0000
-Message-ID: <572595.patch.62f753afef77@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] git: enable python when it's available
+Date: Sat, 10 Oct 2026 20:49:59 +0000
+Message-ID: <572595.patch.688500dc4cb8@nixpkgs.nixlore.dev>
 In-Reply-To: <572595@nixpkgs.nixlore.dev>
 References: <572595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595/commits/62f753afef77e0c7bed491433272daad72d2d4b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572595/commits/688500dc4cb872028acd84ea71a55a9a35ef6556
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bin output of git has no perl or python, so it can replace the
-separate minimal build. A closure that has both git and gitMinimal now
-holds one git instead of two.
-
-gitMinimal goes from 161.6 MiB to 151.4 MiB on x86_64-linux. It now has
-pcre2, and it no longer refers to the html manual.
-
-Assisted-by: Claude Code (claude-opus-5)
+Fixes a cross-compilation issue with Cygwin
 ---
- pkgs/by-name/gi/gitMinimal/package.nix | 28 +++-----------------------
- 1 file changed, 3 insertions(+), 25 deletions(-)
+ pkgs/by-name/gi/git/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gi/gitMinimal/package.nix b/pkgs/by-name/gi/gitMinimal/package.nix
-index ae4929e944f2..4529b5c3abc7 100644
---- a/pkgs/by-name/gi/gitMinimal/package.nix
-+++ b/pkgs/by-name/gi/gitMinimal/package.nix
-@@ -1,25 +1,3 @@
--{
--  git,
--  stdenv,
--  cargo,
--  curl,
--  curlMinimal,
--  ...
--}@args:
--git.override (
--  {
--    withManual = false;
--    osxkeychainSupport = false;
--    pythonSupport = false;
--    perlSupport = false;
--    withpcre2 = false;
--    cargo = cargo.override { auditable = false; }; # Break `cargo-auditable` -> `fetch-cargo-vendor` -> `nix-prefetch-git` -> `gitMinimal` cycle`
--    curl = if stdenv.hostPlatform.isFreeBSD then curlMinimal else curl; # Needed for FreeBSD bootstrap
--  }
--  // removeAttrs args [
--    "git"
--    "cargo"
--    "curl"
--    "curlMinimal"
--  ]
--)
-+# the perl and python commands of git are in its out output, so its bin
-+# output is minimal. Use gitBootstrap where a dependency on rustc is a cycle.
-+{ git }: git.bin
+diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+index 887f403d5e43..679c6e8103e9 100644
+--- a/pkgs/by-name/gi/git/package.nix
++++ b/pkgs/by-name/gi/git/package.nix
+@@ -39,7 +39,7 @@
+   guiSupport ? false,
+   # Disable the manual since libxslt doesn't seem to parse the files correctly.
+   withManual ? !stdenv.hostPlatform.useLLVM,
+-  pythonSupport ? true,
++  pythonSupport ? lib.meta.availableOn stdenv.hostPlatform python3,
+   withpcre2 ? true,
+   sendEmailSupport ? perlSupport,
+   nixosTests,
