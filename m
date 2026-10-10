@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wxwidgets_3_3: 3.3.3.1 -> 3.3.4
-Date: Sat, 10 Oct 2026 20:03:14 +0000
-Message-ID: <572584.patch.5c56468e52e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] orca-slicer: fix build with wxwidgets 3.3.4
+Date: Sat, 10 Oct 2026 20:03:15 +0000
+Message-ID: <572584.patch.4361ae4eb482@nixpkgs.nixlore.dev>
 In-Reply-To: <572584@nixpkgs.nixlore.dev>
 References: <572584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572584/commits/5c56468e52e79c4e2200d09485750586fcc9ea40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572584/commits/4361ae4eb4822ff93df3b4f51eca876f65569a51
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wx/wxwidgets_3_3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/or/orca-slicer/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/wx/wxwidgets_3_3/package.nix b/pkgs/by-name/wx/wxwidgets_3_3/package.nix
-index d15b0a4de841..76464fbd982b 100644
---- a/pkgs/by-name/wx/wxwidgets_3_3/package.nix
-+++ b/pkgs/by-name/wx/wxwidgets_3_3/package.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+index 3137dadd4922..78895aefdedf 100644
+--- a/pkgs/by-name/or/orca-slicer/package.nix
++++ b/pkgs/by-name/or/orca-slicer/package.nix
+@@ -186,6 +186,12 @@ clangStdenv.mkDerivation (finalAttrs: {
+     sed -i 's|nlopt_cxx|nlopt|g' cmake/modules/FindNLopt.cmake
+     sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/PerimeterGenerator.cpp
+     sed -i 's|"libnoise/noise.h"|"noise/noise.h"|' src/libslic3r/Feature/FuzzySkin/FuzzySkin.cpp
++  ''
++  # Fix build with wxWidgets 3.3.4
++  # https://github.com/OrcaSlicer/OrcaSlicer/pull/16370
++  + ''
++    substituteInPlace src/slic3r/GUI/GUI_ObjectTable.cpp \
++      --replace-fail "wxGridCellChoiceEditor::OnComboCloseUp(evt)" "wxGridCellChoiceEditor::DismissEditor()"
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wxwidgets";
--  version = "3.3.3.1";
-+  version = "3.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "wxWidgets";
-     repo = "wxWidgets";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-gB+mEk8rHpB4z1m8RWJSV+upKzLt7pZtlviS2g03EHY=";
-+    hash = "sha256-J04XE/62Ih+ZnYkl3cMEAAKRnFhPmOynMbZUbozk/gY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   cmakeFlags = [
