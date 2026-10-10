@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flufl-bounce: 5.0.1 -> 6.0.0
-Date: Sat, 10 Oct 2026 22:15:47 +0000
-Message-ID: <572623.patch.65d71124f6af@nixpkgs.nixlore.dev>
-In-Reply-To: <572623@nixpkgs.nixlore.dev>
-References: <572623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-app-center: init at 0.3.0
+Date: Sat, 10 Oct 2026 22:16:07 +0000
+Message-ID: <572603.r5480999394@nixpkgs.nixlore.dev>
+In-Reply-To: <572603@nixpkgs.nixlore.dev>
+References: <572603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572623/commits/65d71124f6af279856e0b084168a81cde8e50c1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603#pullrequestreview-5480999394
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flufl/bounce.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/flufl/bounce.nix b/pkgs/development/python-modules/flufl/bounce.nix
-index 1b8c36884f69..601941b4f3c7 100644
---- a/pkgs/development/python-modules/flufl/bounce.nix
-+++ b/pkgs/development/python-modules/flufl/bounce.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "flufl-bounce";
--  version = "5.0.1";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "flufl";
-     repo = "flufl.bounce";
-     tag = finalAttrs.version;
--    hash = "sha256-NWDh8vqHCAjhQYyOUkURuFhDa2xdtEukppCBCjhxhfg=";
-+    hash = "sha256-ZbIwl6cSXVYqHOpfCyKSud9EC3+V1wqV0i8aCHf67tA=";
-   };
- 
-   build-system = [ hatchling ];
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
