@@ -1,75 +1,105 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Frederic Ruget" <fred@atlant.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prototext: init at 0.3.0
-Date: Sat, 10 Oct 2026 19:38:43 +0000
-Message-ID: <572580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prototext: init at 0.3.0
+Date: Sat, 10 Oct 2026 19:38:44 +0000
+Message-ID: <572580.patch.259af5471039@nixpkgs.nixlore.dev>
+In-Reply-To: <572580@nixpkgs.nixlore.dev>
+References: <572580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580/commits/259af5471039f88e44edf6d68abc3aea1c2ee635
 X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `prototext`, a lossless converter between binary protobuf and an
-enhanced textproto: it decodes with or without the message's schema,
-infers the message type from a schema database, reports encoding anomalies
-in the text, and encodes back byte for byte.
-Changelog: https://github.com/douzebis/prototools/blob/v0.3.0/CHANGELOG.md
-
-This replaces #525997 (`prototools: init at 0.2.0`), as suggested in its
-review: one package, one language, the plain `buildRustPackage` shape.
-The other prototools CLIs follow as separate PRs.
-
-Upstream changed so that the recipe needs nothing special: the descriptor
-sets the build embeds are committed (no `protoc` at build time), there are
-no feature flags to set, the bash completion script installs as printed
-(no patching), and the man page is reproducible without environment
-variables. Upstream builds and tests this exact recipe (staged in the
-repository's `nixpkgs/` directory) in its CI.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with
-    this recipe, against nixos-26.05 rather than master.)
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## AI disclosure
-
-This package was prepared with Claude Code (Claude Opus 5.5): the recipe,
-the upstream changes it relies on, the commit message and this description
-were drafted with it and reviewed by me, the maintainer, who is
-responsible for them. The commit carries an `Assisted-by:` trailer.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572580
-base-commit: 294934121eeb8fce4095b04df4efbde22f0102af
+ pkgs/by-name/pr/prototext/package.nix | 79 +++++++++++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prototext/package.nix
+
+diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
+new file mode 100644
+index 000000000000..b1b587f27e46
+--- /dev/null
++++ b/pkgs/by-name/pr/prototext/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  protobuf,
++  versionCheckHook,
++
++  # passthru
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "prototext";
++  version = "0.3.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "douzebis";
++    repo = "prototools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ka/Pg/YMrRPYaUO4M1fdevLSPyZ+8XhWYa2EQu3Xq6o=";
++  };
++
++  cargoHash = "sha256-5DgWKXYzrEB/3l2uDs2vc/VwRMlZ5trwJhor4ZnHEaw=";
++
++  cargoBuildFlags = [
++    "-p"
++    "prototext"
++  ];
++  cargoTestFlags = [
++    "-p"
++    "prototext"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # The roundtrip tests compare with protoc's decoding; without it, they skip.
++  nativeCheckInputs = [ protobuf ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd prototext \
++      --bash <(PROTOTEXT_COMPLETE=bash $out/bin/prototext) \
++      --zsh <(PROTOTEXT_COMPLETE=zsh $out/bin/prototext) \
++      --fish <(PROTOTEXT_COMPLETE=fish $out/bin/prototext)
++    $out/bin/prototext-gen-man $out/share/man/man1
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  # Only v-prefixed release tags: the repository also has workshop tags
++  # (grehack2026-*), which are not versions.
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v(\\d+\\.\\d+\\.\\d+)$"
++    ];
++  };
++
++  meta = {
++    description = "Lossless converter between binary protobuf and enhanced textproto";
++    longDescription = ''
++      prototext decodes binary protobuf to an enhanced textproto and encodes
++      it back, byte for byte, with or without the message's schema. Given a
++      schema database it infers the message type, and it reports every
++      encoding anomaly it meets (non-canonical varints, unknown fields,
++      wire-type mismatches) in the text, so that the round trip stays
++      lossless.
++    '';
++    homepage = "https://github.com/douzebis/prototools";
++    changelog = "https://github.com/douzebis/prototools/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ douzebis ];
++    mainProgram = "prototext";
++    platforms = lib.platforms.unix;
++  };
++})
