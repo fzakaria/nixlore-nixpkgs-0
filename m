@@ -1,85 +1,47 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] cosmic-settings-daemon: 1.9.0 -> 1.10.0
-Date: Sat, 10 Oct 2026 04:52:03 +0000
-Message-ID: <572347.patch.6cd60d3515d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] cosmic-idle: 1.9.0 -> 1.10.0
+Date: Sat, 10 Oct 2026 04:52:04 +0000
+Message-ID: <572347.patch.7f7a4bb5587c@nixpkgs.nixlore.dev>
 In-Reply-To: <572347@nixpkgs.nixlore.dev>
 References: <572347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/6cd60d3515d1bf195d515f740458bfd753f31690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572347/commits/7f7a4bb5587c6ca471ed4484551f8290daa88bf0
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../co/cosmic-settings-daemon/package.nix     | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ pkgs/by-name/co/cosmic-idle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 059a4abcc6ed..5ff948dead2c 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -3,6 +3,7 @@
-   fetchFromGitHub,
-   stdenv,
-   rustPlatform,
-+  just,
-   makeBinaryWrapper,
-   adw-gtk3,
-   pkg-config,
-@@ -19,14 +20,14 @@
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index 162a71d5279b..970d04df0f60 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,21 +16,21 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-idle";
 -  version = "1.9.0";
 +  version = "1.10.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings-daemon";
+     repo = "cosmic-idle";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-0xacJ7NivwME4w079Tu+Jdm2CTmnSp0cPpviAVs4yQU=";
-+    hash = "sha256-eJhpZNTrZ3jsu+zIIhnw3DrjUYBNED/Q8c/h7ov/7DU=";
+-    hash = "sha256-0tcrOfVT5b57ev3b5F2U78F2QPGFwp94bqFVNyKH0Yk=";
++    hash = "sha256-+UgxU3jlNJa6Io6p5dDlslI8xIrRExwkjMzAm0tRqMc=";
    };
  
    postPatch = ''
-@@ -34,12 +35,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/share/themes/adw-gtk3' '${adw-gtk3}/share/themes/adw-gtk3'
+     substituteInPlace src/main.rs --replace-fail '"/bin/sh"' '"${lib.getExe' bash "sh"}"'
    '';
  
--  cargoHash = "sha256-ba3JKWTC5f0DSIILayUFmQQfA3oHaq477AzL3qo3CDE=";
-+  cargoHash = "sha256-EhdMnV8uDuLUqOm/3F+BEbvr4Itdh+vZQ8FveEXkp80=";
+-  cargoHash = "sha256-wAjFC6qAC3nllbnZf0KVaZTEztNYo6GTvwcp5FYmXLw=";
++  cargoHash = "sha256-2Lvp6HMk+bfOCT2Uo0NjW83S3lKmNApA104Pk6hIeNU=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;
- 
-   nativeBuildInputs = [
-+    just
-     pkg-config
-     rustPlatform.bindgenHook
-     makeBinaryWrapper
-@@ -55,12 +57,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     wayland
-   ];
- 
--  makeFlags = [
--    "prefix=$(out)"
--    "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
--  ];
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
- 
--  dontCargoInstall = true;
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
- 
-   postFixup = ''
-     wrapProgram $out/bin/cosmic-settings-daemon \
