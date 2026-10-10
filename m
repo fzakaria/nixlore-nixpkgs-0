@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPnpmDeps: delete links folder from store
-Date: Sat, 10 Oct 2026 19:44:36 +0000
-Message-ID: <572579.closed.1791661476@nixpkgs.nixlore.dev>
-In-Reply-To: <572579@nixpkgs.nixlore.dev>
-References: <572579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add nora caching proxy
+Date: Sat, 10 Oct 2026 19:49:12 +0000
+Message-ID: <572563.rc4238980987@nixpkgs.nixlore.dev>
+In-Reply-To: <572563.patch.9dd64d60bffd@nixpkgs.nixlore.dev>
+References: <572563@nixpkgs.nixlore.dev> <572563.patch.9dd64d60bffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572579
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572563#discussion_r4238980987
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/no/nora/package.nix b/pkgs/by-name/no/nora/package.nix
+> @@ -0,0 +1,66 @@
+> +{
+> +  cacert,
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +  lib,
+> +  pkgs,
+
+Please explicitly list each dependency rather than using pkgs
