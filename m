@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cytoolz: 1.1.0 -> 1.2.0
-Date: Sat, 10 Oct 2026 23:07:27 +0000
-Message-ID: <572436.r5481134261@nixpkgs.nixlore.dev>
-In-Reply-To: <572436@nixpkgs.nixlore.dev>
-References: <572436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: 26.10.01 -> 26.10.10
+Date: Sat, 10 Oct 2026 23:08:12 +0000
+Message-ID: <572499.merged.1791673692@nixpkgs.nixlore.dev>
+In-Reply-To: <572499@nixpkgs.nixlore.dev>
+References: <572499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572436#pullrequestreview-5481134261
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572499
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as 84dc35d87e387775da82b754fa1d768bb256e801.
