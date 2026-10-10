@@ -1,35 +1,49 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] fetchPnpmDeps: fetch all deps on pnpm 12.7+ -
-Date: Sat, 10 Oct 2026 10:17:41 +0000
-Message-ID: <572432.c6096487383@nixpkgs.nixlore.dev>
-In-Reply-To: <572432@nixpkgs.nixlore.dev>
-References: <572432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: rename github user "riotbib" to "lennartmueh"
+Date: Sat, 10 Oct 2026 10:24:20 +0000
+Message-ID: <572442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572432#issuecomment-6096487383
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572442
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I previously used the handle @riotbib but do not anymore.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 572432 --additional-package zulip.pnpmDeps --additional-package zulip`
-Commit: `da9662826dd4be04c080890e5b50802833d2c853`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_12_v4
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v4
-- zulip.pnpmDeps
-- zulip
-
-I made sure to rebuild zulip.pnpmDeps manually
+GitHub: https://github.com/NixOS/nixpkgs/pull/572442
+base-commit: d946b10d2385622f0cc60bbfbdb90e2e49aba841
