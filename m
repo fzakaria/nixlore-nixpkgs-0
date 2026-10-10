@@ -1,30 +1,79 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ornicar" <ornicar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avbroot: 3.34.1 -> 3.35.0
-Date: Sat, 10 Oct 2026 18:50:20 +0000
-Message-ID: <572367.c6100988603@nixpkgs.nixlore.dev>
-In-Reply-To: <572367@nixpkgs.nixlore.dev>
-References: <572367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stockfish: 18.0 -> 19.0
+Date: Sat, 10 Oct 2026 18:54:59 +0000
+Message-ID: <572366.c6101029705@nixpkgs.nixlore.dev>
+In-Reply-To: <572366@nixpkgs.nixlore.dev>
+References: <572366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572367#issuecomment-6100988603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572366#issuecomment-6101029705
+X-GitHub-Login: ornicar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oluceps wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: oluceps is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: oluceps is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 572366`
+Commit: `6bb365f18b3c7b4df4384c060c880a94dbb95459`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- python313Packages.stockfish
+- python314Packages.stockfish
+
+  ✅ 2 packages built:
+
+- stockfish
+- uchess
+
+---
+
+python313Packages.stockfish
+<pre>    def test_get_stockfish_major_version(self, stockfish: Stockfish):
+        major_version = stockfish.get_stockfish_major_version()
+&gt;       assert isinstance(major_version, int) and 8 &lt;= major_version &lt;= 18
+E       assert (True and 19 &lt;= 18)
+E        +  where True = isinstance(19, int)
+
+tests/stockfish/test_models.py:1423: AssertionError
+=========================== short test summary info ============================
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_best_move_not_first_move - AssertionError: assert &#x27;b1c3&#x27; in (&#x27;d2d4&#x27;, &#x27;g1f3&#x27;)
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_best_move_wrong_position - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1-moves0-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves1-True] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves3-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves4-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[r1bqk2r/pppp1ppp/8/8/1b2n3/2N5/PPP2PPP/R1BQK2R w Qkq - 0 1-moves5-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[r1bqk2r/pppp1ppp/8/8/1b2n3/2N5/PPP2PPP/R1BQK2R w Qkq - 0 1-moves6-True] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_will_move_be_a_capture - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_set_stockfish_version - assert (True and 19 &lt;= 18)
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_stockfish_major_version - assert (True and 19 &lt;= 18)
+=========== 11 failed, 146 passed, 2 deselected in 105.04s (0:01:45) ===========</pre>
+
+python314Packages.stockfish
+<pre>    def test_get_stockfish_major_version(self, stockfish: Stockfish):
+        major_version = stockfish.get_stockfish_major_version()
+&gt;       assert isinstance(major_version, int) and 8 &lt;= major_version &lt;= 18
+E       assert (True and 19 &lt;= 18)
+E        +  where True = isinstance(19, int)
+
+tests/stockfish/test_models.py:1423: AssertionError
+=========================== short test summary info ============================
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_best_move_not_first_move - AssertionError: assert &#x27;b1c3&#x27; in (&#x27;d2d4&#x27;, &#x27;g1f3&#x27;)
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_best_move_wrong_position - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1-moves0-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves1-True] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves3-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1-moves4-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[r1bqk2r/pppp1ppp/8/8/1b2n3/2N5/PPP2PPP/R1BQK2R w Qkq - 0 1-moves5-False] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_make_moves_raises_error[r1bqk2r/pppp1ppp/8/8/1b2n3/2N5/PPP2PPP/R1BQK2R w Qkq - 0 1-moves6-True] - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_will_move_be_a_capture - stockfish.types.StockfishException: The Stockfish process has crashed
+FAILED tests/stockfish/test_models.py::TestStockfish::test_set_stockfish_version - assert (True and 19 &lt;= 18)
+FAILED tests/stockfish/test_models.py::TestStockfish::test_get_stockfish_major_version - assert (True and 19 &lt;= 18)
+=========== 11 failed, 146 passed, 2 deselected in 107.58s (0:01:47) ===========</pre>
