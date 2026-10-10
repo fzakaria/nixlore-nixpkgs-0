@@ -1,30 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Indra55" <Indra55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire-control-center: 0.6.0 -> 0.6.1
-Date: Sat, 10 Oct 2026 19:18:30 +0000
-Message-ID: <572576.c6101240134@nixpkgs.nixlore.dev>
-In-Reply-To: <572576@nixpkgs.nixlore.dev>
-References: <572576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bezel: init at 1.0.0
+Date: Sat, 10 Oct 2026 19:20:29 +0000
+Message-ID: <572577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572576#issuecomment-6101240134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572577
+X-GitHub-Login: Indra55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ArisoN-ext wants to merge this PR.
+Adds Bezel v1.0.0, a Linux daemon for configurable trackpad edge gestures, with the upstream author listed as its package maintainer.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ArisoN-ext is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: ArisoN-ext is a maintainer of all touched packages on the master branch.
+Builds the tagged release from source, supplies explicit shell and notification executable paths, installs the example configuration, and provides a nix-update script.
 
-:x: Pull Request could not be merged (#305350)
+Upstream: https://github.com/Indra55/bezel
+Release: https://github.com/Indra55/bezel/releases/tag/v1.0.0
+
+Related: https://github.com/NixOS/nixpkgs/pull/534821, an existing package and NixOS module proposal currently packaging v0.1.8. This submission adds the v1.0.0 package against current master. It does not add a NixOS module.
+
+Validation: `nix-build -A bezel` passed on x86_64-linux inside the official Nix 2.35.2 Docker image, with Nix sandboxing disabled. The build ran all 17 upstream Rust tests successfully. The packaged executable prints `bezel v1.0.0`, and the example configuration is installed. Nixpkgs' maintainer validation and nixpkgs-vet both passed. The new package enables structured attributes as required by nixpkgs-vet.
+
+Physical trackpad behavior, aarch64 building, and nixpkgs-review have not been verified for this submission. Configured gesture commands and the optional swayosd backend need their executables available in the runtime environment.
+
+AI assistance: Codex (GPT-6)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572577
+base-commit: 258aeefe8b4d8a37d0d4e553939a8421dc1c97e7
