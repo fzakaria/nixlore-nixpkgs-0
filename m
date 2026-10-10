@@ -1,79 +1,51 @@
-From: "Hitanshu" <121685112+Indra55@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bezel: init at 1.0.0
-Date: Sat, 10 Oct 2026 19:20:31 +0000
-Message-ID: <572577.patch.707a850c5391@nixpkgs.nixlore.dev>
-In-Reply-To: <572577@nixpkgs.nixlore.dev>
-References: <572577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] voxtype: provide pactl for audio ducking
+Date: Sat, 10 Oct 2026 19:26:40 +0000
+Message-ID: <572578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572577/commits/707a850c5391fe52c2d07ae67fda57e6a9b46d01
-X-GitHub-Login: Indra55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572578
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Indra55/bezel/releases/tag/v1.0.0
+Voxtype uses pactl for media ducking and volume restoration. Add pulseaudio to the runtime wrapper so it works without a user-installed pactl executable.
 
-Assisted-by: Codex (GPT-6)
+Assisted-by: ChatGPT (OpenAI GPT-6)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/be/bezel/package.nix | 51 +++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/be/bezel/package.nix
-
-diff --git a/pkgs/by-name/be/bezel/package.nix b/pkgs/by-name/be/bezel/package.nix
-new file mode 100644
-index 000000000000..9d68a229fb84
---- /dev/null
-+++ b/pkgs/by-name/be/bezel/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  udev,
-+  runtimeShellPackage,
-+  libnotify,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "bezel";
-+  version = "1.0.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Indra55";
-+    repo = "bezel";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6pItHoEZCJi7Zo89HGzLNqNX+JzM69xBaZbuB3vrPDI=";
-+  };
-+
-+  cargoHash = "sha256-pClznWnPGJyP2j4Pn8M7dwtBgUXrA42GYvT54YSzXWE=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ udev ];
-+
-+  postPatch = ''
-+    substituteInPlace src/dispatcher.rs \
-+      --replace-fail '"sh"' '"${lib.getExe' runtimeShellPackage "sh"}"' \
-+      --replace-fail '"notify-send"' '"${lib.getExe' libnotify "notify-send"}"'
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 config.toml.example \
-+      $out/share/doc/bezel/config.toml.example
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Linux daemon for configurable trackpad edge gestures";
-+    homepage = "https://github.com/Indra55/bezel";
-+    changelog = "https://github.com/Indra55/bezel/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.Indra55 ];
-+    mainProgram = "bezel";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/572578
+base-commit: 478944ab20661297e6f4af557605b2f93d972bad
