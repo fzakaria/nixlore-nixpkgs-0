@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.261.0 -> 3.268.0
-Date: Fri, 09 Oct 2026 23:52:34 +0000
-Message-ID: <562664.merged.1791589954@nixpkgs.nixlore.dev>
-In-Reply-To: <562664@nixpkgs.nixlore.dev>
-References: <562664@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sat, 10 Oct 2026 00:27:12 +0000
+Message-ID: <562905.c6091603571@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562664
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6091603571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4d13c71b72e370a737f1b9b4fbe23b84cc44b45.
+Periodic merge from `master` into [`staging-next`](https://github.com/NixOS/nixpkgs/tree/staging-next) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/38009071106).
