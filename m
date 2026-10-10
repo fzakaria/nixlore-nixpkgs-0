@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyndnsc: fix build
-Date: Sat, 10 Oct 2026 19:27:08 +0000
-Message-ID: <571900.merged.1791660428@nixpkgs.nixlore.dev>
-In-Reply-To: <571900@nixpkgs.nixlore.dev>
-References: <571900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gravit: drop
+Date: Sat, 10 Oct 2026 19:39:13 +0000
+Message-ID: <571717.c6101436085@nixpkgs.nixlore.dev>
+In-Reply-To: <571717@nixpkgs.nixlore.dev>
+References: <571717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571900
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571717#issuecomment-6101436085
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 478944ab20661297e6f4af557605b2f93d972bad.
+> Should I fix or should we drop, though?
+
+Just drop it or keep it on lua5_2_compat.
