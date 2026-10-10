@@ -1,47 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.renault-api: 0.5.14 -> 0.5.15
-Date: Sat, 10 Oct 2026 11:16:32 +0000
-Message-ID: <572455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.renault-api: 0.5.13 -> 0.5.14
+Date: Sat, 10 Oct 2026 11:16:33 +0000
+Message-ID: <572455.patch.6998d5e01aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <572455@nixpkgs.nixlore.dev>
+References: <572455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572455/commits/6998d5e01aa324a61370005f7849c244f21fb4bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/hacf-fr/renault-api/compare/v0.5.13...v0.5.14
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/hacf-fr/renault-api/releases/tag/v0.5.14
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572455
-base-commit: e166468abebff334b2c9576a26b8a2aa6aa9faf0
+ .../python-modules/renault-api/default.nix       | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/renault-api/default.nix b/pkgs/development/python-modules/renault-api/default.nix
+index b3714a1e6e44..fb9c373047b1 100644
+--- a/pkgs/development/python-modules/renault-api/default.nix
++++ b/pkgs/development/python-modules/renault-api/default.nix
+@@ -8,28 +8,36 @@
+   dateparser,
+   fetchFromGitHub,
+   marshmallow-dataclass,
+-  poetry-core,
+   pyjwt,
++  pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+   syrupy_6,
+   tabulate,
+   typeguard,
++  uv-build,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "renault-api";
+-  version = "0.5.13";
++  version = "0.5.14";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "hacf-fr";
+     repo = "renault-api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+kzIPnz34uTjUQ9hksxr3RIEg0+/w+8BdoH+ruenzi0=";
++    hash = "sha256-Bnql9nnRlVZa2d5FdejfLJp2rNi0wNXUdNOmMuLnQ+0=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.12.21,<0.13" "uv_build"
++  '';
++
++  build-system = [ uv-build ];
++
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+ 
+   dependencies = [
+     aiohttp
