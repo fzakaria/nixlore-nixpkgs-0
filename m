@@ -1,64 +1,73 @@
-From: "silicalet" <silicalet@users.noreply.github.com>
+From: "Mr. why" <silicalet@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atomgit-cli: 0.7.3 -> 0.7.4
-Date: Sat, 10 Oct 2026 05:21:18 +0000
-Message-ID: <572359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atomgit-cli: 0.7.3 -> 0.7.4
+Date: Sat, 10 Oct 2026 05:21:19 +0000
+Message-ID: <572359.patch.8c2411a616e2@nixpkgs.nixlore.dev>
+In-Reply-To: <572359@nixpkgs.nixlore.dev>
+References: <572359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572359/commits/8c2411a616e2d02adf5a07d72a9ae2acb7095570
 X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Follow the upstream executable rename to ag-cli in the build target, runtime wrapper and mainProgram.
 
-Update `atomgit-cli` from 0.7.3 to 0.7.4 and follow upstream's executable rename from `ag` to `ag-cli` without adding a compatibility alias.
+The update bot already refreshed both hashes but failed to build the removed cmd/ag entrypoint.
 
-- Update the source and Go dependency hashes.
-- Build `cmd/ag-cli`, wrap `bin/ag-cli`, and set `meta.mainProgram = "ag-cli"`.
-- Keep the existing full Go test suite and installed-version check enabled.
-
-This fixes the failure that prevented nixpkgs-update from opening the update PR: its update script successfully updated the version and hashes, but the build still targeted the removed `cmd/ag` directory.
-
-- [Upstream release](https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v0.7.4)
-- [Upstream changelog](https://atomgit.com/hust-open-atom-club/atomgit-cli/blob/v0.7.4/CHANGELOG.md)
-- [Failed nixpkgs-update run](https://nixpkgs-update-logs.nixos.org/atomgit-cli/2026-10-09.log)
-
-## Verification
-
-- `nix-build --option sandbox true --no-out-link -A atomgit-cli` passed on x86_64-linux, including the upstream Go tests and `versionCheckHook`.
-- `nixfmt --check pkgs/by-name/at/atomgit-cli/package.nix` passed.
-- `nix run --file . atomgit-cli -- version` correctly selected `ag-cli` and reported v0.7.4.
-- Ran the installed `ag-cli` with a temporary HOME: `version`, `--help`, `schema pr create`, `doctor --json`, and `api ... --dry-run` passed without credentials or network requests.
-- With an explicitly fake local credential fixture in a temporary HOME, `ag-cli auth setup-git` installed the renamed helper. The external PATH was empty, exercising the packaged Git wrapper dependency. No real credentials or user Git configuration were used.
-- Confirmed the output contains `bin/ag-cli` and no legacy `bin/ag`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in `nixos/tests`.
-  - [ ] Package tests at `passthru.tests`.
-  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and core functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs.
-- [x] Follows the automation/AI policy: full human self-review is pending; this PR is intentionally a draft.
-
-## Automation disclosure
+https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v0.7.4
 
 Assisted-by: oh my pi (gpt-6-luna)
-
-Verification used Nix's sandboxed build, the upstream Go test suite, `versionCheckHook`, `nixfmt`, and an ephemeral Python subprocess smoke harness running the actual installed binary. This draft requires human review before being marked ready for merge.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572359
-base-commit: 887320bf03d938163e76e425fed6e1553e9aac76
+ pkgs/by-name/at/atomgit-cli/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/at/atomgit-cli/package.nix b/pkgs/by-name/at/atomgit-cli/package.nix
+index 3b3b10bba1a5..18690c5cc2f2 100644
+--- a/pkgs/by-name/at/atomgit-cli/package.nix
++++ b/pkgs/by-name/at/atomgit-cli/package.nix
+@@ -17,20 +17,20 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "atomgit-cli";
+-  version = "0.7.3";
++  version = "0.7.4";
+ 
+   src = fetchgit {
+     url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Yvv65+tNO9JJ4aW0KGDbjYzXAEWp9QFzCrrYMwdSl8M=";
++    hash = "sha256-8Q/LvACc3qsPwhCCYrq0LU+ji39KhjZ90qkhGM/v6AQ=";
+   };
+ 
+-  vendorHash = "sha256-YuAY+CBO+YAMEfrJuUJ/EMnmR9pfRkL+qMhOr1LPKck=";
++  vendorHash = "sha256-2YBsLa+pX6+ZAf+kLh2I0FJdbggdC8TBUAOOcoJuhaQ=";
+ 
+-  subPackages = [ "cmd/ag" ];
++  subPackages = [ "cmd/ag-cli" ];
+ 
+   preCheck = ''
+-    # Test all packages, not only cmd/ag.
++    # Test all packages, not only cmd/ag-cli.
+     unset subPackages
+   '';
+ 
+@@ -50,7 +50,7 @@ buildGoModule (finalAttrs: {
+   ];
+ 
+   postFixup = ''
+-    wrapProgram $out/bin/ag \
++    wrapProgram $out/bin/ag-cli \
+       --prefix PATH : ${
+         lib.makeBinPath ([ gitMinimal ] ++ lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ])
+       }
+@@ -70,7 +70,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://atomgit.com/hust-open-atom-club/atomgit-cli";
+     changelog = "https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v${finalAttrs.version}";
+     license = lib.licenses.mulan-psl2;
+-    mainProgram = "ag";
++    mainProgram = "ag-cli";
+     maintainers = [ lib.maintainers.silicalet ];
+   };
+ })
