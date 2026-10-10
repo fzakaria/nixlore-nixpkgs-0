@@ -1,44 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.60.1 -> 0.61.1
-Date: Sat, 10 Oct 2026 16:48:05 +0000
-Message-ID: <572547.patch.49eaff1c0969@nixpkgs.nixlore.dev>
-In-Reply-To: <572547@nixpkgs.nixlore.dev>
-References: <572547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-devices-udev-rules: 1.0 -> 1.1, modernize
+Date: Sat, 10 Oct 2026 16:48:56 +0000
+Message-ID: <572540.r5479929241@nixpkgs.nixlore.dev>
+In-Reply-To: <572540@nixpkgs.nixlore.dev>
+References: <572540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572547/commits/49eaff1c0969d465ba8d1207c103ccbede3bcdab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572540#pullrequestreview-5479929241
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index ff549751cdec..bc9fc8918574 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -14,7 +14,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.60.1";
-+  version = "0.61.1";
-   __structuredAttrs = true;
- 
-   # Prefer repository rather than crate here
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-frvCKrRWH2m1DhYf26LflyL5npG0xkcW9s9+Ji4Nl1Q=";
-+    hash = "sha256-MEcz5dmCp7pzxJOlU/2+1+60KB2XkFN7dtBMZaEpvVk=";
-   };
- 
--  cargoHash = "sha256-wPN+gsanyM57BK9KYkRoFN3tf8ZboIaYf+pJxK2CW40=";
-+  cargoHash = "sha256-Dha+M4WbGPx3WXSD9LLIjgL6HAxRFklafSgb9m7Fbow=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Looks like a nice cleanup to me.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572540`
+Commit: `559caf15e76cc4408636d8acab3493ea893fec7c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- game-devices-udev-rules
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
