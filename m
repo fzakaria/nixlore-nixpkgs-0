@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfsprogs: 2026.9.18 -> 2026.9.28
-Date: Sat, 10 Oct 2026 05:40:52 +0000
-Message-ID: <572320.c6094299259@nixpkgs.nixlore.dev>
-In-Reply-To: <572320@nixpkgs.nixlore.dev>
-References: <572320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-lotus: 4.0.1 -> 5.0.0
+Date: Sat, 10 Oct 2026 05:41:36 +0000
+Message-ID: <572303.r5477816107@nixpkgs.nixlore.dev>
+In-Reply-To: <572303@nixpkgs.nixlore.dev>
+References: <572303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572320#issuecomment-6094299259
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572303#pullrequestreview-5477816107
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
