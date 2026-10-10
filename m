@@ -1,20 +1,31 @@
-From: "eaves-dropper" <eaves-dropper@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: audacity: sets `GDK_BACKEND=x11` by default
-Date: Sat, 10 Oct 2026 07:59:51 +0000
-Message-ID: <562979.c6095409699@nixpkgs.nixlore.dev>
-In-Reply-To: <562979@nixpkgs.nixlore.dev>
-References: <562979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mediamtx: 1.20.1 -> 1.21.1
+Date: Sat, 10 Oct 2026 08:29:29 +0000
+Message-ID: <562563.c6095687326@nixpkgs.nixlore.dev>
+In-Reply-To: <562563@nixpkgs.nixlore.dev>
+References: <562563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562979#issuecomment-6095409699
-X-GitHub-Login: eaves-dropper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562563#issuecomment-6095687326
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> at least inside of nixpkgs when i run `./result/bin/audacity` it runs fine. I'm using gnome, so I wonder if gnome is setting up some env stuff OOTB that your hyprland doesn't?
+## `nixpkgs-review` result
 
-Not sure, but it could be the case
-even if it ran, now I see some clicking issues which I didn't notice first time
-I don't think its because of `XWayland` because `audacity` is running without it
-can we consider this as an reproducibility issue now? since both of us are in wayland
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562563 --tests`
+Commit: `b38ead4a30bc12f9984af4bb1c08174563ed1865`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- mediamtx.tests.mediamtx
+
+  ✅ 1 package built:
+
+- mediamtx
