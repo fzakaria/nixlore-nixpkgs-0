@@ -1,40 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3Packages.aioautomower: 3.0.0 -> 3.1.0
-Date: Sat, 10 Oct 2026 16:53:32 +0000
-Message-ID: <572549.patch.9e6e39899170@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.aioimmich: 0.17.0 -> 0.18.0
+Date: Sat, 10 Oct 2026 16:53:33 +0000
+Message-ID: <572549.patch.41ff2e97ef0a@nixpkgs.nixlore.dev>
 In-Reply-To: <572549@nixpkgs.nixlore.dev>
 References: <572549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572549/commits/9e6e39899170b03d8e9602b4df4ec86924afb96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572549/commits/41ff2e97ef0a89361e4338f626536634fa2acdb1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Thomas55555/aioautomower/releases/tag/v3.1.0
+https://github.com/mib1185/aioimmich/releases/tag/v0.18.0
 ---
- pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioimmich/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index 0a7531e6e7e6..539cdcc44ef1 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/python-modules/aioimmich/default.nix b/pkgs/development/python-modules/aioimmich/default.nix
+index 9b2563f53fa5..1dbc0fdc5eea 100644
+--- a/pkgs/development/python-modules/aioimmich/default.nix
++++ b/pkgs/development/python-modules/aioimmich/default.nix
+@@ -9,24 +9,24 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
+-  syrupy,
++  syrupy_6,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "aioautomower";
--  version = "3.0.0";
-+  version = "3.1.0";
+ buildPythonPackage rec {
+   pname = "aioimmich";
+-  version = "0.17.0";
++  version = "0.18.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Thomas55555";
-     repo = "aioautomower";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V3U8WC12t0+BD3HgSes88NtenUNXGMTdj1JMzMdwRZQ=";
-+    hash = "sha256-/uYQaNWSUmZGyW7sccUNfSPHw3aFBlEeT0gUiZ27UA8=";
+     owner = "mib1185";
+     repo = "aioimmich";
+     tag = "v${version}";
+-    hash = "sha256-2T92WPGyeTb0mOzbBnKMhnIbDWRc2ZSVyL3uBdG1Zhw=";
++    hash = "sha256-8xqx5iC3IMW90bucKf2M1mEu3mephX0RjVujjvXBa2g=";
    };
  
-   build-system = [ hatchling ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail setuptools==83.0.0 setuptools
++      --replace-fail setuptools==84.0.0 setuptools
+   '';
+ 
+   build-system = [ setuptools ];
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+     aiointercept
+     pytest-asyncio
+     pytestCheckHook
+-    syrupy
++    syrupy_6
+   ];
+ 
+   meta = {
