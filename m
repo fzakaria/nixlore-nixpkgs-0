@@ -1,57 +1,142 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "Tristan Gosselin-Hane" <starcraft66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
-Date: Sat, 10 Oct 2026 14:02:59 +0000
-Message-ID: <572500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
+Date: Sat, 10 Oct 2026 14:03:00 +0000
+Message-ID: <572500.patch.5e8dc2599a00@nixpkgs.nixlore.dev>
+In-Reply-To: <572500@nixpkgs.nixlore.dev>
+References: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500/commits/5e8dc2599a00fc713d4141e8a95e839f9e1c722b
 X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #571093 and addresses the review feedback there: this is a major version bump, and since [4.0.0](https://github.com/kata-containers/kata-containers/releases/tag/4.0.0) upstream defaults to runtime-rs, with the Go runtime deprecated.
-
-- Updates kata-runtime 3.32.0 -> 4.2.0 ([changelog](https://github.com/kata-containers/kata-containers/releases/tag/4.2.0)).
-- Builds `src/runtime-rs` (Rust) instead of the Go runtime, via `rustPlatform.buildRustPackage` driving the upstream Makefile. Default hypervisor is qemu; the built-in Dragonball hypervisor is also built.
-- OpenVMM support (Azure-specific) is disabled.
-- Source/image hashes are taken from #571093.
-
-> [!NOTE]
-> This PR was created with Claude Sonnet 5.5 and reviewed by me.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since 4.0.0 upstream defaults to runtime-rs and the Go runtime is deprecated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572500
-base-commit: a27d7aae874c8b80d33ecb2bf6c4fe81ef999cbc
+ pkgs/by-name/ka/kata-runtime/kata-images.nix |  4 +-
+ pkgs/by-name/ka/kata-runtime/package.nix     | 50 +++++++++++++-------
+ 2 files changed, 35 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kata-runtime/kata-images.nix b/pkgs/by-name/ka/kata-runtime/kata-images.nix
+index 70a02f5140ea..e87a0a300d06 100644
+--- a/pkgs/by-name/ka/kata-runtime/kata-images.nix
++++ b/pkgs/by-name/ka/kata-runtime/kata-images.nix
+@@ -10,11 +10,11 @@ let
+   images = {
+     x86_64-linux = {
+       suffix = "amd64";
+-      hash = "sha256-ea4/6xjuoiqFebGF+NegGa4B+3Imf/4uULfQbJxqKtc=";
++      hash = "sha256-1VubfkSGdDelVp0hhPGbi83w2ZxZnuM80p3rBHTnZns=";
+     };
+     aarch64-linux = {
+       suffix = "arm64";
+-      hash = "sha256-cPx6uHXyMZ0x56dLUKx91FjhgkJaYW0nUtLrnfHz0as=";
++      hash = "sha256-g2UEIPGyizEZKoIlg+ZeUX6mZcb+E9qYpXyY/hsGq20=";
+     };
+   };
+ 
+diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+index 04498d216120..da6d31189cff 100644
+--- a/pkgs/by-name/ka/kata-runtime/package.nix
++++ b/pkgs/by-name/ka/kata-runtime/package.nix
+@@ -1,18 +1,19 @@
+ # Derived from https://github.com/colemickens/nixpkgs-kubernetes
+ {
+-  buildGoModule,
+   callPackage,
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
++  pkg-config,
++  protobuf,
+   qemu_kvm,
++  rustPlatform,
+   stdenv,
+   virtiofsd,
+-  yq-go,
+ }:
+ 
+ let
+-  version = "3.32.0";
++  version = "4.2.0";
+ 
+   kata-images-all = callPackage ./kata-images.nix { inherit version; };
+ 
+@@ -28,42 +29,57 @@ let
+     ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+ in
+-buildGoModule rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "kata-runtime";
+   inherit version;
+ 
+-  # https://github.com/NixOS/nixpkgs/issues/25959
+-  hardeningDisable = [ "fortify" ];
+-
+   src = fetchFromGitHub {
+     owner = "kata-containers";
+     repo = "kata-containers";
+     rev = version;
+-    hash = "sha256-dnbzjYDKeAp0wFQcO5VK71vkf7ubVK5Lh9R9jjuro28=";
++    hash = "sha256-afEm5lcXD4qC2Ezhx7wyZXD5pj4uLPoSnJrvFJL+7qU=";
+   };
+ 
+-  sourceRoot = "${src.name}/src/runtime";
++  # runtime-rs is a member of the Cargo workspace at the repository root,
++  # the Makefile is driven from its own subdirectory.
++  cargoHash = lib.fakeHash;
+ 
+-  vendorHash = "sha256-HAWobIcqwHL7jgawpOk1ZNx6vG8NApF5Nn60eZ9Fc1c=";
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
++
++  # Cargo is invoked by the upstream Makefile
++  dontCargoBuild = true;
++  dontCargoInstall = true;
++  dontCargoCheck = true;
++
++  # https://github.com/NixOS/nixpkgs/issues/25959
++  hardeningDisable = [ "fortify" ];
+ 
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+-    "DEFAULT_HYPERVISOR=qemu"
+-    "HYPERVISORS=qemu"
++    "BINDIR=${placeholder "out"}/bin"
++    "HYPERVISOR=qemu"
+     "QEMUPATH=${qemu_kvm}/bin/${qemuSystemBinary}"
++    # OpenVMM is an Azure specific integration pulling in extra dependencies
++    "USE_OPENVMM=false"
+   ];
+ 
++  preBuild = ''
++    cd src/runtime-rs
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+-    mkdir -p $TMPDIR/gopath/bin
+-    ln -s ${yq-go}/bin/yq $TMPDIR/gopath/bin/yq
+-    HOME=$TMPDIR GOPATH=$TMPDIR/gopath make ${toString makeFlags}
++    make ${toString finalAttrs.makeFlags}
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    HOME=$TMPDIR GOPATH=$TMPDIR/gopath make ${toString makeFlags} install
++    make ${toString finalAttrs.makeFlags} install
++
+     ln -s $out/bin/containerd-shim-kata-v2 $out/bin/containerd-shim-kata-qemu-v2
+     ln -s $out/bin/containerd-shim-kata-v2 $out/bin/containerd-shim-kata-clh-v2
+ 
+@@ -100,4 +116,4 @@ buildGoModule rec {
+       "aarch64-linux"
+     ];
+   };
+-}
++})
