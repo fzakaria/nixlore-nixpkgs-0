@@ -1,43 +1,64 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.mc: fix build
-Date: Sat, 10 Oct 2026 18:14:26 +0000
-Message-ID: <572567.patch.0e54deaf8f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <572567@nixpkgs.nixlore.dev>
-References: <572567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] opensearch-dashboards: init at 3.8.0, 3.8.0 -> 3.9.0
+Date: Sat, 10 Oct 2026 18:14:47 +0000
+Message-ID: <572568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572567/commits/0e54deaf8f2e616a642ad3887f4a13dab68fedc5
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572568
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mc/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Combined manual backport to `release-26.05`.
 
-diff --git a/pkgs/by-name/mc/mc/package.nix b/pkgs/by-name/mc/mc/package.nix
-index 8bc916ea2253..fa63ec0295b2 100644
---- a/pkgs/by-name/mc/mc/package.nix
-+++ b/pkgs/by-name/mc/mc/package.nix
-@@ -83,12 +83,14 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace /bin/rm ${coreutils}/bin/rm
-   '';
- 
--  postFixup = lib.optionalString ((!stdenv.hostPlatform.isDarwin) && x11Support) ''
--    # libX11.so is loaded dynamically so autopatch doesn't detect it
--    patchelf \
--      --add-needed ${libx11}/lib/libX11.so \
--      $out/bin/mc
--  '';
-+  postFixup =
-+    lib.optionalString (!stdenv.hostPlatform.isDarwin && x11Support && !stdenv.hostPlatform.isStatic)
-+      ''
-+        # libX11.so is loaded dynamically so autopatch doesn't detect it
-+        patchelf \
-+          --add-needed ${libx11}/lib/libX11.so \
-+          $out/bin/mc
-+      '';
- 
-   passthru.updateScript = writeScript "update-mc" ''
-     #!/usr/bin/env nix-shell
+Backports:
+- #496303 (`opensearch-dashboards: init at 3.8.0`)
+- #572158 (`opensearch-dashboards: 3.8.0 -> 3.9.0`)
+
+#572158's cherry-pick fails on `release-26.05` because the package doesn't
+exist there yet: the automated backport of #496303 failed, and the manual
+backport attempt (#564996) was closed without merging. This PR backports
+the package init first, then the version bump on top, so both land
+together in one go.
+
+Only conflict was in `nixos/doc/manual/release-notes/rl-2611.section.md`,
+which has accumulated unrelated entries on `master` since #496303 was
+written; resolved by keeping only the OpenSearch Dashboards entry this
+change actually adds.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572568
+base-commit: cd8be4eb5035c5f01d66a15cd73bf14c56e3116d
