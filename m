@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: apply the pegtl module rename to 9.6, not 9.5
-Date: Sat, 10 Oct 2026 09:09:15 +0000
-Message-ID: <572295.merged.1791623355@nixpkgs.nixlore.dev>
-In-Reply-To: <572295@nixpkgs.nixlore.dev>
-References: <572295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mithril: 0.2.1 -> 0.3.0
+Date: Sat, 10 Oct 2026 09:10:44 +0000
+Message-ID: <572385.c6095991570@nixpkgs.nixlore.dev>
+In-Reply-To: <572385@nixpkgs.nixlore.dev>
+References: <572385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572295
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572385#issuecomment-6095991570
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc7ce40f55f1dd5ee00f540e91737a758ba63705.
+@NixOS/nixpkgs-merge-bot merge
