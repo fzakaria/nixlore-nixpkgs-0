@@ -1,57 +1,98 @@
-From: "Maxim Bronnikov" <bronnikovmr@gmail.com>
+From: "maxbronnikov10" <bronnikovmr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] postgresqlPackages.pg_local_cache: init at 3.1.0
-Date: Sat, 10 Oct 2026 00:06:41 +0000
-Message-ID: <572290.patch.57c7561307c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] postgresqlPackages.pg_local_cache: add test and mark broken on postgresql_19
+Date: Sat, 10 Oct 2026 00:06:42 +0000
+Message-ID: <572290.patch.e903dcb06d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <572290@nixpkgs.nixlore.dev>
 References: <572290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290/commits/57c7561307c38db8c31e5ab0c0e3fbe069a64899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572290/commits/e903dcb06d3d441508cad7f1a850fc6fdd8d0b3b
 X-GitHub-Login: maxbronnikov10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (gpt-6-luna)
-Assisted-by: Claude Code (Claude Opus 5.5)
+Assisted-by: Antigravity (Gemini 4)
 ---
- .../sql/postgresql/ext/pg_local_cache.nix     | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
+ .../sql/postgresql/ext/pg_local_cache.nix     | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix b/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
-new file mode 100644
-index 000000000000..25f78ae06667
---- /dev/null
+index 25f78ae06667..9307e5ef76fe 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
 +++ b/pkgs/servers/sql/postgresql/ext/pg_local_cache.nix
-@@ -0,0 +1,30 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  openssl,
-+  postgresql,
-+  postgresqlBuildExtension,
-+}:
+@@ -4,6 +4,7 @@
+   openssl,
+   postgresql,
+   postgresqlBuildExtension,
++  postgresqlTestExtension,
+ }:
+ 
+ postgresqlBuildExtension (finalAttrs: {
+@@ -19,6 +20,57 @@ postgresqlBuildExtension (finalAttrs: {
+ 
+   buildInputs = [ openssl ];
+ 
++  passthru.tests.extension = postgresqlTestExtension {
++    inherit (finalAttrs) finalPackage;
++    postgresqlExtraSettings = ''
++      shared_preload_libraries = 'pg_local_cache'
++      pg_local_cache.database = 'test_db'
++      pg_local_cache.port = 0
++      pg_local_cache.memory_budget_mb = 64
++    '';
++    sql = ''
++      CREATE ROLE local_cache_worker LOGIN NOINHERIT NOSUPERUSER
++        NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
++      CREATE EXTENSION pg_local_cache;
++      GRANT CONNECT ON DATABASE test_db TO local_cache_worker;
++      GRANT USAGE ON SCHEMA local_cache TO local_cache_worker;
++      GRANT SELECT ON TABLE local_cache.mapping TO local_cache_worker;
 +
-+postgresqlBuildExtension (finalAttrs: {
-+  pname = "pg_local_cache";
-+  version = "3.1.0";
++      CREATE TABLE items (
++        id bigint PRIMARY KEY,
++        val text NOT NULL
++      );
++      INSERT INTO items VALUES (1, 'initial');
 +
-+  src = fetchFromGitHub {
-+    owner = "profundium";
-+    repo = "pg_local_cache";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TZP9BtDUDMCQEUuttBu7PzgPL8rxc3hJQ+KfFwdM0yk=";
++      SELECT local_cache.attach_table('public.items'::regclass, false, 'items');
++      UPDATE items SET val = 'updated' WHERE id = 1;
++      SELECT local_cache.reconcile_table('public.items'::regclass);
++      SELECT local_cache.invalidate('items');
++    '';
++    asserts = [
++      {
++        query = "SELECT (local_cache.health() ->> 'ready')::boolean";
++        expected = "true";
++        description = "extension reports ready state";
++      }
++      {
++        query = "SELECT count(*) FROM local_cache.mapping WHERE namespace = 'items'";
++        expected = "1";
++        description = "attached table is registered in local_cache.mapping";
++      }
++      {
++        query = "SELECT (local_cache.stats() ->> 'invalidations')::bigint >= 1";
++        expected = "true";
++        description = "invalidation counter increments";
++      }
++      {
++        query = "SELECT val FROM items WHERE id = 1";
++        expected = "'updated'";
++        description = "attached table updates succeed";
++      }
++    ];
 +  };
 +
-+  buildInputs = [ openssl ];
-+
-+  meta = {
-+    description = "Transaction-aware PostgreSQL primary-key row cache served over RESP";
-+    homepage = "https://github.com/profundium/pg_local_cache";
-+    changelog = "https://github.com/profundium/pg_local_cache/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ maxbronnikov10 ];
-+    platforms = postgresql.meta.platforms;
-+    license = lib.licenses.mit;
-+  };
-+})
+   meta = {
+     description = "Transaction-aware PostgreSQL primary-key row cache served over RESP";
+     homepage = "https://github.com/profundium/pg_local_cache";
+@@ -26,5 +78,8 @@ postgresqlBuildExtension (finalAttrs: {
+     maintainers = with lib.maintainers; [ maxbronnikov10 ];
+     platforms = postgresql.meta.platforms;
+     license = lib.licenses.mit;
++    broken =
++      lib.warnIf (finalAttrs.version != "3.1.0") "Is postgresql19Packages.pg_local_cache still broken?"
++        (lib.versionAtLeast postgresql.version "19");
+   };
+ })
