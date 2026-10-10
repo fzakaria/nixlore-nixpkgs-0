@@ -1,36 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-devices-udev-rules: 1.0 -> 1.1, modernize
-Date: Sat, 10 Oct 2026 16:31:20 +0000
-Message-ID: <572540.c6099719725@nixpkgs.nixlore.dev>
-In-Reply-To: <572540@nixpkgs.nixlore.dev>
-References: <572540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] waagent: 2.15.0.1 -> 2.16.0.2
+Date: Sat, 10 Oct 2026 16:31:39 +0000
+Message-ID: <572542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572540#issuecomment-6099719725
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #572151.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6329a68`](https://github.com/Defelo/nixpkgs-review-gha/commit/6329a68ddf674cb91eb7025970c78a36d6b10399))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 572540`
-Commit: [`559caf15e76cc4408636d8acab3493ea893fec7c`](https://github.com/NixOS/nixpkgs/commit/559caf15e76cc4408636d8acab3493ea893fec7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/559caf15e76cc4408636d8acab3493ea893fec7c..pull/572540/head))
-Merge: [`245965b9d2c694c61df7ee712a653f6a157896ce`](https://github.com/NixOS/nixpkgs/commit/245965b9d2c694c61df7ee712a653f6a157896ce)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/38067623243/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- game-devices-udev-rules
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- game-devices-udev-rules
+GitHub: https://github.com/NixOS/nixpkgs/pull/572542
+base-commit: cd8be4eb5035c5f01d66a15cd73bf14c56e3116d
