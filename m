@@ -1,19 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.8 -> 0.14.9
-Date: Sat, 10 Oct 2026 22:07:37 +0000
-Message-ID: <571846.r5480974478@nixpkgs.nixlore.dev>
-In-Reply-To: <571846@nixpkgs.nixlore.dev>
-References: <571846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.graphics_cmds: fix issues identified in #565702
+Date: Sat, 10 Oct 2026 22:11:11 +0000
+Message-ID: <571979.r5480887789@nixpkgs.nixlore.dev>
+In-Reply-To: <571979@nixpkgs.nixlore.dev>
+References: <571979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571846#pullrequestreview-5480974478
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571979#pullrequestreview-5480887789
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works, tested receiving and sending messages on Signal's production servers.
-
-Reviewed-by: notklea <notklea@users.noreply.github.com>
+Changes requested.
