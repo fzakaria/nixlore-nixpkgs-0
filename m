@@ -1,47 +1,32 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] petsc: fix ROCm MPI install checks without a GPU
-Date: Sat, 10 Oct 2026 04:34:44 +0000
-Message-ID: <572343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] petsc: disable install checks for ROCm MPI
+Date: Sat, 10 Oct 2026 04:34:45 +0000
+Message-ID: <572343.patch.fa81326ee7bb@nixpkgs.nixlore.dev>
+In-Reply-To: <572343@nixpkgs.nixlore.dev>
+References: <572343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572343/commits/fa81326ee7bb783cc59f5b9903b622e243092405
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572343
-base-commit: ec53bbee1eee40cee3f8fad9ff8a669a803172c0
+ pkgs/by-name/pe/petsc/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pe/petsc/package.nix b/pkgs/by-name/pe/petsc/package.nix
+index 2aef049ff897..5f9683a762d8 100644
+--- a/pkgs/by-name/pe/petsc/package.nix
++++ b/pkgs/by-name/pe/petsc/package.nix
+@@ -229,7 +229,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # -lpetsc, which is not available in the checkPhase, which is executed before
+   # the installPhase. The installCheckPhase comes after the installPhase, so
+   # the library is installed and available.
+-  doInstallCheck = true;
++  # Sandbox has no GPU
++  doInstallCheck = !(mpiSupport && (mpi.rocmSupport or false));
+   installCheckTarget = "check_install";
+   # check_install is defined in PETSc's top-level makefile. Select it directly
+   # instead of the default GNUmakefile wrapper, then check the installed prefix
