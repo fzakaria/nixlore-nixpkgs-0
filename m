@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Sat, 10 Oct 2026 02:38:47 +0000
-Message-ID: <543078.rc4236072751@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 02:39:52 +0000
+Message-ID: <543078.rc4236076499@nixpkgs.nixlore.dev>
 In-Reply-To: <543078.rc4234358292@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev> <543078.rc4234358292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4236072751
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4236076499
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            self.machine.shared_dir
 > +        )
 
-Agreed but I'd rather see it done elsewhere. There are more hits in-tree already.
-
-```
->  git grep '/tmp/shared' | wc -l
-35
-```
+Yeah, not a blocker. I just sometimes see things and cannot help but comment =)
