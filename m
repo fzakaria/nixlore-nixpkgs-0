@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtscrcpy: 3.3.3 -> 4.2.1
-Date: Sat, 10 Oct 2026 16:27:19 +0000
-Message-ID: <571756.c6099680465@nixpkgs.nixlore.dev>
-In-Reply-To: <571756@nixpkgs.nixlore.dev>
-References: <571756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
+Date: Sat, 10 Oct 2026 17:52:36 +0000
+Message-ID: <571984.c6100466511@nixpkgs.nixlore.dev>
+In-Reply-To: <571984@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571756#issuecomment-6099680465
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#issuecomment-6100466511
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-both me and ci seem unable to clone the repo
+[nixpkgs-review-aarch64-linux.md](https://github.com/user-attachments/files/33288404/nixpkgs-review-aarch64-linux.md)
+^ github wouldn't let me paste this inline
