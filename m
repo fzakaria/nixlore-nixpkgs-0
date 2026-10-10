@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rapid-photo-downloader: fix desktop file
-Date: Sat, 10 Oct 2026 22:41:07 +0000
-Message-ID: <572631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapid-photo-downloader: fix desktop file
+Date: Sat, 10 Oct 2026 22:41:08 +0000
+Message-ID: <572631.patch.5408aa2ef210@nixpkgs.nixlore.dev>
+In-Reply-To: <572631@nixpkgs.nixlore.dev>
+References: <572631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572631/commits/5408aa2ef2107f33a9afad79b12d14f4103744ca
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #572198.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d51ef43c82b1ca31428dc1e8907028c58c8ef224)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572631
-base-commit: d1104dc171917cf1226293f8688e0e4d07264df1
+ pkgs/by-name/ra/rapid-photo-downloader/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ra/rapid-photo-downloader/package.nix b/pkgs/by-name/ra/rapid-photo-downloader/package.nix
+index e676aeba5b12..9f04b6e8eade 100644
+--- a/pkgs/by-name/ra/rapid-photo-downloader/package.nix
++++ b/pkgs/by-name/ra/rapid-photo-downloader/package.nix
+@@ -118,6 +118,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     )
+   '';
+ 
++  postInstall = ''
++    # Move man pages and desktop files to the correct place
++    mv $out/${python3Packages.python.sitePackages}/man $out/man
++    mv $out/${python3Packages.python.sitePackages}/share $out/share
++  '';
++
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version-regex=^v([0-9.]+)$" ];
+   };
