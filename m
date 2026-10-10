@@ -1,19 +1,122 @@
-From: "mdonoughe" <mdonoughe@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2_mixer: use vorbisfile
-Date: Sat, 10 Oct 2026 21:10:49 +0000
-Message-ID: <572514.c6102213391@nixpkgs.nixlore.dev>
-In-Reply-To: <572514@nixpkgs.nixlore.dev>
-References: <572514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scapy: 2.7.0 -> 2.8.0
+Date: Sat, 10 Oct 2026 21:13:44 +0000
+Message-ID: <572429.c6102238145@nixpkgs.nixlore.dev>
+In-Reply-To: <572429@nixpkgs.nixlore.dev>
+References: <572429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572514#issuecomment-6102213391
-X-GitHub-Login: mdonoughe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572429#issuecomment-6102238145
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just maintaining the existing pattern of disabling "shared" for everything. These configure options are really badly named. Disabling "music-ogg-vorbis-shared" undefines `OGG_DYNAMIC` (not shared), which controls whether libvorbisfile (not libogg or libvorbis) is dynamically loaded. It doesn't force the library to be statically linked, and in fact when you disable "music-ogg-vorbis-shared" in this case it's actually causing the shared library to be linked.
+## :x: `nixpkgs-review` result
 
-Dynamically loading these libraries by default doesn't make very much sense to me. Dynamically loading enables creating a downloadable, precompiled SDL library package where unused libraries can be deleted, or having blind optional dependencies where a package like wargus enables hidden functionality in SDL2_mixer by providing a copy of libvorbisfile, or building a game with a slightly smaller download size that only works correctly if the user happens to have a compatible version of libvorbisfile installed. For NixOS, instead of any of those things we want the library to be linked in the usual way so that the library becomes part of the derivation output and it works consistently. I assume that's why all the other relevant "shared" options were disabled.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-If there should be a comment about this one, the order of the options should probably be changed to put all the disabling of "shared" together.
+Command: `nixpkgs-review pr 572429`
+Commit: [`1fdcb2b0bb002d66967bffc381e59fd3d942c5de`](https://github.com/NixOS/nixpkgs/commit/1fdcb2b0bb002d66967bffc381e59fd3d942c5de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fdcb2b0bb002d66967bffc381e59fd3d942c5de..pull/572429/head))
+Merge: [`a326f0c295e48c8d278a8844124d84a743087fb7`](https://github.com/NixOS/nixpkgs/commit/a326f0c295e48c8d278a8844124d84a743087fb7)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38084849656/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- ovn
+
+  :white_check_mark: 28 packages built:
+
+- above
+- dhcpig
+- adenum
+- evillimiter
+- embedxpl
+- john
+- johnny
+- killerbee
+- krbjack
+- mitm6
+- nbutools
+- ghost
+- python313Packages.aiodhcpwatcher
+- python313Packages.plugp100
+- python313Packages.scapy
+- python314Packages.aiodhcpwatcher
+- python313Packages.pex-entysec
+- python314Packages.scapy
+- route-graph
+- sipvicious
+- python314Packages.pex-entysec
+- tests.home-assistant-components.dhcp
+- tests.home-assistant-components.mitsubishi_comfort
+- websploit
+- wifite2
+- zigpy-cli
+- tests.home-assistant-components.default_config
+- adscan
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- ovn
+
+  :white_check_mark: 28 packages built:
+
+- above
+- dhcpig
+- adenum
+- evillimiter
+- embedxpl
+- john
+- johnny
+- killerbee
+- krbjack
+- mitm6
+- ghost
+- nbutools
+- python313Packages.aiodhcpwatcher
+- adscan
+- python313Packages.scapy
+- python314Packages.aiodhcpwatcher
+- python314Packages.pex-entysec
+- python314Packages.scapy
+- route-graph
+- sipvicious
+- python313Packages.pex-entysec
+- python313Packages.plugp100
+- tests.home-assistant-components.mitsubishi_comfort
+- websploit
+- tests.home-assistant-components.dhcp
+- wifite2
+- zigpy-cli
+- tests.home-assistant-components.default_config
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- adenum
+
+  :white_check_mark: 13 packages built:
+
+- above
+- dhcpig
+- embedxpl
+- john
+- krbjack
+- mitm6
+- nbutools
+- python313Packages.plugp100
+- python313Packages.scapy
+- python314Packages.scapy
+- route-graph
+- sipvicious
+- websploit
