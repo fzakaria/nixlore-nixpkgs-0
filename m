@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.better_thermostat: 1.9.2 -> 1.9.3
-Date: Sat, 10 Oct 2026 20:48:16 +0000
-Message-ID: <572265.closed.1791665296@nixpkgs.nixlore.dev>
-In-Reply-To: <572265@nixpkgs.nixlore.dev>
-References: <572265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installAgentSkills: skip in fixed-output derivations
+Date: Sat, 10 Oct 2026 20:48:48 +0000
+Message-ID: <572305.c6102027786@nixpkgs.nixlore.dev>
+In-Reply-To: <572305@nixpkgs.nixlore.dev>
+References: <572305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572305#issuecomment-6102027786
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+more important: how did this hook get propagated into the go vendor fods?
