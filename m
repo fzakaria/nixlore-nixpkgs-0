@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reorder-python-imports: 3.17.0 -> 3.18.0
-Date: Sat, 10 Oct 2026 05:50:16 +0000
-Message-ID: <572281.merged.1791611416@nixpkgs.nixlore.dev>
-In-Reply-To: <572281@nixpkgs.nixlore.dev>
-References: <572281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jactionlint: init at 2.3.0
+Date: Sat, 10 Oct 2026 05:52:29 +0000
+Message-ID: <572363.c6094383505@nixpkgs.nixlore.dev>
+In-Reply-To: <572363@nixpkgs.nixlore.dev>
+References: <572363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572281
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572363#issuecomment-6094383505
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38fb26e754e1fae6bc7a2ccd144e4efa4041d755.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572363`
+Commit: `d5e39241deb9d0a853b2c0424b0d8e8371779961`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- jactionlint
