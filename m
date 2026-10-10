@@ -1,19 +1,34 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: apply the pegtl module rename to 9.6, not 9.5
-Date: Sat, 10 Oct 2026 08:52:37 +0000
-Message-ID: <572295.r5478378237@nixpkgs.nixlore.dev>
-In-Reply-To: <572295@nixpkgs.nixlore.dev>
-References: <572295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.28.0 -> 2.29.0
+Date: Sat, 10 Oct 2026 08:54:27 +0000
+Message-ID: <572232.c6095870551@nixpkgs.nixlore.dev>
+In-Reply-To: <572232@nixpkgs.nixlore.dev>
+References: <572232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572295#pullrequestreview-5478378237
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572232#issuecomment-6095870551
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Sorry, i did not keep the gate for the previous review, but we allow making mistake and taking a fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+Command: `nixpkgs-review pr 572232`
+Commit: `ffcb39dbd3cc0f0aa3b5cd8cb26810114d87d329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
