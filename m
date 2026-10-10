@@ -1,27 +1,37 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] immich: 2.7.5 -> 3.0.1
-Date: Tue, 06 Oct 2026 22:52:00 +0000
-Message-ID: <539560.c6026904684@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 07:48:24 +0000
+Message-ID: <539560.c6095281102@nixpkgs.nixlore.dev>
 In-Reply-To: <539560@nixpkgs.nixlore.dev>
 References: <539560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539560#issuecomment-6026904684
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539560#issuecomment-6095281102
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > At this point it would be better to just use a Docker image instead of native nixpkgs to be more secure since we would actually get updates...
-> 
-> If you are willing to run a Docker image on your stable NixOS you could just as well pull a single unstable package to achieve the same effect.
-> 
-> We are trying to support NixOS stable as well as possible, but this PR is not acceptable for backport as outlined by contribution guidelines. And apart from any guidelines, what would be the point of even having a stable branch if maintainers just backported breaking changes.
-> 
-> By pulling Immich from nixos-unstable you are opting-in to these without breaking the promise of a stable package set for the rest of your system. The alternative is to add another package attribute like in #566831, but seems like no one likes that either.
-> 
-> I guess the last option is to try to backport the upstream fix to 2.x. I haven't looked into it, but in case it doesn't apply cleanly we won't be quite sure it works as intended.
+Would it be acceptable to replace the insecure thing ( https://github.com/NixOS/nixpkgs/pull/559289 ) with a warning message on switch?
+(hmm, now I'm checking I see no `warnings` in pkgs/, probably because downloading something from cache would not display these so they'd be useless, but replacing pkgs.immich with `lib.warn "immich 2.x is no longer updated & has security issues (CVE-x,y) consider upgrading" pkgs.immich_` should work even if it's a bit kludgy...)
+(
+EDIT: apparently looking at aliases.nix we could make immich/package.nix mkDerivation go like
+```
+lib.warnOnInstantiate "...message..." (
+  stdenv.mkDerivation (finalAttrs: {
+    ...
+  })
+)
+```
+)
+ 
 
-If the only option that gets us to a stable release (3.x) and be able to keep just using 26.05 (until 26.11 is released) is a new immich_3 package I'll take that over no option (that makes sense to me personally anyway). It just seems weird since this has been fixed in 26.11 with the new release. 
+Rationale:
+I'm happy with not backporting anything (as said here it's not too difficult to pick a single package from nixos-unstable), but `knownVulnerabilities` is a fairly heavy hammer: as far as I understand, immich themselves recommend not exposing the immich UI on the internet and I suspect many here use it only on their local network and/or with immich-public-proxy in a family setting, so my reading of the CVEs is that the impact should be fairly minor for most people.
 
-Ubuntu and other distros push SRU's, they are difficult to get out but they are done as needed. It does make me wonder what is defined as an update that has to be backported if not a security update when it comes to NixOS.
+OTOH knownVulnerabilities is fairly annoying to bypass (mostly because it requires building ourselves), and speaking of my own usage of nixos I generally want to upgrade because of something specific and don't want to spend time messing with something like this immediately: I'm already running 2.x, so keeping immich as is and upgrading the rest of my system is a strict positive, why should I have to delay the rest of the system's upgrade?
+If a warning is printed everytime the system is rebuilt I'll do my homework and upgrade the package later on my own time (... and this is what I did with NIXPKGS_ALLOW_INSECURE=1 anyway, just at the cost of a rebuild...)
+
+Well, ultimately the rebuild wasn't so bad, so feel free to ignore me, I just felt that since I've lost 15 minutes checking what this all was about, I might as well waste more time writing this and annoy everyone subscribed here /grin
+
+Thanks for all the work maintaining this!
