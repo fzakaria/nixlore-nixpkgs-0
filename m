@@ -1,58 +1,72 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] wasmtime_48: init at 48.0.6
-Date: Sat, 10 Oct 2026 23:57:22 +0000
-Message-ID: <572638.patch.c0e450be44c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] tree-sitter: 0.26.11 -> 0.27.1
+Date: Sat, 10 Oct 2026 23:57:23 +0000
+Message-ID: <572638.patch.706253cb8084@nixpkgs.nixlore.dev>
 In-Reply-To: <572638@nixpkgs.nixlore.dev>
 References: <572638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572638/commits/c0e450be44c7fec17869283da1958172095aa18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572638/commits/706253cb80843ddcb66725f0737f85a94c58e985
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wasmtime/package.nix    |  5 +++++
- pkgs/by-name/wa/wasmtime_48/package.nix | 16 ++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/wa/wasmtime_48/package.nix
+ pkgs/by-name/tr/tree-sitter/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 02bfe0b459e8..e93eaaf937e9 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -21,6 +21,11 @@ let
-       hash = "sha256-+zwOVdidbJs8IWL1vwghkwvWwaYOQ5LvVlY2BGs0Lbg=";
-       cargoHash = "sha256-V64KmH4M/biKmMZh/kT8nd4v8xOlHjOoWEO9RCWyX1c=";
-     };
-+    lts-48 = {
-+      version = "48.0.6";
-+      hash = "sha256-UysbVNsE9OVYF3e2+JVIedrKEn34NprLL1S8IUuWgF8=";
-+      cargoHash = "sha256-W40zAZKKKEIOZaSDq8jgv2dz3LVHS0+2l2Hwt/zsMo0=";
-+    };
-     main = {
-       version = "49.0.2";
-       hash = "sha256-XwJOxAswT93KPPe1/Vv2DHHeNRUhfq68x2giRDQmK9o=";
-diff --git a/pkgs/by-name/wa/wasmtime_48/package.nix b/pkgs/by-name/wa/wasmtime_48/package.nix
-new file mode 100644
-index 000000000000..c5afe3f1eb03
---- /dev/null
-+++ b/pkgs/by-name/wa/wasmtime_48/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  nix-update-script,
-+  wasmtime,
-+}:
-+
-+# NOTE: LTS Version EOL August 20 2028
-+(wasmtime.override { variant = "lts-48"; }).overrideAttrs (old: {
-+  passthru = old.passthru // {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "^v(48\\.\\d+\\.\\d+)$"
-+      ];
-+    };
-+  };
-+})
+diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+index ebd2c362f222..bd013edacf94 100644
+--- a/pkgs/by-name/tr/tree-sitter/package.nix
++++ b/pkgs/by-name/tr/tree-sitter/package.nix
+@@ -21,7 +21,7 @@
+   installShellFiles,
+   buildPackages,
+   cmake,
+-  wasmtime_36,
++  wasmtime_48,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+   wasmSupport ? false,
+@@ -135,17 +135,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tree-sitter";
+-  version = "0.26.11";
++  version = "0.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
+     repo = "tree-sitter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YXnmVM90sEH8kqgqCygpeCAyvggMIsv+oXi0SJOvMRM=";
++    hash = "sha256-KbPqA6pfplWRUtwRgbNXUF7aivj/n4shJqWbjNO93nQ=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-kHDjPRhBUYlxLWYSv6cn6U1QDIWwCgHeIz2A5yCi1yo=";
++  cargoHash = "sha256-GbW/qFq8X0UNi9LIepTIAKSAqCXM/gdy6XV6s5YO8r0=";
+ 
+   cargoBuildFeatures = lib.optionals wasmSupport [ "wasm" ];
+ 
+@@ -153,7 +153,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+   ]
+   ++ lib.optionals wasmSupport [
+-    wasmtime_36
++    wasmtime_48
+   ]
+   ++ lib.optionals webUISupport [
+     openssl
+@@ -205,8 +205,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # The Makefile install can't enable the wasm feature.
+   cmakeFlags = lib.optionals wasmSupport [
+     (lib.cmakeBool "TREE_SITTER_FEATURE_WASM" true)
+-    (lib.cmakeFeature "WASMTIME_INCLUDE_DIR" "${lib.getDev wasmtime_36}/include")
+-    (lib.cmakeFeature "WASMTIME_LIBRARY" "${lib.getLib wasmtime_36}/lib/libwasmtime${stdenv.hostPlatform.extensions.sharedLibrary}")
++    (lib.cmakeFeature "WASMTIME_INCLUDE_DIR" "${lib.getDev wasmtime_48}/include")
++    (lib.cmakeFeature "WASMTIME_LIBRARY" "${lib.getLib wasmtime_48}/lib/libwasmtime${stdenv.hostPlatform.extensions.sharedLibrary}")
+     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+   ];
