@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: 0.12.5 -> 0.12.6
-Date: Sat, 10 Oct 2026 14:41:40 +0000
-Message-ID: <572220.c6098659634@nixpkgs.nixlore.dev>
-In-Reply-To: <572220@nixpkgs.nixlore.dev>
-References: <572220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libajantv2: 17.5.0 -> 18.0.0
+Date: Sat, 10 Oct 2026 14:58:33 +0000
+Message-ID: <572297.merged.1791644313@nixpkgs.nixlore.dev>
+In-Reply-To: <572297@nixpkgs.nixlore.dev>
+References: <572297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572220#issuecomment-6098659634
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572297
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would rather add `writableTmpDirAsHomeHook` to the check inputs rather than hiding logs.
-
-The failure in avante was fixed on avante's master (not sure if it's released), it's a flakyness bug  so retrying the build might succeed.
+Merged into staging as 74edd49053348c24feb465fff8850013aef9ffd6.
