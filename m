@@ -1,15 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libajantv2: 17.5.0 -> 18.0.0
-Date: Sat, 10 Oct 2026 14:58:33 +0000
-Message-ID: <572297.merged.1791644313@nixpkgs.nixlore.dev>
-In-Reply-To: <572297@nixpkgs.nixlore.dev>
-References: <572297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocrodjvu: fix build, use finalAttrs
+Date: Sat, 10 Oct 2026 15:01:25 +0000
+Message-ID: <572175.c6098839929@nixpkgs.nixlore.dev>
+In-Reply-To: <572175@nixpkgs.nixlore.dev>
+References: <572175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572297
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572175#issuecomment-6098839929
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 74edd49053348c24feb465fff8850013aef9ffd6.
+> or better, maybe we can patch directly the tempfile logic
+
+Found the single upstream commit that fixes this.
