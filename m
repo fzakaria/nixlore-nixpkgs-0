@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch-dashboards: passthru nixos test
-Date: Sat, 10 Oct 2026 21:06:45 +0000
-Message-ID: <572592.merged.1791666405@nixpkgs.nixlore.dev>
-In-Reply-To: <572592@nixpkgs.nixlore.dev>
-References: <572592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] opensearch-dashboards: passthru nixos test
+Date: Sat, 10 Oct 2026 21:07:30 +0000
+Message-ID: <572601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572601
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 759cbbc08e704d2a0102939332063ca99c4b88b6.
+Bot-based backport to `release-26.05`, triggered by a label in #572592.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572601
+base-commit: 0418a9b4c4fd98800c1c2a0646eedebe0b7f4bc8
