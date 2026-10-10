@@ -1,15 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromGitea
-Date: Sat, 10 Oct 2026 19:15:58 +0000
-Message-ID: <572535.merged.1791659758@nixpkgs.nixlore.dev>
-In-Reply-To: <572535@nixpkgs.nixlore.dev>
-References: <572535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL2_mixer: use vorbisfile
+Date: Sat, 10 Oct 2026 19:16:59 +0000
+Message-ID: <572514.r5480461244@nixpkgs.nixlore.dev>
+In-Reply-To: <572514@nixpkgs.nixlore.dev>
+References: <572514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572535
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572514#pullrequestreview-5480461244
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b870f0fd042fbd36900adab44311986b21a5e4ad.
+Approved.
+
+What does music-ogg-vorbis-shared refer to? If it's something other than whether to use a static or dynamic libvorbisfile, please add a comment explaining it.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
