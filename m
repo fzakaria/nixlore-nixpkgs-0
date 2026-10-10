@@ -1,29 +1,19 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightcraft: init at 0.13.0
-Date: Sat, 10 Oct 2026 16:32:58 +0000
-Message-ID: <571423.r5479844345@nixpkgs.nixlore.dev>
-In-Reply-To: <571423@nixpkgs.nixlore.dev>
-References: <571423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] home-assistant: 2026.9.4 -> 2026.10.0
+Date: Sat, 10 Oct 2026 16:38:14 +0000
+Message-ID: <571402.r5479898633@nixpkgs.nixlore.dev>
+In-Reply-To: <571402@nixpkgs.nixlore.dev>
+References: <571402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571423#pullrequestreview-5479844345
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571402#pullrequestreview-5479898633
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This derivation need dbus in its runtime.
-Otherwise I nothing happens when I try and open the filepicker (File>Import Photos...).
+Changes requested.
 
-```
-lightcraft: ERROR rfd::backend::xdg_desktop_portal::portal::libdbus: Can't connect to a portal: libdbus-1.so not found
-lightcraft: WARN rfd::backend::xdg_desktop_portal: Using zenity fallback
-lightcraft: ERROR rfd::backend::xdg_desktop_portal: Failed to pick folder with zenity: No such file or directory (os error 2)
-lightcraft: ERROR rfd::backend::xdg_desktop_portal::portal::libdbus: Can't connect to a portal: libdbus-1.so not found
-lightcraft: WARN rfd::backend::xdg_desktop_portal: Using zenity fallback
-lightcraft: ERROR rfd::backend::xdg_desktop_portal: Failed to pick files with zenity: No such file or directory (os error 2)
-```
-
-I have tested saving and opening a project and it works after this.
-ps.
-I use Cosmic
+The PR's base branch is set to `master`, but this PR causes 1870 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
