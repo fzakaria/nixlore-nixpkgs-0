@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add FIPS feature for 3.x openssl
-Date: Sat, 10 Oct 2026 19:27:52 +0000
-Message-ID: <571493.c6101323056@nixpkgs.nixlore.dev>
-In-Reply-To: <571493@nixpkgs.nixlore.dev>
-References: <571493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigdigger: fix license
+Date: Sat, 10 Oct 2026 19:45:58 +0000
+Message-ID: <571411.merged.1791661558@nixpkgs.nixlore.dev>
+In-Reply-To: <571411@nixpkgs.nixlore.dev>
+References: <571411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571493#issuecomment-6101323056
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571411
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShamrockLee can this land in 26.11? its opt-in. I think it's worth a release note
-
-Given the diff and the output identity, this is a non-breaking change, and we don't have to rush for the 2026-10-12 restriction date.
+Merged into master as 934b29927ac7e2fab7483909da03cb5fbceeea77.
