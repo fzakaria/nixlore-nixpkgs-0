@@ -1,77 +1,55 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] codex: add voice support
-Date: Sat, 10 Oct 2026 19:16:42 +0000
-Message-ID: <566925.c6101224014@nixpkgs.nixlore.dev>
-In-Reply-To: <566925@nixpkgs.nixlore.dev>
-References: <566925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossover: add x86_64-linux support (builds on #545022)
+Date: Sat, 10 Oct 2026 20:49:30 +0000
+Message-ID: <566996.c6102033779@nixpkgs.nixlore.dev>
+In-Reply-To: <566996@nixpkgs.nixlore.dev>
+References: <566996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566925#issuecomment-6101224014
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6102033779
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Because we'd need somewhere to *set* `CX_ROOT` to, and we can't assume
+that for the end-user.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We could use `/opt`, but that's not really acceptable for a NixOS user.
+Maybe for Nix on foreign systems users.
 
-Command: `nixpkgs-review pr 566925 --tests`
-Commit: `90f0ad6eb21ecbacbee4c074d42f067bc54a8d3f`
+We can't use `$HOME`, because that's not guaranteed to be acceptable
+across the majority of systems, and I think that environment variable
+will expand.
 
----
-### `x86_64-linux`
+Given this is also an issue for Flatpaks, and I did try to package
+Crossover for Flatpak (AIUI Codeweavers are investigating this, last
+time I spoke with their team), I think there's value in coming up with a
+common solution to store the license in `$XDG_STATE_HOME` or similar on
+Codeweavers' side.
 
-  :white_check_mark: 2 tests built:
+However, `wrapProgram` approaches are a hard 'no' from me.
 
-- codex.tests.app-server-daemon
-- codex.tests.voice-runtime
-
-  :white_check_mark: 3 packages built:
-
-- codex
-- codex-acp
-- t3code
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- codex.tests.app-server-daemon
-
-  :x: 1 package failed to build:
-
-- codex-acp
-
-  :white_check_mark: 1 test built:
-
-- codex.tests.voice-runtime
-
-  :white_check_mark: 2 packages built:
-
-- codex
-- t3code
-
----
-
-codex-acp
-<pre>    3456|                 const detail = stderr ? `:\n${stderr}` : &quot;&quot;;
-    3457|                 throw new RequestError(requestErrorCode, `Codex proces…
-       |                       ^
-    3458|             }
-    3459|             throw err;
- ❯ CodexAcpServer.initialize src/CodexAcpServer.ts:372:9
- ❯ src/__tests__/CodexACPAgent/mcp-session.test.ts:18:9
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
-
- Test Files  3 failed | 67 passed | 6 skipped (76)
-      Tests  15 failed | 1069 passed | 33 skipped (1117)
-   Start at  18:59:21
-   Duration  38.51s (tests 87%, import 11%, transform 1%)
-
-    Isolate  76 workers spawned · ~59ms startup each (spawn + environment, per file)
-             at least ~4.42s faster with isolate: false — reuses workers across files instead of one per file
-
-</pre>
+On 10.10.2026 03:12, Thierry Delafontaine wrote:
+>delafthi left a comment (NixOS/nixpkgs#566996)
+>
+>> This looks okay, but the problem is that you cannot register the application. I've tried to do so using a valid license and it's not working. CrossOver licenses are written in $CX_ROOT/etc which is in the read-only store. A possible way of doing this would be (created with the help of AI) that worked for me:
+>
+>They use an env variable. Maybe dumb suggestion but why can't we wrap crossover and set it with
+>
+>```bash
+>wrapProgram $out/bin/crossover \
+>  --set CX_ROOT <something>
+>```
+>
+>
+>
+>--
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/566996#issuecomment-6096449076
+>You are receiving this because you were assigned.
+>
+>Message ID: ***@***.***>
+Best wishes,
+--
+Dom Rodriguez
