@@ -1,42 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.http-sf: 1.3.0 -> 1.3.1
-Date: Sat, 10 Oct 2026 07:58:49 +0000
-Message-ID: <572379.patch.c2fd6e5f6d08@nixpkgs.nixlore.dev>
-In-Reply-To: <572379@nixpkgs.nixlore.dev>
-References: <572379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.stockfish: mark as broken if engine is newer than supported
+Date: Sat, 10 Oct 2026 08:00:08 +0000
+Message-ID: <572380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572379/commits/c2fd6e5f6d08b2237f26c11792fa6b1bc976d67f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572380
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mnot/http-sf/compare/v1.3.0...v1.3.1
+Stockfish 19 was released over a month ago, but this package does not support it yet.
 
-Changelog: https://github.com/mnot/http-sf/releases/tag/v1.3.1
+* https://github.com/py-stockfish/stockfish/blob/4ffa92bfb79e7c668ae1576bde45e3bb4ad269e0/tests/stockfish/test_models.py#L1432
+* https://github.com/NixOS/nixpkgs/pull/572366#issuecomment-6094765228
+
+Since this lag regularly happens between these two packages, I opened this PR.
+
+cc: @jamerrq
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/http-sf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/http-sf/default.nix b/pkgs/development/python-modules/http-sf/default.nix
-index 9248dd4d3ebc..fdb103cdfc62 100644
---- a/pkgs/development/python-modules/http-sf/default.nix
-+++ b/pkgs/development/python-modules/http-sf/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "http-sf";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mnot";
-     repo = "http-sf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sqLYD/JIRvKl6ciVDfSWNAUhhSHhdw7UFnDyHiV5sZg=";
-+    hash = "sha256-m9cmP7ikVDA72DAGtgn5E4WDP1BGmmKPrJbB7cYjBQo=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/572380
+base-commit: 016eee91b93ff995a7e5e0469b06c6c79aeea71b
