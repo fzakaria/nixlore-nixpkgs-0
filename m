@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.us: 3.2.0 -> 4.0.0
-Date: Sat, 10 Oct 2026 15:30:06 +0000
-Message-ID: <572523.patch.85a9d2bdc724@nixpkgs.nixlore.dev>
-In-Reply-To: <572523@nixpkgs.nixlore.dev>
-References: <572523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.2.1 -> 26.2.2
+Date: Sat, 10 Oct 2026 15:35:04 +0000
+Message-ID: <572439.c6099155035@nixpkgs.nixlore.dev>
+In-Reply-To: <572439@nixpkgs.nixlore.dev>
+References: <572439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572523/commits/85a9d2bdc72426a916e5b0c8a68881ed0ded7cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572439#issuecomment-6099155035
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/us/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/us/default.nix b/pkgs/development/python-modules/us/default.nix
-index 5f1f6f08fa8d..383c5e261f09 100644
---- a/pkgs/development/python-modules/us/default.nix
-+++ b/pkgs/development/python-modules/us/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "us";
--  version = "3.2.0";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   build-system = [ setuptools ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-yyI+hTk9zFFx6tDdISutxH+WZ7I3AP6j5+pfMQ1UUzg=";
-+    hash = "sha256-fdTE5gPJQnty1+B75wDY9kO9zX9RlaErxjnxt+OOdJY=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 572439`
+Commit: [`9b8ab86e725222163ff986459ae944c3f4b74402`](https://github.com/NixOS/nixpkgs/commit/9b8ab86e725222163ff986459ae944c3f4b74402) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b8ab86e725222163ff986459ae944c3f4b74402..pull/572439/head))
+Merge: [`16e82a59b44a60996ecccf64caa66768d32c2ee9`](https://github.com/NixOS/nixpkgs/commit/16e82a59b44a60996ecccf64caa66768d32c2ee9)
+
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/38063885736/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dbeaver-bin
