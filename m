@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: remove obsolete x86_64-darwin code
-Date: Sat, 10 Oct 2026 00:46:10 +0000
-Message-ID: <572291.closed.1791593170@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 00:46:12 +0000
+Message-ID: <572291.reopened.1791593172@nixpkgs.nixlore.dev>
 In-Reply-To: <572291@nixpkgs.nixlore.dev>
 References: <572291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
