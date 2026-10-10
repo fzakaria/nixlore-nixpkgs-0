@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-ce: 8.2.12 -> 8.3.11
-Date: Fri, 09 Oct 2026 23:49:28 +0000
-Message-ID: <569453.merged.1791589768@nixpkgs.nixlore.dev>
-In-Reply-To: <569453@nixpkgs.nixlore.dev>
-References: <569453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: 0.53.6 -> 0.60.8
+Date: Sat, 10 Oct 2026 02:51:42 +0000
+Message-ID: <569349.c6093002588@nixpkgs.nixlore.dev>
+In-Reply-To: <569349@nixpkgs.nixlore.dev>
+References: <569349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569349#issuecomment-6093002588
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567ea851d5a49abac8069cb997fac2811814c126.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3388
