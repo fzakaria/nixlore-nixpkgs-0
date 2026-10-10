@@ -1,36 +1,61 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nar-serve: set the license to Apache-2.0
-Date: Sat, 10 Oct 2026 20:30:07 +0000
-Message-ID: <572590.patch.6cf5da3702a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/nar-serve: pass `domain` to the service
+Date: Sat, 10 Oct 2026 20:30:08 +0000
+Message-ID: <572590.patch.910cc8821cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <572590@nixpkgs.nixlore.dev>
 References: <572590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572590/commits/6cf5da3702a34c02392932de409365b7778737f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572590/commits/910cc8821cc2be10ccdcfc3887d58a7d01f58c54
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `LICENSE` file in the source is Apache-2.0, not MIT.
+The module declared `domain`, but it never gave `DOMAIN` to the unit, thus
+the option did nothing. With it set, nar-serve maps `*.<domain>` to a router
+that reads the store hash from the sub-domain.
 
 Assisted-by: Claude:claude-fable-5-1
 Claude-Session: https://claude.ai/code/session_01UtSRxzsgQhNzbA1i1AR8Qk
-(cherry picked from commit 790af15258346afbf2ac3347f908b185fc22b172)
+(cherry picked from commit 01263be25d0fcdfecea763f09636a038fc1efc35)
 ---
- pkgs/by-name/na/nar-serve/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/networking/nar-serve.nix | 1 +
+ nixos/tests/nar-serve.nix                       | 6 ++++++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/na/nar-serve/package.nix b/pkgs/by-name/na/nar-serve/package.nix
-index f3120cebec06..7a88f8062bbc 100644
---- a/pkgs/by-name/na/nar-serve/package.nix
-+++ b/pkgs/by-name/na/nar-serve/package.nix
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     description = "Serve NAR file contents via HTTP";
-     mainProgram = "nar-serve";
-     homepage = "https://github.com/numtide/nar-serve";
--    license = lib.licenses.mit;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       rizary
-       zimbatm
+diff --git a/nixos/modules/services/networking/nar-serve.nix b/nixos/modules/services/networking/nar-serve.nix
+index 9982e75e68a7..33bb692b5de8 100644
+--- a/nixos/modules/services/networking/nar-serve.nix
++++ b/nixos/modules/services/networking/nar-serve.nix
+@@ -64,6 +64,7 @@ in
+ 
+       environment.PORT = toString cfg.port;
+       environment.NAR_CACHE_URL = cfg.cacheURL;
++      environment.DOMAIN = cfg.domain;
+ 
+       serviceConfig = {
+         Restart = "always";
+diff --git a/nixos/tests/nar-serve.nix b/nixos/tests/nar-serve.nix
+index d05d3f136251..867c8538b9f7 100644
+--- a/nixos/tests/nar-serve.nix
++++ b/nixos/tests/nar-serve.nix
+@@ -15,6 +15,7 @@
+           # Connect to the localhost nginx instead of the default
+           # https://cache.nixos.org
+           cacheURL = "http://localhost/";
++          domain = "example.com";
+         };
+         environment.systemPackages = [
+           pkgs.hello
+@@ -45,5 +46,10 @@
+     server.succeed(
+         "curl -o hello -f http://localhost:8383/nix/store/{}/bin/hello".format(drvHash)
+     )
++
++    # `domain` serves the same content under <store-hash>.<domain>
++    server.succeed(
++        'curl -o hello-subdomain -f -H "Host: {}.example.com" http://localhost:8383/bin/hello'.format(drvHash)
++    )
+   '';
+ }
