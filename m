@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unxip: init at 3.3
-Date: Tue, 06 Oct 2026 10:59:35 +0000
-Message-ID: <509238.c6014798926@nixpkgs.nixlore.dev>
-In-Reply-To: <509238@nixpkgs.nixlore.dev>
-References: <509238@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 21:48:50 +0000
+Message-ID: <509238.rc4239322123@nixpkgs.nixlore.dev>
+In-Reply-To: <509238.patch.38dec4474843@nixpkgs.nixlore.dev>
+References: <509238@nixpkgs.nixlore.dev> <509238.patch.38dec4474843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509238#issuecomment-6014798926
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509238#discussion_r4239322123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/un/unxip/package.nix b/pkgs/by-name/un/unxip/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "unxip";
+> +  version = "3.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "saagarjha";
+> +    repo = "unxip";
+> +    rev = "v${finalAttrs.version}";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7705
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
