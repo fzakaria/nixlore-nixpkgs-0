@@ -1,26 +1,27 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bcc.libbpf-tools: init at 0.37.0
-Date: Sun, 04 Oct 2026 10:40:37 +0000
-Message-ID: <488231.r5405515313@nixpkgs.nixlore.dev>
-In-Reply-To: <488231@nixpkgs.nixlore.dev>
-References: <488231@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 02:43:03 +0000
+Message-ID: <488231.rc4236085721@nixpkgs.nixlore.dev>
+In-Reply-To: <488231.rc4177112340@nixpkgs.nixlore.dev>
+References: <488231@nixpkgs.nixlore.dev> <488231.rc4177112340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231#pullrequestreview-5405515313
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231#discussion_r4236085721
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bc/bcc/package.nix b/pkgs/by-name/bc/bcc/package.nix
+> @@ -32,6 +38,53 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +
+> +    hardeningDisable = [ "all" ];
+> +
+> +    makeFlags = [
+> +      "prefix=${placeholder "out"}"
+> +      "USE_BLAZESYM=1"
+> +      "BPFTOOL=${lib.getExe' bpftools "bpftool"}"
+> +      "INCLUDES=-I$(OUTPUT) -I${libbpf}/include/uapi -I${libbpf}/include"
 
-Sorry for the delay I've just played with this and it looks good enough for me.
-
-
-If this gets merged I'll send upstream bcc a patch for the makefile to allow using system blazesym so the patch doesn't need to get rebased all the time; they've been open enough about this iirc (or was it bpftrace... well it can't hurt to try anyway)
-
-I won't bother until this is merged though
-
-(Also each tool is small enough but if the point is to have small tools with little deps easily installable it might make sense to split with a metapackage just making links for easy testing, but that can be done once someone complains about that, I don't think we want this now)
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+My memory is a bit fuzzy, and I tried several different approaches to consolidating the changes, so this line might be a leftover from an earlier attempt.
