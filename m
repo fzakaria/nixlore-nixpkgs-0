@@ -1,33 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: 0.17.9 -> 0.19.0
-Date: Sat, 10 Oct 2026 17:33:05 +0000
-Message-ID: <572527.r5480127717@nixpkgs.nixlore.dev>
-In-Reply-To: <572527@nixpkgs.nixlore.dev>
-References: <572527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatty: only wrap with PURPLE_PLUGIN_PATH if plugins are set
+Date: Sat, 10 Oct 2026 17:33:06 +0000
+Message-ID: <572475.c6100293938@nixpkgs.nixlore.dev>
+In-Reply-To: <572475@nixpkgs.nixlore.dev>
+References: <572475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572527#pullrequestreview-5480127717
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572475#issuecomment-6100293938
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Resulting executables run in basic testing.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572527`
-Commit: `eff307ec2dd24a50be82958d7077499b2da782e4`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- basicswap
-
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+I checked before, but it's not possible to configure olm out (and only use it for SMS through ModemManager for example). Else I would have sent a PR for that.
