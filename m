@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.loqedapi: 2.1.16 -> 2.1.17
-Date: Sat, 10 Oct 2026 09:52:01 +0000
-Message-ID: <572383.c6096298966@nixpkgs.nixlore.dev>
-In-Reply-To: <572383@nixpkgs.nixlore.dev>
-References: <572383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: 1.19.0 -> 1.19.2
+Date: Sat, 10 Oct 2026 09:52:03 +0000
+Message-ID: <572384.c6096299255@nixpkgs.nixlore.dev>
+In-Reply-To: <572384@nixpkgs.nixlore.dev>
+References: <572384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572383#issuecomment-6096298966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572384#issuecomment-6096299255
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572383`
-Commit: `943dbb5a9aa2612864cd184b4e4d3fb4ad1d1a6f`
+Command: `nixpkgs-review pr 572384`
+Commit: `6019efe363b3553adcf94fef65a9e6d5200094e7`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 4 packages built:
 
-- python314Packages.loqedapi
-- python313Packages.loqedapi
-- tests.home-assistant-components.loqed
+- python314Packages.credsweeper
+- credsweeper
+- python313Packages.credsweeper
+- adscan
