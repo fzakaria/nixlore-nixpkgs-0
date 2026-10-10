@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Code Execution in Host Sentry Process via Double Free in gVisor VFS MemoryFile
-Date: Sat, 10 Oct 2026 08:22:53 +0000
-Message-ID: <572396@nixpkgs.nixlore.dev>
+Subject: Open5GS through 2.8.0 Heap Out-of-Bounds Read via PFCP Volume Measurement IE
+Date: Sat, 10 Oct 2026 08:22:57 +0000
+Message-ID: <572397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572397
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2945)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2946)
 
-## [CVE-2026-95702](https://tracker.security.nixos.org/suggestions/by-id/50739) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-95702))
+## [CVE-2026-108102](https://tracker.security.nixos.org/suggestions/by-id/50734) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-108102))
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,25 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Code Execution in Host Sentry Process via Double Free in gVisor VFS MemoryFile**
-Use-after-free vulnerability in VFS in Google gVisor prior to release 20260831.0 on all platforms allows a local attacker with standard container privileges to achieve code execution in the host sentry process by double-freeing the backing MemoryFile from an in-sandbox overlay filesystem. The sentry process remains confined by host-level Linux seccomp and namespace boundaries.
+**Open5GS through 2.8.0 Heap Out-of-Bounds Read via PFCP Volume Measurement IE**
+Open5GS through 2.8.0 contains a heap out-of-bounds read vulnerability in ogs_pfcp_parse_volume_measurement() in lib/pfcp/types.c that allows remote unauthenticated attackers to read past IE buffers. Attackers can send a PFCP Session Report Request to the SMF on UDP port 8805 with a short, all-flags Volume Measurement IE, reading up to 48 bytes and potentially crashing the SMF.
 
 ### References
 
-- https://github.com/google/gvisor/commit/90bc4fc36fe442257a06ba15df00371561c183ed
-- https://github.com/google/gvisor/commit/25c75149bc0eeaa6a3a49b9bbe3473588b2af6df
-- https://github.com/google/gvisor/commit/e4efb89c787ef15b09e68d561f1303380e1d5a77
+- [Patch Commit](https://github.com/open5gs/open5gs/commit/88e64fc1f87e0d321364b3bb710ef6a8f274e568) (`patch`)
+- https://github.com/open5gs/open5gs (`product`)
+- [GitHub Security Advisory (GHSA-37c3-hv4f-688p)](https://github.com/open5gs/open5gs/security/advisories/GHSA-37c3-hv4f-688p) (`vendor-advisory`)
+- https://github.com/open5gs/open5gs/blob/v2.8.0/lib/pfcp/types.c#L581-L635 (`technical-description`)
+- [VulnCheck Advisory: Open5GS through 2.8.0 Heap Out-of-Bounds Read via PFCP Volume Measurement IE](https://www.vulncheck.com/advisories/open5gs-through-2.8.0-heap-out-of-bounds-read-via-pfcp-volume-measurement-ie) (`third-party-advisory`)
 
 ## Affected packages
 
-- `gvisor` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gvisor+in%3Atitle+-%3E+in%3Atitle))
-  - 20260406.0@master
-  - 20250512.0@release-25.11
-  - 20260406.0@release-26.05
+- `open5gs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs+in%3Atitle+-%3E+in%3Atitle))
+  - 2.8.0@master
+  - 2.7.2@release-25.05
+  - 2.7.7@release-25.11
+  - 2.8.0@release-26.05
 
 ## Affected package maintainers
 
-@gpl
+@Bot-wxt1221, @xddxdd
 
 # Next steps
 
@@ -75,4 +78,4 @@ Use-after-free vulnerability in VFS in Google gVisor prior to release 20260831.0
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/572396
+GitHub: https://github.com/NixOS/nixpkgs/issues/572397
