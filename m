@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.10.2 -> 5.10.3
-Date: Sat, 10 Oct 2026 08:59:43 +0000
-Message-ID: <568706.c6095908784@nixpkgs.nixlore.dev>
-In-Reply-To: <568706@nixpkgs.nixlore.dev>
-References: <568706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20260408 -> 20260930
+Date: Sat, 10 Oct 2026 09:52:22 +0000
+Message-ID: <568772.rc4237231678@nixpkgs.nixlore.dev>
+In-Reply-To: <568772.rc4234877371@nixpkgs.nixlore.dev>
+References: <568772@nixpkgs.nixlore.dev> <568772.rc4234877371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568706#issuecomment-6095908784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568772#discussion_r4237231678
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frlan wants to merge this PR.
+> diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
+> @@ -9,16 +9,16 @@
+> [...]
+> +    owner = "open-acpica";
+>      repo = "acpica";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-m6xugPmjwa/67IB8GiOd0Rasfry/vMbX0lC6OIEbyvU=";
+> +    hash = "sha256-sUSikZrofGXMjiYG/5/bQCbtT9uSvM/0eeawZrLrm5M=";
+>    };
+>  
+>    nativeBuildInputs = [
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: frlan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: frlan is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+updated
