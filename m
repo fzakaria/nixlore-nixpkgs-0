@@ -1,17 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
-Date: Sat, 10 Oct 2026 10:55:43 +0000
-Message-ID: <571215.c6096764486@nixpkgs.nixlore.dev>
-In-Reply-To: <571215@nixpkgs.nixlore.dev>
-References: <571215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: 3.32.0 -> 4.2.0
+Date: Sat, 10 Oct 2026 11:49:38 +0000
+Message-ID: <571093.c6097185771@nixpkgs.nixlore.dev>
+In-Reply-To: <571093@nixpkgs.nixlore.dev>
+References: <571093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215#issuecomment-6096764486
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571093#issuecomment-6097185771
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sheeeng Can we merge this?
-
-Sorry that I do not have write access to this repository. We have to wait for review from other maintainers.
+Yeah I noticed this as well but since I can't push changes to a branch made by the bot I think it would be simpler to merge this and then make a follow-up pr to change to the rust runtime.
