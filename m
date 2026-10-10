@@ -1,15 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nginxModules.zip
-Date: Sat, 10 Oct 2026 11:36:42 +0000
-Message-ID: <572000.closed.1791632202@nixpkgs.nixlore.dev>
-In-Reply-To: <572000@nixpkgs.nixlore.dev>
-References: <572000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.cable_modem_monitor: 3.14.0-beta.21 -> 3.14.1
+Date: Sat, 10 Oct 2026 12:09:29 +0000
+Message-ID: <571759.rc4237560128@nixpkgs.nixlore.dev>
+In-Reply-To: <571759.patch.98e866c6965b@nixpkgs.nixlore.dev>
+References: <571759@nixpkgs.nixlore.dev> <571759.patch.98e866c6965b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572000
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571759#discussion_r4237560128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/home-assistant/custom-components/cable_modem_monitor/package.nix b/pkgs/servers/home-assistant/custom-components/cable_modem_monitor/package.nix
+> @@ -82,11 +87,15 @@ buildHomeAssistantComponent rec {
+>    ];
+>  
+>    nativeCheckInputs = [
+> +    git
+
+```suggestion
+    gitMinimal
+```
