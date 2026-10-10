@@ -1,74 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zonetimeline-tui: Init at 0.4.1
-Date: Sat, 10 Oct 2026 13:52:19 +0000
-Message-ID: <572493.c6098189280@nixpkgs.nixlore.dev>
-In-Reply-To: <572493@nixpkgs.nixlore.dev>
-References: <572493@nixpkgs.nixlore.dev>
+Subject: pgadmin4: 9.14 breaks at runtime with psycopg 3.3.5 (_py_codecs is now a tuple)
+Date: Sat, 10 Oct 2026 13:55:36 +0000
+Message-ID: <572497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572493#issuecomment-6098189280
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572497
+X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Describe the bug
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6329a68`](https://github.com/Defelo/nixpkgs-review-gha/commit/6329a68ddf674cb91eb7025970c78a36d6b10399))
+`pgadmin4` (9.14, the version currently on `master`) is incompatible with `psycopg` 3.3.5, and the failure is **not** limited to the test suite — it is a runtime break.
 
-Command: `nixpkgs-review pr 572493`
-Commit: [`a8c2148cefc3bdc3b9b68f303fcee983f2ee219f`](https://github.com/NixOS/nixpkgs/commit/a8c2148cefc3bdc3b9b68f303fcee983f2ee219f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8c2148cefc3bdc3b9b68f303fcee983f2ee219f..pull/572493/head))
-Merge: [`5c905f23a73cda8f62926b518a0a6a2508378600`](https://github.com/NixOS/nixpkgs/commit/5c905f23a73cda8f62926b518a0a6a2508378600)
+pgAdmin's psycopg3 driver runs a module-level monkeypatch (`configure_driver_encodings()`) that mutates psycopg's private encoding tables, and it assumes the pre-3.3.5 layout. psycopg 3.3.5 changed `psycopg._encodings._py_codecs` from a `{PG_NAME: python_codec}` dict into a tuple of `((aliases...), codec)` groups, and moved the lookup dict to `psycopg._encodings.py_codecs` (bytes, upper-cased keys).
 
-Triggered by @Adda0 (52529234)
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/38056812205/attempts/1
+pgAdmin 9.14's `web/pgadmin/utils/driver/psycopg3/encoding.py` still does `psycopg._encodings._py_codecs[key] = ...` plus `.items()` / `.get()` on it. `configure_driver_encodings()` is invoked at the top level of `web/pgadmin/utils/driver/psycopg3/cursor.py`, i.e. whenever pgAdmin imports its psycopg3 driver (the SQL-editor / server-connection path), so it aborts with:
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/wb72nw5913j7nj7lcls6lf493wbxg2q0-zonetimeline-tui-0.4.1
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/s8f4qzhkrfq9dirkmrk1584r9yhcgm95-zonetimeline-tui-0.4.1
+File ".../pgadmin/utils/driver/psycopg3/encoding.py", line 64, in configure_driver_encodings
+    psycopg._encodings._py_codecs[key] = python_encoding
+TypeError: 'tuple' object does not support item assignment
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/9hr6grs7ssnd8ksmv8j9s7k94jamjjdb-zonetimeline-tui-0.4.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- zonetimeline-tui
+`installCheckPhase` exercises this same import, so the derivation fails to build — but because the import also runs in a deployed pgAdmin, a build that merely skipped the tests would still be broken at runtime.
+
+### Steps To Reproduce
+
+```
+nix build nixpkgs#pgadmin4   # on current master: pgadmin 9.14, psycopg 3.3.5
+```
+
+Fails in `installCheckPhase` with the traceback above.
+
+### Expected behavior
+
+`pgadmin4` builds, and its psycopg3 driver imports cleanly against `psycopg` >= 3.3.5.
+
+### Fix
+
+Already fixed upstream in pgAdmin commit `bd7cde585` (pgadmin-org/pgadmin4#10370), first released in `REL-9_15`. It rewrites `get_encoding()` and `configure_driver_encodings()` to operate on the new bytes-keyed `py_codecs` dict instead of `_py_codecs`.
+
+The open version bumps #569309 (9.14 -> 9.18) and #533864 (9.14 -> 9.16) therefore both resolve this; #569309 is mergeable and approved. No separate patch is needed once either lands — this issue is mainly to document the root cause and that it is a runtime break, not just a failing test.
+
+### Metadata
+
+- nixpkgs: `master` (reproduced at rev `e7439b6b14ad3cc35d05608ebca9bce01a25f5f8`)
+- `pgadmin4`: 9.14
+- `python3Packages.psycopg`: 3.3.5
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zonetimeline-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zonetimeline-tui
+GitHub: https://github.com/NixOS/nixpkgs/issues/572497
