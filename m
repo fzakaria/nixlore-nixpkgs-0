@@ -1,80 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] fetchPnpmDeps: fetch all deps on pnpm 12.7+ -
-Date: Sat, 10 Oct 2026 16:55:24 +0000
-Message-ID: <572432.c6099934770@nixpkgs.nixlore.dev>
-In-Reply-To: <572432@nixpkgs.nixlore.dev>
-References: <572432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hiprompt-gtk: init at 0.10
+Date: Sat, 10 Oct 2026 16:55:33 +0000
+Message-ID: <572532.r5479956638@nixpkgs.nixlore.dev>
+In-Reply-To: <572532@nixpkgs.nixlore.dev>
+References: <572532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572432#issuecomment-6099934770
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572532#pullrequestreview-5479956638
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`6329a68`](https://github.com/Defelo/nixpkgs-review-gha/commit/6329a68ddf674cb91eb7025970c78a36d6b10399))
+Fails to build for me.
 
-Command: `nixpkgs-review pr 572432 --additional-package zulip.pnpmDeps --additional-package zulip`
-Commit: [`da9662826dd4be04c080890e5b50802833d2c853`](https://github.com/NixOS/nixpkgs/commit/da9662826dd4be04c080890e5b50802833d2c853) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da9662826dd4be04c080890e5b50802833d2c853..pull/572432/head))
-Merge: [`aa8c719c8e110be7813ecf00107d4698327c6bfd`](https://github.com/NixOS/nixpkgs/commit/aa8c719c8e110be7813ecf00107d4698327c6bfd)
+## `nixpkgs-review` result
 
-Triggered by @connor-grady (50903811)
-Logs: https://github.com/connor-grady/nixpkgs-review-gha/actions/runs/38069201003/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572532`
+Commit: `eefc7c02a0cc5709c44170cb9133a3262deb36b2`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 7 packages built:
 
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- tests.pnpm.pnpm_12_v4
-- tests.pnpm.pnpm-workspaces.legacy
-- zulip.pnpmDeps
-- tests.pnpm.pnpm-workspaces.structured
-- zulip
+  ❌ 1 package failed to build:
 
----
-### `aarch64-linux`
-:white_check_mark: 7 packages built:
+- hiprompt-gtk
 
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- tests.pnpm.pnpm_12_v4
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- zulip.pnpmDeps
-- zulip
+  ✅ 3 packages built:
+
+- hareThirdParty.hare-gi
+- hareThirdParty.hare-gtk4-layer-shell
+- hareThirdParty.hare-adwaita
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
 
-- zulip
-:x: 1 package failed to build:
-
-- tests.pnpm.pnpm_12_v4
-:white_check_mark: 5 packages built:
-
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- zulip.pnpmDeps
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
-
-- zulip
-:x: 1 package failed to build:
-
-- tests.pnpm.pnpm_12_v4
-:white_check_mark: 5 packages built:
-
-- tests.pnpm.pnpm-workspaces.legacy
-- tests.pnpm.pnpm-workspaces.structured
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-- zulip.pnpmDeps
+hiprompt-gtk
+<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+build flags: SHELL=/nix/store/10dxp0qxqxxsyiljrh2kp0xqhz6arhcx-bash-5.3p15/bin/bash
+Package gio-2.0 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `gio-2.0.pc&#x27;
+to the PKG_CONFIG_PATH environment variable
+No package &#x27;gio-2.0&#x27; found
+\
+	--sourcedir=res \
+	--generate-source \
+	--target=res/res.c \
+	res/res.xml
+/nix/store/10dxp0qxqxxsyiljrh2kp0xqhz6arhcx-bash-5.3p15/bin/bash: line 2: --sourcedir=res: command not found
+make: *** [Makefile:34: res/res.c] Error 127</pre>
