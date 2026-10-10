@@ -1,51 +1,213 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "RAVENz46" <github.shimmy140@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] browsers: 0.7.5 -> 1.0.4
-Date: Sat, 10 Oct 2026 05:06:30 +0000
-Message-ID: <572351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] browsers: 0.7.5 -> 1.0.4
+Date: Sat, 10 Oct 2026 05:06:31 +0000
+Message-ID: <572351.patch.5728d3bb8517@nixpkgs.nixlore.dev>
+In-Reply-To: <572351@nixpkgs.nixlore.dev>
+References: <572351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572351/commits/5728d3bb8517614c7ade5c5a4c46ece7eef58c8b
 X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Upstream switched UI library from Druid to Slint.
-This change include it.
-I also add desktop icons for macos and update-scripts
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/Browsers-software/browsers/blob/1.0.4/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572351
-base-commit: 343320ee36dcfa854570f8966e33af717060b94c
+ pkgs/by-name/br/browsers/package.nix | 157 +++++++++++++++++++++------
+ 1 file changed, 123 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
+index f7448077f1ac..550dafecef20 100644
+--- a/pkgs/by-name/br/browsers/package.nix
++++ b/pkgs/by-name/br/browsers/package.nix
+@@ -1,66 +1,155 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchurl,
+   pkg-config,
+-  wrapGAppsHook3,
+-  atk,
+-  cairo,
+-  gdk-pixbuf,
+-  glib,
+-  gtk3,
+-  pango,
++  sqlite,
++  fontconfig,
++  libGL,
++  libxkbcommon,
++  wayland,
++  libx11,
++  libxcursor,
++  libxi,
++  libxrandr,
++  writeShellApplication,
++  curl,
++  gnugrep,
++  gnused,
++  gnutar,
++  gzip,
++  jq,
++  nix,
++  nix-update-script,
++  _experimental-update-script-combinators,
+ }:
+ 
++let
++  skiaBinaries = fetchurl {
++    url = "https://github.com/rust-skia/skia-binaries/releases/download/0.157.0/skia-binaries-30669978c3f39a73e8a7-aarch64-apple-darwin-ganesh-gl-jpegd-jpege-metal-pdf.tar.gz";
++    hash = "sha256-gII1kzsNUisebMnCoYmdBAwna9pqfB2dnluixredHEQ=";
++  };
++in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "browsers";
+-  version = "0.7.5";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Browsers-software";
+     repo = "browsers";
+     tag = finalAttrs.version;
+-    hash = "sha256-mbYtoWfnDgE7UkXh9KpAtFx6YvNryMv11ntkrXclHaA=";
++    hash = "sha256-iVSo5slEFBj1I0IfvckE+cQagADh3ynTYVSIj3C7oPY=";
+   };
+ 
+-  cargoHash = "sha256-g21oIo5qozXK3XvHV/1bM6vFE0DLIMykY0m0WLk16t4=";
++  cargoHash = "sha256-DZN0CmSO12USbSbpzM4yw/8Qvkb/4jXnv26wD9vt13E=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    wrapGAppsHook3
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    rustPlatform.bindgenHook
+   ];
+ 
+-  buildInputs = [
+-    atk
+-    cairo
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    pango
+-  ];
++  buildInputs = [ sqlite ];
++
++  env =
++    lib.optionalAttrs stdenv.hostPlatform.isLinux {
++      GETTEXT_SYSTEM = "1";
++    }
++    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++      SKIA_BINARIES_URL = "file://${skiaBinaries}";
++    };
++
++  postInstall =
++    if stdenv.hostPlatform.isLinux then
++      ''
++        mkdir -p $out/resources
++        cp -r resources/i18n resources/icons resources/repository $out/resources
++
++        install -m 444 -D extra/linux/dist/software.Browsers.template.desktop \
++            $out/share/applications/software.Browsers.desktop
++        substituteInPlace $out/share/applications/software.Browsers.desktop \
++            --replace-fail 'Exec=€ExecCommand€' 'Exec=${finalAttrs.meta.mainProgram} %u'
++
++        for size in 16 32 64 128 256 512; do
++          install -m 444 -D resources/icons/"$size"x"$size"/software.Browsers.png \
++              -t $out/share/icons/hicolor/"$size"x"$size"/apps
++        done
++      ''
++    else
++      ''
++        app=$out/Applications/Browsers.app
++        mkdir -p $app/Contents/MacOS $app/Contents/Resources
+ 
+-  postInstall = ''
+-    install -m 444 \
+-        -D extra/linux/dist/software.Browsers.template.desktop \
+-        -t $out/share/applications
+-    mv $out/share/applications/software.Browsers.template.desktop $out/share/applications/software.Browsers.desktop
+-    substituteInPlace \
+-        $out/share/applications/software.Browsers.desktop \
+-        --replace-fail 'Exec=€ExecCommand€' 'Exec=${finalAttrs.meta.mainProgram} %u'
+-    cp -r resources $out
+-    for size in 16 32 128 256 512; do
+-      install -m 444 \
+-          -D resources/icons/"$size"x"$size"/software.Browsers.png \
+-          -t $out/share/icons/hicolor/"$size"x"$size"/apps
+-    done
++        substitute extra/macos/Info.plist $app/Contents/Info.plist \
++            --replace-fail '$CFBundleShortVersion$' '${finalAttrs.version}' \
++            --replace-fail '$CFBundleVersion$' '${finalAttrs.version}'
++
++        install -m 444 -D extra/macos/icons/Browsers.icns $app/Contents/Resources/Browsers.icns
++        cp -r resources/i18n resources/icons resources/repository $app/Contents/Resources
++
++        mv $out/bin/browsers $app/Contents/MacOS/Browsers
++        ln -s $app/Contents/MacOS/Browsers $out/bin/browsers
++      '';
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf --add-rpath ${
++      lib.makeLibraryPath [
++        fontconfig
++        libGL
++        libxkbcommon
++        wayland
++        libx11
++        libxcursor
++        libxi
++        libxrandr
++      ]
++    } $out/bin/browsers
+   '';
+ 
++  passthru.updateScript = _experimental-update-script-combinators.sequence [
++    (nix-update-script { })
++    (lib.getExe (writeShellApplication {
++      name = "browsers-update-skia";
++      runtimeInputs = [
++        curl
++        gnugrep
++        gnused
++        gnutar
++        gzip
++        jq
++        nix
++      ];
++      text = ''
++        pkgFile=${toString ./package.nix}
++
++        src=$(nix-build --no-out-link -A "$UPDATE_NIX_ATTR_PATH.src")
++        skiaVersion=$(grep -A1 '^name = "skia-bindings"$' "$src/Cargo.lock" | sed -nE 's/^version = "(.*)"$/\1/p')
++        skiaCommit=$(
++          curl -fsSL "https://static.crates.io/crates/skia-bindings/skia-bindings-$skiaVersion.crate" \
++            | tar -xzO "skia-bindings-$skiaVersion/.cargo_vcs_info.json" \
++            | jq -r '.git.sha1[:20]'
++        )
++        sed -i -E "s|/download/[^/]+/skia-binaries-[0-9a-f]+-|/download/$skiaVersion/skia-binaries-$skiaCommit-|" "$pkgFile"
++        url=$(sed -nE 's|^    url = "(https://github.com/rust-skia/.*)";$|\1|p' "$pkgFile")
++        hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url "$url")")
++        sed -i -E "\\|$url|{n;s|hash = \".*\"|hash = \"$hash\"|}" "$pkgFile"
++      '';
++    }))
++  ];
++
+   meta = {
+     description = "Open the right browser at the right time";
+     homepage = "https://browsers.software";
+     changelog = "https://github.com/Browsers-software/browsers/blob/${finalAttrs.version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
++    license = lib.licenses.OR [
++      lib.licenses.mit
++      lib.licenses.asl20
++    ];
+     maintainers = with lib.maintainers; [ ravenz46 ];
+     mainProgram = "browsers";
++    platforms = with lib.platforms; linux ++ darwin;
+   };
+ })
