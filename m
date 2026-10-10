@@ -1,23 +1,234 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: 0.1.2 -> 2.0.0
-Date: Wed, 07 Oct 2026 14:59:48 +0000
-Message-ID: <552802.rc4208511981@nixpkgs.nixlore.dev>
-In-Reply-To: <552802.rc4208339632@nixpkgs.nixlore.dev>
-References: <552802@nixpkgs.nixlore.dev> <552802.rc4208339632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 26.05] tesseract: 5.5.2 -> 5.5.3
+Date: Sat, 10 Oct 2026 17:29:39 +0000
+Message-ID: <552705.c6100263051@nixpkgs.nixlore.dev>
+In-Reply-To: <552705@nixpkgs.nixlore.dev>
+References: <552705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552802#discussion_r4208511981
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552705#issuecomment-6100263051
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -215,40 +112,18 @@
->  
->  - Support for the legacy U‐Boot image format has been removed from the initrd generators, as it is deprecated upstream and no longer used by any platform in Nixpkgs.
->  
-> -- `services.pid-fan-controller` no longer provides deep configuration rewriting and adheres now fully to RFC42.
-> +- `comodoro` has been updated from 0.1.2 to 2.0.0, which brings the breaking changes of both major releases; see the [upstream changelog](https://github.com/pimalaya/comodoro/blob/v2.0.0/CHANGELOG.md).
+## `nixpkgs-review` result
 
-Note moved to the nixpkgs release note, next to himalaya's one. Let me know if better to remove and I will do it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552705`
+Commit: `a787de6c9df670497ddc7f43973709f1724303ae`
+
+---
+### `x86_64-linux`
+
+  :x: 14 packages failed to build:
+
+- ccextractor
+- gscan2pdf
+- python314Packages.cardimpose
+- python314Packages.llm-pdf-to-images
+- python314Packages.pdf2docx
+- python314Packages.pymupdf
+- python314Packages.pymupdf4llm
+- python314Packages.pytikz-allefeld
+- python314Packages.svgdigitizer
+- scantpaper
+- tdarr
+- tdarr-node
+- tdarr-server
+- weblate
+
+  :white_check_mark: 77 packages built:
+
+- almanah
+- apvlv
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- babeldoc
+- browsr
+- cardimpose (python313Packages.cardimpose)
+- cat9-wrapped
+- censor
+- cosmic-reader
+- crow-translate
+- durden-wrapped
+- evolution
+- evolution-ews
+- evolutionWithPlugins
+- gimagereader
+- gimagereader-qt
+- gnome-frog
+- gradia
+- howdy
+- invoice2data
+- kcc
+- kdePackages.skanpage
+- kdePackages.spectacle
+- libretranslate (python313Packages.libretranslate)
+- linux-enable-ir-emitter
+- liteparse
+- lue
+- manga-cli
+- mcomix
+- newelle
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrodjvu
+- paperless-ngx
+- pdfsandwich
+- perlPackages.ImageOCRTesseract (perl5Packages.ImageOCRTesseract)
+- pgsrip
+- pipeworld-wrapped
+- plakativ
+- prio-wrapped
+- python313Packages.argos-translate-files
+- python313Packages.layoutparser
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-s3
+- python313Packages.llm-pdf-to-images
+- python313Packages.ocrmypdf_16
+- python313Packages.opencv4Full
+- python313Packages.paddleocr
+- python313Packages.pdf2docx
+- python313Packages.pymupdf
+- python313Packages.pymupdf4llm
+- python313Packages.pytesseract
+- python313Packages.pytikz-allefeld
+- python313Packages.svgdigitizer
+- python313Packages.tesserocr
+- python313Packages.unstructured-inference
+- python313Packages.videocr
+- python314Packages.layoutparser
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf_16
+- python314Packages.opencv4Full
+- python314Packages.pytesseract
+- python314Packages.tesserocr
+- python314Packages.unstructured-inference
+- python314Packages.videocr
+- rlama
+- spamassassin
+- termpdfpy
+- tesseract (tesseract5)
+- textsnatcher
+- tika
+- typ2docx
+- unstructured-api
+- xarcan
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_pdf_mupdf
+
+---
+
+Error logs: `x86_64-linux`
+
+ccextractor
+<pre>    inlined from &#x27;telxcc_dump_prev_page&#x27; at /build/source/src/lib_ccx/telxcc.c:519:2,
+    inlined from &#x27;telxcc_dump_prev_page&#x27; at /build/source/src/lib_ccx/telxcc.c:513:6:
+/nix/store/sr08dm9x0fsa1mrzjrlb3csdcmilsraz-glibc-2.42-100-dev/include/bits/stdio2.h:68:10: note: &#x27;__builtin___snprintf_chk&#x27; output between 4 and 6 bytes into a destination of size 4
+   68 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   69 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   70 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[73/84] Building C object lib_ccx/CMakeFiles/ccx.dir/dvb_subtitle_decoder.c.o
+In function &#x27;write_dvb_sub&#x27;,
+    inlined from &#x27;dvbsub_handle_display_segment&#x27; at /build/source/src/lib_ccx/dvb_subtitle_decoder.c:1742:2:
+/build/source/src/lib_ccx/dvb_subtitle_decoder.c:1666:27: warning: &#x27;region&#x27; may be used uninitialized [-Wmaybe-uninitialized]
+ 1666 |                 int ret = ocr_rect(ctx-&gt;ocr_ctx, rect, &amp;ocr_str, region-&gt;bgcolor, dec_ctx-&gt;ocr_quantmode);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/source/src/lib_ccx/dvb_subtitle_decoder.c: In function &#x27;dvbsub_handle_display_segment&#x27;:
+/build/source/src/lib_ccx/dvb_subtitle_decoder.c:1492:23: note: &#x27;region&#x27; was declared here
+ 1492 |         DVBSubRegion *region;
+      |                       ^~~~~~
+ninja: build stopped: subcommand failed.</pre>
+
+gscan2pdf
+<pre>t/91_critic.t ................................. skipped: Author test.  Set $ENV{TEST_AUTHOR} to a true value to run.
+t/99_pod.t ....................................
+t/99_pod.t .................................... 1/29
+
+t/99_pod.t .................................... ok
+
+Test Summary Report
+-------------------
+t/1601_import_DjVu.t                        (Wstat: 65280 (exited 255) Tests: 12 Failed: 1)
+  Failed test:  12
+  Non-zero exit status: 255
+  Parse errors: Bad plan.  You planned 11 tests but ran 12.
+t/1604_import_multipage_DjVu.t              (Wstat: 65280 (exited 255) Tests: 3 Failed: 1)
+  Failed test:  3
+  Non-zero exit status: 255
+  Parse errors: Bad plan.  You planned 2 tests but ran 3.
+Files=244, Tests=1178, 1061 wallclock secs ( 0.98 usr  0.31 sys + 279.41 cusr 57.38 csys = 338.08 CPU)
+Result: FAIL
+Failed 2/244 test programs. 2/1178 subtests failed.
+make: *** [Makefile:944: test_dynamic] Error 255</pre>
+
+python314Packages.pymupdf
+<pre>  File &quot;/nix/store/5as0ikbn8jasj3r6fc342gz0dy4yfds8-python3.14-pluggy-1.6.0/lib/python3.14/site-packages/pluggy/_manager.py&quot;, line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/5as0ikbn8jasj3r6fc342gz0dy4yfds8-python3.14-pluggy-1.6.0/lib/python3.14/site-packages/pluggy/_callers.py&quot;, line 167, in _multicall
+    raise exception
+  File &quot;/nix/store/5as0ikbn8jasj3r6fc342gz0dy4yfds8-python3.14-pluggy-1.6.0/lib/python3.14/site-packages/pluggy/_callers.py&quot;, line 121, in _multicall
+    res = hook_impl.function(*args)
+  File &quot;/nix/store/4kjw7wimriwl9fv7g4z0v1c98xgjm5zc-python3.14-pytest-9.0.3/lib/python3.14/site-packages/_pytest/python.py&quot;, line 166, in pytest_pyfunc_call
+    result = testfunction(**testargs)
+  File &quot;/build/source/tests/test_memory.py&quot;, line 98, in test_2791
+    assert ratio &gt;= 0.990 and ratio &lt; 1.027, f&#x27;{ratio=}&#x27;
+AssertionError: ratio=0.9049263064487056
+assert (0.9049263064487056 &gt;= 0.99)
+----------------------------- Captured stdout call -----------------------------
+Memory usage stat_type=&#x27;psutil&#x27;.
+ 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 295415808 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 294735872 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536 267329536
+first=295415808 last=267329536 ratio=0.9049263064487056
+=========================== short test summary info ============================
+FAILED tests/test_memory.py::test_2791 - AssertionError: ratio=0.9049263064487056
+=========== 1 failed, 386 passed, 16 deselected in 827.57s (0:13:47) ===========</pre>
+
+scantpaper
+<pre>    bgcol = style.get_background_color(Gtk.StateFlags.NORMAL)
+
+scantpaper/tests/test_simplelist.py::test_error
+  /build/source/scantpaper/simplelist.py:58: UserWarning: column type &#x27;new&#x27; has no &#x27;type&#x27; field; did you create a custom column type incorrectly?
+  limping along with &#x27;&lt;class &#x27;str&#x27;&gt;&#x27;
+    warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.15-final-0 _______________
+
+Coverage HTML written to dir htmlcov
+Required test coverage of 98% reached. Total coverage: 98.75%
+=========================== short test summary info ============================
+FAILED scantpaper/tests/test_1111_save_pdf.py::test_save_pdf_with_hocr - subprocess.CalledProcessError: Command &#x27;[&#x27;pdftotext&#x27;, &#x27;/build/tmp3n6wp1ya.p...
+FAILED scantpaper/tests/test_1162_save_multipage_pdf.py::test_save_multipage_pdf_as_ps - AssertionError: ran post-save hook
+FAILED scantpaper/tests/test_411_tesseract.py::test_tesseract_in_thread - AssertionError: Tesseract returned &quot;The&quot;
+FAILED scantpaper/tests/test_51_process_chain.py::test_process_chain - AssertionError: display callback called for import, rotate, unpaper, tesseract
+FAILED scantpaper/tests/test_51_process_chain.py::test_tesseract_in_process_chain - AssertionError: display callback called for import, rotate, tesseract
+= 5 failed, 923 passed, 1 skipped, 5 xfailed, 66 warnings in 501.60s (0:08:21) =</pre>
+
+weblate
+<pre>FAILED weblate/trans/tests/test_manage.py::RenameTest::test_move_component - weblate.vcs.base.RepositoryCommandError: fatal: upstream branch &#x27;&quot;refs/head...
+FAILED weblate/vcs/tests/test_vcs.py::VCSBitbucketServerTest::test_configure_remote - AssertionError: &#x27;&quot;+refs/heads/branch:refs/remotes/origin/branch&quot;&#x27; != &#x27;+refs...
+FAILED weblate/trans/tests/test_manage.py::RenameTest::test_rename_component - weblate.vcs.base.RepositoryCommandError: fatal: upstream branch &#x27;&quot;refs/head...
+FAILED weblate/vcs/tests/test_vcs.py::VCSBitbucketCloudTest::test_configure_remote - AssertionError: &#x27;&quot;+refs/heads/branch:refs/remotes/origin/branch&quot;&#x27; != &#x27;+refs...
+FAILED weblate/vcs/tests/test_vcs.py::VCSGerritTest::test_push_branch - weblate.vcs.base.RepositoryCommandError: Problem running &#x27;git remote update...
+FAILED weblate/vcs/tests/test_vcs.py::VCSGerritTest::test_push_branch_targets_gerrit_review_branch - AssertionError: &#x27;&quot;+refs/heads/review-branch:refs/remotes/gerrit/review-bran...
+FAILED weblate/vcs/tests/test_vcs.py::VCSPagureTest::test_configure_remote - AssertionError: &#x27;&quot;+refs/heads/branch:refs/remotes/origin/branch&quot;&#x27; != &#x27;+refs...
+FAILED weblate/vcs/tests/test_vcs.py::VCSGerritTest::test_push_commit - weblate.vcs.base.RepositoryCommandError: Problem running &#x27;git remote update...
+FAILED weblate/trans/tests/test_manage.py::RenameTest::test_rename_project - weblate.vcs.base.RepositoryCommandError: fatal: upstream branch &#x27;&quot;refs/head...
+==== 19 failed, 8126 passed, 720 skipped, 36 warnings in 807.12s (0:13:27) =====
+stopping postgresql
+waiting for server to shut down....2026-10-10 16:53:17.038 UTC [3543] LOG:  received fast shutdown request
+2026-10-10 16:53:17.045 UTC [3543] LOG:  aborting any active transactions
+2026-10-10 16:53:17.046 UTC [3543] LOG:  background worker &quot;logical replication launcher&quot; (PID 3549) exited with exit code 1
+2026-10-10 16:53:17.050 UTC [3544] LOG:  shutting down
+2026-10-10 16:53:17.053 UTC [3544] LOG:  checkpoint starting: shutdown immediate
+..........2026-10-10 16:53:27.277 UTC [3544] LOG:  checkpoint complete: wrote 5004 buffers (30.5%); 0 WAL file(s) added, 0 removed, 6 recycled; write=0.065 s, sync=9.647 s, total=10.227 s; sync files=1546, longest=0.020 s, average=0.007 s; distance=106543 kB, estimate=533107 kB; lsn=0/3AAA8888, redo lsn=0/3AAA8888
+2026-10-10 16:53:27.305 UTC [3543] LOG:  database system is shut down
+ done
+server stopped</pre>
