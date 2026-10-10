@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi: 3.263.0 -> 3.268.0
-Date: Fri, 09 Oct 2026 23:52:34 +0000
-Message-ID: <566778.merged.1791589954@nixpkgs.nixlore.dev>
-In-Reply-To: <566778@nixpkgs.nixlore.dev>
-References: <566778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codex: add voice support
+Date: Sat, 10 Oct 2026 03:58:35 +0000
+Message-ID: <566925.c6093531153@nixpkgs.nixlore.dev>
+In-Reply-To: <566925@nixpkgs.nixlore.dev>
+References: <566925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566778
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566925#issuecomment-6093531153
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4d44dc89bfa01e1f837eff0ca1d04255742273c.
+Unfortunately this PR gets a git conflict on every codex version bump, which happen very frequently. So I would appreciate if maintainers could work with me on getting the PR ready. Thanks in advance for any feedback.
