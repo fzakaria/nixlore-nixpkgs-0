@@ -1,49 +1,80 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd/networkd: explicitly include networkd config in /etc
-Date: Sat, 10 Oct 2026 21:32:27 +0000
-Message-ID: <572608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd/networkd: explicitly include networkd config in /etc
+Date: Sat, 10 Oct 2026 21:32:28 +0000
+Message-ID: <572608.patch.4b0bd5e2bd8b@nixpkgs.nixlore.dev>
+In-Reply-To: <572608@nixpkgs.nixlore.dev>
+References: <572608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572608/commits/4b0bd5e2bd8bf21c21ffe7ea2eca29022c851ce6
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now necessary because we removed a patch from systemd where we made it search in its own outPath.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is now necessary because we removed a patch from systemd where we
+made it search in its own outPath.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572608
-base-commit: 9f7732b101f3125bf4ceabbf52c0fc077182cab8
+ nixos/modules/system/boot/networkd.nix | 35 ++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 8168f0bf7762..afdf18438ec8 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -4207,7 +4207,7 @@ let
+   stage2Config =
+     let
+       cfg = config.systemd.network;
+-      unitFiles = mkUnitFiles "" cfg;
++      unitFiles = (mkUpstreamUnitFiles "" config.systemd.package) // (mkUnitFiles "" cfg);
+     in
+     mkMerge [
+       (commonConfig config)
+@@ -4289,7 +4289,8 @@ let
+ 
+       {
+         systemd.network.enable = mkDefault config.boot.initrd.network.enable;
+-        systemd.contents = mkUnitFiles "/etc/" cfg;
++        systemd.contents =
++          (mkUpstreamUnitFiles "/etc/" config.boot.initrd.systemd.package) // (mkUnitFiles "/etc/" cfg);
+ 
+         # Networkd link files are used early by udev to set up interfaces early.
+         # This must be done in stage 1 to avoid race conditions between udev and
+@@ -4345,6 +4346,36 @@ let
+       })
+     ];
+ 
++  upstreamUnits = [
++    "80-6rd-tunnel.link"
++    "80-6rd-tunnel.network"
++    "80-container-host0-tun.network"
++    "80-container-host0.network"
++    "80-container-vb.link"
++    "80-container-vb.network"
++    "80-container-ve.link"
++    "80-container-ve.network"
++    "80-container-vz.link"
++    "80-container-vz.network"
++    "80-namespace-ns-tun.link"
++    "80-namespace-ns-tun.network"
++    "80-namespace-ns.link"
++    "80-namespace-ns.network"
++    "80-vm-vt.link"
++    "80-vm-vt.network"
++    "80-wifi-adhoc.network"
++    "99-default.link"
++  ];
++
++  mkUpstreamUnitFiles =
++    prefix: systemd:
++    listToAttrs (
++      map (name: {
++        name = "${prefix}systemd/network/${name}";
++        value.source = "${systemd}/lib/systemd/network/${name}";
++      }) upstreamUnits
++    );
++
+ in
+ 
+ {
