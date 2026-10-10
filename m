@@ -1,37 +1,28 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: backport fix for CVE-2026-68742
-Date: Sat, 10 Oct 2026 12:02:14 +0000
-Message-ID: <572463.patch.da08e1727865@nixpkgs.nixlore.dev>
-In-Reply-To: <572463@nixpkgs.nixlore.dev>
-References: <572463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enochecker-core: 0.10.0 -> 0.13.0
+Date: Sat, 10 Oct 2026 12:02:30 +0000
+Message-ID: <572461.c6097282191@nixpkgs.nixlore.dev>
+In-Reply-To: <572461@nixpkgs.nixlore.dev>
+References: <572461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572463/commits/da08e1727865663920c3226a88e9d0875cb91a58
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572461#issuecomment-6097282191
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (Daybreak Blue)
----
- pkgs/by-name/ss/sssd/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ss/sssd/package.nix b/pkgs/by-name/ss/sssd/package.nix
-index 489f6eb38e45..2b4845820fb3 100644
---- a/pkgs/by-name/ss/sssd/package.nix
-+++ b/pkgs/by-name/ss/sssd/package.nix
-@@ -90,6 +90,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/SSSD/sssd/commit/ba207eab76ff5253662a763b9b6e9ea42f03d31b.patch?full_index=1";
-       hash = "sha256-55V8RfIcGF49GGebg+pgCLPU9MGY2S/7PaOGIqwNL0w=";
-     })
-+
-+    # Remove once a release containing this upstream fix is packaged.
-+    (fetchpatch2 {
-+      name = "CVE-2026-68742.patch";
-+      url = "https://github.com/SSSD/sssd/commit/db60088e31d9c0c51c12206f069c305c7f4288a4.patch?full_index=1";
-+      hash = "sha256-MOchRnq7/MMEzzGFXsfo3m36ljFTo6AIccjcyPwCb+0=";
-+    })
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572461`
+Commit: `639117c0634041a481d212595a2695aef4f9e606`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.enochecker-core
+- python314Packages.enochecker-core
