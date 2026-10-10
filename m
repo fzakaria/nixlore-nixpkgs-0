@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spglib: 2.7.0 -> 2.8.0
-Date: Sat, 10 Oct 2026 13:16:51 +0000
-Message-ID: <572485.patch.3a94319963f5@nixpkgs.nixlore.dev>
-In-Reply-To: <572485@nixpkgs.nixlore.dev>
-References: <572485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: 0.35.4 -> 0.35.6
+Date: Sat, 10 Oct 2026 13:22:44 +0000
+Message-ID: <572469.c6097945791@nixpkgs.nixlore.dev>
+In-Reply-To: <572469@nixpkgs.nixlore.dev>
+References: <572469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572485/commits/3a94319963f5f0ff465d0b3c1a8712c0ef0bf02e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572469#issuecomment-6097945791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spglib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@DimitarNestorov wants to merge this PR.
 
-diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
-index 83ec38c364ce..795e310a9f67 100644
---- a/pkgs/development/libraries/spglib/default.nix
-+++ b/pkgs/development/libraries/spglib/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spglib";
--  version = "2.7.0"; # N.B: if you change this, please update: pythonPackages.spglib
-+  version = "2.8.0"; # N.B: if you change this, please update: pythonPackages.spglib
- 
-   src = fetchFromGitHub {
-     owner = "spglib";
-     repo = "spglib";
-     rev = "v${version}";
--    hash = "sha256-RFvd/j/14YRIcQTpnYPx5edeF3zbHbi90jb32i3ZU/c=";
-+    hash = "sha256-lnD/tUY/fXxgOS/aB8tesTyLcqpOBzjZaMO2Kjznf1M=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: DimitarNestorov is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
