@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.23.4 -> 0.25.0
-Date: Sat, 10 Oct 2026 05:46:35 +0000
-Message-ID: <566371.merged.1791611195@nixpkgs.nixlore.dev>
-In-Reply-To: <566371@nixpkgs.nixlore.dev>
-References: <566371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifi-endpoint: init at 1.0.4-20; nixos/unifi-endpoint: init
+Date: Sat, 10 Oct 2026 08:27:08 +0000
+Message-ID: <566483.c6095670579@nixpkgs.nixlore.dev>
+In-Reply-To: <566483@nixpkgs.nixlore.dev>
+References: <566483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566371
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566483#issuecomment-6095670579
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 716a763b0e672cb8c04555b01f94df6e9bc33ded.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7735
