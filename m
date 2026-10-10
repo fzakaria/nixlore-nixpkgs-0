@@ -1,31 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.164 -> 0.2.165
-Date: Sat, 10 Oct 2026 09:49:13 +0000
-Message-ID: <572381.c6096279096@nixpkgs.nixlore.dev>
-In-Reply-To: <572381@nixpkgs.nixlore.dev>
-References: <572381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.influxdb: init at 13.1.7
+Date: Sat, 10 Oct 2026 09:51:32 +0000
+Message-ID: <572149.merged.1791625892@nixpkgs.nixlore.dev>
+In-Reply-To: <572149@nixpkgs.nixlore.dev>
+References: <572149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572381#issuecomment-6096279096
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572149
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572381`
-Commit: `517602aab194e377661ff3151fe21754bd1a4ba9`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- pentestgpt
-- python314Packages.claude-agent-sdk
-- python314Packages.openinference-instrumentation-claude-agent-sdk
-- python313Packages.claude-agent-sdk
-- python313Packages.openinference-instrumentation-claude-agent-sdk
+Merged into master as 7e0fcbf81900341b7b056f49bc1f68650f74b78c.
