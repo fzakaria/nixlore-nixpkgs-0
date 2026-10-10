@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: 0.60.1 -> 0.61.1
-Date: Sat, 10 Oct 2026 17:33:06 +0000
-Message-ID: <572547.c6100293902@nixpkgs.nixlore.dev>
-In-Reply-To: <572547@nixpkgs.nixlore.dev>
-References: <572547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-{bin,metal}: 0.32.0 -> 0.32.4
+Date: Sat, 10 Oct 2026 17:34:22 +0000
+Message-ID: <572522.rc4238572514@nixpkgs.nixlore.dev>
+In-Reply-To: <572522.patch.4c08d9dd4f28@nixpkgs.nixlore.dev>
+References: <572522@nixpkgs.nixlore.dev> <572522.patch.4c08d9dd4f28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572547#issuecomment-6100293902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572522#discussion_r4238572514
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/mlx/bin.nix b/pkgs/development/python-modules/mlx/bin.nix
+> @@ -83,6 +84,18 @@ buildPythonPackage (finalAttrs: {
+>        src = finalAttrs.passthru.srcs.testSource;
+>      }).mlxTest;
+>  
+> +  # Check that mlx and mlx-metal can be combined with python.withPackages.
+> +  # In 0.32.0, both wheels shipped the same Python modules, but their generated
+> +  # .pyc files embedded different store paths and collided when building the environment.
+> +  passthru.tests.pythonEnv =
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+Cool!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[Makes me wonder](https://github.com/NixOS/nixpkgs/pull/572557) why we wouldn't want it for all python packages. Evidently import check is not catching all we want.
