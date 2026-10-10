@@ -1,58 +1,41 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psutil: disable `heap_info` test for all python versions
-Date: Sat, 10 Oct 2026 18:49:39 +0000
-Message-ID: <572574.patch.b0952bdfba84@nixpkgs.nixlore.dev>
-In-Reply-To: <572574@nixpkgs.nixlore.dev>
-References: <572574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.debugpy: fix tests on darwin
+Date: Sat, 10 Oct 2026 18:52:02 +0000
+Message-ID: <572564.c6101003626@nixpkgs.nixlore.dev>
+In-Reply-To: <572564@nixpkgs.nixlore.dev>
+References: <572564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572574/commits/b0952bdfba8461d7c321977ff3ca2b0bb7ef7529
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572564#issuecomment-6101003626
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This failure has now also been observed for Python 3.13 [1]. This test
-is probably simply too unreliable on `aarch64-linux` to be useful for
-us.
+## `nixpkgs-review` result
 
-Running `python -c "import psutil; print(psutil.heap_info())"` multiple
-times gives inconsistent results on `aarch64-linux`, including frequent
-zeros for `mmap_used`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[1] https://hydra.nixos.org/build/348783552
+Command: `nixpkgs-review pr 572564 --package python314Packages.debugpy`
+Commit: `35528fefb6d9e7a8ce750b5f1725d7cf08d86351`
+
 ---
- pkgs/development/python-modules/psutil/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 20308a844428..23ddd1f76e28 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
- 
-   # build-system
-   setuptools,
-@@ -72,13 +71,11 @@ buildPythonPackage (finalAttrs: {
-     "user"
-     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
-   ]
--  ++
--    lib.optionals ((pythonOlder "3.13") && stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
--      [
--        # Asserts that glibc holds live mmap'ed chunks, which depends on the allocation pattern.
--        # Fails with python312 on aarch64-linux: assert 0 > 0 (mmap_used)
--        "test_heap_info"
--      ];
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # Asserts that glibc holds live mmap'ed chunks, which depends on the allocation pattern.
-+    # Fails on aarch64-linux: assert 0 > 0 (mmap_used)
-+    "test_heap_info"
-+  ];
- 
-   preCheck = ''
-     rm -rf psutil
+  :white_check_mark: 1 package built:
+
+- python314Packages.debugpy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python314Packages.debugpy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python314Packages.debugpy
