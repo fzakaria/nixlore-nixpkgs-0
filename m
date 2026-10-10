@@ -1,63 +1,82 @@
-From: "kinnrai" <kinnrai@users.noreply.github.com>
+From: "kinnrai" <me@kinnrai.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlx-{bin,metal}: 0.32.0 -> 0.32.4
-Date: Sat, 10 Oct 2026 15:26:03 +0000
-Message-ID: <572522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlx-{bin,metal}: 0.32.0 -> 0.32.4
+Date: Sat, 10 Oct 2026 15:26:04 +0000
+Message-ID: <572522.patch.4c08d9dd4f28@nixpkgs.nixlore.dev>
+In-Reply-To: <572522@nixpkgs.nixlore.dev>
+References: <572522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572522/commits/4c08d9dd4f28392426f01302ce7a56f403348cf8
 X-GitHub-Login: kinnrai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for `python3Packages.mlx-bin` and `python3Packages.mlx-metal`.
-
-The 0.32.0 MLX and Metal wheels contain duplicate Python modules.
-Their generated `.pyc` files embed different Nix store paths, causing
-file conflicts when combined with `python.withPackages`.
-
-Version 0.32.2 includes the upstream wheel packaging fix
-(https://github.com/ml-explore/mlx/pull/3818), which removes these
-duplicate modules from the Metal wheel.
-
-Add a regression test that builds the combined Python environment
-and checks imports.
-
-Changelog: https://github.com/ml-explore/mlx/releases/tag/v0.32.2
-Diff: https://github.com/ml-explore/mlx/compare/v0.32.0...v0.32.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add a Python environment test to catch wheel file collisions.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572522
-base-commit: 1c1180e0eac74dce2bd23bed6f9f80bb331359d4
+ pkgs/development/python-modules/mlx/bin.nix        |  5 +++++
+ .../python-modules/mlx/wheel-sources.nix           | 14 +++++++-------
+ 2 files changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mlx/bin.nix b/pkgs/development/python-modules/mlx/bin.nix
+index d87bc0c55a8e..45637dd8518a 100644
+--- a/pkgs/development/python-modules/mlx/bin.nix
++++ b/pkgs/development/python-modules/mlx/bin.nix
+@@ -82,6 +82,11 @@ buildPythonPackage (finalAttrs: {
+       src = finalAttrs.passthru.srcs.testSource;
+     }).mlxTest;
+ 
++  # Check that mlx and mlx-metal can be combined with python.withPackages.
++  # In 0.32.0, both wheels shipped the same Python modules, but their generated
++  # .pyc files embedded different store paths and collided when building the environment.
++  passthru.tests.pythonEnv = python.withPackages (_: [ finalAttrs.finalPackage ]);
++
+   meta = {
+     description = "Prebuilt MLX wheel for Apple silicon with Metal runtime";
+     homepage = "https://github.com/ml-explore/mlx";
+diff --git a/pkgs/development/python-modules/mlx/wheel-sources.nix b/pkgs/development/python-modules/mlx/wheel-sources.nix
+index 6392b0cdb2a7..7d5aa21e30a3 100644
+--- a/pkgs/development/python-modules/mlx/wheel-sources.nix
++++ b/pkgs/development/python-modules/mlx/wheel-sources.nix
+@@ -1,34 +1,34 @@
+ {
+-  version = "0.32.0";
++  version = "0.32.4";
+   # Hash of the upstream source used for examples and benchmarks matching the wheel version.
+-  testSourceHash = "sha256-yHpTyRf9FOPbdyDWSM7b6VC72STnUpgCMLbDxLbdaqs=";
++  testSourceHash = "sha256-Bs8c1+GvJuUsrB/KrW6Sjfe8noS8P+M7dwBQY0XJtaU=";
+ 
+   mlx = {
+     "3.13-aarch64-darwin" = {
+       platform = "macosx_14_0_arm64";
+       dist = "cp313";
+-      hash = "sha256-q7eG7h6WOHWb6CWDIi/H0JxWUO+QrSt8XafRkxqGdtw=";
++      hash = "sha256-xzdfLWrNjHL0E9AYJmrgY4fLnKqzH0dfP/HFYAp8tMU=";
+     };
+     "3.14-aarch64-darwin" = {
+       platform = "macosx_14_0_arm64";
+       dist = "cp314";
+-      hash = "sha256-LuebH4wsKjKa/JXs59zgvnmNQ/PedxpjcNK5+XArvZo=";
++      hash = "sha256-8ebvRB4eLOVBWQIqj6VZf46k96zyeHUgScT3dLvQUB0=";
+     };
+   };
+ 
+   mlx-metal = {
+     "14" = {
+       platform = "macosx_14_0_arm64";
+-      hash = "sha256-W2SyCsJLDEAfSJ3gHoIJ7cTTchJSAfGTFObznjhTIqo=";
++      hash = "sha256-gBmy22IlmSZ9ZswWiy8Nv1r5KXkKbDs5E+AOq8QqeUc=";
+     };
+     "15" = {
+       platform = "macosx_15_0_arm64";
+-      hash = "sha256-G9lKHOWwOgyJh3Gj51nwEkMAxqtRVRJ5BqHVCx8/zxk=";
++      hash = "sha256-nwo8wm2JckQ02WhJMvxvPk6DZp0qiV2FjtLIpV64Tos=";
+     };
+     # Includes NAX kernels for supported GPUs running macOS 26.2 or newer.
+     "26" = {
+       platform = "macosx_26_0_arm64";
+-      hash = "sha256-OvdqSY2EgE9mEZgASZ+dFD19/7CHig3Q18KEblhWX9c=";
++      hash = "sha256-UU35LUGiholdJWS0sY9NpFCWvXpKDEfhBC80WtWn+TY=";
+     };
+   };
+ }
