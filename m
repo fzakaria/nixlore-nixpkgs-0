@@ -1,34 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidequest: 0.10.42 -> 1.4.1
-Date: Sat, 10 Oct 2026 17:10:46 +0000
-Message-ID: <572550.c6100083373@nixpkgs.nixlore.dev>
-In-Reply-To: <572550@nixpkgs.nixlore.dev>
-References: <572550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bosh-cli: 7.10.7 -> 7.10.8
+Date: Sat, 10 Oct 2026 17:13:35 +0000
+Message-ID: <572551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572550#issuecomment-6100083373
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #547788.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 572550`
-Commit: [`8e24a04ba4ec37f05fc627a1d49c9d1f8a19c273`](https://github.com/NixOS/nixpkgs/commit/8e24a04ba4ec37f05fc627a1d49c9d1f8a19c273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8e24a04ba4ec37f05fc627a1d49c9d1f8a19c273..pull/572550/head))
-Merge: [`46c5b507452da64b818811f7b1708f6639f254cf`](https://github.com/NixOS/nixpkgs/commit/46c5b507452da64b818811f7b1708f6639f254cf)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @liamthexpl0rer (119797945)
-Logs: https://github.com/liamthexpl0rer/nixpkgs-review-gha/actions/runs/38070532768/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- sidequest
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/572551
+base-commit: cd8be4eb5035c5f01d66a15cd73bf14c56e3116d
