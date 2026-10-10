@@ -1,21 +1,19 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gravit: drop
-Date: Sat, 10 Oct 2026 15:53:50 +0000
-Message-ID: <571717.rc4238225485@nixpkgs.nixlore.dev>
-In-Reply-To: <571717.rc4237955651@nixpkgs.nixlore.dev>
-References: <571717@nixpkgs.nixlore.dev> <571717.rc4237955651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.7.13 -> 3.7.14
+Date: Sat, 10 Oct 2026 15:58:01 +0000
+Message-ID: <571822.r5479726462@nixpkgs.nixlore.dev>
+In-Reply-To: <571822@nixpkgs.nixlore.dev>
+References: <571822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571717#discussion_r4238225485
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571822#pullrequestreview-5479726462
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gravit/package.nix b/pkgs/by-name/gr/gravit/package.nix
-> @@ -11,7 +11,7 @@
->    libGLU,
->    libGL,
->    libpng,
+Approved.
 
-Will fix in ~1hr, thanks for the review.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: djds <djds@users.noreply.github.com>
