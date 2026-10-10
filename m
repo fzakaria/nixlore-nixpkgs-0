@@ -1,88 +1,24 @@
-From: "Dmitry Bogatov" <kaction.cc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt: sha256 -> hash for fetchFromGitea
-Date: Sat, 10 Oct 2026 16:19:20 +0000
-Message-ID: <572535.patch.b73818f50c59@nixpkgs.nixlore.dev>
-In-Reply-To: <572535@nixpkgs.nixlore.dev>
-References: <572535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 154.0.4258.62 -> 155.0.4283.45
+Date: Sat, 10 Oct 2026 16:20:16 +0000
+Message-ID: <572536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572535/commits/b73818f50c59a844ce23cb952da3a92966ccb0be
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572536
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ref: nixos/nixpkgs#325892
----
- pkgs/by-name/fi/fileshare/package.nix | 2 +-
- pkgs/by-name/ju/justify/package.nix   | 2 +-
- pkgs/by-name/le/lenpaste/package.nix  | 2 +-
- pkgs/by-name/pi/pict-rs/package.nix   | 2 +-
- pkgs/by-name/te/tea/package.nix       | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #571828.
 
-diff --git a/pkgs/by-name/fi/fileshare/package.nix b/pkgs/by-name/fi/fileshare/package.nix
-index d100bd763575..1fc0808156f9 100644
---- a/pkgs/by-name/fi/fileshare/package.nix
-+++ b/pkgs/by-name/fi/fileshare/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "Public";
-     repo = "fileshare";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-00MxPivZngQ2I7Hopz2MipJFnbvSZU0HF2wZucmEWQ4=";
-+    hash = "sha256-00MxPivZngQ2I7Hopz2MipJFnbvSZU0HF2wZucmEWQ4=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/ju/justify/package.nix b/pkgs/by-name/ju/justify/package.nix
-index 1816dcc92f8b..e17d41c155d5 100644
---- a/pkgs/by-name/ju/justify/package.nix
-+++ b/pkgs/by-name/ju/justify/package.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "jns";
-     repo = "justify";
-     rev = "0d397c20ed921c8e091bf18e548d174e15810e62";
--    sha256 = "sha256-406OhJt2Ila/LIhfqJXhbFqFxJJiRyMVI4/VK8Y43kc=";
-+    hash = "sha256-406OhJt2Ila/LIhfqJXhbFqFxJJiRyMVI4/VK8Y43kc=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/le/lenpaste/package.nix b/pkgs/by-name/le/lenpaste/package.nix
-index 4ef83af12963..71584d7e5171 100644
---- a/pkgs/by-name/le/lenpaste/package.nix
-+++ b/pkgs/by-name/le/lenpaste/package.nix
-@@ -13,7 +13,7 @@ buildGoModule (finalAttrs: {
-     owner = "root";
-     repo = "lenpaste";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-d+FjfEbInlxUllWIoVLwQRdRWjxBLTpNHYn+oYU3fBc=";
-+    hash = "sha256-d+FjfEbInlxUllWIoVLwQRdRWjxBLTpNHYn+oYU3fBc=";
-   };
- 
-   vendorHash = "sha256-PL0dysBn1+1BpZWFW/EUFJtqkabt+XN00YkAz8Yf2LQ=";
-diff --git a/pkgs/by-name/pi/pict-rs/package.nix b/pkgs/by-name/pi/pict-rs/package.nix
-index 5bdf1e096728..2506fdcb373e 100644
---- a/pkgs/by-name/pi/pict-rs/package.nix
-+++ b/pkgs/by-name/pi/pict-rs/package.nix
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "asonix";
-     repo = "pict-rs";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-jKUDrYBGaWyumnlzMyj+oC41rx8kVnkkUxixSCwFp3Y=";
-+    hash = "sha256-jKUDrYBGaWyumnlzMyj+oC41rx8kVnkkUxixSCwFp3Y=";
-   };
- 
-   cargoHash = "sha256-W4Bj+juON8mPyXDHgFpTBBFOvQlmYIKihXHBHwelah4=";
-diff --git a/pkgs/by-name/te/tea/package.nix b/pkgs/by-name/te/tea/package.nix
-index ed5e1297e728..a8fe85f314ec 100644
---- a/pkgs/by-name/te/tea/package.nix
-+++ b/pkgs/by-name/te/tea/package.nix
-@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
-     owner = "gitea";
-     repo = "tea";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-wAs0L3UOwsyElrQ9n5BKV8rDZHzj42xL11HT1CFre8k=";
-+    hash = "sha256-wAs0L3UOwsyElrQ9n5BKV8rDZHzj42xL11HT1CFre8k=";
-   };
- 
-   vendorHash = "sha256-QzJai1AmdXz5pYg1SEEFOetWJkkUhDZoQbJkhkz8UD4=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572536
+base-commit: cd8be4eb5035c5f01d66a15cd73bf14c56e3116d
