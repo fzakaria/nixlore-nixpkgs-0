@@ -1,42 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-conduit: 0.10.14 -> 0.10.15
-Date: Sat, 10 Oct 2026 03:20:34 +0000
-Message-ID: <572335.patch.f19294baeb67@nixpkgs.nixlore.dev>
-In-Reply-To: <572335@nixpkgs.nixlore.dev>
-References: <572335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yb: 0.4.2 -> 0.5.2
+Date: Sat, 10 Oct 2026 03:29:14 +0000
+Message-ID: <572336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572335/commits/f19294baeb670c8b5d88fa55886e2d764fd643e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572336
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-conduit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update `yb` (secure blob storage on a YubiKey) to 0.5.2.
+Changelog: https://github.com/douzebis/yb/blob/v0.5.2/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
-index f03587fb25c7..ab8556ab79b5 100644
---- a/pkgs/by-name/ma/matrix-conduit/package.nix
-+++ b/pkgs/by-name/ma/matrix-conduit/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-conduit";
--  version = "0.10.14";
-+  version = "0.10.15";
- 
-   src = fetchFromGitLab {
-     owner = "famedly";
-     repo = "conduit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A7Gryk1ZWDu751n3rBfv9HUTiokoGhBol/ve9mWwRjA=";
-+    hash = "sha256-bwe7lycOvEt9YCkDIeHctHpl5KZbHnSvvLG9lFAHEXs=";
-   };
- 
--  cargoHash = "sha256-afYD2cR6VyFSa1M33ktuNcg2/r/Ag3HNKSz95gRCwuE=";
-+  cargoHash = "sha256-9p8aC4pqxjuA+0EDlsv5QSwjU2QxE3mqu5ZwLpbZ2nY=";
- 
-   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
-   preBuild = ''
+Highlights of 0.5.x: a guided `yb format` (asks before writing anything), a
+YubiKey health report in `yb fsck`, `yb rotate-management-key`, support for
+YubiKey firmware 5.7+ (AES-192 management key; 0.4.2 failed on those keys),
+and interruption-safe management key changes.  One behavior change: bare
+`yb format` run from a terminal is now interactive; scripts should use
+`yb format --yes` (unchanged without a terminal).  See the changelog's
+upgrade notes.
+
+Packaging changes:
+
+- `nixosTests.yb` now really exercises the PC/SC path.  Until now, its
+  `hardware_piv_tests` skipped silently and were reported as passing: the
+  VM listed `vsmartcard-vpcd` in `services.pcscd.plugins`, which does not
+  load it (it is a serial-style driver, configured through `reader.conf`),
+  and the upstream harness could not start its emulated card.  The VM now
+  uses `services.vsmartcard-vpcd.enable`, upstream fixed the harness, and
+  `YB_REQUIRE_VSC=1` makes a missing vpcd a failure instead of a skip.
+- `ybPivHarnessTests`: the tier-2 tests are now binaries of the
+  `yb-piv-harness` crate, so the derivation uses the default build and
+  install phases: no custom `buildPhase`/`installPhase`, no `find`, as
+  suggested in the review of the previous update (#514826).  It reuses the
+  package's `cargoDeps` instead of fetching the dependencies again.
+- `rustPlatform.bindgenHook` replaces the hand-set `LIBCLANG_PATH` and
+  `BINDGEN_EXTRA_CLANG_ARGS`.
+- The test fixtures are embedded at compile time (`include_str!` in
+  `yb-core`) instead of read from the source tree at run time:
+  `testFixtures` and `YB_FIXTURE_DIR` are gone (in `package.nix`,
+  `nixos/tests/yb.nix` and `nixos/tests/all-tests.nix`).
+- `nixosTests.yb` passes `--test-threads=1`: the test binaries use
+  `libtest-mimic`, which does not read `RUST_TEST_THREADS`.
+- `meta.changelog` points to `CHANGELOG.md`; `longDescription` updated.
+
+Upstream builds and tests this exact recipe (staged in the repository's
+`nixpkgs/` directory) in its CI, including the NixOS VM test.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - (aarch64-linux and aarch64-darwin: built and tested by upstream CI with
+    this recipe, against nixos-unstable rather than master.)
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## AI disclosure
+
+This update was prepared with Claude Code (Claude Opus 5.5): the packaging
+changes, the commit message and this description were drafted with it and
+reviewed by me, the maintainer, who is responsible for them.  The commit
+carries an `Assisted-by:` trailer.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572336
+base-commit: 6b60f9a36961645ff43059bcd8ab220153ef5e6f
