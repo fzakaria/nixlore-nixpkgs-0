@@ -1,55 +1,53 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] .github/PULL_REQUEST_TEMPLATE: reorder checkboxes
-Date: Sat, 10 Oct 2026 23:23:00 +0000
-Message-ID: <572612.c6103276484@nixpkgs.nixlore.dev>
-In-Reply-To: <572612@nixpkgs.nixlore.dev>
-References: <572612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-odoc: set excludeBrokenTreeSitterJson
+Date: Sat, 10 Oct 2026 23:24:29 +0000
+Message-ID: <572626.c6103287770@nixpkgs.nixlore.dev>
+In-Reply-To: <572626@nixpkgs.nixlore.dev>
+References: <572626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572612#issuecomment-6103276484
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572626#issuecomment-6103287770
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```patch
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 274e26448b8e..13698262487a 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -20,8 +20,8 @@ For new packages please briefly describe the package or provide a link to its ho
-   - [ ] [Package tests] at `passthru.tests`.
-   - [ ] [NixOS tests] in [nixos/tests].
-   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
--- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - Nixpkgs Release Notes
-   - [ ] Package update: when the change is major or breaking.
- - NixOS Release Notes
-```
+## :white_check_mark: `nixpkgs-review` result
 
-or 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-```patch
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 274e26448b8e..928559f34340 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -16,12 +16,12 @@ For new packages please briefly describe the package or provide a link to its ho
-   - [ ] x86_64-linux
-   - [ ] aarch64-linux
-   - [ ] aarch64-darwin
-+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - Tested, as applicable:
-   - [ ] [Package tests] at `passthru.tests`.
-   - [ ] [NixOS tests] in [nixos/tests].
-   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
- - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
--- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - Nixpkgs Release Notes
-   - [ ] Package update: when the change is major or breaking.
- - NixOS Release Notes
-```
+Command: `nixpkgs-review pr 572626`
+Commit: [`e1f1a4216189e008bd45ee8f6c3330f2dee933a5`](https://github.com/NixOS/nixpkgs/commit/e1f1a4216189e008bd45ee8f6c3330f2dee933a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1f1a4216189e008bd45ee8f6c3330f2dee933a5..pull/572626/head))
+Merge: [`1ea4e7a415b7e33acb54b2ab90d0cd0091df5eed`](https://github.com/NixOS/nixpkgs/commit/1ea4e7a415b7e33acb54b2ab90d0cd0091df5eed)
 
-?
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38094518396/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-odoc
+- python314Packages.tree-sitter-grammars.tree-sitter-odoc
+- python313Packages.tree-sitter-grammars.tree-sitter-odoc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- diffsitter
+- tree-sitter-grammars.tree-sitter-odoc
+- python314Packages.tree-sitter-grammars.tree-sitter-odoc
+- python313Packages.tree-sitter-grammars.tree-sitter-odoc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- diffsitter
+- python313Packages.tree-sitter-grammars.tree-sitter-odoc
+- python314Packages.tree-sitter-grammars.tree-sitter-odoc
+- tree-sitter-grammars.tree-sitter-odoc
