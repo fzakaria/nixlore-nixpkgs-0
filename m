@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2026-08-06 -> 0-unstable-2026-10-17
-Date: Sat, 10 Oct 2026 21:50:30 +0000
-Message-ID: <570847.rc4239326744@nixpkgs.nixlore.dev>
-In-Reply-To: <570847.patch.f8c7973f202a@nixpkgs.nixlore.dev>
-References: <570847@nixpkgs.nixlore.dev> <570847.patch.f8c7973f202a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{corallium,copier-template-tester}: 2.1.1 -> 2.4.0, 2.2.0 -> 3.0.0
+Date: Sat, 10 Oct 2026 22:00:35 +0000
+Message-ID: <570856.c6102630546@nixpkgs.nixlore.dev>
+In-Reply-To: <570856@nixpkgs.nixlore.dev>
+References: <570856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570847#discussion_r4239326744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570856#issuecomment-6102630546
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fz/fzf-git-sh/package.nix b/pkgs/by-name/fz/fzf-git-sh/package.nix
-> @@ -20,62 +20,71 @@
-> [...]
-> +    hash = "sha256-pu3qAtY/M5IPfRHGKhC1rFscSCBvgnjaD2KlAXbZ8L0=";
->    };
->  
->    dontBuild = true;
->    doInstallCheck = true;
->  
->    postPatch = ''
->      sed -i \
+## `nixpkgs-review` result
 
-We really cannot use substituteInPlace here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570856`
+Commit: `62e4eb77d188ee490a4e50c4eec35807dc75be31`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.corallium
+- python313Packages.corallium
+- python314Packages.copier-template-tester
+- python313Packages.copier-template-tester
