@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-credential-helpers: 0.9.9 -> 0.9.12
-Date: Sat, 10 Oct 2026 00:52:29 +0000
-Message-ID: <572299.patch.5287f34ed968@nixpkgs.nixlore.dev>
-In-Reply-To: <572299@nixpkgs.nixlore.dev>
-References: <572299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.30.0 -> 1.31.1
+Date: Sat, 10 Oct 2026 00:52:38 +0000
+Message-ID: <572292.c6091842980@nixpkgs.nixlore.dev>
+In-Reply-To: <572292@nixpkgs.nixlore.dev>
+References: <572292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572299/commits/5287f34ed968c4bef13cceec5bb8f92b82d2786b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572292#issuecomment-6091842980
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docker-credential-helpers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/docker-credential-helpers/package.nix b/pkgs/by-name/do/docker-credential-helpers/package.nix
-index c46f352cbf1b..c7cf6e8a2ea1 100644
---- a/pkgs/by-name/do/docker-credential-helpers/package.nix
-+++ b/pkgs/by-name/do/docker-credential-helpers/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "docker-credential-helpers";
--  version = "0.9.9";
-+  version = "0.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "docker-credential-helpers";
-     tag = "v${version}";
--    hash = "sha256-qrcAMuQxAZE+F5xyTbaUFo4qVDqV/WMS9cO+Vsn7zU8=";
-+    hash = "sha256-s0tsJz0hTO+uqNEVp4Itr7THWrBK/6swn1I5GQskp+Q=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8d5c5bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/8d5c5bd327a182770c4c97f91d7e5c36455803d4))
+
+Command: `nixpkgs-review pr 572292`
+Commit: [`bd5b975b4c5b66172a79b7f9b5e03b7adda28f3e`](https://github.com/NixOS/nixpkgs/commit/bd5b975b4c5b66172a79b7f9b5e03b7adda28f3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd5b975b4c5b66172a79b7f9b5e03b7adda28f3e..pull/572292/head))
+Merge: [`84576110706c8b10c8ff96337ec84f1b732b65ab`](https://github.com/NixOS/nixpkgs/commit/84576110706c8b10c8ff96337ec84f1b732b65ab)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/38009814147/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package still failing to build (also failed on master):
+
+- qui
