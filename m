@@ -1,15 +1,15 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages: Migrate to rocm-systems/rocm-libraries monorepos
-Date: Tue, 06 Oct 2026 19:08:37 +0000
-Message-ID: <500021.closed.1791313717@nixpkgs.nixlore.dev>
-In-Reply-To: <500021@nixpkgs.nixlore.dev>
-References: <500021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] triangle: init at 1.6 and octavePackages.femoctave: init at 2.1.8
+Date: Sat, 10 Oct 2026 15:54:37 +0000
+Message-ID: <499569.c6099366808@nixpkgs.nixlore.dev>
+In-Reply-To: <499569@nixpkgs.nixlore.dev>
+References: <499569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500021
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499569#issuecomment-6099366808
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I fixed a merge conflict
