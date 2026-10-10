@@ -1,85 +1,48 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] awscli2: modernize
-Date: Sat, 10 Oct 2026 13:23:01 +0000
-Message-ID: <572486.patch.18ff142f92fc@nixpkgs.nixlore.dev>
-In-Reply-To: <572486@nixpkgs.nixlore.dev>
-References: <572486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stratisd: enable on all linux platforms
+Date: Sat, 10 Oct 2026 13:23:53 +0000
+Message-ID: <572487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572486/commits/18ff142f92fc7f42b9b7f622753fb1e92786ca6e
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572487
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awscli2/package.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index d17e70e4da48..1f65a0d73eb2 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -8,8 +8,7 @@
-   fetchpatch,
-   installShellFiles,
-   nix-update-script,
--  testers,
--  awscli2,
-+  versionCheckHook,
-   addBinToPathHook,
-   writableTmpDirAsHomeHook,
-   cacert,
-@@ -53,7 +52,7 @@ let
-   };
- 
- in
--py.pkgs.buildPythonApplication rec {
-+py.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "awscli2";
-   version = "2.38.1"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
-@@ -61,7 +60,7 @@ py.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-GE8QpUdFmd1QqhtDwcVxGVcrGQH6ktXWlP8hVQiy7tc=";
-   };
- 
-@@ -189,6 +188,9 @@ py.pkgs.buildPythonApplication rec {
-     "awscli"
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   passthru = {
-     python = py; # for aws_shell
-     updateScript = nix-update-script {
-@@ -198,17 +200,12 @@ py.pkgs.buildPythonApplication rec {
-         "^(2\\..*)"
-       ];
-     };
--    tests.version = testers.testVersion {
--      package = awscli2;
--      command = "aws --version";
--      inherit version;
--    };
-   };
- 
-   meta = {
-     description = "Unified tool to manage your AWS services";
-     homepage = "https://aws.amazon.com/cli/";
--    changelog = "https://github.com/aws/aws-cli/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/aws/aws-cli/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       davegallant
-@@ -217,4 +214,4 @@ py.pkgs.buildPythonApplication rec {
-     ];
-     mainProgram = "aws";
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572487
+base-commit: 30ca09c55b5edfd65d70c8240095b67af7736f00
