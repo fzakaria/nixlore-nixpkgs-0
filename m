@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buteo-syncfw: 0.11.11 -> 0.11.12
-Date: Sat, 10 Oct 2026 15:19:02 +0000
-Message-ID: <572520.patch.1b9a5d2557c4@nixpkgs.nixlore.dev>
-In-Reply-To: <572520@nixpkgs.nixlore.dev>
-References: <572520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: 1.551.2 -> 1.552.0
+Date: Sat, 10 Oct 2026 15:21:02 +0000
+Message-ID: <572506.c6099027959@nixpkgs.nixlore.dev>
+In-Reply-To: <572506@nixpkgs.nixlore.dev>
+References: <572506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572520/commits/1b9a5d2557c4b9e23ca6776c52daca3c694804de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572506#issuecomment-6099027959
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buteo-syncfw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@arunoruto wants to merge this PR.
 
-diff --git a/pkgs/by-name/bu/buteo-syncfw/package.nix b/pkgs/by-name/bu/buteo-syncfw/package.nix
-index fcfce62754b1..68a7c1f4ec8d 100644
---- a/pkgs/by-name/bu/buteo-syncfw/package.nix
-+++ b/pkgs/by-name/bu/buteo-syncfw/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buteo-syncfw";
--  version = "0.11.11";
-+  version = "0.11.12";
- 
-   outputs = [
-     "out"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "sailfishos";
-     repo = "buteo-syncfw";
-     tag = finalAttrs.version;
--    hash = "sha256-t69jUOTCyVWlbEinCesm8YVnYuT+SQ10z+2GXAtAPTA=";
-+    hash = "sha256-oalOk4AdW1TEWD6sCiSvYvqsJ1q8fSNM6FlWGlP8H84=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
