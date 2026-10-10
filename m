@@ -1,17 +1,28 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: CONFIG_USB_ONBOARD_DEV must match CONFIG_USB
-Date: Sat, 10 Oct 2026 22:49:19 +0000
-Message-ID: <572630.r5481087301@nixpkgs.nixlore.dev>
-In-Reply-To: <572630@nixpkgs.nixlore.dev>
-References: <572630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-bindings: fix tests with cuda 13.4
+Date: Sat, 10 Oct 2026 22:50:19 +0000
+Message-ID: <572628.c6103027179@nixpkgs.nixlore.dev>
+In-Reply-To: <572628@nixpkgs.nixlore.dev>
+References: <572628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572630#pullrequestreview-5481087301
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572628#issuecomment-6103027179
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1705 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572628 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck --package cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck`
+Commit: `11a79111823977985f15d9c1e767aad05dcf5027`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- cudaPackages_13.pkgs.python314Packages.cuda-bindings.gpuCheck
+- cudaPackages_13.pkgs.python313Packages.cuda-bindings.gpuCheck
