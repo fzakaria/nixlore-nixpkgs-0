@@ -1,84 +1,57 @@
-From: "xeni" <xeni@koeln.ccc.de>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schildi-revenge: 26.10.01 -> 26.10.10
-Date: Sat, 10 Oct 2026 14:02:43 +0000
-Message-ID: <572499.patch.4e1d8c9ded7b@nixpkgs.nixlore.dev>
-In-Reply-To: <572499@nixpkgs.nixlore.dev>
-References: <572499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
+Date: Sat, 10 Oct 2026 14:02:59 +0000
+Message-ID: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572499/commits/4e1d8c9ded7b26df8c8b7cf4b50761e60f7e63b7
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schildi-revenge/deps.json   | 20 --------------------
- pkgs/by-name/sc/schildi-revenge/package.nix |  4 ++--
- 2 files changed, 2 insertions(+), 22 deletions(-)
+Supersedes #571093 and addresses the review feedback there: this is a major version bump, and since [4.0.0](https://github.com/kata-containers/kata-containers/releases/tag/4.0.0) upstream defaults to runtime-rs, with the Go runtime deprecated.
 
-diff --git a/pkgs/by-name/sc/schildi-revenge/deps.json b/pkgs/by-name/sc/schildi-revenge/deps.json
-index c6ccbdc0d12e..88eae3909139 100644
---- a/pkgs/by-name/sc/schildi-revenge/deps.json
-+++ b/pkgs/by-name/sc/schildi-revenge/deps.json
-@@ -2748,16 +2748,6 @@
-    "module": "sha256-Yr0DpoiTACCwevVi8YDE5HAZRvhjx++mITlp3IHKWDg=",
-    "pom": "sha256-XESpbotbhEnKaAf2WDeod9P6waERqw+xKW37aTFk8D8="
-   },
--  "io/github/kdroidfilter#knotify-compose-jvm/0.4.3": {
--   "jar": "sha256-T0fvdaCRBa56tibZ30IX1sYnSQVYx0KXKXg+ZxklSw0=",
--   "module": "sha256-g+YNmwvOxe82HhzdBtq2fHeP2Y9E5P0tmib0c6+oBaY=",
--   "pom": "sha256-2OmE0PaDMEb4botuwEH5JcBBJuk6ZI0jXBKwB/lSiFI="
--  },
--  "io/github/kdroidfilter#knotify-compose/0.4.3": {
--   "jar": "sha256-CJ4kQXv59sNO7Fcg7rssvMguooVezvkBM+sX4QedWGg=",
--   "module": "sha256-4Q1RjEtvp1D4RxJ+lN1l0BbxbG61uus3aZJwsI8a6Bc=",
--   "pom": "sha256-h6E8g7jvpSx+m/GqSWh/zotwDh2XSklxzxQ1rotH5VY="
--  },
-   "io/github/kdroidfilter#knotify-jvm/0.4.3": {
-    "jar": "sha256-D6hwk+QGBgzoHJPqQhhHZxJ5fzcdeTmhDsauK0bSqxI=",
-    "module": "sha256-SuVFgHPhhv5xVEzQ8BPTysm5uTXdOKKfI5sUQgF5++8=",
-@@ -3573,9 +3563,6 @@
-   "org/jetbrains/compose/desktop#desktop-jvm-linux-x64/1.12.1": {
-    "pom": "sha256-UJOgkYaho+YlhH7qOrO+GB53dxrJMey7OZ+ndvD9Zjs="
-   },
--  "org/jetbrains/compose/desktop#desktop-jvm-macos-arm64/1.9.0": {
--   "pom": "sha256-JiGp36CoFnnMhSVjEflgjoMQj5zRlDvQa1F/fblo1kw="
--  },
-   "org/jetbrains/compose/desktop#desktop-jvm/1.12.1": {
-    "jar": "sha256-ra6m7GMEIHEtz9UqNWtGrvYDEpyn92y6IEVpES+oDhw=",
-    "module": "sha256-Q6Un+zE9gsDGoOPJaUEHbKxH4raIQ2Ojzh7N32x3aT0=",
-@@ -4798,13 +4785,6 @@
-    "jar": "sha256-kgwcsDOr+3kgL59FX7hkkb7F5FwVbxhsASWxD86X4JM=",
-    "pom": "sha256-2t5MaGRtWefa0ITlIK/ISAW4VnYUaFHETqyi/JzEj6g="
-   },
--  "org/jetbrains/skiko#skiko-awt-runtime-macos-arm64/0.150.1": {
--   "jar": "sha256-vRht1r+HNutpvhkBB+Gzq3vSRSrpF/qqUW71EyF6XzM=",
--   "pom": "sha256-Mky/dYNxdEwRx1CH94W1AAQyNJYE3aNOfAUlXfzBRGk="
--  },
--  "org/jetbrains/skiko#skiko-awt-runtime-macos-arm64/0.9.22.2": {
--   "pom": "sha256-sqCj8EKIL9aGPFpynw1S3TpVTWpxCYfW8PNVifDY3oY="
--  },
-   "org/jetbrains/skiko#skiko-awt/0.150.1": {
-    "jar": "sha256-u2EK2ihQnr7jpiPARpr/NmVon77HPRGAVfPb9aNyEfU=",
-    "module": "sha256-+AH6sle53AvXLZyc8JwwXYwm5ugD4GL9gL6k0jO/jFI=",
-diff --git a/pkgs/by-name/sc/schildi-revenge/package.nix b/pkgs/by-name/sc/schildi-revenge/package.nix
-index c11b1bccc86d..ba91cd921ba3 100644
---- a/pkgs/by-name/sc/schildi-revenge/package.nix
-+++ b/pkgs/by-name/sc/schildi-revenge/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "schildi-revenge";
--  version = "26.10.01";
-+  version = "26.10.10";
- 
-   src = fetchFromGitHub {
-     owner = "SchildiChat";
-     repo = "schildi-revenge";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5AOxfJ41/9MIvhbmUXdU2fGBT48h8dBAm77P4xlWei8=";
-+    hash = "sha256-2JgS5iLAUSXBnal3HoGzuydSlCFkgNg0f1RnctiDALU=";
-     fetchSubmodules = true;
-   };
- 
+- Updates kata-runtime 3.32.0 -> 4.2.0 ([changelog](https://github.com/kata-containers/kata-containers/releases/tag/4.2.0)).
+- Builds `src/runtime-rs` (Rust) instead of the Go runtime, via `rustPlatform.buildRustPackage` driving the upstream Makefile. Default hypervisor is qemu; the built-in Dragonball hypervisor is also built.
+- OpenVMM support (Azure-specific) is disabled.
+- Source/image hashes are taken from #571093.
+
+> [!NOTE]
+> This PR was created with Claude Sonnet 5.5 and reviewed by me.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572500
+base-commit: a27d7aae874c8b80d33ecb2bf6c4fe81ef999cbc
