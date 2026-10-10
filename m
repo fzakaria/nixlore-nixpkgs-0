@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bob-nvim: 4.1.7 -> 4.2.0
-Date: Sat, 10 Oct 2026 14:44:09 +0000
-Message-ID: <565895.merged.1791643449@nixpkgs.nixlore.dev>
-In-Reply-To: <565895@nixpkgs.nixlore.dev>
-References: <565895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 3.0.13 -> 3.0.17
+Date: Sat, 10 Oct 2026 15:58:42 +0000
+Message-ID: <565580.c6099403928@nixpkgs.nixlore.dev>
+In-Reply-To: <565580@nixpkgs.nixlore.dev>
+References: <565580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565895
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565580#issuecomment-6099403928
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a27d7aae874c8b80d33ecb2bf6c4fe81ef999cbc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7740
