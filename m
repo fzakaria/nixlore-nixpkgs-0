@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.opera: 0-unstable-2026-08-21 -> 0-unstable-2026-10-12
-Date: Sat, 10 Oct 2026 13:12:15 +0000
-Message-ID: <572482.patch.0fc32e636115@nixpkgs.nixlore.dev>
-In-Reply-To: <572482@nixpkgs.nixlore.dev>
-References: <572482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 26.2 -> 26.3
+Date: Sat, 10 Oct 2026 13:12:35 +0000
+Message-ID: <572480.c6097861339@nixpkgs.nixlore.dev>
+In-Reply-To: <572480@nixpkgs.nixlore.dev>
+References: <572480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572482/commits/0fc32e636115e5231c1c31f991e03db9dc8678db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572480#issuecomment-6097861339
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/opera.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/opera.nix b/pkgs/by-name/li/libretroPackages/cores/opera.nix
-index 5170847d3600..b438f4e54cbf 100644
---- a/pkgs/by-name/li/libretroPackages/cores/opera.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/opera.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "opera";
--  version = "0-unstable-2026-08-21";
-+  version = "0-unstable-2026-10-12";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "opera-libretro";
--    rev = "a501a278d057b952d1ad6165549c59ab178ca497";
--    hash = "sha256-eDZ11SD6ZMeXfRZk24uIM/96t7bXVnSTzHmjRiSwuU0=";
-+    rev = "684926fe2079ba12b59d99082291c0a8fe780c67";
-+    hash = "sha256-c1z5bXKn+bcakhoN6u3pXbvLLjd7xHf4kIJl6ZoWJhE=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572480 --package nixosTests.nzbget --package nzbget`
+Commit: `338c9f8a13c684e1b5a61df9867d95d3740a86cd`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.nzbget
+
+  ✅ 1 package built:
+
+- nzbget
