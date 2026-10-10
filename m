@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 3.3.11 -> 3.3.12
-Date: Sat, 10 Oct 2026 22:26:43 +0000
-Message-ID: <571138.merged.1791671203@nixpkgs.nixlore.dev>
-In-Reply-To: <571138@nixpkgs.nixlore.dev>
-References: <571138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: remove usr directory
+Date: Sat, 10 Oct 2026 22:31:01 +0000
+Message-ID: <571403.c6102876719@nixpkgs.nixlore.dev>
+In-Reply-To: <571403@nixpkgs.nixlore.dev>
+References: <571403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571403#issuecomment-6102876719
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c818f131d21716cd76c4c16fc534b03b7c8547e5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571403`
+Commit: `324298d110e28dfbbad8da3b466851cafcf2fb1e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zapret
