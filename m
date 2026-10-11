@@ -1,51 +1,74 @@
 From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/atuin-programs: fix test
-Date: Sun, 11 Oct 2026 03:29:42 +0000
-Message-ID: <572677.patch.8aa2baf1af6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atuin: 18.21.0 -> 18.23.0
+Date: Sun, 11 Oct 2026 03:29:43 +0000
+Message-ID: <572677.patch.dcc3e41a75b1@nixpkgs.nixlore.dev>
 In-Reply-To: <572677@nixpkgs.nixlore.dev>
 References: <572677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572677/commits/8aa2baf1af6ca99131c979cbdadad7a08e2ca69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572677/commits/dcc3e41a75b1944a119c0ce83519a25141c41244
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test has never passed:
+Changelog: https://github.com/atuinsh/atuin/releases/tag/v18.23.0
+Diff: https://github.com/atuinsh/atuin/compare/v18.21.0...v18.23.0
 
-- `atuin init bash` returns false in non-interactive shells and when it
-  has already been sourced, which the module does from /etc/bashrc in
-  interactive shells. Test it in an interactive shell without bashrc.
-- root has no running user manager, so querying its user units fails.
-  Enable lingering for root first.
+The new e2e_pty tests need an interactive bash, `clear` and git.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- nixos/tests/atuin-programs.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/at/atuin/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/atuin-programs.nix b/nixos/tests/atuin-programs.nix
-index 14477bae9b08..821a963205e7 100644
---- a/nixos/tests/atuin-programs.nix
-+++ b/nixos/tests/atuin-programs.nix
-@@ -26,7 +26,8 @@
-     machine.succeed("atuin --version")
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+index 166007ec881b..cbd861321beb 100644
+--- a/pkgs/by-name/at/atuin/package.nix
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -1,7 +1,10 @@
+ {
+   lib,
++  bashInteractive,
+   fetchFromGitHub,
++  gitMinimal,
+   installShellFiles,
++  ncurses,
+   nix-update-script,
+   nixosTests,
+   openssl,
+@@ -12,16 +15,16 @@
  
-     # Check shell integration - verify the init scripts can be sourced without error
--    machine.succeed("bash -c 'eval \"$(atuin init bash)\"'")
-+    # bash init only runs in interactive shells; skip bashrc, which already sources it
-+    machine.succeed("bash --norc -ic 'eval \"$(atuin init bash)\"'")
-     machine.succeed("zsh -c 'eval \"$(atuin init zsh)\"'")
-     machine.succeed("fish -c 'atuin init fish | source'")
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "atuin";
+-  version = "18.21.0";
++  version = "18.23.0";
  
-@@ -34,6 +35,8 @@
-     machine.succeed("grep -q 'auto_sync = false' /etc/atuin/config.toml")
+   src = fetchFromGitHub {
+     owner = "atuinsh";
+     repo = "atuin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kz8qdgxg79jX3hfPi7EY9c9SmFqUK6lWnMTLb3TKDQQ=";
++    hash = "sha256-NBn7C9ssLSXYrHWv5qWM5dZ2E8URbRJZOOCvHaNgxW4=";
+   };
  
-     # Verify daemon socket unit is enabled
--    machine.succeed("systemctl --user --machine=root@ is-enabled atuin-daemon.socket")
-+    # needs a running user manager for root
-+    machine.succeed("loginctl enable-linger root")
-+    machine.wait_until_succeeds("systemctl --user --machine=root@ is-enabled atuin-daemon.socket")
-   '';
- }
+-  cargoHash = "sha256-chuGpLq8XAZrCCtx2L/tVQSXNLrTgG2rnBGcCEvDjFg=";
++  cargoHash = "sha256-rkDDs8gviBpoLR4mrrKRu2eTlmlpvjICVRFu22AeOaU=";
+ 
+   # atuin's default features include 'check-updates', which do not make sense
+   # for distribution builds. List all other default features.
+@@ -45,6 +48,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openssl
+   ];
+ 
++  # e2e_pty tests drive an interactive bash (needs readline), run `clear`,
++  # and create git repositories for workspace filtering
++  nativeCheckInputs = [
++    bashInteractive
++    gitMinimal
++    ncurses
++  ];
++
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd atuin \
+       --bash <($out/bin/atuin gen-completions -s bash) \
