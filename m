@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forecast: 0-unstable-2026-09-29 -> 0-unstable-2026-10-01
-Date: Sun, 11 Oct 2026 14:39:41 +0000
-Message-ID: <572752.c6110154933@nixpkgs.nixlore.dev>
-In-Reply-To: <572752@nixpkgs.nixlore.dev>
-References: <572752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash: add riscv64-linux support
+Date: Sun, 11 Oct 2026 14:40:14 +0000
+Message-ID: <572830.c6110159715@nixpkgs.nixlore.dev>
+In-Reply-To: <572830@nixpkgs.nixlore.dev>
+References: <572830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572752#issuecomment-6110154933
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572830#issuecomment-6110159715
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572752`
-Commit: `88de8deeb21f66ac118170f473f1b3d641b98664`
+Command: `nixpkgs-review pr 572830 --package stash`
+Commit: `2f76f0d5205e35216981a6259a7ace923187444d`
 
 ---
-### `x86_64-linux`
+### `riscv64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- forecast
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- forecast
+- stash
