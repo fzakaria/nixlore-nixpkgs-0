@@ -1,33 +1,42 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comfy-kitchen: add rocm build support
-Date: Sun, 11 Oct 2026 15:16:33 +0000
-Message-ID: <562637.rc4242079178@nixpkgs.nixlore.dev>
-In-Reply-To: <562637.rc4241908279@nixpkgs.nixlore.dev>
-References: <562637@nixpkgs.nixlore.dev> <562637.rc4241908279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-gopass: 1.17.0 -> 1.17.3
+Date: Sun, 11 Oct 2026 17:44:27 +0000
+Message-ID: <562615.c6111852695@nixpkgs.nixlore.dev>
+In-Reply-To: <562615@nixpkgs.nixlore.dev>
+References: <562615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562637#discussion_r4242079178
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562615#issuecomment-6111852695
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/comfy-kitchen/default.nix b/pkgs/development/python-modules/comfy-kitchen/default.nix
-> @@ -4,16 +4,49 @@
-> [...]
-> +    "gfx1103"
-> +    "gfx1150"
-> +    "gfx1151"
-> +    "gfx1152"
-> +    "gfx1153"
-> +    "gfx1200"
-> +    "gfx1201"
-> +  ];
+## :white_check_mark: `nixpkgs-review` result
 
-Normally nixpkgs defines the valid list of rocm gpuTargets through `rocmPackages.clr.gpuTargets`. That list is [partial](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/rocm-modules/clr/default.nix#L242-L271) but larger than comfy-kitchens supported list and what the rest of rocm code gens from. 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-An alternative to this list would be to:
-- accept a new parameter: `gpuTargets ?  torch.rocmPackages.clr.localGpuTargets or [ ]`
-- not set `COMFY_HIP_ARCHS` rather than warn when empty
-- rely on `comfy-kitchen` to build all arches when nothing is specified (which it does atm)
-- let the build fail for the user that sets and invalid value
+Command: `nixpkgs-review pr 562615`
+Commit: [`d51bbba8fb823f8cbc269e0fdf8bea64c4488008`](https://github.com/NixOS/nixpkgs/commit/d51bbba8fb823f8cbc269e0fdf8bea64c4488008) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d51bbba8fb823f8cbc269e0fdf8bea64c4488008..pull/562615/head))
+Merge: [`708dc6223e03cf205caacbabe496765bb645ba3f`](https://github.com/NixOS/nixpkgs/commit/708dc6223e03cf205caacbabe496765bb645ba3f)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/38160557141/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- git-credential-gopass
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- git-credential-gopass
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- git-credential-gopass
