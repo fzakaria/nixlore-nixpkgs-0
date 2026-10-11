@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/oci-containers: add tmpFs option
-Date: Sun, 11 Oct 2026 07:51:31 +0000
-Message-ID: <572731.r5482435874@nixpkgs.nixlore.dev>
-In-Reply-To: <572731@nixpkgs.nixlore.dev>
-References: <572731@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 07:52:31 +0000
+Message-ID: <572731.rc4240769637@nixpkgs.nixlore.dev>
+In-Reply-To: <572731.patch.6505abb2249d@nixpkgs.nixlore.dev>
+References: <572731@nixpkgs.nixlore.dev> <572731.patch.6505abb2249d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572731#pullrequestreview-5482435874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572731#discussion_r4240769637
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -459,47 +479,52 @@ let
+> [...]
+> -        ++ [ "--pull ${escapeShellArg container.pull}" ]
+> -        ++ map escapeShellArg container.extraOptions
+> -        ++ [ container.image ]
+> -        ++ map escapeShellArg container.cmd
+> -      );
+> +      script =
+> +        let
+> +          concatOptions = O: if O == [ ] then "" else ":" + (concatStringsSep "," O);
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+if you escape the mount options then it will string wrap `size=xm` which gets a bit wonky when docker/podman tries to parse it
