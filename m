@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrdudess: drop
-Date: Sun, 11 Oct 2026 01:08:21 +0000
-Message-ID: <563002.r5481434880@nixpkgs.nixlore.dev>
-In-Reply-To: <563002@nixpkgs.nixlore.dev>
-References: <563002@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sun, 11 Oct 2026 06:15:28 +0000
+Message-ID: <562905.c6106155718@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563002#pullrequestreview-5481434880
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6106155718
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Periodic merge from `master` into [`staging-next`](https://github.com/NixOS/nixpkgs/tree/staging-next) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/38117440999).
