@@ -1,23 +1,23 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] python3Packages.*: fix homepages
-Date: Sun, 11 Oct 2026 00:58:11 +0000
-Message-ID: <566979.rc4239787378@nixpkgs.nixlore.dev>
-In-Reply-To: <566979.patch.e1a4ac319f87@nixpkgs.nixlore.dev>
-References: <566979@nixpkgs.nixlore.dev> <566979.patch.e1a4ac319f87@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 00:58:26 +0000
+Message-ID: <566979.rc4239787923@nixpkgs.nixlore.dev>
+In-Reply-To: <566979.patch.1bdaaad86e55@nixpkgs.nixlore.dev>
+References: <566979@nixpkgs.nixlore.dev> <566979.patch.1bdaaad86e55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566979#discussion_r4239787378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566979#discussion_r4239787923
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twiggy/package.nix b/pkgs/by-name/tw/twiggy/package.nix
-> @@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    cargoHash = "sha256-FaoEqCdMb3h93zGvc+EZ8LfYgMPY3dT/fScpRgGVeAo=";
+> diff --git a/pkgs/development/python-modules/docplex/default.nix b/pkgs/development/python-modules/docplex/default.nix
+> @@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
 >  
 >    meta = {
-> -    homepage = "https://rustwasm.github.io/twiggy/";
-> +    homepage = "https://twiggy.readthedocs.io/";
+>      description = "IBM Decision Optimization CPLEX Modeling for Python";
+> -    homepage = "https://onboarding-oaas.docloud.ibmcloud.com/software/analytics/docloud/";
+> +    homepage = "https://community.ibm.com/community/user/groups/community-home?communitykey=ab7de0fd-6f43-47a9-8261-33578a231bb7";
 
-Incorrect. Use: https://alexene.dev/twiggy/
+https://ibmdecisionoptimization.github.io/docplex-doc/
