@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bazarr: harden systemd service
-Date: Sun, 11 Oct 2026 11:38:32 +0000
-Message-ID: <547944.r5483156020@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 11:41:32 +0000
+Message-ID: <547944.c6108645437@nixpkgs.nixlore.dev>
 In-Reply-To: <547944@nixpkgs.nixlore.dev>
 References: <547944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547944#pullrequestreview-5483156020
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547944#issuecomment-6108645437
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## `nixpkgs-review` result
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 547944 --package bazarr.tests`
+Commit: `5588cca6fcfbbfe0da5f921e1ee5400f3d8d98ac`
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- bazarr.tests.smoke-test
