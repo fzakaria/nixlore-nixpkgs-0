@@ -1,46 +1,27 @@
-From: "Emily" <vcs@emily.moe>
+From: "douzebis" <douzebis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/93] linux: move `src` unsetting to `makeFlags`
-Date: Sun, 11 Oct 2026 14:00:09 +0000
-Message-ID: <572819.patch.40371828afbd@nixpkgs.nixlore.dev>
-In-Reply-To: <572819@nixpkgs.nixlore.dev>
-References: <572819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototext: init at 0.3.0
+Date: Sun, 11 Oct 2026 14:00:10 +0000
+Message-ID: <572580.rc4241843628@nixpkgs.nixlore.dev>
+In-Reply-To: <572580.rc4241768658@nixpkgs.nixlore.dev>
+References: <572580@nixpkgs.nixlore.dev> <572580.rc4241768658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/40371828afbd8eb29b2ccf0c4dcdd4a950d31cdf
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#discussion_r4241843628
+X-GitHub-Login: douzebis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more consistent with how we handle the `modules` variable
-and allows for easier reuse.
----
- pkgs/os-specific/linux/kernel/build.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  nix-update-script,
+> +  stdenv,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "prototext";
+> +  version = "0.3.0";
+> +
 
-diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index f7727dc39554..97673a1cd1e2 100644
---- a/pkgs/os-specific/linux/kernel/build.nix
-+++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -341,6 +341,10 @@ lib.makeOverridable (
-       # variable before any Makefiles are read, ensuring that the
-       # kernel’s definition creates a new, unexported variable.
-       "--eval=undefine modules"
-+
-+      # unset $src because the build system tries to use it and spams a bunch of warnings
-+      # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
-+      "--eval=undefine src"
-     ]
-     ++ commonMakeFlags;
- 
-@@ -365,10 +369,6 @@ lib.makeOverridable (
-       for i in $(find arch -name install.sh); do
-           patchShebangs "$i"
-       done
--
--      # unset $src because the build system tries to use it and spams a bunch of warnings
--      # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
--      unset src
-     '';
- 
-     configurePhase = ''
+OK
