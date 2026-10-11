@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldapin: init at 0.1.1
-Date: Sun, 11 Oct 2026 10:19:23 +0000
-Message-ID: <572755.merged.1791713963@nixpkgs.nixlore.dev>
-In-Reply-To: <572755@nixpkgs.nixlore.dev>
-References: <572755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: CONFIG_USB_ONBOARD_DEV must match CONFIG_USB
+Date: Sun, 11 Oct 2026 10:20:42 +0000
+Message-ID: <572630.c6108017615@nixpkgs.nixlore.dev>
+In-Reply-To: <572630@nixpkgs.nixlore.dev>
+References: <572630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572755
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572630#issuecomment-6108017615
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70aa21a6c2449859495efe872196882e95f3e7ad.
+This is insane. Upstream kconfig should really have a correct dependency spec for this.
