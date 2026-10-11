@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solana-platform-tools: 1.57 -> 1.58
-Date: Sun, 11 Oct 2026 16:17:33 +0000
-Message-ID: <572874.patch.cddef30c10c8@nixpkgs.nixlore.dev>
-In-Reply-To: <572874@nixpkgs.nixlore.dev>
-References: <572874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcshist: enable strictDeps and structuredAttrs
+Date: Sun, 11 Oct 2026 16:18:04 +0000
+Message-ID: <572870.c6111056248@nixpkgs.nixlore.dev>
+In-Reply-To: <572870@nixpkgs.nixlore.dev>
+References: <572870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572874/commits/cddef30c10c8aa446f601dd3cb564b5afe379214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572870#issuecomment-6111056248
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/so/solana-platform-tools/package-versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/solana-platform-tools/package-versions.nix b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-index d8d540750aef..4ea493a961fe 100644
---- a/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-+++ b/pkgs/by-name/so/solana-platform-tools/package-versions.nix
-@@ -19,8 +19,8 @@ let
-       osx-x86_64 = "sha256-0ctxZYkgB9Ea1y/e0Wx2km5d+p/yhv49mZRAwa80p1g=";
-       osx-aarch64 = "sha256-HIs69ehhThxFk5OpXFsZv7zI7ROCKhy1OfrmhHH5v7s=";
-     };
--    "1.57" = {
--      linux-x86_64 = "sha256-sPevEErfcm//KmoJ6i6y8tKWXJIpX01ziMCNFA4MKwA=";
-+    "1.58" = {
-+      linux-x86_64 = "sha256-e4LrQgta69HlWQ2wriXFI+ygZyTUI4rgITlpBTVjbDc=";
-       linux-aarch64 = "sha256-8vMckyXLLQAkTfI7ShoJBOUYGc7EnTkjWj7T7iMgN10=";
-       osx-x86_64 = "sha256-5vYjGxSeZK1swSYF0PmTQFzlWGKqREBsAjVjFZ+MPK8=";
-       osx-aarch64 = "sha256-SMMsLsOsNym1yvH91sQUVJYSXt8EOyZisFhr+8kys0o=";
-@@ -96,7 +96,7 @@ let
- in
- {
-   solana-platform-tools_154 = mkPlatformTools "1.54";
--  solana-platform-tools_157 = mkPlatformTools "1.57";
-+  solana-platform-tools_157 = mkPlatformTools "1.58";
- 
--  solana-platform-tools_latest = mkPlatformTools "1.57";
-+  solana-platform-tools_latest = mkPlatformTools "1.58";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572870`
+Commit: `dfd57e20d70f751cf433cddaee0874c74fdd4991`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rcshist
