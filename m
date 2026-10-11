@@ -1,49 +1,37 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mympd: switch to Lua 5.5
-Date: Sun, 11 Oct 2026 16:52:20 +0000
-Message-ID: <572884.patch.8681e2140c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/mympd: set ca_cert_store to the NixOS CA bundle
+Date: Sun, 11 Oct 2026 16:52:21 +0000
+Message-ID: <572884.patch.4995789de8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <572884@nixpkgs.nixlore.dev>
 References: <572884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572884/commits/8681e2140c83c13848f41468c532195e828a3833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572884/commits/4995789de8a2fc5edccf2aa8779882cc4047c74f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mympd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+myMPD refuses to start without a CA cert store, and its lookup uses
+lstat(), which rejects the symlinks under /etc/ssl/certs.
 
-diff --git a/pkgs/by-name/my/mympd/package.nix b/pkgs/by-name/my/mympd/package.nix
-index cf6700589f06..29cb5acdea46 100644
---- a/pkgs/by-name/my/mympd/package.nix
-+++ b/pkgs/by-name/my/mympd/package.nix
-@@ -6,7 +6,7 @@
-   pkg-config,
-   libmpdclient,
-   openssl,
--  lua5_4,
-+  lua5_5,
-   libid3tag,
-   flac,
-   pcre2,
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gzip
-     perl
-     jq
--    lua5_4 # luac is needed for cross builds
-+    lua5_5 # luac is needed for cross builds
-   ];
-   preConfigure = ''
-     env MYMPD_BUILDDIR=$PWD/build ./build.sh createassets
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libmpdclient
-     openssl
--    lua5_4
-+    lua5_5
-     libid3tag
-     flac
-     pcre2
+Assisted-by: Claude Code:claude-sonnet-5-5
+---
+ nixos/modules/services/audio/mympd.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/audio/mympd.nix b/nixos/modules/services/audio/mympd.nix
+index 5f0b027d33bf..36268cc6b53c 100644
+--- a/nixos/modules/services/audio/mympd.nix
++++ b/nixos/modules/services/audio/mympd.nix
+@@ -81,6 +81,10 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    # Upstream looks for the CA store using lstat(), which doesn't accept the
++    # symlinks NixOS uses under /etc/ssl/certs.
++    services.mympd.settings.ca_cert_store = lib.mkDefault config.security.pki.caBundle;
++
+     systemd.services.mympd = {
+       # upstream service config: https://github.com/jcorporation/myMPD/blob/master/contrib/initscripts/mympd.service.in
+       after = [ "mpd.service" ];
