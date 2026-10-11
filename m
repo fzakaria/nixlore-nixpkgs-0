@@ -1,42 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.yarl: 1.24.5 -> 1.25.1
-Date: Sun, 11 Oct 2026 19:57:29 +0000
-Message-ID: <572937.patch.e479c0576b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.aiohttp: 3.14.3 -> 3.14.5
+Date: Sun, 11 Oct 2026 19:57:30 +0000
+Message-ID: <572937.patch.c6d3418c766e@nixpkgs.nixlore.dev>
 In-Reply-To: <572937@nixpkgs.nixlore.dev>
 References: <572937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572937/commits/e479c0576b5f9c8c3a8a0d7e770845515ccdfe05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572937/commits/c6d3418c766e8c616768c516d772400b5f718de2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/yarl/compare/v1.24.5...v1.25.1
+Diff: https://github.com/aio-libs/aiohttp/compare/v3.14.3...v3.14.5
 
-Changelog: https://github.com/aio-libs/yarl/blob/v1.25.1/CHANGES.rst
+Changelog: https://docs.aiohttp.org/en/v3.14.5/changes.html
 ---
- pkgs/development/python-modules/yarl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiohttp/default.nix           | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
-index b2e5642a9cc6..784a7e2c9148 100644
---- a/pkgs/development/python-modules/yarl/default.nix
-+++ b/pkgs/development/python-modules/yarl/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index b0b73909706c..fae0e6988f08 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   isPyPy,
+   pythonOlder,
+ 
+@@ -49,25 +48,16 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "yarl";
--  version = "1.24.5";
-+  version = "1.25.1";
+   pname = "aiohttp";
+-  version = "3.14.3";
++  version = "3.14.5";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "aio-libs";
-     repo = "yarl";
+     repo = "aiohttp";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-2Uqn1TwfH375CBIveEpsco4dDNrhxHwX8wIP8dKhh/M=";
-+    hash = "sha256-cQsVglP3OqaQW95OYPlbWCFTs5p6L5wOzx7QCIqqJ9U=";
+-    hash = "sha256-n8LH34N9V2Smqc23q/49gqRbP0U1glJAYiyPEGFtEmM=";
++    hash = "sha256-gSxqab8AYJ6PsMP1PYWUxQ8TJ9KtEehoekLD8ziBt+g=";
    };
  
-   build-system = [
+-  patches = [
+-    # https://github.com/aio-libs/aiohttp/issues/13520
+-    (fetchpatch2 {
+-      name = "cython-3.3.0-compat.patch";
+-      url = "https://github.com/aio-libs/aiohttp/commit/fdebfa2b81c7f85c6dccddcbf4ab45d311970b03.patch?full_index=1";
+-      hash = "sha256-feKp/utDEuFUqTjQOtpRgNKD9xq/CtcgLfsKGO5P2EQ=";
+-    })
+-  ];
+-
+   postPatch = ''
+     rm -r vendor
+     patchShebangs tools
+@@ -78,7 +68,7 @@ buildPythonPackage (finalAttrs: {
+       --replace-fail "cythonize: .install-cython" "cythonize:"
+ 
+     # don't depend on coverage for tests
+-    substituteInPlace setup.cfg \
++    substituteInPlace pytest.ini \
+       --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
+   '';
+ 
