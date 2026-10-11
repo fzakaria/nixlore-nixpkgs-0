@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.av: use default cython
-Date: Sun, 11 Oct 2026 22:25:54 +0000
-Message-ID: <572930.merged.1791757554@nixpkgs.nixlore.dev>
-In-Reply-To: <572930@nixpkgs.nixlore.dev>
-References: <572930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] open-webui: 0.11.4 -> 0.12.0
+Date: Sun, 11 Oct 2026 22:25:58 +0000
+Message-ID: <572988.c6114577813@nixpkgs.nixlore.dev>
+In-Reply-To: <572988@nixpkgs.nixlore.dev>
+References: <572988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572930
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572988#issuecomment-6114577813
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 53ac7fc1bde373f8c93a9b9fa1d23d17f4e5e26b.
+@NixOS/nixpkgs-merge-bot merge
