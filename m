@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmc-linux: 2.39.07 -> 2.40
-Date: Sun, 11 Oct 2026 15:21:22 +0000
-Message-ID: <572370.merged.1791732082@nixpkgs.nixlore.dev>
-In-Reply-To: <572370@nixpkgs.nixlore.dev>
-References: <572370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordcraft: init at 0.5.0
+Date: Sun, 11 Oct 2026 15:36:30 +0000
+Message-ID: <572119.r5483871146@nixpkgs.nixlore.dev>
+In-Reply-To: <572119@nixpkgs.nixlore.dev>
+References: <572119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572370
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572119#pullrequestreview-5483871146
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ce1ccb7ba8baf93dd41a9a1cbcbed5b6a1a5b9e.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
