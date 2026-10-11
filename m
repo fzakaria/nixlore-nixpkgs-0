@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nomicfoundation.hardhat-solidity: 0.9.2 -> 0.9.3
-Date: Sun, 11 Oct 2026 12:28:17 +0000
-Message-ID: <572571.c6109019720@nixpkgs.nixlore.dev>
-In-Reply-To: <572571@nixpkgs.nixlore.dev>
-References: <572571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] box2d: Actually run the tests again
+Date: Sun, 11 Oct 2026 12:28:34 +0000
+Message-ID: <572585.merged.1791721714@nixpkgs.nixlore.dev>
+In-Reply-To: <572585@nixpkgs.nixlore.dev>
+References: <572585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572571#issuecomment-6109019720
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572585
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 94a61e379163d5ebdba0690ef2289ed227419fd9.
