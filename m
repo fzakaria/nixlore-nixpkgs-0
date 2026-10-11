@@ -1,31 +1,49 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "Luo Chen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/network-interfaces-systemd: drop duplicate wake-on-LAN link generator
-Date: Sun, 11 Oct 2026 16:30:39 +0000
-Message-ID: <572878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces-systemd: drop duplicate wake-on-LAN link generator
+Date: Sun, 11 Oct 2026 16:30:40 +0000
+Message-ID: <572878.patch.6cdbbd8619d2@nixpkgs.nixlore.dev>
+In-Reply-To: <572878@nixpkgs.nixlore.dev>
+References: <572878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572878/commits/6cdbbd8619d2297fd81da4b55f614d25bdcd1179
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+The wakeOnLan .link generator added in 4dd357b322 duplicates what the
+shared generator in network-interfaces.nix already covers for both
+backends, and sets matchConfig.name — not a valid [Match] key for .link
+files (interface names are matched via OriginalName= per systemd.link(5)),
+so udevd logs "Unknown key 'name' in section [Match], ignoring" on every
+(re)load.
 
-`networking.interfaces.<if>.wakeOnLan.enable = true` currently emits a `.link` unit whose `[Match]` section carries an invalid `name=` key next to the correct `OriginalName=`, making udevd log `Unknown key 'name' in section [Match], ignoring` on every (re)load.
+The shared generator emits the correct OriginalName= and the same
+WakeOnLan= policy, so this block is redundant; removing it only silences
+the warning.
 
-The whole `links` block in `network-interfaces-systemd.nix` duplicates what the shared generator in `network-interfaces.nix` ("Wake-on-LAN configuration is shared by the scripted and networkd backends") already emits for both backends — with the correct `matchConfig.OriginalName` and the same `WakeOnLan` policy. Dropping the block removes the warning without any functional change.
+Fixes #572877
 
-Full analysis and reproduction steps: #572877.
-
-## Things done
-
-- [ ] Built out of tree / platform independent code (no build in this change — NixOS module only)
-- [x] Tested via the NixOS module system: evaluated a minimal `networking.useNetworkd` host with `wakeOnLan.enable` — before: `matchConfig = { OriginalName = "eno1"; name = "eno1"; }`; after: `matchConfig = { OriginalName = "eno1"; }`, `WakeOnLan=magic` unchanged
-- [ ] Tested via one or more NixOS test(s) if existing and covered by the change
-- [x] Tested compilation of expressions that reference the changed module (`nixos-rebuild build`/`dry-activate` eval of a networkd host)
-- [ ] Tested basic functionality and all new features (Wake-on-LAN wake-up verified working on the machine where the log noise was observed, both before and after carrying this change locally)
-
+Signed-off-by: Luo Chen <luochen1990@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572878
-base-commit: 99c16845b84f5f46508e5a26d3a33a1d7a840604
+ nixos/modules/tasks/network-interfaces-systemd.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index d6568b85512e..b4f4332de96f 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -80,12 +80,6 @@ let
+ 
+   interfaceNetworks = mkMerge (
+     forEach interfaces (i: {
+-      links = mkIf i.wakeOnLan.enable {
+-        "40-${i.name}" = {
+-          matchConfig.name = i.name;
+-          linkConfig.WakeOnLan = concatStringsSep " " i.wakeOnLan.policy;
+-        };
+-      };
+       netdevs = mkIf i.virtual {
+         "40-${i.name}" = {
+           netdevConfig = {
