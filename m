@@ -1,15 +1,28 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fleet-{orbit,desktop}: add lucasmrod and nulmete as maintainers
-Date: Sun, 11 Oct 2026 00:15:36 +0000
-Message-ID: <571345.c6103659162@nixpkgs.nixlore.dev>
-In-Reply-To: <571345@nixpkgs.nixlore.dev>
-References: <571345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: init at 0.2.0-rc.2
+Date: Sun, 11 Oct 2026 00:17:50 +0000
+Message-ID: <571214.rc4239693467@nixpkgs.nixlore.dev>
+In-Reply-To: <571214.patch.50e07b2bb66c@nixpkgs.nixlore.dev>
+References: <571214@nixpkgs.nixlore.dev> <571214.patch.50e07b2bb66c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571345#issuecomment-6103659162
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571214#discussion_r4239693467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would at least expect the newly added maintainers to approve such a change. Ideally, they would post it themselves. As I understand, they are upstream developers of the affected project. Are they planning to actively contribute to nixpkgs?
+> diff --git a/pkgs/by-name/de/deepseek-harness/package.nix b/pkgs/by-name/de/deepseek-harness/package.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +  nodejs_24,
+> +  pnpm_11,
+> +  pnpmBuildHook,
+> +  pnpmConfigHook,
+> +  runCommand,
+> +  nix-update-script,
+> +  testers,
+> +  ...
+
+```suggestion
+```
