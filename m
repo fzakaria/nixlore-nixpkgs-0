@@ -1,52 +1,48 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphicsmagick: fix build by removing unecessary patch
-Date: Sun, 11 Oct 2026 16:59:46 +0000
-Message-ID: <572887.patch.f1479b84ea4d@nixpkgs.nixlore.dev>
-In-Reply-To: <572887@nixpkgs.nixlore.dev>
-References: <572887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ivpn*: 3.15.15 -> 3.16.1
+Date: Sun, 11 Oct 2026 17:00:14 +0000
+Message-ID: <572885.c6111449316@nixpkgs.nixlore.dev>
+In-Reply-To: <572885@nixpkgs.nixlore.dev>
+References: <572885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572887/commits/f1479b84ea4d2c2e18b80193160398c835ea11f2
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572885#issuecomment-6111449316
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphicsmagick/package.nix | 16 ----------------
- 1 file changed, 16 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-index 61cc3f12146a..c403b3f9b1e4 100644
---- a/pkgs/by-name/gr/graphicsmagick/package.nix
-+++ b/pkgs/by-name/gr/graphicsmagick/package.nix
-@@ -4,7 +4,6 @@
-   callPackage,
-   coreutils,
-   fetchurl,
--  fetchpatch2,
-   fixDarwinDylibNames,
-   freetype,
-   ghostscript,
-@@ -36,21 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-fvoHDcMRFrQxUGGzn4S8cYHosGC/YSFOya+FETGvnIE=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      url = "https://foss.heptapod.net/graphicsmagick/graphicsmagick/-/commit/627b5b1b2fc2.patch";
--      hash = "sha256-J9T5+nxwzWp3DgaLeEXcu9XM1SwBUpIUqGPHpyfgcgE=";
--      name = "CVE-2026-103118.patch";
--      excludes = [
--        "magick/version.h"
--        "magick/gm_messages.mc"
--        "www/*"
--        "ChangeLog"
--        "VisualMagick/*"
--      ];
--    })
--  ];
--
-   outputs = [
-     "out"
-     "man"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572885`
+Commit: [`1206be4161f3600dac42e27e982541a067a09c34`](https://github.com/NixOS/nixpkgs/commit/1206be4161f3600dac42e27e982541a067a09c34) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1206be4161f3600dac42e27e982541a067a09c34..pull/572885/head))
+Merge: [`911a5759110aa6d144424410dfe82b888b2c9d51`](https://github.com/NixOS/nixpkgs/commit/911a5759110aa6d144424410dfe82b888b2c9d51)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/38157302840/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ivpn
+- ivpn-service
+- ivpn-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ivpn
+- ivpn-service
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
