@@ -1,35 +1,41 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freeciv: 3.2.2 -> 3.2.5
-Date: Sun, 11 Oct 2026 13:42:20 +0000
-Message-ID: <572722.r5483521029@nixpkgs.nixlore.dev>
-In-Reply-To: <572722@nixpkgs.nixlore.dev>
-References: <572722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototext: init at 0.3.0
+Date: Sun, 11 Oct 2026 13:44:15 +0000
+Message-ID: <572580.c6109663452@nixpkgs.nixlore.dev>
+In-Reply-To: <572580@nixpkgs.nixlore.dev>
+References: <572580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572722#pullrequestreview-5483521029
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#issuecomment-6109663452
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Looks good, starts correctly.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 572722`
-Commit: `406f29cbd29264621e9ff09dbc852782680af623`
+Command: `nixpkgs-review pr 572580`
+Commit: `2d3005131801cbed2bdec6d1d6e65de9b7bd8331`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- freeciv_qt
-- freeciv (freeciv_gtk)
-- freeciv_sdl2
+- prototext
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- prototext
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- prototext
