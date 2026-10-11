@@ -1,44 +1,42 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.27.0 -> 1.28.1
-Date: Sun, 11 Oct 2026 20:59:02 +0000
-Message-ID: <572314.c6113686451@nixpkgs.nixlore.dev>
-In-Reply-To: <572314@nixpkgs.nixlore.dev>
-References: <572314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadcraft: init at 0.6.2
+Date: Sun, 11 Oct 2026 22:37:40 +0000
+Message-ID: <572118.c6114676722@nixpkgs.nixlore.dev>
+In-Reply-To: <572118@nixpkgs.nixlore.dev>
+References: <572118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572314#issuecomment-6113686451
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572118#issuecomment-6114676722
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 572314`
-Commit: [`486a7c622407b03905c9b6524daa9cd87bdd82ae`](https://github.com/NixOS/nixpkgs/commit/486a7c622407b03905c9b6524daa9cd87bdd82ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/486a7c622407b03905c9b6524daa9cd87bdd82ae..pull/572314/head))
-Merge: [`d890daac38cfe753e2a47b5108ddf7622556a3a4`](https://github.com/NixOS/nixpkgs/commit/d890daac38cfe753e2a47b5108ddf7622556a3a4)
+Command: `nixpkgs-review pr 572118`
+Commit: [`16ca233689d554dfd65c26c85c7dbb29bc8b242e`](https://github.com/NixOS/nixpkgs/commit/16ca233689d554dfd65c26c85c7dbb29bc8b242e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16ca233689d554dfd65c26c85c7dbb29bc8b242e..pull/572118/head))
+Merge: [`27ea2fab91fc306168e58e15f5df6ddb437d1417`](https://github.com/NixOS/nixpkgs/commit/27ea2fab91fc306168e58e15f5df6ddb437d1417)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38173996597/attempts/1
+Triggered by @sophronesis (13190573)
+Logs: https://github.com/sophronesis/nixpkgs-review-gha/actions/runs/38180095258/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
-
-- anubis
+- cadcraft
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
-
-- anubis
+- cadcraft
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :x: 1 package failed to build:
-
-- anubis
+- cadcraft
