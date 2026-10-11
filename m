@@ -1,49 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freeciv: 3.2.5 -> 3.2.6
-Date: Sun, 11 Oct 2026 14:20:38 +0000
-Message-ID: <572823.c6109984043@nixpkgs.nixlore.dev>
-In-Reply-To: <572823@nixpkgs.nixlore.dev>
-References: <572823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geos: 3.14.1 -> 3.15.1
+Date: Sun, 11 Oct 2026 14:21:17 +0000
+Message-ID: <572832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572823#issuecomment-6109984043
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572832
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d2f0dc5`](https://github.com/Defelo/nixpkgs-review-gha/commit/d2f0dc59868eeb3d1bc93c15db223f94588808cf))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 572823`
-Commit: [`1ea5b4aebb58f21da7bd7403d0fd514ff55ffa5d`](https://github.com/NixOS/nixpkgs/commit/1ea5b4aebb58f21da7bd7403d0fd514ff55ffa5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ea5b4aebb58f21da7bd7403d0fd514ff55ffa5d..pull/572823/head))
-Merge: [`547c1e482331c11b6184db07113bdf9e11183698`](https://github.com/NixOS/nixpkgs/commit/547c1e482331c11b6184db07113bdf9e11183698)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/38146183402/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- freeciv (freeciv_gtk)
-- freeciv_qt
-- freeciv_sdl2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- freeciv_qt
-- freeciv (freeciv_gtk)
-- freeciv_sdl2
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/572832
+base-commit: cd808d879224026945743fff6bad7f4d9432c32e
