@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "cbarrete" <cbarrete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add note recommending extra setup before formatting
-Date: Sun, 11 Oct 2026 00:41:31 +0000
-Message-ID: <560551.r5481366409@nixpkgs.nixlore.dev>
-In-Reply-To: <560551@nixpkgs.nixlore.dev>
-References: <560551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: 2026-08-22 -> 2026-10-01
+Date: Sun, 11 Oct 2026 18:27:21 +0000
+Message-ID: <560478.r5484417936@nixpkgs.nixlore.dev>
+In-Reply-To: <560478@nixpkgs.nixlore.dev>
+References: <560478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560551#pullrequestreview-5481366409
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560478#pullrequestreview-5484417936
+X-GitHub-Login: cbarrete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Reviewed-by: cbarrete <cbarrete@users.noreply.github.com>
