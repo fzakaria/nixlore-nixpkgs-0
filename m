@@ -1,27 +1,27 @@
-From: "zibaone" <zibaone@users.noreply.github.com>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
-Date: Sun, 11 Oct 2026 15:57:51 +0000
-Message-ID: <570970.rc4242208487@nixpkgs.nixlore.dev>
-In-Reply-To: <570970.rc4220230070@nixpkgs.nixlore.dev>
-References: <570970@nixpkgs.nixlore.dev> <570970.rc4220230070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-acp: 1.2.1 -> 1.3.0
+Date: Sun, 11 Oct 2026 18:03:56 +0000
+Message-ID: <570780.c6112027753@nixpkgs.nixlore.dev>
+In-Reply-To: <570780@nixpkgs.nixlore.dev>
+References: <570780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4242208487
-X-GitHub-Login: zibaone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570780#issuecomment-6112027753
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-> @@ -5,40 +5,69 @@
-> [...]
-> +    ${lib.concatMapAttrsStringSep "\n" (
-> +      id: value:
-> +      "sed -i '/<setting[^>]*id=\"${id}\"/,/<\\/setting>/ s#<default>[^<]*</default>#<default>${settingValueToString value}</default>#' resources/settings.xml"
-> +    ) settings}
->    '';
-> 
-> +  passthru = {
-> +    pythonPath = "lib";
+## `nixpkgs-review` result
 
-depends on your 2nd comment, see below for details
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570780`
+Commit: `fed2b7beaa86bc8ac72f44698d2d617819201497`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- antigravity-acp
