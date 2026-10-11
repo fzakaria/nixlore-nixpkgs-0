@@ -1,122 +1,140 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] jetbrains.updater: introduce HashedUrl dataclass
-Date: Sun, 11 Oct 2026 23:16:23 +0000
-Message-ID: <573006.patch.29f561543124@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] jetbrains.updater: encapsulate IDE fetching within Ide class
+Date: Sun, 11 Oct 2026 23:16:24 +0000
+Message-ID: <573006.patch.a610a228e0a0@nixpkgs.nixlore.dev>
 In-Reply-To: <573006@nixpkgs.nixlore.dev>
 References: <573006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006/commits/29f56154312454f8399cdd30f83fec86e89f5aa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006/commits/a610a228e0a0ae1d51d6c1fe9c3504344a798b5d
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Responsible for lazily fetching SHA-256 and computing SRI-format hash.
-
-We drop `slots=True` to enable `__dict__`, needed for
-`@cached_property`.
+Again, drop `slots=True` to enable use of `@cached_property`.
 ---
- .../updater/jetbrains_nix_updater/fetcher.py  | 36 ++++++++++---------
- .../jetbrains_nix_updater/update_bin.py       | 10 ++----
- 2 files changed, 23 insertions(+), 23 deletions(-)
+ .../updater/jetbrains_nix_updater/ides.py     | 71 ++++++++++---------
+ .../editors/jetbrains/updater/main.py         |  6 +-
+ 2 files changed, 40 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py
-index 3d1182cf3d73..dc7c4a9ae414 100644
---- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py
-+++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/fetcher.py
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/ides.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/ides.py
+index 59bf4c73e708..c18fc6679103 100644
+--- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/ides.py
++++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/ides.py
+@@ -1,7 +1,8 @@
  import dataclasses
- import sys
+ from collections.abc import Iterable
 +from functools import cached_property
- from urllib import request
- from urllib.error import HTTPError
- 
-@@ -9,32 +10,35 @@ from packaging import version
- 
- from jetbrains_nix_updater.config import SUPPORTED_SYSTEMS
- from jetbrains_nix_updater.ides import Ide
--from jetbrains_nix_updater.util import one_or_more
-+from jetbrains_nix_updater.util import convert_hash_to_sri, one_or_more
- 
- UPDATES_URL = "https://www.jetbrains.com/updates/updates.xml"
+ from pathlib import Path
+-from typing import TypedDict
++from typing import Self, TypedDict
  
  
--class NoUrlForSystemException(Exception):
--    "raised when there is no URL available for a specific system"
-+@dataclasses.dataclass
-+class HashedUrl:
-+    url: str
+ class MissingIdeException(Exception):
+@@ -13,45 +14,47 @@ class UpdateInfo(TypedDict):
+     urls: dict[str, str]
  
-+    @cached_property
-+    def sri_hash(self) -> str:
-+        return convert_hash_to_sri(self.sha256)
  
 -@dataclasses.dataclass(slots=True)
--class VersionInfo:
--    version: str
--    build_number: str
--    urls: dict[str, str]
--
--    def download_sha256(self, system: str) -> str:
--        url = self.urls.get(system)
--        if url is None:
--            raise NoUrlForSystemException(f"No URL available for {system}")
--        print(f"[.] Downloading sha256 for {url}")
--        url = f"{url}.sha256"
-+    @cached_property
-+    def sha256(self) -> str:
-+        print(f"[.] Downloading sha256 for {self.url}", file=sys.stderr)
-+        url = f"{self.url}.sha256"
-         download_response = requests.get(url)
-         download_response.raise_for_status()
-         return download_response.content.decode("UTF-8").split(" ")[0]
- 
- 
 +@dataclasses.dataclass
-+class VersionInfo:
-+    version: str
-+    build_number: str
-+    urls: dict[str, HashedUrl]
+ class Ide:
+     name: str
+     drv_path: Path
+-    is_source: bool
+     update_info: UpdateInfo | None
+ 
+-
+-def by_name_path(ide_name: str, nixpkgs_root: Path) -> Path:
+-    by_name_stem = ide_name[0:2]
+-    return nixpkgs_root / "pkgs" / "by-name" / by_name_stem / ide_name
+-
+-
+-def is_source_ide(ide_name: str):
+-    return ide_name.endswith("-oss")
+-
+-
+-def get_single_ide(
+-    update_info: dict[str, UpdateInfo], nixpkgs_root: Path, name: str
+-) -> Ide:
+-    drv_path = by_name_path(name, nixpkgs_root) / "package.nix"
+-    if not drv_path.exists():
+-        raise MissingIdeException(f"IDE not found at {drv_path}")
+-    return Ide(
+-        name=name,
+-        drv_path=drv_path,
+-        is_source=is_source_ide(name),
+-        update_info=update_info.get(name),
+-    )
+-
+-
+-def get_all_ides(
+-    update_info: dict[str, UpdateInfo], nixpkgs_root: Path
+-) -> Iterable[Ide]:
+-    for name, info in update_info.items():
++    @cached_property
++    def is_source(self) -> bool:
++        return self.name.endswith("-oss")
++
++    @classmethod
++    def get(
++        cls,
++        update_info: dict[str, UpdateInfo],
++        nixpkgs_root: Path,
++        name: str,
++    ) -> Self:
+         drv_path = by_name_path(name, nixpkgs_root) / "package.nix"
+-        yield Ide(
++        if not drv_path.exists():
++            raise MissingIdeException(f"IDE not found at {drv_path}")
++        return cls(
+             name=name,
+             drv_path=drv_path,
+-            is_source=is_source_ide(name),
+-            update_info=info,
++            update_info=update_info.get(name),
+         )
++
++    @classmethod
++    def get_all(
++        cls,
++        update_info: dict[str, UpdateInfo],
++        nixpkgs_root: Path,
++    ) -> Iterable[Self]:
++        for name, info in update_info.items():
++            drv_path = by_name_path(name, nixpkgs_root) / "package.nix"
++            yield cls(
++                name=name,
++                drv_path=drv_path,
++                update_info=info,
++            )
 +
 +
- class VersionFetcher:
-     # Cached updates.xml content
-     _channels: dict | None = None
-@@ -82,7 +86,7 @@ class VersionFetcher:
-                     version_number,
-                 )
-                 if download_url:
--                    download_urls[system] = download_url
-+                    download_urls[system] = HashedUrl(url=download_url)
-                 elif not ignore_no_url_error:
-                     print(
-                         f"[!] no valid URL found for '{ide.name}' for '{system}'! make sure `updater/updateInfo.json` contains an entry and is correct.",
-diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py
-index 9ed68329abf6..de78f571f96f 100644
---- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py
-+++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/update_bin.py
-@@ -3,11 +3,7 @@ import sys
++def by_name_path(ide_name: str, nixpkgs_root: Path) -> Path:
++    by_name_stem = ide_name[0:2]
++    return nixpkgs_root / "pkgs" / "by-name" / by_name_stem / ide_name
+diff --git a/pkgs/applications/editors/jetbrains/updater/main.py b/pkgs/applications/editors/jetbrains/updater/main.py
+index ad1a84365433..977f8dce0e2b 100755
+--- a/pkgs/applications/editors/jetbrains/updater/main.py
++++ b/pkgs/applications/editors/jetbrains/updater/main.py
+@@ -6,7 +6,7 @@ import sys
+ 
  from jetbrains_nix_updater.config import UpdaterConfig
- from jetbrains_nix_updater.fetcher import VersionInfo
- from jetbrains_nix_updater.ides import Ide
--from jetbrains_nix_updater.util import (
--    UpdateScriptBlockException,
--    convert_hash_to_sri,
--    replace_blocks,
--)
-+from jetbrains_nix_updater.util import UpdateScriptBlockException, replace_blocks
+ from jetbrains_nix_updater.fetcher import VersionFetcher
+-from jetbrains_nix_updater.ides import get_all_ides, get_single_ide
++from jetbrains_nix_updater.ides import Ide
+ from jetbrains_nix_updater.update_bin import run_bin_update
+ from jetbrains_nix_updater.update_src import run_src_update
  
+@@ -52,9 +52,9 @@ def main():
+     version_fetcher = VersionFetcher()
  
- def run_bin_update(ide: Ide, info: VersionInfo, config: UpdaterConfig) -> bool:
-@@ -15,8 +11,8 @@ def run_bin_update(ide: Ide, info: VersionInfo, config: UpdaterConfig) -> bool:
-     for system, url in info.urls.items():
-         urls_nix += f"""
-         {system} = {{
--          url = "{url}";
--          hash = "{convert_hash_to_sri(info.download_sha256(system))}";
-+          url = "{url.url}";
-+          hash = "{url.sri_hash}";
-         }};"""
+     ides_to_run_for = (
+-        [get_single_ide(update_info, config.nixpkgs_root, config.ide)]
++        [Ide.get(update_info, config.nixpkgs_root, config.ide)]
+         if config.ide is not None
+-        else list(get_all_ides(update_info, config.nixpkgs_root))
++        else list(Ide.get_all(update_info, config.nixpkgs_root))
+     )
  
-     try:
+     print(f"[.] found IDEs to update: {', '.join(ide.name for ide in ides_to_run_for)}")
