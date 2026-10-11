@@ -1,15 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-desktopeditors: fix update script
-Date: Sun, 11 Oct 2026 03:40:28 +0000
-Message-ID: <571590.merged.1791690028@nixpkgs.nixlore.dev>
-In-Reply-To: <571590@nixpkgs.nixlore.dev>
-References: <571590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 3.2.3 -> 3.2.4
+Date: Sun, 11 Oct 2026 05:51:31 +0000
+Message-ID: <571570.r5482081642@nixpkgs.nixlore.dev>
+In-Reply-To: <571570@nixpkgs.nixlore.dev>
+References: <571570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571590
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571570#pullrequestreview-5482081642
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea2ccf10359515401024d21c318ac48c923d963e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
