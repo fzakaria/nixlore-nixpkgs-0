@@ -1,66 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] everest: 6580 -> 6623
-Date: Sun, 11 Oct 2026 16:38:40 +0000
-Message-ID: <572882.patch.a36f93104c68@nixpkgs.nixlore.dev>
-In-Reply-To: <572882@nixpkgs.nixlore.dev>
-References: <572882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_{18,19,20,21,22}.llvm: fix broken tests
+Date: Sun, 11 Oct 2026 16:38:49 +0000
+Message-ID: <572768.c6111251605@nixpkgs.nixlore.dev>
+In-Reply-To: <572768@nixpkgs.nixlore.dev>
+References: <572768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572882/commits/a36f93104c68dd8012c6698757bcf2fb3b4fb5fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572768#issuecomment-6111251605
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ev/everest-bin/package.nix | 6 +++---
- pkgs/by-name/ev/everest/package.nix     | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/ev/everest-bin/package.nix b/pkgs/by-name/ev/everest-bin/package.nix
-index 573827cf4fbb..13a6cb3892ac 100644
---- a/pkgs/by-name/ev/everest-bin/package.nix
-+++ b/pkgs/by-name/ev/everest-bin/package.nix
-@@ -8,15 +8,15 @@
- 
- let
-   pname = "everest";
--  version = "6580";
-+  version = "6623";
-   phome = "$out/lib/Celeste";
- in
- stdenvNoCC.mkDerivation {
-   inherit pname version;
-   src = fetchzip {
--    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6580.0/main.zip";
-+    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6623.0/main.zip";
-     extension = "zip";
--    hash = "sha256-O2/VfrP53HtA7ajsrlfalAsvYvjY4ABCYWCOwUKYio0=";
-+    hash = "sha256-nGQggGBSEq/NAaE3AKau6BAFrWIUtKIt4Nswi4clXOM=";
-   };
-   buildInputs = [
-     icu
-diff --git a/pkgs/by-name/ev/everest/package.nix b/pkgs/by-name/ev/everest/package.nix
-index d88af39198ba..329ff88cc1a3 100644
---- a/pkgs/by-name/ev/everest/package.nix
-+++ b/pkgs/by-name/ev/everest/package.nix
-@@ -11,8 +11,8 @@
- 
- let
-   pname = "everest";
--  version = "6580";
--  rev = "082e21b0b6dd7ff7c96d65b2ca2c632f4fd8df75";
-+  version = "6623";
-+  rev = "47d6a61fa918c17b8085b93b61ee59a7465968f8";
-   phome = "$out/lib/Celeste";
- in
- buildDotnetModule {
-@@ -25,7 +25,7 @@ buildDotnetModule {
-     fetchSubmodules = true;
-     # TODO: use leaveDotGit = true and modify external/MonoMod in postFetch to please SourceLink
-     # Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty.
--    hash = "sha256-SGcrNjKiLlUik7dsGN9JkBd0TCtKUYRBp+q9ET0v3oo=";
-+    hash = "sha256-u21rht+XimQ557RP1Sy3xhGzfhwcbvFRHw12HGccIFg=";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
+Code wise this looks correct. But of course at this point we need some actual builds to confirm. I started 18, 21, and 22 for x86 Linux and Darwin on my infra and will report later about the results in case you don't get it validated earlier.
