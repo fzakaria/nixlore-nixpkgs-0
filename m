@@ -1,50 +1,56 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-19
-Date: Sun, 11 Oct 2026 12:45:05 +0000
-Message-ID: <572799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] riscv-pk: 1.0.0-unstable-2024-10-09 -> 1.0.0-unstable-2025-09-19
+Date: Sun, 11 Oct 2026 12:45:06 +0000
+Message-ID: <572799.patch.9f66acd2206c@nixpkgs.nixlore.dev>
+In-Reply-To: <572799@nixpkgs.nixlore.dev>
+References: <572799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572799/commits/9f66acd2206c63e60aec52da523a7aaadbbd69cf
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff :
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572799
-base-commit: 0e7776565b8f6146b71b69886a05cd46483b801e
+ pkgs/by-name/ri/riscv-pk/package.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ri/riscv-pk/package.nix b/pkgs/by-name/ri/riscv-pk/package.nix
+index 595c16a7f379..55245828f7b7 100644
+--- a/pkgs/by-name/ri/riscv-pk/package.nix
++++ b/pkgs/by-name/ri/riscv-pk/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "riscv-pk";
+-  version = "1.0.0-unstable-2024-10-09";
++  version = "1.0.0-unstable-2025-09-19";
+ 
+   src = fetchFromGitHub {
+     owner = "riscv-software-src";
+     repo = "riscv-pk";
+-    rev = "abadfdc507d5a75b6272dc360e70a80a510c758a";
+-    sha256 = "sha256-02qcj0TAs7g4CSorWWbUzouS6mNthUOSdeocibw5g2A=";
++    rev = "9c61d29846d8521d9487a57739330f9682d5b542";
++    sha256 = "sha256-jYva0aIom809y02WgEYEdeqMMjh5DcvoFVzF3nyHqkw=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+@@ -30,13 +30,9 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "all" ];
+ 
+-  # pk by default installs things in $out/$target_prefix/{bin,include,lib},
+-  # we want to remove the target prefix directory hierarchy
+-  postInstall = ''
+-    mv $out/* $out/.cleanup
+-    mv $out/.cleanup/* $out
+-    rmdir $out/.cleanup
+-  '';
++  # pk installs into $out/$host_alias, which is empty on native builds
++  installFlags = [ "INSTALLDIR=${placeholder "out"}" ];
++
+ 
+   meta = {
+     description = "RISC-V Proxy Kernel and Bootloader";
