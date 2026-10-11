@@ -1,17 +1,25 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeBinaryWrapper: add options to accept empty segments in suffix and prefix
-Date: Sun, 11 Oct 2026 16:10:31 +0000
-Message-ID: <572812.rc4242256695@nixpkgs.nixlore.dev>
-In-Reply-To: <572812.rc4241973614@nixpkgs.nixlore.dev>
-References: <572812@nixpkgs.nixlore.dev> <572812.rc4241973614@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 16:11:08 +0000
+Message-ID: <572812.rc4242258653@nixpkgs.nixlore.dev>
+In-Reply-To: <572812.rc4242186503@nixpkgs.nixlore.dev>
+References: <572812@nixpkgs.nixlore.dev> <572812.rc4242186503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572812#discussion_r4242256695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572812#discussion_r4242258653
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -134,8 +139,9 @@ makeCWrapper() {
+>                  n=$((n + 3))
+>                  [ $n -ge "$length" ] && main="$main#error makeCWrapper: $p takes 3 arguments"$'\n'
+>              ;;
+> -            --suffix)
+> +            --suffix|--suffix-unchecked)
+>                  cmd=$(setEnvSuffix "${params[n + 1]}" "${params[n + 2]}" "${params[n + 3]}")
+> +                [ "$p" = --suffix-unchecked ] || cmd+=$(assertNoEmptySegment "$p" "${params[n + 1]}" "${params[n + 2]}" "${params[n + 3]}")
 
-Should be covered already by `'--prefix'*` already no?
+Yeah the whole thing is not pretty...
