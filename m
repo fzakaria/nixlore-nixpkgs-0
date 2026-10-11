@@ -1,47 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: fix musl build
-Date: Sun, 11 Oct 2026 01:42:13 +0000
-Message-ID: <572656.patch.ea09efaac62a@nixpkgs.nixlore.dev>
-In-Reply-To: <572656@nixpkgs.nixlore.dev>
-References: <572656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.2-32 -> 7.1.2-33
+Date: Sun, 11 Oct 2026 01:42:49 +0000
+Message-ID: <572657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572656/commits/ea09efaac62a32b3ff368d2cea07621d73d42dbe
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572657
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MPEG tests exceeded the default musl stack size.
----
- pkgs/development/libraries/ffmpeg/generic.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-32...7.1.2-33
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index edf2bc705107..e09b36279363 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -1003,12 +1003,17 @@ stdenv.mkDerivation (
- 
-     buildFlags = [ "all" ] ++ optional buildQtFaststart "tools/qt-faststart"; # Build qt-faststart executable
- 
--    env = lib.optionalAttrs stdenv.cc.isGNU {
--      NIX_CFLAGS_COMPILE = toString [
--        "-Wno-error=incompatible-pointer-types"
--        "-Wno-error=int-conversion"
--      ];
--    };
-+    env =
-+      lib.optionalAttrs stdenv.cc.isGNU {
-+        NIX_CFLAGS_COMPILE = toString [
-+          "-Wno-error=incompatible-pointer-types"
-+          "-Wno-error=int-conversion"
-+        ];
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isMusl {
-+        # MPEG-TS demuxing exceeds musl's default 128 KiB thread stack.
-+        NIX_LDFLAGS = "-z stack-size=262144";
-+      };
- 
-     # tests linking broken with shaderc after https://github.com/NixOS/nixpkgs/pull/477464/changes/5a47b12dfcd1b909ba35778a866394430054319a
-     doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !withShaderc;
+Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572657
+base-commit: 345ccb84f439121b4550340f44260780d0701445
