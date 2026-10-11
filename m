@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turtle-build: 0.5.7 -> 0.5.15
-Date: Sun, 11 Oct 2026 20:52:35 +0000
-Message-ID: <570488.c6113628815@nixpkgs.nixlore.dev>
-In-Reply-To: <570488@nixpkgs.nixlore.dev>
-References: <570488@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCuda.python3Packages.cuda-tile
+Date: Sun, 11 Oct 2026 20:58:03 +0000
+Message-ID: <570401.closed.1791752283@nixpkgs.nixlore.dev>
+In-Reply-To: <570401@nixpkgs.nixlore.dev>
+References: <570401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570488#issuecomment-6113628815
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-570488-to-release-26.05 origin/release-26.05
-cd .worktree/backport-570488-to-release-26.05
-git switch --create backport-570488-to-release-26.05
-git cherry-pick -x 78f344724e637cc3f3eadbc38d2b3a8be5ed9cba
-```
+Closed.
