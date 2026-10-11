@@ -1,38 +1,40 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] deskflow: 1.26.0 -> 1.27.0
-Date: Sun, 11 Oct 2026 22:08:08 +0000
-Message-ID: <572984.patch.98e56b73ed24@nixpkgs.nixlore.dev>
-In-Reply-To: <572984@nixpkgs.nixlore.dev>
-References: <572984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioaxlevpp: init at 0.2.0
+Date: Sun, 11 Oct 2026 22:08:23 +0000
+Message-ID: <572983.c6114386753@nixpkgs.nixlore.dev>
+In-Reply-To: <572983@nixpkgs.nixlore.dev>
+References: <572983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572984/commits/98e56b73ed24f120a33f895d25ec36a464d0d202
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572983#issuecomment-6114386753
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deskflow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-index 9455fe9cfd3b..a68bcfe8c895 100644
---- a/pkgs/by-name/de/deskflow/package.nix
-+++ b/pkgs/by-name/de/deskflow/package.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deskflow";
--  version = "1.26.0";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "deskflow";
-     repo = "deskflow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XcSG47Ysjn+wrJH5DC/XXGXcneXcW7xIhAn6sguuv+s=";
-+    hash = "sha256-CgmK/2MbxUJD16q/WdJHz4ppWsMvxIxuwZ8nIgWoH/4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572983`
+Commit: [`ebd91abb7e594868e8f5a18289c1d0a8122d2f6f`](https://github.com/NixOS/nixpkgs/commit/ebd91abb7e594868e8f5a18289c1d0a8122d2f6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebd91abb7e594868e8f5a18289c1d0a8122d2f6f..pull/572983/head))
+Merge: [`d728a4f972e604595d687a30a999d4e3f4db44ab`](https://github.com/NixOS/nixpkgs/commit/d728a4f972e604595d687a30a999d4e3f4db44ab)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38178743778/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.aioaxlevpp
+- python313Packages.aioaxlevpp
+- tests.home-assistant-components.axle_energy
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.aioaxlevpp
+- python313Packages.aioaxlevpp
+- tests.home-assistant-components.axle_energy
