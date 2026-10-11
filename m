@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.mc: fix build
-Date: Sun, 11 Oct 2026 12:50:49 +0000
-Message-ID: <572567.c6109205260@nixpkgs.nixlore.dev>
-In-Reply-To: <572567@nixpkgs.nixlore.dev>
-References: <572567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.317.0 -> 0.317.1
+Date: Sun, 11 Oct 2026 12:51:36 +0000
+Message-ID: <572798.merged.1791723096@nixpkgs.nixlore.dev>
+In-Reply-To: <572798@nixpkgs.nixlore.dev>
+References: <572798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572567#issuecomment-6109205260
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572798
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7746
+Merged into master as 5a84c61b750b49aed1a40bd992c9ec75c58d14a2.
