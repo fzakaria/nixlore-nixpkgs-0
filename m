@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: don't specify version of XDG desktop spec
-Date: Sun, 11 Oct 2026 13:48:50 +0000
-Message-ID: <572602.merged.1791726530@nixpkgs.nixlore.dev>
-In-Reply-To: <572602@nixpkgs.nixlore.dev>
-References: <572602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freeciv: 3.2.2 -> 3.2.5
+Date: Sun, 11 Oct 2026 13:48:56 +0000
+Message-ID: <572722.merged.1791726536@nixpkgs.nixlore.dev>
+In-Reply-To: <572722@nixpkgs.nixlore.dev>
+References: <572722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572602
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572722
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e322a4a91ec16f8951c3a4cce6964c67e5db6cd6.
+Merged into release-26.05 as 743ba707d72dc3dc7504d1c9684cb492c1fa45ff.
