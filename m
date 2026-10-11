@@ -1,12 +1,12 @@
 From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mango: import wayland-session.nix
-Date: Sun, 11 Oct 2026 23:47:20 +0000
-Message-ID: <572987.rc4243749923@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 23:49:23 +0000
+Message-ID: <572987.rc4243755921@nixpkgs.nixlore.dev>
 In-Reply-To: <572987.rc4243516296@nixpkgs.nixlore.dev>
 References: <572987@nixpkgs.nixlore.dev> <572987.rc4243516296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987#discussion_r4243749923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987#discussion_r4243755921
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            xdg-desktop-portal-wlr
 > +            xdg-desktop-portal-gtk
 
-xdg-desktop-portal-wlr
+The extra portals
