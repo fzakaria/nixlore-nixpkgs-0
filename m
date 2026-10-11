@@ -1,28 +1,28 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] cadcraft: init at 0.5.0
-Date: Sun, 11 Oct 2026 20:22:30 +0000
-Message-ID: <572947.patch.7d52992e439d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] deckcraft: init at 0.5.0
+Date: Sun, 11 Oct 2026 20:22:31 +0000
+Message-ID: <572947.patch.36764efe62b2@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/7d52992e439d0d5391e19eb294096f6489b1a5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/36764efe62b281e3f66af83704d5f09129286c18
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cadcraft/package.nix | 154 +++++++++++++++++++++++++++
- 1 file changed, 154 insertions(+)
- create mode 100644 pkgs/by-name/ca/cadcraft/package.nix
+ pkgs/by-name/de/deckcraft/package.nix | 177 ++++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
+ create mode 100644 pkgs/by-name/de/deckcraft/package.nix
 
-diff --git a/pkgs/by-name/ca/cadcraft/package.nix b/pkgs/by-name/ca/cadcraft/package.nix
+diff --git a/pkgs/by-name/de/deckcraft/package.nix b/pkgs/by-name/de/deckcraft/package.nix
 new file mode 100644
-index 000000000000..0c2641c67689
+index 000000000000..262783878cc0
 --- /dev/null
-+++ b/pkgs/by-name/ca/cadcraft/package.nix
-@@ -0,0 +1,154 @@
++++ b/pkgs/by-name/de/deckcraft/package.nix
+@@ -0,0 +1,177 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,6 +30,7 @@ index 000000000000..0c2641c67689
 +  rustPlatform,
 +  pkg-config,
 +  makeWrapper,
++  alsa-lib,
 +  fontconfig,
 +  libGL,
 +  libx11,
@@ -43,17 +44,26 @@ index 000000000000..0c2641c67689
 +  vulkan-loader,
 +  autoAddDriverRunpath ? null,
 +  apple-sdk ? null,
++  withCraftFonts ? true,
 +  defaultToXWayland ? false,
 +  xwayland ? null,
 +}:
 +
 +let
-+  pname = "cadcraft";
++  pname = "deckcraft";
 +  version = "0.5.0";
-+  commit = "315751e3ec98e708bcc831dd7f80ca0433a2e3d0";
++  commit = "a98df49b21632d69a3da994d35df1ea91dab41af";
 +  buildDate = "2026-10-10";
 +
++  craftFonts = fetchFromGitHub {
++    owner = "storytold";
++    repo = "craft-fonts";
++    rev = "43913056ce82a3fdad0ef69f6b88d1dc922a8104";
++    hash = "sha256-u1fC5spekizPXnrK6uiKEZSr2SJOaBF4ffLDbKkywEY=";
++  };
++
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
 +    libGL
 +    vulkan-loader
 +    libxkbcommon
@@ -68,9 +78,9 @@ index 000000000000..0c2641c67689
 +
 +  workspacePackages = [
 +    "-p"
-+    "cadcraft"
++    "deckcraft"
 +    "-p"
-+    "cadcraft-cli"
++    "deckcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -80,12 +90,12 @@ index 000000000000..0c2641c67689
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "cadcraft";
++    repo = "deckcraft";
 +    rev = "v${version}";
-+    hash = "sha256-TD7qh64rwYZOymru3EoRuuBGJJRZ75xE1WJC+Mq8RhQ=";
++    hash = "sha256-B+kuyp/5j/yKqaQgood7VL4Vhf0gnOSTqT43VYa1LwE=";
 +  };
 +
-+  cargoHash = "sha256-Y8bqSY/ok6gmH/V4C0AL0j4CDMxEIXkYdm/VBHuB4UI=";
++  cargoHash = "sha256-5LjT/3EfDPguMPF4/TD6rpIefLk8+sIN0LD6Am3oDTQ=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -105,41 +115,54 @@ index 000000000000..0c2641c67689
 +  cargoBuildFlags = workspacePackages;
 +  cargoTestFlags = workspacePackages;
 +
-+  env = {
-+    CADCRAFT_BUILD_SHA = commit;
-+    CADCRAFT_BUILD_DATE = buildDate;
-+  };
++  env =
++    lib.optionalAttrs withCraftFonts {
++      CRAFT_FONTS_DIR = "${craftFonts}";
++      CRAFT_FONTS_REQUIRED = "1";
++    }
++    // {
++      DECKCRAFT_BUILD_SHA = commit;
++      DECKCRAFT_BUILD_DATE = buildDate;
++    };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.cadcraft.desktop $out/share/applications/ai.storyteller.cadcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.cadcraft.mime.xml $out/share/mime/packages/ai.storyteller.cadcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.deckcraft.desktop $out/share/applications/ai.storyteller.deckcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.deckcraft.mime.xml $out/share/mime/packages/ai.storyteller.deckcraft.xml
 +
 +    mkdir -p $out/share/metainfo
 +    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
-+      packaging/linux/ai.storyteller.cadcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.cadcraft.metainfo.xml
++      packaging/linux/ai.storyteller.deckcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.deckcraft.metainfo.xml
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/cadcraft
++    mkdir -p $out/share/doc/deckcraft
 +    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/cadcraft/$f"
++        install -Dm644 "$f" "$out/share/doc/deckcraft/$f"
++      fi
++    done
++  ''
++  + lib.optionalString withCraftFonts ''
++    for lic in ${craftFonts}/fonts/*/OFL.txt; do
++      if [ -f "$lic" ]; then
++        fam=$(basename $(dirname "$lic"))
++        install -Dm644 "$lic" "$out/share/doc/deckcraft/OFL-$fam.txt"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/cadcraft \
++        wrapProgram $out/bin/deckcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/cadcraft-cli \
++        wrapProgram $out/bin/deckcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.cadcraft-wrapped $out/bin/cadcraft-xwayland \
++        makeWrapper $out/bin/.deckcraft-wrapped $out/bin/deckcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -147,33 +170,33 @@ index 000000000000..0c2641c67689
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.cadcraft-wrapped $out/bin/cadcraft-wayland \
++        makeWrapper $out/bin/.deckcraft-wrapped $out/bin/deckcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.cadcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.deckcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
 +    Name=Open under XWayland (Drag and Drop support)
-+    Exec=cadcraft-xwayland %F
++    Exec=deckcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=cadcraft-wayland %F
++    Exec=deckcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Clean-room computer-aided design (CAD) workbench in pure Rust";
-+    homepage = "https://github.com/storytold/cadcraft";
++    description = "Clean-room presentation software to create and present slide decks in pure Rust";
++    homepage = "https://github.com/storytold/deckcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "cadcraft";
++    mainProgram = "deckcraft";
 +    platforms = platforms.unix;
 +  };
 +}
