@@ -1,38 +1,17 @@
-From: "AiroPi" <47398145+AiroPi@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-for-mac: 2.26.31.27 -> 2.26.40.20
-Date: Sun, 11 Oct 2026 15:12:56 +0000
-Message-ID: <572847.patch.f0a84255ca13@nixpkgs.nixlore.dev>
-In-Reply-To: <572847@nixpkgs.nixlore.dev>
-References: <572847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mistral-rs: mark as broken on cuda 13.4
+Date: Sun, 11 Oct 2026 15:13:34 +0000
+Message-ID: <572820.r5483802597@nixpkgs.nixlore.dev>
+In-Reply-To: <572820@nixpkgs.nixlore.dev>
+References: <572820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572847/commits/f0a84255ca13d3f7a3209c4df7a94b29a10f5166
-X-GitHub-Login: AiroPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572820#pullrequestreview-5483802597
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whatsapp-for-mac/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-index 9e59bd17f557..ae02fa961448 100644
---- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "whatsapp-for-mac";
--  version = "2.26.31.27";
-+  version = "2.26.40.20";
- 
-   src = fetchzip {
-     extension = "zip";
-     name = "WhatsApp.app";
-     url = "https://web.whatsapp.com/desktop/mac_native/release/?version=${finalAttrs.version}&extension=zip&configuration=Release&branch=master";
--    hash = "sha256-bB4RVqk+v5QdsOvgTc4hA6EF/s1KIBnrL+HXwsm89/c=";
-+    hash = "sha256-WN2mOYL/rQgStXIgV4YqC8mGAKdQXPY0a4qeawnnJjA=";
-   };
- 
-   dontConfigure = true;
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
