@@ -1,10 +1,12 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
-Date: Sun, 11 Oct 2026 09:07:04 +0000
-Message-ID: <572743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fceux: 2.6.6-unstable-2026-05-30 -> 2.7.0
+Date: Sun, 11 Oct 2026 09:07:05 +0000
+Message-ID: <572743.patch.a1eb1d352967@nixpkgs.nixlore.dev>
+In-Reply-To: <572743@nixpkgs.nixlore.dev>
+References: <572743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572743/commits/a1eb1d35296715488f61d96c06ec7ce744162aeb
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/TASEmulators/fceux/compare/a62b868e9247c4aafd66f597cdfa8d2609704087...fceux-2.7.0
 
 Changelog: https://github.com/TASEmulators/fceux/releases
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572743
-base-commit: 9f7eb518579fc8c368a397e3ea91d1b4fb1e9203
+ pkgs/by-name/fc/fceux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fceux/package.nix b/pkgs/by-name/fc/fceux/package.nix
+index de7d346fbec5..834d241e8c08 100644
+--- a/pkgs/by-name/fc/fceux/package.nix
++++ b/pkgs/by-name/fc/fceux/package.nix
+@@ -31,13 +31,13 @@ assert lib.elem ___qtVersion [
+ ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fceux";
+-  version = "2.6.6-unstable-2026-05-30";
++  version = "2.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TASEmulators";
+     repo = "fceux";
+-    rev = "a62b868e9247c4aafd66f597cdfa8d2609704087";
+-    hash = "sha256-nwlBRlIMUoLJO4T6Grle2AJYTpHt+as/cBMBegsL748=";
++    rev = "fceux-${finalAttrs.version}";
++    hash = "sha256-SJ9axFIW3T8PykPnN6Itvxl6tkXKfrmbF880TtpcOVg=";
+   };
+ 
+   nativeBuildInputs = [
