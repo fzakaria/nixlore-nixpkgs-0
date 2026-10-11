@@ -1,12 +1,12 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/atlantis: init
-Date: Sun, 11 Oct 2026 22:56:47 +0000
-Message-ID: <438725.rc4243603030@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 22:59:30 +0000
+Message-ID: <438725.rc4243610772@nixpkgs.nixlore.dev>
 In-Reply-To: <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
 References: <438725@nixpkgs.nixlore.dev> <438725.patch.7fb299e9ba6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438725#discussion_r4243603030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438725#discussion_r4243610772
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/atlantis.nix b/nixos/modules/services/web-apps/atlantis.nix
 > @@ -0,0 +1,217 @@
 > [...]
-> +        path = [
-> +          pkgs.git
-> +          pkgs.bash
-> +        ]
-> +        ++ cfg.extraPackages;
-> +        restartTriggers = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-> +        environment =
-> +          (lib.mapAttrs (name: _: "${credentialDirectory}/${name}") cfg.credentials) // cfg.environment;
+> +          WorkingDirectory = cfg.dataDir;
+> +          User = cfg.user;
+> +          Group = cfg.group;
+> +          PrivateTmp = true;
+> +          RestartSec = "5s";
+> +          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+> +          LoadCredential = lib.mapAttrsToList (name: path: "${name}:${path}") cfg.credentials;
+> +          ExecStart = utils.escapeSystemdExecArgs (
 
-```suggestion
-        environment =
-          (lib.mapAttrs (name: _: "%d/${name}") cfg.credentials) // cfg.environment;
-```
-
-> In addition to the $CREDENTIALS_DIRECTORY environment variable passed to the service processes the %d specifier in unit files resolves to the service’s credential directory.[^1]
-
-
-[^1]: https://systemd.io/CREDENTIALS/
+why do we need `escapeSystemdExecArgs`? are we trying to escape user supplied `cfg.ExtraArgs`? Do we think that `lib.getExe` or `settingsFormat.generate` will need escaping?
