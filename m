@@ -1,55 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts/rebuild-amount.sh: fix platform list
-Date: Sun, 11 Oct 2026 18:43:27 +0000
-Message-ID: <572916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts/rebuild-amount.sh: fix platform list
+Date: Sun, 11 Oct 2026 18:43:28 +0000
+Message-ID: <572916.patch.34a38cf4e3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <572916@nixpkgs.nixlore.dev>
+References: <572916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572916/commits/34a38cf4e3eeaf680428ab0f0e952c33e2ea21ef
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Without thew change the script fails as:
+
 ```
 $ ./maintainers/scripts/rebuild-amount.sh HEAD^
 ...
 error: evaluation aborted with the following error message: 'unsupported system type: x86_64-darwin'
 ```
+
 Let's use more modern darwin target,
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572916
-base-commit: 1d830deb6b39544a5f0fbd9f0d3d8f88886ac458
+ maintainers/scripts/rebuild-amount.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/rebuild-amount.sh b/maintainers/scripts/rebuild-amount.sh
+index 1a5d3ac517ad..aacf770fd6c9 100755
+--- a/maintainers/scripts/rebuild-amount.sh
++++ b/maintainers/scripts/rebuild-amount.sh
+@@ -45,7 +45,7 @@ nixexpr() {
+           lib = import $1/lib;
+           hydraJobs = import $1/pkgs/top-level/release.nix
+             # Compromise: accuracy vs. resources needed for evaluation.
+-            { supportedSystems = cfg.systems or [ "x86_64-linux" "x86_64-darwin" ]; };
++            { supportedSystems = cfg.systems or [ "x86_64-linux" "aarch64-darwin" ]; };
+           cfg = (import $1 {}).config.rebuild-amount or {};
+ 
+           recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
