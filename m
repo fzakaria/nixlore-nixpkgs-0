@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] knot-dns: 3.5.8 -> 3.5.9
-Date: Sun, 11 Oct 2026 14:22:18 +0000
-Message-ID: <572072.merged.1791728538@nixpkgs.nixlore.dev>
-In-Reply-To: <572072@nixpkgs.nixlore.dev>
-References: <572072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/forgejo: make sshd pass GIT_PROTOCOL only to forgejo user
+Date: Sun, 11 Oct 2026 14:24:29 +0000
+Message-ID: <572311.r5483655028@nixpkgs.nixlore.dev>
+In-Reply-To: <572311@nixpkgs.nixlore.dev>
+References: <572311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572072
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572311#pullrequestreview-5483655028
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as bee9f34907cfef920908c9ae81d7167a14ce3856.
+Approved.
+
+Would love to have another review from another Forgejo team member before merging this.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
