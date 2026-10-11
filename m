@@ -1,13 +1,13 @@
-From: "AiroPi" <AiroPi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.31.27 -> 2.26.37.15
-Date: Sun, 11 Oct 2026 15:13:25 +0000
-Message-ID: <563814.closed.1791731605@nixpkgs.nixlore.dev>
-In-Reply-To: <563814@nixpkgs.nixlore.dev>
-References: <563814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] makeBinaryWrapper: reject prefix/suffix with an empty path segment
+Date: Sun, 11 Oct 2026 19:43:33 +0000
+Message-ID: <563609.closed.1791747813@nixpkgs.nixlore.dev>
+In-Reply-To: <563609@nixpkgs.nixlore.dev>
+References: <563609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563814
-X-GitHub-Login: AiroPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
