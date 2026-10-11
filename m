@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.nestopia: 0-unstable-2026-09-25 -> 0-unstable-2026-10-11
-Date: Sun, 11 Oct 2026 21:33:47 +0000
-Message-ID: <572975.patch.b51a3d23d702@nixpkgs.nixlore.dev>
-In-Reply-To: <572975@nixpkgs.nixlore.dev>
-References: <572975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python3Packages.uv-build: fix loongarch64-linux build
+Date: Sun, 11 Oct 2026 21:36:37 +0000
+Message-ID: <572976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572975/commits/b51a3d23d70297f533709504713ad34286b08070
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572976
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/nestopia.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+uv-build 0.12.5 introduces the following regression (see https://hydra.nix4loong.cn/build/42947/nixlog/94 for the full log):
+```shell
+   Compiling uv-fs v0.0.72 (/build/source/crates/uv-fs)
+error[E0432]: unresolved imports `linux_raw_sys::ioctl::FIEMAP_EXTENT_DATA_INLINE`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_DELALLOC`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_ENCODED`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_LAST`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_NOT_ALIGNED`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_SHARED`, `linux_raw_sys::ioctl::FIEMAP_EXTENT_UNKNOWN`
+  --> crates/uv-fs/src/space.rs:13:5
+   |
+13 |     FIEMAP_EXTENT_DATA_INLINE, FIEMAP_EXTENT_DELALLOC, FIEMAP_EXTENT_ENCODED, FIEMAP_EXTENT_LAST,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^ no `FIEMAP_EXTENT_LAST` in `ioctl`
+   |     |                          |                       |
+   |     |                          |                       no `FIEMAP_EXTENT_ENCODED` in `ioctl`
+   |     |                          no `FIEMAP_EXTENT_DELALLOC` in `ioctl`
+   |     no `FIEMAP_EXTENT_DATA_INLINE` in `ioctl`
+14 |     FIEMAP_EXTENT_NOT_ALIGNED, FIEMAP_EXTENT_SHARED, FIEMAP_EXTENT_UNKNOWN, FS_IOC_FIEMAP,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^ no `FIEMAP_EXTENT_UNKNOWN` in `ioctl`
+   |     |                          |
+   |     |                          no `FIEMAP_EXTENT_SHARED` in `ioctl`
+   |     no `FIEMAP_EXTENT_NOT_ALIGNED` in `ioctl`
+```
+This PR targets staging-next and should have no rebuilds on Hydra platforms. The conditionals will be removed in a future PR targetting staging.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-index 8cf2da22b91b..1f141dd07fb3 100644
---- a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "nestopia";
--  version = "0-unstable-2026-09-25";
-+  version = "0-unstable-2026-10-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "nestopia";
--    rev = "8f00f500912a847062de432e38765c7285483e62";
--    hash = "sha256-xUOH7Dbm1BW+sCUFOCP6lJnWYi9dMlCRHbYU1ngvYkM=";
-+    rev = "135dfa6dfda5e7603d61e751b9ddd0cc42546bc3";
-+    hash = "sha256-cBowNS0fYJhwcJ0dpNnAYJ9qPt1xLWiGnPgQYpVSPyM=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] loongarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572976
+base-commit: a458ec3016a6bbce181963bf438a30dfc6d02b45
