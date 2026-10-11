@@ -1,27 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Sun, 11 Oct 2026 11:16:20 +0000
-Message-ID: <563175.rc4241364606@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.rc4097589855@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.rc4097589855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix npm workspace run-script binary resolution
+Date: Sun, 11 Oct 2026 12:57:35 +0000
+Message-ID: <563091.c6109261388@nixpkgs.nixlore.dev>
+In-Reply-To: <563091@nixpkgs.nixlore.dev>
+References: <563091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4241364606
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563091#issuecomment-6109261388
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-> @@ -14,21 +16,41 @@ let
-> [...]
-> +    }) epkgs.melpaBuild)
-> +    (mkEpkg "early-default" ./early-default.el epkgs.melpaBuild)
-> +    (mkEpkg "default" ./default.el epkgs.melpaBuild)
-> +    cowsay
-> +    (epkgs.treesit-grammars.with-grammars (ps: [ ps.tree-sitter-nix ]))
-> +  ]);
-> +
-> +  runTest = writeShellApplication {
+Requesting reviews: @winterqt (per the OWNERS routing in #563090) for the `buildNpmPackage` machinery this adjusts, @aduh95 for the nodejs package this patch ships in, and @lilyinstarlight as the original author of `node-npm-build-npm-package-logic.patch`.
 
-done in #567720
+In short: the patch currently prepends the whole ambient `PATH` ahead of `binPaths` under `NIX_NODEJS_BUILDNPMPACKAGE`, so nested `npm run --workspace` scripts resolve binaries from the parent's `node_modules/.bin`; this keeps the patch's node-gyp precedence while restoring npm's own ordering. A reproducer and patch-apply verification across nodejs 22/24/26 are in the description. Targets `staging` per CONTRIBUTING (mass rebuild).
