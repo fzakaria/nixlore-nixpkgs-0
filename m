@@ -1,29 +1,23 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Sun, 11 Oct 2026 22:15:02 +0000
-Message-ID: <543078.rc4243467201@nixpkgs.nixlore.dev>
-In-Reply-To: <543078.rc4234244668@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev> <543078.rc4234244668@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 22:31:13 +0000
+Message-ID: <543078.r5485312907@nixpkgs.nixlore.dev>
+In-Reply-To: <543078@nixpkgs.nixlore.dev>
+References: <543078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4243467201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#pullrequestreview-5485312907
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -624,6 +666,38 @@ def window_is_visible(last_try: bool) -> bool:
-> [...]
-> +        delay: Duration | None = dt.timedelta(milliseconds=10),
-> +        log: bool | None = True,
-> +    ) -> None:
-> +        """
-> +        Simulate pressing a key or key chord, e.g.,
-> +        `send_key("ctrl-alt-delete")`.
-> +
-> +        Portable key names include printable ASCII characters, function keys,
+Eh, forgot to write an overall summary. The test-driver side looks pretty good, my comments are minor, so I'd say we can merge very soon.
 
-@jfly not sure if we should document their stuff in our codebase? MIght make more sense to fix the upstream docs instead?
+@mweinelt signaled that he'd like to look at the Firefox changes btw.
 
-Also, the link should probably be https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html#enum-QMP-ui.QKeyCode.
+---
+
+Finally, one general piece of feedback, that I won't enforce on this PR: LLMs sometimes fail to produce appropriate amounts of text for the target audience. For instance, introducing methods in the base-class for things that are supported in both nspawn & qemu is trivial and doesn't need two blocks of explanation.
+
+But as I've said, this isn't a request for change and more a general feedback.
