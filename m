@@ -1,41 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/93] linux: move `DTC_FLAGS` to `makeFlags`
-Date: Sun, 11 Oct 2026 14:00:06 +0000
-Message-ID: <572819.patch.01351c4fc6f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/93] linux: move `KBUILD_BUILD_TIMESTAMP` to `makeFlags`
+Date: Sun, 11 Oct 2026 14:00:07 +0000
+Message-ID: <572819.patch.d0b560c0d1a2@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/01351c4fc6f27552c4d2fc9358816ceb62e7c03d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/d0b560c0d1a2d05bf1790d2044a77a5cd274ea0d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason for this to be inconsistent between invocations, and it
-keeps flags out of our build targets variable.
+Per [the documentation]:
+
+> The value has to be a string that can be passed to date -d.
+
+So we don’t need to run this through `date(1)` ourselves.
+
+[the documentation]:
+<https://docs.kernel.org/kbuild/kbuild.html#kbuild-build-timestamp>
 ---
- pkgs/os-specific/linux/kernel/build.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/build.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 234d78931581..984000cefb40 100644
+index 984000cefb40..41d5441c48c7 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -225,7 +225,6 @@ lib.makeOverridable (
-     ++ optional isModular "modules"
-     ++ optionals buildDTBs [
-       "dtbs"
--      "DTC_FLAGS=-@"
-     ];
+@@ -324,6 +324,7 @@ lib.makeOverridable (
  
-     installFlags = [
-@@ -326,6 +325,8 @@ lib.makeOverridable (
      makeFlags = [
        "O=$(buildRoot)"
++      "KBUILD_BUILD_TIMESTAMP=@$(SOURCE_DATE_EPOCH)"
  
-+      "DTC_FLAGS=-@"
-+
-       # We have a `modules` variable in the environment for our
-       # split output, but the kernel Makefiles also define their
-       # own `modules` variable. Their definition wins, but Make
+       "DTC_FLAGS=-@"
+ 
+@@ -396,8 +397,6 @@ lib.makeOverridable (
+         exit 1
+       fi
+ 
+-      buildFlags+=("KBUILD_BUILD_TIMESTAMP=$(date -u -d @$SOURCE_DATE_EPOCH)")
+-
+       cd $buildRoot
+     '';
+ 
