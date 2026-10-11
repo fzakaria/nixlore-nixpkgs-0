@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.22.1 -> 0.22.2
-Date: Sun, 11 Oct 2026 12:45:09 +0000
-Message-ID: <572559.merged.1791722709@nixpkgs.nixlore.dev>
-In-Reply-To: <572559@nixpkgs.nixlore.dev>
-References: <572559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2026.09.28.00 -> 2026.10.05.00
+Date: Sun, 11 Oct 2026 12:46:38 +0000
+Message-ID: <572753.r5483348272@nixpkgs.nixlore.dev>
+In-Reply-To: <572753@nixpkgs.nixlore.dev>
+References: <572753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572559
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572753#pullrequestreview-5483348272
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47198391746f216e252337d058dd7496bac8acda.
+Approved.
+
+Reviewed-by: amaanq <amaanq@users.noreply.github.com>
