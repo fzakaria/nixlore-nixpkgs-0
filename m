@@ -1,50 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azurite: fix build on exotic platforms
-Date: Sun, 11 Oct 2026 21:25:38 +0000
-Message-ID: <572972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azurite: fix build on exotic platforms
+Date: Sun, 11 Oct 2026 21:25:39 +0000
+Message-ID: <572972.patch.fe64f3c86519@nixpkgs.nixlore.dev>
+In-Reply-To: <572972@nixpkgs.nixlore.dev>
+References: <572972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572972/commits/fe64f3c8651944a192bef3d364c773f833926c2b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://hydra.nix4loong.cn/build/43796/nixlog/182 for the failure.
-
-## Things done
-
-- Built on platform:
-  - [x] loongarch64-linux
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572972
-base-commit: ae8ffd1224629873884d2f74be1b31e30b6803f0
+ pkgs/by-name/az/azurite/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
+index 7bd89abea9c8..e3a09b343ba3 100644
+--- a/pkgs/by-name/az/azurite/package.nix
++++ b/pkgs/by-name/az/azurite/package.nix
+@@ -32,6 +32,10 @@ buildNpmPackage (finalAttrs: {
+     libsecret
+   ];
+ 
++  # @vscode/vsce-sign's postinstall script fails on exotic architectures.
++  # We ignore the scripts, and this does not change the output.
++  npmFlags = [ "--ignore-scripts" ];
++
+   meta = {
+     description = "Lightweight server clone of Azure Storage that simulates most of the commands supported by it with minimal dependencies";
+     homepage = "https://github.com/Azure/Azurite";
