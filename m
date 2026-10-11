@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.tern: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:29 +0000
-Message-ID: <572961.patch.195f9ece497a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.test2ref: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:58:30 +0000
+Message-ID: <572961.patch.06e928f234ce@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/195f9ece497a1bfe0a6b3549c89171e749e3be30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/06e928f234ce3ade8d9e30be79fccfe9c707d316
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tern/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/test2ref/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
-index 6a9fd47e914d..6ad2c7ae3d58 100644
---- a/pkgs/development/python-modules/tern/default.nix
-+++ b/pkgs/development/python-modules/tern/default.nix
-@@ -23,8 +23,6 @@ buildPythonPackage (finalAttrs: {
-   version = "2.12.1";
+diff --git a/pkgs/development/python-modules/test2ref/default.nix b/pkgs/development/python-modules/test2ref/default.nix
+index 5c4945b4d84f..e83b3c8af30e 100644
+--- a/pkgs/development/python-modules/test2ref/default.nix
++++ b/pkgs/development/python-modules/test2ref/default.nix
+@@ -18,7 +18,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "test2ref";
+   version = "1.2.3";
    pyproject = true;
- 
 -  __structuredAttrs = true;
--
-   src = fetchPypi {
-     pname = "tern";
-     inherit (finalAttrs) version;
+ 
+   src = fetchFromGitHub {
+     owner = "nbiotcloud";
