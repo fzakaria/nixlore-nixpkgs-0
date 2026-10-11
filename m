@@ -1,19 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Monavixx" <Monavixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.56.0 -> 0.57.0
-Date: Sun, 11 Oct 2026 06:15:25 +0000
-Message-ID: <572300.r5482145367@nixpkgs.nixlore.dev>
-In-Reply-To: <572300@nixpkgs.nixlore.dev>
-References: <572300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] package update: roslyn-ls to 5.12.0-1.26475.2
+Date: Sun, 11 Oct 2026 07:00:25 +0000
+Message-ID: <572141.closed.1791702025@nixpkgs.nixlore.dev>
+In-Reply-To: <572141@nixpkgs.nixlore.dev>
+References: <572141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572300#pullrequestreview-5482145367
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572141
+X-GitHub-Login: Monavixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Closed without merging.
