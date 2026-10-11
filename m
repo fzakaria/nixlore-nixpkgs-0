@@ -1,27 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogram: add riscv64-linux support
-Date: Sun, 11 Oct 2026 06:51:28 +0000
-Message-ID: <572720.c6106406718@nixpkgs.nixlore.dev>
-In-Reply-To: <572720@nixpkgs.nixlore.dev>
-References: <572720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlabhq_gitlab: 19.3.0 -> 19.4.1
+Date: Sun, 11 Oct 2026 06:51:53 +0000
+Message-ID: <572718.merged.1791701513@nixpkgs.nixlore.dev>
+In-Reply-To: <572718@nixpkgs.nixlore.dev>
+References: <572718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572720#issuecomment-6106406718
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572718
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 572720 --package geogram`
-Commit: `25427513ae97f5453777912e839040924a171547`
-
----
-### `riscv64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geogram
+Merged into master as a0b3690edfa2fde0d521ed0692e7b5d0a1d2f904.
