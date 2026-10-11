@@ -1,15 +1,27 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "zibaone" <zibaone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [release-26.05] wordpress_7_1: 7.1.2 -> 7.1.3, wordpress_7_0: 7.0.6 -> 7.0.7, wordpress_6_9: 6.9.9 -> 6.9.10, wordpress_6_8: 6.8.10 -> 6.8.11, wordpress_6_7: 6.7.9 -> 6.7.10
-Date: Sun, 11 Oct 2026 15:36:37 +0000
-Message-ID: <571037.reopened.1791732997@nixpkgs.nixlore.dev>
-In-Reply-To: <571037@nixpkgs.nixlore.dev>
-References: <571037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kodiPackages.sendtokodi: 0.9.924 -> 0.10.3
+Date: Sun, 11 Oct 2026 15:54:21 +0000
+Message-ID: <570970.rc4242197812@nixpkgs.nixlore.dev>
+In-Reply-To: <570970.rc4220149963@nixpkgs.nixlore.dev>
+References: <570970@nixpkgs.nixlore.dev> <570970.rc4220149963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571037
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570970#discussion_r4242197812
+X-GitHub-Login: zibaone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+> @@ -5,40 +5,69 @@
+> [...]
+> +  settings ? {
+> +    ytdlp_source = "system";
+> +    deno_autodownload = false;
+> +  },
+>  }:
+>  
+> +let
+> +  # Nix does not coerce booleans to strings, unlike integers.
+
+100% agreed
