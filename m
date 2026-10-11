@@ -1,28 +1,28 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] designcraft: init at 0.6.0
-Date: Sun, 11 Oct 2026 20:22:32 +0000
-Message-ID: <572947.patch.0c6b5163806d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] effectcraft: init at 0.8.0
+Date: Sun, 11 Oct 2026 20:22:33 +0000
+Message-ID: <572947.patch.31a7b7b9b80d@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/0c6b5163806def662370f3fd39ad53413174809b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/31a7b7b9b80d34e57d67e9c2a27105bb72998aa3
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/designcraft/package.nix | 175 ++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
- create mode 100644 pkgs/by-name/de/designcraft/package.nix
+ pkgs/by-name/ef/effectcraft/package.nix | 161 ++++++++++++++++++++++++
+ 1 file changed, 161 insertions(+)
+ create mode 100644 pkgs/by-name/ef/effectcraft/package.nix
 
-diff --git a/pkgs/by-name/de/designcraft/package.nix b/pkgs/by-name/de/designcraft/package.nix
+diff --git a/pkgs/by-name/ef/effectcraft/package.nix b/pkgs/by-name/ef/effectcraft/package.nix
 new file mode 100644
-index 000000000000..79cf99869e02
+index 000000000000..eeba4a61cbdb
 --- /dev/null
-+++ b/pkgs/by-name/de/designcraft/package.nix
-@@ -0,0 +1,175 @@
++++ b/pkgs/by-name/ef/effectcraft/package.nix
+@@ -0,0 +1,161 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,6 +30,7 @@ index 000000000000..79cf99869e02
 +  rustPlatform,
 +  pkg-config,
 +  makeWrapper,
++  alsa-lib,
 +  fontconfig,
 +  libGL,
 +  libx11,
@@ -43,25 +44,18 @@ index 000000000000..79cf99869e02
 +  vulkan-loader,
 +  autoAddDriverRunpath ? null,
 +  apple-sdk ? null,
-+  withCraftFonts ? true,
 +  defaultToXWayland ? false,
 +  xwayland ? null,
 +}:
 +
 +let
-+  pname = "designcraft";
-+  version = "0.6.0";
-+  commit = "a9124a0517594ce9872f73637e7b841a4967bcf9";
++  pname = "effectcraft";
++  version = "0.8.0";
++  commit = "f953cd2855bf36beffa6a4d608e9bf4b226e9442";
 +  buildDate = "2026-10-10";
 +
-+  craftFonts = fetchFromGitHub {
-+    owner = "storytold";
-+    repo = "craft-fonts";
-+    rev = "abb83316d96aa59c1cf64784289e378fe9fa5695";
-+    hash = "sha256-e+6HpOYoAFTh6mNfGBBw2njnBzcE8W8+Jybv1+dKOCA=";
-+  };
-+
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
 +    libGL
 +    vulkan-loader
 +    libxkbcommon
@@ -76,9 +70,9 @@ index 000000000000..79cf99869e02
 +
 +  workspacePackages = [
 +    "-p"
-+    "designcraft"
++    "effectcraft"
 +    "-p"
-+    "designcraft-cli"
++    "effectcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -88,12 +82,12 @@ index 000000000000..79cf99869e02
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "designcraft";
++    repo = "effectcraft";
 +    rev = "v${version}";
-+    hash = "sha256-DcLwrFQKOk+Ip2waFfUZ97VwnkBssmU7CrxRTYz+Xuk=";
++    hash = "sha256-3AXfnxlerTqw/5QLClauTvlpEXpXwksuLfzpe96HAoA=";
 +  };
 +
-+  cargoHash = "sha256-mHsJXvsj+osNJOe1sTV9fJwEDj9t7Cm8eYC8JbLw90M=";
++  cargoHash = "sha256-WJo1nqiP1uQA5hXs1jaLO0CmyxZ1oqEOQ90N9BEsxSc=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -113,54 +107,46 @@ index 000000000000..79cf99869e02
 +  cargoBuildFlags = workspacePackages;
 +  cargoTestFlags = workspacePackages;
 +
-+  env =
-+    lib.optionalAttrs withCraftFonts {
-+      CRAFT_FONTS_DIR = "${craftFonts}";
-+      CRAFT_FONTS_REQUIRED = "1";
-+    }
-+    // {
-+      DESIGNCRAFT_BUILD_SHA = commit;
-+      DESIGNCRAFT_BUILD_DATE = buildDate;
-+    };
++  env = {
++    EFFECTCRAFT_BUILD_SHA = commit;
++    EFFECTCRAFT_BUILD_DATE = buildDate;
++  };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.designcraft.desktop $out/share/applications/ai.storyteller.designcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.designcraft.mime.xml $out/share/mime/packages/ai.storyteller.designcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.effectcraft.desktop $out/share/applications/ai.storyteller.effectcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.effectcraft.mime.xml $out/share/mime/packages/ai.storyteller.effectcraft.xml
 +
 +    mkdir -p $out/share/metainfo
 +    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
-+      packaging/linux/ai.storyteller.designcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.designcraft.metainfo.xml
++      packaging/linux/ai.storyteller.effectcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.effectcraft.metainfo.xml
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/designcraft
++    mkdir -p $out/share/doc/effectcraft
 +    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/designcraft/$f"
++        install -Dm644 "$f" "$out/share/doc/effectcraft/$f"
 +      fi
 +    done
-+  ''
-+  + lib.optionalString withCraftFonts ''
-+    for lic in ${craftFonts}/fonts/*/OFL.txt; do
-+      if [ -f "$lic" ]; then
-+        fam=$(basename $(dirname "$lic"))
-+        install -Dm644 "$lic" "$out/share/doc/designcraft/OFL-$fam.txt"
++    for f in assets/fonts/OFL-*.txt; do
++      if [ -f "$f" ]; then
++        install -Dm644 "$f" "$out/share/doc/effectcraft/$(basename "$f")"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/designcraft \
++        wrapProgram $out/bin/effectcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/designcraft-cli \
++        wrapProgram $out/bin/effectcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.designcraft-wrapped $out/bin/designcraft-xwayland \
++        makeWrapper $out/bin/.effectcraft-wrapped $out/bin/effectcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -168,33 +154,33 @@ index 000000000000..79cf99869e02
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.designcraft-wrapped $out/bin/designcraft-wayland \
++        makeWrapper $out/bin/.effectcraft-wrapped $out/bin/effectcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.designcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.effectcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
 +    Name=Open under XWayland (Drag and Drop support)
-+    Exec=designcraft-xwayland %F
++    Exec=effectcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=designcraft-wayland %F
++    Exec=effectcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Clean-room desktop publishing and page layout in pure Rust";
-+    homepage = "https://github.com/storytold/designcraft";
++    description = "Clean-room motion graphics and visual effects compositor in Rust";
++    homepage = "https://github.com/storytold/effectcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "designcraft";
++    mainProgram = "effectcraft";
 +    platforms = platforms.unix;
 +  };
 +}
