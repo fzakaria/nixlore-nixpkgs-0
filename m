@@ -1,47 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] romm: 5.2.0 -> 5.4.1
-Date: Sun, 11 Oct 2026 19:41:59 +0000
-Message-ID: <572931.patch.b43310fab7f5@nixpkgs.nixlore.dev>
-In-Reply-To: <572931@nixpkgs.nixlore.dev>
-References: <572931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: support `--specialisation` for `build-image`
+Date: Sun, 11 Oct 2026 19:45:08 +0000
+Message-ID: <572897.c6112989349@nixpkgs.nixlore.dev>
+In-Reply-To: <572897@nixpkgs.nixlore.dev>
+References: <572897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572931/commits/b43310fab7f5691ec11ddbed3adabc3abaa37372
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572897#issuecomment-6112989349
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/romm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Why you're assuming that I didn't review the code?
 
-diff --git a/pkgs/by-name/ro/romm/package.nix b/pkgs/by-name/ro/romm/package.nix
-index b877fa38cacd..61ad5bc813a6 100644
---- a/pkgs/by-name/ro/romm/package.nix
-+++ b/pkgs/by-name/ro/romm/package.nix
-@@ -18,13 +18,13 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "romm";
--    version = "5.2.0";
-+    version = "5.4.1";
- 
-     src = fetchFromGitHub {
-       owner = "rommapp";
-       repo = "romm";
-       tag = finalAttrs.version;
--      hash = "sha256-ixRgaDnyHzHWJjvC5yB6pD88aUgwtnkF6H7snAFODrE=";
-+      hash = "sha256-9go8Y4rmcrM2wTx8JwiIiR+WKltl1IlaKIVnZ6zzbYM=";
-     };
- 
-     __structuredAttrs = true;
-@@ -155,7 +155,7 @@ stdenvNoCC.mkDerivation (
-         inherit (finalAttrs) version;
-         src = "${finalAttrs.src}/frontend";
- 
--        npmDepsHash = "sha256-k3MYizMevOfYJGRlu650bx1ERUkMBYdvg/JctmdwATo=";
-+        npmDepsHash = "sha256-VvFiIZZo2yeWkP3Sa9zvvaoikCnLb9iLti76JBXg9aU=";
-         npmFlags = [ "--ignore-scripts" ];
-         makeCacheWritable = true;
- 
+Sorry, I wasn't aware that the [comment](https://github.com/NixOS/nixpkgs/pull/572897#pullrequestreview-5484513682) is posted like this by `nixpkgs-review`.
+
+It sounded like some kind of full automation and without any explicit mention of the code being fine, I though the code wasn't reviewed at all.
+
+Maybe a short comment stating that the code is fine in addition to the `nixpkgs-review` comment helps making it more transparent.
