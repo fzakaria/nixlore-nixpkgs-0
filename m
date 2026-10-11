@@ -1,13 +1,13 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openjk: 0-unstable-2025-10-09 -> 0-unstable-2026-09-29
-Date: Sun, 11 Oct 2026 18:38:56 +0000
-Message-ID: <572507.rc4242731487@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 19:26:36 +0000
+Message-ID: <572507.rc4242898424@nixpkgs.nixlore.dev>
 In-Reply-To: <572507.rc4242711038@nixpkgs.nixlore.dev>
 References: <572507@nixpkgs.nixlore.dev> <572507.rc4242711038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572507#discussion_r4242731487
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572507#discussion_r4242898424
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        install -Dm644 -t $out/share/applications \
 > +          ${desktopItems.jamp}/share/applications/* \
 
-Something like this?
+Yeah, or like this:
 
-``` nix
-install -Dm644 -t $out/share/applications ${
-  lib.concatMapStringsSep " " (item: "${item}/share/applications/*") (lib.attrValues desktopItems)
-}
+```nix
+for item in ${toString (lib.attrValues desktopItems)}; do
+  install -Dm644 -t "$out/share/applications" "$item"/share/applications/*
+done
 ```
