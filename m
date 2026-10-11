@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: enable channel-matrix feature by default
-Date: Sun, 11 Oct 2026 07:59:30 +0000
-Message-ID: <572726.r5482456648@nixpkgs.nixlore.dev>
-In-Reply-To: <572726@nixpkgs.nixlore.dev>
-References: <572726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freeciv: 3.2.2 -> 3.2.5
+Date: Sun, 11 Oct 2026 08:04:36 +0000
+Message-ID: <572722.r5482482754@nixpkgs.nixlore.dev>
+In-Reply-To: <572722@nixpkgs.nixlore.dev>
+References: <572722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572726#pullrequestreview-5482456648
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572722#pullrequestreview-5482482754
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Hello, 
-
-Thanks for the PR. 
-
-I have a very minor change request to facilitate the reading of the nix file. 
-
-Can you please move the lib.optionals block at the very end of the list ? 
-
-Currently you inserted it in the middle of it. 
-
-Thank you.
+Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
