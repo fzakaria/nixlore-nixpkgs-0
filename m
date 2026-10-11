@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-judge: 1.13.0 -> 1.13.1
-Date: Sun, 11 Oct 2026 00:06:12 +0000
-Message-ID: <572425.merged.1791677172@nixpkgs.nixlore.dev>
-In-Reply-To: <572425@nixpkgs.nixlore.dev>
-References: <572425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openjk: 0-unstable-2025-10-09 -> 0-unstable-2026-09-29
+Date: Sun, 11 Oct 2026 00:36:32 +0000
+Message-ID: <572507.rc4239736525@nixpkgs.nixlore.dev>
+In-Reply-To: <572507.patch.4201766245e5@nixpkgs.nixlore.dev>
+References: <572507@nixpkgs.nixlore.dev> <572507.patch.4201766245e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572425
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572507#discussion_r4239736525
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33f3fda9678082809b370de7598c07499173d2f2.
+> diff --git a/pkgs/by-name/op/openjk/package.nix b/pkgs/by-name/op/openjk/package.nix
+> @@ -2,105 +2,115 @@
+> [...]
+>      hash = "sha256-hhktBFCJl4bwJ94XbuB/m+UUJo148fi8i8zYhu0jp7s=";
+>    };
+>  
+> -  dontAddPrefix = true;
+> +  outputs = [
+> +    "out"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+
+Well, do we really need this anymore? Maybe remove and let only out?
