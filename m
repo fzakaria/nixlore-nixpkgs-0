@@ -1,45 +1,155 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] minio-client: mark vulnerable
-Date: Sun, 11 Oct 2026 21:33:38 +0000
-Message-ID: <572974.patch.5253e078ddc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/tests/minio: drop test
+Date: Sun, 11 Oct 2026 21:33:39 +0000
+Message-ID: <572974.patch.a6143ed02770@nixpkgs.nixlore.dev>
 In-Reply-To: <572974@nixpkgs.nixlore.dev>
 References: <572974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974/commits/5253e078ddc23decdd0579be37248161768f3731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974/commits/a6143ed02770ceed6b2442518cafeafcbc69849a
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2611.section.md     | 2 ++
- pkgs/by-name/mi/minio-client/package.nix | 3 +++
- 2 files changed, 5 insertions(+)
+ nixos/tests/all-tests.nix |   1 -
+ nixos/tests/minio.nix     | 117 --------------------------------------
+ 2 files changed, 118 deletions(-)
+ delete mode 100644 nixos/tests/minio.nix
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 1645b739c913..42d06f925419 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -88,6 +88,8 @@
- 
- - `keychain` has been updated to 3.x.x, which is a major and breaking rewrite of the program, including its CLI arguments. See [v3](https://github.com/danielrobbins/keychain/releases/tag/3.0.0) release notes for details and migration.
- 
-+- `minio-client` is no longer maintained and scheduled for removal in 27.05.
-+
- - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
- 
- - `jmtpfs` has been removed due to lack of maintenance and fuse3 support.
-diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
-index 595b72459021..c33911f2c242 100644
---- a/pkgs/by-name/mi/minio-client/package.nix
-+++ b/pkgs/by-name/mi/minio-client/package.nix
-@@ -42,5 +42,8 @@ buildGoModule (finalAttrs: {
-     ];
-     mainProgram = "mc";
-     license = lib.licenses.asl20;
-+    knownVulnerabilities = [
-+      "minio-client has been abandoned by upstream and security issues won't be fixed. Users should migrate to alternatives such as awscli2 or rclone."
-+    ];
-   };
- })
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e39df448088c..453346836517 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1135,7 +1135,6 @@ in
+   minecraft-server = runTest ./minecraft-server.nix;
+   minidlna = runTest ./minidlna.nix;
+   miniflux = runTest ./miniflux.nix;
+-  minio = runTest ./minio.nix;
+   minuspod = runTest ./minuspod.nix;
+   miracle-wm = runTest ./miracle-wm.nix;
+   miriway = runTest ./miriway.nix;
+diff --git a/nixos/tests/minio.nix b/nixos/tests/minio.nix
+deleted file mode 100644
+index bf3a74e6330d..000000000000
+--- a/nixos/tests/minio.nix
++++ /dev/null
+@@ -1,117 +0,0 @@
+-{ pkgs, ... }:
+-let
+-  tls-cert = pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
+-    openssl req \
+-      -x509 -newkey rsa:4096 -sha256 -days 365 \
+-      -nodes -out cert.pem -keyout key.pem \
+-      -subj '/CN=minio' -addext "subjectAltName=DNS:localhost"
+-
+-    mkdir -p $out
+-    cp key.pem cert.pem $out
+-  '';
+-
+-  accessKey = "BKIKJAA5BMMU2RHO6IBB";
+-  secretKey = "V7f1CwQqAcwo80UEIJEjc5gVQUSSx5ohQ9GSrr12";
+-  minioPythonScript = pkgs.writeScript "minio-test.py" ''
+-    #! ${pkgs.python3.withPackages (ps: [ ps.minio ])}/bin/python
+-    import io
+-    import os
+-    import sys
+-    from minio import Minio
+-
+-    if len(sys.argv) > 1 and sys.argv[1] == 'tls':
+-      tls = True
+-    else:
+-      tls = False
+-
+-    minioClient = Minio('localhost:9000',
+-                  access_key='${accessKey}',
+-                  secret_key='${secretKey}',
+-                  secure=tls,
+-                  cert_check=False)
+-    sio = io.BytesIO()
+-    sio.write(b'Test from Python')
+-    sio.seek(0, os.SEEK_END)
+-    sio_len = sio.tell()
+-    sio.seek(0)
+-    minioClient.put_object('test-bucket', 'test.txt', sio, sio_len, content_type='text/plain')
+-  '';
+-  rootCredentialsFile = "/etc/nixos/minio-root-credentials";
+-  credsPartial = pkgs.writeText "minio-credentials-partial" ''
+-    MINIO_ROOT_USER=${accessKey}
+-  '';
+-  credsFull = pkgs.writeText "minio-credentials-full" ''
+-    MINIO_ROOT_USER=${accessKey}
+-    MINIO_ROOT_PASSWORD=${secretKey}
+-  '';
+-in
+-{
+-  name = "minio";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [
+-      bachp
+-      ryan4yin
+-    ];
+-  };
+-
+-  nodes = {
+-    machine =
+-      { pkgs, ... }:
+-      {
+-        services.minio = {
+-          enable = true;
+-          inherit rootCredentialsFile;
+-        };
+-        environment.systemPackages = [ pkgs.minio-client ];
+-
+-        # Minio requires at least 1GiB of free disk space to run.
+-        virtualisation.diskSize = 4 * 1024;
+-
+-        # Minio pre allocates 2GiB or memory, reserve some more
+-        virtualisation.memorySize = 4096;
+-      };
+-  };
+-
+-  testScript = ''
+-
+-    start_all()
+-    # simulate manually editing root credentials file
+-    machine.wait_for_unit("multi-user.target")
+-    machine.copy_from_host("${credsFull}", "${rootCredentialsFile}")
+-
+-    # Test non-TLS server
+-    machine.wait_for_unit("minio.service")
+-    machine.wait_for_open_port(9000)
+-
+-    # Create a test bucket on the server
+-    machine.succeed(
+-        "mc alias set minio http://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
+-    )
+-    machine.succeed("mc mb minio/test-bucket")
+-    machine.succeed("${minioPythonScript}")
+-    assert "test-bucket" in machine.succeed("mc ls minio")
+-    assert "Test from Python" in machine.succeed("mc cat minio/test-bucket/test.txt")
+-    machine.succeed("mc rb --force minio/test-bucket")
+-    machine.systemctl("stop minio.service")
+-
+-    # Test TLS server
+-    machine.copy_from_host("${tls-cert}/cert.pem", "/var/lib/minio/certs/public.crt")
+-    machine.copy_from_host("${tls-cert}/key.pem", "/var/lib/minio/certs/private.key")
+-
+-    machine.systemctl("start minio.service")
+-    machine.wait_for_unit("minio.service")
+-    machine.wait_for_open_port(9000)
+-
+-    # Create a test bucket on the server
+-    machine.succeed(
+-        "mc alias set minio https://localhost:9000 ${accessKey} ${secretKey} --api s3v4"
+-    )
+-    machine.succeed("mc --insecure mb minio/test-bucket")
+-    machine.succeed("${minioPythonScript} tls")
+-    assert "test-bucket" in machine.succeed("mc --insecure ls minio")
+-    assert "Test from Python" in machine.succeed("mc --insecure cat minio/test-bucket/test.txt")
+-    machine.succeed("mc --insecure rb --force minio/test-bucket")
+-
+-    machine.shutdown()
+-  '';
+-}
