@@ -1,102 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/github-script/reminders: don't remind on cherry-picks
-Date: Sun, 11 Oct 2026 17:46:48 +0000
-Message-ID: <572900.patch.9e37f67efc89@nixpkgs.nixlore.dev>
-In-Reply-To: <572900@nixpkgs.nixlore.dev>
-References: <572900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.10.0 -> 1.10.1
+Date: Sun, 11 Oct 2026 17:47:07 +0000
+Message-ID: <572711.c6111877073@nixpkgs.nixlore.dev>
+In-Reply-To: <572711@nixpkgs.nixlore.dev>
+References: <572711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572900/commits/9e37f67efc896c6101fe196f7be4e4e1996b236d
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572711#issuecomment-6111877073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses https://github.com/NixOS/nixpkgs/pull/562912#issuecomment-6101844681
----
- .github/workflows/check.yml   |  4 ++++
- ci/github-script/reminders.ts | 40 ++++++++++++++++++++++++++++++-----
- 2 files changed, 39 insertions(+), 5 deletions(-)
+@jackrosenberg wants to merge this PR.
 
-diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-index 06f9fa8d8e90..e426cfeda106 100644
---- a/.github/workflows/check.yml
-+++ b/.github/workflows/check.yml
-@@ -154,6 +154,10 @@ jobs:
-           sparse-checkout: |
-             ci/github-script
- 
-+      - name: Install dependencies
-+        run: npm ci --package-lock-only=false --no-audit bottleneck
-+        working-directory: trusted/ci/github-script
-+
-       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
-         id: app-token
-diff --git a/ci/github-script/reminders.ts b/ci/github-script/reminders.ts
-index 98d58af95da4..01fbfd69f3c7 100644
---- a/ci/github-script/reminders.ts
-+++ b/ci/github-script/reminders.ts
-@@ -3,6 +3,7 @@ import path from 'node:path'
- import type * as actionsCore from '@actions/core'
- import type { context as actionsContext } from '@actions/github'
- import type { GitHub } from '@actions/github/lib/utils'
-+import { cherryPickedFromSha, shaIsInDevelopmentBranch } from './commits.ts'
- import { getCommitDetailsForPR } from './get-pr-commit-details.ts'
- import { dismissReviews, postReview } from './reviews.ts'
- import { classify } from './supportedBranches.ts'
-@@ -63,12 +64,12 @@ export default async function postReminders({
-     return
-   }
- 
--  const baseBranchType = classify(
-+  const { type: baseBranchType, stable } = classify(
-     pr.base.ref.replace(/^refs\/heads\//, ''),
--  ).type
--  const headBranchType = classify(
-+  )
-+  const { type: headBranchType } = classify(
-     pr.head.ref.replace(/^refs\/heads\//, ''),
--  ).type
-+  )
- 
-   if (
-     baseBranchType.includes('development') &&
-@@ -85,7 +86,36 @@ export default async function postReminders({
-   }
- 
-   const details = await getCommitDetailsForPR({ core, pr, repoPath })
--  const changedPaths = details.flatMap(({ changedPaths }) => changedPaths)
-+  let changedPaths: string[]
-+  if (stable && details.length < 250) {
-+    const prCommits = await github.paginate(github.rest.pulls.listCommits, {
-+      ...context.repo,
-+      pull_number,
-+    })
-+    changedPaths = (
-+      await Promise.all(
-+        prCommits.map(async ({ files, commit }) => {
-+          // Ignore cherry-picks from development branches to stable branches
-+          const original_sha = cherryPickedFromSha(commit.message)
-+          if (
-+            !files ||
-+            (original_sha &&
-+              (await shaIsInDevelopmentBranch({
-+                github,
-+                context,
-+                sha: original_sha,
-+              })))
-+          ) {
-+            return []
-+          } else {
-+            return files?.map(({ filename }) => filename)
-+          }
-+        }),
-+      )
-+    ).flat(1)
-+  } else {
-+    changedPaths = details.flatMap(({ changedPaths }) => changedPaths)
-+  }
- 
-   for (const { key, paths } of reminders) {
-     if (matchesAny(changedPaths, paths)) {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
