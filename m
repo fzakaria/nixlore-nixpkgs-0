@@ -1,24 +1,27 @@
 From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aliyun-cli: 3.4.11 -> 3.5.1
-Date: Sun, 11 Oct 2026 02:57:30 +0000
-Message-ID: <568922.rc4240045989@nixpkgs.nixlore.dev>
-In-Reply-To: <568922.rc4239728623@nixpkgs.nixlore.dev>
-References: <568922@nixpkgs.nixlore.dev> <568922.rc4239728623@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 03:01:35 +0000
+Message-ID: <568922.c6104840796@nixpkgs.nixlore.dev>
+In-Reply-To: <568922@nixpkgs.nixlore.dev>
+References: <568922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568922#discussion_r4240045989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568922#issuecomment-6104840796
 X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/aliyun-cli/package.nix b/pkgs/by-name/al/aliyun-cli/package.nix
-> @@ -26,6 +26,11 @@ buildGoModule (finalAttrs: {
->    # Build like upstream's release artifacts: bake the OpenAPI metadata into the binary.
->    tags = [ "aliyun_cli_packed_meta" ];
->  
-> +  # Don't run go generate in the module fetching (preBuild runs before vendor/ exists).
-> +  overrideModAttrs = _: {
-> +    preBuild = null;
+## `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 568922`
+Commit: `8285cc4a409d329873af925441f6674230799748`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- aliyun-cli
