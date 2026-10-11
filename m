@@ -1,45 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/93] linux: drop obsolete Makefile path replacement
-Date: Sun, 11 Oct 2026 13:59:59 +0000
-Message-ID: <572819.patch.5bdfc097b1ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/93] linux: drop obsolete hardened variant patching
+Date: Sun, 11 Oct 2026 14:00:00 +0000
+Message-ID: <572819.patch.7c34df332248@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/5bdfc097b1ac1123035669399ca02c7c31778b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/7c34df332248f979b0331b9967db93c8ab21b57b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed upstream in 5.11 with [436e980e2ed526832de822cbf13c317a458b78e1],
-backported to 5.10 with [3ca425885bb74e8b286308707c067aaabc6f4fce],
-and moved out of the Makefile entirely in 6.6 with
-[79b96c332241c06b4c63cfa0e23a539558b79b90].
-
-[436e980e2ed526832de822cbf13c317a458b78e1]:
-<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=436e980e2ed526832de822cbf13c317a458b78e1>
-
-[3ca425885bb74e8b286308707c067aaabc6f4fce]:
-<https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=3ca425885bb74e8b286308707c067aaabc6f4fce>
-
-[79b96c332241c06b4c63cfa0e23a539558b79b90]:
-<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=79b96c332241c06b4c63cfa0e23a539558b79b90>
+The hardened kernel was removed, but this is in any case redundant
+to the blanket `patchShebangs scripts` a few lines below.
 ---
  pkgs/os-specific/linux/kernel/build.nix | 3 ---
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index 2167ff2c6b40..dd49ad44673a 100644
+index dd49ad44673a..42a7dcacae86 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
 @@ -293,9 +293,6 @@ lib.makeOverridable (
      ++ commonMakeFlags;
  
      postPatch = ''
--      # Ensure that depmod gets resolved through PATH
--      sed -i Makefile -e 's|= /sbin/depmod|= depmod|'
+-      # Some linux-hardened patches now remove certain files in the scripts directory, so the file may not exist.
+-      [[ -f scripts/ld-version.sh ]] && patchShebangs scripts/ld-version.sh
 -
-       # Some linux-hardened patches now remove certain files in the scripts directory, so the file may not exist.
-       [[ -f scripts/ld-version.sh ]] && patchShebangs scripts/ld-version.sh
- 
+       # Set randstruct seed to a deterministic but diversified value. Note:
+       # we could have instead patched gen-random-seed.sh to take input from
+       # the buildFlags, but that would require also patching the kernel's
