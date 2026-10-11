@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_=E2=80=8Eci/github-script/reminders:_improve_st?= =?utf-8?q?yle_guide_reminder?=
+Subject: Re: [PATCH 0/1] gh-stack: 0.1.1 -> 0.2.1
 Date: Sun, 11 Oct 2026 20:34:56 +0000
-Message-ID: <571317.merged.1791750896@nixpkgs.nixlore.dev>
-In-Reply-To: <571317@nixpkgs.nixlore.dev>
-References: <571317@nixpkgs.nixlore.dev>
+Message-ID: <571486.merged.1791750896@nixpkgs.nixlore.dev>
+In-Reply-To: <571486@nixpkgs.nixlore.dev>
+References: <571486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571317
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4149fe388b5f349ab2d3e11f96653ca2272dcb3a.
+Merged into master as aef90e30ee7611c59f33faa98e72e664fee8685e.
