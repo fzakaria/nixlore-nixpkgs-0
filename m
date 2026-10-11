@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] still: 0.0.10 -> 0.1.0
-Date: Sun, 11 Oct 2026 12:39:57 +0000
-Message-ID: <572530.merged.1791722397@nixpkgs.nixlore.dev>
-In-Reply-To: <572530@nixpkgs.nixlore.dev>
-References: <572530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: sha256 -> hash for fetchFromCodeberg
+Date: Sun, 11 Oct 2026 13:47:13 +0000
+Message-ID: <572518.merged.1791726433@nixpkgs.nixlore.dev>
+In-Reply-To: <572518@nixpkgs.nixlore.dev>
+References: <572518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572518
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5081109a1880d1cb4d5a4a9cd441f2762f66bbca.
+Merged into master as 75ccf88576093ab6b97c494e9004304d17de5ef2.
