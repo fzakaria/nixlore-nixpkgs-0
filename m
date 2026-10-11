@@ -1,49 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nginx: reenable TLS session tickets
-Date: Sun, 11 Oct 2026 15:44:01 +0000
-Message-ID: <572861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nginx: reenable TLS session tickets
+Date: Sun, 11 Oct 2026 15:44:02 +0000
+Message-ID: <572861.patch.19b72a636962@nixpkgs.nixlore.dev>
+In-Reply-To: <572861@nixpkgs.nixlore.dev>
+References: <572861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572861/commits/19b72a636962c31fee7af552b88ee1bb71b63acb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-enables TLS session tickets since nginx rotates encryption keys since 1.23.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Nginx since 1.23.2 automatically rotates tickt encryption keys when used
+with ssl_session_cache in shared memory.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572861
-base-commit: eabfbbcf1ff819cd04723bd4f069b58968a18038
+ nixos/modules/services/web-servers/nginx/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 7a0773e38514..7f3904fe643c 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -246,8 +246,6 @@ let
+               ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384";
+               ssl_session_timeout 1d;
+               ssl_session_cache shared:SSL:10m;
+-              # Breaks forward secrecy: https://github.com/mozilla/server-side-tls/issues/135
+-              ssl_session_tickets off;
+               # We don't enable insecure ciphers by default, so this allows
+               # clients to pick the most performant, per https://github.com/mozilla/server-side-tls/issues/260
+               ssl_prefer_server_ciphers off;
