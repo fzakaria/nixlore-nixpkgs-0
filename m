@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.esp-pylib: 1.1.5 -> 1.2.0
-Date: Sun, 11 Oct 2026 22:51:40 +0000
-Message-ID: <572999.patch.3d931d5e554f@nixpkgs.nixlore.dev>
-In-Reply-To: <572999@nixpkgs.nixlore.dev>
-References: <572999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.energyflip-api-client: init at 0.3.0
+Date: Sun, 11 Oct 2026 22:55:00 +0000
+Message-ID: <572998.c6114821162@nixpkgs.nixlore.dev>
+In-Reply-To: <572998@nixpkgs.nixlore.dev>
+References: <572998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572999/commits/3d931d5e554fb4f3dd0db05b2d85b231b36a499f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572998#issuecomment-6114821162
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/esp-pylib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/esp-pylib/default.nix b/pkgs/development/python-modules/esp-pylib/default.nix
-index 0db9a8f014a6..f15d9bb786aa 100644
---- a/pkgs/development/python-modules/esp-pylib/default.nix
-+++ b/pkgs/development/python-modules/esp-pylib/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "esp-pylib";
--  version = "1.1.5";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esp-pylib";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-omkTO5a8aqAoYqp0W3KaW2P/O8KJYeYZ51uGcOIPQew=";
-+    hash = "sha256-wj9Enkaxj6LlNfJlmditKFZ8lKfVq9SbQg8f5xIyXP8=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 572998`
+Commit: [`5eb44c600022ae157ecea8bf8fcb3b55f5ae0d3f`](https://github.com/NixOS/nixpkgs/commit/5eb44c600022ae157ecea8bf8fcb3b55f5ae0d3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5eb44c600022ae157ecea8bf8fcb3b55f5ae0d3f..pull/572998/head))
+Merge: [`e9426c074803f3b7d782d16c205db2212b6c4ec6`](https://github.com/NixOS/nixpkgs/commit/e9426c074803f3b7d782d16c205db2212b6c4ec6)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38181857391/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.energyflip-api-client
+- python314Packages.energyflip-api-client
+- tests.home-assistant-components.huisbaasje
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.energyflip-api-client
+- python314Packages.energyflip-api-client
+- tests.home-assistant-components.huisbaasje
