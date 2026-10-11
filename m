@@ -1,55 +1,82 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "sergioia-dev" <sergioia-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatgpt: 26.924.51851 -> 26.1007.21434 (Linux) / 26.1007.30912 (Darwin)
-Date: Sun, 11 Oct 2026 15:30:41 +0000
-Message-ID: <572855.patch.2a8c86bc625f@nixpkgs.nixlore.dev>
-In-Reply-To: <572855@nixpkgs.nixlore.dev>
-References: <572855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Vim plugins/vim dadbod manager UI
+Date: Sun, 11 Oct 2026 15:30:58 +0000
+Message-ID: <572856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572855/commits/2a8c86bc625fe3f592181e47efd8b4c9930b61d3
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572856
+X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatgpt/source.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Adds vimPlugins.vim-dadbod-manager-ui,Vimscript plugin that turns a
 
-diff --git a/pkgs/by-name/ch/chatgpt/source.json b/pkgs/by-name/ch/chatgpt/source.json
-index 580704533af9..bc508c9a0ac6 100644
---- a/pkgs/by-name/ch/chatgpt/source.json
-+++ b/pkgs/by-name/ch/chatgpt/source.json
-@@ -1,23 +1,23 @@
- {
-   "aarch64-darwin": {
--    "version": "26.924.51851",
-+    "version": "26.1007.30912",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.924.51851.zip",
--      "hash": "sha256-jqsNtrgVAc9Xfx8/pCoMEUs/1vvFS0NdxbGNxgHVsN0="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1007.30912.zip",
-+      "hash": "sha256-tpmowtWi8jysWdxnOI4lr0v1/C+2qzD/okOpaOT4FaM="
-     }
-   },
-   "aarch64-linux": {
--    "version": "26.924.51851",
-+    "version": "26.1007.21434",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.924.51851_arm64.deb",
--      "hash": "sha256-2l5GjF/OZEQRNMNR//v0OOOW7DrcanjDDpqk2/haMWg="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1007.21434_arm64.deb",
-+      "hash": "sha256-Vfrh4/sdYGmpBiDp5wc33Pi/IlVgTRV+KCzGdIobr0k="
-     }
-   },
-   "x86_64-linux": {
--    "version": "26.924.51851",
-+    "version": "26.1007.21434",
-     "src": {
--      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.924.51851_amd64.deb",
--      "hash": "sha256-fSW5n+ObA83D2DYx+yA9t3GGeIpTOHreDnBqJh6JaTU="
-+      "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1007.21434_amd64.deb",
-+      "hash": "sha256-J2tTQcPXSyYdOtUhBvf6ft3gaEHkdn/ipAy1QJmx8+0="
-     }
-   }
- }
+vim-dadbod-ui connection into a server → database → table tree, with per-database administration and backup sections on top of the drawer.
+
+    upstream: https://github.com/sergioia-dev/vim-dadbod-manager-ui
+    version: 0-unstable-2026-10-10 (upstream publishes no tags, so it is pinned to the commit the updater resolved)
+    license: MIT
+
+Two things are not plain vim-plugins-updater add output:
+
+    overrides.nix adds dependencies = [ self.vim-dadbod ]. vim-dadbod supplies the db#url#* helpers and the adapters the plugin drives.
+    vim-dadbod-ui is deliberately not a dependency. The drawer this plugin extends is vendored in-tree, and upstream states that a separate vim-dadbod-ui "must not be installed next to it" (README.md §Requirements,UPSTREAM.md). The override carries a comment saying so.
+
+The override also sets doInstallCheck/vimCommandCheck = "DBManager", i.e. the same pattern as the neighbouring vim-dadbod-ui override, so the build asserts the plugin really defines :DBManager.
+
+One incidental note: running the updateragainst current master also re-sorted two pre-existing vim-plugin-names entries that were out of the file's canonical order (filemarks.nvim and vim-textobj-xmlattr); the matching generated.nix blocks moved with them. Both entries are byte-identical, only relocated to the position the updater produces.
+Things done
+
+    Built on platform:
+        x86_64-linux
+        aarch64-linux
+        aarch64-darwin
+    Tested, as applicable:
+        NixOS tests in nixos/tests. — no NixOS test applies to a Vim plugin.
+        Package tests at passthru.tests. — none defined; the build instead runs the Neovim require check and a :DBManager command check (see Verification).
+        Tests in lib/tests or pkgs/test for functions and "core" functionality. — not applicable.
+    Ran nixpkgs-review on this PR. See nixpkgs-review usage. — not run: only a new attribute is added, so there are no existing dependents to rebuild.
+    Tested basic functionality of all binary
+    files, usually in ./result/bin/. — not applicable, a Vim plugin ships no binaries.
+    Nixpkgs Release Notes
+        Package update: when the change is major or breaking. — not applicable, new package.
+    NixOS Release Notes
+        Module addition: when adding a new NixOS module. — not applicable.
+        Module update: when the change is significant. — not applicable.
+    Fits CONTRIBUTING.md,
+    pkgs/README.md, maintainers/README.md andother READMEs.
+    Follows the automation/AI policy.
+
+Verification
+
+$ nix-build -A                                 
+vimPlugins.vim-dadbod-manager-ui --no-out-link   
+                                               
+/nix/store/amfhf6cqd0zr6h9v25n24b09y19jwayf-vimp 
+lugin-vim-dadbod-manager-ui-0-unstable-2026-10-1 
+0                                                
+
+The build runs both check hooks:
+
+Running phase: vimCommandCheckHook             
+Executing vimCommandCheckHook                  
+Check whether the following modules can be     
+imported: DBManager                              
+:if exists(":DBManager") == 2                  
+:  cquit 0                                     
+
+Executing neovimRequireCheckHook               
+Running module discovery in output             
+directory...                                     
+Discovered modules:                            
+No valid Lua modules found; skipping check     
+
+The plugin is pure Vimscript with no lua/ directory, so the Neovim require check has nothing to import and skips rather than being disabled with doCheck = false. nixfmt --check is clean on the changed overrides.nix.
+AI disclosure
+
+Separately from the commits: agentic AI assistance (Pi 0.86.1, driven by thedeepseek-flash model) was used to run vim-plugins-updater, to draft the overrides.nix entry, and to run the builds quoted above. Every commit in this PR carries an Assisted-by: Pi 0.86.1 (deepseek-flash) trailer. A person reviewed the diff and the verification output and is accountable for this contribution, per the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572856
+base-commit: aea5cb9d7a7d489e305bccfa051e50db5f7e2916
