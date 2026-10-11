@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aio-wattwaechter: 1.1.0 -> 1.2.0
-Date: Sun, 11 Oct 2026 20:55:27 +0000
-Message-ID: <572960.patch.eff1da467434@nixpkgs.nixlore.dev>
-In-Reply-To: <572960@nixpkgs.nixlore.dev>
-References: <572960@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] pythonPackages.*: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:57:18 +0000
+Message-ID: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572960/commits/eff1da467434ae5408a91a0c8764af85d14fbc9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aio-wattwaechter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Followup to https://github.com/NixOS/nixpkgs/pull/571869 : the `buildPython` functions now set/enable this by default.
 
-diff --git a/pkgs/development/python-modules/aio-wattwaechter/default.nix b/pkgs/development/python-modules/aio-wattwaechter/default.nix
-index 466c8f726089..dab5fb654ea2 100644
---- a/pkgs/development/python-modules/aio-wattwaechter/default.nix
-+++ b/pkgs/development/python-modules/aio-wattwaechter/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aio-wattwaechter";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SmartCircuits-GmbH";
-     repo = "WattWaechter-PyPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hM2DGQBEUr1HYd0CDdjRdFA7+HKaF2kLVFrAWCjP+CU=";
-+    hash = "sha256-1qtjw7QcEe/hrr55FrZqKLXj5tG5z5S62QrWdk54Yqs=";
-   };
- 
-   build-system = [ setuptools ];
+Fully mechanical replacement: `sed -i '/^ *__structuredAttrs = true;/d'` on all relevant files, `nix fmt` to fix empty lines.
+
+As expected/hoped: zero rebuilds.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572961
+base-commit: 1641364e09e89b3440b5921f70a4280f09daa912
