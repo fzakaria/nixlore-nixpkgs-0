@@ -1,154 +1,81 @@
 From: "Sergio Idarraga Aguirre" <sergioidarraga2110@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vimPlugins: fix ordering of two vim-plugin-names entries
-Date: Sun, 11 Oct 2026 15:30:59 +0000
-Message-ID: <572856.patch.2e4eef54880c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vimPlugins.vim-dadbod-manager-ui: init at 0-unstable-2026-10-11
+Date: Sun, 11 Oct 2026 15:31:00 +0000
+Message-ID: <572856.patch.d6ce6eb0dc47@nixpkgs.nixlore.dev>
 In-Reply-To: <572856@nixpkgs.nixlore.dev>
 References: <572856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572856/commits/2e4eef54880c3beb4a0198ce0914977c398db47c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572856/commits/d6ce6eb0dc47804861d9288afc1a8585bf32144e
 X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vim-plugins-updater` orders vim-plugin-names by normalized plugin name
-(case-sensitive, `.` replaced by `-`). Two entries on master are not in that
-order, so a run of the updater relocates them together with their
-`generated.nix` blocks:
-
-- `anoopkcn/filemarks.nvim` is in the uppercase group, while `filemarks-nvim`
-  sorts with the lowercase `f` entries
-- `whatyouhide/vim-textobj-xmlattr` precedes
-  `Julian/vim-textobj-variable-segment`
-
-No entry is added, removed or modified: both files contain exactly the same
-lines as before, only in a different position.
-
-Split out of the vim-dadbod-manager-ui addition so that commit contains only
-that package.
+https://github.com/sergioia-dev/vim-dadbod-manager-ui
 
 Assisted-by: Pi 0.86.1 (deepseek-flash)
 ---
- .../editors/vim/plugins/generated.nix         | 56 +++++++++----------
- .../editors/vim/plugins/vim-plugin-names      |  4 +-
- 2 files changed, 30 insertions(+), 30 deletions(-)
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../applications/editors/vim/plugins/overrides.nix | 10 ++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 3 files changed, 25 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 0254b17d5cd6..d100a0ffec2c 100644
+index d100a0ffec2c..ddf5a84f2c30 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -122,20 +122,6 @@ final: prev: {
+@@ -20603,6 +20603,20 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
--  filemarks-nvim = buildVimPlugin {
--    pname = "filemarks.nvim";
--    version = "1.6.0";
--    src = fetchFromGitHub {
--      owner = "anoopkcn";
--      repo = "filemarks.nvim";
--      tag = "1.6.0";
--      hash = "sha256-qSHHsBb7MAceNV3QnZiTFN4d1i2zH8CItlzQWsYNjno=";
--    };
--    meta.homepage = "https://github.com/anoopkcn/filemarks.nvim/";
--    meta.license = getLicenseFromSpdxId "MIT";
--    meta.hydraPlatforms = [ ];
--  };
--
-   FTerm-nvim = buildVimPlugin {
-     pname = "FTerm.nvim";
-     version = "0-unstable-2022-11-13";
-@@ -6063,6 +6049,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  filemarks-nvim = buildVimPlugin {
-+    pname = "filemarks.nvim";
-+    version = "1.6.0";
++  vim-dadbod-manager-ui = buildVimPlugin {
++    pname = "vim-dadbod-manager-ui";
++    version = "0-unstable-2026-10-11";
 +    src = fetchFromGitHub {
-+      owner = "anoopkcn";
-+      repo = "filemarks.nvim";
-+      tag = "1.6.0";
-+      hash = "sha256-qSHHsBb7MAceNV3QnZiTFN4d1i2zH8CItlzQWsYNjno=";
++      owner = "sergioia-dev";
++      repo = "vim-dadbod-manager-ui";
++      rev = "3aba12f946f72e3d0797a26786851c9759260657";
++      hash = "sha256-pqLM7r4q7QYrc+OkOAH2gGPN3AJheabscYsbddqSe5g=";
 +    };
-+    meta.homepage = "https://github.com/anoopkcn/filemarks.nvim/";
++    meta.homepage = "https://github.com/sergioia-dev/vim-dadbod-manager-ui/";
 +    meta.license = getLicenseFromSpdxId "MIT";
 +    meta.hydraPlatforms = [ ];
 +  };
 +
-   filemention-nvim = buildVimPlugin {
-     pname = "filemention.nvim";
-     version = "0-unstable-2026-05-30";
-@@ -24831,20 +24831,6 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
+   vim-dadbod-ui = buildVimPlugin {
+     pname = "vim-dadbod-ui";
+     version = "0-unstable-2026-06-19";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 2d7db76b1f32..6b813a6772d1 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -5118,6 +5118,16 @@ assertNoAdditions {
+     };
+   });
  
--  vim-textobj-xmlattr = buildVimPlugin {
--    pname = "vim-textobj-xmlattr";
--    version = "0.1.1";
--    src = fetchFromGitHub {
--      owner = "whatyouhide";
--      repo = "vim-textobj-xmlattr";
--      tag = "0.1.1";
--      hash = "sha256-EFn7Ql7SFWwcjR5WdQkl2/lJZY9qZN9ml6625lGtTzY=";
--    };
--    meta.homepage = "https://github.com/whatyouhide/vim-textobj-xmlattr/";
--    meta.license = getLicenseFromSpdxId "WTFPL";
--    meta.hydraPlatforms = [ ];
--  };
--
-   vim-textobj-variable-segment = buildVimPlugin {
-     pname = "vim-textobj-variable-segment";
-     version = "0-unstable-2024-09-06";
-@@ -24859,6 +24845,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  vim-textobj-xmlattr = buildVimPlugin {
-+    pname = "vim-textobj-xmlattr";
-+    version = "0.1.1";
-+    src = fetchFromGitHub {
-+      owner = "whatyouhide";
-+      repo = "vim-textobj-xmlattr";
-+      tag = "0.1.1";
-+      hash = "sha256-EFn7Ql7SFWwcjR5WdQkl2/lJZY9qZN9ml6625lGtTzY=";
-+    };
-+    meta.homepage = "https://github.com/whatyouhide/vim-textobj-xmlattr/";
-+    meta.license = getLicenseFromSpdxId "WTFPL";
-+    meta.hydraPlatforms = [ ];
++  vim-dadbod-manager-ui = super.vim-dadbod-manager-ui.overrideAttrs {
++    # Only vim-dadbod: the drawer this plugin extends is vendored, and upstream
++    # states that a separate vim-dadbod-ui "must not be installed next to it",
++    # so it is deliberately not listed here.
++    dependencies = [ self.vim-dadbod ];
++
++    doInstallCheck = true;
++    vimCommandCheck = "DBManager";
 +  };
 +
-   vim-themis = buildVimPlugin {
-     pname = "vim-themis";
-     version = "1.7.0-unstable-2025-08-29";
+   vim-dadbod-ui = super.vim-dadbod-ui.overrideAttrs {
+     dependencies = [ self.vim-dadbod ];
+ 
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 07a699ba53d5..df465e6d8104 100644
+index df465e6d8104..7ade42295186 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -7,7 +7,6 @@ https://github.com/vim-scripts/Colour-Sampler-Pack/,,
- https://github.com/CopilotC-Nvim/CopilotChat.nvim/,,
- https://github.com/whonore/Coqtail/,,
- https://github.com/vim-scripts/DoxygenToolkit.vim/,,
--https://github.com/anoopkcn/filemarks.nvim/,,
- https://github.com/numToStr/FTerm.nvim/,,
- https://github.com/antoinemadec/FixCursorHold.nvim/,,
- https://github.com/Aaronik/GPTModels.nvim/,,
-@@ -431,6 +430,7 @@ https://github.com/micampe/fennel.vim/,,
- https://github.com/wincent/ferret/,,
- https://github.com/bogado/file-line/,,
- https://github.com/lewis6991/fileline.nvim/,,
-+https://github.com/anoopkcn/filemarks.nvim/,,
- https://github.com/not-manu/filemention.nvim/,,
- https://github.com/VonHeikemen/fine-cmdline.nvim/,,
- https://github.com/glacambre/firenvim/,,
-@@ -1771,8 +1771,8 @@ https://github.com/kana/vim-textobj-line/,,
- https://github.com/osyo-manga/vim-textobj-multiblock/,,
- https://github.com/preservim/vim-textobj-quote/,,
- https://github.com/kana/vim-textobj-user/,,
--https://github.com/whatyouhide/vim-textobj-xmlattr/,,
- https://github.com/Julian/vim-textobj-variable-segment/,,
-+https://github.com/whatyouhide/vim-textobj-xmlattr/,,
- https://github.com/thinca/vim-themis/,,
- https://github.com/tmux-plugins/vim-tmux/,,
- https://github.com/roxma/vim-tmux-clipboard/,,
+@@ -1469,6 +1469,7 @@ https://github.com/itchyny/vim-cursorword/,,
+ https://github.com/ehamberg/vim-cute-python/,,
+ https://github.com/tpope/vim-dadbod/,,
+ https://github.com/kristijanhusak/vim-dadbod-completion/,,
++https://github.com/sergioia-dev/vim-dadbod-manager-ui/,,
+ https://github.com/kristijanhusak/vim-dadbod-ui/,,
+ https://github.com/sunaku/vim-dasht/,,
+ https://github.com/ajmwagar/vim-deus/,,
