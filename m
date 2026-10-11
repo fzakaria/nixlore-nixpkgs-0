@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass-summon-provider: 1.17.3 -> 1.17.4
-Date: Sun, 11 Oct 2026 15:46:53 +0000
-Message-ID: <572505.merged.1791733613@nixpkgs.nixlore.dev>
-In-Reply-To: <572505@nixpkgs.nixlore.dev>
-References: <572505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: use installAgentSkills hook
+Date: Sun, 11 Oct 2026 15:50:40 +0000
+Message-ID: <572427.c6110800128@nixpkgs.nixlore.dev>
+In-Reply-To: <572427@nixpkgs.nixlore.dev>
+References: <572427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572505
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572427#issuecomment-6110800128
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 181328e41611bd4c63e719a4b34d2bdd5d494f09.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572427`
+Commit: `54d8c0b239bcebac4e3b97537f1c37a4eac1165b`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- pinact
