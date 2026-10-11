@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshp: 1.1.4 -> 1.1.5
-Date: Sun, 11 Oct 2026 11:20:46 +0000
-Message-ID: <572650.c6108480729@nixpkgs.nixlore.dev>
-In-Reply-To: <572650@nixpkgs.nixlore.dev>
-References: <572650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.8.2 -> 2.0.0
+Date: Sun, 11 Oct 2026 11:20:47 +0000
+Message-ID: <572734.c6108480860@nixpkgs.nixlore.dev>
+In-Reply-To: <572734@nixpkgs.nixlore.dev>
+References: <572734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572650#issuecomment-6108480729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572734#issuecomment-6108480860
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
