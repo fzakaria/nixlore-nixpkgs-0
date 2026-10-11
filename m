@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: 18.21.0 -> 18.23.0
-Date: Sun, 11 Oct 2026 14:22:50 +0000
-Message-ID: <572677.r5483650028@nixpkgs.nixlore.dev>
-In-Reply-To: <572677@nixpkgs.nixlore.dev>
-References: <572677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: 3.14.1 -> 3.15.1
+Date: Sun, 11 Oct 2026 14:26:39 +0000
+Message-ID: <572832.r5483661729@nixpkgs.nixlore.dev>
+In-Reply-To: <572832@nixpkgs.nixlore.dev>
+References: <572832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572677#pullrequestreview-5483650028
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572832#pullrequestreview-5483661729
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 1172 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
