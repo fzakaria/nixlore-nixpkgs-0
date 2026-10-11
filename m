@@ -1,55 +1,48 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: 1.18.35 -> 1.19.0
-Date: Sun, 11 Oct 2026 02:13:27 +0000
-Message-ID: <572661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: 1.18.35 -> 1.19.0
+Date: Sun, 11 Oct 2026 02:13:28 +0000
+Message-ID: <572661.patch.00cc1f9df5e7@nixpkgs.nixlore.dev>
+In-Reply-To: <572661@nixpkgs.nixlore.dev>
+References: <572661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572661/commits/00cc1f9df5e7599bad5d459d3e500e779eff1195
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anomalyco/opencode/releases/tag/v1.19.0
-
-Updated with `nix-update opencode --subpackage node_modules`. `opencode-desktop` inherits the version and was built and launched too.
-
-1.19.0 adds `/update` and `opencode upgrade --major` for moving to OpenCode 2. On the Nix build the install method resolves to `unknown`: `opencode upgrade --major` fails with "can't be installed automatically with unknown" and writes nothing, and the TUI `/update` hits the same `unknown` check.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Prepared with Claude Code (Claude Opus 5.5) under my review; tested manually on x86_64-linux (`opencode run` and the TUI with a tool call, `opencode upgrade --major`, `opencode-desktop` launches).
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572661
-base-commit: 62a8af03ba0588a93297c9c0899d87f99f2ac85f
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index b099934384b2..4c093283769c 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -77,14 +77,14 @@ let
+       # NOTE: Required else we get errors that our fixed-output derivation references store paths
+       dontFixup = true;
+ 
+-      outputHash = "sha256-cQLuGI8MBh9l8GisM2k5WXBcZrsdgrNsXUOsYzZVwYY=";
++      outputHash = "sha256-RLHrfyBM6fMglKyEkdkW+Mmfzzr6q/U7R38goaQcIhA=";
+       outputHashAlgo = "sha256";
+       outputHashMode = "recursive";
+     };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.18.35";
++  version = "1.19.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NM5AbX99hDW+oIojiHSRA+QDz27d8L/v42bwZY+6Imk=";
++    hash = "sha256-XL76Qpm4GEFEn7Pt7g84sx+djEKnlpTTZXRgXJF3NRs=";
+   };
+ 
+   postPatch =
