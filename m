@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turborepo-remote-cache: 2.14.1 -> 2.14.3
-Date: Sun, 11 Oct 2026 07:03:11 +0000
-Message-ID: <572721.patch.432ea5598fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <572721@nixpkgs.nixlore.dev>
-References: <572721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] freeciv: 3.2.2 -> 3.2.5
+Date: Sun, 11 Oct 2026 07:10:19 +0000
+Message-ID: <572722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572721/commits/432ea5598fc5be71a50b352f731421191142a0fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turborepo-remote-cache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #495191.
 
-diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-index 41a06f73bc5b..309ed3b8a2d9 100644
---- a/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-+++ b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-@@ -13,20 +13,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "turborepo-remote-cache";
--  version = "2.14.1";
-+  version = "2.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "ducktors";
-     repo = "turborepo-remote-cache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VvSF8Uj/Am0V5g0taAxHk32/WHgZ5KBEywNduK6ZE/I=";
-+    hash = "sha256-y0RPKvsiYGSM5qfo0UmcUYql52KKXz8NXBdSak+LgH0=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-YCwTqY9iyOY7u6TscRi1j7/p+08qbQdQkWXelx7kWwo=";
-+    hash = "sha256-ISTavZ0QPTnGHJ90IhTPFJBz2oKyuFB3m5h33d0tsx4=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572722
+base-commit: af072d56841be6b40cb11464ce24da6be5215f91
