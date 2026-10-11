@@ -1,61 +1,60 @@
-From: "wildsands" <wildsands@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_open-webui_0.11.4_=E2=86=92_0.12.0?=
-Date: Sun, 11 Oct 2026 18:55:59 +0000
-Message-ID: <572918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: support `--specialisation` for `build-image`
+Date: Sun, 11 Oct 2026 18:58:23 +0000
+Message-ID: <572897.c6112532993@nixpkgs.nixlore.dev>
+In-Reply-To: <572897@nixpkgs.nixlore.dev>
+References: <572897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572918
-X-GitHub-Login: wildsands
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572897#issuecomment-6112532993
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-### Package name
+Command: `nixpkgs-review pr 572897`
+Commit: [`70ce06d50bd4225c66e2aacd192270dfd382d6f4`](https://github.com/NixOS/nixpkgs/commit/70ce06d50bd4225c66e2aacd192270dfd382d6f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70ce06d50bd4225c66e2aacd192270dfd382d6f4..pull/572897/head))
+Merge: [`a1b30bacd16a774849c2b35ec14193812c1ed66d`](https://github.com/NixOS/nixpkgs/commit/a1b30bacd16a774849c2b35ec14193812c1ed66d)
 
-open-webui
-
-### Upstream version
-
-0.12.0
-
-### Nixpkgs version
-
-0.11.4
-
-### Changelog
-
-https://github.com/open-webui/open-webui/releases/tag/v0.12.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@shivaraj-bh @codgician 
+Logs: https://github.com/thiagokokada/nixpkgs-review-gha/actions/runs/38165816855/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 1 package blacklisted:
 
+- tests.nixos-functions.nixos-test
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 7 packages built:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- lixPackageSets.git.nixos-rebuild-ng
+- lixPackageSets.stable.nixos-rebuild-ng (lixPackageSets.latest.nixos-rebuild-ng, lixPackageSets.lix_2_95.nixos-rebuild-ng)
+- nixos-rebuild-ng
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/572918
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- lixPackageSets.git.nixos-rebuild-ng
+- lixPackageSets.stable.nixos-rebuild-ng (lixPackageSets.lix_2_95.nixos-rebuild-ng, lixPackageSets.latest.nixos-rebuild-ng)
+- nixos-rebuild-ng
+
+  :grey_question: 4 packages not supported on this runner:
+
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
