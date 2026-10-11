@@ -1,58 +1,68 @@
-From: "Flaviu Tamas" <me@flaviutamas.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jimtcl: fix pkg-config detection when cross-compiling
-Date: Sun, 11 Oct 2026 00:10:31 +0000
-Message-ID: <572641.patch.3e21293cd463@nixpkgs.nixlore.dev>
-In-Reply-To: <572641@nixpkgs.nixlore.dev>
-References: <572641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/btrfs: add autoBalance option
+Date: Sun, 11 Oct 2026 00:17:27 +0000
+Message-ID: <572642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572641/commits/3e21293cd463289a54d364af7c1f843ca2254881
-X-GitHub-Login: flaviut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572642
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Empty sysroot != a valid sysroot. We allow the build to fall back to
-pkg-config search paths in that case, which fixes armv7l-linux
-cross-compilation.
+This pull request takes the work done by @onny in #540675 and applies the feedback it received there since the original author has not responded since.
 
-Assisted-by: Codex (GPT-6)
+It ended up being pretty large, if requested I can try to split it up.
+
+### Feedback addressed
+
+- allow passing ranges to filters
+- supporting the `limit` filter
+- reuse existing logic where possible
+- incorporate changes to existing services (systemd templates, escaping, hardening, tests, ...)
+- solve contention problems by using `flock` (inspired by the [btrfsmaintainance](https://github.com/kdave/btrfsmaintenance/commit/93b00548b212604a491d47531f37534d7d10f0a2) project)
+- do not balance metadata by default (and use default values from the [btrfsmaintainance](https://github.com/kdave/btrfsmaintenance/blob/beb9e2d166cbd856297fe8d28e89e8b36961a723/sysconfig.btrfsmaintenance#L66) project)
+
+### Additional changes
+
+- add assertions to check whether filters are supported ([since Kernel 3.3](https://btrfs.readthedocs.io/en/latest/Balance.html#filters))
+- add assertions to check whether range argument to filters are supported ([since Kernel 4.4](https://btrfs.readthedocs.io/en/latest/Balance.html#filter-types))
+- add warning when all filters are disabled (balance can take very long)
+- add option to enable concurrent operations for the same filesystem (also inspired by the [btrfsmaintainance](https://github.com/kdave/btrfsmaintenance/commit/93b00548b212604a491d47531f37534d7d10f0a2) project)
+- add myself as maintainer (for module and tests)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ji/jimtcl/package.nix                    |  5 +++++
- .../ji/jimtcl/preserve-empty-sysroot-pkg-config.patch | 11 +++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/ji/jimtcl/preserve-empty-sysroot-pkg-config.patch
-
-diff --git a/pkgs/by-name/ji/jimtcl/package.nix b/pkgs/by-name/ji/jimtcl/package.nix
-index e551e07e3308..319744323dd8 100644
---- a/pkgs/by-name/ji/jimtcl/package.nix
-+++ b/pkgs/by-name/ji/jimtcl/package.nix
-@@ -28,6 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-MvsC82PMmh7PP1sXNwZRNDNFU7r5LWRA6YqvuvZ9yZE=";
-   };
- 
-+  # An empty compiler sysroot must preserve Nix's pkg-config search paths.
-+  patches = [
-+    ./preserve-empty-sysroot-pkg-config.patch
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     asciidoc
-diff --git a/pkgs/by-name/ji/jimtcl/preserve-empty-sysroot-pkg-config.patch b/pkgs/by-name/ji/jimtcl/preserve-empty-sysroot-pkg-config.patch
-new file mode 100644
-index 000000000000..d27aad12967d
---- /dev/null
-+++ b/pkgs/by-name/ji/jimtcl/preserve-empty-sysroot-pkg-config.patch
-@@ -0,0 +1,11 @@
-+--- a/autosetup/pkg-config.tcl
-++++ b/autosetup/pkg-config.tcl
-+@@ -68,7 +68,7 @@
-+ 				set found 0
-+ 			}
-+ 		}
-+-		if {[is-defined SYSROOT]} {
-++		if {[get-define SYSROOT ""] ne ""} {
-+ 			set sysroot [get-define SYSROOT]
-+ 
-+ 			# XXX: It's possible that these should be set only when invoking pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/572642
+base-commit: 7bbfd308cd78b572b9decac42185031e80b94c87
