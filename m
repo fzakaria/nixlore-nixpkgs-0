@@ -1,40 +1,81 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bitvis-protobuf: init at 2.0.4
+Subject: [PATCH 2/5] python3Packages.darnit-baseline: init at 0.1.1
 Date: Sun, 11 Oct 2026 22:43:44 +0000
-Message-ID: <572994.c6114727946@nixpkgs.nixlore.dev>
-In-Reply-To: <572994@nixpkgs.nixlore.dev>
-References: <572994@nixpkgs.nixlore.dev>
+Message-ID: <572996.patch.62454ebb2ea8@nixpkgs.nixlore.dev>
+In-Reply-To: <572996@nixpkgs.nixlore.dev>
+References: <572996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572994#issuecomment-6114727946
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572996/commits/62454ebb2ea888fce8c6d4d23739a51d49bf15b1
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
-
-Command: `nixpkgs-review pr 572994`
-Commit: [`cda50894e4f0ea4e5e8a1dea89ea9dc26c19292b`](https://github.com/NixOS/nixpkgs/commit/cda50894e4f0ea4e5e8a1dea89ea9dc26c19292b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cda50894e4f0ea4e5e8a1dea89ea9dc26c19292b..pull/572994/head))
-Merge: [`37628565329e2bca2ba3a638c0606998c088734f`](https://github.com/NixOS/nixpkgs/commit/37628565329e2bca2ba3a638c0606998c088734f)
-
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/38181345659/attempts/1
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
+ .../darnit-baseline/default.nix               | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/darnit-baseline/default.nix
 
-- python313Packages.bitvis-protobuf
-- python314Packages.bitvis-protobuf
-- tests.home-assistant-components.bitvis
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.bitvis-protobuf
-- python314Packages.bitvis-protobuf
-- tests.home-assistant-components.bitvis
+diff --git a/pkgs/development/python-modules/darnit-baseline/default.nix b/pkgs/development/python-modules/darnit-baseline/default.nix
+new file mode 100644
+index 000000000000..343cb14aa38c
+--- /dev/null
++++ b/pkgs/development/python-modules/darnit-baseline/default.nix
+@@ -0,0 +1,41 @@
++{
++  buildPythonPackage,
++  darnit-core,
++  hatchling,
++  tree-sitter,
++  tree-sitter-language-pack,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "darnit-baseline";
++  inherit (darnit-core) version src;
++  pyproject = true;
++
++  sourceRoot = "${finalAttrs.src.name}/packages/darnit-baseline";
++
++  build-system = [ hatchling ];
++
++  # The threat-model parser only uses get_language/get_parser, which are
++  # available in older releases too.
++  pythonRelaxDeps = [ "tree-sitter-language-pack" ];
++
++  dependencies = [
++    darnit-core
++    tree-sitter
++    tree-sitter-language-pack
++  ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "darnit_baseline" ];
++
++  meta = {
++    description = "OpenSSF Baseline compliance checks for darnit";
++    inherit (darnit-core.meta)
++      homepage
++      changelog
++      license
++      maintainers
++      ;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5f52d2baaead..ae568f6d1bf0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4033,6 +4033,8 @@ self: super: with self; {
+ 
+   darkdetect = callPackage ../development/python-modules/darkdetect { };
+ 
++  darnit-baseline = callPackage ../development/python-modules/darnit-baseline { };
++
+   darnit-core = callPackage ../development/python-modules/darnit-core { };
+ 
+   dartsim = toPythonModule (
