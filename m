@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add pix3l-p33p3r
-Date: Sat, 10 Oct 2026 23:54:07 +0000
-Message-ID: <560727.closed.1791676447@nixpkgs.nixlore.dev>
-In-Reply-To: <560727@nixpkgs.nixlore.dev>
-References: <560727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-c8y-cli: init at 2.56.0
+Date: Sun, 11 Oct 2026 10:17:56 +0000
+Message-ID: <560884.c6107992030@nixpkgs.nixlore.dev>
+In-Reply-To: <560884@nixpkgs.nixlore.dev>
+References: <560884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560727
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560884#issuecomment-6107992030
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Everything looks good to me, but 2.56 was released two days ago, can you update so we init at latest?
