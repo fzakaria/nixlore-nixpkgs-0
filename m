@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qradiolink
-Date: Thu, 08 Oct 2026 13:13:16 +0000
-Message-ID: <507271.closed.1791465196@nixpkgs.nixlore.dev>
-In-Reply-To: <507271@nixpkgs.nixlore.dev>
-References: <507271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.equals: hardcode function attr names
+Date: Sun, 11 Oct 2026 19:52:59 +0000
+Message-ID: <507394.c6113062151@nixpkgs.nixlore.dev>
+In-Reply-To: <507394@nixpkgs.nixlore.dev>
+References: <507394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507271
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507394#issuecomment-6113062151
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+fixed by #513844
