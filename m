@@ -1,51 +1,26 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.devtools: use finalAttrs
-Date: Sun, 11 Oct 2026 22:44:16 +0000
-Message-ID: <572997.patch.d06df7c0f4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <572997@nixpkgs.nixlore.dev>
-References: <572997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minio: drop, minio-client: mark with knownVulnerabilities
+Date: Sun, 11 Oct 2026 22:46:05 +0000
+Message-ID: <572974.r5485358996@nixpkgs.nixlore.dev>
+In-Reply-To: <572974@nixpkgs.nixlore.dev>
+References: <572974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572997/commits/d06df7c0f4bd560b12158d4c29fc8876279944db
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974#pullrequestreview-5485358996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/devtools/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/development/python-modules/devtools/default.nix b/pkgs/development/python-modules/devtools/default.nix
-index db55a74c08cd..7d1fdf68821d 100644
---- a/pkgs/development/python-modules/devtools/default.nix
-+++ b/pkgs/development/python-modules/devtools/default.nix
-@@ -10,7 +10,7 @@
-   uv-build,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "devtools";
-   version = "0.13.0";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "samuelcolvin";
-     repo = "python-devtools";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-uy8DIP0szpo1gCm88GR32QOHZqtIQSpuxK63UNMFsn8=";
-   };
- 
-@@ -52,8 +52,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python's missing debug print command and other development tools";
-     homepage = "https://python-devtools.helpmanual.io/";
--    changelog = "https://github.com/samuelcolvin/python-devtools/releases/tag/${src.tag}";
-+    changelog = "https://github.com/samuelcolvin/python-devtools/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jdahm ];
-   };
--}
-+})
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
