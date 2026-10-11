@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-dymo: restrict to linux platform
-Date: Sat, 10 Oct 2026 23:44:06 +0000
-Message-ID: <566951.merged.1791675846@nixpkgs.nixlore.dev>
-In-Reply-To: <566951@nixpkgs.nixlore.dev>
-References: <566951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] codex: add voice support
+Date: Sun, 11 Oct 2026 00:41:52 +0000
+Message-ID: <566925.c6103858077@nixpkgs.nixlore.dev>
+In-Reply-To: <566925@nixpkgs.nixlore.dev>
+References: <566925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566951
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566925#issuecomment-6103858077
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51732d267129ce2b0a77302a5884932c2f166667.
+Thanks for the substantial work on this! I took the time to go through the changes. At a high level, the approach looks reasonable to me, and I don’t see a blocker. I appreciate the contribution; we can address any rough edges as they come up
