@@ -1,15 +1,23 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blackbox-terminal: 0.14.0-unstable-2025-08-29 -> 0.15.2
-Date: Sun, 11 Oct 2026 08:02:35 +0000
-Message-ID: <567193.c6106936698@nixpkgs.nixlore.dev>
-In-Reply-To: <567193@nixpkgs.nixlore.dev>
-References: <567193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] treewide: fix homepages [8/10]
+Date: Sun, 11 Oct 2026 13:48:29 +0000
+Message-ID: <567135.rc4241805059@nixpkgs.nixlore.dev>
+In-Reply-To: <567135.rc4239772035@nixpkgs.nixlore.dev>
+References: <567135@nixpkgs.nixlore.dev> <567135.rc4239772035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567193#issuecomment-6106936698
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567135#discussion_r4241805059
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chuangzhu Are you still maintaining this package? I'd really like to get this update in before breaking changes freeze on 2026-10-26.
+> diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
+> @@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      description = "For uzbek state web identity proving & key signing";
+>      mainProgram = "e-imzo";
+>      platforms = with lib.platforms; linux ++ darwin;
+> -    homepage = "https://e-imzo.soliq.uz";
+> +    homepage = "https://git.oss.uzinfocom.uz/xinux/e-imzo-manager";
+
+The original homepage actually loads from an Uzbekistanese IP, so I'm dropping the change
