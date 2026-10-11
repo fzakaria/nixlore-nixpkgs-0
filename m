@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.sslib: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:57:37 +0000
-Message-ID: <572961.patch.87a2abdc386c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.stable-baselines3: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:57:38 +0000
+Message-ID: <572961.patch.24bbb94ece77@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/87a2abdc386cea50766304118b71a2227af878df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/24bbb94ece77484907c60a2eec4d924c4b407efa
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sslib/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/stable-baselines3/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sslib/default.nix b/pkgs/development/python-modules/sslib/default.nix
-index a38a31a4a2cd..b65251609267 100644
---- a/pkgs/development/python-modules/sslib/default.nix
-+++ b/pkgs/development/python-modules/sslib/default.nix
-@@ -11,8 +11,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.2.0";
+diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
+index b75d6a126581..3e70e5245e53 100644
+--- a/pkgs/development/python-modules/stable-baselines3/default.nix
++++ b/pkgs/development/python-modules/stable-baselines3/default.nix
+@@ -26,7 +26,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "stable-baselines3";
+   version = "2.9.0";
    pyproject = true;
- 
 -  __structuredAttrs = true;
--
-   disabled = !isPy3k;
  
-   src = fetchPypi {
+   src = fetchFromGitHub {
+     owner = "DLR-RM";
