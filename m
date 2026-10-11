@@ -1,50 +1,39 @@
-From: "RogueOneEcho" <RogueOneEcho@users.noreply.github.com>
+From: "RogueOneEcho" <Um9ndWVPbmVFY2hv@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sox_ng: 14.7.1.2 -> 14.8.1
-Date: Sun, 11 Oct 2026 14:19:55 +0000
-Message-ID: <572831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sox_ng: 14.7.1.2 -> 14.8.1
+Date: Sun, 11 Oct 2026 14:19:56 +0000
+Message-ID: <572831.patch.1209f6da663c@nixpkgs.nixlore.dev>
+In-Reply-To: <572831@nixpkgs.nixlore.dev>
+References: <572831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572831/commits/1209f6da663c3621b2291ea9665c9141ebf9ea65
 X-GitHub-Login: RogueOneEcho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update sox_ng to [14.8.1](https://codeberg.org/sox_ng/sox_ng/src/tag/sox_ng-14.8.1/ChangeLog)
-- Supersedes #530922 but does not include #565621 fix
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://codeberg.org/sox_ng/sox_ng/src/tag/sox_ng-14.8.1/ChangeLog
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572831
-base-commit: 8a22cf02089bb85ccaee352444b31a3812607fa4
+ pkgs/by-name/so/sox_ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/sox_ng/package.nix b/pkgs/by-name/so/sox_ng/package.nix
+index a94ec98e06c9..cf6874c22518 100644
+--- a/pkgs/by-name/so/sox_ng/package.nix
++++ b/pkgs/by-name/so/sox_ng/package.nix
+@@ -48,13 +48,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sox";
+-  version = "14.7.1.2";
++  version = "14.8.1";
+ 
+   src = fetchFromCodeberg {
+     owner = "sox_ng";
+     repo = "sox_ng";
+     tag = "sox_ng-${finalAttrs.version}";
+-    hash = "sha256-yIebX0a/fbpr/NMgiK+gjDPNValf3gITpxDSJAc6eAw=";
++    hash = "sha256-dCpYG9iUS374cedXk2dSO8N4qifLCXqlXfoiyJsxMIo=";
+   };
+ 
+   strictDeps = true;
