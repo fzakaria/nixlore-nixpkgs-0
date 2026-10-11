@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.syslog-rfc5424-formatter: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:18 +0000
-Message-ID: <572961.patch.4b3107c9f9ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.tables: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:58:19 +0000
+Message-ID: <572961.patch.23f1308bcb9c@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/4b3107c9f9ce6ebc530775d459e780ca45c89f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/23f1308bcb9c6baf593fbd10a0cfde1964ccadca
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/syslog-rfc5424-formatter/default.nix         | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/tables/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/syslog-rfc5424-formatter/default.nix b/pkgs/development/python-modules/syslog-rfc5424-formatter/default.nix
-index 800655fd57e7..79db37c5970b 100644
---- a/pkgs/development/python-modules/syslog-rfc5424-formatter/default.nix
-+++ b/pkgs/development/python-modules/syslog-rfc5424-formatter/default.nix
-@@ -10,8 +10,6 @@ buildPythonPackage (finalAttrs: {
-   version = "1.2.3";
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 41e0a2067c98..a97b7aa0d64e 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -33,7 +33,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "tables";
+   version = "3.11.1";
    pyproject = true;
- 
 -  __structuredAttrs = true;
--
+ 
    src = fetchFromGitHub {
-     owner = "easypost";
-     repo = "syslog-rfc5424-formatter";
+     owner = "PyTables";
