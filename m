@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gtsam
-Date: Fri, 09 Oct 2026 10:06:36 +0000
-Message-ID: <538168.closed.1791540396@nixpkgs.nixlore.dev>
-In-Reply-To: <538168@nixpkgs.nixlore.dev>
-References: <538168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xfstests: 2023.05.14 -> 2026.05.17
+Date: Sun, 11 Oct 2026 09:53:34 +0000
+Message-ID: <538315.closed.1791712414@nixpkgs.nixlore.dev>
+In-Reply-To: <538315@nixpkgs.nixlore.dev>
+References: <538315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538168
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
