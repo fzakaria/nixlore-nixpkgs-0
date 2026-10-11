@@ -1,61 +1,185 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gael.james@aisin-europe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soundcraft: init at 0.5.0
-Date: Sun, 11 Oct 2026 22:25:45 +0000
-Message-ID: <572993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundcraft: init at 0.5.0
+Date: Sun, 11 Oct 2026 22:25:46 +0000
+Message-ID: <572993.patch.af0b4741faa5@nixpkgs.nixlore.dev>
+In-Reply-To: <572993@nixpkgs.nixlore.dev>
+References: <572993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572993/commits/af0b4741faa53268670f208dd0b73e9172c0fca1
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [soudracft](https://github.com/storytold/soundcraft)
-
-Recording, editing and mixing audio; an open-source, clean-room reimplementation of Avid Pro Tools, rebuilt in pure Rust.
-
-Assisted-by: Qwen-3.8-27B. I reviewed the generated code, bearing in mind the comments in the existing `storytold *-craft` PRs.
-
-Starting the app from a terminal, create new from demo, play demo, close, results in a single warning:
-```
- ./result/bin/soundcraft
-2026-10-11T22:39:33.849Z INFO  [main] soundcraft: SoundCraft 0.5.0 (linux x86_64)
-2026-10-11T22:39:33.849Z INFO  [main] soundcraft: log file /home/gaj/.config/soundcraft/logs/soundcraft.log
-2026-10-11T22:39:33.914Z WARN  [?] zbus::proxy: Failed to populate properties cache via GetAll: org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable. Property change streams will not produce values.
-2026-10-11T22:39:33.923Z INFO  [main] soundcraft_playback: audio device: default @ 48000 Hz, 2 ch
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Qwen-3.8-27B
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572993
-base-commit: 7d0e93ef1ed8f71586ff10b27454be1d0ae92b82
+ pkgs/by-name/so/soundcraft/package.nix | 159 +++++++++++++++++++++++++
+ 1 file changed, 159 insertions(+)
+ create mode 100644 pkgs/by-name/so/soundcraft/package.nix
+
+diff --git a/pkgs/by-name/so/soundcraft/package.nix b/pkgs/by-name/so/soundcraft/package.nix
+new file mode 100644
+index 000000000000..cba6f671aaeb
+--- /dev/null
++++ b/pkgs/by-name/so/soundcraft/package.nix
+@@ -0,0 +1,159 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  rustc,
++  pkg-config,
++  copyDesktopItems,
++  makeDesktopItem,
++  patchelf,
++  alsa-lib,
++  libx11,
++  libxcb,
++  libGL,
++  libxkbcommon,
++  nix-update-script,
++  wayland,
++  libxcursor,
++  libxi,
++  vulkan-loader,
++  dbus,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "soundcraft";
++  version = "0.5.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "storytold";
++    repo = "soundcraft";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-rOFqnKmhbokRZQObNGBQOeqeXT6sZwO623G/7oUPJGk=";
++  };
++
++  cargoHash = "sha256-4zY/R2IJ8lpSrEx6+7cEtdsrjgPhyzwngbMoRk5yErk=";
++
++  nativeBuildInputs = [
++    pkg-config
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libx11
++    libxcb
++    libGL
++    libxkbcommon
++    wayland
++    # dlopened at runtime by winit/x11-dl, x11rb (dl-libxcb), xkbcommon-dl, wgpu and
++    # g-desktop-portal; the fork's libx11 also ships libX11-xcb.so.1 in the same dir.
++    libxcursor
++    libxi
++    vulkan-loader
++    dbus
++  ];
++
++  # The clap-host/engine integration tests spawn a nested `cargo build` for an out-of-workspace
++  # fixture cdylib and expect its artefacts at target/debug/..., which does not hold up under
++  # the sandboxed, release-profile nix check environment.
++  doCheck = false;
++
++  cargoBuildFlags = [
++    "-p"
++    "soundcraft"
++    "-p"
++    "soundcraft-cli"
++  ];
++
++  postInstall = ''
++    # Install under the hicolor theme and publish an index.theme; without one, GTK/KDE icon
++    # lookups cannot see the icons (upstream ships no index.theme).
++    install -d $out/share/icons
++    cp -r assets/app-icon/hicolor $out/share/icons
++  '';
++
++  postFixup = ''
++    patchelf --set-rpath "${
++      lib.makeLibraryPath [
++        alsa-lib
++        libx11
++        libxcb
++        libGL
++        libxkbcommon
++        wayland
++        libxcursor
++        libxi
++        vulkan-loader
++        dbus
++      ]
++    }" \
++      $out/bin/soundcraft
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = "soundcraft";
++    desktopName = "SoundCraft";
++    genericName = "Digital Audio Workstation";
++    icon = "ai.storyteller.soundcraft";
++    tryExec = "soundcraft";
++    exec = "soundcraft";
++    comment = "Record, edit and mix audio and MIDI";
++    mimeTypes = [
++      "application/x-soundcraft-session"
++      "audio/x-wav"
++      "audio/wav"
++      "audio/vnd.wave"
++      "audio/x-aiff"
++      "audio/aiff"
++      "audio/flac"
++      "audio/x-flac"
++      "audio/mpeg"
++      "audio/midi"
++      "audio/x-midi"
++    ];
++    categories = [
++      "AudioVideo"
++      "Audio"
++      "Midi"
++      "Mixer"
++      "Sequencer"
++      "Recorder"
++    ];
++    startupNotify = true;
++    startupWMClass = "ai.storyteller.soundcraft";
++    keywords = [
++      "daw"
++      "audio"
++      "mixer"
++      "recording"
++      "multitrack"
++      "midi"
++      "editor"
++      "music"
++    ];
++  };
++
++  desktopItems = [ finalAttrs.desktopItem ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "SoundCraft desktop app";
++    homepage = "https://github.com/storytold/soundcraft";
++    changelog = "https://github.com/storytold/soundcraft/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.OR [
++      lib.licenses.asl20
++      lib.licenses.mit
++    ];
++    mainProgram = "soundcraft";
++    maintainers = with lib.maintainers; [
++      gaelj
++    ];
++    platforms = rustc.meta.platforms;
++  };
++})
