@@ -1,30 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.sunpy: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:06 +0000
-Message-ID: <572961.patch.d53fe685a847@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.supervision: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:58:07 +0000
+Message-ID: <572961.patch.5b4a34e7cddf@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/d53fe685a8478f2c686f0df77d4ea89c10720c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/5b4a34e7cddf041d7db23e7f018f5e23d530ca0c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sunpy/default.nix | 1 -
+ pkgs/development/python-modules/supervision/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index 23c9cddd7a95..940662678bbc 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -63,7 +63,6 @@ buildPythonPackage (finalAttrs: {
-   pname = "sunpy";
-   version = "8.0.0";
+diff --git a/pkgs/development/python-modules/supervision/default.nix b/pkgs/development/python-modules/supervision/default.nix
+index bdcad6fee788..6a356c76bc8f 100644
+--- a/pkgs/development/python-modules/supervision/default.nix
++++ b/pkgs/development/python-modules/supervision/default.nix
+@@ -23,7 +23,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "supervision";
+   version = "0.29.1";
    pyproject = true;
 -  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "sunpy";
+     owner = "roboflow";
