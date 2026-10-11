@@ -1,32 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 12.1.13 -> 12.1.14
-Date: Sun, 11 Oct 2026 02:00:24 +0000
-Message-ID: <572658.patch.e84af6ef53cb@nixpkgs.nixlore.dev>
-In-Reply-To: <572658@nixpkgs.nixlore.dev>
-References: <572658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkflashtool: 6.1 -> 0-unstable-2025-09-30
+Date: Sun, 11 Oct 2026 02:02:56 +0000
+Message-ID: <572655.c6104441027@nixpkgs.nixlore.dev>
+In-Reply-To: <572655@nixpkgs.nixlore.dev>
+References: <572655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572658/commits/e84af6ef53cbc73d8e4cc9c756f759b567b8303b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572655#issuecomment-6104441027
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/je/jetty/default.nix b/pkgs/by-name/je/jetty/default.nix
-index 3b215c216d24..af09fbe20181 100644
---- a/pkgs/by-name/je/jetty/default.nix
-+++ b/pkgs/by-name/je/jetty/default.nix
-@@ -52,7 +52,7 @@ let
- in
- {
-   jetty_12 = generic {
--    version = "12.1.13";
--    hash = "sha256-FBeQSRGNSStrkfUtDw19JvJq90esje/npB/dChu6t3U=";
-+    version = "12.1.14";
-+    hash = "sha256-8mm3uYaRpIZH5UylvOnRBCwOtfEqCIeHmXT0GPcLqiM=";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572655`
+Commit: `68cb7c751a903fef748beba9198ac4ced441690c`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- rkflashtool
+- android-image-kitchen
+- python314Packages.sebaubuntu-libs
+- python313Packages.sebaubuntu-libs
+- dumpyara
