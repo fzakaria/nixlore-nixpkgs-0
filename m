@@ -1,51 +1,67 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbirds: init at 1.6.0
-Date: Sun, 11 Oct 2026 08:19:16 +0000
-Message-ID: <572737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbirds: init at 1.6.0
+Date: Sun, 11 Oct 2026 08:19:17 +0000
+Message-ID: <572737.patch.af4138fe50ae@nixpkgs.nixlore.dev>
+In-Reply-To: <572737@nixpkgs.nixlore.dev>
+References: <572737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572737/commits/af4138fe50aef3b4662edc6a0ddface0e8bd3ee6
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the cbirds package ( https://github.com/clainstone/cbirds )
-```
-A flock of birds in your terminal: Craig Reynolds' boids, in braille in any terminal and as sprites in Kitty and Ghostty. One C99 program, no dependencies. Linux and macOS
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572737
-base-commit: adf2c961cfaba25df3f2f1094eda8f7fd5c192b9
+ pkgs/by-name/cb/cbirds/package.nix | 42 ++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/cb/cbirds/package.nix
+
+diff --git a/pkgs/by-name/cb/cbirds/package.nix b/pkgs/by-name/cb/cbirds/package.nix
+new file mode 100644
+index 000000000000..08aadf84aa77
+--- /dev/null
++++ b/pkgs/by-name/cb/cbirds/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cbirds";
++  version = "1.6.0";
++
++  src = fetchFromGitHub {
++    owner = "clainstone";
++    repo = "cbirds";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MMctTFtEUYt3xn7gFYWcMlRFLkFXW+wu6/hTtTkO6Og=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  doCheck = true;
++  checkTarget = "test";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Flock of birds (Craig Reynolds' boids) in your terminal";
++    homepage = "https://github.com/clainstone/cbirds";
++    changelog = "https://github.com/clainstone/cbirds/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tbutter ];
++    mainProgram = "cbirds";
++    platforms = lib.platforms.unix;
++  };
++})
