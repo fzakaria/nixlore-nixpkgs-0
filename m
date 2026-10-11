@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datamodeldict: 0.9.10 -> 0.9.11
-Date: Sun, 11 Oct 2026 06:26:19 +0000
-Message-ID: <572716.patch.2cb090cb9a74@nixpkgs.nixlore.dev>
-In-Reply-To: <572716@nixpkgs.nixlore.dev>
-References: <572716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "systemd: work around rebuild count"
+Date: Sun, 11 Oct 2026 06:26:54 +0000
+Message-ID: <572717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572716/commits/2cb090cb9a748aa169b0544c02201f004178885e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572717
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datamodeldict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit c3adfa486d5a58aec777819c2de42f3b22fef80e.
 
-diff --git a/pkgs/development/python-modules/datamodeldict/default.nix b/pkgs/development/python-modules/datamodeldict/default.nix
-index 1e6a85a5292e..e9480eaddb81 100644
---- a/pkgs/development/python-modules/datamodeldict/default.nix
-+++ b/pkgs/development/python-modules/datamodeldict/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "datamodeldict";
--  version = "0.9.10";
-+  version = "0.9.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "usnistgov";
-     repo = "DataModelDict";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4tyf3zlzxbtHkvADP+Kmw3/XMugAGi4FNO0qM16m8DU=";
-+    hash = "sha256-/wvA/CS3DKuD7kBmzaIvhElkpdEPjRA3UiJUvzCSths=";
-   };
- 
-   build-system = [ uv-build ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572717
+base-commit: 0b8736a4e2c2612df20baca1923b1cbbc89b0455
