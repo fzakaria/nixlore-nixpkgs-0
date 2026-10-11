@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenbone-feed-sync: 25.4.2 -> 25.5.0
-Date: Sun, 11 Oct 2026 05:57:36 +0000
-Message-ID: <572511.merged.1791698256@nixpkgs.nixlore.dev>
-In-Reply-To: <572511@nixpkgs.nixlore.dev>
-References: <572511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapshot: 50.0 -> 51.0
+Date: Sun, 11 Oct 2026 05:59:53 +0000
+Message-ID: <572420.closed.1791698393@nixpkgs.nixlore.dev>
+In-Reply-To: <572420@nixpkgs.nixlore.dev>
+References: <572420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572511
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572420
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56e0a3afc4a2399c4b5c0bd1137ba67b53948f20.
+Closed without merging.
