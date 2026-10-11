@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aliyun-cli: 3.4.11 -> 3.5.1
-Date: Sun, 11 Oct 2026 00:32:55 +0000
-Message-ID: <568922.rc4239728623@nixpkgs.nixlore.dev>
-In-Reply-To: <568922.patch.8285cc4a409d@nixpkgs.nixlore.dev>
-References: <568922@nixpkgs.nixlore.dev> <568922.patch.8285cc4a409d@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 02:57:30 +0000
+Message-ID: <568922.rc4240045989@nixpkgs.nixlore.dev>
+In-Reply-To: <568922.rc4239728623@nixpkgs.nixlore.dev>
+References: <568922@nixpkgs.nixlore.dev> <568922.rc4239728623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568922#discussion_r4239728623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568922#discussion_r4240045989
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  overrideModAttrs = _: {
 > +    preBuild = null;
 
-Please ammend this to the commit that introduced the breakage
+done
