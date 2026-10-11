@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _4get: init at 0-unstable-2026-10-10
-Date: Sun, 11 Oct 2026 17:51:56 +0000
-Message-ID: <572902.r5484308237@nixpkgs.nixlore.dev>
-In-Reply-To: <572902@nixpkgs.nixlore.dev>
-References: <572902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] graphicsmagick: 1.3.48 -> 1.3.49
+Date: Sun, 11 Oct 2026 17:52:22 +0000
+Message-ID: <572871.r5484309572@nixpkgs.nixlore.dev>
+In-Reply-To: <572871@nixpkgs.nixlore.dev>
+References: <572871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572902#pullrequestreview-5484308237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572871#pullrequestreview-5484309572
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+Approved.
 
-Make sure you follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
-
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
-
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Reviewed-by: Ambossmann <Ambossmann@users.noreply.github.com>
