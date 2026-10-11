@@ -1,28 +1,28 @@
 From: "John Rizzo" <johnrizzo1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] effectcraft: init at 0.8.0
-Date: Sun, 11 Oct 2026 20:22:33 +0000
-Message-ID: <572947.patch.31a7b7b9b80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] filmcraft: init at 0.6.0
+Date: Sun, 11 Oct 2026 20:22:34 +0000
+Message-ID: <572947.patch.9113bbe04e84@nixpkgs.nixlore.dev>
 In-Reply-To: <572947@nixpkgs.nixlore.dev>
 References: <572947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/31a7b7b9b80d34e57d67e9c2a27105bb72998aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572947/commits/9113bbe04e847962be492c6e391e5b1395338a7c
 X-GitHub-Login: johnrizzo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ef/effectcraft/package.nix | 161 ++++++++++++++++++++++++
- 1 file changed, 161 insertions(+)
- create mode 100644 pkgs/by-name/ef/effectcraft/package.nix
+ pkgs/by-name/fi/filmcraft/package.nix | 192 ++++++++++++++++++++++++++
+ 1 file changed, 192 insertions(+)
+ create mode 100644 pkgs/by-name/fi/filmcraft/package.nix
 
-diff --git a/pkgs/by-name/ef/effectcraft/package.nix b/pkgs/by-name/ef/effectcraft/package.nix
+diff --git a/pkgs/by-name/fi/filmcraft/package.nix b/pkgs/by-name/fi/filmcraft/package.nix
 new file mode 100644
-index 000000000000..eeba4a61cbdb
+index 000000000000..4ee6e0ca09f8
 --- /dev/null
-+++ b/pkgs/by-name/ef/effectcraft/package.nix
-@@ -0,0 +1,161 @@
++++ b/pkgs/by-name/fi/filmcraft/package.nix
+@@ -0,0 +1,192 @@
 +{
 +  lib,
 +  stdenv,
@@ -44,15 +44,25 @@ index 000000000000..eeba4a61cbdb
 +  vulkan-loader,
 +  autoAddDriverRunpath ? null,
 +  apple-sdk ? null,
++  withCraftFonts ? true,
++  withWhisper ? false,
++  withNeuralVoices ? false,
 +  defaultToXWayland ? false,
 +  xwayland ? null,
 +}:
 +
 +let
-+  pname = "effectcraft";
-+  version = "0.8.0";
-+  commit = "f953cd2855bf36beffa6a4d608e9bf4b226e9442";
++  pname = "filmcraft";
++  version = "0.6.0";
++  commit = "2ff3f5e266838700c292a35aaf762e3d4dcef980";
 +  buildDate = "2026-10-10";
++
++  craftFonts = fetchFromGitHub {
++    owner = "storytold";
++    repo = "craft-fonts";
++    rev = "abb83316d96aa59c1cf64784289e378fe9fa5695";
++    hash = "sha256-e+6HpOYoAFTh6mNfGBBw2njnBzcE8W8+Jybv1+dKOCA=";
++  };
 +
 +  runtimeLibs = lib.optionals stdenv.hostPlatform.isLinux [
 +    alsa-lib
@@ -70,9 +80,9 @@ index 000000000000..eeba4a61cbdb
 +
 +  workspacePackages = [
 +    "-p"
-+    "effectcraft"
++    "filmcraft"
 +    "-p"
-+    "effectcraft-cli"
++    "filmcraft-cli"
 +  ];
 +in
 +rustPlatform.buildRustPackage {
@@ -82,12 +92,12 @@ index 000000000000..eeba4a61cbdb
 +
 +  src = fetchFromGitHub {
 +    owner = "storytold";
-+    repo = "effectcraft";
++    repo = "filmcraft";
 +    rev = "v${version}";
-+    hash = "sha256-3AXfnxlerTqw/5QLClauTvlpEXpXwksuLfzpe96HAoA=";
++    hash = "sha256-aAKyxB3r3y1IEYyMjD2CJgD118kk8OdWeVCnvM5+v+0=";
 +  };
 +
-+  cargoHash = "sha256-WJo1nqiP1uQA5hXs1jaLO0CmyxZ1oqEOQ90N9BEsxSc=";
++  cargoHash = "sha256-oJadymZHT/paCUvI9iXlUlST4SckUpdH6r5PCJkXbXI=";
 +
 +  nativeBuildInputs = [
 +    pkg-config
@@ -107,46 +117,67 @@ index 000000000000..eeba4a61cbdb
 +  cargoBuildFlags = workspacePackages;
 +  cargoTestFlags = workspacePackages;
 +
-+  env = {
-+    EFFECTCRAFT_BUILD_SHA = commit;
-+    EFFECTCRAFT_BUILD_DATE = buildDate;
-+  };
++  buildFeatures =
++    lib.optionals withWhisper [
++      "filmcraft/whisper"
++      "filmcraft-cli/whisper"
++    ]
++    ++ lib.optionals withNeuralVoices [ "filmcraft/neural-voices" ];
++
++  env =
++    lib.optionalAttrs withCraftFonts {
++      CRAFT_FONTS_DIR = "${craftFonts}";
++      CRAFT_FONTS_REQUIRED = "1";
++    }
++    // {
++      FILMCRAFT_BUILD_SHA = commit;
++      FILMCRAFT_BUILD_DATE = buildDate;
++    };
 +
 +  postInstall = ''
-+    install -Dm644 packaging/linux/ai.storyteller.effectcraft.desktop $out/share/applications/ai.storyteller.effectcraft.desktop
-+    install -Dm644 packaging/linux/ai.storyteller.effectcraft.mime.xml $out/share/mime/packages/ai.storyteller.effectcraft.xml
++    install -Dm644 packaging/linux/ai.storyteller.filmcraft.desktop $out/share/applications/ai.storyteller.filmcraft.desktop
++    install -Dm644 packaging/linux/ai.storyteller.filmcraft.mime.xml $out/share/mime/packages/ai.storyteller.filmcraft.xml
 +
 +    mkdir -p $out/share/metainfo
-+    sed -e "s/@VERSION@/${version}/g" -e "s/@DATE@/${buildDate}/g" \
-+      packaging/linux/ai.storyteller.effectcraft.metainfo.xml.in > $out/share/metainfo/ai.storyteller.effectcraft.metainfo.xml
++    substitute packaging/linux/ai.storyteller.filmcraft.metainfo.xml.in $out/share/metainfo/ai.storyteller.filmcraft.metainfo.xml \
++      --subst-var-by VERSION "${version}" \
++      --subst-var-by DATE "${buildDate}"
 +
 +    mkdir -p $out/share/icons
 +    cp -r assets/app-icon/hicolor $out/share/icons/
 +
-+    mkdir -p $out/share/doc/effectcraft
++    mkdir -p $out/share/doc/filmcraft
 +    for f in README.md LICENSE LICENSE-MIT LICENSE-APACHE COPYRIGHT NOTICE ATTRIBUTION.md; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/effectcraft/$f"
++        install -Dm644 "$f" "$out/share/doc/filmcraft/$f"
 +      fi
 +    done
 +    for f in assets/fonts/OFL-*.txt; do
 +      if [ -f "$f" ]; then
-+        install -Dm644 "$f" "$out/share/doc/effectcraft/$(basename "$f")"
++        install -Dm644 "$f" "$out/share/doc/filmcraft/$(basename "$f")"
++      fi
++    done
++  ''
++  + lib.optionalString withCraftFonts ''
++    for lic in ${craftFonts}/fonts/*/OFL.txt; do
++      if [ -f "$lic" ]; then
++        fam=$(basename $(dirname "$lic"))
++        install -Dm644 "$lic" "$out/share/doc/filmcraft/OFL-$fam.txt"
 +      fi
 +    done
 +  ''
 +  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+        wrapProgram $out/bin/effectcraft \
++        wrapProgram $out/bin/filmcraft \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
 +          } \
 +          ${lib.optionalString defaultToXWayland "--unset WAYLAND_DISPLAY --unset WAYLAND_SOCKET"}
 +
-+        wrapProgram $out/bin/effectcraft-cli \
++        wrapProgram $out/bin/filmcraft-cli \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
 +
-+        makeWrapper $out/bin/.effectcraft-wrapped $out/bin/effectcraft-xwayland \
++        makeWrapper $out/bin/.filmcraft-wrapped $out/bin/filmcraft-xwayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${
 +            lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""
@@ -154,33 +185,33 @@ index 000000000000..eeba4a61cbdb
 +          --unset WAYLAND_DISPLAY \
 +          --unset WAYLAND_SOCKET
 +
-+        makeWrapper $out/bin/.effectcraft-wrapped $out/bin/effectcraft-wayland \
++        makeWrapper $out/bin/.filmcraft-wrapped $out/bin/filmcraft-wayland \
 +          --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
 +          ${lib.optionalString (xwayland != null) "--prefix PATH : \"${lib.makeBinPath [ xwayland ]}\""}
 +
-+        cat >> $out/share/applications/ai.storyteller.effectcraft.desktop <<EOF
++        cat >> $out/share/applications/ai.storyteller.filmcraft.desktop <<EOF
 +
 +    Actions=XWayland;Wayland;
 +
 +    [Desktop Action XWayland]
 +    Name=Open under XWayland (Drag and Drop support)
-+    Exec=effectcraft-xwayland %F
++    Exec=filmcraft-xwayland %F
 +
 +    [Desktop Action Wayland]
 +    Name=Open under native Wayland
-+    Exec=effectcraft-wayland %F
++    Exec=filmcraft-wayland %F
 +    EOF
 +  '';
 +
 +  meta = with lib; {
-+    description = "Clean-room motion graphics and visual effects compositor in Rust";
-+    homepage = "https://github.com/storytold/effectcraft";
++    description = "Clean-room video editor, color grading and audio workstation in pure Rust";
++    homepage = "https://github.com/storytold/filmcraft";
 +    license = with licenses; [
 +      mit
 +      asl20
 +    ];
 +    maintainers = with lib.maintainers; [ johnrizzo1 ];
-+    mainProgram = "effectcraft";
++    mainProgram = "filmcraft";
 +    platforms = platforms.unix;
 +  };
 +}
