@@ -1,49 +1,90 @@
-From: "kkanden" <kkanden@users.noreply.github.com>
+From: "oliwia" <oliwia@kanden.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mango: import wayland-session.nix
-Date: Sun, 11 Oct 2026 22:14:30 +0000
-Message-ID: <572987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mango: import wayland-session.nix
+Date: Sun, 11 Oct 2026 22:14:31 +0000
+Message-ID: <572987.patch.b595f0d7bd0d@nixpkgs.nixlore.dev>
+In-Reply-To: <572987@nixpkgs.nixlore.dev>
+References: <572987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572987/commits/b595f0d7bd0d4a50a520f7ff3b039d5322b6d3e7
 X-GitHub-Login: kkanden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imports `wayland-session.nix` which brings the mango module in line with other wayland compositors.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572987
-base-commit: 3554b585247dd6c35dd977073d852cee72d1cc28
+ nixos/modules/programs/wayland/mango.nix | 63 ++++++++++++------------
+ 1 file changed, 32 insertions(+), 31 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/mango.nix b/nixos/modules/programs/wayland/mango.nix
+index 493e1e82019f..3f7fda3a03a5 100644
+--- a/nixos/modules/programs/wayland/mango.nix
++++ b/nixos/modules/programs/wayland/mango.nix
+@@ -22,35 +22,36 @@ in
+     (lib.mkRenamedOptionModule [ "programs" "mangowc" ] [ "programs" "mango" ])
+   ];
+ 
+-  config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.package ];
+-
+-    # Necessary Wayland plumbing
+-    xdg.portal = {
+-      enable = true;
+-
+-      extraPortals = with pkgs; [
+-        xdg-desktop-portal-wlr
+-        xdg-desktop-portal-gtk
+-      ];
+-
+-      config.mango = {
+-        default = [
+-          "gtk"
+-        ];
+-
+-        "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+-        "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+-        "org.freedesktop.impl.portal.ScreenShot" = [ "wlr" ];
+-
+-        # wlr does not have this interface, let gtk handle
+-        "org.freedesktop.impl.portal.Inhibit" = [ "gtk" ];
+-      };
+-    };
+-
+-    meta.maintainers = with lib.maintainers; [ yvnth ];
+-
+-    # Set up the session for Display Managers (GDM, SDDM, etc.)
+-    services.displayManager.sessionPackages = [ cfg.package ];
+-  };
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
++
++        # Necessary Wayland plumbing
++        xdg.portal = {
++          enable = true;
++
++          config.mango = {
++            default = [
++              "gtk"
++            ];
++
++            "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
++            "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
++            "org.freedesktop.impl.portal.ScreenShot" = [ "wlr" ];
++
++            # wlr does not have this interface, let gtk handle
++            "org.freedesktop.impl.portal.Inhibit" = [ "gtk" ];
++          };
++        };
++
++        meta.maintainers = with lib.maintainers; [ yvnth ];
++
++        # Set up the session for Display Managers (GDM, SDDM, etc.)
++        services.displayManager.sessionPackages = [ cfg.package ];
++      }
++
++      (import ./wayland-session.nix { inherit lib pkgs; })
++    ]
++  );
+ }
