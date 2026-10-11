@@ -1,33 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_6_18: 6.18.55 -> 6.18.56
-Date: Sun, 11 Oct 2026 13:54:24 +0000
-Message-ID: <572817.patch.764c4eaef7cb@nixpkgs.nixlore.dev>
-In-Reply-To: <572817@nixpkgs.nixlore.dev>
-References: <572817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: 2.36pre20260912 -> 2.36pre20261010
+Date: Sun, 11 Oct 2026 13:55:23 +0000
+Message-ID: <572759.merged.1791726923@nixpkgs.nixlore.dev>
+In-Reply-To: <572759@nixpkgs.nixlore.dev>
+References: <572759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572817/commits/764c4eaef7cbff1c8342c9ff01ea6ced7d2b3ccc
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572759
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index d91373420c6b..4d2fed9dbe0b 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.18": {
--        "version": "6.18.55",
--        "hash": "sha256:1yadaa2gz74nh3pawpwv6lamalnd7wpiv1xb88pw2rd1c606647l",
-+        "version": "6.18.56",
-+        "hash": "sha256:12dzxyn3ljxg65ajcik95v3mjrqx8lv1417lg8maypmr5bdbncs6",
-         "lts": true
-     },
-     "7.2": {
+Merged into master as ab5903c91c611c1e5225fd0f98b52b3e0ad5f6b6.
