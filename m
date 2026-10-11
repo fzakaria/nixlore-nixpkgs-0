@@ -1,17 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mtpham99" <mtpham99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pythonPackages.*: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 21:26:32 +0000
-Message-ID: <572961.c6113953916@nixpkgs.nixlore.dev>
-In-Reply-To: <572961@nixpkgs.nixlore.dev>
-References: <572961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanobench: 4.3.11 -> 4.6.0
+Date: Sun, 11 Oct 2026 21:28:36 +0000
+Message-ID: <572964.c6113972771@nixpkgs.nixlore.dev>
+In-Reply-To: <572964@nixpkgs.nixlore.dev>
+References: <572964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961#issuecomment-6113953916
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572964#issuecomment-6113972771
+X-GitHub-Login: mtpham99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My quick script reported some errors, so i looked up:
-- `python3Packages.geoarrow-rust` does not exists, it's `python3Packages.geoarrow-rust-{core,io}`
-- `pleroma-bot` is top level??
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572964`
+Commit: `a23ee9ffceebe41845a499ceee566697893b36f2`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- nanobench
+- tt-umd
+- tt-system-tools
+- tt-smi
