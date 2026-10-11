@@ -1,31 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qtile: remove myself from maintainence
-Date: Sun, 11 Oct 2026 12:56:45 +0000
-Message-ID: <572801.patch.a305af769913@nixpkgs.nixlore.dev>
-In-Reply-To: <572801@nixpkgs.nixlore.dev>
-References: <572801@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.qtile 0.37.1 on 26.05 uses incompatible wlroots 0.19
+Date: Sun, 11 Oct 2026 12:57:20 +0000
+Message-ID: <572786.c6109259293@nixpkgs.nixlore.dev>
+In-Reply-To: <572786@nixpkgs.nixlore.dev>
+References: <572786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572801/commits/a305af7699137cacf2c9721b92ca5b6111fe8698
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572786#issuecomment-6109259293
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0441f7ff642eefeb6a57a89ef4825dfedd00e461)
----
- pkgs/development/python-modules/qtile/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index c51c2c0f5559..572b1bd90e41 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -223,7 +223,6 @@ buildPythonPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       arjan-s
-       sigmanificient
--      doronbehar
-     ];
-   };
- })
+- https://github.com/NixOS/nixpkgs/pull/572801
