@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/btrfs: add autoBalance option
-Date: Sun, 11 Oct 2026 00:18:06 +0000
-Message-ID: <572642.r5481307370@nixpkgs.nixlore.dev>
-In-Reply-To: <572642@nixpkgs.nixlore.dev>
-References: <572642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rapid-photo-downloader: fix desktop file
+Date: Sun, 11 Oct 2026 00:21:21 +0000
+Message-ID: <572631.c6103703866@nixpkgs.nixlore.dev>
+In-Reply-To: <572631@nixpkgs.nixlore.dev>
+References: <572631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572642#pullrequestreview-5481307370
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572631#issuecomment-6103703866
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 572631`
+Commit: `5408aa2ef2107f33a9afad79b12d14f4103744ca`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rapid-photo-downloader
