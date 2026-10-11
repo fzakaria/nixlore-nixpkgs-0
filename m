@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firecrawl-anydoc: init at 0.2.4
-Date: Sun, 11 Oct 2026 09:58:10 +0000
-Message-ID: <571875.merged.1791712690@nixpkgs.nixlore.dev>
-In-Reply-To: <571875@nixpkgs.nixlore.dev>
-References: <571875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.10.4 -> 14.11.0
+Date: Sun, 11 Oct 2026 10:51:13 +0000
+Message-ID: <571927.r5483016020@nixpkgs.nixlore.dev>
+In-Reply-To: <571927@nixpkgs.nixlore.dev>
+References: <571927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571875
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571927#pullrequestreview-5483016020
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66c2affe53c2d763f8b80045a86610679862d1ca.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
