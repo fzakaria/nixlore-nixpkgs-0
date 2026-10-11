@@ -1,27 +1,44 @@
-From: "douzebis" <douzebis@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototext: init at 0.3.0
+Subject: [PATCH 59/93] linux: move `INSTALL_MOD_STRIP` to `installFlags`
 Date: Sun, 11 Oct 2026 14:00:10 +0000
-Message-ID: <572580.rc4241843628@nixpkgs.nixlore.dev>
-In-Reply-To: <572580.rc4241768658@nixpkgs.nixlore.dev>
-References: <572580@nixpkgs.nixlore.dev> <572580.rc4241768658@nixpkgs.nixlore.dev>
+Message-ID: <572819.patch.7d4bc611c0cc@nixpkgs.nixlore.dev>
+In-Reply-To: <572819@nixpkgs.nixlore.dev>
+References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572580#discussion_r4241843628
-X-GitHub-Login: douzebis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/7d4bc611c0cc4a7c2c667cdeb5e343412139bb0e
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prototext/package.nix b/pkgs/by-name/pr/prototext/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  nix-update-script,
-> +  stdenv,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "prototext";
-> +  version = "0.3.0";
-> +
+---
+ pkgs/os-specific/linux/kernel/build.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-OK
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index 97673a1cd1e2..6d0f9d42ff1c 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -280,7 +280,10 @@ lib.makeOverridable (
+         cp -av $3 $4
+       ''}"
+     ]
+-    ++ (optional isModular "INSTALL_MOD_PATH=${placeholder "modules"}")
++    ++ optionals isModular [
++      "INSTALL_MOD_PATH=${placeholder "modules"}"
++      "INSTALL_MOD_STRIP=$(if $(dontStrip),,1)"
++    ]
+     ++ optionals buildDTBs [
+       "dtbs_install"
+       "INSTALL_DTBS_PATH=${placeholder "out"}/dtbs"
+@@ -410,9 +413,6 @@ lib.makeOverridable (
+       # Installing `constants.py` from `$buildRoot` as it's generated.
+       cp scripts/gdb/linux/constants.py $dev/lib/modules/${modDirVersion}/build/scripts/gdb/linux
+ 
+-      if [ -z "''${dontStrip-}" ]; then
+-        installFlags+=("INSTALL_MOD_STRIP=1")
+-      fi
+       make modules_install "''${makeFlags[@]}" "''${installFlags[@]}"
+       unlink $modules/lib/modules/${modDirVersion}/build
+ 
