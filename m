@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
-Date: Sun, 11 Oct 2026 20:47:26 +0000
-Message-ID: <567810.merged.1791751646@nixpkgs.nixlore.dev>
-In-Reply-To: <567810@nixpkgs.nixlore.dev>
-References: <567810@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Sun, 11 Oct 2026 20:55:44 +0000
+Message-ID: <567960.c6113657364@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567810
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6113657364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cf49404b3248a6ab510b520ee105895e2fc9d4a9.
+✅ Re @NixOS/cuda-maintainers
+
+We merged #488766 earlier today. All good on our side!
