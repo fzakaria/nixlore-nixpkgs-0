@@ -1,47 +1,46 @@
-From: "Emily" <vcs@emily.moe>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/93] buildLinux: inherit build inputs from the kernel
+Subject: [PATCH 2/2] mistral-rs: mark as broken on cuda 13.4
 Date: Sun, 11 Oct 2026 13:59:56 +0000
-Message-ID: <572819.patch.d5a370e19969@nixpkgs.nixlore.dev>
-In-Reply-To: <572819@nixpkgs.nixlore.dev>
-References: <572819@nixpkgs.nixlore.dev>
+Message-ID: <572820.patch.d93a9f1ea781@nixpkgs.nixlore.dev>
+In-Reply-To: <572820@nixpkgs.nixlore.dev>
+References: <572820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/d5a370e199695a6819ba5fe98f53f5e730d51ff7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572820/commits/d93a9f1ea78136d985e1c24dd2e00725adebed29
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the discrepancies can cause configuration inconsistency
-because of e.g. Kconfig settings having defaults that depend on the
-presence of the `openssl(1)` command.
 ---
- pkgs/os-specific/linux/kernel/generic.nix | 15 +--------------
- 1 file changed, 1 insertion(+), 14 deletions(-)
+ pkgs/by-name/mi/mistral-rs/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 8d4beab81183..7016c21eba69 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -172,20 +172,7 @@ lib.makeOverridable (
- 
-       generateConfig = ./generate-config.pl;
- 
--      depsBuildBuild = [ buildPackages.stdenv.cc ];
--      nativeBuildInputs = [
--        perl
--        gmp
--        libmpc
--        mpfr
--        bison
--        flex
--      ]
--      ++ lib.optional (lib.versionAtLeast version "5.2") pahole
--      ++ lib.optionals withRust [
--        rust-bindgen-unwrapped
--        rustc-unwrapped
--      ];
-+      inherit (kernel) depsBuildBuild nativeBuildInputs;
- 
-       env = {
-         RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
+index 8d7d31caf092..e7e48296088c 100644
+--- a/pkgs/by-name/mi/mistral-rs/package.nix
++++ b/pkgs/by-name/mi/mistral-rs/package.nix
+@@ -294,11 +294,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         [ "x86_64-linux" ]
+       else
+         lib.platforms.unix;
+-    problems = lib.optionalAttrs mklSupport {
+-      broken-mkl-support = {
+-        kind = "broken";
+-        message = "mistral-rs' MKL support is currently broken.";
++    problems =
++      lib.optionalAttrs mklSupport {
++        broken-mkl-support = {
++          kind = "broken";
++          message = "mistral-rs' MKL support is currently broken.";
++        };
++      }
++      // lib.optionalAttrs (cudaSupport && (cudaPackages.cudaAtLeast "13.4")) {
++        unsupported-cuda-toolkit = {
++          kind = "broken";
++          message = "mistral-rs is not compatible with CUDA ${cudaPackages.cudaMajorMinorVersion}.";
++        };
+       };
+-    };
+   };
+ })
