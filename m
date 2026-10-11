@@ -1,38 +1,59 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kvmtool: 0-unstable-2024-04-09 -> 0-unstable-2026-08-06
-Date: Sun, 11 Oct 2026 12:57:37 +0000
-Message-ID: <572802.patch.dd4f4e4de381@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kvmtool: add riscv64-linux support
+Date: Sun, 11 Oct 2026 12:57:38 +0000
+Message-ID: <572802.patch.136eba16abc6@nixpkgs.nixlore.dev>
 In-Reply-To: <572802@nixpkgs.nixlore.dev>
 References: <572802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572802/commits/dd4f4e4de3816a32514ab5966bdcad58017b1218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572802/commits/136eba16abc6b4044b18741dec59fedb58bc3974
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kv/kvmtool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/kv/kvmtool/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/kv/kvmtool/package.nix b/pkgs/by-name/kv/kvmtool/package.nix
-index f89324a5909d..ea22703abe0a 100644
+index ea22703abe0a..147ea7b6425c 100644
 --- a/pkgs/by-name/kv/kvmtool/package.nix
 +++ b/pkgs/by-name/kv/kvmtool/package.nix
-@@ -7,12 +7,12 @@
+@@ -5,6 +5,10 @@
+   dtc,
+ }:
  
++let
++  withLibfdt = stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV64;
++in
++
  stdenv.mkDerivation {
    pname = "kvmtool";
--  version = "0-unstable-2024-04-09";
-+  version = "0-unstable-2026-08-06";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/will/kvmtool.git";
--    rev = "da4cfc3e540341b84c4bbad705b5a15865bc1f80";
--    hash = "sha256-05tNsZauOXe1L1y1YchzvLZm3xOctPJhHCjyAyRnwy4=";
-+    rev = "f67bc0bdae9433a9cfd05e65ea2c1bb6102566d9";
-+    hash = "sha256-eVE3lM0Xsv11T9IQ694639rLqvjjaee1Ob60vq3Ho3g=";
-   };
+   version = "0-unstable-2026-08-06";
+@@ -17,7 +21,7 @@ stdenv.mkDerivation {
  
    patches = [ ./strlcpy-glibc-2.38-fix.patch ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isAarch64 [ dtc ];
++  buildInputs = lib.optionals withLibfdt [ dtc ];
+ 
+   # glibc 2.43 C23 const-preserving strchr/strstr macros
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+@@ -29,7 +33,7 @@ stdenv.mkDerivation {
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+     "ARCH=${stdenv.hostPlatform.linuxArch}"
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
++  ++ lib.optionals withLibfdt [
+     "LIBFDT_DIR=${dtc}/lib"
+   ];
+ 
+@@ -45,6 +49,7 @@ stdenv.mkDerivation {
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"
++      "riscv64-linux"
+     ];
+     mainProgram = "lkvm";
+   };
