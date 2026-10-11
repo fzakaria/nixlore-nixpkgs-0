@@ -1,40 +1,49 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-builder: 1.2.2 -> 1.2.3
-Date: Sun, 11 Oct 2026 16:58:36 +0000
-Message-ID: <572886.patch.6ca1eb8f4a16@nixpkgs.nixlore.dev>
-In-Reply-To: <572886@nixpkgs.nixlore.dev>
-References: <572886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] graphicsmagick: fix build by removing unecessary patch
+Date: Sun, 11 Oct 2026 16:59:45 +0000
+Message-ID: <572887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572886/commits/6ca1eb8f4a16baf0b03243ab3130e0dfcaa17201
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572887
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyter-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes the build for `graphicsmagick` on staging-next, https://hydra.nixos.org/build/349073955.
 
-diff --git a/pkgs/development/python-modules/jupyter-builder/default.nix b/pkgs/development/python-modules/jupyter-builder/default.nix
-index 9937acede927..82877061d0b4 100644
---- a/pkgs/development/python-modules/jupyter-builder/default.nix
-+++ b/pkgs/development/python-modules/jupyter-builder/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jupyter-builder";
--  version = "1.2.2";
-+  version = "1.2.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "jupyterlab";
-     repo = "jupyter-builder";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G6Do2g/WNULgLQo18v9FgVIbug4ls/KXNrMl8+gvD9s=";
-+    hash = "sha256-FUCK2tKzL4sj5kld+Z/b/82RSRbyZjGNAqlwST9XH1w=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572887
+base-commit: 3800ed9273b6d2a22e1d1b8e3a565f0cbb97b4f4
