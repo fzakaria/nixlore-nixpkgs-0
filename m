@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: prefix numeric handle with underscore
-Date: Sun, 11 Oct 2026 02:48:19 +0000
-Message-ID: <572556.c6104751050@nixpkgs.nixlore.dev>
-In-Reply-To: <572556@nixpkgs.nixlore.dev>
-References: <572556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rkflashtool: 6.1 -> 0-unstable-2025-09-30
+Date: Sun, 11 Oct 2026 02:52:04 +0000
+Message-ID: <572669.c6104776696@nixpkgs.nixlore.dev>
+In-Reply-To: <572669@nixpkgs.nixlore.dev>
+References: <572669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572556#issuecomment-6104751050
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572669#issuecomment-6104776696
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luochen1990 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: luochen1990 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 572669`
+Commit: `f0f14280267d1c9568f09b2b1eb919075ffb92b8`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- rkflashtool
+- android-image-kitchen
+- python314Packages.sebaubuntu-libs
+- python313Packages.sebaubuntu-libs
+- dumpyara
