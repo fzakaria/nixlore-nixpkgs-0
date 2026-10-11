@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mtpham99" <mtpham99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resterm: 1.10.2 -> 1.14.0
-Date: Sun, 11 Oct 2026 21:28:42 +0000
-Message-ID: <572973.patch.b94bed07e620@nixpkgs.nixlore.dev>
-In-Reply-To: <572973@nixpkgs.nixlore.dev>
-References: <572973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanobench: 4.3.11 -> 4.6.0
+Date: Sun, 11 Oct 2026 21:30:46 +0000
+Message-ID: <572964.c6113993479@nixpkgs.nixlore.dev>
+In-Reply-To: <572964@nixpkgs.nixlore.dev>
+References: <572964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572973/commits/b94bed07e6200020a7c555c03fb5d7441078c0f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572964#issuecomment-6113993479
+X-GitHub-Login: mtpham99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/resterm/package.nix b/pkgs/by-name/re/resterm/package.nix
-index 0b84e59ecda8..328488eaecbc 100644
---- a/pkgs/by-name/re/resterm/package.nix
-+++ b/pkgs/by-name/re/resterm/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "resterm";
--  version = "1.10.2";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "unkn0wn-root";
-     repo = "resterm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wzH/5TN2cIcGqUk+n56qFlKS6XPOpqc2UkXudekeuOI=";
-+    hash = "sha256-YOpKdFTnIN5KwmOeLmP/yLCTt5akG9na0o9AYb6nbaw=";
-   };
- 
--  vendorHash = "sha256-8nu7E7jwj2EodR2yICPQpbpLUJlXY32SzEEGm783s0A=";
-+  vendorHash = "sha256-sAcV1O5ns7gAVomai68rkcrMYPHNoQZp7BKv3bEvD40=";
- 
-   # modernc.org/libc (via modernc.org/sqlite) tries to read /etc/protocols
-   modPostBuild = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572964`
+Commit: `a23ee9ffceebe41845a499ceee566697893b36f2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nanobench
