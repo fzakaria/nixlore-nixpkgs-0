@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.textualeffects: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:39 +0000
-Message-ID: <572961.patch.d61c3158dccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python3Packages.tf-playwright-stealth: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:58:40 +0000
+Message-ID: <572961.patch.dfb67cf3083f@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/d61c3158dccb33500bbb3f74996c61acbd1d7805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/dfb67cf3083f195060d4484e7674e140b81a31dd
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/textualeffects/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../python-modules/tf-playwright-stealth/default.nix            | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textualeffects/default.nix b/pkgs/development/python-modules/textualeffects/default.nix
-index 66a6df540cc8..78190467a339 100644
---- a/pkgs/development/python-modules/textualeffects/default.nix
-+++ b/pkgs/development/python-modules/textualeffects/default.nix
-@@ -10,7 +10,6 @@ buildPythonPackage (finalAttrs: {
-   pname = "textualeffects";
-   version = "0.2.0";
+diff --git a/pkgs/development/python-modules/tf-playwright-stealth/default.nix b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
+index 3da1803b3b0b..3ef5de004a6b 100644
+--- a/pkgs/development/python-modules/tf-playwright-stealth/default.nix
++++ b/pkgs/development/python-modules/tf-playwright-stealth/default.nix
+@@ -16,8 +16,6 @@ buildPythonPackage (finalAttrs: {
+   version = "1.2.2-unstable-2026-06-30";
    pyproject = true;
--  __structuredAttrs = true;
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
+-  __structuredAttrs = true;
+-
+   src = fetchFromGitHub {
+     owner = "tinyfish-io";
+     repo = "tf-playwright-stealth";
