@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatgpt: add Linux support
-Date: Sun, 11 Oct 2026 15:24:02 +0000
-Message-ID: <571829.closed.1791732242@nixpkgs.nixlore.dev>
-In-Reply-To: <571829@nixpkgs.nixlore.dev>
-References: <571829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.30.0 -> 1.31.0
+Date: Sun, 11 Oct 2026 15:31:41 +0000
+Message-ID: <571893.c6110626898@nixpkgs.nixlore.dev>
+In-Reply-To: <571893@nixpkgs.nixlore.dev>
+References: <571893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571829
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571893#issuecomment-6110626898
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571893 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages.cudnn-frontend`
+Commit: `1bff2b6b1e95019fbd5668ffb4b5de1214ef4ab7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cudaPackages.cudnn-frontend
