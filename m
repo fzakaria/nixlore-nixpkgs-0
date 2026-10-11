@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] sunshine: 2026.516.143833 -> 2026.914.233613
-Date: Sun, 11 Oct 2026 20:24:45 +0000
-Message-ID: <566972.merged.1791750285@nixpkgs.nixlore.dev>
-In-Reply-To: <566972@nixpkgs.nixlore.dev>
-References: <566972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7zz: speculatively try unpacking any file
+Date: Sun, 11 Oct 2026 23:25:08 +0000
+Message-ID: <566897.rc4243684932@nixpkgs.nixlore.dev>
+In-Reply-To: <566897.patch.c9eec49812c9@nixpkgs.nixlore.dev>
+References: <566897@nixpkgs.nixlore.dev> <566897.patch.c9eec49812c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566972
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566897#discussion_r4243684932
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 56f9d6d04ebb215d5ba1d6b009e7d9b8b4088953.
+> diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
+> @@ -1,5 +1,17 @@
+> [...]
+> +# 7zip supports unpacking many formats.
+> +# No need to implement our own inaccurate extension-based detection.
+> +_tryUnpack7zip() {
+> +  if [[ ! -f "$curSrc" ]] || [[ "$curSrc" == *.tar.* ]]; then
+> +    # Compressed tarballs should use tar instead, and 7zip doesn't
+> +    # recursively unpack. So it would just leave a .tar file in
+> +    # the build directory
+> +    return 1;
+
+nit: no need for `;`
