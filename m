@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anthropic: 1.6.0 -> 1.8.0
-Date: Sat, 10 Oct 2026 23:25:43 +0000
-Message-ID: <567682.merged.1791674743@nixpkgs.nixlore.dev>
-In-Reply-To: <567682@nixpkgs.nixlore.dev>
-References: <567682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sc2-headless: fix map unpacking, 4.7.1 -> 4.10, adopt
+Date: Sun, 11 Oct 2026 00:22:53 +0000
+Message-ID: <567952.c6103715671@nixpkgs.nixlore.dev>
+In-Reply-To: <567952@nixpkgs.nixlore.dev>
+References: <567952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567682
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567952#issuecomment-6103715671
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da73804476b2ee8a5c10d7f9822fa6e5dcdc25ff.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567952`
+Commit: `153829d4291744cbcdc005a65358eecb03d411e4`
+
+---
+### `x86_64-linux`
