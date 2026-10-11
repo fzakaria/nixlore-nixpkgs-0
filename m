@@ -1,61 +1,120 @@
-From: "gg-plato" <gg-plato@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_euro-office-desktopeditors_9.3.1-dev.1_?= =?utf-8?q?=E2=86=92_9.3.5-2?=
-Date: Sun, 11 Oct 2026 00:28:55 +0000
-Message-ID: <572644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unar: add setupHook; space-cadet-pinball: use unar to extract assets, minor clean up
+Date: Sun, 11 Oct 2026 00:32:43 +0000
+Message-ID: <572629.c6103790178@nixpkgs.nixlore.dev>
+In-Reply-To: <572629@nixpkgs.nixlore.dev>
+References: <572629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572644
-X-GitHub-Login: gg-plato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572629#issuecomment-6103790178
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :x: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
 
-### Package name
+Command: `nixpkgs-review pr 572629`
+Commit: [`4f8014ed556bec3fc23b3c093b65664acf8dc00e`](https://github.com/NixOS/nixpkgs/commit/4f8014ed556bec3fc23b3c093b65664acf8dc00e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f8014ed556bec3fc23b3c093b65664acf8dc00e..pull/572629/head))
+Merge: [`efc2822f76cf978716cf14de29920bc8322f0097`](https://github.com/NixOS/nixpkgs/commit/efc2822f76cf978716cf14de29920bc8322f0097)
 
-euro-office-desktopeditors
-
-### Upstream version
-
-9.3.5-2
-
-### Nixpkgs version
-
-9.3.1-dev.1
-
-### Changelog
-
-https://github.com/Euro-Office/DesktopEditors/releases/tag/v9.3.5-2
-
-### Additional context
-
-Hello, I'm adding this update request since the github euro-office repo now has an official release for the DesktopEditors, as well as a more up-to-date version.
-
-### Notify maintainers
-
-@onny
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/38093226336/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 5 packages failed to build:
 
+- datalad-gooey (python314Packages.datalad-gooey)
+- portmod
+- python313Packages.datalad-gooey
+- python313Packages.datalad-next
+- python314Packages.datalad-next
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 21 packages built:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- bookworm
+- bazarr
+- crosspatch
+- datalad
+- fastflix
+- patool (python314Packages.patool)
+- python313Packages.datalad
+- python313Packages.heudiconv
+- python313Packages.patool
+- python313Packages.pyunpack
+- python313Packages.reusables
+- python314Packages.datalad
+- python314Packages.heudiconv
+- python314Packages.pyunpack
+- python314Packages.reusables
+- unar
+- unblob
+- unrar-wrapper
+- xarchiver
+- bottles-unwrapped
+- bottles
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/572644
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- datalad-gooey (python314Packages.datalad-gooey)
+- portmod
+- python313Packages.datalad-gooey
+- python314Packages.datalad-next
+- python313Packages.datalad-next
+
+  :white_check_mark: 19 packages built:
+
+- bookworm
+- datalad
+- bazarr
+- fastflix
+- patool (python314Packages.patool)
+- crosspatch
+- python313Packages.datalad
+- python313Packages.patool
+- python313Packages.pyunpack
+- python313Packages.reusables
+- python314Packages.datalad
+- python314Packages.heudiconv
+- python314Packages.pyunpack
+- python314Packages.reusables
+- unar
+- python313Packages.heudiconv
+- unrar-wrapper
+- xarchiver
+- unblob
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 8 packages failed to build:
+
+- datalad-gooey (python314Packages.datalad-gooey)
+- python313Packages.datalad
+- python313Packages.datalad-gooey
+- python313Packages.datalad-next
+- python313Packages.heudiconv
+- python314Packages.datalad
+- python314Packages.datalad-next
+- python314Packages.heudiconv
+
+  :white_check_mark: 12 packages built:
+
+- bazarr
+- datalad
+- patool (python314Packages.patool)
+- python313Packages.patool
+- python313Packages.pyunpack
+- python313Packages.reusables
+- python314Packages.pyunpack
+- python314Packages.reusables
+- unar
+- unblob
+- unrar-wrapper
+- xarchiver
