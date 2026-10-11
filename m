@@ -1,31 +1,41 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nix-check-deps: change my github handle
-Date: Sun, 11 Oct 2026 07:32:16 +0000
-Message-ID: <572729.patch.1b12efb26887@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers: update grimmauld
+Date: Sun, 11 Oct 2026 07:32:17 +0000
+Message-ID: <572729.patch.947cdd756c35@nixpkgs.nixlore.dev>
 In-Reply-To: <572729@nixpkgs.nixlore.dev>
 References: <572729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572729/commits/1b12efb26887baa32cf2a06c53c199f00ea10121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572729/commits/947cdd756c3517fc3e63ad36544b1a867170c015
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- change the email to my self-hosted one
+- change matrix handle to my current homeserver
+- change github handle
+  - I changed my handle in github as I no longer felt comfortable with my old handle
+  - rename of the entry on committer list will follow
 ---
- pkgs/by-name/ni/nix-check-deps/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-check-deps/package.nix b/pkgs/by-name/ni/nix-check-deps/package.nix
-index 9dff89cdbe75..7b9831d97a99 100644
---- a/pkgs/by-name/ni/nix-check-deps/package.nix
-+++ b/pkgs/by-name/ni/nix-check-deps/package.nix
-@@ -10,7 +10,7 @@ rustPlatform.buildRustPackage {
-   version = "0-unstable-2025-04-09";
- 
-   src = fetchFromGitHub {
--    owner = "LordGrimmauld";
-+    owner = "GrimmTheShrimp";
-     repo = "nix-check-deps";
-     rev = "263701905ec40a19c52d23d0fdceb1126e20c99e";
-     hash = "sha256-RaPk8Cd5ovskxFFvFd0+auIopCo1YHyH+6199qK+d18=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 20f82df9919e..ff3b66bfbf2e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10922,10 +10922,10 @@
+   };
+   grimmauld = {
+     name = "Sören Bender";
+-    email = "soeren@benjos.de";
+-    github = "LordGrimmauld";
++    email = "grimmauld@grimmauld.de";
++    github = "GrimmTheShrimp";
+     githubId = 49513131;
+-    matrix = "@grimmauld:grimmauld.de";
++    matrix = "@grimmauld:m.grimmauld.de";
+   };
+   grindhold = {
+     name = "grindhold";
