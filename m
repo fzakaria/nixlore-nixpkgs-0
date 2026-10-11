@@ -1,27 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] codelite: init at 18.5.0
-Date: Sat, 10 Oct 2026 22:12:09 +0000
-Message-ID: <570622.rc4239386061@nixpkgs.nixlore.dev>
-In-Reply-To: <570622@nixpkgs.nixlore.dev>
-References: <570622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mountpoint-s3: 1.22.3 -> 1.24.0
+Date: Sun, 11 Oct 2026 00:22:16 +0000
+Message-ID: <570570.c6103710872@nixpkgs.nixlore.dev>
+In-Reply-To: <570570@nixpkgs.nixlore.dev>
+References: <570570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570622#discussion_r4239386061
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570570#issuecomment-6103710872
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codelite/package.nix b/pkgs/by-name/co/codelite/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "eranif";
-> +    repo = "codelite";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-77pUP/zozo24Tx+yR37FDYI+nzPDW7YXyvR9+4jCSyE=";
-> +    fetchSubmodules = true;
+## `nixpkgs-review` result
 
-Is there a decent way to get rid of the submodules?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 570570`
+Commit: `c65c4055918e31f30f85a1fb326b1a43461f3ef9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mountpoint-s3
