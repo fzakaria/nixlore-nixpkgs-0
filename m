@@ -1,49 +1,35 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bruno-cli: remove canvas buildtime dependencies
-Date: Sun, 11 Oct 2026 12:18:32 +0000
-Message-ID: <572790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bruno-cli: remove canvas buildtime dependencies
+Date: Sun, 11 Oct 2026 12:18:33 +0000
+Message-ID: <572790.patch.bd56ea3e2feb@nixpkgs.nixlore.dev>
+In-Reply-To: <572790@nixpkgs.nixlore.dev>
+References: <572790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572790/commits/bd56ea3e2febef46544ba044597f3520474c4a1f
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even bruno 4.0 contains the canvas buildtime dependencies, fixes https://github.com/NixOS/nixpkgs/issues/514862
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/572790
-base-commit: d1b87da7fcf15f2fee0e6cb94dee562ebb767b67
+ pkgs/by-name/br/bruno-cli/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
+index 3feb18f23ddf..1b9f25f19bf0 100644
+--- a/pkgs/by-name/br/bruno-cli/package.nix
++++ b/pkgs/by-name/br/bruno-cli/package.nix
+@@ -88,6 +88,12 @@ buildNpmPackage {
+     rm -rf node_modules/{@tabler,pdfjs-dist,*redux*,prettier,@types*,*react*,*graphiql*,@swagger-api}
+     rm -r node_modules/.bin
+ 
++    # canvas buildtime dependencies: https://github.com/NixOS/nixpkgs/issues/514862
++    rm -f node_modules/canvas/build/Makefile
++    rm -f node_modules/canvas/build/canvas.target.mk
++    rm -f node_modules/canvas/build/config.gypi
++    rm -R -f node_modules/canvas/build/Release/.deps/
++
+     # unused file types
+     for pattern in '*.map' '*.map.js' '*.ts'; do
+       find . -type f -name "$pattern" -exec rm {} +
