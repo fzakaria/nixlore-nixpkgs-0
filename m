@@ -1,25 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: add options to accept empty segments in suffix and prefix
-Date: Sun, 11 Oct 2026 17:24:33 +0000
-Message-ID: <572812.rc4242495648@nixpkgs.nixlore.dev>
-In-Reply-To: <572812.rc4242186503@nixpkgs.nixlore.dev>
-References: <572812@nixpkgs.nixlore.dev> <572812.rc4242186503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2578 -> 2.0.2590
+Date: Sun, 11 Oct 2026 17:25:50 +0000
+Message-ID: <572675.merged.1791739550@nixpkgs.nixlore.dev>
+In-Reply-To: <572675@nixpkgs.nixlore.dev>
+References: <572675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572812#discussion_r4242495648
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572675
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
-> @@ -134,8 +139,9 @@ makeCWrapper() {
->                  n=$((n + 3))
->                  [ $n -ge "$length" ] && main="$main#error makeCWrapper: $p takes 3 arguments"$'\n'
->              ;;
-> -            --suffix)
-> +            --suffix|--suffix-unchecked)
->                  cmd=$(setEnvSuffix "${params[n + 1]}" "${params[n + 2]}" "${params[n + 3]}")
-> +                [ "$p" = --suffix-unchecked ] || cmd+=$(assertNoEmptySegment "$p" "${params[n + 1]}" "${params[n + 2]}" "${params[n + 3]}")
-
-Oh right there are other things like that there, good point.
+Merged into master as 112eb46787b28dc67b50df45498ca7b76029cf84.
