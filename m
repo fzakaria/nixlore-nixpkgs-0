@@ -1,40 +1,68 @@
 From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tmux: 3.7c -> 3.8
-Date: Sun, 11 Oct 2026 23:05:56 +0000
-Message-ID: <573003.patch.9349454b78ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libtmux: disable tests incompatible with tmux 3.8
+Date: Sun, 11 Oct 2026 23:05:57 +0000
+Message-ID: <573003.patch.7829c975f230@nixpkgs.nixlore.dev>
 In-Reply-To: <573003@nixpkgs.nixlore.dev>
 References: <573003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573003/commits/9349454b78ac0071c98878f01621d216e1cf7cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573003/commits/7829c975f230a69b84a12f69ce32e37269789bb3
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This keeps libtmux building for downstream consumers (e.g. tmuxp). In
+practice, I did not notice any regressions with applications like tmuxp
+on the upgraded tmux 3.8.
 ---
- pkgs/by-name/tm/tmux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/libtmux/default.nix        | 36 +++++++++++--------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
-index 94c9cbd072e3..4dc669d8b88f 100644
---- a/pkgs/by-name/tm/tmux/package.nix
-+++ b/pkgs/by-name/tm/tmux/package.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
+index f870f7ae1d77..3417d2bd8161 100644
+--- a/pkgs/development/python-modules/libtmux/default.nix
++++ b/pkgs/development/python-modules/libtmux/default.nix
+@@ -45,20 +45,28 @@ buildPythonPackage (finalAttrs: {
+   enabledTestPaths = [ "tests" ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tmux";
--  version = "3.7c";
-+  version = "3.8";
+   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # basename for sleep is coreutils, not sleep
+-    "test_break_pane_no_name_uses_natural_name"
+-    # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
+-    "test_new_session_width_height"
+-    # AssertionError: assert '' == '$'
+-    "test_capture_pane"
+-    # AssertionError: assert '' == '$'
+-    "test_capture_pane_start"
+-    # AssertionError: assert '' == '$'
+-    "test_capture_pane_end"
+-    # IndexError: list index out of range
+-    "test_new_window_with_environment"
+-  ];
++  disabledTests =
++    # Incompatible with tmux 3.8 (can likely remove if/when https://github.com/tmux-python/libtmux/pull/758 is merged)
++    [
++      "test_hook_set_show_unset_cycle"
++      "test_hooks_dataclass"
++      "test_new_pane_floating"
++      "test_display_popup"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # basename for sleep is coreutils, not sleep
++      "test_break_pane_no_name_uses_natural_name"
++      # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
++      "test_new_session_width_height"
++      # AssertionError: assert '' == '$'
++      "test_capture_pane"
++      # AssertionError: assert '' == '$'
++      "test_capture_pane_start"
++      # AssertionError: assert '' == '$'
++      "test_capture_pane_end"
++      # IndexError: list index out of range
++      "test_new_window_with_environment"
++    ];
  
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "tmux";
-     repo = "tmux";
-     tag = finalAttrs.version;
--    hash = "sha256-TpZXTeXKQv6MV1vAPu5MIT52d3Pl6dYcOReZa7QANZY=";
-+    hash = "sha256-pv2wlr3coo+E0pfpb58giJJQn9PGgMFqtVA6nk+9JdE=";
-   };
+   pythonImportsCheck = [ "libtmux" ];
  
-   nativeBuildInputs = [
