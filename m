@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.textdistance: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:33 +0000
-Message-ID: <572961.patch.9a49d67fa287@nixpkgs.nixlore.dev>
-In-Reply-To: <572961@nixpkgs.nixlore.dev>
-References: <572961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbirds: init at 1.6.0
+Date: Sun, 11 Oct 2026 20:58:34 +0000
+Message-ID: <572737.r5484925028@nixpkgs.nixlore.dev>
+In-Reply-To: <572737@nixpkgs.nixlore.dev>
+References: <572737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/9a49d67fa28724156151bc61a93e7fcb400383c9
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572737#pullrequestreview-5484925028
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textdistance/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/textdistance/default.nix b/pkgs/development/python-modules/textdistance/default.nix
-index 7c01f93ae7ed..08cf1ff2cccf 100644
---- a/pkgs/development/python-modules/textdistance/default.nix
-+++ b/pkgs/development/python-modules/textdistance/default.nix
-@@ -13,8 +13,6 @@ buildPythonPackage (finalAttrs: {
-   version = "4.6.3";
-   pyproject = true;
- 
--  __structuredAttrs = true;
--
-   src = fetchPypi {
-     pname = "textdistance";
-     inherit (finalAttrs) version;
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
