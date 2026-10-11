@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rahasher: 1.8.3 -> 1.8.4
-Date: Sun, 11 Oct 2026 19:27:31 +0000
-Message-ID: <572928.patch.2a1aef38806b@nixpkgs.nixlore.dev>
-In-Reply-To: <572928@nixpkgs.nixlore.dev>
-References: <572928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: support `--specialisation` for `build-image`
+Date: Sun, 11 Oct 2026 19:29:13 +0000
+Message-ID: <572897.c6112838689@nixpkgs.nixlore.dev>
+In-Reply-To: <572897@nixpkgs.nixlore.dev>
+References: <572897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572928/commits/2a1aef38806b5a139f29d909dbd958b4c3ecf972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572897#issuecomment-6112838689
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rahasher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Approved automatically following the successful run of `nixpkgs-review`.
 
-diff --git a/pkgs/by-name/ra/rahasher/package.nix b/pkgs/by-name/ra/rahasher/package.nix
-index e3c0bffa13b2..18cb0d464e9b 100644
---- a/pkgs/by-name/ra/rahasher/package.nix
-+++ b/pkgs/by-name/ra/rahasher/package.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rahasher";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "LeXofLeviafan";
-     repo = "RAHasher";
-     rev = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-PitP2MUNwkcCwNJTet3D+A4/RTWp7Xl5Fpc63o5KRFc=";
-+    hash = "sha256-3nFp9z55juPOteZ2wtb4+Ut/mCm93c/2G3Bgf6f3h8U=";
-   };
- 
-   # The upstream Makefile derives src/RA_BuildVer.h from `.git/HEAD` by
+Don't want to sound rude, but I would have expected at least a quick look at the code.
+I'm fairly confident about the correctness, but at the end different people will need to maintain the code and I'm not a python developer so I'm not very confident about the code quality...
