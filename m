@@ -1,47 +1,1021 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beszel: 0.20.0 -> 0.21.0
-Date: Sun, 11 Oct 2026 00:36:17 +0000
-Message-ID: <572645.patch.ae65cda1b910@nixpkgs.nixlore.dev>
-In-Reply-To: <572645@nixpkgs.nixlore.dev>
-References: <572645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tree-sitter: 0.26.11 -> 0.27.1
+Date: Sun, 11 Oct 2026 00:41:42 +0000
+Message-ID: <572638.c6103856950@nixpkgs.nixlore.dev>
+In-Reply-To: <572638@nixpkgs.nixlore.dev>
+References: <572638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572645/commits/ae65cda1b91053f3720e9a7413ee3bcac0bd3b16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572638#issuecomment-6103856950
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beszel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+results against `master` in http://github.com/nekowinston/nixpkgs/commit/76a9e2c98fd069ea5a95826c9747a97118950e27
 
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index cf4d5ed4066e..37e5ecfb99f3 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "beszel";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "henrygd";
-     repo = "beszel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F7N9IVqOk+pNrH1wIqkNthLNhqW+HmTkJB43RwBMWpo=";
-+    hash = "sha256-/9vY7dY+pwPKj3cT3zXUJEu+FVFMYdT5xmlTTWjTsQ8=";
-   };
- 
-   webui = buildNpmPackage {
-@@ -52,7 +52,7 @@ buildGo127Module (finalAttrs: {
-     npmDepsHash = "sha256-mYAD8FrQwa+F/VgGxFpe8vqucfZaM0PmY+gJJqw1IKk=";
-   };
- 
--  vendorHash = "sha256-rIDsv9BL4k04dMXm0Sqbdjt+W98SSGEaWYP/laBVFrk=";
-+  vendorHash = "sha256-xQToxS84d3xF+3ebpj6+010dqrRaNkRkGLh+tJpyttA=";
- 
-   preBuild = ''
-     mkdir -p internal/site/dist
+Existing hydra failures:
+- https://hydra.nixos.org/job/nixpkgs/unstable/goobook.x86_64-linux (for `lbdb`)
+- https://hydra.nixos.org/job/nixpkgs/unstable/vpp.x86_64-linux
+
+umple-lsp has been fixed in a followup commit.
+
+`ovn` failure log snippet:
+```
+## ------------- ##
+## Test results. ##
+## ------------- ##
+
+ERROR: 1285 tests were run,
+2 failed unexpectedly.
+39 tests were skipped.
+## -------------------------- ##
+## testsuite.log was created. ##
+## -------------------------- ##
+
+Please send 'tests/testsuite.log' and all information you think might help:
+
+   To: <bugs@openvswitch.org>
+   Subject: [ovn 26.09.0] testsuite: 694 695 failed
+
+You may investigate any problem if you feel able to do so, in which
+case the test suite provides a good starting point.  Its output may
+be found below 'tests/testsuite.dir'.
+
+## ----------------------- ##
+## ovn 26.09.0 test suite. ##
+## ----------------------- ##
+
+OVN end-to-end tests
+
+694: Traffic from external port not looped back to localnet -- parallelization=yes -- ovn_monitor_all=yes FAILED (ovs-macros.at:221)
+695: Traffic from external port not looped back to localnet -- parallelization=yes -- ovn_monitor_all=no FAILED (ovs-macros.at:221)
+
+## ------------- ##
+## Test results. ##
+## ------------- ##
+
+ERROR: All 2 tests were run,
+2 failed unexpectedly.
+## -------------------------- ##
+## testsuite.log was created. ##
+## -------------------------- ##
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --additional-package vimPlugins.tree-sitter --skip-package-regex vimPlugins\..+`
+Commit: `76a9e2c98fd069ea5a95826c9747a97118950e27`
+
+---
+### `x86_64-linux`
+
+  ⏩ 39 packages marked as broken and skipped:
+
+- agdaPackages.iowa-stdlib
+- gcl
+- haskellPackages.Agda-executable
+- haskellPackages.PandocAgda
+- haskellPackages.agda-language-server
+- haskellPackages.agda-server
+- haskellPackages.agda-snippets
+- haskellPackages.agda-snippets-hakyll
+- haskellPackages.agda-unused
+- haskellPackages.agda2train
+- haskellPackages.blagda
+- haskellPackages.hakyll-agda
+- haskellPackages.notmuch-haskell
+- haskellPackages.proof-assistant-bot
+- lua52Packages.haskell-tools-nvim
+- lua52Packages.neorg-interim-ls
+- lua52Packages.neorg
+- lua52Packages.orgmode
+- lua52Packages.tree-sitter-orgmode
+- lua53Packages.haskell-tools-nvim
+- lua53Packages.neorg-interim-ls
+- lua53Packages.neorg
+- lua53Packages.orgmode
+- lua53Packages.tree-sitter-orgmode
+- lua54Packages.haskell-tools-nvim
+- lua54Packages.neorg-interim-ls
+- lua54Packages.neorg
+- lua54Packages.orgmode
+- lua54Packages.papis-nvim
+- lua54Packages.tree-sitter-orgmode
+- lua55Packages.haskell-tools-nvim
+- lua55Packages.neorg-interim-ls
+- lua55Packages.neorg
+- lua55Packages.orgmode
+- lua55Packages.rest-nvim
+- lua55Packages.sqlite
+- lua55Packages.papis-nvim
+- lua55Packages.tree-sitter-orgmode
+- lua54Packages.sqlite
+
+  ❌ 4 packages failed to build:
+
+- lbdb
+- ovn
+- vpp
+- umple-lsp
+
+  ✅ 897 packages built:
+
+- aerc
+- agdaPackages.agda-categories
+- agdaPackages.agda-prelude
+- agdaPackages.agda2hs-base
+- agdaPackages.agdarsec
+- agdaPackages.cubical
+- agdaPackages.cubical-mini
+- agdaPackages.functional-linear-algebra
+- agdaPackages.generics
+- agdaPackages.standard-library
+- agda (agdaPackages.agda)
+- agdaPackages._1lab
+- alot
+- cflow
+- cp2k
+- cscope
+- afew
+- rizinPlugins.jsdec (cutterPlugins.jsdec)
+- auctex
+- cutter
+- dnsdist
+- easycrypt
+- emacs (emacs31)
+- diffsitter
+- emacs-lsp-booster
+- emacs-nox (emacs31-nox)
+- astroid
+- emacs-gtk (emacs31-gtk3)
+- emacs-pgtk (emacs31-pgtk)
+- emacspeak
+- cutterPlugins.rz-ghidra
+- evil-helix
+- frama-c
+- gnvim
+- haskellPackages.Agda
+- haskellPackages.agda2hs
+- haskellPackages.notmuch
+- haskellPackages.trexio-hs
+- helix
+- idutils
+- frama-c-gui
+- knot-dns
+- graphify
+- knot-resolver_5
+- knot-resolver_6
+- keymap-drawer
+- lieer
+- lua51Packages.fzf-lua
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.kulala-nvim
+- lua51Packages.ltreesitter
+- lua51Packages.lualine-nvim
+- lua51Packages.lz-n
+- lua51Packages.lzn-auto-require
+- lua51Packages.grug-far-nvim
+- lua51Packages.neorg
+- lua51Packages.neotest
+- lua51Packages.neotest-nix
+- lua51Packages.nlua
+- lua51Packages.nvim-nio
+- lua51Packages.neorg-interim-ls
+- lua51Packages.orgmode
+- lua51Packages.pathlib-nvim
+- lua51Packages.rest-nvim
+- lua51Packages.papis-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-lazy-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rtp-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.sqlite
+- lua51Packages.tree-sitter-cli
+- lua51Packages.tree-sitter-http
+- lua51Packages.tree-sitter-kulala_http
+- lua51Packages.teal-language-server
+- lua51Packages.tree-sitter-norg-meta
+- lua51Packages.tree-sitter-orgmode
+- lua51Packages.tree-sitter-teal
+- lua52Packages.fzf-lua
+- lua52Packages.grug-far-nvim
+- lua52Packages.ltreesitter
+- lua52Packages.kulala-nvim
+- lua52Packages.neotest
+- lua52Packages.nlua
+- lua52Packages.neotest-nix
+- lua52Packages.papis-nvim
+- lua52Packages.sqlite
+- lua52Packages.rest-nvim
+- lua52Packages.tree-sitter-cli
+- lua52Packages.tree-sitter-http
+- lua52Packages.teal-language-server
+- lua52Packages.tree-sitter-kulala_http
+- lua52Packages.tree-sitter-norg-meta
+- lua52Packages.tree-sitter-teal
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.ltreesitter
+- lua53Packages.kulala-nvim
+- lua53Packages.neotest
+- lua53Packages.nlua
+- lua53Packages.neotest-nix
+- lua53Packages.papis-nvim
+- lua53Packages.sqlite
+- lua53Packages.rest-nvim
+- lua53Packages.tree-sitter-cli
+- lua53Packages.tree-sitter-http
+- lua53Packages.tree-sitter-kulala_http
+- lua53Packages.tree-sitter-norg-meta
+- lua53Packages.teal-language-server
+- lua53Packages.tree-sitter-teal
+- lua54Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.ltreesitter
+- lua54Packages.kulala-nvim
+- lua54Packages.neotest
+- lua54Packages.nlua
+- lua54Packages.neotest-nix
+- knot-resolver-manager_6
+- lua54Packages.rest-nvim
+- lua54Packages.tree-sitter-cli
+- lua54Packages.tree-sitter-http
+- lua54Packages.tree-sitter-kulala_http
+- lua54Packages.tree-sitter-norg-meta
+- lua54Packages.teal-language-server
+- lua54Packages.tree-sitter-teal
+- lua55Packages.grug-far-nvim
+- lua55Packages.fzf-lua
+- lua55Packages.ltreesitter
+- lua55Packages.kulala-nvim
+- apkleaks
+- lua55Packages.nlua
+- lua55Packages.neotest
+- lua55Packages.tree-sitter-cli
+- lua55Packages.tree-sitter-http
+- lua55Packages.tree-sitter-kulala_http
+- lua55Packages.tree-sitter-norg-meta
+- lua55Packages.tree-sitter-teal
+- lua55Packages.teal-language-server
+- luajitPackages.fzf-lua
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.grug-far-nvim
+- luajitPackages.ltreesitter
+- luajitPackages.kulala-nvim
+- luajitPackages.lualine-nvim
+- luajitPackages.lz-n
+- luajitPackages.lzn-auto-require
+- luajitPackages.neorg
+- luajitPackages.neotest
+- luajitPackages.nlua
+- luajitPackages.nvim-nio
+- luajitPackages.neorg-interim-ls
+- luajitPackages.orgmode
+- luajitPackages.pathlib-nvim
+- luajitPackages.papis-nvim
+- luajitPackages.rest-nvim
+- luajitPackages.neotest-nix
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-lazy-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rtp-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.sqlite
+- luajitPackages.tree-sitter-http
+- luajitPackages.tree-sitter-kulala_http
+- luajitPackages.tree-sitter-norg-meta
+- luajitPackages.tree-sitter-orgmode
+- luajitPackages.tree-sitter-cli
+- luajitPackages.tree-sitter-teal
+- luajitPackages.teal-language-server
+- mesonlsp
+- mozart2
+- mu
+- muchsync
+- mujmap
+- neomutt
+- lua55Packages.neotest-nix
+- meli
+- neovim
+- neovim-qt-unwrapped
+- neovim-remote
+- neovim-unwrapped
+- neovide
+- notmuch
+- notmuch-addrlookup
+- notifymuch
+- notmuch-mailmover
+- nvimpager
+- ocamlPackages.frama-c (ocamlPackages_latest.frama-c)
+- ocamlPackages.frama-c-luncov (ocamlPackages_latest.frama-c-luncov)
+- neovim-qt
+- ocamlPackages.lambdapi (ocamlPackages_latest.lambdapi)
+- ocamlPackages.frama-c-lannotate (ocamlPackages_latest.frama-c-lannotate)
+- panvimdoc
+- postgres-language-server
+- jadx
+- prometheus-knot-exporter
+- pycflow2dot
+- python313Packages.libknot
+- python313Packages.notmuch
+- python313Packages.notmuch2
+- python313Packages.rzpipe
+- python313Packages.keymap-drawer
+- python313Packages.tree-sitter-grammars.tree-sitter-adl
+- python313Packages.tree-sitter-grammars.tree-sitter-agda
+- python313Packages.tree-sitter-grammars.tree-sitter-alloy
+- python313Packages.tree-sitter-grammars.tree-sitter-amber
+- python313Packages.tree-sitter-grammars.tree-sitter-astro
+- python313Packages.tree-sitter-grammars.tree-sitter-awk
+- python313Packages.tree-sitter-grammars.tree-sitter-bash
+- python313Packages.tree-sitter-grammars.tree-sitter-basic
+- python313Packages.tree-sitter-grammars.tree-sitter-bass
+- python313Packages.tree-sitter-grammars.tree-sitter-beancount
+- python313Packages.tree-sitter-grammars.tree-sitter-bibtex
+- python313Packages.tree-sitter-grammars.tree-sitter-bicep
+- python313Packages.tree-sitter-grammars.tree-sitter-bitbake
+- python313Packages.tree-sitter-grammars.tree-sitter-blade
+- python313Packages.tree-sitter-grammars.tree-sitter-blueprint
+- python313Packages.tree-sitter-grammars.tree-sitter-bqn
+- python313Packages.tree-sitter-grammars.tree-sitter-c
+- python313Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- python313Packages.tree-sitter-grammars.tree-sitter-c3
+- python313Packages.tree-sitter-grammars.tree-sitter-caddyfile
+- python313Packages.tree-sitter-grammars.tree-sitter-cairo
+- python313Packages.tree-sitter-grammars.tree-sitter-capnp
+- python313Packages.tree-sitter-grammars.tree-sitter-cel
+- python313Packages.tree-sitter-grammars.tree-sitter-chuck
+- python313Packages.tree-sitter-grammars.tree-sitter-circom
+- python313Packages.tree-sitter-grammars.tree-sitter-clarity
+- python313Packages.tree-sitter-grammars.tree-sitter-clojure
+- python313Packages.tree-sitter-grammars.tree-sitter-cmake
+- python313Packages.tree-sitter-grammars.tree-sitter-comment
+- python313Packages.tree-sitter-grammars.tree-sitter-commonlisp
+- python313Packages.tree-sitter-grammars.tree-sitter-concerto
+- python313Packages.tree-sitter-grammars.tree-sitter-cpon
+- python313Packages.tree-sitter-grammars.tree-sitter-cpp
+- python313Packages.tree-sitter-grammars.tree-sitter-crystal
+- python313Packages.tree-sitter-grammars.tree-sitter-css
+- python313Packages.tree-sitter-grammars.tree-sitter-csv
+- python313Packages.tree-sitter-grammars.tree-sitter-cuda
+- python313Packages.tree-sitter-grammars.tree-sitter-cue
+- python313Packages.tree-sitter-grammars.tree-sitter-cylc
+- python313Packages.tree-sitter-grammars.tree-sitter-cython
+- python313Packages.tree-sitter-grammars.tree-sitter-d
+- python313Packages.tree-sitter-grammars.tree-sitter-dart
+- python313Packages.pycflow2dot
+- python313Packages.tree-sitter-grammars.tree-sitter-dbml
+- python313Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python313Packages.tree-sitter-grammars.tree-sitter-dhall
+- python313Packages.tree-sitter-grammars.tree-sitter-diff
+- python313Packages.tree-sitter-grammars.tree-sitter-djot
+- python313Packages.tree-sitter-grammars.tree-sitter-dockerfile
+- python313Packages.tree-sitter-grammars.tree-sitter-dot
+- python313Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python313Packages.tree-sitter-grammars.tree-sitter-drools
+- python313Packages.tree-sitter-grammars.tree-sitter-dtd
+- python313Packages.tree-sitter-grammars.tree-sitter-dune
+- python313Packages.tree-sitter-grammars.tree-sitter-dunstrc
+- python313Packages.tree-sitter-grammars.tree-sitter-earthfile
+- python313Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python313Packages.tree-sitter-grammars.tree-sitter-edoc
+- python313Packages.tree-sitter-grammars.tree-sitter-eex
+- python313Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python313Packages.tree-sitter-grammars.tree-sitter-ada
+- python313Packages.tree-sitter-grammars.tree-sitter-elisp
+- python313Packages.tree-sitter-grammars.tree-sitter-elixir
+- python313Packages.tree-sitter-grammars.tree-sitter-elm
+- python313Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python313Packages.tree-sitter-grammars.tree-sitter-elvish
+- python313Packages.tree-sitter-grammars.tree-sitter-erlang
+- python313Packages.tree-sitter-grammars.tree-sitter-embedded-template
+- python313Packages.tree-sitter-grammars.tree-sitter-esdl
+- python313Packages.tree-sitter-grammars.tree-sitter-factor
+- python313Packages.tree-sitter-grammars.tree-sitter-fennel
+- python313Packages.tree-sitter-grammars.tree-sitter-debian
+- python313Packages.tree-sitter-grammars.tree-sitter-fga
+- python313Packages.tree-sitter-grammars.tree-sitter-fidl
+- python313Packages.tree-sitter-grammars.tree-sitter-fish
+- python313Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python313Packages.tree-sitter-grammars.tree-sitter-forth
+- python313Packages.tree-sitter-grammars.tree-sitter-fortran
+- python313Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python313Packages.tree-sitter-grammars.tree-sitter-fsharp
+- python313Packages.tree-sitter-grammars.tree-sitter-fstar
+- python313Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python313Packages.tree-sitter-grammars.tree-sitter-gas
+- python313Packages.tree-sitter-grammars.tree-sitter-gemini
+- python313Packages.tree-sitter-grammars.tree-sitter-ghostty
+- python313Packages.tree-sitter-grammars.tree-sitter-gherkin
+- python313Packages.tree-sitter-grammars.tree-sitter-git-config
+- python313Packages.tree-sitter-grammars.tree-sitter-git-rebase
+- python313Packages.tree-sitter-grammars.tree-sitter-gitattributes
+- python313Packages.tree-sitter-grammars.tree-sitter-gitcommit
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer
+- python313Packages.tree-sitter-grammars.tree-sitter-gleam
+- python313Packages.tree-sitter-grammars.tree-sitter-gitignore
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python313Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python313Packages.tree-sitter-grammars.tree-sitter-glsl
+- python313Packages.tree-sitter-grammars.tree-sitter-gn
+- python313Packages.tree-sitter-grammars.tree-sitter-go
+- python313Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python313Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-go-template-helm
+- python313Packages.tree-sitter-grammars.tree-sitter-godot-resource
+- python313Packages.tree-sitter-grammars.tree-sitter-gotmpl
+- python313Packages.tree-sitter-grammars.tree-sitter-gomod
+- python313Packages.tree-sitter-grammars.tree-sitter-gowork
+- python313Packages.tree-sitter-config
+- python313Packages.tree-sitter-grammars.tree-sitter-gpr
+- python313Packages.tree-sitter-grammars.tree-sitter-gren
+- python313Packages.tree-sitter-grammars.tree-sitter-graphql
+- python313Packages.tree-sitter-grammars.tree-sitter-hare
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python313Packages.tree-sitter-grammars.tree-sitter-haskell-persistent
+- python313Packages.tree-sitter-grammars.tree-sitter-haxe
+- python313Packages.tree-sitter-grammars.tree-sitter-heex
+- python313Packages.tree-sitter-grammars.tree-sitter-hdl
+- python313Packages.tree-sitter-grammars.tree-sitter-hcl
+- python313Packages.tree-sitter-grammars.tree-sitter-groovy
+- python313Packages.tree-sitter-grammars.tree-sitter-hjson
+- python313Packages.tree-sitter-grammars.tree-sitter-hledger
+- python313Packages.tree-sitter-grammars.tree-sitter-hoon
+- python313Packages.tree-sitter-grammars.tree-sitter-hocon
+- python313Packages.tree-sitter-grammars.tree-sitter-hosts
+- python313Packages.tree-sitter-grammars.tree-sitter-htmldjango
+- python313Packages.tree-sitter-grammars.tree-sitter-html
+- python313Packages.tree-sitter-grammars.tree-sitter-http
+- python313Packages.tree-sitter-grammars.tree-sitter-hyprlang
+- python313Packages.tree-sitter-grammars.tree-sitter-hurl
+- python313Packages.tree-sitter-grammars.tree-sitter-ini
+- python313Packages.tree-sitter-grammars.tree-sitter-iex
+- python313Packages.tree-sitter-grammars.tree-sitter-ink
+- python313Packages.tree-sitter-grammars.tree-sitter-inko
+- python313Packages.tree-sitter-grammars.tree-sitter-java
+- python313Packages.tree-sitter-grammars.tree-sitter-janet-simple
+- python313Packages.tree-sitter-grammars.tree-sitter-javascript
+- python313Packages.tree-sitter-grammars.tree-sitter-jinja2
+- python313Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python313Packages.tree-sitter-grammars.tree-sitter-jjdescription
+- python313Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python313Packages.tree-sitter-grammars.tree-sitter-jq
+- python313Packages.tree-sitter-grammars.tree-sitter-json
+- python313Packages.tree-sitter-grammars.tree-sitter-json5
+- python313Packages.tree-sitter-grammars.tree-sitter-jsdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-jsonnet
+- python313Packages.tree-sitter-grammars.tree-sitter-julia
+- python313Packages.tree-sitter-grammars.tree-sitter-just
+- python313Packages.tree-sitter-grammars.tree-sitter-kcl
+- python313Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python313Packages.tree-sitter-grammars.tree-sitter-kdl
+- python313Packages.tree-sitter-grammars.tree-sitter-klog
+- python313Packages.tree-sitter-grammars.tree-sitter-koka
+- python313Packages.tree-sitter-grammars.tree-sitter-kotlin
+- python313Packages.tree-sitter-grammars.tree-sitter-koto
+- python313Packages.tree-sitter-grammars.tree-sitter-latex
+- python313Packages.tree-sitter-grammars.tree-sitter-ld
+- python313Packages.tree-sitter-grammars.tree-sitter-ldif
+- python313Packages.tree-sitter-grammars.tree-sitter-lean
+- python313Packages.tree-sitter-grammars.tree-sitter-ledger
+- python313Packages.tree-sitter-grammars.tree-sitter-llvm
+- python313Packages.tree-sitter-grammars.tree-sitter-less
+- python313Packages.tree-sitter-grammars.tree-sitter-llvm-mir
+- python313Packages.tree-sitter-grammars.tree-sitter-linkerscript
+- python313Packages.tree-sitter-grammars.tree-sitter-lua
+- python313Packages.tree-sitter-grammars.tree-sitter-log
+- python313Packages.tree-sitter-grammars.tree-sitter-lpf
+- python313Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python313Packages.tree-sitter-grammars.tree-sitter-luau
+- python313Packages.tree-sitter-grammars.tree-sitter-make
+- python313Packages.tree-sitter-grammars.tree-sitter-mail
+- python313Packages.tree-sitter-grammars.tree-sitter-luap
+- python313Packages.tree-sitter-grammars.tree-sitter-markdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-markdown-inline
+- python313Packages.tree-sitter-grammars.tree-sitter-markdown
+- python313Packages.tree-sitter-grammars.tree-sitter-matlab
+- python313Packages.tree-sitter-grammars.tree-sitter-mermaid
+- python313Packages.tree-sitter-grammars.tree-sitter-mojo
+- python313Packages.tree-sitter-grammars.tree-sitter-meson
+- python313Packages.tree-sitter-grammars.tree-sitter-move
+- python313Packages.tree-sitter-grammars.tree-sitter-nasm
+- python313Packages.tree-sitter-grammars.tree-sitter-netlinx
+- python313Packages.tree-sitter-grammars.tree-sitter-nearley
+- python313Packages.tree-sitter-grammars.tree-sitter-nginx
+- python313Packages.tree-sitter-grammars.tree-sitter-nickel
+- python313Packages.tree-sitter-grammars.tree-sitter-nim
+- python313Packages.tree-sitter-grammars.tree-sitter-norg
+- python313Packages.tree-sitter-grammars.tree-sitter-nix
+- python313Packages.tree-sitter-grammars.tree-sitter-norg-meta
+- python313Packages.tree-sitter-grammars.tree-sitter-objc
+- python313Packages.tree-sitter-grammars.tree-sitter-nu
+- python313Packages.tree-sitter-grammars.tree-sitter-ocaml
+- python313Packages.tree-sitter-grammars.tree-sitter-ocamllex
+- python313Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python313Packages.tree-sitter-grammars.tree-sitter-odin
+- python313Packages.tree-sitter-grammars.tree-sitter-ohm
+- python313Packages.tree-sitter-grammars.tree-sitter-opam
+- python313Packages.tree-sitter-grammars.tree-sitter-openscad
+- python313Packages.tree-sitter-grammars.tree-sitter-opencl
+- python313Packages.tree-sitter-grammars.tree-sitter-org-nvim
+- python313Packages.tree-sitter-grammars.tree-sitter-org
+- python313Packages.tree-sitter-grammars.tree-sitter-pascal
+- python313Packages.tree-sitter-grammars.tree-sitter-passwd
+- python313Packages.tree-sitter-grammars.tree-sitter-penrose
+- python313Packages.tree-sitter-grammars.tree-sitter-pem
+- python313Packages.tree-sitter-grammars.tree-sitter-pest
+- python313Packages.tree-sitter-grammars.tree-sitter-perl
+- python313Packages.tree-sitter-grammars.tree-sitter-pgn
+- python313Packages.tree-sitter-grammars.tree-sitter-php
+- python313Packages.tree-sitter-grammars.tree-sitter-phpdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-picat
+- python313Packages.tree-sitter-grammars.tree-sitter-pioasm
+- python313Packages.tree-sitter-grammars.tree-sitter-pkl
+- python313Packages.tree-sitter-grammars.tree-sitter-plank
+- python313Packages.tree-sitter-grammars.tree-sitter-po
+- python313Packages.tree-sitter-grammars.tree-sitter-ponylang
+- python313Packages.tree-sitter-grammars.tree-sitter-pod
+- python313Packages.tree-sitter-grammars.tree-sitter-powershell
+- python313Packages.tree-sitter-grammars.tree-sitter-prolog
+- python313Packages.tree-sitter-grammars.tree-sitter-prisma
+- python313Packages.tree-sitter-grammars.tree-sitter-proto
+- python313Packages.tree-sitter-grammars.tree-sitter-properties
+- python313Packages.tree-sitter-grammars.tree-sitter-proverif
+- python313Packages.tree-sitter-grammars.tree-sitter-prql
+- python313Packages.tree-sitter-grammars.tree-sitter-ptx
+- python313Packages.tree-sitter-grammars.tree-sitter-pug
+- python313Packages.tree-sitter-grammars.tree-sitter-purescript
+- python313Packages.tree-sitter-grammars.tree-sitter-python
+- python313Packages.tree-sitter-grammars.tree-sitter-ql
+- python313Packages.tree-sitter-grammars.tree-sitter-ql-dbscheme
+- python313Packages.tree-sitter-grammars.tree-sitter-qmljs
+- python313Packages.tree-sitter-grammars.tree-sitter-query
+- python313Packages.tree-sitter-grammars.tree-sitter-quint
+- python313Packages.tree-sitter-grammars.tree-sitter-r
+- python313Packages.tree-sitter-grammars.tree-sitter-razor
+- python313Packages.tree-sitter-grammars.tree-sitter-readline
+- python313Packages.tree-sitter-grammars.tree-sitter-regex
+- python313Packages.tree-sitter-grammars.tree-sitter-rego
+- python313Packages.tree-sitter-grammars.tree-sitter-requirements
+- python313Packages.tree-sitter-grammars.tree-sitter-rescript
+- python313Packages.tree-sitter-grammars.tree-sitter-river
+- python313Packages.tree-sitter-grammars.tree-sitter-ripple
+- python313Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python313Packages.tree-sitter-grammars.tree-sitter-robot
+- python313Packages.tree-sitter-grammars.tree-sitter-rocq
+- python313Packages.tree-sitter-grammars.tree-sitter-ron
+- python313Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python313Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python313Packages.tree-sitter-grammars.tree-sitter-rst
+- python313Packages.tree-sitter-grammars.tree-sitter-ruby
+- python313Packages.tree-sitter-grammars.tree-sitter-rust
+- python313Packages.tree-sitter-grammars.tree-sitter-rust-format-args
+- python313Packages.tree-sitter-grammars.tree-sitter-scala
+- python313Packages.tree-sitter-grammars.tree-sitter-scfg
+- python313Packages.tree-sitter-grammars.tree-sitter-scheme
+- python313Packages.tree-sitter-grammars.tree-sitter-scss
+- python313Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python313Packages.tree-sitter-grammars.tree-sitter-slint
+- python313Packages.tree-sitter-grammars.tree-sitter-slang
+- python313Packages.tree-sitter-grammars.tree-sitter-slisp
+- python313Packages.tree-sitter-grammars.tree-sitter-smali
+- python313Packages.tree-sitter-grammars.tree-sitter-smithy
+- python313Packages.tree-sitter-grammars.tree-sitter-sml
+- python313Packages.tree-sitter-grammars.tree-sitter-snakemake
+- python313Packages.tree-sitter-grammars.tree-sitter-solidity
+- python313Packages.tree-sitter-grammars.tree-sitter-sourcepawn
+- python313Packages.tree-sitter-grammars.tree-sitter-sparql
+- python313Packages.tree-sitter-grammars.tree-sitter-spade
+- python313Packages.tree-sitter-grammars.tree-sitter-spicedb
+- python313Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python313Packages.tree-sitter-grammars.tree-sitter-strace
+- python313Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python313Packages.tree-sitter-grammars.tree-sitter-styx
+- python313Packages.tree-sitter-grammars.tree-sitter-surface
+- python313Packages.tree-sitter-grammars.tree-sitter-supercollider
+- python313Packages.tree-sitter-grammars.tree-sitter-svelte
+- python313Packages.tree-sitter-grammars.tree-sitter-swift
+- python313Packages.tree-sitter-grammars.tree-sitter-sway
+- python313Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python313Packages.tree-sitter-grammars.tree-sitter-tablegen
+- python313Packages.tree-sitter-grammars.tree-sitter-t32
+- python313Packages.tree-sitter-grammars.tree-sitter-tact
+- python313Packages.tree-sitter-grammars.tree-sitter-talon
+- python313Packages.tree-sitter-grammars.tree-sitter-task
+- python313Packages.tree-sitter-grammars.tree-sitter-tcl
+- python313Packages.tree-sitter-grammars.tree-sitter-teal
+- python313Packages.tree-sitter-grammars.tree-sitter-tera
+- python313Packages.tree-sitter-grammars.tree-sitter-textproto
+- python313Packages.tree-sitter-grammars.tree-sitter-thrift
+- python313Packages.tree-sitter-grammars.tree-sitter-tlaplus
+- python313Packages.tree-sitter-grammars.tree-sitter-tiger
+- python313Packages.tree-sitter-grammars.tree-sitter-todotxt
+- python313Packages.tree-sitter-grammars.tree-sitter-tolk
+- python313Packages.tree-sitter-grammars.tree-sitter-toml
+- python313Packages.tree-sitter-grammars.tree-sitter-tql
+- python313Packages.tree-sitter-grammars.tree-sitter-tsq
+- python313Packages.tree-sitter-grammars.tree-sitter-tsx
+- python313Packages.tree-sitter-grammars.tree-sitter-twig
+- python313Packages.tree-sitter-grammars.tree-sitter-turtle
+- python313Packages.tree-sitter-grammars.tree-sitter-typespec
+- python313Packages.tree-sitter-grammars.tree-sitter-typescript
+- python313Packages.tree-sitter-grammars.tree-sitter-typst
+- python313Packages.tree-sitter-grammars.tree-sitter-uiua
+- python313Packages.tree-sitter-grammars.tree-sitter-ungrammar
+- python313Packages.tree-sitter-grammars.tree-sitter-uxntal
+- python313Packages.tree-sitter-grammars.tree-sitter-unison
+- python313Packages.tree-sitter-grammars.tree-sitter-v
+- python313Packages.tree-sitter-grammars.tree-sitter-vala
+- python313Packages.tree-sitter-grammars.tree-sitter-vcl
+- python313Packages.tree-sitter-grammars.tree-sitter-vento
+- python313Packages.tree-sitter-grammars.tree-sitter-verilog
+- python313Packages.tree-sitter-grammars.tree-sitter-vhdl
+- python313Packages.tree-sitter-grammars.tree-sitter-vim
+- python313Packages.tree-sitter-grammars.tree-sitter-vhs
+- python313Packages.tree-sitter-grammars.tree-sitter-vue
+- python313Packages.tree-sitter-grammars.tree-sitter-wast
+- python313Packages.tree-sitter-grammars.tree-sitter-wat
+- python313Packages.tree-sitter-grammars.tree-sitter-wesl
+- python313Packages.tree-sitter-grammars.tree-sitter-werk
+- python313Packages.tree-sitter-grammars.tree-sitter-wgsl
+- python313Packages.tree-sitter-grammars.tree-sitter-wikitext
+- python313Packages.tree-sitter-grammars.tree-sitter-wing
+- python313Packages.tree-sitter-grammars.tree-sitter-wit
+- python313Packages.tree-sitter-grammars.tree-sitter-wren
+- python313Packages.tree-sitter-grammars.tree-sitter-xit
+- python313Packages.tree-sitter-grammars.tree-sitter-xtc
+- python313Packages.tree-sitter-grammars.tree-sitter-xml
+- python313Packages.tree-sitter-grammars.tree-sitter-yang
+- python313Packages.tree-sitter-grammars.tree-sitter-yaml
+- python313Packages.tree-sitter-grammars.tree-sitter-zig
+- python313Packages.tree-sitter-grammars.tree-sitter-yara
+- python313Packages.tree-sitter-grammars.tree-sitter-yuck
+- python314Packages.notmuch
+- python314Packages.libknot
+- python314Packages.notmuch2
+- python314Packages.pycflow2dot
+- python314Packages.keymap-drawer
+- python314Packages.tree-sitter-grammars.tree-sitter-ada
+- python314Packages.rzpipe
+- python314Packages.tree-sitter-grammars.tree-sitter-adl
+- python314Packages.tree-sitter-grammars.tree-sitter-agda
+- python314Packages.tree-sitter-grammars.tree-sitter-amber
+- python314Packages.tree-sitter-grammars.tree-sitter-astro
+- python314Packages.tree-sitter-grammars.tree-sitter-awk
+- python314Packages.tree-sitter-grammars.tree-sitter-bash
+- python314Packages.tree-sitter-grammars.tree-sitter-basic
+- python314Packages.tree-sitter-grammars.tree-sitter-bass
+- python314Packages.tree-sitter-grammars.tree-sitter-beancount
+- python314Packages.tree-sitter-grammars.tree-sitter-bibtex
+- python314Packages.tree-sitter-grammars.tree-sitter-bicep
+- python314Packages.tree-sitter-grammars.tree-sitter-bitbake
+- python314Packages.tree-sitter-grammars.tree-sitter-blade
+- python314Packages.tree-sitter-grammars.tree-sitter-blueprint
+- python314Packages.tree-sitter-grammars.tree-sitter-bqn
+- python314Packages.tree-sitter-grammars.tree-sitter-c
+- python314Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- python314Packages.tree-sitter-grammars.tree-sitter-c3
+- python314Packages.tree-sitter-config
+- python314Packages.tree-sitter-grammars.tree-sitter-caddyfile
+- python314Packages.tree-sitter-grammars.tree-sitter-capnp
+- python314Packages.tree-sitter-grammars.tree-sitter-cel
+- python314Packages.tree-sitter-grammars.tree-sitter-cairo
+- python314Packages.tree-sitter-grammars.tree-sitter-chuck
+- python314Packages.tree-sitter-grammars.tree-sitter-circom
+- python314Packages.tree-sitter-grammars.tree-sitter-clarity
+- python314Packages.tree-sitter-grammars.tree-sitter-alloy
+- python314Packages.tree-sitter-grammars.tree-sitter-cmake
+- python314Packages.tree-sitter-grammars.tree-sitter-clojure
+- python314Packages.tree-sitter-grammars.tree-sitter-commonlisp
+- python314Packages.tree-sitter-grammars.tree-sitter-comment
+- python314Packages.tree-sitter-grammars.tree-sitter-concerto
+- python314Packages.tree-sitter-grammars.tree-sitter-cpon
+- python314Packages.tree-sitter-grammars.tree-sitter-cpp
+- python314Packages.tree-sitter-grammars.tree-sitter-css
+- python314Packages.tree-sitter-grammars.tree-sitter-crystal
+- python314Packages.tree-sitter-grammars.tree-sitter-csv
+- python314Packages.tree-sitter-grammars.tree-sitter-cuda
+- python314Packages.tree-sitter-grammars.tree-sitter-cue
+- python314Packages.tree-sitter-grammars.tree-sitter-cylc
+- python314Packages.tree-sitter-grammars.tree-sitter-cython
+- python314Packages.tree-sitter-grammars.tree-sitter-d
+- python314Packages.tree-sitter-grammars.tree-sitter-dart
+- python314Packages.tree-sitter-grammars.tree-sitter-dbml
+- python314Packages.tree-sitter-grammars.tree-sitter-debian
+- python314Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python314Packages.tree-sitter-grammars.tree-sitter-dhall
+- python314Packages.tree-sitter-grammars.tree-sitter-diff
+- python314Packages.tree-sitter-grammars.tree-sitter-dockerfile
+- python314Packages.tree-sitter-grammars.tree-sitter-djot
+- python314Packages.tree-sitter-grammars.tree-sitter-dot
+- python314Packages.tree-sitter-grammars.tree-sitter-doxyfile
+- python314Packages.tree-sitter-grammars.tree-sitter-drools
+- python314Packages.tree-sitter-grammars.tree-sitter-dune
+- python314Packages.tree-sitter-grammars.tree-sitter-dtd
+- python314Packages.tree-sitter-grammars.tree-sitter-dunstrc
+- python314Packages.tree-sitter-grammars.tree-sitter-earthfile
+- python314Packages.tree-sitter-grammars.tree-sitter-ebnf
+- python314Packages.tree-sitter-grammars.tree-sitter-edoc
+- python314Packages.tree-sitter-grammars.tree-sitter-eex
+- python314Packages.tree-sitter-grammars.tree-sitter-elixir
+- python314Packages.tree-sitter-grammars.tree-sitter-eiffel
+- python314Packages.tree-sitter-grammars.tree-sitter-elm
+- python314Packages.tree-sitter-grammars.tree-sitter-elisp
+- python314Packages.tree-sitter-grammars.tree-sitter-elvish
+- python314Packages.tree-sitter-grammars.tree-sitter-embedded-template
+- python314Packages.tree-sitter-grammars.tree-sitter-embedded-perl
+- python314Packages.tree-sitter-grammars.tree-sitter-erlang
+- python314Packages.tree-sitter-grammars.tree-sitter-esdl
+- python314Packages.tree-sitter-grammars.tree-sitter-fennel
+- python314Packages.tree-sitter-grammars.tree-sitter-factor
+- python314Packages.tree-sitter-grammars.tree-sitter-fidl
+- python314Packages.tree-sitter-grammars.tree-sitter-fga
+- python314Packages.tree-sitter-grammars.tree-sitter-fish
+- python314Packages.tree-sitter-grammars.tree-sitter-fortran
+- python314Packages.tree-sitter-grammars.tree-sitter-flatbuffers
+- python314Packages.tree-sitter-grammars.tree-sitter-forth
+- python314Packages.tree-sitter-grammars.tree-sitter-freebasic
+- python314Packages.tree-sitter-grammars.tree-sitter-fsharp
+- python314Packages.tree-sitter-grammars.tree-sitter-fstar
+- python314Packages.tree-sitter-grammars.tree-sitter-gas
+- python314Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python314Packages.tree-sitter-grammars.tree-sitter-gemini
+- python314Packages.tree-sitter-grammars.tree-sitter-gherkin
+- python314Packages.tree-sitter-grammars.tree-sitter-git-config
+- python314Packages.tree-sitter-grammars.tree-sitter-ghostty
+- python314Packages.tree-sitter-grammars.tree-sitter-git-rebase
+- python314Packages.tree-sitter-grammars.tree-sitter-gitcommit
+- python314Packages.tree-sitter-grammars.tree-sitter-gitattributes
+- python314Packages.tree-sitter-grammars.tree-sitter-gitignore
+- python314Packages.tree-sitter-grammars.tree-sitter-gleam
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-javascript
+- python314Packages.tree-sitter-grammars.tree-sitter-glimmer-typescript
+- python314Packages.tree-sitter-grammars.tree-sitter-glsl
+- python314Packages.tree-sitter-grammars.tree-sitter-gnuplot
+- python314Packages.tree-sitter-grammars.tree-sitter-gn
+- python314Packages.tree-sitter-grammars.tree-sitter-go-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-go
+- python314Packages.tree-sitter-grammars.tree-sitter-go-template-helm
+- python314Packages.tree-sitter-grammars.tree-sitter-godot-resource
+- python314Packages.tree-sitter-grammars.tree-sitter-gomod
+- python314Packages.tree-sitter-grammars.tree-sitter-gotmpl
+- python314Packages.tree-sitter-grammars.tree-sitter-gowork
+- python314Packages.tree-sitter-grammars.tree-sitter-gpr
+- python314Packages.tree-sitter-grammars.tree-sitter-gren
+- python314Packages.tree-sitter-grammars.tree-sitter-graphql
+- python314Packages.tree-sitter-grammars.tree-sitter-hare
+- python314Packages.tree-sitter-grammars.tree-sitter-groovy
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell-literate
+- python314Packages.tree-sitter-grammars.tree-sitter-hcl
+- python314Packages.tree-sitter-grammars.tree-sitter-haskell-persistent
+- python314Packages.tree-sitter-grammars.tree-sitter-haxe
+- python314Packages.tree-sitter-grammars.tree-sitter-hdl
+- python314Packages.tree-sitter-grammars.tree-sitter-heex
+- python314Packages.tree-sitter-grammars.tree-sitter-hledger
+- python314Packages.tree-sitter-grammars.tree-sitter-hjson
+- python314Packages.tree-sitter-grammars.tree-sitter-hocon
+- python314Packages.tree-sitter-grammars.tree-sitter-hosts
+- python314Packages.tree-sitter-grammars.tree-sitter-hoon
+- python314Packages.tree-sitter-grammars.tree-sitter-html
+- python314Packages.tree-sitter-grammars.tree-sitter-htmldjango
+- python314Packages.tree-sitter-grammars.tree-sitter-http
+- python314Packages.tree-sitter-grammars.tree-sitter-hurl
+- python314Packages.tree-sitter-grammars.tree-sitter-hyprlang
+- python314Packages.tree-sitter-grammars.tree-sitter-iex
+- python314Packages.tree-sitter-grammars.tree-sitter-ini
+- python314Packages.tree-sitter-grammars.tree-sitter-ink
+- python314Packages.tree-sitter-grammars.tree-sitter-java
+- python314Packages.tree-sitter-grammars.tree-sitter-javascript
+- python314Packages.tree-sitter-grammars.tree-sitter-inko
+- python314Packages.tree-sitter-grammars.tree-sitter-janet-simple
+- python314Packages.tree-sitter-grammars.tree-sitter-jinja2
+- python314Packages.tree-sitter-grammars.tree-sitter-jjdescription
+- python314Packages.tree-sitter-grammars.tree-sitter-jjrevset
+- python314Packages.tree-sitter-grammars.tree-sitter-jsdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-jjtemplate
+- python314Packages.tree-sitter-grammars.tree-sitter-jq
+- python314Packages.tree-sitter-grammars.tree-sitter-json
+- python314Packages.tree-sitter-grammars.tree-sitter-julia
+- python314Packages.tree-sitter-grammars.tree-sitter-jsonnet
+- python314Packages.tree-sitter-grammars.tree-sitter-just
+- python314Packages.tree-sitter-grammars.tree-sitter-json5
+- python314Packages.tree-sitter-grammars.tree-sitter-kconfig
+- python314Packages.tree-sitter-grammars.tree-sitter-kcl
+- python314Packages.tree-sitter-grammars.tree-sitter-klog
+- python314Packages.tree-sitter-grammars.tree-sitter-kdl
+- python314Packages.tree-sitter-grammars.tree-sitter-koka
+- python314Packages.tree-sitter-grammars.tree-sitter-kotlin
+- python314Packages.tree-sitter-grammars.tree-sitter-koto
+- python314Packages.tree-sitter-grammars.tree-sitter-latex
+- python314Packages.tree-sitter-grammars.tree-sitter-ld
+- python314Packages.tree-sitter-grammars.tree-sitter-ldif
+- python314Packages.tree-sitter-grammars.tree-sitter-ledger
+- python314Packages.tree-sitter-grammars.tree-sitter-lean
+- python314Packages.tree-sitter-grammars.tree-sitter-linkerscript
+- python314Packages.tree-sitter-grammars.tree-sitter-less
+- python314Packages.tree-sitter-grammars.tree-sitter-llvm
+- python314Packages.tree-sitter-grammars.tree-sitter-llvm-mir
+- python314Packages.tree-sitter-grammars.tree-sitter-log
+- python314Packages.tree-sitter-grammars.tree-sitter-lpf
+- python314Packages.tree-sitter-grammars.tree-sitter-lua
+- python314Packages.tree-sitter-grammars.tree-sitter-lua-format-string
+- python314Packages.tree-sitter-grammars.tree-sitter-luap
+- python314Packages.tree-sitter-grammars.tree-sitter-luau
+- python314Packages.tree-sitter-grammars.tree-sitter-mail
+- python314Packages.tree-sitter-grammars.tree-sitter-markdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-make
+- python314Packages.tree-sitter-grammars.tree-sitter-markdown
+- python314Packages.tree-sitter-grammars.tree-sitter-matlab
+- python314Packages.tree-sitter-grammars.tree-sitter-markdown-inline
+- python314Packages.tree-sitter-grammars.tree-sitter-mermaid
+- python314Packages.tree-sitter-grammars.tree-sitter-meson
+- python314Packages.tree-sitter-grammars.tree-sitter-mojo
+- python314Packages.tree-sitter-grammars.tree-sitter-move
+- python314Packages.tree-sitter-grammars.tree-sitter-nearley
+- python314Packages.tree-sitter-grammars.tree-sitter-nasm
+- python314Packages.tree-sitter-grammars.tree-sitter-netlinx
+- python314Packages.tree-sitter-grammars.tree-sitter-nickel
+- python314Packages.tree-sitter-grammars.tree-sitter-nginx
+- python314Packages.tree-sitter-grammars.tree-sitter-nim
+- python314Packages.tree-sitter-grammars.tree-sitter-nix
+- python314Packages.tree-sitter-grammars.tree-sitter-norg-meta
+- python314Packages.tree-sitter-grammars.tree-sitter-objc
+- python314Packages.tree-sitter-grammars.tree-sitter-nu
+- python314Packages.tree-sitter-grammars.tree-sitter-norg
+- python314Packages.tree-sitter-grammars.tree-sitter-ocaml
+- python314Packages.tree-sitter-grammars.tree-sitter-ocaml-interface
+- python314Packages.tree-sitter-grammars.tree-sitter-ocamllex
+- python314Packages.tree-sitter-grammars.tree-sitter-odin
+- python314Packages.tree-sitter-grammars.tree-sitter-ohm
+- python314Packages.tree-sitter-grammars.tree-sitter-opam
+- python314Packages.tree-sitter-grammars.tree-sitter-opencl
+- python314Packages.tree-sitter-grammars.tree-sitter-openscad
+- python314Packages.tree-sitter-grammars.tree-sitter-org
+- python314Packages.tree-sitter-grammars.tree-sitter-org-nvim
+- python314Packages.tree-sitter-grammars.tree-sitter-pascal
+- python314Packages.tree-sitter-grammars.tree-sitter-passwd
+- python314Packages.tree-sitter-grammars.tree-sitter-pem
+- python314Packages.tree-sitter-grammars.tree-sitter-penrose
+- python314Packages.tree-sitter-grammars.tree-sitter-pest
+- python314Packages.tree-sitter-grammars.tree-sitter-perl
+- python314Packages.tree-sitter-grammars.tree-sitter-pgn
+- python314Packages.tree-sitter-grammars.tree-sitter-php
+- python314Packages.tree-sitter-grammars.tree-sitter-phpdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-picat
+- python314Packages.tree-sitter-grammars.tree-sitter-pioasm
+- python314Packages.tree-sitter-grammars.tree-sitter-pkl
+- python314Packages.tree-sitter-grammars.tree-sitter-plank
+- python314Packages.tree-sitter-grammars.tree-sitter-po
+- python314Packages.tree-sitter-grammars.tree-sitter-ponylang
+- python314Packages.tree-sitter-grammars.tree-sitter-pod
+- python314Packages.tree-sitter-grammars.tree-sitter-powershell
+- python314Packages.tree-sitter-grammars.tree-sitter-prisma
+- python314Packages.tree-sitter-grammars.tree-sitter-properties
+- python314Packages.tree-sitter-grammars.tree-sitter-prolog
+- python314Packages.tree-sitter-grammars.tree-sitter-proverif
+- python314Packages.tree-sitter-grammars.tree-sitter-proto
+- python314Packages.tree-sitter-grammars.tree-sitter-ptx
+- python314Packages.tree-sitter-grammars.tree-sitter-prql
+- python314Packages.tree-sitter-grammars.tree-sitter-pug
+- python314Packages.tree-sitter-grammars.tree-sitter-purescript
+- python314Packages.tree-sitter-grammars.tree-sitter-python
+- python314Packages.tree-sitter-grammars.tree-sitter-ql
+- python314Packages.tree-sitter-grammars.tree-sitter-ql-dbscheme
+- python314Packages.tree-sitter-grammars.tree-sitter-qmljs
+- python314Packages.tree-sitter-grammars.tree-sitter-query
+- python314Packages.tree-sitter-grammars.tree-sitter-quint
+- python314Packages.tree-sitter-grammars.tree-sitter-r
+- python314Packages.tree-sitter-grammars.tree-sitter-razor
+- python314Packages.tree-sitter-grammars.tree-sitter-readline
+- python314Packages.tree-sitter-grammars.tree-sitter-regex
+- python314Packages.tree-sitter-grammars.tree-sitter-rego
+- python314Packages.tree-sitter-grammars.tree-sitter-requirements
+- python314Packages.tree-sitter-grammars.tree-sitter-rescript
+- python314Packages.tree-sitter-grammars.tree-sitter-ripple
+- python314Packages.tree-sitter-grammars.tree-sitter-robot
+- python314Packages.tree-sitter-grammars.tree-sitter-river
+- python314Packages.tree-sitter-grammars.tree-sitter-robots-txt
+- python314Packages.tree-sitter-grammars.tree-sitter-rocq
+- python314Packages.tree-sitter-grammars.tree-sitter-ron
+- python314Packages.tree-sitter-grammars.tree-sitter-rpmspec
+- python314Packages.tree-sitter-grammars.tree-sitter-rshtml
+- python314Packages.tree-sitter-grammars.tree-sitter-ruby
+- python314Packages.tree-sitter-grammars.tree-sitter-rust
+- python314Packages.tree-sitter-grammars.tree-sitter-rst
+- python314Packages.tree-sitter-grammars.tree-sitter-rust-format-args
+- python314Packages.tree-sitter-grammars.tree-sitter-scala
+- python314Packages.tree-sitter-grammars.tree-sitter-scfg
+- python314Packages.tree-sitter-grammars.tree-sitter-scheme
+- python314Packages.tree-sitter-grammars.tree-sitter-shellcheckrc
+- python314Packages.tree-sitter-grammars.tree-sitter-scss
+- python314Packages.tree-sitter-grammars.tree-sitter-slang
+- python314Packages.tree-sitter-grammars.tree-sitter-slint
+- python314Packages.tree-sitter-grammars.tree-sitter-slisp
+- python314Packages.tree-sitter-grammars.tree-sitter-smali
+- python314Packages.tree-sitter-grammars.tree-sitter-smithy
+- python314Packages.tree-sitter-grammars.tree-sitter-sml
+- python314Packages.tree-sitter-grammars.tree-sitter-snakemake
+- python314Packages.tree-sitter-grammars.tree-sitter-solidity
+- python314Packages.tree-sitter-grammars.tree-sitter-sourcepawn
+- python314Packages.tree-sitter-grammars.tree-sitter-spade
+- python314Packages.tree-sitter-grammars.tree-sitter-sparql
+- python314Packages.tree-sitter-grammars.tree-sitter-spicedb
+- python314Packages.tree-sitter-grammars.tree-sitter-ssh-client-config
+- python314Packages.tree-sitter-grammars.tree-sitter-strace
+- python314Packages.tree-sitter-grammars.tree-sitter-strictdoc
+- python314Packages.tree-sitter-grammars.tree-sitter-styx
+- python314Packages.tree-sitter-grammars.tree-sitter-supercollider
+- python314Packages.tree-sitter-grammars.tree-sitter-surface
+- python314Packages.tree-sitter-grammars.tree-sitter-svelte
+- python314Packages.tree-sitter-grammars.tree-sitter-sway
+- python314Packages.tree-sitter-grammars.tree-sitter-swift
+- python314Packages.tree-sitter-grammars.tree-sitter-systemverilog
+- python314Packages.tree-sitter-grammars.tree-sitter-t32
+- python314Packages.tree-sitter-grammars.tree-sitter-tablegen
+- python314Packages.tree-sitter-grammars.tree-sitter-tact
+- python314Packages.tree-sitter-grammars.tree-sitter-talon
+- python314Packages.tree-sitter-grammars.tree-sitter-task
+- python314Packages.tree-sitter-grammars.tree-sitter-tcl
+- python314Packages.tree-sitter-grammars.tree-sitter-teal
+- python314Packages.tree-sitter-grammars.tree-sitter-tera
+- python314Packages.tree-sitter-grammars.tree-sitter-textproto
+- python314Packages.tree-sitter-grammars.tree-sitter-thrift
+- python314Packages.tree-sitter-grammars.tree-sitter-tiger
+- python314Packages.tree-sitter-grammars.tree-sitter-todotxt
+- python314Packages.tree-sitter-grammars.tree-sitter-tlaplus
+- python314Packages.tree-sitter-grammars.tree-sitter-tolk
+- python314Packages.tree-sitter-grammars.tree-sitter-toml
+- python314Packages.tree-sitter-grammars.tree-sitter-tql
+- python314Packages.tree-sitter-grammars.tree-sitter-tsq
+- python314Packages.tree-sitter-grammars.tree-sitter-tsx
+- python314Packages.tree-sitter-grammars.tree-sitter-turtle
+- python314Packages.tree-sitter-grammars.tree-sitter-typescript
+- python314Packages.tree-sitter-grammars.tree-sitter-twig
+- python314Packages.tree-sitter-grammars.tree-sitter-typespec
+- python314Packages.tree-sitter-grammars.tree-sitter-typst
+- python314Packages.tree-sitter-grammars.tree-sitter-uiua
+- python314Packages.tree-sitter-grammars.tree-sitter-ungrammar
+- python314Packages.tree-sitter-grammars.tree-sitter-unison
+- python314Packages.tree-sitter-grammars.tree-sitter-uxntal
+- python314Packages.tree-sitter-grammars.tree-sitter-v
+- python314Packages.tree-sitter-grammars.tree-sitter-vala
+- python314Packages.tree-sitter-grammars.tree-sitter-vcl
+- python314Packages.tree-sitter-grammars.tree-sitter-verilog
+- python314Packages.tree-sitter-grammars.tree-sitter-vento
+- python314Packages.tree-sitter-grammars.tree-sitter-vhdl
+- python314Packages.tree-sitter-grammars.tree-sitter-vhs
+- python314Packages.tree-sitter-grammars.tree-sitter-vim
+- python314Packages.tree-sitter-grammars.tree-sitter-vue
+- python314Packages.tree-sitter-grammars.tree-sitter-wast
+- python314Packages.tree-sitter-grammars.tree-sitter-wat
+- python314Packages.tree-sitter-grammars.tree-sitter-werk
+- python314Packages.tree-sitter-grammars.tree-sitter-wesl
+- python314Packages.tree-sitter-grammars.tree-sitter-wgsl
+- python314Packages.tree-sitter-grammars.tree-sitter-wikitext
+- python314Packages.tree-sitter-grammars.tree-sitter-wing
+- python314Packages.tree-sitter-grammars.tree-sitter-wit
+- python314Packages.tree-sitter-grammars.tree-sitter-xit
+- python314Packages.tree-sitter-grammars.tree-sitter-wren
+- python314Packages.tree-sitter-grammars.tree-sitter-xml
+- python314Packages.tree-sitter-grammars.tree-sitter-xtc
+- python314Packages.tree-sitter-grammars.tree-sitter-yaml
+- python314Packages.tree-sitter-grammars.tree-sitter-yang
+- python314Packages.tree-sitter-grammars.tree-sitter-yara
+- python314Packages.tree-sitter-grammars.tree-sitter-yuck
+- python314Packages.tree-sitter-grammars.tree-sitter-zig
+- ripwire
+- rizin
+- rizinPlugins.rz-ghidra
+- rtags
+- python313Packages.tree-sitter-grammars.tree-sitter-odoc
+- mobsf
+- supercollider_scel
+- teamtype
+- tests.vim.test_vim_plugin_dont_unpack
+- tests.vim.test_vim_plugin_install_phase
+- tests.vim.test_vim_with_vim_nix
+- tests.vim.test_vim_with_vim_nix_using_plug
+- tree-sitter
+- tree-sitter-grammars.tree-sitter-latex
+- tree-sitter-grammars.tree-sitter-sql
+- steelix
+- trexio
+- vim-startuptime
+- vimPluginsUpdater
+- wasmtime_48
+- why3
+- why3find
+- xdp-tools
+- python314Packages.tree-sitter-grammars.tree-sitter-odoc
+- strictdoc
+- quark-engine
