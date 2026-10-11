@@ -1,19 +1,15 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.libcxx: 21.1.6+apple-sdk-26.5 -> 22.1.6+apple-sdk-27.0
-Date: Sun, 11 Oct 2026 01:20:09 +0000
-Message-ID: <567433.r5480788216@nixpkgs.nixlore.dev>
-In-Reply-To: <567433@nixpkgs.nixlore.dev>
-References: <567433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: fix homepages [10/10]
+Date: Sun, 11 Oct 2026 01:38:10 +0000
+Message-ID: <567139.merged.1791682690@nixpkgs.nixlore.dev>
+In-Reply-To: <567139@nixpkgs.nixlore.dev>
+References: <567139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567433#pullrequestreview-5480788216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567139
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Confirmed I can build and compile a simple C++ program with it.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Merged into master as f37cc68bb3a493d83d6b9cd2fda47fbeb06e22b3.
