@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-10-04 -> 0-unstable-2026-10-08
-Date: Sun, 11 Oct 2026 14:16:42 +0000
-Message-ID: <572478.r5483631515@nixpkgs.nixlore.dev>
-In-Reply-To: <572478@nixpkgs.nixlore.dev>
-References: <572478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: 1.38.4 -> 1.38.6
+Date: Sun, 11 Oct 2026 14:24:31 +0000
+Message-ID: <572538.c6110018550@nixpkgs.nixlore.dev>
+In-Reply-To: <572538@nixpkgs.nixlore.dev>
+References: <572538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572478#pullrequestreview-5483631515
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572538#issuecomment-6110018550
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572538`
+Commit: `8c9298fa6f58868601e9eb58188f68d90b6a1b27`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zoneminder
