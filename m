@@ -1,107 +1,56 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "RogueOneEcho" <RogueOneEcho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elastic-apm: 6.25.0 -> 6.26.2, unbreak
-Date: Sun, 11 Oct 2026 14:03:37 +0000
-Message-ID: <572821.patch.db43bde590dc@nixpkgs.nixlore.dev>
-In-Reply-To: <572821@nixpkgs.nixlore.dev>
-References: <572821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caesura: 0.31.0 -> 0.32.0
+Date: Sun, 11 Oct 2026 14:03:41 +0000
+Message-ID: <572822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572821/commits/db43bde590dc273172b37260b08fcf3077dd9b37
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572822
+X-GitHub-Login: RogueOneEcho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/elastic-apm/default.nix    | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+1. Update caesura to 0.32.0 https://github.com/RogueOneEcho/caesura/releases/tag/v0.32.0
 
-diff --git a/pkgs/development/python-modules/elastic-apm/default.nix b/pkgs/development/python-modules/elastic-apm/default.nix
-index add1d5724f05..5abaad0ca271 100644
---- a/pkgs/development/python-modules/elastic-apm/default.nix
-+++ b/pkgs/development/python-modules/elastic-apm/default.nix
-@@ -7,18 +7,19 @@
-   certifi,
-   ecs-logging,
-   fetchFromGitHub,
--  fetchpatch,
-   httpx,
-   jinja2,
-   jsonschema,
-   logbook,
-   mock,
-+  psutil,
-   pytest-asyncio,
-   pytest-bdd,
-   pytest-localserver,
-   pytest-mock,
-   pytest-random-order,
-   pytestCheckHook,
-+  versionCheckHook,
-   sanic,
-   sanic-testing,
-   setuptools,
-@@ -30,16 +31,16 @@
-   wrapt,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "elastic-apm";
--  version = "6.25.0";
-+  version = "6.26.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elastic";
-     repo = "apm-agent-python";
--    tag = "v${version}";
--    hash = "sha256-0RNZqQqXVI7CkzcKE0qA+iOBkjkH0s7Tre/a38LPW7c=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KfZbRwIQ+DW3gfCkJeo7oSUs4LRsUnvtzbyB7BgGA7E=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -62,6 +63,7 @@ buildPythonPackage rec {
-     jsonschema
-     logbook
-     mock
-+    psutil
-     pytest-asyncio
-     pytest-bdd
-     pytest-localserver
-@@ -73,14 +75,11 @@ buildPythonPackage rec {
-     webob
-   ];
- 
--  disabledTests = [
--    "elasticapm_client"
--    "test_get_name_from_func_partialmethod_unbound"
--  ];
--
-   disabledTestPaths = [
-     # Exclude tornado tests
-     "tests/contrib/asyncio/tornado/tornado_tests.py"
-+    # Exclude starlette test
-+    "tests/contrib/asyncio/starlette_tests.py"
-     # Exclude client tests
-     "tests/instrumentation/asyncio_tests/aiohttp_client_tests.py"
-   ]
-@@ -91,12 +90,15 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "elasticapm" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Python agent for the Elastic APM";
-     homepage = "https://github.com/elastic/apm-agent-python";
--    changelog = "https://github.com/elastic/apm-agent-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/elastic/apm-agent-python/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "elasticapm-run";
-   };
--}
-+})
+2. Align nix-os with the flake: https://github.com/RogueOneEcho/nix/blob/main/pkgs/caesura.nix
+
+- Remove the patch which was merged upstream https://github.com/RogueOneEcho/caesura/pull/247
+- Add install check with `caesura version --offline` https://github.com/RogueOneEcho/caesura/commit/ddc28cad6af4cc37d214740ff0fc6d385aa0f9cd
+- Remove `cacert` and `SSL_CERT_FILE` as tests now fully mocks Reqwest clients https://github.com/RogueOneEcho/caesura/issues/249
+- Remove unused `CAESURA_NIX` https://github.com/RogueOneEcho/caesura/commit/9267ae1e21b9cf2056ea37280160f94bfa09b16d
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/572822
+base-commit: 294934121eeb8fce4095b04df4efbde22f0102af
