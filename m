@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dtw-python: 1.7.5 -> 1.9.0
-Date: Sun, 11 Oct 2026 10:52:23 +0000
-Message-ID: <571882.r5483020282@nixpkgs.nixlore.dev>
-In-Reply-To: <571882@nixpkgs.nixlore.dev>
-References: <571882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.10.4 -> 14.11.0
+Date: Sun, 11 Oct 2026 10:57:36 +0000
+Message-ID: <571927.merged.1791716256@nixpkgs.nixlore.dev>
+In-Reply-To: <571927@nixpkgs.nixlore.dev>
+References: <571927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571882#pullrequestreview-5483020282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571927
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as bd9f13b4d0d896320cfc14fe05358a8cde91f9d5.
