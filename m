@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg-semver: 0.41.0 -> 0.42.0
-Date: Sun, 11 Oct 2026 07:58:41 +0000
-Message-ID: <572733.patch.f0aac80bd4ea@nixpkgs.nixlore.dev>
-In-Reply-To: <572733@nixpkgs.nixlore.dev>
-References: <572733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: enable channel-matrix feature by default
+Date: Sun, 11 Oct 2026 07:59:30 +0000
+Message-ID: <572726.r5482456648@nixpkgs.nixlore.dev>
+In-Reply-To: <572726@nixpkgs.nixlore.dev>
+References: <572726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572733/commits/f0aac80bd4eac9b8ba7c089b73fa16d4e729458e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572726#pullrequestreview-5482456648
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg-semver.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-index 1f598447f027..287aa4d31bbc 100644
---- a/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-semver";
--  version = "0.41.0";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "theory";
-     repo = "pg-semver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b/fXPOPjjwSAy4GlyHjZsPVFEvdYYO4qkwFAfrmY+OE=";
-+    hash = "sha256-PxhywN53nTkvu7Uvc12UUFVrjYQ7fosd5J4ple7LSoU=";
-   };
- 
-   passthru.tests = {
+Hello, 
+
+Thanks for the PR. 
+
+I have a very minor change request to facilitate the reading of the nix file. 
+
+Can you please move the lib.optionals block at the very end of the list ? 
+
+Currently you inserted it in the middle of it. 
+
+Thank you.
