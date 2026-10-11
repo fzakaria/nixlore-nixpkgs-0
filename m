@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
-Date: Sun, 11 Oct 2026 06:59:18 +0000
-Message-ID: <572500.c6106462256@nixpkgs.nixlore.dev>
-In-Reply-To: <572500@nixpkgs.nixlore.dev>
-References: <572500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-jsonapi: 1.17.3 -> 1.17.4
+Date: Sun, 11 Oct 2026 08:26:23 +0000
+Message-ID: <572503.merged.1791707183@nixpkgs.nixlore.dev>
+In-Reply-To: <572503@nixpkgs.nixlore.dev>
+References: <572503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6106462256
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572503
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this!
-
-Before merging, I'd like to see it tested by hand with Docker and/or a Kubernetes cluster.
+Merged into master as 543a30ff6769be513e1c1d3acde3b3090089e3bf.
