@@ -1,44 +1,48 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jetbrains.updater: generalize `run_command` parameter types
-Date: Sun, 11 Oct 2026 23:16:19 +0000
-Message-ID: <573005.patch.ad3247189e61@nixpkgs.nixlore.dev>
-In-Reply-To: <573005@nixpkgs.nixlore.dev>
-References: <573005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] jetbrains.updater: refactor `Ide` & `VersionInfo` methods
+Date: Sun, 11 Oct 2026 23:16:21 +0000
+Message-ID: <573006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573005/commits/ad3247189e6178419d4d724b5656dc62a05dcca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573006
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caught by typechecking.
----
- .../jetbrains/updater/jetbrains_nix_updater/util.py       | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Moved some factory methods to `@classmethod`s (e.g. `Ide.get()`) and introduced `HashedUrl` dataclass to encapsulate getting SHA-256 and SRI-formatted hash for a URL.
 
-diff --git a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py
-index 1031d9b77240..685247f2761a 100644
---- a/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py
-+++ b/pkgs/applications/editors/jetbrains/updater/jetbrains_nix_updater/util.py
-@@ -1,6 +1,7 @@
- import subprocess
- import sys
--from collections.abc import Iterable
-+from collections.abc import Iterable, Sequence
-+from os import PathLike
- from pathlib import Path
- 
- from jetbrains_nix_updater.config import UpdaterConfig
-@@ -10,7 +11,10 @@ class UpdateScriptBlockException(Exception):
-     "Raised when an update-script-{start,end} block is malformed"
- 
- 
--def run_command(cmd: list[str], **kwargs) -> str:
-+def run_command(
-+    cmd: Sequence[str | bytes | PathLike[str] | PathLike[bytes]],
-+    **kwargs,
-+) -> str:
-     result = subprocess.run(cmd, capture_output=True, check=True, text=True, **kwargs)
-     return result.stdout.strip()
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of `./pkgs/applications/editors/jetbrains/updater/main.py`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+
+Stack created with GitHub Stacks CLI <https://github.com/github/gh-stack> • Give Feedback 💬 <https://gh.io/stacks-feedback>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/573006
+base-commit: ad3247189e6178419d4d724b5656dc62a05dcca4
