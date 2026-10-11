@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utpm: use libgit2 over vendored version
-Date: Sun, 11 Oct 2026 10:23:30 +0000
-Message-ID: <571123.merged.1791714210@nixpkgs.nixlore.dev>
-In-Reply-To: <571123@nixpkgs.nixlore.dev>
-References: <571123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] htb-toolkit: init at 1.0.0
+Date: Sun, 11 Oct 2026 10:49:10 +0000
+Message-ID: <571504.rc4241286270@nixpkgs.nixlore.dev>
+In-Reply-To: <571504.rc4218692927@nixpkgs.nixlore.dev>
+References: <571504@nixpkgs.nixlore.dev> <571504.rc4218692927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571123
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571504#discussion_r4241286270
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec675977f237965d004b993848d4840ecc618054.
+> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  openvpn,
+> +  gzip,
+> +  killall,
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "htb-toolkit";
+> +  version = "0-unstable-2026-07-14";
+
+Done
