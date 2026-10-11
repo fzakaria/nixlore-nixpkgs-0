@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gravit: drop
-Date: Sun, 11 Oct 2026 17:23:12 +0000
-Message-ID: <571717.merged.1791739392@nixpkgs.nixlore.dev>
-In-Reply-To: <571717@nixpkgs.nixlore.dev>
-References: <571717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] casacore: fix build with GCC 16
+Date: Sun, 11 Oct 2026 17:45:08 +0000
+Message-ID: <572035.r5484287140@nixpkgs.nixlore.dev>
+In-Reply-To: <572035@nixpkgs.nixlore.dev>
+References: <572035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571717
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572035#pullrequestreview-5484287140
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eeb5dbf99b8bcffaa7f524b567954f6294f05c3.
+Approved.
+
+diff looks fine, and fixes the build on {x86_64,aarch64}-linux. thanks!
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
