@@ -1,29 +1,27 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rocmPackages: 7.2.3 -> 7.2.4
-Date: Sun, 11 Oct 2026 11:30:27 +0000
-Message-ID: <572764.c6108557063@nixpkgs.nixlore.dev>
-In-Reply-To: <572764@nixpkgs.nixlore.dev>
-References: <572764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diskwatch: 0.5.9 -> 0.6.0
+Date: Sun, 11 Oct 2026 11:30:33 +0000
+Message-ID: <572769.c6108557820@nixpkgs.nixlore.dev>
+In-Reply-To: <572769@nixpkgs.nixlore.dev>
+References: <572769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572764#issuecomment-6108557063
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572769#issuecomment-6108557820
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicating testing from https://github.com/NixOS/nixpkgs/pull/506820 using the shell below produces similar results on master vs the update branch for the test program.
-```nix
-{
-  pkgs ? import ./nixpkgs { },
-  #pkgs ? import <nixpkgs> { },
-}:
+## `nixpkgs-review` result
 
-pkgs.mkShell {
-  buildInputs = with pkgs; [
-    rocmPackages.llvm.clang
-    rocmPackages.rocprofiler-sdk
-    rocmPackages.clr
-  ];
-}
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 572769`
+Commit: `9d7f6610a1f186b84d51d42009c7497e7b548062`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- diskwatch
