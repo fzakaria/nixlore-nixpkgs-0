@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphicsmagick: 1.3.48 -> 1.3.49
-Date: Sun, 11 Oct 2026 16:12:27 +0000
-Message-ID: <572871.patch.5ac552da7fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <572871@nixpkgs.nixlore.dev>
-References: <572871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: add options to accept empty segments in suffix and prefix
+Date: Sun, 11 Oct 2026 16:12:50 +0000
+Message-ID: <572812.rc4242264087@nixpkgs.nixlore.dev>
+In-Reply-To: <572812.rc4242160628@nixpkgs.nixlore.dev>
+References: <572812@nixpkgs.nixlore.dev> <572812.rc4242160628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572871/commits/5ac552da7fdde52d5549c696c4faf58bd0d65777
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572812#discussion_r4242264087
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d95472a7956bd5bcfaa63755b8cf05fecf36026)
----
- pkgs/by-name/gr/graphicsmagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -35,7 +35,11 @@ assertExecutable() {
+>  # --append-flags ARGS    : append the whitespace-separated list of arguments ARGS to the invocation of the executable
+>  
+>  # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+> -# --suffix
+> +# --suffix                          (VAL must not introduce an empty segment, e.g. a
+> +#                                   leading/trailing/doubled SEP, see GHSA-p7v3-pr2c-8584)
 
-diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-index c1bf5eef1084..06215099999d 100644
---- a/pkgs/by-name/gr/graphicsmagick/package.nix
-+++ b/pkgs/by-name/gr/graphicsmagick/package.nix
-@@ -28,11 +28,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "graphicsmagick";
--  version = "1.3.48";
-+  version = "1.3.49";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${finalAttrs.version}.tar.xz";
--    hash = "sha256-khjreBeREPkTcQZqt1yztN0DS5u0ZLKc6bq3oRl5Iys=";
-+    hash = "sha256-fvoHDcMRFrQxUGGzn4S8cYHosGC/YSFOya+FETGvnIE=";
-   };
- 
-   outputs = [
+Not yet public, I'm most likely going to open it next week. I wanted to wait a bit after the staging merge to see if I missed some packages in the fixes.
