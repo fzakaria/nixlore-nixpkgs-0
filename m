@@ -1,92 +1,45 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/tests/garage: replace mc with awscli in garage test
-Date: Sun, 11 Oct 2026 21:33:37 +0000
-Message-ID: <572974.patch.f3a1346c2489@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] minio-client: mark vulnerable
+Date: Sun, 11 Oct 2026 21:33:38 +0000
+Message-ID: <572974.patch.5253e078ddc2@nixpkgs.nixlore.dev>
 In-Reply-To: <572974@nixpkgs.nixlore.dev>
 References: <572974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974/commits/f3a1346c2489a1db5244ae8be3d6fd7d8b0693af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572974/commits/5253e078ddc23decdd0579be37248161768f3731
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/garage/common.nix  | 30 +++++++++++++++++++++++-------
- nixos/tests/garage/default.nix |  2 +-
- 2 files changed, 24 insertions(+), 8 deletions(-)
+ doc/release-notes/rl-2611.section.md     | 2 ++
+ pkgs/by-name/mi/minio-client/package.nix | 3 +++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/nixos/tests/garage/common.nix b/nixos/tests/garage/common.nix
-index 5928cc3c55a6..4990376af145 100644
---- a/nixos/tests/garage/common.nix
-+++ b/nixos/tests/garage/common.nix
-@@ -47,7 +47,7 @@
-          return parse_api_key_data(output)
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 1645b739c913..42d06f925419 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -88,6 +88,8 @@
  
-       def get_api_key(machine: BaseMachine, key_pattern: str) -> S3Key:
--         output = machine.succeed(f"garage key info {key_pattern}")
-+         output = machine.succeed(f"garage key info --show-secret {key_pattern}")
-          return parse_api_key_data(output)
+ - `keychain` has been updated to 3.x.x, which is a major and breaking rewrite of the program, including its CLI arguments. See [v3](https://github.com/danielrobbins/keychain/releases/tag/3.0.0) release notes for details and migration.
  
-       def parse_api_key_data(text) -> S3Key:
-@@ -62,24 +62,40 @@
-         except TypeError as e:
-           raise ValueError(f"Cannot parse API key data. Missing required field(s): {e}")
++- `minio-client` is no longer maintained and scheduled for removal in 27.05.
++
+ - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
  
-+      def get_aws_env(s3_key: S3Key) -> str:
-+        return (
-+          f"AWS_ACCESS_KEY_ID={s3_key.key_id} "
-+          f"AWS_SECRET_ACCESS_KEY={s3_key.secret_key} "
-+          f"AWS_DEFAULT_REGION=garage"
-+        )
-+
-       def test_bucket_writes(node):
-         node.succeed("garage bucket create test-bucket")
-         s3_key = create_api_key(node, "test-api-key")
-         node.succeed("garage bucket allow --read --write test-bucket --key test-api-key")
-         other_s3_key = get_api_key(node, 'test-api-key')
-         assert other_s3_key.secret_key == other_s3_key.secret_key
--        node.succeed(
--          f"mc alias set test-garage http://[::1]:3900 {s3_key.key_id} {s3_key.secret_key} --api S3v4"
--        )
--        node.succeed("echo test | mc pipe test-garage/test-bucket/test.txt")
--        assert node.succeed("mc cat test-garage/test-bucket/test.txt").strip() == "test"
-+
-+        env = get_aws_env(s3_key)
-+        endpoint = "--endpoint-url http://[::1]:3900"
-+
-+        node.succeed(f"echo test > /tmp/test.txt && {env} aws {endpoint} s3 cp /tmp/test.txt s3://test-bucket/test.txt")
-+
-+        node.succeed(f"{env} aws {endpoint} s3 cp s3://test-bucket/test.txt /tmp/downloaded.txt")
-+        assert node.succeed("cat /tmp/downloaded.txt").strip() == "test"
- 
-       def test_bucket_over_http(node, bucket='test-bucket', url=None):
-         if url is None:
-            url = f"{bucket}.web.garage"
- 
-+        s3_key = get_api_key(node, 'test-api-key')
-+        env = get_aws_env(s3_key)
-+        endpoint = "--endpoint-url http://[::1]:3900"
-+
-         node.succeed(f'garage bucket website --allow {bucket}')
--        node.succeed(f'echo hello world | mc pipe test-garage/{bucket}/index.html')
-+
-+        node.succeed(f'echo -n "hello world" > /tmp/index.html && {env} aws {endpoint} s3 cp /tmp/index.html s3://{bucket}/index.html')
-+
-         assert (node.succeed(f"curl -H 'Host: {url}' http://localhost:3902")).strip() == 'hello world'
-     '';
- }
-diff --git a/nixos/tests/garage/default.nix b/nixos/tests/garage/default.nix
-index 90ea67936c5e..2ac2c84c3005 100644
---- a/nixos/tests/garage/default.nix
-+++ b/nixos/tests/garage/default.nix
-@@ -44,7 +44,7 @@ let
-         }
-         // extraSettings;
-       };
--      environment.systemPackages = [ pkgs.minio-client ];
-+      environment.systemPackages = [ pkgs.awscli2 ];
- 
-       # Garage requires at least 1GiB of free disk space to run.
-       virtualisation.diskSize = 2 * 1024;
+ - `jmtpfs` has been removed due to lack of maintenance and fuse3 support.
+diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
+index 595b72459021..c33911f2c242 100644
+--- a/pkgs/by-name/mi/minio-client/package.nix
++++ b/pkgs/by-name/mi/minio-client/package.nix
+@@ -42,5 +42,8 @@ buildGoModule (finalAttrs: {
+     ];
+     mainProgram = "mc";
+     license = lib.licenses.asl20;
++    knownVulnerabilities = [
++      "minio-client has been abandoned by upstream and security issues won't be fixed. Users should migrate to alternatives such as awscli2 or rclone."
++    ];
+   };
+ })
