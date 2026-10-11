@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libunity: drop
-Date: Sat, 10 Oct 2026 23:38:14 +0000
-Message-ID: <570175.c6103388666@nixpkgs.nixlore.dev>
-In-Reply-To: <570175@nixpkgs.nixlore.dev>
-References: <570175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-smi: modernize
+Date: Sun, 11 Oct 2026 00:31:15 +0000
+Message-ID: <570238.c6103779133@nixpkgs.nixlore.dev>
+In-Reply-To: <570238@nixpkgs.nixlore.dev>
+References: <570238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570175#issuecomment-6103388666
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570238#issuecomment-6103779133
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I finally went around and updated the commit messages. lmk what you think.
+Changes are essentially no-op so I'd assume yes.
