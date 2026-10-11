@@ -1,33 +1,34 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/93] buildLinux: drop obsolete `preUnpack`
-Date: Sun, 11 Oct 2026 13:59:57 +0000
-Message-ID: <572819.patch.d53079faf7e1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_47/93]_linux:_don=E2=80=99t_append_`extraMakeFlags`_to_`?= =?utf-8?q?buildFlags`?=
+Date: Sun, 11 Oct 2026 13:59:58 +0000
+Message-ID: <572819.patch.470dce2c9e0e@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/d53079faf7e182aa44615be9f10c3ea0df022c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/470dce2c9e0e1327e843d31f518dcee5a39f0544
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in 2c38df1c5bd2f79b9c6f28118ae0520fdd95974b, and has
-been inert since f620b1b693ec25af1aadcb0508710dc22e92453a.
+They’re already appended to `makeFlags`, so this was appending
+them twice.
 ---
- pkgs/os-specific/linux/kernel/generic.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index 7016c21eba69..5790a2daeec7 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -194,8 +194,6 @@ lib.makeOverridable (
-         sed -e '/fflush(stdout);/i\printf("###");' -i scripts/kconfig/conf.c
-       '';
+diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
+index 390238c89ba0..2167ff2c6b40 100644
+--- a/pkgs/os-specific/linux/kernel/build.nix
++++ b/pkgs/os-specific/linux/kernel/build.nix
+@@ -227,8 +227,7 @@ lib.makeOverridable (
+     ++ optionals buildDTBs [
+       "dtbs"
+       "DTC_FLAGS=-@"
+-    ]
+-    ++ extraMakeFlags;
++    ];
  
--      preUnpack = kernel.preUnpack or "";
--
-       inherit (kernel) src patches;
- 
-       buildPhase =
+     installFlags = [
+       "INSTALL_PATH=${placeholder "out"}"
