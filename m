@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 3.8.0 -> 3.9.1
-Date: Sun, 11 Oct 2026 00:31:08 +0000
-Message-ID: <567796.merged.1791678668@nixpkgs.nixlore.dev>
-In-Reply-To: <567796@nixpkgs.nixlore.dev>
-References: <567796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/printers: add passwordFile and usernameFile option
+Date: Sun, 11 Oct 2026 01:43:00 +0000
+Message-ID: <567896.c6104299022@nixpkgs.nixlore.dev>
+In-Reply-To: <567896@nixpkgs.nixlore.dev>
+References: <567896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567796
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567896#issuecomment-6104299022
+X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ca51e795481520bebadd26f1137c2b57aaedcbe.
+This currently has an issue where the string is not interpolated because of how escapeShellArg is implemented, meaning it just does not work.
