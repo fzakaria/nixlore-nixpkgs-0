@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.tilelang: remove redundant structuredAttrs
-Date: Sun, 11 Oct 2026 20:58:42 +0000
-Message-ID: <572961.patch.d199c6e5b9d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.timeago: remove redundant structuredAttrs
+Date: Sun, 11 Oct 2026 20:58:43 +0000
+Message-ID: <572961.patch.88b5f429775e@nixpkgs.nixlore.dev>
 In-Reply-To: <572961@nixpkgs.nixlore.dev>
 References: <572961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/d199c6e5b9d4a790648573ea8800ead0f74e81d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572961/commits/88b5f429775e841d0774a80c6e858e4b7a5e2768
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tilelang/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/timeago/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tilelang/default.nix b/pkgs/development/python-modules/tilelang/default.nix
-index fd80957d57c8..3e732925cb31 100644
---- a/pkgs/development/python-modules/tilelang/default.nix
-+++ b/pkgs/development/python-modules/tilelang/default.nix
-@@ -45,7 +45,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "tilelang";
-   version = "0.1.13";
+diff --git a/pkgs/development/python-modules/timeago/default.nix b/pkgs/development/python-modules/timeago/default.nix
+index 359dd328845c..230cd6411fec 100644
+--- a/pkgs/development/python-modules/timeago/default.nix
++++ b/pkgs/development/python-modules/timeago/default.nix
+@@ -11,8 +11,6 @@ buildPythonPackage (finalAttrs: {
+   version = "1.0.16";
    pyproject = true;
--  __structuredAttrs = true;
  
+-  __structuredAttrs = true;
+-
    src = fetchFromGitHub {
-     owner = "tile-ai";
+     owner = "hustcc";
+     repo = "timeago";
