@@ -1,67 +1,137 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/93] linux: unpack source tree into the final location
-Date: Sun, 11 Oct 2026 14:00:25 +0000
-Message-ID: <572819.patch.42f4cc3a70df@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/93] linux: use `make clean` instead of explicit `modules_prepare`
+Date: Sun, 11 Oct 2026 14:00:26 +0000
+Message-ID: <572819.patch.739a9b2ec00a@nixpkgs.nixlore.dev>
 In-Reply-To: <572819@nixpkgs.nixlore.dev>
 References: <572819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/42f4cc3a70dfee64ba246bcb2be5764414432201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572819/commits/739a9b2ec00abde3d3aca56288329c12e5da8c27
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves copying it after the build, and avoids issues relating
-to the kernel build system recording the absolute directory of the
-source tree and triggering unnecessary rebuilds when it changes.
+`make clean` is [documented] to leave enough to build external modules,
+which it almost does for our purposes (we also need to keep `vmlinux`
+and `resolve_btfids`, and PowerPC is weird). We can avoid redundant
+builds and simplify our packaging by using it and then moving the
+entire build directory.
+
+[documented]:
+<https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Makefile?h=v7.2#n1982>
+
+This also shrinks the `dev` output by dropping some intermediate
+object files from `scripts/`.
 ---
- pkgs/os-specific/linux/kernel/build.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/kernel/build.nix | 76 +++++++++++++++----------
+ 1 file changed, 45 insertions(+), 31 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/build.nix b/pkgs/os-specific/linux/kernel/build.nix
-index d3d87964e717..9be928f40796 100644
+index 9be928f40796..f9dd194fdf59 100644
 --- a/pkgs/os-specific/linux/kernel/build.nix
 +++ b/pkgs/os-specific/linux/kernel/build.nix
-@@ -359,6 +359,16 @@ lib.makeOverridable (
-     ]
-     ++ commonMakeFlags;
- 
-+    preUnpack = ''
-+      mkdir -p "$dev/lib/modules/${modDirVersion}"
-+      cd "$dev/lib/modules/${modDirVersion}"
-+    '';
-+
-+    postUnpack = ''
-+      mv "$sourceRoot" source
-+      sourceRoot=source
-+    '';
-+
-     postPatch = ''
-       # Set randstruct seed to a deterministic but diversified value. Note:
-       # we could have instead patched gen-random-seed.sh to take input from
-@@ -385,8 +395,8 @@ lib.makeOverridable (
-     configurePhase = ''
-       runHook preConfigure
- 
--      mkdir build
--      export buildRoot="$(pwd)/build"
-+      export buildRoot="$NIX_BUILD_TOP/build"
-+      mkdir -- "$buildRoot"
- 
-       echo "manual-config configurePhase buildRoot=$buildRoot pwd=$PWD"
- 
-@@ -424,12 +434,7 @@ lib.makeOverridable (
- 
-       unlink $modules/lib/modules/${modDirVersion}/build
- 
--      mkdir -p $dev/lib/modules/${modDirVersion}/{build,source}
+@@ -417,51 +417,63 @@ lib.makeOverridable (
+         echo "Error: modDirVersion ${modDirVersion} specified in the Nix expression is wrong, it should be: $actualModDirVersion"
+         exit 1
+       fi
 -
--      # To save space, exclude a bunch of unneeded stuff when copying.
--      (cd .. && rsync --archive --prune-empty-dirs \
--          --exclude='/build/' \
--          * $dev/lib/modules/${modDirVersion}/source/)
-+      mkdir -p $dev/lib/modules/${modDirVersion}/build
+-      cd $buildRoot
+     '';
  
-       cd $dev/lib/modules/${modDirVersion}/source
+     postInstall = ''
+-      mkdir -p $dev
+-      cp vmlinux $dev/
+-    ''
+-    + optionalString isModular ''
+-      mkdir -p $dev/lib/modules/${modDirVersion}/build/scripts
+-      # Installing from source dir instead of $buildRoot so as to omit intermediate artifacts.
+-      cp -rL ../scripts/gdb/ $dev/lib/modules/${modDirVersion}/build/scripts
+-      # Installing `constants.py` from `$buildRoot` as it's generated.
+-      cp scripts/gdb/linux/constants.py $dev/lib/modules/${modDirVersion}/build/scripts/gdb/linux
+-
+-      unlink $modules/lib/modules/${modDirVersion}/build
+-
+-      mkdir -p $dev/lib/modules/${modDirVersion}/build
+-
+-      cd $dev/lib/modules/${modDirVersion}/source
+-
+-      cp $buildRoot/{.config,Module.symvers} $dev/lib/modules/${modDirVersion}/build
+-      make modules_prepare "''${makeFlags[@]}" O=$dev/lib/modules/${modDirVersion}/build
+-
+-      # Keep an extra file on powerpc
+-      for f in arch/powerpc/lib/crtsavres.o; do
+-        if [ -f "$buildRoot/$f" ]; then
+-          mkdir -p "$(dirname $dev/lib/modules/${modDirVersion}/build/$f)"
+-          cp $buildRoot/$f $dev/lib/modules/${modDirVersion}/build/$f
++      # Keep some extra files.
++      shopt -s extglob
++      keepPaths=(
++        # Required for building external modules with BTF information.
++        "$buildRoot/vmlinux"
++        "$buildRoot/tools/bpf/resolve_btfids/resolve_btfids"
++
++        # Possibly not required by anything, but we kept it before,
++        # Fedora and Arch keep it around, and it seems like it might be
++        # generally useful.
++        "$buildRoot/.config"
++
++        # Required for building external modules on some PowerPC
++        # configurations.
++        "$buildRoot/arch/powerpc/lib/crtsavres.o"
++      )
++      shopt -u extglob
++
++      keepRoot=$(mktemp -d)
++      for path in "''${keepPaths[@]}"; do
++        if [[ -e $path ]]; then
++          keepPath=''${path/#"$buildRoot"/"$keepRoot"}
++          mkdir -p -- "''${keepPath%/*}"
++          mv -- "$path" "$keepPath"
+         fi
+       done
  
++      make "''${makeFlags[@]}" clean
++
++      find -- "$buildRoot" -type d -empty -delete
++      mv -- "$buildRoot" ..
++      buildRoot="$dev/lib/modules/${modDirVersion}/build"
++      cp -a -- "$keepRoot/." "$buildRoot/"
++
++      # Ensure that `KBUILD_OUTPUT` is set correctly in the retained
++      # build tree’s Makefile; otherwise e.g. the ZFS build breaks.
++      make "''${makeFlags[@]}" outputmakefile
++
++      ln -s "$buildRoot/vmlinux" "$dev/"
++
++      if [[ -v modules ]]; then
++        unlink $modules/lib/modules/${modDirVersion}/build
++      fi
++
+       # !!! No documentation on how much of the source tree must be kept
+       # If/when kernel builds fail due to missing files, you can add
+       # them here. Note that we may see packages requiring headers
+       # from drivers/ in the future; it adds 50M to keep all of its
+       # headers on 3.10 though.
+ 
+-      chmod u+w -R ..
+-      buildArchDir="$dev/lib/modules/${modDirVersion}/build/arch"
+-
+       # Remove unused arches
+       for d in $(cd arch/; ls); do
+-        if [ -d "$buildArchDir/$d" ]; then continue; fi
+-        if [ -d "$buildArchDir/arm64" ] && [ "$d" = arm ]; then continue; fi
++        if [ -d "$buildRoot/arch/$d" ]; then continue; fi
++        if [ -d "$buildRoot/arch/arm64" ] && [ "$d" = arm ]; then continue; fi
+         rm -rf arch/$d
+       done
+ 
+@@ -496,6 +508,8 @@ lib.makeOverridable (
+       fi
+     '';
+ 
++    stripExclude = [ "lib/modules/${modDirVersion}/build/vmlinux" ];
++
+     requiredSystemFeatures = [ "big-parallel" ];
+ 
+     passthru = rec {
